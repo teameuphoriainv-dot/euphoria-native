@@ -120,7 +120,7 @@ export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onFooterHeight
   /*
    * POSITION SURVIVES STEPPING BACK INTO THE DECK.
    *
-   * These were plain useState, and lesson.tsx keys the step body `key={`s${idx}`}`, so going back
+   * These were plain useState, and lesson.tsx keys the step body by lesson and step index, so going back
    * one screen and forward again REMOUNTED the deck: it restarted at card 0 with every interactive
    * locked, and the learner had to re-tap their way through cards they had already read. The
    * lesson's documented resume rule is "position only, not child snapshots", but that rule is about

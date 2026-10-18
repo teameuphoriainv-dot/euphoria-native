@@ -18,6 +18,7 @@
  * default value: a part showing plausible numbers the lesson does not contain is the fabricated-
  * number failure in CONSTITUTION 3.1.
  */
+import { overrideFor } from '../overrides';
 import type { LessonStep } from '@/lib/curriculum';
 import { stepIdPosition } from '../stepId';
 import { buildDial, textOf as dialText } from './dial';
@@ -159,6 +160,14 @@ export function applyPlacement(
   const position = stepIdPosition(sourceId);
   const placement = table[position];
   if (!placement) return deck;
+  /*
+   * A HAND-WRITTEN DECK WINS (2026-10-15). An app-only override (overrides.ts, from a lesson's fix
+   * module) is the whole deck as a person wrote it, and it carries the part itself when it keeps it.
+   * Placing on top of it replaced the override's first idea card, its opening recall of the earlier
+   * lesson, with the scene (IF3 and IF5 step 1). new-parts-placement-pin still requires the part on
+   * every expected deck, so an override cannot drop it silently.
+   */
+  if (overrideFor(sourceId)) return deck;
 
   const index = Number(position.split(':')[2]);
   const step = lessonSteps[index];

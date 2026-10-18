@@ -24,6 +24,7 @@ import { CURRICULUM_STATS, STEP_TYPE_COUNTS, STEP_TYPES, type StepType } from '.
 import { deriveDeck, isHeavyStep } from '../mobile-lesson/derive';
 import { applyPlacement } from '../mobile-lesson/parts/placements';
 import { STEP_TEXT_BUDGET, shortenField, shortenHookFact, shortenOptions, shortenPrompt } from '../mobile-lesson/question';
+import { fixedChallenge, fixedStep } from '../mobile-lesson/question-fixes';
 import { stepId } from '../mobile-lesson/stepId';
 import { resolveNativeLessons } from '../native-lessons/index';
 import type { NativeLesson } from '../native-lessons/types';
@@ -195,6 +196,13 @@ export function deckDerivationCount(): number {
 function mobileSteps(authored: LessonStep[], courseId: string, lessonNum: number): LessonStep[] {
   // Every step goes through here: a lesson with no heavy step still has questions to shorten.
   return authored.map((step, index) => {
+    /*
+     * An app-only question fix (mobile-lesson/question-fixes.ts) is written for the phone, so it is
+     * returned as written: the shortener would cut the wording that was just chosen. A fix whose
+     * source question has moved returns null and the question takes the normal path below.
+     */
+    const fixed = fixedStep(courseId, lessonNum, index, step);
+    if (fixed) return fixed;
     if (!isHeavyStep(step)) return withShorterQuestions(step);
     deckDerivations += 1;
     const id = stepId(courseId, lessonNum, index, step);
@@ -313,7 +321,8 @@ export function withMobileDecks(
     const authored = lesson.steps;
     const out = { ...lesson };
     const native = natives.get(lesson.num);
-    if (native) out.challenge = native.challenge;
+    // A native lesson's challenge replaces the synced one; otherwise any app-only fixes apply to it.
+    out.challenge = native ? native.challenge : fixedChallenge(courseId, lesson.num, lesson.challenge);
     Object.defineProperty(out, 'steps', {
       enumerable: true,
       configurable: true,

@@ -44,6 +44,7 @@
  *     "90%" stated before the reveal.
  */
 import { readFileSync } from 'node:fs';
+import { isNativeKey, nativeNote } from './native-skip.mjs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -147,6 +148,7 @@ check('locked beat 0 is the replay line, not the how-to', c && P.predictBeats(c,
 // 4 and 5. The placements, raw then wrapped.
 const figures = (s) => s.match(/\$?\d[\d,.]*%?/g) ?? [];
 const built = [];
+const nativeSkipped = [];
 for (const key of P.PREDICT_PLACEMENTS) {
   const [course, num, idx] = key.split(':');
   const raw = (await R.loadCourseLessons(course)).find((l) => l.num === Number(num));
@@ -164,6 +166,7 @@ for (const key of P.PREDICT_PLACEMENTS) {
   check(`${key} caption is the authored explain`, spec.target.caption === items[1].explain);
   for (const line of P.textOf(spec)) check(`${key} no em or en dash`, !/[–—]/.test(line), line);
 
+  if (isNativeKey(key)) { nativeSkipped.push(key); continue; }
   const wrapped = (await W.loadCourseLessons(course)).find((l) => l.num === Number(num));
   const deck = wrapped?.steps?.[Number(idx)];
   check(`${key} wrapped step is a slide deck`, deck?.type === 'mobileDeck' && deck?.sourceType === 'teachingSlide', deck?.type);
@@ -212,4 +215,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`clickthrough-predict-pin ok: fixtures, ${refusals.length} refusals, digit-free verdicts, ${built.length} placements: ${built.join('; ')}`);
+console.log(`clickthrough-predict-pin ok: fixtures, ${refusals.length} refusals, digit-free verdicts, ${built.length} placements: ${built.join('; ')}${nativeNote(nativeSkipped)}`);

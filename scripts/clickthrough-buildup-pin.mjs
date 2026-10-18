@@ -36,6 +36,7 @@
  *   - pieces sorted by label in buildFromVisual: the authored-order checks fail.
  */
 import { readFileSync } from 'node:fs';
+import { isNativeKey, nativeNote } from './native-skip.mjs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -156,6 +157,7 @@ const at = async (loader, key) => {
   return { lesson, step: lesson?.steps?.[Number(idx)] };
 };
 const status = [];
+const nativeSkipped = [];
 for (const [key, want] of Object.entries(PLACED)) {
   const { lesson, step } = await at(R, key);
   const spec = step ? B.buildBuildup(step, lesson.steps) : null;
@@ -168,6 +170,7 @@ for (const [key, want] of Object.entries(PLACED)) {
   check(`${key} carries no hex`, !HEX.test(JSON.stringify(spec)));
   check(`${key} build ends by BUILD_MAX_MS`, B.buildDurationMs(spec) <= T.BUILD_MAX_MS, String(B.buildDurationMs(spec)));
 
+  if (isNativeKey(key)) { nativeSkipped.push(key); continue; }
   const { step: deck } = await at(W, key);
   const kinds = (deck?.cards ?? []).map((c) => (c.kind === 'interactive' ? `interactive:${c.spec.kind}` : c.kind));
   const chart = deck?.cards?.find((c) => c.kind === 'chart');
@@ -210,4 +213,4 @@ if (failures.length) {
   for (const x of failures) console.error(`  - ${x}`);
   process.exit(1);
 }
-console.log(`clickthrough-buildup-pin ok: ${refusals.length + 1} refusals, max build ${maxMs}ms <= ${T.BUILD_MAX_MS}ms, ${status.join('; ')}`);
+console.log(`clickthrough-buildup-pin ok: ${refusals.length + 1} refusals, max build ${maxMs}ms <= ${T.BUILD_MAX_MS}ms, ${status.join('; ')}${nativeNote(nativeSkipped)}`);

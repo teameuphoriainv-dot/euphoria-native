@@ -28,19 +28,20 @@
  * it must be supported by the step it replaces. Shorten, simplify, re-order. Do not add a fact that
  * is not in the source, and do not round a number the author was precise about.
  */
+import { LESSON_FIXES } from './fixes/index';
 import type { MobileDeck } from './types';
 
 /** A deck with its `sourceId` filled in at lookup time, so the key is not repeated in the value. */
 export type DeckOverride = Omit<MobileDeck, 'sourceId'>;
 
 /**
- * Empty on purpose.
+ * Filled from each plain lesson's fix module (fixes/<prefix><num>.ts, 2026-10-15): a deck that
+ * re-taught an earlier lesson's idea from scratch is rewritten to recall it and go further.
  *
- * The derived output ships first so all 300 lessons are covered on day one, and this table fills in
- * against real reading. Seeding it with speculative rewrites before anyone has read a derived deck
- * on a phone would be guessing at which cards are actually bad.
+ * The derived output still ships first for every other step, and this table fills in against real
+ * reading: an override is written only where an audit read the derived deck and found it wrong.
  */
-export const MOBILE_COPY: Readonly<Record<string, DeckOverride>> = {};
+export const MOBILE_COPY: Readonly<Record<string, DeckOverride>> = Object.assign({}, ...LESSON_FIXES.map((f) => f.decks ?? {}));
 
 export function overrideFor(sourceId: string): DeckOverride | undefined {
   return MOBILE_COPY[sourceId];

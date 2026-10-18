@@ -47,6 +47,7 @@ import { Radius, Spacing, FontSize } from '@/constants/theme';
 import { Ev, track } from '@/lib/analytics';
 import { courseAccent } from '@/lib/course-accents';
 import { getCourseById, loadCourseLessons, type PathwayLesson } from '@/lib/curriculum';
+import { DEFAULT_AVAILABLE_COURSE_ID } from '@/lib/curriculum/availability';
 import { pickToday } from '@/lib/digest-pick';
 import { lessonKey, useApp } from '@/lib/store';
 import { RiseIn } from '@/shared/motion/rise-in';
@@ -62,7 +63,15 @@ export default function Start() {
   const dailyPick = useApp((s) => s.dailyPick);
   const setProfile = useApp((s) => s.setProfile);
   const setDailyPick = useApp((s) => s.setDailyPick);
-  const activeCourseId = useApp((s) => s.activeCourseId);
+  const setActiveCourse = useApp((s) => s.setActiveCourse);
+  /*
+   * ALWAYS INVESTING FUNDAMENTALS (owner, 2026-10-17: "set the onboarding to route to lesson 1
+   * investing fundamentals to begin with", keeping this screen). Its lesson 1 is the story that opens
+   * the whole course (Maya's birthday money), and the story lessons after it build on it, so the first
+   * action starts there whatever course is active. Begin also makes it the active course, so Home's
+   * hero agrees a tap later.
+   */
+  const firstCourse = DEFAULT_AVAILABLE_COURSE_ID;
   const completedLessons = useApp((s) => s.completedLessons);
 
   const { day, post } = pickToday(readPosts, dailyPick);
@@ -77,10 +86,10 @@ export default function Start() {
   const [lesson, setLesson] = useState<PathwayLesson | null | undefined>(undefined);
   useEffect(() => {
     let cancelled = false;
-    loadCourseLessons(activeCourseId)
+    loadCourseLessons(firstCourse)
       .then((ls) => {
         if (cancelled) return;
-        setLesson(ls.find((l) => !completedLessons.includes(lessonKey(activeCourseId, l.num))) ?? null);
+        setLesson(ls.find((l) => !completedLessons.includes(lessonKey(firstCourse, l.num))) ?? null);
       })
       .catch(() => {
         if (!cancelled) setLesson(null);
@@ -88,10 +97,10 @@ export default function Start() {
     return () => {
       cancelled = true;
     };
-  }, [activeCourseId, completedLessons]);
+  }, [firstCourse, completedLessons]);
 
-  const course = getCourseById(activeCourseId);
-  const accent = courseAccent(activeCourseId);
+  const course = getCourseById(firstCourse);
+  const accent = courseAccent(firstCourse);
 
   /** Both paths stamp. Skipping is a decision, not a deferral: without stamping here the screen
    *  would greet the user again on every single sign-in. */
@@ -100,8 +109,9 @@ export default function Start() {
   const begin = () => {
     done();
     if (lesson) {
-      track(Ev.firstActionStarted, { kind: 'lesson', course: activeCourseId, lesson: lesson.num });
-      router.replace({ pathname: '/lesson', params: { course: activeCourseId, num: String(lesson.num) } } as never);
+      setActiveCourse(firstCourse);
+      track(Ev.firstActionStarted, { kind: 'lesson', course: firstCourse, lesson: lesson.num });
+      router.replace({ pathname: '/lesson', params: { course: firstCourse, num: String(lesson.num) } } as never);
       return;
     }
     // Fallback only. Pin the pick so the Digest tab shows the same guide they were just handed.
@@ -170,7 +180,7 @@ export default function Start() {
              * it, so the row the learner was just shown is visibly the row they are starting.
              */
             <View style={[styles.lead, { backgroundColor: `${accent}14`, borderColor: `${accent}59` }]}>
-              <LessonArt courseId={activeCourseId} title={course?.title ?? lesson.title} index={0} size={56} />
+              <LessonArt courseId={firstCourse} title={course?.title ?? lesson.title} index={0} size={56} />
               <View style={styles.leadText}>
                 <ThemedText type="label" style={{ color: accent }}>
                   {`LESSON ${String(lesson.num)} · ${(course?.title ?? '').toUpperCase()}`}

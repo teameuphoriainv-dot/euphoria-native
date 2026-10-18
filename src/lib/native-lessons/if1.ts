@@ -52,9 +52,9 @@
  * art in src/lib/pixel/stories/if1-story.ts. Pure data: no React Native imports, so the pin loads it
  * under node.
  */
-import type { ChallengeQuestion, LessonStep } from '../curriculum/types';
+import type { ChallengeQuestion } from '../curriculum/types';
 import type { MobileDeck } from '../mobile-lesson/types';
-import type { NativeChoiceStep, NativeLesson, NativeVocabStep } from './types';
+import type { NativeChoiceStep, NativeLesson, NativeTrueFalseStep, NativeVocabStep } from './types';
 
 /*
  * THE ONE REAL INFLATION FIGURE. Every price label, the Aug 2026 caption, the chips and challenge
@@ -112,7 +112,7 @@ const s1: MobileDeck = {
               { actor: 'drawer', do: 'slide', instant: true, at: { x: 52, y: 38 } },
               { actor: 'maya', do: 'enter', walk: true, from: { x: -14, y: 26 }, at: { x: 33, y: 26 }, ms: 900 },
               { actor: 'bill', do: 'slide', walk: true, from: { x: -3, y: 35 }, at: { x: 44, y: 35 }, ms: 900 },
-              { actor: 'drawer', do: 'slide', at: { x: 52, y: 41 }, atMs: 900, ms: 250 },
+              { actor: 'drawer', do: 'slide', at: { x: 52, y: 41 }, atMs: 500, ms: 250 },
               { actor: 'bill', do: 'slide', from: { x: 44, y: 35 }, at: { x: 54, y: 40 }, atMs: 1150, ms: 400 },
               { actor: 'bill', do: 'exit', atMs: 2000, ms: 150 },
               { actor: 'drawer', do: 'slide', at: { x: 52, y: 38 }, atMs: 2000, ms: 250 },
@@ -124,7 +124,7 @@ const s1: MobileDeck = {
             a11y: 'At a movie ticket window, 10 tickets appear on the shelf in two rows of 5.',
             cast: [
               { actor: 'maya', do: 'slide', instant: true, at: { x: 10, y: 26 } },
-              { actor: 'ticket', do: 'count', n: 10, perRow: 5, gap: 1, at: { x: 38, y: 37 }, derivedFrom: '10 tickets' },
+              { actor: 'ticket', do: 'count', n: 10, perRow: 5, gap: 1, at: { x: 36, y: 37 }, derivedFrom: '10 tickets' },
             ],
           },
           {
@@ -136,6 +136,8 @@ const s1: MobileDeck = {
               { actor: 'drawer', do: 'slide', instant: true, at: { x: 52, y: 38 } },
               { actor: 'calendar', do: 'play', at: { x: 36, y: 12 }, times: 2 },
               { actor: 'drawer', do: 'slide', at: { x: 52, y: 41 }, atMs: 1300, ms: 250 },
+              // Inside the open drawer (y 40), not on the desk front: the beat says the bill is still IN the
+              // drawer a year later. The drawer holding the bill is story-motion-pin's one listed container.
               { actor: 'bill', do: 'enter', at: { x: 54, y: 40 }, atMs: 1550, ms: 200 },
               { actor: 'glint', do: 'play', at: { x: 60, y: 39 }, atMs: 1750 },
             ],
@@ -148,7 +150,7 @@ const s1: MobileDeck = {
             a11y: 'An up arrow sticks to the price board. One of the 10 tickets turns into a grey outline, leaving 9.',
             cast: [
               { actor: 'maya', do: 'slide', instant: true, at: { x: 10, y: 26 } },
-              { actor: 'ticket', do: 'count', instant: true, n: 10, perRow: 5, gap: 1, at: { x: 38, y: 37 } },
+              { actor: 'ticket', do: 'count', instant: true, n: 10, perRow: 5, gap: 1, at: { x: 36, y: 37 } },
               { actor: 'sticker', do: 'stamp', at: { x: 53, y: 18 } },
               { actor: 'ticket', do: 'ghost', index: 9, ghostSprite: 'ticket-ghost', atMs: 700, ms: 400, derivedFrom: 'only 9 tickets' },
             ],
@@ -192,13 +194,13 @@ const s2: MobileDeck = {
             caption: 'At first, her money buys 10 tickets.',
             a11y: 'A 100 dollar bill. Tickets cost 10 dollars each. All 10 tickets are lit.',
             labels: [
-              { id: 'bill', text: '$100', at: { x: 23, y: 29 }, tone: 'accent' },
+              { id: 'bill', text: '$100', at: { x: 24, y: 29 }, tone: 'accent' },
               { id: 'board', text: `$${String(TICKET)} each`, at: { x: 46, y: 18 }, tone: 'ink' },
             ],
             cast: [
               { actor: 'maya', do: 'slide', instant: true, at: { x: 10, y: 26 } },
               { actor: 'bill', do: 'slide', instant: true, at: { x: 20, y: 36 } },
-              { actor: 'ticket', do: 'count', instant: true, n: 10, perRow: 5, gap: 1, at: { x: 38, y: 37 }, derivedFrom: '10 tickets' },
+              { actor: 'ticket', do: 'count', instant: true, n: 10, perRow: 5, gap: 1, at: { x: 36, y: 37 }, derivedFrom: '10 tickets' },
             ],
           },
           {
@@ -210,13 +212,13 @@ const s2: MobileDeck = {
             caption: `The ticket price rose ${String(CPI_12M.pct)}%, like US prices on average. Now 10 tickets cost $${tenLater}. She can buy only 9.`,
             a11y: 'The same 100 dollar bill. Tickets cost 10 dollars 34 cents each. 9 tickets are lit and the 10th is a grey outline.',
             labels: [
-              { id: 'bill', text: '$100', at: { x: 23, y: 29 }, tone: 'accent' },
+              { id: 'bill', text: '$100', at: { x: 24, y: 29 }, tone: 'accent' },
               { id: 'board', text: `$${ticketLater} each`, at: { x: 46, y: 18 }, tone: 'ink' },
             ],
             cast: [
               { actor: 'maya', do: 'slide', instant: true, at: { x: 10, y: 26 } },
               { actor: 'bill', do: 'slide', instant: true, at: { x: 20, y: 36 } },
-              { actor: 'ticket', do: 'count', instant: true, n: 10, perRow: 5, gap: 1, at: { x: 38, y: 37 } },
+              { actor: 'ticket', do: 'count', instant: true, n: 10, perRow: 5, gap: 1, at: { x: 36, y: 37 } },
               { actor: 'ticket', do: 'ghost', index: 9, ghostSprite: 'ticket-ghost', atMs: 400, ms: 400, derivedFrom: 'only 9' },
             ],
           },
@@ -238,11 +240,24 @@ const s2: MobileDeck = {
 const s3: NativeChoiceStep = {
   type: 'microCheck',
   question: "Maya's bill still says $100. Why does it buy fewer tickets now?",
-  options: ['Prices went up, but her bill stayed the same', 'Some of her money was taken away', 'Old bills are worth less than brand new bills', 'She has to pay a fee for keeping cash'],
+  options: ['Prices went up, but her bill stayed the same', 'Some of her money was taken', 'Old bills are worth less than brand new bills'],
   correct: 0,
   explanationCorrect: 'Right. Nothing left the drawer. Prices rose, so the same bill buys less.',
   explanationWrong: 'Not quite. The bill never changed. Prices went up, so it buys fewer tickets.',
   explainWhenRight: true,
+  // The question's own words, drawn (QuestionScene): her $100 and the 10th ticket gone grey. No up arrow
+  // on the board and no price label, because the reason (prices rose) is what the question asks for.
+  scene: {
+    artKey: ART,
+    frame: 'booth',
+    a11y: "Maya at the ticket window with her 100 dollar bill. 9 tickets are lit and the 10th is a grey outline.",
+    cast: [
+      { actor: 'maya', do: 'slide', at: { x: 10, y: 26 } },
+      { actor: 'bill', do: 'slide', at: { x: 20, y: 36 } },
+      { actor: 'ticket', do: 'count', n: 10, perRow: 5, gap: 1, at: { x: 38, y: 37 } },
+      { actor: 'ticket', do: 'ghost', index: 9, ghostSprite: 'ticket-ghost' },
+    ],
+  },
 };
 
 /* ── Screen 4: way 1, own a piece ────────────────────────────────────────────────────────────── */
@@ -252,7 +267,7 @@ const s3: NativeChoiceStep = {
 // all of your initial investment" (supports "could even drop to $0").
 // https://www.investor.gov/sites/investorgov/files/2019-02/Saving-and-Investing.pdf
 // https://www.finra.org/investors/investing/investment-products/stocks
-const OWN_STRIP = { at: { x: 18, y: 58 }, count: 10, mine: 0, tileW: 5, gap: 1, restH: 10 } as const;
+const OWN_STRIP = { at: { x: 16, y: 55 }, count: 10, mine: 0, tileW: 5, gap: 1, restH: 5 } as const;
 const s4: MobileDeck = {
   type: 'mobileDeck',
   sourceType: 'native',
@@ -284,11 +299,11 @@ const s4: MobileDeck = {
             frame: 'stand',
             caption: 'Sunny Juice is a small company, split into 10 equal pieces. Maya buys 1 piece.',
             a11y: 'The Sunny Juice stand. Below it, 10 equal tiles. Maya owns one tile, worth 100 dollars.',
-            strip: { h: 10 },
-            labels: [{ id: 'piece', text: 'Her piece: $100', at: { x: 18, y: 40 }, tone: 'accent' }],
+            strip: { h: 5 },
+            labels: [{ id: 'piece', text: 'Her piece: $100', at: { x: 24, y: 42 }, tone: 'accent' }],
             cast: [
-              { actor: 'maya', do: 'slide', instant: true, at: { x: 2, y: 26 } },
-              { actor: 'coin-100', do: 'slide', from: { x: 14, y: 37 }, at: { x: 18, y: 49 }, ms: 400 },
+              { actor: 'maya', do: 'slide', instant: true, at: { x: 3, y: 26 } },
+              { actor: 'coin-100', do: 'slide', from: { x: 14, y: 37 }, at: { x: 18, y: 50 }, ms: 400 },
               { actor: 'coin-100', do: 'exit', atMs: 400, ms: 150 },
             ],
           },
@@ -297,13 +312,15 @@ const s4: MobileDeck = {
             frame: 'stand',
             // "Worth" in plain terms: what someone would pay for it.
             caption: 'Sunny Juice sells lots of juice and earns more. Now people would pay more for a piece.',
-            a11y: "Customers at the stand. Every tile is taller. Maya's piece is worth 120 dollars.",
-            strip: { h: 12 },
-            labels: [{ id: 'piece', text: 'Her piece: $120', at: { x: 18, y: 38 }, tone: 'accent' }],
+            a11y: "A customer at the stand. Every tile is taller. Maya's piece is worth 120 dollars.",
+            strip: { h: 6 },
+            labels: [{ id: 'piece', text: 'Her piece: $120', at: { x: 24, y: 42 }, tone: 'accent' }],
+            // ONE customer, right of the counter (story-motion-pin, 2026-10-15): the keeper is drawn into
+            // the frame at x 46 to 59 and the right edge fades from x 75, which leaves room for one figure
+            // 12px wide. Two customers stood on each other and on the keeper.
             cast: [
-              { actor: 'maya', do: 'slide', instant: true, at: { x: 2, y: 26 } },
-              { actor: 'customer-a', do: 'enter', walk: true, from: { x: 82, y: 27 }, at: { x: 58, y: 27 }, ms: 600 },
-              { actor: 'customer-b', do: 'enter', walk: true, from: { x: 90, y: 26 }, at: { x: 66, y: 26 }, atMs: 150, ms: 600 },
+              { actor: 'maya', do: 'slide', instant: true, at: { x: 3, y: 26 } },
+              { actor: 'customer-a', do: 'enter', walk: true, from: { x: 82, y: 27 }, at: { x: 61, y: 27 }, ms: 600 },
             ],
           },
           {
@@ -311,9 +328,9 @@ const s4: MobileDeck = {
             frame: 'stand-rain',
             caption: 'Rain means few sales. People would pay less for a piece. It could even drop to $0.',
             a11y: "Rain at the stand and no customers. Every tile is shorter. Maya's piece is worth 80 dollars.",
-            strip: { h: 8 },
-            labels: [{ id: 'piece', text: 'Her piece: $80', at: { x: 18, y: 42 }, tone: 'warn' }],
-            cast: [{ actor: 'maya', do: 'slide', instant: true, at: { x: 2, y: 26 } }],
+            strip: { h: 4 },
+            labels: [{ id: 'piece', text: 'Her piece: $80', at: { x: 24, y: 42 }, tone: 'warn' }],
+            cast: [{ actor: 'maya', do: 'slide', instant: true, at: { x: 3, y: 26 } }],
           },
         ],
       },
@@ -354,7 +371,7 @@ const s5: MobileDeck = {
             // "Instead": lending is the other way to invest the same $100, not a second $100.
             caption: 'Instead, Maya lends Sunny Juice her money for 2 years, so it can buy a new blender.',
             a11y: 'Maya hands her 100 dollars to the stand keeper. A blender box lands on the counter.',
-            labels: [{ id: 'loan', text: '$100 loan', at: { x: 26, y: 40 }, tone: 'accent' }],
+            labels: [{ id: 'loan', text: '$100 loan', at: { x: 34, y: 48 }, tone: 'accent' }],
             cast: [
               { actor: 'maya', do: 'slide', instant: true, at: { x: 10, y: 26 } },
               { actor: 'coin-100', do: 'slide', from: { x: 22, y: 37 }, at: { x: 46, y: 33 }, ms: 400 },
@@ -369,15 +386,15 @@ const s5: MobileDeck = {
             caption: 'For using her money, Sunny Juice pays the same extra every year, good or bad. Then it pays her back.',
             a11y: "Two small coins, 5 dollars each year, then her 100 dollars, all back at Maya's feet.",
             labels: [
-              { id: 'extra', text: '+$5 a year', at: { x: 4, y: 49 }, tone: 'ink' },
-              { id: 'loan', text: '$100 back', at: { x: 29, y: 49 }, tone: 'accent' },
+              { id: 'extra', text: '+$5 a year', at: { x: 10, y: 48 }, tone: 'ink' },
+              { id: 'loan', text: '$100 back', at: { x: 34, y: 48 }, tone: 'accent' },
             ],
             cast: [
               { actor: 'maya', do: 'slide', instant: true, at: { x: 10, y: 26 } },
               { actor: 'blender', do: 'stamp', instant: true, at: { x: 56, y: 30 } },
-              { actor: 'coin-5', do: 'slide', from: { x: 46, y: 34 }, at: { x: 8, y: 44 }, ms: 500 },
-              { actor: 'coin-5b', do: 'slide', from: { x: 46, y: 34 }, at: { x: 13, y: 44 }, atMs: 700, ms: 500 },
-              { actor: 'coin-100', do: 'slide', from: { x: 46, y: 33 }, at: { x: 28, y: 43 }, atMs: 1400, ms: 500 },
+              { actor: 'coin-5', do: 'slide', from: { x: 40, y: 34 }, at: { x: 24, y: 43 }, ms: 500 },
+              { actor: 'coin-5b', do: 'slide', from: { x: 40, y: 34 }, at: { x: 29, y: 43 }, atMs: 700, ms: 500 },
+              { actor: 'coin-100', do: 'slide', from: { x: 46, y: 33 }, at: { x: 34, y: 41 }, atMs: 1400, ms: 500 },
             ],
           },
           {
@@ -385,7 +402,7 @@ const s5: MobileDeck = {
             frame: 'stand-closed',
             caption: 'The risk: if Sunny Juice runs out of money, it might not pay her back.',
             a11y: 'The stand is boarded up. Her 100 dollars is a grey outline marked at risk.',
-            labels: [{ id: 'loan', text: '$100 at risk', at: { x: 34, y: 26 }, tone: 'warn' }],
+            labels: [{ id: 'loan', text: '$100 at risk', at: { x: 34, y: 48 }, tone: 'warn' }],
             cast: [
               { actor: 'maya', do: 'slide', instant: true, at: { x: 10, y: 26 } },
               { actor: 'coin-100', do: 'ghost', at: { x: 46, y: 33 }, ghostSprite: 'coin-100-ghost', ms: 400 },
@@ -414,6 +431,18 @@ const s6: NativeChoiceStep = {
   explanationCorrect: "Yes. When the company does well, an owner's piece is worth more. A lender gets the same either way.",
   explanationWrong: "A lender gets the same in any year. An owner's piece is worth more when the company does well.",
   explainWhenRight: true,
+  // Its best year, drawn: customers at the counter. No labels: a "$120" would answer the question.
+  scene: {
+    artKey: ART,
+    frame: 'stand',
+    // One customer, right of the counter: the keeper stands at x 49 to 59, and a customer in front of
+    // the counter covered him (simulator, 2026-10-15).
+    a11y: 'Maya beside Sunny Juice on its best day, with a customer at the counter.',
+    cast: [
+      { actor: 'maya', do: 'slide', at: { x: 5, y: 26 } },
+      { actor: 'customer-a', do: 'slide', at: { x: 62, y: 27 } },
+    ],
+  },
 };
 
 /* ── Screen 7: growth on growth ──────────────────────────────────────────────────────────────── */
@@ -511,12 +540,12 @@ const s8: MobileDeck = {
             caption: 'In a bank, her money is protected even if the bank runs out of money. It may grow slower than prices rise.',
             a11y: "A small stone bank. Maya's coin goes into the vault, a shield appears over the door, and one small coin slowly appears beside it.",
             labels: [
-              { id: 'shield', text: 'Protected', at: { x: 50, y: 17 }, tone: 'ink' },
+              { id: 'shield', text: 'Protected', at: { x: 50, y: 15 }, tone: 'ink' },
               { id: 'slow', text: 'Grows slowly', at: { x: 46, y: 47 }, tone: 'muted' },
             ],
             cast: [
               { actor: 'maya', do: 'slide', instant: true, at: { x: 6, y: 26 } },
-              { actor: 'coin-100', do: 'slide', from: { x: 18, y: 37 }, at: { x: 44, y: 38 }, ms: 400 },
+              { actor: 'coin-100', do: 'slide', from: { x: 18, y: 37 }, at: { x: 48, y: 30 }, ms: 400 },
               { actor: 'coin-100', do: 'exit', atMs: 400, ms: 150 },
               { actor: 'shield', do: 'stamp', at: { x: 41, y: 15 }, atMs: 600 },
               { actor: 'coin-5', do: 'enter', at: { x: 56, y: 42 }, atMs: 1000, ms: 1200 },
@@ -531,14 +560,14 @@ const s8: MobileDeck = {
             caption: 'If her piece of Sunny Juice ends up worth less than she paid, nobody pays her back the difference.',
             a11y: "Maya's coin, her piece of Sunny Juice, by the stand, with an up arrow marked can grow more and a down arrow marked can lose.",
             labels: [
-              { id: 'up', text: 'Can grow more', at: { x: 31, y: 43 }, tone: 'ink' },
-              { id: 'down', text: 'Can lose', at: { x: 31, y: 51 }, tone: 'warn' },
+              { id: 'up', text: 'Can grow more', at: { x: 31, y: 41 }, tone: 'ink' },
+              { id: 'down', text: 'Can lose', at: { x: 31, y: 48 }, tone: 'warn' },
             ],
             cast: [
-              { actor: 'maya', do: 'slide', instant: true, at: { x: 2, y: 26 } },
+              { actor: 'maya', do: 'slide', instant: true, at: { x: 3, y: 26 } },
               { actor: 'coin-100', do: 'slide', instant: true, at: { x: 18, y: 46 } },
-              { actor: 'arrow-up', do: 'stamp', at: { x: 25, y: 44 }, atMs: 200 },
-              { actor: 'arrow-down', do: 'stamp', at: { x: 25, y: 51 }, atMs: 700 },
+              { actor: 'arrow-up', do: 'stamp', at: { x: 25, y: 41 }, atMs: 200 },
+              { actor: 'arrow-down', do: 'stamp', at: { x: 25, y: 48 }, atMs: 700 },
             ],
           },
         ],
@@ -582,30 +611,44 @@ const s9: NativeVocabStep = {
 // (NativeChoiceStep) offers it behind Why? after a right answer too, on these and on screens 3 and 6.
 const s10: NativeChoiceStep = {
   type: 'quiz',
-  question: 'Leo keeps $50 in a shoebox for a year while prices go up. What changes?',
-  options: ['It buys less than before', "There's less money in the box", 'It buys exactly the same', 'It grows a little on its own'],
+  question: 'Example: Leo keeps $50 in a shoebox for a year while prices go up. What changes?',
+  options: ['It buys less than before', "There's less money in the box", 'It buys exactly the same'],
   correct: 0,
   explanation: 'The box still holds the same money. Prices rose, so it buys less stuff.',
   explainWhenRight: true,
+  // "While prices go up", the half of the question the learner already has, drawn as the story drew it.
+  scene: {
+    artKey: ART,
+    frame: 'booth',
+    a11y: 'The ticket window at night, an up arrow stuck to its price board.',
+    band: [16, 48],
+    cast: [{ actor: 'sticker', do: 'stamp', at: { x: 53, y: 18 } }],
+  },
 };
 const s11: NativeChoiceStep = {
   type: 'quiz',
-  question: 'Leo lends his city $200 to help build a park. What does he expect?',
-  options: ['His money back later, plus extra', 'A piece of the park he can sell', 'Extra money only if the park is popular', 'Nothing, since lending is a gift'],
+  question: 'Example: Leo lends his city $200 to help build a park. What does he expect?',
+  options: ['His money back later, plus extra', 'A piece of the park he can sell', 'Extra money only if the park is popular'],
   correct: 0,
   explanation: "Lending means you're promised your money back on a set date, plus extra. That's a bond.",
   explainWhenRight: true,
+  // The park his loan would build: young trees under the moon. Nothing on it hints at the answer.
+  scene: { artKey: ART, frame: 'orchard', a11y: 'A row of young trees under the moon, like a new park.' },
 };
 const s12: NativeChoiceStep = {
   type: 'quiz',
   question: "In the example, Maya's gain went $5.00, then $5.25, then $5.51. Why did it grow?",
-  options: ['5% of a bigger total is bigger', 'The 5% went up a little each year', 'She added more money every year', 'Rising prices made her money grow'],
+  options: ['5% of a bigger total is bigger', 'The 5% went up a little each year', 'She added more money every year'],
   correct: 0,
   explanation: 'It was 5% every year, but of a bigger total each time, so the gain grew.',
   explainWhenRight: true,
+  // The Compound growth card's own picture, so the question recalls where the learner saw it.
+  scene: { artKey: ART, frame: 'stacks', a11y: 'Maya beside four stacks of coins, each one taller than the one before.' },
 };
-const s13: LessonStep = {
+const s13: NativeTrueFalseStep = {
   type: 'trueFalse',
+  // The takeaway's picture: the four statements recap the whole lesson, so the scene is its last image.
+  scene: { artKey: ART, frame: 'orchard-moon', a11y: 'Maya in the orchard at night, the trees growing taller from a sprout to a big tree.' },
   statements: [
     { s: 'A stock can end up worth less, even worth $0.', a: true, explanation: 'If the company does badly, your piece is worth less. It can even be worth nothing.' },
     { s: 'Buying a bond makes you part owner of a company.', a: false, explanation: 'A bond is a loan you give. Owning a piece of a company is a stock.' },

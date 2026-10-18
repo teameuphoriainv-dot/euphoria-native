@@ -25,6 +25,8 @@
 import assert from 'node:assert/strict';
 
 import { COURSES, loadCourseLessons } from '../src/lib/curriculum/index.ts';
+import { loadCourseLessons as loadRawLessons } from '../src/lib/curriculum/courseIndex.ts';
+import { loadNativeLesson, nativeLessonKeys } from '../src/lib/native-lessons/index.ts';
 import { expandSteps } from '../src/lib/lesson-steps.ts';
 import { hasMasteryChallenge } from '../src/lib/mastery-challenge-model.ts';
 import {
@@ -252,7 +254,30 @@ function findingsFor(key, { types, hasChallenge, xp }, segs) {
   return out;
 }
 
+/*
+ * SHORT NATIVE LESSONS (owner, 2026-10-17). A plain lesson after a story can be rebuilt as a native
+ * lesson with shape 'short' (native-lessons/types.ts): no vocab, so it splits learn+practice, and 2 or
+ * 3 challenge questions, so no mastery test. Each one moves the pinned counts below by a known amount,
+ * reviewed when that lesson was registered. So the counts are pinned for the SYNCED corpus and every
+ * registered short lesson's move is applied on top and printed by name. Anything else that moves them
+ * is still a change to read. Pure, so the selftest can hand it moves.
+ */
+export function expectedCorpus(base, moves) {
+  const out = { ...base };
+  for (const m of moves) {
+    out[m.from] -= 1;
+    out[m.to] += 1;
+    if (m.lostChallenge) out.withChallenge -= 1;
+  }
+  return out;
+}
+
 function selftest() {
+  // Short native lessons: no move keeps the synced counts; a three-part lesson made short moves one
+  // lesson from three parts to two and, without its mastery test, one off the challenge count.
+  const base = { 'learn+vocab+practice': 186, 'learn+practice': 114, withChallenge: 295 };
+  assert.deepEqual(expectedCorpus(base, []), base);
+  assert.deepEqual(expectedCorpus(base, [{ key: 'x:5', from: 'learn+vocab+practice', to: 'learn+practice', lostChallenge: true }]), { 'learn+vocab+practice': 185, 'learn+practice': 115, withChallenge: 294 });
   const threePart = {
     types: ['hookOpener', 'mobileDeck', 'keyTermsCards', 'quiz', 'fillBlank'],
     hasChallenge: true,
@@ -364,7 +389,13 @@ const learnSizes = [];
 const practiceSizes = [];
 const xpValues = new Set();
 
+// Registered short native lessons, by key (see expectedCorpus).
+const SHORT = new Set();
+for (const k of nativeLessonKeys()) if ((await loadNativeLesson(k))?.shape === 'short') SHORT.add(k);
+const moves = [];
+
 for (const course of COURSES) {
+  const raw = SHORT.size ? await loadRawLessons(course.id) : [];
   for (const lesson of await loadCourseLessons(course.id)) {
     lessons += 1;
     const key = `${course.id}:${String(lesson.num)}`;
@@ -377,6 +408,13 @@ for (const course of COURSES) {
 
     const shape = segs.map((s) => s.kind).join('+');
     shapes.set(shape, (shapes.get(shape) ?? 0) + 1);
+    if (SHORT.has(key)) {
+      const r = raw.find((l) => l.num === lesson.num);
+      const rHas = hasMasteryChallenge(r?.challenge);
+      const from = segmentsOf(expandSteps(r?.steps ?? []).map((st) => st?.type ?? ''), rHas).map((x) => x.kind).join('+');
+      if (shape !== 'learn+practice') findings.push(`${key} is a short native lesson but splits ${shape}, not learn+practice`);
+      else if (from !== shape || rHas !== hasChallenge) moves.push({ key, from, to: shape, lostChallenge: rHas && !hasChallenge });
+    }
     const practice = segs[segs.length - 1];
     if (sizeOf(practice) === 0) challengeOnly.push(key);
     if (sizeOf(practice) === 1) oneScreenPractice.push(key);
@@ -406,10 +444,12 @@ assert.equal(lessons, 300, 'the corpus changed size; re-read this file before re
  * `done: ['learn']` record for an in-progress lesson change meaning with it. That is a change to
  * read, not a number to bump.
  */
-assert.equal(shapes.get('learn+vocab+practice'), 186, 'the number of three part lessons moved');
-assert.equal(shapes.get('learn+practice'), 114, 'the number of two part lessons moved');
+const want = expectedCorpus({ 'learn+vocab+practice': 186, 'learn+practice': 114, withChallenge: 295 }, moves);
+assert.equal(shapes.get('learn+vocab+practice'), want['learn+vocab+practice'], 'the number of three part lessons moved');
+assert.equal(shapes.get('learn+practice'), want['learn+practice'], 'the number of two part lessons moved');
 assert.equal(shapes.size, 2, 'a new lesson shape appeared');
-assert.equal(withChallenge, 295, 'the mastery challenge coverage moved; the challenge-only parts depend on it');
+assert.equal(withChallenge, want.withChallenge, 'the mastery challenge coverage moved; the challenge-only parts depend on it');
+if (moves.length) console.log(`[lesson-segments-pin] ${String(moves.length)} lesson(s) reshaped by a short native lesson: ${moves.map((m) => `${m.key} ${m.from} -> ${m.to}${m.lostChallenge ? ', no mastery test' : ''}`).join('; ')}`);
 
 /*
  * The 16 lessons whose entire practice IS the mastery challenge, by name. A lesson that joins or
@@ -479,7 +519,7 @@ assert.ok(maxNonFinalShare < 30, `a part pays ${String(maxNonFinalShare)} XP, wh
 
 const median = (v) => [...v].sort((a, b) => a - b)[v.length >> 1];
 console.log(
-  `[lesson-segments-pin] ok: ${String(lessons)} lessons, 186 three part and 114 two part, ` +
+  `[lesson-segments-pin] ok: ${String(lessons)} lessons, ${String(shapes.get('learn+vocab+practice'))} three part and ${String(shapes.get('learn+practice'))} two part, ` +
     `learn ${String(Math.min(...learnSizes))}..${String(Math.max(...learnSizes))} (median ${String(median(learnSizes))}) screens, ` +
     `practice ${String(Math.min(...practiceSizes))}..${String(Math.max(...practiceSizes))} (median ${String(median(practiceSizes))}) screens, ` +
     `${String(challengeOnly.length)} challenge-only, part payouts ${String(minShare)}..${String(maxNonFinalShare)} XP`,

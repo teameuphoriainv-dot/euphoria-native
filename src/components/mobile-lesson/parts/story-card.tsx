@@ -39,7 +39,8 @@ import { useReducedMotion } from 'react-native-reanimated';
 
 import { ClipControls, CLIP_MUTED, useClipTimeline } from '@/components/mobile-lesson/clickthrough/pixel-stage';
 import { ProgressLine, SceneCaption } from '@/components/mobile-lesson/parts/scene-card';
-import { StoryPlayer, StoryStage, useStoryArt, type StageChange, type StoryShot } from '@/components/mobile-lesson/parts/story-stage';
+import { useOverflowHint } from '@/components/mobile-lesson/parts/overflow-hint';
+import { STAGE_BLEED, StoryPlayer, StoryStage, useStoryArt, type StageChange, type StoryShot } from '@/components/mobile-lesson/parts/story-stage';
 import { ThemedText } from '@/components/themed-text';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
@@ -51,7 +52,8 @@ export type { StageChange, StageStrip, StoryArtState, StoryShot } from '@/compon
 
 /**
  * Points per scene pixel for a stage `width` points wide: whole numbers only, so every art pixel lands
- * on whole points and stays sharp. 4 on any phone 375pt or wider (a 320 x 240 stage), 3 on an SE.
+ * on whole points and stays sharp. 4 (a 320 x 240 stage) on any phone 352pt or wider, which is every
+ * iPhone the app runs on, because the stage bleeds through the card's padding (StoryPlayer says why).
  * The spec's floor is 3; 2 exists only so a narrower container shrinks the art instead of clipping it.
  */
 export function storyScale(width: number): number {
@@ -78,6 +80,7 @@ export function StoryCard({ spec, onWorked }: { spec: StorySpec; onWorked: () =>
   const change = useMemo<StageChange>(() => ({ beat, seq, animate }), [beat, seq, animate]);
   const current = spec.beats[beat];
 
+  const { ref: scrollRef, overflows, onLayout: onScrollLayout, onContentSizeChange } = useOverflowHint();
   const [width, setWidth] = useState(0);
   const onLayout = useCallback((e: LayoutChangeEvent) => {
     const w = e.nativeEvent.layout.width;
@@ -109,7 +112,15 @@ export function StoryCard({ spec, onWorked }: { spec: StorySpec; onWorked: () =>
      * the beat that unlocks Got it, so it must never sit under the deck's footer (scene-card.tsx
      * shipped that defect first).
      */
-    <ScrollView style={styles.scroll} contentContainerStyle={styles.wrap} showsVerticalScrollIndicator={false}>
+    <ScrollView
+      ref={scrollRef}
+      style={styles.scroll}
+      contentContainerStyle={styles.wrap}
+      showsVerticalScrollIndicator={overflows}
+      indicatorStyle="white"
+      onLayout={onScrollLayout}
+      onContentSizeChange={onContentSizeChange}
+    >
       <ThemedText style={styles.title} accessibilityRole="header">{spec.title}</ThemedText>
 
       <StoryPlayer
@@ -153,18 +164,20 @@ export function StoryCard({ spec, onWorked }: { spec: StorySpec; onWorked: () =>
 
 /*
  * CONTRAST (CONSTITUTION 5.9, measured 2026-10-13 on these tokens). The caption is LessonColors.text
- * on LessonColors.card, 17.27:1. The tag is CLIP_MUTED on LessonColors.backgroundSelected, 8.86:1.
+ * on the lesson background now that the player has no card (2026-10-15), at least the 17.27:1 it had
+ * on LessonColors.card, which is the lighter of the two. The tag is CLIP_MUTED on LessonColors.backgroundSelected, 8.86:1.
  * The title is LessonColors.text on the lesson background. Hex values are named by token only:
  * design-rules-pin counts literals, comments included.
  */
 const styles = StyleSheet.create({
   scroll: { flex: 1, width: '100%' },
-  wrap: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 8 },
+  wrap: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 12, paddingHorizontal: STAGE_BLEED, paddingVertical: 8 },
   title: { ...LessonTypography.heading, color: LessonColors.text, textAlign: 'center' },
   stageBox: { alignItems: 'center', justifyContent: 'center' },
-  captionBar: { gap: 8 },
+  // Centred under the picture: with no card frame around them, left-aligned words read as detached.
+  captionBar: { gap: 8, alignItems: 'stretch' },
   tag: {
-    alignSelf: 'flex-start',
+    alignSelf: 'center',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: Radius.hairline,

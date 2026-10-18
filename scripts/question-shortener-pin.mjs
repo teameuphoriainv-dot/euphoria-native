@@ -26,6 +26,7 @@
  */
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { isNativeLesson } from './native-skip.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const imported = (p) => import(pathToFileURL(join(ROOT, p)).href);
@@ -168,15 +169,25 @@ const ALLOWED_DROPPED_DATA = new Set([]);
 const found = { broken: [], dangling: new Set(), danglingCorrect: new Set(), lostNumber: [], paren: [], droppedData: [], lostAsk: [], abbrev: [], coverageMismatch: [] };
 let questions = 0, optionSetsShortened = 0, promptsShortened = 0;
 const byId = new Map();
+/** Native lessons replace the derived lesson whole; native-lesson-pin holds their questions. */
+const nativeSkipped = new Set();
+
+const { QUESTION_FIXES, questionFingerprint } = await import(pathToFileURL(join(ROOT, 'src/lib/mobile-lesson/question-fixes.ts')).href);
+/** `course:lesson:fingerprint` of every raw question an app-only fix replaces. */
+const FIXED_FPS = new Set(Object.entries(QUESTION_FIXES).map(([key, fix]) => `${key.split(':').slice(0, 2).join(':')}:${fix.fingerprint}`));
 
 for (const course of wrapped.COURSES) {
   const W = await wrapped.loadCourseLessons(course.id);
   // Capped like the phone (withCappedPractice, 2026-10-01) so W and R stay index-aligned.
   const R = (await raw.loadCourseLessons(course.id)).map((l) => ({ ...l, steps: wrapped.withCappedPractice(l.steps) }));
   W.forEach((lesson, li) => lesson.steps.forEach((step, si) => {
+    if (isNativeLesson(course.id, lesson.num)) { nativeSkipped.add(`${course.id}:${String(lesson.num)}`); return; }
     const id = `${course.id}:L${lesson.num}:s${si}`;
     const rs = R[li]?.steps?.[si];
     if (!rs) return;
+    // A hand-written app-only fix (question-fixes.ts) replaced this question; the shortener never ran
+    // on it, and scripts/question-fixes-pin.mjs holds its wording instead.
+    if (FIXED_FPS.has(`${course.id}:${String(lesson.num)}:${questionFingerprint(rs)}`)) return;
     let opts = null, ropts = null, correct = 0, prompt = '', rp = '';
     if (['quiz', 'microCheck', 'visualInteractive', 'fillBlank'].includes(step.type)) {
       opts = step.options; ropts = rs.options; correct = rs.correct ?? 0; prompt = step.question ?? ''; rp = rs.question ?? '';
@@ -231,8 +242,13 @@ const at = (id) => byId.get(id);
   if (!rs || !shown || shown[rs.correct ?? 0] !== rs.options[rs.correct ?? 0]) named.push(`investing-fundamentals:L3 Sarah question: correct option is not the authored text: "${shown?.[rs?.correct ?? 0]}"`);
 }
 {
-  const q = at('investing-fundamentals:L6:s2');
-  if (!q || !q.prompt.includes('1.0%') || !q.prompt.includes('0.03%')) named.push(`investing-fundamentals:L6:s2 prompt lost an expense ratio: "${q?.prompt}"`);
+  // Checked on the SHORTENER, not by id, since IF6 became a native lesson (2026-10-17): the phone no
+  // longer shows this question, but the acceptance is about shortenPrompt and still holds for it.
+  const rl = (await raw.loadCourseLessons('investing-fundamentals')).find((l) => l.num === 6);
+  const rs = rl ? wrapped.withCappedPractice(rl.steps)[2] : null;
+  const rp = rs?.question ?? rs?.situation ?? '';
+  const shown = rp ? question.shortenPrompt(rp) : '';
+  if (!shown.includes('1.0%') || !shown.includes('0.03%')) named.push(`investing-fundamentals:L6:s2 prompt lost an expense ratio: "${shown}"`);
 }
 {
   const q = at('corporate-finance:L2:s6');
@@ -263,6 +279,7 @@ const rows = [
 
 console.log('QUESTION SHORTENER PIN');
 console.log(`  ${questions} choice questions, ${optionSetsShortened} option sets shortened, ${promptsShortened} prompts shortened`);
+if (nativeSkipped.size) console.log(`  skipped ${nativeSkipped.size} native lesson(s), whose questions native-lesson-pin holds: ${[...nativeSkipped].join(', ')}`);
 for (const [label, n, limit] of rows) console.log(`  ${label.padEnd(52)} ${String(n).padStart(4)}   (limit ${limit})`);
 
 const failing = rows.filter(([, n, limit]) => n > limit);

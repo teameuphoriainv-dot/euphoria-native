@@ -46,6 +46,7 @@ import { loadCourseLessons, withCappedPractice, withMobileDecks } from '../src/l
 import { nativeLessonKeys } from '../src/lib/native-lessons/index.ts';
 import { expandSteps, expandedStepIdentities } from '../src/lib/lesson-steps.ts';
 import { hasMasteryChallenge } from '../src/lib/mastery-challenge-model.ts';
+import { shortLessonsDroppingChallenge } from './native-skip.mjs';
 import {
   isResumableScreen,
   lessonShapeSignature,
@@ -243,10 +244,14 @@ assert.equal(lessons, 300, 'the corpus changed size; re-read this file before re
  * rather than this line needs bumping.
  */
 assert.equal(expanded, 0, 'expandSteps is no longer the identity; re-read what the pointer numbers');
+// 295 for the synced corpus; a registered short native lesson drops its mastery test on purpose
+// (native-skip.mjs), and each one is expected and named. Anything else moving it is still a change to read.
+const droppedChallenge = await shortLessonsDroppingChallenge();
 assert.equal(
-  withChallenge, 295,
+  withChallenge, 295 - droppedChallenge.length,
   'the mastery challenge coverage changed; Back past the celebration is only safe while onFail exits',
 );
+if (droppedChallenge.length) console.log(`[lesson-resume-corpus-regression] ${String(droppedChallenge.length)} short native lesson(s) without a mastery test: ${droppedChallenge.join(', ')}`);
 assert.ok(shortest >= 1, 'a lesson with no screens cannot be resumed');
 /*
  * Proof that this file is reading the NATIVE shape. Zero decks would mean the import was pointed

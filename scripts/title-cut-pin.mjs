@@ -27,6 +27,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { isNativeLesson } from './native-skip.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const imported = (path) => import(pathToFileURL(join(ROOT, path)).href);
@@ -90,6 +91,8 @@ function titlesOf(deck) {
 }
 
 let decks = 0;
+/** Native lessons cut no titles; native-lesson-pin holds their budgets. */
+const nativeSkipped = [];
 let checked = 0;
 const dangling = [];
 const overlong = [];
@@ -104,6 +107,7 @@ for (const course of wrapped.COURSES) {
     continue; // an unsynced course is the availability layer's business
   }
   lessons.forEach((lesson, li) => {
+    if (isNativeLesson(course.id, lesson.num)) { nativeSkipped.push(`${course.id}:${String(lesson.num)}`); return; }
     (lesson.steps ?? []).forEach((step, si) => {
       if (step?.type !== 'mobileDeck') return;
       decks += 1;
@@ -180,4 +184,4 @@ if (dangling.length || overlong.length || damaged.length) {
   process.exit(1);
 }
 
-console.log(`[title-cut-pin] ok: ${checked} titles across ${decks} decks, 0 dangling, 0 over ${TITLE_GRACE}x budget`);
+console.log(`[title-cut-pin] ok: ${checked} titles across ${decks} decks, 0 dangling, 0 over ${TITLE_GRACE}x budget${nativeSkipped.length ? `; skipped native lessons (native-lesson-pin holds their titles): ${nativeSkipped.join(', ')}` : ''}`);

@@ -22,6 +22,7 @@
  * It was watched failing with PLACEMENTS empty (every position reported, exit 1) before the table
  * was filled.
  */
+import { isNativeKey, nativeNote } from './native-skip.mjs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -89,11 +90,16 @@ for (const k of placedKeys) {
   if (EXPECTED[k] && PLACEMENTS[k].kind !== EXPECTED[k].kind) fail(`${k} PLACEMENTS kind ${PLACEMENTS[k].kind}, expected ${EXPECTED[k].kind}`);
 }
 
+const { overrideFor } = await import(pathToFileURL(join(ROOT, 'src/lib/mobile-lesson/overrides.ts')).href);
+// Placements inside a native lesson neither render nor count (native-skip.mjs says why).
+const isNative = isNativeKey;
+
 const specOf = (card) => (card?.kind === 'interactive' ? card.spec : null);
 const slotOf = (card) => (card.kind === 'interactive' ? 'interactive' : card.kind);
 
 // 2-5. Each position.
 for (const [key, want] of Object.entries(EXPECTED)) {
+  if (isNative(key)) continue;
   const [course, num, idx] = key.split(':');
   const lesson = (await W.loadCourseLessons(course)).find((l) => l.num === Number(num));
   const deck = lesson?.steps?.[Number(idx)];
@@ -113,6 +119,9 @@ for (const [key, want] of Object.entries(EXPECTED)) {
     }
   }
   if (interactives.length !== 1) fail(`${key} has ${interactives.length} interactive cards; a deck holds one`);
+  // An app-only deck override (overrides.ts, 2026-10-15) is hand-written and carries the part itself;
+  // applyPlacement leaves it alone, so the derived-deck position checks below do not apply to it.
+  if (overrideFor(deck.sourceId)) continue;
 
   const rawStep = (await RAW.loadCourseLessons(course)).find((l) => l.num === Number(num))?.steps?.[Number(idx)];
   const derived = rawStep ? deriveDeck(rawStep, stepId(course, Number(num), Number(idx), rawStep)) : null;
@@ -168,7 +177,7 @@ for (const course of RAW.COURSES) {
   }
 }
 for (const kind of Object.keys(counts)) {
-  const want = Object.values(EXPECTED).filter((e) => e.kind === kind).length;
+  const want = Object.entries(EXPECTED).filter(([k, e]) => e.kind === kind && !isNative(k)).length;
   if (counts[kind] !== want) fail(`corpus renders ${counts[kind]} ${kind} card(s), the table places ${want}`);
 }
 
@@ -212,4 +221,5 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`new-parts-placement-pin: OK. ${expectedKeys.length} placements render in the wrapped loader (${Object.entries(counts).map(([k, n]) => `${k} ${n}`).join(', ')}), each in its slot with its neighbours untouched.`);
+const skipped = expectedKeys.filter(isNative);
+console.log(`new-parts-placement-pin: OK. ${expectedKeys.length - skipped.length} placements render in the wrapped loader (${Object.entries(counts).map(([k, n]) => `${k} ${n}`).join(', ')}), each in its slot with its neighbours untouched.${nativeNote(skipped)}`);

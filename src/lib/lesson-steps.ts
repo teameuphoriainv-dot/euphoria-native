@@ -23,6 +23,7 @@ import type { TrueFalseSpec } from '@/lib/true-false-model';
 import type { VocabTerm } from '@/lib/vocab-conversation';
 import type { TeachingSlideSpec } from '@/lib/teaching-slide';
 import type { MobileDeck } from '@/lib/mobile-lesson/types';
+import type { QuestionScene } from '@/lib/mobile-lesson/parts/question-scene';
 import type { ProgressiveCalcSpec } from '@/components/progressive-calc';
 import { stableOptions } from './stable-options';
 
@@ -92,6 +93,8 @@ export type Normalized =
        * set it (NativeChoiceStep in native-lessons/types.ts); synced lessons keep the web flow.
        */
       explainWhenRight?: boolean;
+      /** A story still above the question (native lessons only; QuestionScene). */
+      scene?: QuestionScene;
     }
   | { kind: 'reveal'; spec: RevealSpec }
   | { kind: 'match'; spec: MatchSpec }
@@ -99,7 +102,7 @@ export type Normalized =
   | { kind: 'order'; spec: OrderSpec }
   | { kind: 'line'; spec: NumberLineSpec }
   | { kind: 'multi'; spec: MultiSpec }
-  | { kind: 'trueFalse'; spec: TrueFalseSpec }
+  | { kind: 'trueFalse'; spec: TrueFalseSpec; scene?: QuestionScene }
   | { kind: 'build'; spec: TileSpec }
   | { kind: 'calc'; spec: CalcSpec }
   | { kind: 'tree'; spec: DecisionTreeSpec }
@@ -261,6 +264,21 @@ export function chartLabel(v?: AnimatedVisual): string {
 const withWhyWhenRight = (c: Extract<Normalized, { kind: 'choice' }>, on: unknown): Extract<Normalized, { kind: 'choice' }> =>
   (on === true ? { ...c, explainWhenRight: true } : c);
 
+/**
+ * A native lesson's question scene (QuestionScene), passed through only when the step authors one, so
+ * synced steps normalize exactly as before. Shape-checked, not trusted: a malformed scene is dropped
+ * and the question renders without a picture rather than throwing mid-lesson.
+ */
+const sceneOf = (raw: unknown): QuestionScene | undefined => {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const v = raw as Partial<QuestionScene>;
+  return typeof v.artKey === 'string' && typeof v.frame === 'string' && typeof v.a11y === 'string' ? (v as QuestionScene) : undefined;
+};
+const withScene = <T extends Normalized>(n: T, raw: unknown): T => {
+  const scene = sceneOf(raw);
+  return scene ? { ...n, scene } : n;
+};
+
 /** de-duplicate a tray while preserving author order — repeated distractors would be unplaceable */
 const uniq = (xs: string[]): string[] => Array.from(new Set(xs));
 
@@ -380,9 +398,9 @@ export function normalizeStep(step: LessonStep): Normalized {
   switch (s.type as string) {
     // ─── single-choice family → the quiz UI lesson.tsx already has ─────────────
     case 'quiz':
-      return withWhyWhenRight(choice(s.question, s.options, s.correct, s.explanation, s.explanation), s.explainWhenRight);
+      return withScene(withWhyWhenRight(choice(s.question, s.options, s.correct, s.explanation, s.explanation), s.explainWhenRight), s.scene);
     case 'microCheck':
-      return withWhyWhenRight(choice(s.question, s.options, s.correct, s.explanationCorrect, s.explanationWrong, undefined, 'microCheck'), s.explainWhenRight);
+      return withScene(withWhyWhenRight(choice(s.question, s.options, s.correct, s.explanationCorrect, s.explanationWrong, undefined, 'microCheck'), s.explainWhenRight), s.scene);
     case 'fillBlank':
       return choice(s.sentence, s.options, s.correct, 'That fits.', 'Not the one.', undefined, 'fillBlank', 'confirm');
     case 'visualInteractive':
@@ -406,7 +424,7 @@ export function normalizeStep(step: LessonStep): Normalized {
 
     // ─── interactive components we already ship ───────────────────────────────
     case 'trueFalse':
-      return {
+      return withScene({
         kind: 'trueFalse',
         spec: {
           statements: (s.statements ?? []).map((statement: { s: string; a: boolean; explanation?: string }) => ({
@@ -415,7 +433,7 @@ export function normalizeStep(step: LessonStep): Normalized {
             ...(statement.explanation ? { explanation: statement.explanation } : {}),
           })),
         },
-      };
+      } as Extract<Normalized, { kind: 'trueFalse' }>, s.scene);
     case 'match':
       return { kind: 'match', spec: { title: s.title, pairs: (s.pairs ?? []).map(([left, right]: [string, string]) => ({ left, right })) } };
     case 'matchingPairs':

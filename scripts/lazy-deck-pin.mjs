@@ -53,6 +53,7 @@ const native = await imported('src/lib/curriculum/index.ts');
 const { deriveDeck, isHeavyStep } = await imported('src/lib/mobile-lesson/derive.ts');
 const { stepId } = await imported('src/lib/mobile-lesson/stepId.ts');
 const { applyPlacement } = await imported('src/lib/mobile-lesson/parts/placements.ts');
+const { fixedStep } = await imported('src/lib/mobile-lesson/question-fixes.ts');
 /*
  * NATIVE LESSONS (src/lib/native-lessons, owner 2026-10-12): while a rewrite's fingerprint is
  * active, the wrapped getter hands back its hand-written steps instead of deriving, so for those
@@ -127,7 +128,11 @@ if (typeof shorten === 'function') {
       // The eager path includes applyPlacement over the RAW steps, as index.ts does, or the 9
       // lessons carrying a dial, lever or scene would differ for a reason that is not laziness.
       // Capped like the loader caps it (withCappedPractice, 2026-10-01): practice runs five screens on the phone.
+      // App-only question fixes (question-fixes.ts, 2026-10-15) are applied first, as index.ts does, and
+      // skip the shortener: a fixed question is written for the phone.
       const eager = native.withCappedPractice(rawLesson.steps.map((step, index) => {
+        const fixed = fixedStep(course.id, rawLesson.num, index, step);
+        if (fixed) return fixed;
         if (!isHeavyStep(step)) return shorten(step);
         const id = stepId(course.id, rawLesson.num, index, step);
         const deck = deriveDeck(step, id);

@@ -29,6 +29,7 @@
 //      Fails until the integrator adds the placements; `--builder-only` skips only this block.
 // ============================================================================
 import { readFileSync } from 'node:fs';
+import { isNativeKey, nativeNote } from './native-skip.mjs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -188,6 +189,7 @@ check(/styles\.barMiss\][^>]*entering=\{reduced \? undefined : FadeInDown/.test(
 if (!BUILDER_ONLY) {
   const { getMobileLesson } = await imported('src/lib/curriculum/index.ts');
   for (const { key } of P.PLACE_PLACEMENTS) {
+    if (isNativeKey(key)) continue;
     const [course, num, index] = key.split(':');
     const lesson = await getMobileLesson(course, Number(num));
     const step = lesson?.steps?.[Number(index)];
@@ -201,4 +203,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`clickthrough-place-pin: OK. ${Object.keys(nulls).length} null cases; ${report.join('; ')}${BUILDER_ONLY ? ' (wrapped-loader check skipped)' : '; all render in the wrapped loader'}.`);
+console.log(`clickthrough-place-pin: OK. ${Object.keys(nulls).length} null cases; ${report.join('; ')}${BUILDER_ONLY ? ' (wrapped-loader check skipped)' : '; all render in the wrapped loader'}.${nativeNote(P.PLACE_PLACEMENTS.map((p) => p.key).filter(isNativeKey))}`);

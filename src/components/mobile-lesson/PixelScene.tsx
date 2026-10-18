@@ -48,6 +48,7 @@ import { useMemo, useState } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useStoryArt } from '@/components/mobile-lesson/parts/story-stage';
+import { StoryVignette } from '@/components/mobile-lesson/parts/story-vignette';
 import { PixelSceneView } from '@/components/pixel-scene-view';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { PixelSpriteView } from '@/lib/pixel/PixelSprite';
@@ -73,7 +74,13 @@ import type { SceneSpec } from '@/lib/mobile-lesson/types';
  */
 const STILL_W = 80;
 const STILL_H = 60;
-const STILL_SCALE = 3;
+/*
+ * 4, up from 3 (2026-10-15): with the frame gone (StoryVignette feathers the edges into the lesson
+ * background) a 240pt still read as a small picture floating mid-card, the "square floating" the owner
+ * named. 4x is the story card's own scale, so a term's still matches the story it came from. A
+ * narrower container still drops it to the largest whole scale that fits.
+ */
+const STILL_SCALE = 4;
 
 /**
  * 160pt: ten points per art pixel. Measured against the target layout rather than picked, because
@@ -133,7 +140,9 @@ export function PixelScene({
     const box = { width: STILL_W * scale, height: STILL_H * scale };
     const label = still ? [still.label, scene.explain].filter(Boolean).join('. ') : undefined;
     const picture = still ? (
-      <PixelSceneView art={still} scale={scale} decorative={!!onPress} />
+      <StoryVignette width={box.width} height={box.height} scale={scale}>
+        <PixelSceneView art={still} scale={scale} decorative={!!onPress} />
+      </StoryVignette>
     ) : null;
     return (
       <View

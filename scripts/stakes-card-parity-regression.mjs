@@ -27,6 +27,8 @@ import { DECK_MAX_CARDS } from '../src/lib/mobile-lesson/types.ts';
  * deck the app shows if the rewrite goes stale), so the census still covers every synced lesson.
  */
 import { nativeLessonKeys } from '../src/lib/native-lessons/index.ts';
+import { overrideFor } from '../src/lib/mobile-lesson/overrides.ts';
+import { stepId } from '../src/lib/mobile-lesson/stepId.ts';
 
 const NATIVE_KEYS = new Set(nativeLessonKeys());
 
@@ -50,6 +52,8 @@ let authoredWithVisual = 0;
 let reached = 0;
 let folded = 0;
 let decksWithStakesChart = 0;
+/** Folded visuals whose deck an app-only override rewrote by hand (fixes/<prefix><num>.ts, 2026-10-15). */
+let overridden = 0;
 const problems = [];
 
 for (const course of COURSES) {
@@ -79,11 +83,18 @@ for (const course of COURSES) {
     folded += 1;
   }
 
-  const derivedOnly = withMobileDecks(await loadCourseLessons(course.id), course.id);
+  const foldedLessons = await loadCourseLessons(course.id);
+  const derivedOnly = withMobileDecks(foldedLessons, course.id);
   for (const shown of await loadNative(course.id)) {
     const lesson = NATIVE_KEYS.has(`${course.id}:${String(shown.num)}`) ? derivedOnly.find((l) => l.num === shown.num) : shown;
     const visual = rawVisuals.get(lesson.num);
     if (!visual) continue;
+    // A deck an app-only override rewrote is the reviewed deck as a person wrote it: whether it keeps
+    // the stakes chart is that review's call (the build-up audit found several of these charts
+    // unsourced or contradicting a later lesson). Counted, so the total still adds up.
+    const foldedSteps = foldedLessons.find((l) => l.num === lesson.num)?.steps ?? [];
+    const slideAt = foldedSteps.findIndex((s) => s.type === 'teachingSlide' && s.stakesVisual);
+    if (slideAt >= 0 && overrideFor(stepId(course.id, lesson.num, slideAt, foldedSteps[slideAt]))) { overridden += 1; continue; }
     const deck = lesson.steps.find((s) => s.type === 'mobileDeck' && s.sourceType === 'teachingSlide' && s.cards.some((c) => c.kind === 'chart' && c.visual === visual));
     if (!deck) { problems.push(`${course.id} lesson ${lesson.num}: no deck shows the stakes visual`); continue; }
     decksWithStakesChart += 1;
@@ -100,6 +111,6 @@ for (const course of COURSES) {
 assert.equal(authored, 300, `expected 300 authored stakes cards, found ${String(authored)}; the corpus changed`);
 assert.equal(reached, 0, 'stakesCard is retired and must not reach the loader output');
 assert.equal(folded, authoredWithVisual, `${String(authoredWithVisual)} authored visuals, ${String(folded)} folded`);
-assert.equal(decksWithStakesChart, authoredWithVisual, `${String(authoredWithVisual)} folded visuals, ${String(decksWithStakesChart)} shown as a chart card`);
+assert.equal(decksWithStakesChart + overridden, authoredWithVisual, `${String(authoredWithVisual)} folded visuals, ${String(decksWithStakesChart)} shown as a chart card and ${String(overridden)} in hand-written override decks`);
 assert.deepEqual(problems, [], `stakes fold broke its contract:\n  ${problems.join('\n  ')}`);
-console.log(`stakes-card-parity-regression: OK. ${String(authored)} authored stakes cards retired, ${String(folded)} visuals folded onto the next teaching slide and shown as a chart card on the phone.`);
+console.log(`stakes-card-parity-regression: OK. ${String(authored)} authored stakes cards retired, ${String(folded)} visuals folded onto the next teaching slide; ${String(decksWithStakesChart)} shown as a chart card on the phone, ${String(overridden)} in hand-written override decks.`);

@@ -76,8 +76,44 @@ const interactives = (lesson) => lesson.steps.filter((s) => s.type === 'mobileDe
  * so a new number cannot reach a learner without someone deciding it is real (with a source) or a
  * labelled example (CONSTITUTION 3.1). Computed figures are recomputed here, not copied.
  */
-/* The data module of each native lesson, for the constants its figures are derived from. */
-const MODULE_OF = { 'investing-fundamentals:1': 'src/lib/native-lessons/if1.ts' };
+/*
+ * The data module of each native lesson, for the constants its figures are derived from. By convention
+ * `src/lib/native-lessons/<prefix><num>.ts`, the prefix the lesson art already uses (scenes/<prefix><N>.ts),
+ * so many lessons can be added in parallel without each one editing this pin.
+ */
+const COURSE_PREFIX = {
+  'investing-fundamentals': 'if', 'personal-finance': 'pf', 'global-economics': 'ge', 'corporate-finance': 'cf',
+  'business-strategy': 'bs', 'financial-analytics': 'fa', 'behavioral-finance': 'bf', 'applied-accounting': 'aa',
+  'quantitative-analysis': 'qa', 'risk-management': 'rm', 'alternative-investments': 'ai', 'wealth-management': 'wm',
+};
+const moduleOf = (key) => {
+  const [course, num] = key.split(':');
+  return COURSE_PREFIX[course] ? `src/lib/native-lessons/${COURSE_PREFIX[course]}${num}.ts` : null;
+};
+
+/*
+ * A lesson with no hand-written entry below declares its figures in its own module (`figures`,
+ * NativeFigures): real ones with a source URL, made-up ones that only appear on example-tagged screens.
+ * A ledger's computed figures are recomputed here, never copied from the module.
+ */
+function declaredFigures(lesson, mod) {
+  const decl = mod.figures;
+  if (!decl || !Array.isArray(decl.real) || !Array.isArray(decl.examples)) {
+    throw new Error(`${lesson.key} exports no \`figures\` (NativeFigures): every native lesson must declare the numbers it shows`);
+  }
+  const bad = decl.real.filter((r) => !/^https:\/\//.test(String(r.source ?? '')));
+  if (bad.length) throw new Error(`${lesson.key}: real figure(s) ${bad.map((r) => r.figure).join(', ')} have no https source`);
+  const real = new Set(decl.real.map((r) => r.figure));
+  const allowed = new Set([...real, ...decl.examples]);
+  for (const spec of interactives(lesson).filter((s) => s.kind === 'ledger')) {
+    const m = ledgerMath(spec);
+    for (let n = 0; n <= spec.workedYears + 1; n += 1) allowed.add(money(m.total(n)));
+    for (let n = 1; n <= spec.workedYears + 1; n += 1) allowed.add(money(m.gain(n)));
+    allowed.add(money(m.total(spec.jump.year)));
+    allowed.add(`$${String(m.simple(spec.jump.year))}`);
+  }
+  return { real, allowed };
+}
 
 const FIGURES = {
   'investing-fundamentals:1': (lesson, mod) => {
@@ -121,14 +157,25 @@ function checkLessonData(lesson, ctx) {
   const steps = lesson.steps;
   const types = steps.map((s) => s.type);
 
-  // ── Shape
+  // ── Shape. A story lesson (the default) has Learn, Vocab and Practice. A SHORT lesson (types.ts
+  // `shape`, owner 2026-10-17) has no vocab, a Learn part of at most 4 screens, a quiz of at most 4,
+  // and 2 or 3 challenge questions: they feed later warmups, and 4 would add a mastery test.
+  const short = lesson.shape === 'short';
   const vocabSteps = steps.filter((s) => s.type === 'keyTermsCards');
-  if (vocabSteps.length !== 1) at('shape', `needs exactly 1 keyTermsCards for the three parts, has ${String(vocabSteps.length)}`);
-  if (vocabSteps[0] && vocabSteps[0].terms.length < 3) at('shape', 'the vocab step needs 3 or more terms');
+  const nChallenge = lesson.challenge?.length ?? 0;
+  if (short) {
+    if (vocabSteps.length) at('shape', 'a short lesson teaches no vocab (owner, 2026-10-17)');
+    if (nChallenge < 2 || nChallenge > 3) at('shape', `a short lesson carries 2 or 3 challenge questions, has ${String(nChallenge)}`);
+  } else {
+    if (vocabSteps.length !== 1) at('shape', `needs exactly 1 keyTermsCards for the three parts, has ${String(vocabSteps.length)}`);
+    if (vocabSteps[0] && vocabSteps[0].terms.length < 3) at('shape', 'the vocab step needs 3 or more terms');
+    if (!hasMasteryChallenge(lesson.challenge)) at('shape', `the challenge needs 4 or more questions, has ${String(nChallenge)}`);
+  }
   const challenged = hasMasteryChallenge(lesson.challenge);
-  if (!challenged) at('shape', `the challenge needs 4 or more questions, has ${String(lesson.challenge?.length ?? 0)}`);
   const segs = segmentsOf(types, challenged);
-  if (segs.map((s) => s.kind).join(',') !== 'learn,vocab,practice') at('shape', `parts are ${segs.map((s) => s.kind).join(',')}, want learn,vocab,practice`);
+  const wantParts = short ? 'learn,practice' : 'learn,vocab,practice';
+  if (segs.map((s) => s.kind).join(',') !== wantParts) at('shape', `parts are ${segs.map((s) => s.kind).join(',')}, want ${wantParts}`);
+  if (short) for (const sg of segs) if (sg.last - sg.first + 1 > 4) at('shape', `the ${sg.kind} part runs ${String(sg.last - sg.first + 1)} screens, over 4 for a short lesson`);
   const practice = segs.find((s) => s.kind === 'practice');
   if (practice && expandSteps(steps.slice(practice.first - 1)).length > ctx.cap) at('shape', `practice runs over ${String(ctx.cap)} screens`);
   if (expandSteps(steps).length !== steps.length) at('shape', 'a step expands into several screens; progress, resume and DONE count steps');
@@ -325,9 +372,11 @@ const EXTRA = {
 async function contextFor(lesson) {
   const [course, num] = lesson.key.split(':');
   const raw = (await R.loadCourseLessons(course)).find((l) => l.num === Number(num));
-  if (!FIGURES[lesson.key] || !MODULE_OF[lesson.key]) throw new Error(`${lesson.key} has no figure allowlist in native-lesson-pin.mjs; every native lesson must declare its figures`);
-  const mod = await imported(MODULE_OF[lesson.key]);
-  return { rawXp: raw?.xp, cap: W.PRACTICE_SCREEN_CAP, figures: FIGURES[lesson.key](lesson, mod), extra: EXTRA[lesson.key]?.(mod) ?? [] };
+  const rel = moduleOf(lesson.key);
+  if (!rel || !existsSync(join(ROOT, rel))) throw new Error(`${lesson.key}: its data module is not at ${String(rel)} (native-lessons/<prefix><num>.ts)`);
+  const mod = await imported(rel);
+  const figures = FIGURES[lesson.key] ? FIGURES[lesson.key](lesson, mod) : declaredFigures(lesson, mod);
+  return { rawXp: raw?.xp, cap: W.PRACTICE_SCREEN_CAP, figures, extra: EXTRA[lesson.key]?.(mod) ?? [] };
 }
 
 /* The card modules, the story art, and the dispatch lines the lesson cannot render without. */
@@ -339,7 +388,8 @@ async function checkRendering(lesson) {
   const stories = existsSync(join(ROOT, artPath)) ? await imported(artPath) : null;
   if (!stories) P.push(`${artPath} is missing: the story art for ${lesson.key} cannot load`);
   const arts = new Map();
-  const artKeys = new Set([...interactives(lesson).map((s) => s.artKey), ...decks.flatMap((d) => d.cards.map((c) => c.scene?.story?.artKey))].filter(Boolean));
+  const scenes = lesson.steps.filter((s) => s.scene && typeof s.scene === 'object').map((s, i) => ({ where: `${s.type} ${String(i)}`, scene: s.scene }));
+  const artKeys = new Set([...interactives(lesson).map((s) => s.artKey), ...decks.flatMap((d) => d.cards.map((c) => c.scene?.story?.artKey)), ...scenes.map((q) => q.scene.artKey)].filter(Boolean));
   for (const key of stories ? artKeys : []) {
     const art = await stories.loadStoryArt(key);
     if (!art) { P.push(`story art "${key}" did not load`); continue; }
@@ -351,7 +401,21 @@ async function checkRendering(lesson) {
       }
     }
     for (const c of decks.flatMap((d) => d.cards)) if (c.scene?.story?.artKey === key && !art.stills?.[c.scene.story.still]) P.push(`still "${c.scene.story.still}" is not in the ${key} art`);
+    // Question scenes (QuestionScene): a frame or a still that exists, actors that exist, and never
+    // pixel Atlas, because the floating Atlas is on every question screen (one mascot, CONSTITUTION 5.6).
+    for (const { where, scene } of scenes.filter((q) => q.scene.artKey === key)) {
+      const isFrame = !!art.frames?.[scene.frame];
+      if (!isFrame && !art.stills?.[scene.frame]) P.push(`${where} scene: "${scene.frame}" is neither a frame nor a still in the ${key} art`);
+      if (!isFrame && (scene.cast?.length || scene.labels?.length)) P.push(`${where} scene: a still draws no cast or labels`);
+      for (const c of scene.cast ?? []) {
+        for (const id of [c.actor, c.ghostSprite].filter(Boolean)) if (!art.actors?.[id]) P.push(`${where} scene: actor "${id}" is not in the ${key} art`);
+        if (/atlas/i.test(c.actor)) P.push(`${where} scene: draws Atlas, but the floating Atlas is already on a question screen`);
+      }
+      if (typeof scene.a11y !== 'string' || scene.a11y.trim().length < 12) P.push(`${where} scene: no VoiceOver label`);
+      else if (scene.a11y.length > MAX.a11y) P.push(`${where} scene: a11y ${String(scene.a11y.length)} chars > ${String(MAX.a11y)}`);
+    }
   }
+  for (const { where, scene } of scenes) if (!scene.artKey || !arts.has(scene.artKey)) P.push(`${where} scene: art "${String(scene.artKey)}" did not load`);
   const parts = {};
   for (const [kind, rel, fn] of [['story', 'src/lib/mobile-lesson/parts/story.ts', 'checkStory'], ['toggle', 'src/lib/mobile-lesson/parts/toggle.ts', 'checkToggle'], ['ledger', 'src/lib/mobile-lesson/parts/ledger.ts', 'checkLedger']]) {
     if (!existsSync(join(ROOT, rel))) { P.push(`${rel} is missing: the ${kind} cards in ${lesson.key} cannot render`); continue; }
@@ -441,6 +505,9 @@ async function selftest() {
     ['a ticket label not derived from CPI_12M', /CPI/, (l) => { spec(l, 'toggle').states[1].labels[1].text = '$10.40 each'; }],
     ['a quiz whose right answer explains nothing', /explainWhenRight/, (l) => { delete step(l, 'quiz').explainWhenRight; }],
     ['a vocab ask that names its term', /ask contains the term word/, (l) => { step(l, 'keyTermsCards').terms[1].ask = 'Which word fits? Ana bought a stock.'; }],
+    ['a short lesson that teaches vocab', /teaches no vocab/, (l) => { l.shape = 'short'; }],
+    ['a short lesson with a mastery test', /2 or 3 challenge/, (l) => { l.shape = 'short'; l.steps = l.steps.filter((s) => s.type !== 'keyTermsCards'); }],
+    ['a short lesson that runs long', /over 4 for a short lesson/, (l) => { l.shape = 'short'; l.steps = l.steps.filter((s) => s.type !== 'keyTermsCards'); l.challenge = l.challenge.slice(0, 2); }],
   ];
   let quiet = 0;
   for (const [name, expect, mutate] of cases) {
@@ -452,8 +519,21 @@ async function selftest() {
   const raw = await R.loadCourseLessons('investing-fundamentals');
   if (N.nativeLessonStatusOf(key, { ...native, source: { ...native.source, fingerprint: 'deadbeef' } }, raw).state !== 'stale') { quiet += 1; console.error('  QUIET on a wrong fingerprint'); }
   if (dispatchProblems(new Set(['story']), "if (spec.kind === 'toggle')", "k === 'story'").length !== 1) { quiet += 1; console.error('  QUIET on a missing dispatch line'); }
+  // Question scenes: a missing frame, a missing actor and pixel Atlas must each be reported.
+  const sceneCases = [
+    ['a scene frame that does not exist', /neither a frame nor a still/, (q) => { q.scene.frame = 'nowhere'; }],
+    ['a scene actor that does not exist', /actor "ghost-cat"/, (q) => { q.scene.cast = [{ actor: 'ghost-cat', do: 'slide', at: { x: 20, y: 26 } }]; }],
+    ['pixel Atlas in a question scene', /draws Atlas/, (q) => { q.scene.cast = [{ actor: 'atlas', do: 'slide', at: { x: 20, y: 26 } }]; }],
+  ];
+  for (const [name, expect, mutate] of sceneCases) {
+    const copy = structuredClone(native);
+    const q = copy.steps.find((st) => st.scene && st.scene.cast);
+    mutate(q);
+    const found = await checkRendering(copy);
+    if (!found.some((p) => expect.test(p))) { quiet += 1; console.error(`  QUIET on ${name} (got: ${found.join(' | ') || 'nothing'})`); }
+  }
   if (quiet) { console.error(`native-lesson-pin --selftest: ${String(quiet)} detector(s) stayed quiet`); process.exit(1); }
-  console.log(`native-lesson-pin --selftest: OK, all ${String(cases.length + 2)} detectors fire`);
+  console.log(`native-lesson-pin --selftest: OK, all ${String(cases.length + 2 + sceneCases.length)} detectors fire`);
 }
 
 const args = new Set(process.argv.slice(2));

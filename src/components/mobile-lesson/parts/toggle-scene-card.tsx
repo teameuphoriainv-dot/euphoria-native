@@ -32,7 +32,8 @@ import { useLessonStepState } from '@/components/lesson-step-session';
 import { CLIP_MUTED, useBeat } from '@/components/mobile-lesson/clickthrough/pixel-stage';
 import { SceneCaption } from '@/components/mobile-lesson/parts/scene-card';
 import { storyScale } from '@/components/mobile-lesson/parts/story-card';
-import { StoryPlayer, StoryStage, useStoryArt, type StageChange, type StoryShot } from '@/components/mobile-lesson/parts/story-stage';
+import { useOverflowHint } from '@/components/mobile-lesson/parts/overflow-hint';
+import { STAGE_BLEED, StoryPlayer, StoryStage, useStoryArt, type StageChange, type StoryShot } from '@/components/mobile-lesson/parts/story-stage';
 import { ThemedText } from '@/components/themed-text';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
@@ -113,6 +114,7 @@ export function ToggleSceneCard({ spec, onWorked }: { spec: ToggleSpec; onWorked
     if (caption) AccessibilityInfo.announceForAccessibility(caption);
   }, [sel, setSel, setSeen, spec.states]);
 
+  const { ref: scrollRef, overflows, onLayout: onScrollLayout, onContentSizeChange } = useOverflowHint();
   const [width, setWidth] = useState(0);
   const onLayout = useCallback((e: LayoutChangeEvent) => {
     const w = e.nativeEvent.layout.width;
@@ -124,7 +126,15 @@ export function ToggleSceneCard({ spec, onWorked }: { spec: ToggleSpec; onWorked
 
   return (
     // Scrolls when it must, so the chips never slide under the deck's Back / Got it footer on an SE.
-    <ScrollView style={styles.scroll} contentContainerStyle={styles.wrap} showsVerticalScrollIndicator={false}>
+    <ScrollView
+      ref={scrollRef}
+      style={styles.scroll}
+      contentContainerStyle={styles.wrap}
+      showsVerticalScrollIndicator={overflows}
+      indicatorStyle="white"
+      onLayout={onScrollLayout}
+      onContentSizeChange={onContentSizeChange}
+    >
       <ThemedText style={styles.title} accessibilityRole="header">{spec.title}</ThemedText>
 
       <StoryPlayer
@@ -159,8 +169,13 @@ export function ToggleSceneCard({ spec, onWorked }: { spec: ToggleSpec; onWorked
               style={styles.chipSlot}
             >
               <View style={[styles.chip, on && styles.chipOn]}>
-                {/* 1.4x cap: three chips share a 329pt row; past that the labels wrap out of the button. */}
-                <ThemedText style={[styles.chipText, on && styles.chipTextOn]} numberOfLines={1} maxFontSizeMultiplier={1.4}>
+                {/*
+                  * Two lines, centred: three chips share a row of about 98pt each on a 375pt phone, and
+                  * one line cut "Every 6 months" to "Every 6 mo..." (2026-10-17 walkthrough, 20 chips
+                  * across IF4 to IF25). The longest chip is 15 characters, which two lines hold; the 1.4x
+                  * cap keeps large Dynamic Type from pushing a third line out of the button.
+                  */}
+                <ThemedText style={[styles.chipText, on && styles.chipTextOn]} numberOfLines={2} maxFontSizeMultiplier={1.4}>
                   {s.chip}
                 </ThemedText>
                 {unseen ? <View style={styles.dot} /> : null}
@@ -187,7 +202,7 @@ export function ToggleSceneCard({ spec, onWorked }: { spec: ToggleSpec; onWorked
  */
 const styles = StyleSheet.create({
   scroll: { flex: 1, width: '100%' },
-  wrap: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 6 },
+  wrap: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: STAGE_BLEED, paddingVertical: 6 },
   title: { ...LessonTypography.heading, color: LessonColors.text, textAlign: 'center' },
   stageBox: { alignItems: 'center', justifyContent: 'center' },
   /*
@@ -201,18 +216,21 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', gap: 8, width: '100%' },
   chipSlot: { flex: 1 },
   // 48pt, over the 44pt floor (CONSTITUTION 5.10), matching the clip controls.
+  // flexGrow: a chip that wraps to two lines makes the row taller, and its neighbours stretch to match.
   chip: {
+    flexGrow: 1,
     minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 8,
+    paddingVertical: 6,
     borderRadius: Radius.md,
     backgroundColor: LessonColors.backgroundElement,
     borderWidth: 1,
     borderColor: LessonColors.border,
   },
   chipOn: { backgroundColor: LessonColors.backgroundSelected, borderColor: LessonColors.accent, borderWidth: 2 },
-  chipText: { ...LessonTypography.smallBold, color: CLIP_MUTED },
+  chipText: { ...LessonTypography.smallBold, color: CLIP_MUTED, textAlign: 'center' },
   chipTextOn: { color: LessonColors.text },
   // Square, like a pixel: a round dot beside pixel art reads as another product (CONSTITUTION 5.5).
   dot: { position: 'absolute', top: 6, right: 6, width: 6, height: 6, backgroundColor: LessonColors.accent },

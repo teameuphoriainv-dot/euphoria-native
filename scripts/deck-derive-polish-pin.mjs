@@ -40,6 +40,7 @@ const raw = await imported('src/lib/curriculum/courseIndex.ts');
 const { COURSE_SCENE_ACCENT } = await imported('src/lib/mobile-lesson/derive.ts');
 const { applyPlacement, PLACEMENTS } = await imported('src/lib/mobile-lesson/parts/placements.ts');
 const { stepIdPosition } = await imported('src/lib/mobile-lesson/stepId.ts');
+const { overrideFor } = await imported('src/lib/mobile-lesson/overrides.ts');
 const { DECK_MAX_CARDS } = await imported('src/lib/mobile-lesson/types.ts');
 const { MOBILE_KIT_ACCENTS } = await imported('src/lib/pixel/sprites-mobile-kit.ts');
 const { sentences } = await imported('src/lib/mobile-lesson/compress.ts');
@@ -76,6 +77,7 @@ function followOnDirections(step) {
 }
 
 const failures = [];
+let overridesHeld = 0;
 let failCount = 0;
 const fail = (msg) => { failCount += 1; if (failures.length < 40) failures.push(msg); };
 let decks = 0;
@@ -176,6 +178,13 @@ for (const course of wrapped.COURSES) {
       for (const slot of ['interactive', 'chart']) {
         const placed = applyPlacement(deck, id, lessonSteps, { [position]: probe(slot) });
         assert.deepStrictEqual(deck, before, `${id} placing a part mutated the original deck`);
+        // An app-only override (overrides.ts, 2026-10-15) is a hand-written deck that carries its own
+        // part: applyPlacement must leave it exactly as written.
+        if (overrideFor(id)) {
+          if (placed !== deck) fail(`${id} a placement changed a hand-written override deck`);
+          else overridesHeld += 1;
+          continue;
+        }
         const hadSlot = deck.cards.some((c) => c.kind === slot);
         if (hadSlot || deck.cards.length < DECK_MAX_CARDS) {
           if (placed === deck) { fail(`${id} a ${slot} placement with room was ignored`); continue; }
@@ -209,7 +218,7 @@ if (bare401Decks === 0) fail('saw no deck sourced from a 401(k) passage; check 5
 const summary = `${decks} decks (${nativeDecks} native skipped); control-verb graph ideas ${graphIdeas ? 'checked on ' + graphIdeas : 'NONE SEEN'}; `
   + `scenes accented ${accented}/${scenes} (${rampsUsed.size} ramps in use, ${distinctRamps} in the table); `
   + `empty-table identity ${identity}/${decks}; null-builder kept ${nullKept}/${decks}; `
-  + `probe placed ${placedReplaced} replaced, ${placedInserted} inserted, ${placedSkipped} skipped (full); `
+  + `probe placed ${placedReplaced} replaced, ${placedInserted} inserted, ${placedSkipped} skipped (full), ${overridesHeld} override decks left as written; `
   + `401(k) decks checked ${bare401Decks}`;
 
 if (failures.length) {

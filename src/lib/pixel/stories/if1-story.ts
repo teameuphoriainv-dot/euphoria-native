@@ -249,7 +249,8 @@ const bank = scene(
 
 /* ── stills ────────────────────────────────────────────────────────────────────────────────────── */
 
-const TICKETS = { x: 38, y: 37 } as const;
+// x 36, as the lesson's count cue now places them (if1.ts): the fifth ticket ends at x 75, clear of the feather.
+const TICKETS = { x: 36, y: 37 } as const;
 const ticketRow = (k: number): IfStamp => ({
   sprite: k === 9 ? ticketGhost : ticket,
   x: TICKETS.x + (k % 5) * 8,
@@ -305,7 +306,9 @@ const stills: Record<string, SceneArt> = {
     'if1s-stand-piece',
     'Maya beside the Sunny Juice stand. Below it, the company drawn as 10 equal tiles, the first one lit in purple: hers.',
     stand,
-    [{ sprite: maya, x: 2, y: 26 }, { sprite: pieces, x: 18, y: 48 }],
+    // Where the toggle's strip now stands (OWN_STRIP, if1.ts): x 16 to 75, ground at y 55, so the tiles
+    // and Maya clear the 5px feather every story picture now fades its edges with (StoryVignette).
+    [{ sprite: maya, x: 3, y: 26 }, { sprite: pieces, x: 16, y: 45 }],
   ),
   'stand-lend': still(
     'if1s-stand-lend',

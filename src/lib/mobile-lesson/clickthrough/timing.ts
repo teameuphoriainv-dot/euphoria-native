@@ -103,12 +103,25 @@ export function beatMotionMs(beat: ClipBeat): number {
 }
 
 /**
- * How long autoplay holds a beat: its motion plus the gap, or the reading time of its caption,
- * whichever is longer. Reading time uses scene.ts's rate so a scene and a clip never disagree about
- * how fast a teen reads; without it a 120-character caption would leave after under two seconds.
+ * Reading pace for a caption after its motion lands: 230 words a minute, about 261ms a word.
+ * scripts/story-motion-pin.mjs holds every story beat to the same rate.
+ */
+export const READ_MS_PER_WORD = Math.ceil(60000 / 230);
+
+/**
+ * How long autoplay holds a beat: its motion, THEN the time to read its caption (or the gap, if the
+ * caption is shorter than that). Reading time is the longer of scene.ts's per-character rate (so a
+ * scene and a clip never disagree about how fast a teen reads) and READ_MS_PER_WORD.
+ *
+ * MOTION FIRST, READING AFTER (2026-10-15). This used to be max(motion + gap, reading), which counted
+ * reading from the beat's START, so a beat's own motion ate its reading time: IF1's third story beat
+ * (2.4s of calendar pages) left its 13-word caption 0.7s on screen once the picture settled
+ * (story-motion-pin). A learner watching a picture move is not reading the words under it.
  */
 export function beatHoldMs(beat: ClipBeat): number {
-  return Math.max(beatMotionMs(beat) + GAP_MS, READ_MS_PER_CHAR * beat.caption.length);
+  const words = beat.caption.split(/\s+/).filter(Boolean).length;
+  const reading = Math.max(READ_MS_PER_CHAR * beat.caption.length, READ_MS_PER_WORD * words);
+  return beatMotionMs(beat) + Math.max(GAP_MS, reading);
 }
 
 /** The Atlas reaction for beat `k` of `total`: the author's, or point, and celebrate on the last. */

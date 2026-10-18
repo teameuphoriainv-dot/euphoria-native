@@ -38,6 +38,7 @@ const STORIES = await imported('src/lib/pixel/stories/index.ts');
 const { storyRestAt, copyAt } = await imported('src/lib/mobile-lesson/parts/story.ts');
 const { toggleRestAt } = await imported('src/lib/mobile-lesson/parts/toggle.ts');
 const N = await imported('src/lib/native-lessons/index.ts');
+const { fitSceneScale } = await imported('src/lib/mobile-lesson/parts/question-scene.ts');
 
 const W = 80;
 const H = 60;
@@ -158,7 +159,7 @@ const PARTS = 'src/components/mobile-lesson/parts/';
 const stripComments = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
 const CARDS = {
   'story-card.tsx': [[/useClipTimeline\(/, 'never runs the clip clock (useClipTimeline), so autoplay, VoiceOver pause and focus rules are lost'], [/<ClipControls\b/, 'has no ClipControls (the 48pt Back / Play / Next)']],
-  'toggle-scene-card.tsx': [[/const animate = change\.animate && !reduced\b/, 'no longer gates its motion on Reduce Motion (const animate = change.animate && !reduced)'], [/minHeight: (4[89]|[5-9]\d)\b/, 'has no 48pt chip']],
+  'toggle-scene-card.tsx': [[/const animate = change\.animate && !reduced\b/, 'no longer gates its motion on Reduce Motion (const animate = change.animate && !reduced)'], [/minHeight: (4[89]|[5-9]\d)\b/, 'has no 48pt chip'], [/styles\.chipText[^>]*numberOfLines=\{2\}/, 'sets chip labels on one line, which cut "Every 6 months" to "Every 6 mo..." (they wrap to two)']],
   'growth-ledger-card.tsx': [[/const live = play && !reduced\b/, 'no longer gates row motion on Reduce Motion (const live = play && !reduced)'], [/const jumpLive = [^;\n]*!reduced/, 'no longer gates the year 30 rescale on Reduce Motion'], [/minHeight: (4[89]|[5-9]\d)\b/, 'has no 48pt control']],
 };
 const STAGE = {
@@ -195,6 +196,47 @@ function checkPixelScene(src) {
   return P;
 }
 
+/*
+ * CHIPS (2026-10-17 walkthrough): a chip label wraps to two lines, never cut. Three chips share a row of
+ * about 98pt on a 375pt phone, about 11 characters of smallBold a line, so a three-chip label holds 18
+ * and no word over 11; two chips get about 150pt each.
+ */
+function checkChips(spec) {
+  if (spec.kind !== 'toggle') return [];
+  const P = [];
+  const three = spec.states.length >= 3;
+  const max = three ? 18 : 28;
+  for (const { chip } of spec.states) {
+    if (chip.length > max) P.push(`chip "${chip}" is ${String(chip.length)} characters; ${String(max)} fit two lines in a ${three ? 'three' : 'two'}-chip row on a 375pt phone`);
+    const word = chip.split(/\s+/).find((w) => w.length > (three ? 11 : 19));
+    if (word) P.push(`chip "${chip}": "${word}" is too long for one line of its chip, so it would break mid-word`);
+  }
+  return P;
+}
+
+/*
+ * SCENE FIT: a question's still is never hidden (owner, 2026-10-18: "rather keep pics", the words are
+ * cut instead); on a phone where the question still runs long, an unlabelled still drops to 2x and a
+ * labelled one keeps its scale. fitSceneScale on fixtures (view, content, still height, scale -> scale),
+ * and the question screen must draw its still through scene-fit.
+ */
+const FIT_CASES = [
+  [{ view: 700, content: 600, sceneH: 96, sceneScale: 3 }, true, 3, 'a question that fits keeps its still at 3x'],
+  [{ view: 700, content: 720, sceneH: 96, sceneScale: 3 }, true, 2, 'a question that runs long drops an unlabelled still to 2x'],
+  [{ view: 700, content: 720, sceneH: 96, sceneScale: 3 }, false, 3, 'a labelled still keeps 3x (pills are checked at 3x only)'],
+  [{ view: 700, content: 900, sceneH: 96, sceneScale: 3 }, true, 2, 'a still is never hidden, however long the question'],
+];
+function checkFit(fit, lessonSrc) {
+  const P = [];
+  for (const [m, canShrink, want, what] of FIT_CASES) {
+    const got = fit(m, canShrink);
+    if (got !== want) P.push(`scene fit: ${what}, got ${String(got)}`);
+  }
+  const code = stripComments(lessonSrc);
+  if (!/<QuestionSceneView scene=\{norm\.scene\} maxScale=\{sceneFit\.scale\}/.test(code)) P.push('lesson.tsx draws the question still without scene-fit, so a long question runs under Atlas and the footer');
+  return P;
+}
+
 /* ── run ──────────────────────────────────────────────────────────────────────────────────────── */
 
 async function realInputs() {
@@ -206,10 +248,10 @@ async function realInputs() {
     for (const d of lesson.steps.filter((s) => s.type === 'mobileDeck')) for (const c of d.cards) if (c.kind === 'interactive') specs.push(c.spec);
   }
   const sources = Object.fromEntries([...Object.keys(CARDS), ...Object.keys(STAGE)].map((f) => [f, read(PARTS + f)]));
-  return { arts, specs, sources, pixelScene: read(PIXEL_SCENE) };
+  return { arts, specs, sources, pixelScene: read(PIXEL_SCENE), fit: fitSceneScale, lessonSrc: read('src/app/lesson.tsx') };
 }
 
-function checkAll({ arts, specs, sources, pixelScene }) {
+function checkAll({ arts, specs, sources, pixelScene, fit, lessonSrc }) {
   const P = [];
   for (const [key, art] of arts) {
     if (!art) { P.push(`story art "${key}" does not load under node`); continue; }
@@ -218,9 +260,11 @@ function checkAll({ arts, specs, sources, pixelScene }) {
   for (const spec of specs) {
     const art = arts.get(spec.artKey);
     if (art) P.push(...checkSpecRests(spec, art));
+    P.push(...checkChips(spec));
   }
   for (const [name, src] of Object.entries(sources)) P.push(...checkSource(name, src));
   P.push(...checkPixelScene(pixelScene));
+  P.push(...checkFit(fit, lessonSrc));
   return P;
 }
 
@@ -257,10 +301,15 @@ async function selftest() {
     ['a toggle chip under 48pt', /48pt/, (x) => { x.sources['toggle-scene-card.tsx'] = x.sources['toggle-scene-card.tsx'].replace(/minHeight: (4[89]|[5-9]\d)\b/g, 'minHeight: 40'); }],
     ['PixelScene without story stills', /story art/, (x) => { x.pixelScene = x.pixelScene.replace('useStoryArt(scene.story?.artKey', 'useStoryArt(null'); }],
     ['PixelScene without its archetype fallback', /archetype path/, (x) => { x.pixelScene = x.pixelScene.replace('composeScene({ archetype, accent, overlay })', 'null'); }],
+    ['chip labels cut to one line', /one line/, (x) => { x.sources['toggle-scene-card.tsx'] = x.sources['toggle-scene-card.tsx'].replace('numberOfLines={2}', 'numberOfLines={1}'); }],
+    ['a chip too long for two lines', /fit two lines/, (x) => { x.specs.find((sp) => sp.kind === 'toggle' && sp.states.length >= 3).states[0].chip = 'Every single six months'; }],
+    ['a scene fit that never shrinks', /scene fit:/, (x) => { x.fit = (m) => m.sceneScale; }],
+    ['a scene fit that hides the still', /never hidden/, (x) => { x.fit = (m, c) => (m.content > m.view ? 0 : m.sceneScale); }],
+    ['a question still drawn without scene-fit', /without scene-fit/, (x) => { x.lessonSrc = x.lessonSrc.replace('maxScale={sceneFit.scale}', ''); }],
   ];
   let quiet = 0;
   for (const [name, expect, mutate] of cases) {
-    const copy = { arts: new Map([...real.arts].map(([k, v]) => [k, structuredClone(v)])), specs: structuredClone(real.specs), sources: { ...real.sources }, pixelScene: real.pixelScene };
+    const copy = { arts: new Map([...real.arts].map(([k, v]) => [k, structuredClone(v)])), specs: structuredClone(real.specs), sources: { ...real.sources }, pixelScene: real.pixelScene, fit: real.fit, lessonSrc: real.lessonSrc };
     mutate(copy);
     const found = checkAll(copy);
     if (!found.some((p) => expect.test(p))) { quiet += 1; console.error(`  QUIET on ${name} (got: ${found.slice(0, 3).join(' | ') || 'nothing'})`); }

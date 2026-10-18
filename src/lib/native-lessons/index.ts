@@ -27,8 +27,20 @@ import type { NativeLesson } from './types';
  * loads one, and investing-fundamentals (the course Home loads on a cold start) pays for one small
  * data module only when its lessons are first read.
  */
-const NATIVE_LESSON_LOADERS: Record<string, () => Promise<{ lesson: NativeLesson }>> = {
+// Exported (2026-10-15) so a lesson being built can be checked by the pins before it is listed here:
+// the factory's preload adds its key for one pin run (scratch tool, never the app).
+export const NATIVE_LESSON_LOADERS: Record<string, () => Promise<{ lesson: NativeLesson }>> = {
   'investing-fundamentals:1': () => import('./if1'),
+  'investing-fundamentals:4': () => import('./if4'),
+  'investing-fundamentals:5': () => import('./if5'),
+  'investing-fundamentals:6': () => import('./if6'),
+  'investing-fundamentals:8': () => import('./if8'),
+  'investing-fundamentals:10': () => import('./if10'),
+  'investing-fundamentals:13': () => import('./if13'),
+  'investing-fundamentals:16': () => import('./if16'),
+  'investing-fundamentals:19': () => import('./if19'),
+  'investing-fundamentals:22': () => import('./if22'),
+  'investing-fundamentals:25': () => import('./if25'),
 };
 
 /** Every native lesson key, for the pins that exempt or check native lessons. */

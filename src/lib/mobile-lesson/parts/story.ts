@@ -111,6 +111,24 @@ export interface StorySpec {
   beats: StoryBeat[];
 }
 
+/**
+ * How far every story picture's edges fade into the lesson background, in scene pixels
+ * (components/mobile-lesson/parts/story-vignette.tsx, owner 2026-10-15: "blend better in the screen
+ * rather than just like a square floating"). 3 read as a rectangle with soft corners on the
+ * simulator; 5 (20pt at 4x) dissolves the frame. Content drawn there fades, so nothing that carries
+ * meaning may rest inside it: scripts/story-motion-pin.mjs holds every resting actor and label at
+ * least this far from every edge.
+ */
+export const STORY_FEATHER_PX = 5;
+
+/**
+ * The same fade on a question scene (parts/question-scene.ts): 2 scene pixels, 6pt at 3x. A question
+ * scene is a 96pt strip, and 5 pixels (15pt top and bottom) faded a third of it, feet and floor
+ * included, so the strip read as washed out (owner, 2026-10-15: "the blend might be a bit much for
+ * the smaller stories"). A small picture needs only its corners softened to sit in the screen.
+ */
+export const QUESTION_FEATHER_PX = 2;
+
 /** None of the story, toggle or ledger cards draws Atlas; the lesson hides its floating one on them. */
 export const STORY_HIDES_FLOAT = true;
 

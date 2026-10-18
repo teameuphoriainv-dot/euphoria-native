@@ -38,9 +38,9 @@ import Animated, {
 import Svg, { G, Path } from 'react-native-svg';
 
 import { LabelsLayer, StripLayer, type StageChange, type StageStrip } from '@/components/mobile-lesson/parts/story-overlays';
+import { StoryVignette } from '@/components/mobile-lesson/parts/story-vignette';
 import { PixelSceneView } from '@/components/pixel-scene-view';
 import { LessonColors } from '@/constants/lesson-design';
-import { Radius } from '@/constants/theme';
 import { STAMP_STAGGER_MS } from '@/lib/mobile-lesson/clickthrough/timing';
 import { ACTOR_ENTER_MS, ACTOR_EXIT_MS, ACTOR_SLIDE_MS } from '@/lib/mobile-lesson/parts/scene';
 import {
@@ -444,14 +444,24 @@ function StoryStageInner({ art, shot, change, scale, reduced }: {
 
 export const StoryStage = memo(StoryStageInner);
 
+/** The side padding both story cards give their content, which the stage alone ignores (see StoryPlayer). */
+export const STAGE_BLEED = 16;
+
 /**
- * The framed player the story and toggle cards share: the stage on top, the words under it, one border,
- * like one screen (Brilliant's card frame, scene-card.tsx's player).
+ * The player the story and toggle cards share: the stage on top, the words under it.
  *
- * EDGE TO EDGE, NOT INSIDE StageFrame. The lesson pads the deck and the card pads itself, which leaves
- * a 402pt iPhone 17 a 334pt frame; StageFrame's own 12pt padding then left 310pt, so the stage drew at
- * 3x (240pt) on the phone the spec measured at 4x (seen on the simulator, 2026-10-13). Here the stage
- * takes the frame's full width and is centred, with the same margin above and below it as beside it.
+ * NO FRAME (owner, 2026-10-15: "blend better in the screen rather than just like a square floating").
+ * It used to be one bordered, card-coloured box around picture and words, Brilliant's card frame. Now
+ * the picture's edges feather into the lesson background (StoryVignette) and the words sit on the
+ * background under it, so the scene reads as part of the lesson's world.
+ *
+ * THE STAGE TAKES THE FULL WIDTH IT IS GIVEN and is centred, and it BLEEDS THROUGH THE CARD'S OWN SIDE
+ * PADDING (STAGE_BLEED): the feathered edges need no gutter of their own, so only the lesson's 16pt
+ * sides remain. storyScale picks the largest whole-point scale that fits, so every art pixel lands on
+ * whole points. Without the bleed a 375pt SE or mini had 311pt and drew at 3x, where the label pills
+ * (sized in points, not art pixels) grow from about 6.5 art rows to 8.7 and overlapped each other and
+ * the cast (story-motion-pin, 2026-10-16: 24 problems in IF1 alone). With it every iPhone the app runs
+ * on gets 4x (375 - 32 = 343pt for a 320pt stage), the one scale the pin plays.
  */
 export function StoryPlayer({ scale, stageH, onLayout, children, footer }: {
   /** 0 until measured. */
@@ -462,20 +472,18 @@ export function StoryPlayer({ scale, stageH, onLayout, children, footer }: {
   children: ReactNode;
   footer: ReactNode;
 }) {
-  const [width, setWidth] = useState(0);
-  const margin = scale && width ? Math.max(0, Math.floor((width - STORY_W * scale) / 2)) : 0;
   return (
     <View style={styles.player}>
-      <View
-        onLayout={(e) => {
-          setWidth(e.nativeEvent.layout.width);
-          onLayout(e);
-        }}
-        style={[styles.playerStage, { height: stageH > 0 ? stageH + margin * 2 : 0 }]}
-      >
-        {children}
+      <View onLayout={onLayout} style={[styles.playerStage, { height: stageH }]}>
+        {stageH > 0 && scale ? (
+          <StoryVignette width={STORY_W * scale} height={STORY_H * scale} scale={scale}>
+            {children}
+          </StoryVignette>
+        ) : (
+          children
+        )}
       </View>
-      <View style={[styles.playerFooter, stageH > 0 && styles.playerFooterRule]}>{footer}</View>
+      <View style={styles.playerFooter}>{footer}</View>
     </View>
   );
 }
@@ -485,15 +493,7 @@ const styles = StyleSheet.create({
   origin: { left: 0, top: 0 },
   // Opaque (spec rule 11): the lesson backdrop never paints through a picture that is still loading.
   stage: { overflow: 'hidden', backgroundColor: LessonColors.card },
-  player: {
-    width: '100%',
-    backgroundColor: LessonColors.card,
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    borderColor: LessonColors.border,
-    overflow: 'hidden',
-  },
-  playerStage: { width: '100%', alignItems: 'center', justifyContent: 'center' },
-  playerFooter: { paddingHorizontal: 14, paddingVertical: 12, gap: 8 },
-  playerFooterRule: { borderTopWidth: 1, borderTopColor: LessonColors.border },
+  player: { width: '100%', gap: 4 },
+  playerStage: { alignSelf: 'stretch', marginHorizontal: -STAGE_BLEED, alignItems: 'center', justifyContent: 'center' },
+  playerFooter: { paddingHorizontal: 4, gap: 8 },
 });

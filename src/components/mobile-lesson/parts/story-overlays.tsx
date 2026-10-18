@@ -163,8 +163,11 @@ const TONE: Record<StoryLabel['tone'], string> = {
 const LABEL_OUT_MS = 100;
 
 /**
- * One label, by id. New words for the same id crossfade in place once the picture has landed; a label
- * the new state does not have leaves at once, because it described the picture that is going.
+ * One label, by id. A label whose words or spot change LEAVES AT ONCE, like a label the new state does
+ * not have, because it described the picture that is going; its new words arrive once the picture has
+ * landed (`at`). It used to stay up until just before `at`, so props sliding into the new state passed
+ * under the old pill: IF1's coins under "$100 loan", the blender under "$100 at risk"
+ * (scripts/story-motion-pin.mjs, 2026-10-15). A label that does not change stays.
  */
 function LabelPill({ label, change, at, scale }: { label: StoryLabel | null; change: StageChange; at: number; scale: number }) {
   const [shown, setShown] = useState<StoryLabel | null>(label);
@@ -193,7 +196,7 @@ function LabelPill({ label, change, at, scale }: { label: StoryLabel | null; cha
     const same = visible.current && shown && shown.text === label.text && shown.tone === label.tone && shown.at.x === label.at.x && shown.at.y === label.at.y;
     if (same) return;
     const swapAt = visible.current ? Math.max(LABEL_OUT_MS, at) : at;
-    if (visible.current) opacity.set(withDelay(swapAt - LABEL_OUT_MS, withTiming(0, { duration: LABEL_OUT_MS, easing: Ease.exitCurve })));
+    if (visible.current) opacity.set(withTiming(0, { duration: LABEL_OUT_MS, easing: Ease.exitCurve }));
     else opacity.set(0);
     swap = setTimeout(() => {
       setShown(label);

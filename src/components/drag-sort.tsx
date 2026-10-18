@@ -170,6 +170,14 @@ export function DragSort({ spec, onComplete }: { spec: DragSortSpec; onComplete:
       <ThemedText type="label" themeColor="mutedForeground">
         ROUND {flow.index + 1} OF {rounds.length}
       </ThemedText>
+      {/*
+        The ordering rule ("from least to most wealth at 65") was never drawn, so "Which one comes first?"
+        could not be answered on its own: first by what? (2026-10-15 build-up audit, IF14 screen 7; true of
+        every dragSort.) The rule sits above the round question, on every round.
+      */}
+      {spec.prompt ? (
+        <ThemedText type="body" themeColor="mutedForeground" style={[styles.center, styles.rule]}>{spec.prompt}</ThemedText>
+      ) : null}
       <ThemedText type="title" style={[styles.center, styles.question]}>Which one comes first?</ThemedText>
 
       <Animated.View
@@ -206,6 +214,7 @@ const styles = StyleSheet.create({
   shell: { width: '100%', maxWidth: 680, alignSelf: 'center', alignItems: 'center', gap: Spacing.three, paddingBottom: Spacing.four },
   center: { textAlign: 'center' },
   question: { fontSize: 20, lineHeight: 28 },
+  rule: { lineHeight: 22 },
   progress: { width: '100%', flexDirection: 'row', gap: Spacing.two },
   progressSegment: { flex: 1, height: 6, borderRadius: Radius.pill },
   cards: { width: '100%', gap: Spacing.two },

@@ -24,6 +24,8 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { CardDeck } from '@/components/mobile-lesson/card-deck';
+import { QuestionSceneView } from '@/components/mobile-lesson/parts/question-scene';
+import { useSceneFit } from '@/components/mobile-lesson/parts/scene-fit';
 import { AmbientBackground } from '@/components/ambient-background';
 import { LessonAtlasButton, buildAtlasLessonContext } from '@/components/ask-atlas';
 import { Atlas } from '@/components/atlas';
@@ -493,6 +495,11 @@ export default function Lesson() {
   }, [idx]);
 
   const norm = useMemo(() => (idx >= 1 && idx <= total ? normalizeStep(steps[idx - 1]) : null), [idx, total, steps]);
+  // A question's story still shrinks on a short phone rather than run the answers under the footer (scene-fit.ts).
+  const sceneFit = useSceneFit(
+    `${lesson ? `${String(lesson.num)}:${lesson.title}` : ''}:${String(idx)}`,
+    !(norm && 'scene' in norm && norm.scene?.labels?.length),
+  );
   const authoredIdentity = idx > 0 && idx <= total ? stepIdentities[idx - 1] : undefined;
   const isChoice = norm?.kind === 'choice';
   const isFillBlank = isChoice && norm.sourceType === 'fillBlank';
@@ -1509,7 +1516,15 @@ export default function Lesson() {
         )}
 
         {challengeStage === 'none' && norm && (
-          <SemanticMotion key={`s${idx}`} event={semanticMotionForLessonStep(norm.kind)} exit style={styles.stepBody}>
+          /*
+           * Keyed on the LOADED LESSON as well as the step. The runner resets when the params name a
+           * new lesson (the effect above), but with `s${idx}` alone the step body stayed mounted
+           * across that change, so a card's own state crossed lessons: going from IF1's first card to
+           * IF4's (both story cards on step 0) kept IF1's caption under IF4's title (2026-10-16).
+           * Not the params: they change one render before `lesson` does, so a params key remounted
+           * the body while it still held the OLD lesson and then handed it the new one in place.
+           */
+          <SemanticMotion key={`${lesson ? `${String(lesson.num)}:${lesson.title}` : ''}:s${idx}`} event={semanticMotionForLessonStep(norm.kind)} exit style={styles.stepBody}>
             <LessonStepSessionProvider session={lessonStepSession} stepIndex={idx}>
             {norm.kind === 'prose' && (
               showRecap && norm.atlas?.recap ? (
@@ -1645,6 +1660,7 @@ export default function Lesson() {
             {norm.kind === 'multi' && <ScrollView style={styles.midScroll} contentContainerStyle={styles.midContent} showsVerticalScrollIndicator={false}><MultiSelect spec={norm.spec} onSolvedChange={captureSolved} /></ScrollView>}
             {norm.kind === 'trueFalse' && (
               <ScrollView style={styles.midScroll} contentContainerStyle={styles.midContent} showsVerticalScrollIndicator={false}>
+                {norm.scene ? <QuestionSceneView scene={norm.scene} /> : null}
                 <TrueFalseSequence
                   spec={norm.spec}
                   onSolvedChange={captureSolved}
@@ -1745,6 +1761,8 @@ export default function Lesson() {
                  * unanswered question needs for the Check footer.
                  */
                 contentContainerStyle={[styles.choiceContent, { paddingBottom: Math.max(FOOTER_CLEARANCE, checkBarH + CHECK_BAR_GAP) }]}
+                onLayout={sceneFit.onLayout}
+                onContentSizeChange={sceneFit.onContentSizeChange}
                 showsVerticalScrollIndicator={false}>
                 <View style={styles.quizMeta}>
                   {/* Only before the first Check: after Try again the hint's pick can be the option
@@ -1762,6 +1780,8 @@ export default function Lesson() {
                     </SpringPressable>
                   ) : null}
                 </View>
+                {/* A native lesson's story still (QuestionScene): the question is the next moment of the story. */}
+                {norm.scene ? <QuestionSceneView scene={norm.scene} maxScale={sceneFit.scale} onMeasure={sceneFit.onScene} /> : null}
                 {isFillBlank ? (
                   <ThemedText type="body" style={styles.fillBlankPrompt}>
                     {norm.prompt.split('___')[0]}

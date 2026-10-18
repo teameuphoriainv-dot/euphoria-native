@@ -9,6 +9,16 @@ import type { StoryArt } from './types';
 
 export const STORY_ART_LOADERS: Record<string, () => Promise<{ story: StoryArt }>> = {
   if1: () => import('./if1-story'),
+  if4: () => import('./if4-story'),
+  if5: () => import('./if5-story'),
+  if6: () => import('./if6-story'),
+  if8: () => import('./if8-story'),
+  if10: () => import('./if10-story'),
+  if13: () => import('./if13-story'),
+  if16: () => import('./if16-story'),
+  if19: () => import('./if19-story'),
+  if22: () => import('./if22-story'),
+  if25: () => import('./if25-story'),
 };
 
 const loaded = new Map<string, StoryArt>();

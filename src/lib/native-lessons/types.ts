@@ -12,6 +12,7 @@
  * Relative imports (not '@/...') so scripts/native-lesson-pin.mjs loads this under plain node.
  */
 import type { ChallengeQuestion, LessonStep } from '../curriculum/types';
+import type { QuestionScene } from '../mobile-lesson/parts/question-scene';
 import type { MobileDeck } from '../mobile-lesson/types';
 
 type QuizStep = Extract<LessonStep, { type: 'quiz' }>;
@@ -24,7 +25,13 @@ type KeyTermsStep = Extract<LessonStep, { type: 'keyTermsCards' }>;
  * opts in per step, because "instant feedback that explains" means every answer gets its one-sentence
  * reason (research.json, Brilliant). Read by normalizeStep and choiceResponse in lesson-steps.ts.
  */
-export type NativeChoiceStep = (QuizStep | MicroCheckStep) & { explainWhenRight?: boolean };
+export type NativeChoiceStep = (QuizStep | MicroCheckStep) & { explainWhenRight?: boolean; scene?: QuestionScene };
+
+/**
+ * A true/false step with a story still above its statements (QuestionScene, 2026-10-15): the practice
+ * part stays in the story's world instead of dropping to text on black. One scene for the whole set.
+ */
+export type NativeTrueFalseStep = Extract<LessonStep, { type: 'trueFalse' }> & { scene?: QuestionScene };
 
 /**
  * A vocab step whose terms may carry `ask`: the question the vocab quiz asks for that term, a short
@@ -34,7 +41,19 @@ export type NativeChoiceStep = (QuizStep | MicroCheckStep) & { explainWhenRight?
 export type NativeVocabStep = Omit<KeyTermsStep, 'terms'> & { terms: (KeyTermsStep['terms'][number] & { ask?: string })[] };
 
 /** A native step is an ordinary lesson step or a phone deck, the same two shapes the runner walks. */
-export type NativeStep = LessonStep | NativeChoiceStep | NativeVocabStep | MobileDeck;
+export type NativeStep = LessonStep | NativeChoiceStep | NativeTrueFalseStep | NativeVocabStep | MobileDeck;
+
+/**
+ * Every figure a native lesson may show, declared in its own data module (exported as `figures`), so
+ * scripts/native-lesson-pin.mjs can refuse any other number without each lesson editing the pin
+ * (CONSTITUTION 3.1). A ledger's computed totals are added by the pin itself, recomputed.
+ */
+export interface NativeFigures {
+  /** Real figures, each with the page that states it ('3.4%' from the BLS release). */
+  real: { figure: string; source: string }[];
+  /** Made-up figures, shown only where the screen is tagged as an example ('$100', '$5'). */
+  examples: string[];
+}
 
 export interface NativeLesson {
   /** `course:num`, the same key the lesson art and the loaders use ('investing-fundamentals:1'). */
@@ -54,6 +73,13 @@ export interface NativeLesson {
   /** Must equal the source lesson's xp, or the part shares and "Collect +N XP" would move. */
   xp: number;
   steps: NativeStep[];
-  /** At least 4 (hasMasteryChallenge); the first 4 are asked, all feed later warmup recall. */
+  /**
+   * 'story' (the default): Learn, Vocab and Practice, with 4+ challenge questions. 'short' (owner,
+   * 2026-10-17): a plain lesson that follows a story, rebuilt to reinforce it, "way short ... 1 part
+   * lessons with a short quiz", no vocab. One Learn part and a short quiz; its 2 or 3 challenge
+   * questions feed later warmups without a mastery test of its own (hasMasteryChallenge needs 4).
+   */
+  shape?: 'story' | 'short';
+  /** Story: at least 4 (hasMasteryChallenge); the first 4 are asked. Short: 2 or 3. All feed later warmup recall. */
   challenge: ChallengeQuestion[];
 }

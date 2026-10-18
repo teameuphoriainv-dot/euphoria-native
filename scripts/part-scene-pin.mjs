@@ -52,6 +52,8 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { isNativeKey, nativeNote } from './native-skip.mjs';
+
 const ROOT = new URL('..', import.meta.url).pathname;
 const imported = (path) => import(pathToFileURL(join(ROOT, path)).href);
 
@@ -114,11 +116,14 @@ for (const [key, script] of entries) {
     .filter((c) => c.kind !== script.slot && !(c.kind === 'interactive' && c.spec?.kind === 'scene'))
     .map((c) => JSON.stringify(c))
     .join(' ');
-  check(`${key} wrapped step is a deck`, wrapped?.type === 'mobileDeck', wrapped?.type);
+  // A native lesson replaces the whole lesson, this scene included (native-skip.mjs): its raw build is
+  // still checked above and below, the wrapped deck is not.
+  const native = isNativeKey(key);
+  if (!native) check(`${key} wrapped step is a deck`, wrapped?.type === 'mobileDeck', wrapped?.type);
   // Once placed, the scene IS the slot: an idea-slot scene replaces the idea card, so the check is
   // that the wrapped deck renders the scene, not that the card it replaced is still there.
   // (new-parts-placement-pin.mjs checks it sits in that card's position with its neighbours intact.)
-  check(`${key} wrapped deck renders the scene in its ${script.slot} slot`,
+  if (!native) check(`${key} wrapped deck renders the scene in its ${script.slot} slot`,
     (wrapped?.cards ?? []).some((c) => c.kind === 'interactive' && c.spec?.kind === 'scene'));
 
   // 4. Beat shape.
@@ -251,4 +256,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`part-scene-pin ok: ${entries.length} scenes, ${beatsTotal} beats, every caption authored, every sprite resolves, counts derived, 4 refusals each`);
+console.log(`part-scene-pin ok: ${entries.length} scenes, ${beatsTotal} beats, every caption authored, every sprite resolves, counts derived, 4 refusals each.${nativeNote(entries.map(([k]) => k).filter(isNativeKey))}`);
