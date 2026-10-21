@@ -24,10 +24,9 @@
  * WHAT LATER LESSONS TAKE FROM HERE (spec.md, "Contract"). Lesson 6 recalls "lesson 5's group of 500 big US
  * companies" and the limit "owning many companies can't stop" a drop that hits nearly all (the idea card and
  * toggle state 3); lesson 15 recalls the word diversification and "spreading money over many companies, so one
- * bad one can't sink you" (the takeaway, the word's only appearance: there is no vocab part); lesson 21 recalls
- * the 18% the whole group lost in 2022; lesson 16 recalls the limit. Rebalancing, correlation, "about 30
- * companies", Ana's $50 and the 2020 crash are no longer here: lesson 9 must teach rebalancing itself
- * (fixes/if9.ts and fixes/if21.ts still recall it from lesson 5; the lead changes them at registration), lesson
+ * bad one can't sink you" (the takeaway, the word's only appearance: there is no vocab part); lesson 16 recalls
+ * the limit. Rebalancing, correlation, "about 30 companies", Ana's $50 and the 2020 crash are no longer here:
+ * lesson 9 teaches rebalancing itself (native-lessons/if9.ts, screen 3) and lesson 21 adds when to do it, lesson
  * 6's Index card now names Sid, not Ana, lesson 16's COVID comment no longer leans on lesson 5, and no later
  * lesson uses the rest.
  *

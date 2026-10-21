@@ -34,7 +34,8 @@
  * WHAT THIS BUILDS ON (as the app teaches it now): IF1 a stock is a piece of a company and return is a gain or
  * a loss as a percent; IF2 prices swing; IF4 the cast and Moon Tees, a higher worth is cash only when you sell;
  * IF8 the same amount on a schedule and Deon's fund box; IF14 a stock is worth more when the company earns more
- * (fixes/if14.ts); IF16 the boom and drop shape; IF18 capital loss (fixes/if18.ts, IRS Topic 409).
+ * (native-lessons/if14.ts, the "Sid's answer" card); IF16 the boom and drop shape; IF18 capital loss
+ * (native-lessons/if18.ts, IRS Topic 409).
  *
  * SOURCES. Only these facts appear in the lesson, each also cited beside the string that uses it:
  *  - SEC Investor.gov, former Director of the Office of Investor Education (Lori Schock), Director's Take, "Say
@@ -98,7 +99,7 @@
  * long-run dollar figure; anchoring, overconfidence, recency, confirmation and familiarity bias, the disposition
  * effect, noise trading and momentum as words; Bitcoin, GameStop, meme stocks and real company names; the
  * Fidelity and Barber and Odean anecdotes; "What should you do?" about the learner's own money (3.3); "every bear
- * market in history has recovered"; buying the dip as a rule; stop-loss orders (IF12) and tax-loss harvesting
+ * market in history has recovered"; buying the dip as a rule; stop-loss orders (taught nowhere: IF12 has only market and limit orders) and tax-loss harvesting
  * (IF18); best and worst days and time in the market (IF23); a written plan or trade rationale (IF24, IF25); the
  * 1929 number (IF16 owns it; here "a climb back is never promised, and can take years").
  *
@@ -134,7 +135,7 @@
  * fits it; loss aversion opens "Hating to lose" and compares a drop with an equal rise (never "bigger than it is");
  * the Morningstar card says "US funds" (the Overall row, not stock funds) and what the average dollar earned (never
  * "bad timing left investors with"); screen 12 and challenge 4 ask about RETURN (Max puts in more dollars); true/false
- * 2 no longer says a loss "can't be undone" (lesson 18 taught buying back); a plan helps avoid rushed buys and scared
+ * 2 no longer says a loss "can't be undone" (a seller can buy back); a plan helps avoid rushed buys and scared
  * sales, not high prices (a schedule buys high too).
  *
  * HOW IT REACHES THE APP. src/lib/native-lessons/index.ts swaps this in at the wrapped loader
@@ -670,7 +671,7 @@ const s6: NativeChoiceStep = {
 
 /* ── Screen 7: what it cost ───────────────────────────────────────────────────────────────────── */
 // IRS Topic 409: "You have a capital loss if you sell the asset for less than your adjusted basis" (IF18 taught it,
-// fixes/if18.ts). https://www.irs.gov/taxtopics/tc409
+// native-lessons/if18.ts). https://www.irs.gov/taxtopics/tc409
 // SEC roadmap: "You can lose money if: ... For whatever reason, you have to sell your investment when the market is
 // down." https://www.investor.gov/sites/investorgov/files/2019-02/Saving-and-Investing.pdf
 // A worked example (CESE 2017; IES Rec. 2): $100 to $60 is $40, and on a base of 100 that is 40%; screen 11 fades
@@ -923,8 +924,8 @@ const s13: NativeTrueFalseStep = {
   statements: [
     { s: 'If lots of people are buying a stock, that alone makes it a good investment.', a: false, explanation: "Popular isn't a reason about the company. A rise driven by excitement is usually followed by a fall." },
     // Tests "selling stops the loss" and "I can just wait for it to climb back" after selling. Not "a loss you
-    // can't undo": lesson 18 taught buying the same investment back (the wash sale rule) or a similar fund to stay
-    // invested, and someone who buys back and rides a climb has made the money back, so "False" was defensible.
+    // can't undo": anyone who sold can buy the same investment, or a similar fund, back later, and someone who
+    // buys back and rides a climb has made the money back, so "False" was defensible.
     // This one is true even for someone who buys back: "during the climb", not the review's "still own it", which a
     // learner who sold and bought back could read as excluding them. "Selling made the loss final" is still tested
     // by screen 7 and by challenge 3's "No loss until it climbs back".

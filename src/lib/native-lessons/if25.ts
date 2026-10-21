@@ -103,7 +103,7 @@
  *  - FINRA, "Ways to Invest for Children": "The designated adult controls the account until the child
  *    reaches the age of majority". Why the lesson stays on practice money; never shown.
  *    https://www.finra.org/investors/insights/investing-children
- *  - The course itself, as the phone shows it: IF24 (src/lib/mobile-lesson/fixes/if24.ts: paper trading,
+ *  - The course itself, as the phone shows it: IF24 (src/lib/native-lessons/if24.ts: paper trading,
  *    the journal, the S&P 500 comparison, a reason before each trade, weekly check-ins); IF19 (loss
  *    aversion, FOMO, following the crowd).
  *  - Design: research.json (scratchpad if1-prev): concreteness fading (Fyfe et al.), worked example then
@@ -241,7 +241,7 @@ const friends = (sidHolds: 'journal' | 'phone' = 'journal'): StoryCue[] => [
 ];
 
 /* ── Screen 1: the story ─────────────────────────────────────────────────────────────────────── */
-// IF24 as the phone shows it (fixes/if24.ts): a 30-day practice run with pretend money and real prices, a
+// IF24 as the phone shows it (native-lessons/if24.ts): a 30-day practice run with pretend money and real prices, a
 // journal, and a mix compared with the S&P 500. The month and every result are made up: "Example story" on
 // every beat (CONSTITUTION 3.1).
 const s1: MobileDeck = {
@@ -299,7 +299,7 @@ const s1: MobileDeck = {
           },
           {
             frame: 'garage',
-            // IF24's own comparison (a mix trailing the S&P 500 for a month), recalled, not re-taught. The one
+            // IF24's day-30 comparison with the S&P 500 (its story beat 3), recalled, not re-taught. The one
             // beat with two figures, and they are that comparison. Owner decision open (spec section 10
             // item 3): if no number may sit on a real index, drop the "sp" label and keep the caption.
             caption: 'Sriyan kept his plan all month. His mix grew less than the S&P 500 did.',
@@ -510,7 +510,7 @@ const s3: MobileDeck = {
 
 /* ── Screen 4: quick check (why) ─────────────────────────────────────────────────────────────── */
 // A why question (IES Rec. 7) that needs screens 2 and 3 together. Each wrong option is a real belief:
-// certainty about next month and the benchmark as the judge of a choice (IF24 said it is not a grade).
+// certainty about next month and the benchmark as the judge of a choice (screen 3: one month's results can't grade it).
 // Three options, so it fits on the phone with its picture (2026-10-18: "hot stocks always lose" was cut).
 // Sources as screen 3.
 const s4: NativeChoiceStep = {

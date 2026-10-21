@@ -332,7 +332,7 @@ export const fixes: LessonFixes = {
 
     /*
      * Screen 9. Asked the "WORST total return" of the S&P 500 over 20 years (6%), a figure the phone
-     * never shows, and "total" read as either per year or in all (IF23 says +6.4% a year). Now it applies
+     * never shows, and "total" read as either per year or in all (the old IF23 said +6.4% a year). Now it applies
      * the drawdown definition to new numbers. Range 10 to 60 (so the slider does not open on 25: it
      * starts at the midpoint, 35). The 15% grading band stays 17.5 to 32.5, so the start value and the
      * two common slips, $50 read as 50% and $50 divided by $150 (33%), are all marked wrong.

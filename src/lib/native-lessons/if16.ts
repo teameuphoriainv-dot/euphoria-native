@@ -21,7 +21,7 @@
  * and Sriyan find every shop slow. The street goes quiet for months, then slowly comes back. Then the
  * lesson leaves the example street for real US dates (2007 to 2020), and for stock prices, which have their
  * own falls and climbs and do not move in step with the economy. It is the first lesson to define
- * "economy" on screen (IF15 used the word with a VoiceOver-only definition); it names IF2's big drops as
+ * "economy" on screen (the old IF15 used the word with a VoiceOver-only definition; the rebuilt IF15 does not use it); it names IF2's big drops as
  * bear markets with IF2's own drawdown math; it uses IF14's "buyers pay for the profit they expect later"
  * to explain why stocks can turn before the economy. New words, one per card, each shown in a picture
  * first: economy, expansion, peak, recession, trough, business cycle, bear market, bull market.
@@ -89,8 +89,8 @@
  *    qualifier the two lessons read as a contradiction (fix round, 2026-10-17).
  *  - Recalled, not re-sourced: lesson 2's drawdown and its 27 big drops (mobile-lesson/fixes/if2.ts), lesson
  *    6's "Sid's fund" copying the 500 big US companies (native-lessons/if6.ts), lesson 14's "Buyers pay a lot
- *    today for the profit they expect later" (fixes/if14.ts), lesson 15's Japan, 34 years to its 1989 high
- *    (fixes/if15.ts).
+ *    today for the profit they expect later" (native-lessons/if14.ts, screen 2's chip 3), lesson 15's Japan,
+ *    34 years to its 1989 high (native-lessons/if15.ts).
  *  - Design: CESE 2017 (schema building, about four chunks, the worked example effect); IES practice guide
  *    "Organizing Instruction and Study" (Rec. 1 spacing, Rec. 2 worked examples then problems, Rec. 4
  *    concrete then abstract, Rec. 5 quizzing, Rec. 7 deep explanatory questions); Fyfe et al. 2014 on
@@ -878,7 +878,7 @@ const s8: MobileDeck = {
       // about profits ... even as far as decades ahead."
       // https://www.federalreserve.gov/econres/notes/feds-notes/the-stock-market-real-economy-disconnect-a-closer-look-20201014.html
       body: 'Stock prices depend on what buyers expect companies to earn later, even years from now.',
-      // PORT ROUND: lesson 14's own sentence (fixes/if14.ts, the Growth stock vocab), not the spec's "Lesson 1:
+      // PORT ROUND: lesson 14's own sentence (native-lessons/if14.ts, its "Why pay more?" chip), not the spec's "Lesson 1:
       // people pay more ... when they expect it to earn more": lesson 1 never said "expect".
       scene: { archetype: 'target', accent: 'green', explain: 'Lesson 14: buyers pay a lot today for the profit they expect later.', story: { artKey: ART, still: 'look-ahead' } },
     },
@@ -890,7 +890,7 @@ const s8: MobileDeck = {
       // "Not counting dividends": the SEC's "same level" is the price level, and lesson 2's 20-year row counts
       // dividends (SOURCES above), so without it the two lessons contradict each other. The qualifier fills the
       // 90-char body, so "The past is not a promise." moves to the line read with the picture, after the
-      // lesson 15 recall. VoiceOver recalls lesson 15's Japan (fixes/if15.ts), not re-sourced.
+      // lesson 15 recall. VoiceOver recalls lesson 15's Japan (native-lessons/if15.ts), not re-sourced.
       body: 'Not counting dividends, US stocks took over 20 years to climb back to their 1929 high.',
       scene: { archetype: 'patience', accent: 'green', explain: "Lesson 15: Japan's stocks took 34 years to get back to their 1989 high. The past is not a promise.", story: { artKey: ART, still: 'long-climb' } },
     },

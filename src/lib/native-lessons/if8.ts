@@ -59,7 +59,7 @@
  *    https://www.investor.gov/additional-resources/spotlight/formerdirectorlorischock-directors-take/dont-panic-plan-it
  *  - Recalled, not re-sourced: lesson 1's return and insured bank savings (FDIC, cited in if1.ts), lesson 3's
  *    "more time to grow" (mobile-lesson/fixes/if3.ts), lesson 7's dollars divided by the price of one share
- *    (mobile-lesson/fixes/if7.ts).
+ *    (native-lessons/if7.ts, screen 2).
  *  - Arithmetic, no source needed and none claimed: with the same money each time, the average cost per
  *    share lands below the plain average of the prices whenever the prices differ (facts.json
  *    why-below-average).
@@ -69,11 +69,11 @@
  *    et al. 2014 on concreteness fading (scratchpad if1-prev/research.json).
  *
  * LEFT OUT ON PURPOSE (facts.json "avoid"): the old hook's "68%", "builds more wealth for most real people"
- * and the "3.6% vs 10%" chart; "Time-Weighted Return" and "Average Cost Basis" (IF18's tax word); the
+ * and the "3.6% vs 10%" chart; "Time-Weighted Return" and "Average Cost Basis" (a tax word no lesson needs); the
  * "$500 a month for 20 years" totals and every long-run compounding figure (IF3's job); the word
  * "volatility" (IF2 owns it); the "market just dropped 35%, what do you do?" scenario (advice-shaped, 3.3);
- * real fund names and tickers; account words (401(k), IRA, brokerage); order types and fractional shares
- * (IF12: every example price divides $20 into whole shares, so the question never comes up).
+ * real fund names and tickers; account words (401(k), IRA, brokerage); order types (IF12) and fractional shares
+ * (taught nowhere: every example price divides $20 into whole shares, so the question never comes up).
  *
  * ONE WORD PER IDEA, so a beginner never wonders whether two words are two things: "share" (recalled in beat
  * 2; vocab definitions say "pieces", lesson 6's own word, because a definition may not hold a term word and
@@ -274,7 +274,7 @@ const s1: MobileDeck = {
             // company or of a fund"): "also called" says this is a word they have met, not a new one, and the
             // sentence still names it plainly for a learner who skipped lesson 6. Shown as it is said: one
             // share rises out of the box, holding a dot of each company's colour. "Deon's fund", not "a fund":
-            // a bond fund (lesson 7) holds mostly bonds, and the art draws his fund's four company compartments.
+            // some funds hold mostly bonds (lesson 7's target-date fund shifts toward them), and the art draws his fund's four company compartments.
             caption: "Remember, Deon's fund holds pieces of many companies. One piece of a fund is also called a share.",
             a11y: 'The fund up close: a wooden box with four compartments, each full of small pieces of one company. One share rises out, holding a bit of each. Atlas hops.',
             labels: [lbl('sky', '1 share', at(34, 8), 'accent')],
@@ -419,7 +419,7 @@ const s2: MobileDeck = {
 /* ── Screen 3: quick check, the rule on a new price ──────────────────────────────────────────── */
 // Retrieval right after the toggle, on a price the board never showed, so copying a row is not possible.
 // Every wrong option is a real slip: 5 (the price read as the answer), 15 ($20 minus $5), 100 ($20 times $5).
-// Lesson 7's rule (fixes/if7.ts: dollars divided by the price of one share); investor.gov glossary as screen 2.
+// Lesson 7's rule (native-lessons/if7.ts, screen 2: dollars divided by the price of one share); investor.gov glossary as screen 2.
 // https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging
 const s3: NativeChoiceStep = {
   type: 'microCheck',
@@ -738,7 +738,7 @@ const s8: MobileDeck = {
       kind: 'idea',
       // A SET fee (the same amount on every buy, as FINRA's "commissions or other fees for each transaction"):
       // a percent fee costs the same on three $20 buys as on one $60 buy, so only a set fee makes many small
-      // buys cost more. Not "like lesson 7's load": a load is a percent of each buy, not a set fee.
+      // buys cost more. Not "like a load": a load is a percent of each buy, not a set fee (no app lesson teaches the load).
       title: 'A set fee on every buy?',
       body: 'If every buy costs the same set fee, buying every Friday pays it every Friday.',
       scene: { archetype: 'fee', accent: 'green', explain: 'So many small buys can cost more in fees than one big one. Many funds let you add small amounts.', story: { artKey: ART, still: 'fees' } },

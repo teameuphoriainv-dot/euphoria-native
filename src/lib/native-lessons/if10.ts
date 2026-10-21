@@ -521,8 +521,8 @@ const s3: NativeChoiceStep = {
 // investor.gov "Tax-Advantaged Accounts" (special tax benefits); investor.gov glossary "401(k) Plan" (not
 // taxed until withdrawn); investor.gov "Retirement Savings" (through an employer, or opened by you); IRS
 // early distributions (59 and a half, the additional 10%, exceptions); IRS IRA limits and IR-2025-111
-// (yearly limits). "Even when you sell" because IF21 recalls that a sale inside a 401(k) or IRA owes no
-// tax that year.
+// (yearly limits). "Even when you sell" because IF21 recalls it from the other side: selling at a gain
+// outside a retirement account can bring tax.
 const s4: MobileDeck = {
   type: 'mobileDeck',
   sourceType: 'native',

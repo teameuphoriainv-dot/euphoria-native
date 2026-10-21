@@ -78,7 +78,7 @@
  *    concreteness fading (scratchpad if1-prev/research.json).
  *
  * LEFT OUT ON PURPOSE (facts.json "avoid"): why a bond's price moves and selling a bond early (interest-rate
- * risk is not taught yet), mixing (IF2) and 60/40 (IF9), current rates, preferred stock, high-yield and Treasury
+ * risk is not taught yet), mixing (IF2) and stock and bond mixes (IF9), current rates, preferred stock, high-yield and Treasury
  * types, real company names, long-run dollar totals, every old IF4 number, and the old challenge Q5 ("a
  * 60-year-old should shift to bonds"), which is advice-shaped (3.3).
  *

@@ -378,7 +378,7 @@ const s1: MobileDeck = {
 
 /* ── Screen 2: profit ────────────────────────────────────────────────────────────────────────── */
 // Shown, then named, then used: the stack shrinks before the word "profit" appears, and the Term card names it with
-// the definition lesson 14's card 1 already quotes back ("Profit is the money a company keeps after paying its
+// this definition, which lesson 14 then uses without re-defining ("the money a company keeps after paying its
 // costs"), so the course has one meaning. The bridge to lesson 4 ("what Moon Tees earned") is said once, in the third
 // chip. The idea card is the company's choice; growth and value as named kinds stay for lesson 14.
 // investor.gov "Profit": "Revenue minus cost; money made on a transaction."
