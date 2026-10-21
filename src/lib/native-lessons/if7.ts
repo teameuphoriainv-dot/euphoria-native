@@ -68,7 +68,7 @@
  *    https://www.finra.org/investors/insights/active-passive-investing
  *  - Recalled, not re-sourced: lesson 2's "more bonds: smaller drops" and its time horizon, "how long you plan to
  *    keep your money invested before you need to use it", with "a longer time horizon gives your money more time
- *    to climb back after a drop" (mobile-lesson/fixes/if2.ts); lesson 6's fund, share, index fund, ETF bought any
+ *    to climb back after a drop" (native-lessons/if2.ts); lesson 6's fund, share, index fund, ETF bought any
  *    time of day, the S&P 500, the yearly fee, "a fee lowers ... the percent it grows each year" with its method
  *    ("growing 10% a year, then the fee comes out") and "the lower fee usually leaves more" (native-lessons/if6.ts).
  *  - Design: CESE 2017 (schema building, the worked example effect); IES practice guide "Organizing Instruction

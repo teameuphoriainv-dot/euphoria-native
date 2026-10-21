@@ -9,6 +9,8 @@ import type { StoryArt } from './types';
 
 export const STORY_ART_LOADERS: Record<string, () => Promise<{ story: StoryArt }>> = {
   if1: () => import('./if1-story'),
+  if2: () => import('./if2-story'),
+  if3: () => import('./if3-story'),
   if4: () => import('./if4-story'),
   if5: () => import('./if5-story'),
   if6: () => import('./if6-story'),

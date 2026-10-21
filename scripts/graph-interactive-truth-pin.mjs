@@ -91,6 +91,27 @@ function aboutScenario(text, spec) {
   return [...text.matchAll(new RegExp(MONEY, 'gi'))].some((m) => Math.abs(dollars(m[0]) - spec.start) < 0.5);
 }
 
+/**
+ * Rule 2 on one grow card: every line that describes the card's own scenario and states "$X ... N
+ * years" must match growValue at N years within 5%. One function for the corpus loop and its controls.
+ */
+function horizonCheck(where, spec, lines) {
+  let checked = 0;
+  const problems = [];
+  for (const line of lines) {
+    if (!aboutScenario(line, spec)) continue;
+    for (const p of statedPairs(line)) {
+      checked += 1;
+      const got = growValue(spec, p.years);
+      const off = Math.abs(got - p.value) / p.value;
+      if (off > 0.05) {
+        problems.push(`${where} says "${p.said}" but the lab shows $${Math.round(got).toLocaleString('en-US')} at ${p.years}y (${(off * 100).toFixed(0)}% off)`);
+      }
+    }
+  }
+  return { checked, problems };
+}
+
 /** Recover the rate label: the spec carries it after the fix; before it, match the default. */
 function rateLabelOf(spec, rawStep) {
   if (spec.rateLabel) return spec.rateLabel;
@@ -161,17 +182,9 @@ for (const course of W.COURSES) {
         }
         if (namesOneOff(spec.verdict, spec)) oneOff.push(`${where} verdict "${spec.verdict}" on a ${spec.contribution} card`);
         const lines = [spec.verdict, ...deck.cards.filter((c) => c.kind === 'takeaway').map((c) => c.body)];
-        for (const line of lines) {
-          if (!aboutScenario(line, spec)) continue;
-          for (const p of statedPairs(line)) {
-            horizonChecked += 1;
-            const got = growValue(spec, p.years);
-            const off = Math.abs(got - p.value) / p.value;
-            if (off > 0.05) {
-              horizon.push(`${where} says "${p.said}" but the lab shows $${Math.round(got).toLocaleString('en-US')} at ${p.years}y (${(off * 100).toFixed(0)}% off)`);
-            }
-          }
-        }
+        const h = horizonCheck(where, spec, lines);
+        horizonChecked += h.checked;
+        horizon.push(...h.problems);
       }
 
       if (spec.kind === 'guess') {
@@ -211,7 +224,12 @@ const controls = [
   ['counted some graph decks', graphDecks > 200],
   ['counted some grow cards', grows > 5],
   ['counted some guess cards', guesses > 20],
-  ['checked at least one stated horizon', horizonChecked > 0],
+  // Rule 2 is held on fixtures, not on a corpus count. The last derived grow cards that stated their
+  // own horizon were in Investing Fundamentals, and since 2026-10-21 every lesson there is native
+  // (native-lessons/index.ts), so the corpus can honestly check 0. These run the loop's own function:
+  // investing-fundamentals:8:4's old line is right under monthly maths and wrong under one deposit.
+  ['horizon check passes a true stated horizon', (() => { const h = horizonCheck('ctl', { start: 500, ratePercent: 10, contribution: 'monthly' }, ['$500/month for 30 years at 10% average return = ~$1,130,000']); return h.checked === 1 && h.problems.length === 0; })()],
+  ['horizon check flags a false stated horizon', horizonCheck('ctl', { start: 500, ratePercent: 10, contribution: 'once' }, ['$500/month for 30 years at 10% average return = ~$1,130,000']).problems.length === 1],
 ];
 
 let failed = false;

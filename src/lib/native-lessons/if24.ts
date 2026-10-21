@@ -50,7 +50,7 @@
  *    practice 2 (seeing more drops, and lesson 19's loss aversion, can push people to sell); never shown.
  *  - What paper trading is: the synced lesson's own definition ("Simulated investing using virtual money at real
  *    market prices"), in plain words. No SEC, FINRA or investor.gov page defines it (searched 2026-10-21).
- *  - Recalled, not re-sourced: lesson 2's odds row ("Kept for 1 year ~26% ... 20 years 0%", fixes/if2.ts); lesson
+ *  - Recalled, not re-sourced: lesson 2's squares (26 of 98 years, 5 of 89 ten-year and 0 of 79 twenty-year stretches lost money, native-lessons/if2.ts); lesson
  *    6's S&P 500 and Sid's fund; lesson 8's "nobody knows the best moment ahead" (if8.ts); lesson 9's 3-fund mix
  *    (if9.ts); lesson 19's Skyhop sale, loss aversion and "A plan made in calm times decides first" (if19.ts,
  *    Nobel 2002 and FINRA there); lesson 23's takeaway and Sid's wish to sell (if23.ts).

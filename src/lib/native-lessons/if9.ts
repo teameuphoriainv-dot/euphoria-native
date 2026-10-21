@@ -51,7 +51,7 @@
  *    investments, because when it's time to sell, you may have to take a loss."
  *    https://www.investor.gov/sites/investorgov/files/2019-02/Saving-and-Investing.pdf
  *  - Recalled, not re-sourced: lesson 2's mix, "More bonds: smaller drops" and time horizon (time to climb back
- *    after a drop; mobile-lesson/fixes/if2.ts); lesson 4's loan that works like a bond (if4.ts); lesson 5's limit
+ *    after a drop; native-lessons/if2.ts); lesson 4's loan that works like a bond (if4.ts); lesson 5's limit
  *    (if5.ts); lesson 6's fund (if6.ts); lesson 7's S&P 500 copy, 500 big US companies (if7.ts); lesson 8's
  *    Friday $20 and fear-selling (if8.ts).
  *  - Design: CESE 2017 (schema building, the worked example effect); IES practice guide "Organizing Instruction

@@ -279,7 +279,7 @@ const s2: MobileDeck = {
             chip: 'Nearly all drop',
             frame: 'bench',
             // The limit, scoped as lesson 6 recalls it: "owning many" (companies), never "spreading out", because
-            // IF2's 2008 mixes show other kinds of investment softening a drop that hit nearly every company.
+            // IF2's half-and-half mix shows bonds softening a drop that hit nearly every company (1931: 23% against 44%).
             caption: "Some drops hit nearly every company at once. Then most of his pieces drop too. Owning many can't stop that.",
             a11y: 'The row of ten cards again. Amber down arrows drop in over it, and every card turns grey: a bad year for nearly every company at once.',
             cast: [

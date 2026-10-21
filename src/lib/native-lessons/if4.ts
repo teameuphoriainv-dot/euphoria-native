@@ -49,7 +49,7 @@
  *  - NYU Stern (Damodaran), histretSP, updated 2026-01-05: the S&P 500 including dividends was negative in 26
  *    of 98 years, 1928 to 2025 (1929, 1930, 1931, 1932, 1934, 1937, 1939, 1940, 1941, 1946, 1953, 1957, 1962,
  *    1966, 1969, 1973, 1974, 1977, 1981, 1990, 2000, 2001, 2002, 2008, 2018, 2022), about 1 year in 4. It
- *    matches IF2's ~26% (mobile-lesson/fixes/if2.ts). The SEC's undated "about one out of every three years"
+ *    matches IF2's 26 of 98 years (native-lessons/if2.ts). The SEC's undated "about one out of every three years"
  *    is NOT used: the full history does not support it, and it contradicted what lesson 2 showed this learner.
  *    https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html
  *  - SEC investor.gov, "What is Risk?": "With a stock, you are purchasing a piece of ownership in a company.
@@ -408,10 +408,10 @@ const s3: MobileDeck = {
       },
     },
     {
-      // A RECALL, so an idea card, lesson 3's own pattern ("Recall: compound growth", fixes/if3.ts): a term card
-      // always prints "New word" (cards.tsx TermCard), and interest is not new. Lesson 1 named it in the Bond
-      // card's explain line (if1.ts, "is called interest") and lesson 3's Compound interest card says "Interest
-      // is extra paid for using your money". New here: set on day 1 (screen 3 shows it paid on a schedule).
+      // A RECALL, so an idea card: a term card always prints "New word" (cards.tsx TermCard), and interest is not
+      // new. Lesson 1 named it in the Bond card's explain line (if1.ts, "is called interest") and lesson 3's story
+      // beat 2 says what it is, "the extra paid for using your money" (native-lessons/if3.ts). New here: set on
+      // day 1 (screen 3 shows it paid on a schedule).
       // Interest stays in screen 8's vocab review; native-lesson-pin asks no term card for a vocab word.
       // "With most bonds": FINRA, the vast majority have terms set at issue; some (inflation-protected ones,
       // on the avoid list) adjust, so the plain "the amount is set" would be untrue.
@@ -632,10 +632,10 @@ const s6: MobileDeck = {
 
 /* ── Screen 7: three places for money (pixel Atlas presents) ─────────────────────────────────── */
 // Schema building (CESE): IF1's insured savings, this lesson's bonds and IF1's stocks join into one ordered
-// picture. It is a RECALL: lesson 2 already taught this order ("Savings move least, bonds more, stocks most",
-// fixes/if2.ts) and had the learner sort it, so the first caption says so. Arrow sizes are ORDINAL (least,
+// picture. It is a RECALL: lesson 2 already showed this order (insured savings don't drop, then bonds, a mix
+// and stocks in real years, native-lessons/if2.ts), so the first caption says so. Arrow sizes are ORDINAL (least,
 // middle, most), never amounts, and no figure is drawn. The bank has an up arrow and NO down arrow: lessons 1
-// and 2 taught that insured savings don't drop (IF1 screen 8, FDIC; IF2 "Insured savings don't drop"). This
+// and 2 taught that insured savings don't drop (IF1 screen 8, FDIC; IF2 beat 3, "Money in an insured bank doesn't drop like that"). This
 // toggle hides the floating Atlas, so pixel Atlas glides along the sky band as the one mascot on screen.
 // Beginners' Guide: cash is "the safest" with "the lowest return of the three major asset categories" (a long-run
 // average, hence "Over long periods" on every state: NYU Stern has 3-month bills at +2.09% in 2022, when 10-year
@@ -643,7 +643,7 @@ const s6: MobileDeck = {
 // have historically had the greatest risk and highest returns among the three major asset categories."
 // https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset
 // THE ONE REAL STATISTIC in the lesson, "about 1 of every 4 years": NYU Stern (Damodaran) histretSP, the S&P 500
-// including dividends negative in 26 of 98 years, 1928 to 2025, which matches IF2's ~26% and its words ("big US
+// including dividends negative in 26 of 98 years, 1928 to 2025, which is IF2's own count and its words ("big US
 // stocks"). https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html
 // The SEC's undated "about one out of every three years" (investor.gov "Stocks") was dropped: the full history
 // does not support it, and lesson 2 showed this learner 1 in 4. It is not a $ or % figure, so native-lesson-pin

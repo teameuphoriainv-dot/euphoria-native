@@ -127,7 +127,7 @@ const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
  */
 /** Each friend's money in his fund. */
 export const START = 1000;
-/** Growth a year before fees, in %: lesson 3's own Example rate, so the learner has seen it before. */
+/** Growth a year before fees, in %: lesson 2's "Avg 10% a year" for big US stocks since 1928, so the learner has seen it before. */
 export const GROWTH = 10;
 /** Sid's and Sriyan's yearly fees, in %. 0.03% is realistic for a big index fund and 1% unusual (ICI 2025, context only). */
 export const FEE_SID = 0.03;
@@ -430,8 +430,8 @@ const s2: MobileDeck = {
             chip: 'Bad year',
             frame: 'bench',
             // "Owning many companies can't stop that": lesson 5's limit, scoped as lesson 5 scoped it (native if5.ts,
-            // its toggle's last chip: "Owning many can't stop that"). Never "spreading out can't stop that": IF2's 2008
-            // figures teach that mixing in other kinds of investment did soften a drop that hit nearly every
+            // its toggle's last chip: "Owning many can't stop that"). Never "spreading out can't stop that": IF2's half
+            // and half mix (1931: 23% against 44%) shows mixing in other kinds of investment did soften a drop that hit nearly every
             // company. "Nobody pays back that loss" (the draft) made a reader stop and ask who would; the footer
             // carries "not insured".
             caption: "When nearly every company inside drops at once, each piece drops too. Owning many companies can't stop that.",

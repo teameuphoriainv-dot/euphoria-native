@@ -31,6 +31,8 @@ import type { NativeLesson } from './types';
 // the factory's preload adds its key for one pin run (scratch tool, never the app).
 export const NATIVE_LESSON_LOADERS: Record<string, () => Promise<{ lesson: NativeLesson }>> = {
   'investing-fundamentals:1': () => import('./if1'),
+  'investing-fundamentals:2': () => import('./if2'),
+  'investing-fundamentals:3': () => import('./if3'),
   'investing-fundamentals:4': () => import('./if4'),
   'investing-fundamentals:5': () => import('./if5'),
   'investing-fundamentals:6': () => import('./if6'),

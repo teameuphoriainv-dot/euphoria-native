@@ -83,11 +83,11 @@
  *    in the stock market at its peak in 1929 ... would wait over 20 years to see the stock market return to
  *    the same level." https://www.investor.gov/sites/investorgov/files/2019-02/Saving-and-Investing.pdf
  *    "The same level" is the market's PRICE level, so every use says "not counting dividends": lesson 2's
- *    "No 20-year stretch in US history ended with a loss" (fixes/if2.ts) is the raw lesson's TOTAL return
+ *    "none of the 79 stretches lost money" (native-lessons/if2.ts, 20 years, "counting cash paid to owners") is a TOTAL return
  *    figure (its slider asks the "WORST total return of the S&P 500" over 20 years), which counts lesson 4's
  *    dividends, so a 1929 buyer was behind on price after 20 years yet not on total return. Without the
  *    qualifier the two lessons read as a contradiction (fix round, 2026-10-17).
- *  - Recalled, not re-sourced: lesson 2's drawdown and its 27 big drops (mobile-lesson/fixes/if2.ts), lesson
+ *  - Recalled, not re-sourced: lesson 2's drawdown and its big drops (1931's 44%, 26 losing years; native-lessons/if2.ts), lesson
  *    6's "Sid's fund" copying the 500 big US companies (native-lessons/if6.ts), lesson 14's "Buyers pay a lot
  *    today for the profit they expect later" (native-lessons/if14.ts, screen 2's chip 3), lesson 15's Japan,
  *    34 years to its 1989 high (native-lessons/if15.ts).
@@ -751,8 +751,8 @@ const s7: MobileDeck = {
           {
             chip: `Down ${SID_FALL_PCT}`,
             frame: 'board-bars',
-            // "Like lesson 2's big drops": IF2 showed 27 big drops in big US stocks since 1928; the raw lesson
-            // called them bear markets. The count is not repeated here (authored, unsourced on an official page).
+            // "Like lesson 2's big drops": IF2 showed big US stocks' worst year (1931, 44%) and their 26 losing
+            // years since 1928 (native-lessons/if2.ts); the raw lesson called its big drops bear markets.
             caption: `They fall ${usd(SID_FALL)}, a ${SID_FALL_PCT} drawdown from the high. That's a bear market, like lesson 2's big drops.`,
             a11y: 'The purple bar shrinks to 400 dollars. A dashed outline stays where the top was, at the 500 dollar high.',
             strip: { h: px(SID_LOW), ghostUp: px(SID_HIGH) },

@@ -58,7 +58,7 @@
  *    Try to Time the Market". Support for the FACT that picking the moment is hard; never shown as advice.
  *    https://www.investor.gov/additional-resources/spotlight/formerdirectorlorischock-directors-take/dont-panic-plan-it
  *  - Recalled, not re-sourced: lesson 1's return and insured bank savings (FDIC, cited in if1.ts), lesson 3's
- *    "more time to grow" (mobile-lesson/fixes/if3.ts), lesson 7's dollars divided by the price of one share
+ *    "more time to grow" (native-lessons/if3.ts, its takeaway), lesson 7's dollars divided by the price of one share
  *    (native-lessons/if7.ts, screen 2).
  *  - Arithmetic, no source needed and none claimed: with the same money each time, the average cost per
  *    share lands below the plain average of the prices whenever the prices differ (facts.json
@@ -71,7 +71,7 @@
  * LEFT OUT ON PURPOSE (facts.json "avoid"): the old hook's "68%", "builds more wealth for most real people"
  * and the "3.6% vs 10%" chart; "Time-Weighted Return" and "Average Cost Basis" (a tax word no lesson needs); the
  * "$500 a month for 20 years" totals and every long-run compounding figure (IF3's job); the word
- * "volatility" (IF2 owns it); the "market just dropped 35%, what do you do?" scenario (advice-shaped, 3.3);
+ * "volatility" (the pin refuses it; IF2 says "swing"); the "market just dropped 35%, what do you do?" scenario (advice-shaped, 3.3);
  * real fund names and tickers; account words (401(k), IRA, brokerage); order types (IF12) and fractional shares
  * (taught nowhere: every example price divides $20 into whole shares, so the question never comes up).
  *

@@ -53,7 +53,7 @@
  *  - SEC investor.gov, "Updated Investor Bulletin: Exchange-Traded Funds (ETFs)": "ETF shares are traded
  *    throughout the day on national stock exchanges and at market prices."
  *    https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24
- *  - Recalled, not re-sourced: lesson 2's swings (fixes/if2.ts), lesson 6's ETF and its moving price
+ *  - Recalled, not re-sourced: lesson 2's swings (native-lessons/if2.ts), lesson 6's ETF and its moving price
  *    (if6.ts), lesson 8's market timing line (if8.ts), lesson 10's regular account and "the box isn't the
  *    investment" (if10.ts).
  *  - Design: CESE 2017 (worked example, then fade); IES practice guide "Organizing Instruction and Study"
