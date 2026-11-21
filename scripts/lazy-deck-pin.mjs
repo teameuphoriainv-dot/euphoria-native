@@ -85,7 +85,8 @@ check(ownCount() === probe(), `deckDerivationCount() says ${ownCount()} but deri
 
 // ─── 2. One lesson's steps derive exactly that lesson, once ─────────────────
 const rawPF = await raw.loadCourseLessons('personal-finance');
-const target = rawPF.find((l) => l.steps.filter(isHeavyStep).length > 0);
+// A native lesson derives no deck (its steps are hand-written), so the target is the first DERIVED one.
+const target = rawPF.find((l) => !NATIVE_KEYS.has(`personal-finance:${l.num}`) && l.steps.filter(isHeavyStep).length > 0);
 const heavyInTarget = target.steps.filter(isHeavyStep).length;
 const nativeTarget = byCourse.get('personal-finance').find((l) => l.num === target.num);
 const before = probe();

@@ -55,6 +55,19 @@ export const NATIVE_LESSON_LOADERS: Record<string, () => Promise<{ lesson: Nativ
   'investing-fundamentals:23': () => import('./if23'),
   'investing-fundamentals:24': () => import('./if24'),
   'investing-fundamentals:25': () => import('./if25'),
+  // Lesson 1 of the next five pathways in app order as story lessons (owner, 2026-10-28).
+  'personal-finance:1': () => import('./pf1'),
+  'global-economics:1': () => import('./ge1'),
+  'corporate-finance:1': () => import('./cf1'),
+  'business-strategy:1': () => import('./bs1'),
+  'financial-analytics:1': () => import('./fa1'),
+  // Lesson 1 of the last six pathways as story lessons (owner, 2026-10-28).
+  'behavioral-finance:1': () => import('./bf1'),
+  'applied-accounting:1': () => import('./aa1'),
+  'quantitative-analysis:1': () => import('./qa1'),
+  'risk-management:1': () => import('./rm1'),
+  'alternative-investments:1': () => import('./ai1'),
+  'wealth-management:1': () => import('./wm1'),
 };
 
 /** Every native lesson key, for the pins that exempt or check native lessons. */
@@ -159,7 +172,7 @@ export async function nativeLessonStatus(key: string, raw: PathwayLesson[]): Pro
 /**
  * The native lessons that apply to this course, keyed by lesson number. Never rejects: any failure
  * leaves that lesson out, and an empty map means "use the synced lessons", which is also the answer
- * for the 11 courses with no native lesson (they return without importing anything).
+ * for a course with no native lesson (it returns without importing anything).
  */
 export async function resolveNativeLessons(courseId: string, raw: PathwayLesson[]): Promise<Map<number, NativeLesson>> {
   const out = new Map<number, NativeLesson>();

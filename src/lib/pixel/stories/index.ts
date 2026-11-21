@@ -33,6 +33,17 @@ export const STORY_ART_LOADERS: Record<string, () => Promise<{ story: StoryArt }
   if23: () => import('./if23-story'),
   if24: () => import('./if24-story'),
   if25: () => import('./if25-story'),
+  pf1: () => import('./pf1-story'),
+  ge1: () => import('./ge1-story'),
+  cf1: () => import('./cf1-story'),
+  bs1: () => import('./bs1-story'),
+  fa1: () => import('./fa1-story'),
+  bf1: () => import('./bf1-story'),
+  aa1: () => import('./aa1-story'),
+  qa1: () => import('./qa1-story'),
+  rm1: () => import('./rm1-story'),
+  ai1: () => import('./ai1-story'),
+  wm1: () => import('./wm1-story'),
 };
 
 const loaded = new Map<string, StoryArt>();
