@@ -170,7 +170,6 @@ export function TermCard({ card }: { card: Extract<MobileCard, { kind: 'term' }>
         <PixelScene scene={card.scene} size={112} />
       </Animated.View>
       <Animated.View entering={enter.text} style={styles.block}>
-        <ThemedText style={styles.kicker}>New word</ThemedText>
         <ThemedText style={styles.term}>{card.term}</ThemedText>
         <ThemedText style={styles.body}>{card.plain}</ThemedText>
       </Animated.View>
@@ -190,9 +189,9 @@ export function ChartCard({ card }: { card: Extract<MobileCard, { kind: 'chart' 
   const reduced = useReducedMotion();
   return (
     <CardFrame>
-      {/* The kicker repeats the chart's own title on most chart cards ("COMPOUNDING $10,000 AT
-          10%" over "Compounding $10,000 at 10%"). Said once, by the chart. */}
-      {sameWords(card.title, card.visual?.title) ? null : <ThemedText style={styles.kicker}>{card.title}</ThemedText>}
+      {/* The card's title repeats the chart's own on most chart cards ("Compounding $10,000 at 10%"),
+          so it is a heading only when the chart has not already said it. */}
+      {sameWords(card.title, card.visual?.title) ? null : <ThemedText style={styles.title}>{card.title}</ThemedText>}
       <Animated.View entering={reduced ? undefined : FadeIn.duration(280)} style={styles.chartWrap}>
         {card.visual ? <LessonVisual visual={card.visual} /> : null}
         {!card.visual && card.svg ? <AuthoredSvg xml={card.svg} label={card.title} /> : null}
@@ -210,7 +209,6 @@ export function TakeawayCard({ card }: { card: Extract<MobileCard, { kind: 'take
         <PixelScene scene={card.scene} size={120} />
       </Animated.View>
       <Animated.View entering={enter.text} style={styles.block}>
-        <ThemedText style={styles.kicker}>Remember this</ThemedText>
         <ThemedText style={styles.takeaway}>{card.body}</ThemedText>
       </Animated.View>
     </CardFrame>
@@ -255,11 +253,6 @@ const styles = StyleSheet.create({
   takeaway: {
     ...LessonTypography.heading,
     color: LessonColors.text,
-    textAlign: 'center',
-  },
-  kicker: {
-    ...LessonTypography.label,
-    color: LessonColors.mutedForeground,
     textAlign: 'center',
   },
 });

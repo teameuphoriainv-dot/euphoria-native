@@ -21,12 +21,11 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { FadeIn, Keyframe, useReducedMotion } from 'react-native-reanimated';
 
 import { useLessonStepState } from '@/components/lesson-step-session';
-import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { ChartCard, IdeaCard, TakeawayCard, TermCard } from '@/components/mobile-lesson/cards';
 import { DeckInteractive } from '@/components/mobile-lesson/deck-interactives';
 import { PictureCard } from '@/components/voxel/picture-card';
-import { LessonColors, LessonTypography } from '@/constants/lesson-design';
+import { LessonColors } from '@/constants/lesson-design';
 import { CLIP_DRAWS_ATLAS } from '@/components/mobile-lesson/clickthrough/pixel-stage';
 import { STORY_HIDES_FLOAT } from '@/lib/mobile-lesson/parts/story';
 import { TOGGLE_HIDES_FLOAT } from '@/lib/mobile-lesson/parts/toggle';
@@ -207,7 +206,6 @@ export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onFooterHeight
   return (
     <View style={styles.shell}>
       <View style={styles.header}>
-        {deck.label ? <ThemedText style={styles.label}>{deck.label}</ThemedText> : null}
         {alone ? null : (
           <View style={styles.dots} accessibilityRole="progressbar"
             accessibilityLabel={`Card ${index + 1} of ${deck.cards.length}`}>
@@ -253,7 +251,6 @@ const FOOTER_GAP = 10;
 const styles = StyleSheet.create({
   shell: { flex: 1, justifyContent: 'space-between' },
   header: { alignItems: 'center', gap: 10, paddingTop: 8, paddingHorizontal: 24 },
-  label: { ...LessonTypography.label, color: LessonColors.mutedForeground },
   dots: { flexDirection: 'row', gap: 6 },
   dot: {
     width: 8,

@@ -43,7 +43,7 @@ assert.deepEqual(
   {
     correct: false,
     correction: {
-      answer: 'The answer is "Savings account".',
+      answer: 'The answer is “Savings account”.',
       reason: 'Inflation erodes the savings account over that holding period.',
     },
   },

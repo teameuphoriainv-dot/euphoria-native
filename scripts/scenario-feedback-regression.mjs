@@ -83,7 +83,7 @@ for (const course of COURSES) {
             {
               correct: false,
               correction: {
-                answer: `The better move was "${authoredCorrect?.label}".`,
+                answer: `The better move was ${/^["“].*["”][.!?]?$/.test(authoredCorrect?.label ?? '') ? authoredCorrect?.label : `“${authoredCorrect?.label}”`}.`,
                 reason: authored.outcome,
               },
             },

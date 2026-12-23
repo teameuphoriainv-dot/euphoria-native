@@ -319,6 +319,9 @@ export function choiceFeedback(step: Extract<Normalized, { kind: 'choice' }>, se
   return step.feedbackByOption[selectedIndex] ?? (isChoiceCorrect(step, selectedIndex) ? step.right : step.wrong);
 }
 
+/** An answer named inside a sentence. One that is already speech keeps its own marks, so they never double. */
+const quoted = (answer: string) => (/^["“].*["”][.!?]?$/.test(answer) ? answer : `“${answer}”`);
+
 /**
  * Canonical answer response shared by quiz and scenario presentation.
  *
@@ -349,8 +352,8 @@ export function choiceResponse(
     correct: false,
     correction: {
       answer: step.sourceType === 'scenario'
-        ? `The better move was "${step.options[step.correct]}".`
-        : `The answer is "${step.options[step.correct]}".`,
+        ? `The better move was ${quoted(step.options[step.correct])}.`
+        : `The answer is ${quoted(step.options[step.correct])}.`,
       ...(reason ? { reason } : {}),
     },
   };

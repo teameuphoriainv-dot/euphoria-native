@@ -1758,7 +1758,9 @@ export default function Lesson() {
                 onLayout={sceneFit.onLayout}
                 onContentSizeChange={sceneFit.onContentSizeChange}
                 showsVerticalScrollIndicator={false}>
-                <View style={styles.quizMeta}>
+                {/* The hint's row, only for a learner who has one. Held open empty it pushed the last of four
+                    answers under Atlas on a 375pt phone (personal-finance:12 and :14, 2026-12-23). */}
+                {hintsLeft > 0 || hinted ? <View style={styles.quizMeta}>
                   {/* Only before the first Check: after Try again the hint's pick can be the option
                       already ruled out, spending a hint that removes nothing. */}
                   {isChoice && !checked && attempts.length === 0 && hintsLeft > 0 && !hinted ? (
@@ -1772,7 +1774,7 @@ export default function Lesson() {
                       <ThemedText type="smallBold" style={[NUM_L, { color: theme.warning }]}>{hintsLeft}</ThemedText>
                     </SpringPressable>
                   ) : null}
-                </View>
+                </View> : null}
                 {/* A native lesson's story still (QuestionScene): the question is the next moment of the story. */}
                 {norm.scene ? <QuestionSceneView scene={norm.scene} maxScale={sceneFit.scale} onMeasure={sceneFit.onScene} /> : null}
                 {isFillBlank ? (
@@ -2233,7 +2235,7 @@ const styles = StyleSheet.create({
   previewTopicDot: { width: 6, height: 6, borderRadius: 3, marginTop: 9, flexShrink: 0 },
   previewTopicText: { flex: 1, textAlign: 'left' },
   quizMeta: { minHeight: 32, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  choicePrompt: { marginTop: 20, textAlign: 'center', fontSize: 18, lineHeight: 26 },
+  choicePrompt: { marginTop: 8, textAlign: 'center', fontSize: 18, lineHeight: 26 },
   fillBlankPrompt: { marginTop: 20, textAlign: 'center', fontSize: 18, lineHeight: 32 },
   fillBlankSlot: { minWidth: 80, marginHorizontal: 4, paddingHorizontal: 12, paddingVertical: 4, overflow: 'hidden', borderRadius: 8, borderWidth: 1, borderStyle: 'dashed', borderColor: 'rgba(166,80,231,0.30)', backgroundColor: 'rgba(166,80,231,0.08)', fontWeight: '700', textAlign: 'center' },
   options: { gap: 12, marginTop: 20 },
