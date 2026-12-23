@@ -55,7 +55,7 @@ export function AnswerCard({ spec, onWorked }: { spec: AnswerSpec; onWorked: () 
           <View style={styles.head}>
             <ThemedText style={[styles.label, end === 'right' && styles.right, wrong && styles.wrong]} accessibilityLiveRegion="polite" maxFontSizeMultiplier={1.4}>{label}</ThemedText>
             {!end && tries >= spec.hints.length ? (
-              <Pressable onPress={() => finish('shown')} hitSlop={14} accessibilityRole="button"><ThemedText style={styles.link} maxFontSizeMultiplier={1.4}>Show me how</ThemedText></Pressable>
+              <Pressable onPress={() => { feedback('tap'); finish('shown'); }} hitSlop={14} accessibilityRole="button"><ThemedText style={styles.link} maxFontSizeMultiplier={1.4}>Show me how</ThemedText></Pressable>
             ) : null}
           </View>
           <ThemedText style={styles.line} maxFontSizeMultiplier={1.4}>{spec.prompt}</ThemedText>

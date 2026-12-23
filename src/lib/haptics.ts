@@ -1,7 +1,7 @@
 /**
  * expo-haptics, gated by the user's Haptics switch (Settings > Sound & haptics). Same API, so a
- * call site only changes its import. The one exception is atlas-speech.tsx, whose typing tick is
- * pinned to import expo-haptics directly (typing-haptics-pin).
+ * call site only changes its import. Nothing else may import expo-haptics (typing-haptics-pin): the
+ * typing tick once did, and kept buzzing with the switch off.
  */
 import * as H from 'expo-haptics';
 

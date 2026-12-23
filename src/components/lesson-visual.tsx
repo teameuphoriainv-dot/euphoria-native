@@ -308,7 +308,6 @@ export function LessonVisual({ visual, bare = false, chartMaxHeight }: {
     return (
       <SpringPressable
         key={index}
-        haptic={false}
         hitSlop={v.type === 'comparison' ? 8 : undefined}
         style={v.type === 'grid'
           ? styles.gridPressable
@@ -585,7 +584,6 @@ export function LessonVisual({ visual, bare = false, chartMaxHeight }: {
               {points.map((point, index) => point.explain ? (
                 <SpringPressable
                   key={index}
-                  haptic={false}
                   style={styles.lineLabel}
                   onPress={() => toggle(index)}
                   accessibilityRole="button"
@@ -638,7 +636,6 @@ export function LessonVisual({ visual, bare = false, chartMaxHeight }: {
                 <View key={`${String(index)}-${String(row.label)}`} style={{ gap: 6 }}>
                   {row.explain ? (
                     <SpringPressable
-                      haptic={false}
                       onPress={() => toggle(index)}
                       accessibilityRole="button"
                       accessibilityLabel={`${String(row.label)}. ${String(row.displayValue ?? row.value)}.`}

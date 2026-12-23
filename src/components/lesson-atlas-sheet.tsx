@@ -31,6 +31,7 @@ import { Fonts } from '@/constants/theme';
 import { askAtlas, chatErrorMessage, ChatError, type ChatTurn } from '@/lib/atlas-chat';
 import type { AtlasLessonContext } from '@/lib/atlas-lesson-context';
 import { useTier } from '@/lib/entitlement';
+import { feedback } from '@/lib/feedback';
 import { useApp } from '@/lib/store';
 
 import { lessonAtlasModes } from './lesson-atlas-sheet-model';
@@ -172,6 +173,7 @@ export function LessonAtlasSheet({
   const send = useCallback((value: string) => {
     const body = value.trim();
     if (!body || pending || blocked || request.current) return;
+    feedback('tap');
     const submit = () => {
       if (request.current || blocked) return;
       setDraft('');
@@ -210,7 +212,7 @@ export function LessonAtlasSheet({
           <Pressable
             accessibilityLabel="Close Atlas"
             accessibilityRole="button"
-            onPress={dismiss}
+            onPress={() => { feedback('tap'); dismiss(); }}
             style={styles.backdrop}
           />
         </Animated.View>
@@ -239,7 +241,7 @@ export function LessonAtlasSheet({
                 accessibilityLabel="Close Atlas"
                 accessibilityRole="button"
                 hitSlop={12}
-                onPress={dismiss}
+                onPress={() => { feedback('tap'); dismiss(); }}
                 style={styles.close}
               >
                 <UIcon color={COLORS.muted} name="close" size={16} />

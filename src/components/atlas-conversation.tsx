@@ -167,7 +167,7 @@ export function AtlasConversation({
 
         <View style={styles.messageColumn}>
           <SpringPressable
-            haptic={false}
+            haptic={!done}
             scaleTo={1}
             onPress={finish}
             accessibilityLabel={beat.kind === 'teach' ? `${beat.term}. ${visibleText}` : visibleText}

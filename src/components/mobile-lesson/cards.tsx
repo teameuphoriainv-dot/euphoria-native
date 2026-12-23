@@ -25,6 +25,7 @@ import { ThemedText } from '@/components/themed-text';
 import { PixelScene } from '@/components/mobile-lesson/PixelScene';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
+import { feedback } from '@/lib/feedback';
 import type { IdeaWord, MobileCard } from '@/lib/mobile-lesson/types';
 import { Duration } from '@/shared/motion/tokens';
 
@@ -136,7 +137,7 @@ export function IdeaCard({ card }: { card: Extract<MobileCard, { kind: 'idea' }>
                 accessibilityActions={inside.map((w) => ({ name: w.term, label: `What ${w.term} means` }))}
                 onAccessibilityAction={(e) => setOpen(inside.find((w) => w.term === e.nativeEvent.actionName) ?? null)}>
                 {parts.map((p, k) => (p.word ? (
-                  <ThemedText key={k} style={styles.word} suppressHighlighting onPress={() => setOpen((o) => (o === p.word ? null : p.word ?? null))}>{p.text}</ThemedText>
+                  <ThemedText key={k} style={styles.word} suppressHighlighting onPress={() => { feedback('tap'); setOpen((o) => (o === p.word ? null : p.word ?? null)); }}>{p.text}</ThemedText>
                 ) : p.text))}
               </ThemedText>
             );
@@ -145,7 +146,7 @@ export function IdeaCard({ card }: { card: Extract<MobileCard, { kind: 'idea' }>
       </CardFrame>
       {open ? (
         <Animated.View key={open.term} entering={reduced ? undefined : FadeInDown.duration(Duration.fast)} style={styles.meaning}>
-          <Pressable onPress={() => setOpen(null)} accessibilityRole="button" accessibilityHint="Closes this" style={styles.meaningPad}>
+          <Pressable onPress={() => { feedback('tap'); setOpen(null); }} accessibilityRole="button" accessibilityHint="Closes this" style={styles.meaningPad}>
             <ThemedText style={styles.meaningWord}>{open.term}</ThemedText>
             <ThemedText style={styles.meaningText}>{open.definition}</ThemedText>
             {open.example ? <ThemedText style={styles.meaningExample}>{open.example}</ThemedText> : null}

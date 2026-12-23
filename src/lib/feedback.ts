@@ -15,6 +15,8 @@ const EVENTS = {
      buzz rather than the Success notification's sharp double tap. */
   correct: { h: 'softBuzz', s: 'correct' },
   wrong: { h: 'error', s: 'wrong' },
+  /* Any plain press that is not a <SpringPressable>, which buzzes by itself. */
+  tap: { h: 'light' },
   retry: { h: 'selection' },
   reveal: { h: 'light', s: 'reveal' },
   partComplete: { h: 'light' },

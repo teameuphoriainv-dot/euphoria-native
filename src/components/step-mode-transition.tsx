@@ -12,6 +12,7 @@ import Animated, {
 
 import { Atlas } from '@/components/atlas';
 import { ThemedText } from '@/components/themed-text';
+import { feedback } from '@/lib/feedback';
 
 const BEAT_MS = 2200;
 const EXIT_MS = 380;
@@ -61,7 +62,7 @@ export function StepModeTransition({ visible, onDone }: { visible: boolean; onDo
   const atlasSize = Math.min(height * 0.42, 340);
   return (
     <Animated.View style={[styles.overlay, overlayStyle]}>
-      <Pressable style={styles.pressable} onPress={() => doneRef.current()} accessibilityRole="button" accessibilityLabel="Skip to the question">
+      <Pressable style={styles.pressable} onPress={() => { feedback('tap'); doneRef.current(); }} accessibilityRole="button" accessibilityLabel="Skip to the question">
         <Animated.View style={[styles.atlas, { width: atlasSize, height: atlasSize }, atlasStyle]}>
           <Atlas expression="silly" size={atlasSize} interactive={false} />
         </Animated.View>

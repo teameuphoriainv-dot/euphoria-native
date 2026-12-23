@@ -1241,7 +1241,6 @@ export default function Lesson() {
            * to go back TO — that is the one path a bare router.back() cannot serve.
            */}
           <SpringPressable
-            haptic={false}
             style={styles.lockedOut}
             accessibilityRole="button"
             accessibilityLabel="Back to the pathway"
@@ -1423,7 +1422,7 @@ export default function Lesson() {
         */}
       <View style={styles.header}>
         <View style={styles.lessonNav}>
-          <SpringPressable haptic={false} scaleTo={0.97} onPress={requestExit} style={styles.close} hitSlop={10} accessibilityRole="button" accessibilityLabel="Close lesson">
+          <SpringPressable scaleTo={0.97} onPress={requestExit} style={styles.close} hitSlop={10} accessibilityRole="button" accessibilityLabel="Close lesson">
             <UIcon name="close" size={22} color={theme.mutedForeground} />
           </SpringPressable>
           {/*
@@ -1452,7 +1451,6 @@ export default function Lesson() {
             */}
           {backAllowed && (
             <SpringPressable
-              haptic={false}
               scaleTo={0.97}
               onPress={previousScreen}
               style={styles.close}
@@ -1765,7 +1763,6 @@ export default function Lesson() {
                       already ruled out, spending a hint that removes nothing. */}
                   {isChoice && !checked && attempts.length === 0 && hintsLeft > 0 && !hinted ? (
                     <SpringPressable
-                      haptic={false}
                       scaleTo={0.97}
                       onPress={() => { if (spendHint()) setHinted(true); }}
                       accessibilityRole="button"
@@ -2049,7 +2046,6 @@ export default function Lesson() {
               }}
             />
             <SpringPressable
-              haptic={false}
               style={styles.lockedOut}
               accessibilityRole="button"
               accessibilityLabel="Leave the lesson"

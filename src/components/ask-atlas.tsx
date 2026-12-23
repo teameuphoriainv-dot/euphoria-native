@@ -145,8 +145,7 @@ export function LessonAtlasButton({
           <AtlasSpeech
             text={says}
             delay={PROACTIVE_SHOW_AT_MS}
-            tail="bottom"
-            tailAlign="right"
+            tail="right"
             maxWidth={230}
             textStyle={styles.lessonSpeechText}
           />
@@ -207,16 +206,15 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   /*
-   * ABOVE Atlas, not beside him. Beside him (right 64, bottom 10) the bubble shared Atlas's own
-   * height, and Atlas rests on the CTA line on every step that draws its own button: reproduced on
-   * the iPhone 17 simulator, investing-fundamentals lesson 3, where "Stuck on anything? Tap me."
-   * sat on top of the Begin button for its whole 7 seconds. Above him it can only cover content,
-   * which is scrolled and not tapped, and its tail now points at the mascot that is speaking.
+   * BESIDE Atlas, growing upward from his feet. It used to sit above him, because he used to rest on the
+   * CTA line and a bubble beside him covered Begin. He is now lifted clear of that lane (lesson.tsx
+   * atlasLift), so the space beside him is free, and above him it hid the last answer of a four-answer
+   * question for 7 seconds on a 375pt phone (seen 2026-12-23, personal-finance lessons 11 and 12).
    */
   lessonSpeech: {
     position: 'absolute',
-    right: 0,
-    bottom: 62,
+    right: 62,
+    bottom: 0,
     alignItems: 'flex-end',
     width: 230,
     maxWidth: 230,

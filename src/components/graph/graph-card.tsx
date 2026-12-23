@@ -29,6 +29,7 @@ import { AtlasCursor, useHands } from '@/components/voxel/hands';
 import { useSlideTick } from '@/components/voxel/piece-kit';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
+import { feedback } from '@/lib/feedback';
 import { focusOf } from '@/lib/graph-kit';
 import type { GraphSpec } from '@/lib/mobile-lesson/parts/graph';
 import { compute, fillLabel, formatValue, varsFor } from '@/lib/pathway/graph/compute';
@@ -95,7 +96,7 @@ export function GraphCard({ spec, onWorked }: { spec: GraphSpec; onWorked: () =>
   const label = phase === 'solved' ? 'You got it' : phase === 'watch' ? 'Watch this' : 'Your turn';
   const face: AtlasExpression = phase === 'solved' ? 'proud' : phase === 'watch' ? 'watching' : 'default';
   const link = (words: string, onPress: () => void) => (
-    <Pressable onPress={onPress} hitSlop={14} accessibilityRole="button"><ThemedText style={styles.link} maxFontSizeMultiplier={1.4}>{words}</ThemedText></Pressable>
+    <Pressable onPress={() => { feedback('tap'); onPress(); }} hitSlop={14} accessibilityRole="button"><ThemedText style={styles.link} maxFontSizeMultiplier={1.4}>{words}</ThemedText></Pressable>
   );
   const help = phase === 'solved' ? null
     : phase === 'watch' ? link('I’ll do it', touch)

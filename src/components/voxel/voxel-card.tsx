@@ -29,6 +29,7 @@ import { ScrubPiece } from '@/components/voxel/scrub-piece';
 import { SortPiece } from '@/components/voxel/sort-piece';
 import { TogglePiece } from '@/components/voxel/toggle-piece';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
+import { feedback } from '@/lib/feedback';
 import * as Haptics from '@/lib/haptics';
 import type { Piece, Remark } from '@/lib/voxel/interactive/kit';
 import { askFor, isExample, pieceFor, type VoxelSpec } from '@/lib/voxel-native/spec';
@@ -83,6 +84,7 @@ export function VoxelCard({ spec, onWorked }: { spec: VoxelSpec; onWorked: () =>
   }, [ready, ask, setPhase, showOne, stop]);
 
   const takeOver = useCallback(() => {
+    feedback('tap');
     stop();
     setPhase((p) => (p === 'watch' ? 'yours' : p));
   }, [stop, setPhase]);
@@ -131,7 +133,7 @@ export function VoxelCard({ spec, onWorked }: { spec: VoxelSpec; onWorked: () =>
               {phase === 'watch' ? (
                 <Pressable onPress={takeOver} hitSlop={14} accessibilityRole="button"><ThemedText style={styles.link} maxFontSizeMultiplier={1.4}>I’ll do it</ThemedText></Pressable>
               ) : canHelp ? (
-                <Pressable onPress={() => void showOne(false)} hitSlop={14} accessibilityRole="button"><ThemedText style={styles.link} maxFontSizeMultiplier={1.4}>Show me one</ThemedText></Pressable>
+                <Pressable onPress={() => { feedback('tap'); void showOne(false); }} hitSlop={14} accessibilityRole="button"><ThemedText style={styles.link} maxFontSizeMultiplier={1.4}>Show me one</ThemedText></Pressable>
               ) : null}
             </View>
             <Animated.View key={line} entering={reduced ? undefined : FadeIn.duration(Duration.fast)} style={tight ? styles.lineTight : styles.lineBox}>

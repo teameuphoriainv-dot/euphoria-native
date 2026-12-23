@@ -13,7 +13,6 @@
  * on long strings. The full string is laid out once at zero opacity to reserve its box, and the
  * visible copy is sliced over the top, so the bubble never reflows mid-sentence.
  */
-import * as Haptics from 'expo-haptics';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring } from 'react-native-reanimated';
@@ -22,6 +21,7 @@ import Svg, { Path } from 'react-native-svg';
 import { ThemedText } from '@/components/themed-text';
 import { Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import * as Haptics from '@/lib/haptics';
 
 /** ms per character. 26 is close to the reference and stays readable; below ~18 it stops
  *  reading as speech and starts reading as a glitch. */
@@ -108,8 +108,8 @@ export function AtlasSpeech({
 }: {
   text: string;
   delay?: number;
-  /** Which edge the tail hangs off — 'bottom' when Atlas is below the bubble. */
-  tail?: 'bottom' | 'top';
+  /** Which edge the tail hangs off: 'bottom' when Atlas is below the bubble, 'right' when he stands beside it. */
+  tail?: 'bottom' | 'top' | 'right';
   maxWidth?: number;
   /** Override the bubble's text size. Onboarding asks its questions in here, and a question set in
    *  the default 15pt caption size would be the smallest thing on a screen it is the subject of. */
@@ -146,10 +146,10 @@ export function AtlasSpeech({
       <View style={[styles.bubble, { backgroundColor: theme.card, borderColor: theme.border }]}>
         <Typewriter text={text} delay={delay + 180} style={textStyle} skipKey={skipKey} />
       </View>
-      <View style={[styles.tailWrap, tailAlign === 'center' ? styles.tailCenter : tailAlign === 'right' ? styles.tailRight : styles.tailLeft, tail === 'bottom' ? styles.tailBottom : styles.tailTop]}>
+      <View style={[styles.tailWrap, tail === 'right' ? styles.tailBeside : tailAlign === 'center' ? styles.tailCenter : tailAlign === 'right' ? styles.tailRight : styles.tailLeft, tail === 'bottom' ? styles.tailBottom : tail === 'top' ? styles.tailTop : null]}>
         <Svg width={18} height={11} viewBox="0 0 18 11">
           <Path
-            d={tail === 'bottom' ? 'M0 0 L18 0 L7 11 Z' : 'M0 11 L18 11 L7 0 Z'}
+            d={tail !== 'top' ? 'M0 0 L18 0 L7 11 Z' : 'M0 11 L18 11 L7 0 Z'}
             fill={theme.card}
             stroke={theme.border}
             strokeWidth={1}
@@ -177,6 +177,8 @@ const styles = StyleSheet.create({
   // percentage was taken of the wider box, and the tail hung near the right end (seen 2026-12-22 on the
   // finish screen). The path's POINT is at x=7 of its 18pt box, so 4pt of padding puts the point on centre.
   tailCenter: { left: 0, right: 0, alignItems: 'center', paddingLeft: 4 },
+  /* The 'bottom' tail turned a quarter turn, so its point reaches out of the right edge. */
+  tailBeside: { right: -14, bottom: 18, transform: [{ rotate: '-90deg' }] },
   tailBottom: { bottom: -10 },
   tailTop: { top: -10 },
 });

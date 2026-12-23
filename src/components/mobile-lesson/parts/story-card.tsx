@@ -44,6 +44,7 @@ import { STAGE_BLEED, StoryPlayer, StoryStage, useStoryArt, type StageChange, ty
 import { ThemedText } from '@/components/themed-text';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
+import { feedback } from '@/lib/feedback';
 import { beatHoldMs } from '@/lib/mobile-lesson/clickthrough/timing';
 import { STORY_H, STORY_W, storyMotionMs, type StorySpec } from '@/lib/mobile-lesson/parts/story';
 
@@ -98,7 +99,9 @@ export function StoryCard({ spec, onWorked }: { spec: StorySpec; onWorked: () =>
 
   // The picture is a second Next for touch users; like the button, it waits for the beat to land.
   const tapStage = useCallback(() => {
-    if (!busy && !atEnd) next();
+    if (busy || atEnd) return;
+    feedback('tap');
+    next();
   }, [busy, atEnd, next]);
   const onAction = useCallback((e: AccessibilityActionEvent) => {
     if (e.nativeEvent.actionName === 'activate') tapStage();

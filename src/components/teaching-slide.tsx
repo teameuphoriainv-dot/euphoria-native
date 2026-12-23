@@ -30,6 +30,7 @@ import {
   type TeachingTerm,
 } from '@/lib/teaching-slide';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
+import { feedback } from '@/lib/feedback';
 
 type ActiveTerm = { term: TeachingTerm; key: string; x: number; y: number };
 
@@ -46,7 +47,7 @@ function AtlasTermModal({ active, onClose }: { active: ActiveTerm | null; onClos
 
   return (
     <Modal transparent animationType="none" visible onRequestClose={onClose}>
-      <Pressable style={styles.scrim} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close definition">
+      <Pressable style={styles.scrim} onPress={() => { feedback('tap'); onClose(); }} accessibilityRole="button" accessibilityLabel="Close definition">
         <Animated.View
           entering={reduced
             ? FadeIn.duration(1)
@@ -56,7 +57,6 @@ function AtlasTermModal({ active, onClose }: { active: ActiveTerm | null; onClos
             <Atlas size={50} expression="happy" interactive={false} />
             <View style={styles.bubble} accessible accessibilityLabel={`${active.term.term}. ${active.term.definition}`}>
               <SpringPressable
-                haptic={false}
                 scaleTo={0.96}
                 onPress={onClose}
                 accessibilityRole="button"
@@ -74,7 +74,6 @@ function AtlasTermModal({ active, onClose }: { active: ActiveTerm | null; onClos
               ) : null}
               {!answered && active.term.example?.trim() ? (
                 <SpringPressable
-                  haptic={false}
                   onPress={() => setAnswered(true)}
                   accessibilityRole="button"
                   accessibilityLabel={`Show an example of ${active.term.term}`}

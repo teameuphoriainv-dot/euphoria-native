@@ -217,7 +217,6 @@ export function MasteryChallengeRound({
           </View>
           <View style={styles.resources}>
             <SpringPressable
-              haptic={false}
               disabled={submitted || hints <= 0}
               onPress={useHint}
               accessibilityRole="button"

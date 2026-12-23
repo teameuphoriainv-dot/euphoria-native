@@ -26,6 +26,7 @@ import { ThemedText } from '@/components/themed-text';
 import { SlabButton } from '@/components/ui/button';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { feedback } from '@/lib/feedback';
 import { useSheetEntrance } from '@/shared/motion/sheet-entrance';
 
 export function LeaveLessonSheet({
@@ -90,7 +91,7 @@ export function LeaveLessonSheet({
           style={[styles.scrim, { backgroundColor: theme.background + 'B3' }]}
           accessibilityRole="button"
           accessibilityLabel="Keep going"
-          onPress={onStay}
+          onPress={() => { feedback('tap'); onStay(); }}
         />
       </Animated.View>
 
@@ -117,7 +118,7 @@ export function LeaveLessonSheet({
             hitSlop={8}
             accessibilityRole="button"
             accessibilityLabel="Leave the lesson"
-            onPress={onLeave}>
+            onPress={() => { feedback('tap'); onLeave(); }}>
             <ThemedText type="smallBold" themeColor="mutedForeground">Leave the lesson</ThemedText>
           </Pressable>
         </View>
