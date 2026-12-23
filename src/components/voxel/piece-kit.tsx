@@ -92,8 +92,8 @@ export function useEasedScene(draw: (t: number, ctx: SceneCtx) => SceneFrame, do
   }, [reduced]);
 }
 
-/** Below this much height for the card (an iPhone SE has about 390) it closes up. */
-export const TIGHT = 460;
+/** Below this much height for the card it closes up: an iPhone SE has about 390 in a lesson, a 16 about 510, a 17 Pro 536. */
+export const TIGHT = 525;
 
 /**
  * How tall a piece's picture may be on a card `view` points tall: what is left once Atlas has his two
@@ -108,7 +108,9 @@ export function roomFor(piece: Piece, view: number, tagged: boolean): number {
     case 'allocate': return view - says - 32 - rows(1);
     // these are asked with a sum to do, which is three lines on a small phone
     case 'scrub': return view - says - (view < TIGHT ? 22 : 0) - (piece.summary ? 32 : 0) - 58;
-    default: return view - says - (piece.summary ? 32 : 0) - rows(Math.ceil(piece.items.length / 2.6));
+    // a short phone deals its tiles two rows at a time (sort-piece.tsx), under a prompt of up to three
+    // lines, and a tile with an amount on it is taller than 44
+    default: return view < TIGHT ? view - says - 22 - rows(2) - (piece.items.some((i) => i.detail) ? 12 : 0) : view - says - (piece.summary ? 32 : 0) - rows(Math.ceil(piece.items.length / 2.6));
   }
 }
 
@@ -249,7 +251,7 @@ export function Figures({ rows }: { rows?: Rows }) {
   return (
     <View style={styles.figures}>
       {rows.map((r) => (
-        <View key={r.label} style={styles.figure} accessible accessibilityLabel={`${r.label}: ${r.value}`}>
+        <View key={r.label} style={styles.figure} accessible accessibilityRole="text" accessibilityLabel={`${r.label}: ${r.value}`}>
           <ThemedText style={styles.figureLabel} maxFontSizeMultiplier={1.4}>{r.label}</ThemedText>
           <ThemedText style={[styles.figureValue, { color: TONE[r.tone ?? 'plain'] }]} maxFontSizeMultiplier={1.4}>{r.value}</ThemedText>
         </View>

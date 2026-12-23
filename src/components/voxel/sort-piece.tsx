@@ -6,7 +6,7 @@
  * that takes it. VoiceOver works the piece that way.
  */
 import { useState } from 'react';
-import { AccessibilityInfo, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, PixelRatio, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 import { useLessonStepState } from '@/components/lesson-step-session';
@@ -20,6 +20,27 @@ import type { Placed, Remark, SortItem, SortSpec } from '@/lib/voxel/interactive
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 
 const NONE: string[] = [];
+
+const GAP = 8;
+/**
+ * The tiles put out at once: the ones that fill `rows` rows, and the next arrives as each is placed. All
+ * of them made three rows on an iPhone SE and five on a 17 Pro, and in a lesson the last was under Back.
+ * The first tile left is always out, because it is the one Atlas reaches for (usePlayer below).
+ */
+function dealt(tray: SortItem[], width: number, rows: number): SortItem[] {
+  const scale = Math.min(1.4, PixelRatio.getFontScale());
+  let row = 1;
+  let x = 0;
+  const out: SortItem[] = [];
+  for (const item of tray) {
+    const w = Math.max(item.label.length * 8, (item.detail?.length ?? 0) * 7) * scale + 26;
+    if (x > 0 && x + GAP + w > width) { row += 1; x = 0; }
+    if (row > rows) break;
+    x += (x > 0 ? GAP : 0) + w;
+    out.push(item);
+  }
+  return out;
+}
 
 export function SortPiece({ spec, ...player }: { spec: SortSpec } & PlayerProps) {
   const { hands, width } = player;
@@ -51,7 +72,7 @@ export function SortPiece({ spec, ...player }: { spec: SortSpec } & PlayerProps)
   const attempt = (item: SortItem, zone: string) => {
     setHeld(null);
     if (zone === item.zone) place(item.id);
-    else { setMiss({ id: item.id, k: Date.now() }); player.onMiss(); }
+    else { setMiss((m) => ({ id: item.id, k: (m?.k ?? 0) + 1 })); player.onMiss(); }
   };
   const zoneAt = (p: Point) => { const i = columnAt(hands, p, spec.zones.length); return i === null ? null : spec.zones[i].id; };
   const fly = (item: SortItem, p: Point) => { hands.carry(p); setOver(zoneAt(p)); if (flying !== item.id) { hands.pick(item.label, item.detail); setFlying(item.id); } };
@@ -72,6 +93,7 @@ export function SortPiece({ spec, ...player }: { spec: SortSpec } & PlayerProps)
   });
 
   const tray = spec.items.filter((i) => !placed.includes(i.id));
+  const out = dealt(tray, width, player.tight ? 2 : 4);
   return (
     <View style={styles.wrap}>
       <PieceStage
@@ -81,9 +103,10 @@ export function SortPiece({ spec, ...player }: { spec: SortSpec } & PlayerProps)
         onZone={heldItem ? (z) => attempt(heldItem, z) : undefined}
         zoneAsk={heldItem ? `Put ${heldItem.label} in` : undefined}
       />
-      <Figures rows={spec.summary?.(byZone)} />
+      {/* on a short phone the totals wait for the tiles to leave them a line */}
+      {player.tight && tray.length > 2 ? null : <Figures rows={spec.summary?.(byZone)} />}
       <View style={styles.tray}>
-        {tray.map((item) => {
+        {out.map((item) => {
           const pan = Gesture.Pan().runOnJS(true).minDistance(6)
             .onStart(() => { player.onTouch(); setHeld(null); })
             .onUpdate((e) => fly(item, hands.local(e.absoluteX, e.absoluteY)))
@@ -122,7 +145,7 @@ export function SortPiece({ spec, ...player }: { spec: SortSpec } & PlayerProps)
 
 const styles = StyleSheet.create({
   wrap: { gap: 10 },
-  tray: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
+  tray: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: GAP },
   tile: {
     minHeight: 44,
     justifyContent: 'center',

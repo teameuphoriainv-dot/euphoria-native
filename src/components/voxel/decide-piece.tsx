@@ -79,7 +79,7 @@ export function DecidePiece({ spec, ...player }: { spec: DecideSpec } & PlayerPr
       {current ? (
         <>
           <GestureDetector gesture={pan}>
-            <Animated.View style={[styles.card, card]} accessible accessibilityLabel={current.detail ? `${current.label}, ${current.detail}` : current.label}>
+            <Animated.View style={[styles.card, card]} accessible accessibilityRole="text" accessibilityLabel={current.detail ? `${current.label}, ${current.detail}` : current.label}>
               <ThemedText style={styles.cardText} maxFontSizeMultiplier={1.4}>{current.label}</ThemedText>
               {current.detail ? <ThemedText style={styles.cardDetail} maxFontSizeMultiplier={1.4}>{current.detail}</ThemedText> : null}
               <ThemedText style={styles.count} maxFontSizeMultiplier={1.4}>{index + 1} of {spec.items.length}</ThemedText>
