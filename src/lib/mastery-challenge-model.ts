@@ -1,4 +1,5 @@
 import type { ChallengeQuestion } from '@/lib/curriculum';
+import { CHALLENGE_ROUND } from './pathway/story/closingRun';
 
 export const ACTIVE_CHALLENGE_QUESTIONS = 4;
 export const CHALLENGE_HEARTS = 3;
@@ -13,8 +14,15 @@ export type ShuffledChallengeQuestion = Omit<ChallengeQuestion, 'options' | 'cor
   correct: number;
 };
 
-export function hasMasteryChallenge(questions: ChallengeQuestion[] | undefined): boolean {
-  return (questions?.length ?? 0) >= ACTIVE_CHALLENGE_QUESTIONS;
+/**
+ * Does this lesson end with the four-question round for hearts?
+ *
+ * None does since 2026-12-23, on the website or here: the round asked what the lesson had just asked,
+ * in harder words. `CHALLENGE_ROUND` is the website's own switch, copied with its closing-run rule, so
+ * the two cannot disagree. The questions are still written and still come back as later warmups.
+ */
+export function hasMasteryChallenge(questions: ChallengeQuestion[] | undefined, round: boolean = CHALLENGE_ROUND): boolean {
+  return round && (questions?.length ?? 0) >= ACTIVE_CHALLENGE_QUESTIONS;
 }
 
 /** Production runs only the first four questions, even when a lesson authors five. */

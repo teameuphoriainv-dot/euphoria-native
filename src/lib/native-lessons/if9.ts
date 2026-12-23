@@ -565,9 +565,9 @@ export const lesson: NativeLesson = {
   key: 'investing-fundamentals:9',
   // The raw courseIndex lesson this replaces. If the web lesson changes, the fingerprint stops matching, the app
   // falls back to the synced lesson and native-lesson-pin fails printing the new value.
-  source: { fingerprint: 'b1a67f29', title: 'Building Your First Portfolio', reviewedAt: '2026-10-21' },
+  source: { fingerprint: '2bb7d79d', title: 'One Fund or Three?', reviewedAt: '2026-12-23' },
   num: 9,
-  title: 'Building Your First Portfolio',
+  title: 'One Fund or Three?',
   // The source lesson's xp, so the part shares and "Collect +30 XP" do not move.
   xp: 30,
   shape: 'short',

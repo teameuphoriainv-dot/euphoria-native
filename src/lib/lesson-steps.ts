@@ -10,6 +10,7 @@
  * shows something honest instead of a blank screen.
  */
 import type { AnimatedVisual, ExplorableStepData, InteractiveGraphStep, LessonStep } from '@/lib/curriculum';
+import type { SliderStep } from '@/lib/curriculum/types';
 import type { MatchSpec } from '@/components/matching-pairs';
 import type { MultiSpec } from '@/components/multi-select';
 import type { NumberLineSpec } from '@/lib/number-line-model';
@@ -25,6 +26,7 @@ import type { TeachingSlideSpec } from '@/lib/teaching-slide';
 import type { MobileDeck } from '@/lib/mobile-lesson/types';
 import type { QuestionScene } from '@/lib/mobile-lesson/parts/question-scene';
 import type { ProgressiveCalcSpec } from '@/components/progressive-calc';
+import { guessIncrement, guessStart, guessTolerance } from './pathway/sliderGuess';
 import { stableOptions } from './stable-options';
 
 export type ProseBlock =
@@ -481,21 +483,20 @@ export function normalizeStep(step: LessonStep): Normalized {
         },
       };
     case 'slider': {
-      const min = Number(s.min) || 0;
-      const max = Number(s.max) || 100;
       const unit = s.unit ?? '';
+      const slider = { ...s, unit, min: Number(s.min) || 0, max: Number(s.max) || 100 } as SliderStep;
       return {
         kind: 'line',
         spec: {
           prompt: s.question,
-          min,
-          max,
+          min: slider.min,
+          max: slider.max,
           target: s.correct,
-          // Production grades the learner's frozen submission inside a 15% range band, then
-          // reveals the exact authored value. Keep that contract in the shared adapter so every
-          // slider lesson — not just a hand-picked screen — gets the same grading semantics.
-          tolerance: (max - min) * 0.15,
-          step: 1,
+          // The website's own rules (pathway/sliderGuess.ts): a guess inside 15% of the range counts, the
+          // handle waits at an end that is NOT already right, and a big range moves in big steps.
+          tolerance: guessTolerance(slider),
+          start: guessStart(slider),
+          step: guessIncrement(slider),
           unit,
           explanation: s.explanation,
           format: (n: number) => formatSliderValue(n, unit),
@@ -800,7 +801,7 @@ export function gates(n: Normalized): boolean {
  *   "years", "bps", "VIX", "percentage points" -> 15 years ...   a word takes a space
  */
 export function formatSliderValue(n: number, unit: string): string {
-  const num = String(Number(n.toFixed(6)));
+  const num = Number(n.toFixed(6)).toLocaleString('en-US', { maximumFractionDigits: 6 });
   if (!unit) return num;
   if (unit.startsWith(' ')) return num + unit;
   if (unit.startsWith('$')) return `$${num}${unit.slice(1)}`;

@@ -939,9 +939,9 @@ export const lesson: NativeLesson = {
   key: 'applied-accounting:1',
   // The raw courseIndex lesson this replaces. If the web lesson changes, the fingerprint stops matching, the app
   // falls back to the synced lesson and native-lesson-pin fails printing the new value.
-  source: { fingerprint: '545c5a46', title: 'The Language of Accounting', reviewedAt: '2026-10-28' },
+  source: { fingerprint: '454c8f5e', title: 'Deon’s Messy Notebook', reviewedAt: '2026-12-23' },
   num: 1,
-  title: 'The Language of Accounting',
+  title: 'Deon’s Messy Notebook',
   // The source lesson's xp, so the part shares and "Collect +30 XP" do not move.
   xp: 30,
   steps: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12],

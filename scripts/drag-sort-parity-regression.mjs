@@ -14,7 +14,8 @@ import {
 import { normalizeStep } from '../src/lib/lesson-steps.ts';
 import { STEP_TYPE_COUNTS } from '../src/lib/curriculum/stepTypes.generated.ts';
 
-assert.equal(STEP_TYPE_COUNTS.dragSort, 231, 'generated curriculum count drifted from 231 dragSort steps');
+// Every count here was re-measured 23 Dec 2026, when all 300 lessons were rewritten on the website.
+assert.equal(STEP_TYPE_COUNTS.dragSort, 211, 'generated curriculum count drifted from 211 dragSort steps');
 
 const lengthCounts = {};
 let stepCount = 0;
@@ -47,9 +48,9 @@ for (const course of COURSES) {
   }
 }
 
-assert.equal(stepCount, 231, 'not every canonical dragSort step reached the parity model');
-assert.equal(roundCount, 1023, 'the 231 canonical steps should produce 1,023 adjacent-pair rounds');
-assert.deepEqual(lengthCounts, { 3: 3, 4: 4, 5: 120, 6: 99, 7: 5 }, 'dragSort item-count distribution drifted');
+assert.equal(stepCount, 211, 'not every canonical dragSort step reached the parity model');
+assert.equal(roundCount, 942, 'the 211 canonical steps should produce 942 adjacent-pair rounds');
+assert.deepEqual(lengthCounts, { 3: 2, 4: 4, 5: 103, 6: 98, 7: 4 }, 'dragSort item-count distribution drifted');
 
 // Pin the exact prompt-seeded production permutation, not just “some deterministic shuffle.”
 assert.deepEqual(dragSortRounds({ prompt: 'Order', items: ['A', 'B', 'C', 'D', 'E'] }), [
@@ -100,4 +101,4 @@ assert.ok(runner.includes("norm.kind === 'dragSort'"), 'lesson runner does not m
 assert.ok(runner.includes("'dragSort'"), 'lesson runner does not give dragSort ownership of its CTA');
 assert.ok(runner.includes('captureSolved(passed);'), 'dragSort score is not reported to the lesson runner');
 
-console.log('dragSort parity regression: PASS — 231 steps, 1,023 deterministic adjacent-pair rounds');
+console.log(`dragSort parity regression: PASS — ${String(stepCount)} steps, ${String(roundCount)} deterministic adjacent-pair rounds`);

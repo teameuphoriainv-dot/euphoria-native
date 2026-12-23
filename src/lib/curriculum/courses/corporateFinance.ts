@@ -66,139 +66,139 @@ const CF5_STAKES_WITH: AnimatedVisual = { type: 'flow', title: 'Michael Burry, T
 const CF5_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'Three valuation methods', nodes: [{ label: '1. DCF Analysis', value: 'Project FCF, discount at WACC = Intrinsic Value' }, { label: '2. Comparables', value: 'Find peers, apply EV/EBITDA, P/E = Market Value' }, { label: '3. Precedent Txns', value: 'Prior M&A deals + control premium = Acquisition Value' }, { label: 'Fair Value Range', value: 'Where all three overlap' }], footer: 'Triangulation: Three Methods, One Truth', sentiment: 'positive' };
 
 // ─── LESSON 6 SVGs (Working Capital Management) ───
-const CF6_HOOK: AnimatedVisual = { type: 'metric', title: 'Dell: Negative Working Capital', value: '−$7 billion', detail: 'Customers pay BEFORE suppliers, the entire operation self-funded', footer: 'Negative working capital funded explosive growth', sentiment: 'positive', sprite: 'stack-cash' };
+const CF6_HOOK: AnimatedVisual = { type: 'flow', title: 'How Dell Did It', nodes: [{ label: 'You pay', value: 'The day you order', sprite: 'credit-card', explain: 'Dell has your money before it builds anything.' }, { label: 'Dell builds it', value: 'With parts it hasn’t paid for', sprite: 'factory', explain: 'The parts makers agreed to wait.' }, { label: 'Dell pays for the parts', value: 'Weeks later', sprite: 'calendar', explain: 'Until then, your money sits at Dell.' }] };
 const CF6_STAKES_WITHOUT: AnimatedVisual = { type: 'comparison', title: 'Sears: Capital Trapped', rows: [{ label: 'Inventory', value: '$8B', percent: 89, explain: 'Eight of every nine dollars Sears held was merchandise, not money. You cannot pay a supplier or a software team in unsold sweaters.' }, { label: 'Cash', value: '$1B', percent: 11, explain: 'One billion in cash against eight billion in stuff. Selling the inventory faster was the only way to turn that pile into money, and Sears could not sell it fast enough.' }], footer: 'Slow inventory turns starved the digital transformation, bankrupt 2018', sentiment: 'negative' };
 const CF6_STAKES_WITH: AnimatedVisual = { type: 'flow', title: 'Amazon: The Float', nodes: [{ label: 'Collect from customers', value: 'Day 0', color: '#10B981', sprite: 'credit-card', explain: 'Day 0 means Amazon has your money the second you click buy, before it has paid a cent for the thing you bought.' }, { label: 'Pay suppliers', value: '~Day 20', color: '#3B82F6', sprite: 'factory', explain: 'The supplier waits about 20 days. So on every order Amazon is holding cash that is not really its own for close to three weeks.' }, { label: '$30B+ free float', value: 'Funds growth', color: '#10B981', sprite: 'vault', explain: 'Orders never stop arriving, so that 20 day gap never empties out: $30 billion sits there permanently. It acts like a loan that never comes due, which makes the debt versus equity choice from lesson 4 far less pressing for Amazon than for most companies.' }], footer: '$30B+ float funds decades of growth with no extra debt', sentiment: 'positive', sprite: 'hourglass' };
-const CF6_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'Cash Conversion Cycle = DIO + DSO − DPO', items: [{ label: 'DIO', value: 45, displayValue: '+45 days', sprite: 'cart', explain: 'Forty five days is how long a product sits before anyone buys it. Every one of those days your money is locked inside a box in a warehouse instead of in the bank.' }, { label: 'DSO', value: 30, displayValue: '+30 days', sprite: 'bill', explain: 'The sale already happened and you still wait 30 more days for the money. This is exactly the gap lesson 2 warned about: revenue on the income statement is not cash in your hand.' }, { label: 'DPO', value: 60, displayValue: '−60 days', sprite: 'calendar', explain: 'This is the only bar that gets subtracted, so it is the only one that hands days back. Taking 60 days to pay suppliers is a 60 day loan nobody charged you interest on.' }, { label: 'CCC', value: 15, displayValue: '15 days', sprite: 'scales', explain: '45 plus 30 is 75, minus 60 leaves 15. For 15 days the company covers its own bills out of pocket, and if it stretched DPO to 75 that number would hit zero.' }], footer: 'A shorter cycle means faster cash recovery', sentiment: 'positive', sprite: 'stopwatch' };
+const CF6_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'Your Money, Day by Day', items: [{ label: 'Shirts sit', value: 45, displayValue: '45 days', sprite: 'price-tag', explain: 'Your money is hanging on a rack.' }, { label: 'Buyers take a while', value: 30, displayValue: 'Plus 30 days', sprite: 'hourglass', explain: 'They have the shirts. You don’t have the cash.' }, { label: 'You take a while too', value: 60, displayValue: 'Minus 60 days', sprite: 'calendar', explain: 'You haven’t paid for the shirts yet either.' }, { label: 'Money stuck', value: 15, displayValue: '15 days', sprite: 'lock', explain: 'You only cover the last 15 days yourself.' }], sentiment: 'positive' };
 
 // ─── LESSON 7 SVGs (Mergers & Acquisitions) ───
-const CF7_HOOK: AnimatedVisual = { type: 'line', title: 'AOL, Time Warner: $164B Deal', points: [{ label: '2000', value: '$164B', explain: 'That $164 billion was paid almost entirely in AOL stock, and AOL stock was that high only because dial-up subscribers were still growing. The buyer paid with money that was itself a bubble.' }, { label: '2001', value: '$110B', explain: 'One year in, $54 billion is gone and nothing about the plan had changed yet. The market had simply decided the two companies were worth less together than they had been apart.' }, { label: '2002', value: '$65B', explain: '$65 billion left out of $164 billion. The $99 billion that evaporated is more than six times everything Disney has ever paid for Pixar, Marvel and Lucasfilm combined.' }], trend: 'down', footer: '$99B written off, the most destructive merger ever', sentiment: 'negative' };
+const CF7_HOOK: AnimatedVisual = { type: 'bars', title: 'One Deal, Two Numbers', items: [{ label: 'The deal in 2000', value: 164, displayValue: '$164 billion', sprite: 'handshake', explain: 'At the time, it was the biggest one ever.' }, { label: 'The loss in 2002', value: 99, displayValue: '$99 billion', sprite: 'crack', explain: 'It admitted that what it bought was worth far less.' }], sentiment: 'negative' };
 const CF7_STAKES_WITHOUT: AnimatedVisual = { type: 'bars', title: 'Undisciplined M&A Writeoffs', items: [{ label: 'AOL, TW', value: 99, displayValue: '$99B', sprite: 'crack', explain: '$99 billion admitted as lost in a single accounting entry. That one number is more than twice the other two failures on this chart put together.' }, { label: 'Sprint, Nextel', value: 30, displayValue: '$30B', sprite: 'chain-break', explain: 'Sprint paid $35 billion and wrote off $30 billion of it, so about 86 cents of every dollar spent vanished. The two phone networks ran on incompatible technology, which is the kind of thing checking beforehand is for.' }, { label: 'HP, Autonomy', value: 9, displayValue: '$8.8B', sprite: 'receipt', explain: 'HP paid $11 billion and later said $8.8 billion of that value was never there. Autonomy had been booking hardware sales as software revenue, and nobody read the books closely enough to notice.' }], footer: '70% of acquisitions fail to create value', sentiment: 'negative', sprite: 'chart-down' };
 const CF7_STAKES_WITH: AnimatedVisual = { type: 'bars', title: 'Disney: Disciplined M&A', items: [{ label: 'Pixar', value: 74, displayValue: '$7.4B', sprite: 'lightbulb', explain: '$7.4 billion for a studio Disney had already been distributing films for since 1991. Disney knew the people and the numbers years before it made an offer, which is due diligence done in advance.' }, { label: 'Marvel', value: 40, displayValue: '$4B', sprite: 'rocket', explain: '$4 billion bought roughly 5,000 characters, which works out to under a million dollars each. The Avengers films alone have since sold more than $7 billion of tickets.' }, { label: 'Lucasfilm', value: 40, displayValue: '$4B', sprite: 'gem', explain: 'Same $4 billion as Marvel, but for one franchise instead of thousands of characters. The first three Star Wars films Disney released sold about $4.4 billion of tickets, and studios keep roughly half of that.' }], footer: 'Three deals generated $50B+ in cumulative revenue', sentiment: 'positive', sprite: 'star' };
-const CF7_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The M&A Process', nodes: [{ label: 'Target ID', sprite: 'target', explain: 'Disney did not go shopping for a studio in general, it went after Pixar because it already distributed Pixar films and knew exactly what it was buying. Pick the wrong target here and no later step can rescue the deal.' }, { label: 'Valuation', sprite: 'calculator', explain: 'This is where promised synergies turn into a price. Take $2 billion of promised synergies, half cost savings that land at 70% and half revenue synergies that land at 30%, and you are really bidding for $1 billion of benefit, not $2 billion.' }, { label: 'Due Diligence', sprite: 'magnifier', explain: 'This is the step HP rushed. Three to six months of reading the books of a target costs a few million dollars in fees, and skipping it cost HP $8.8 billion.' }, { label: 'Negotiation', sprite: 'handshake', explain: 'The control premium is set here, usually 20 to 40% above the market price. Microsoft agreed to $95 a share for Activision when the stock sat at $65, so $30 of every share price was premium, not company.' }, { label: 'Integration', sprite: 'network', explain: 'Cutting a duplicate finance department is something the buyer controls, so 60 to 70% of cost synergies actually land. Cross-selling needs two sets of customers to cooperate, so only about 30% of revenue synergies ever show up.' }, { label: 'Value Creation', sprite: 'chart-up', explain: 'Roughly 3 deals in 10 reach this box. Value creation is not a step you perform, it is whatever is left over once the price was disciplined and the integration worked.' }], footer: 'Skipping due diligence has killed countless deals', sentiment: 'positive', sprite: 'funnel' };
+const CF7_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'How a Deal Happens', nodes: [{ label: 'Pick a company', value: 'One that fits yours', sprite: 'magnifier', explain: 'Disney makes movies, so it bought Pixar.' }, { label: 'Check everything', value: 'Books, customers, problems', sprite: 'shield', explain: 'Skip this, and you can end up like HP.' }, { label: 'Agree on a price', value: 'Above the share price', sprite: 'handshake', explain: 'Owners won’t sell the whole thing for less.' }, { label: 'Join them up', value: 'The hardest part', sprite: 'network', explain: 'Two bosses, two computer systems, two ways of working.' }] };
 
 // ─── LESSON 8 SVGs (Dividend Policy & Share Buybacks) ───
-const CF8_HOOK: AnimatedVisual = { type: 'pie', title: 'Apple: $600B+ Returned to Shareholders', segments: [{ label: 'Buybacks', percent: 80, color: '#A451E6', explain: 'Four of every five dollars Apple sent back went into buying its own stock, so most of that $600 billion never landed in anyone\'s bank account. It landed as a smaller share count instead.' }, { label: 'Dividends', percent: 20, color: '#10B981', explain: 'Only about $120 billion of the $600 billion arrived as actual cash you could spend. At Apple\'s stock price that check works out to well under 1 percent a year, which is why nobody buys Apple for the dividend.' }], centerLabel: '$600B+', footer: 'Buybacks reduced share count by 38% since 2012', sentiment: 'positive' };
+const CF8_HOOK: AnimatedVisual = { type: 'bars', title: 'How Many Apple Shares Are There?', items: [{ label: 'Before', value: 26.3, displayValue: '26.3 billion', sprite: 'pie-slice', explain: 'The company was cut into this many slices.' }, { label: 'After buying some back', value: 16.3, displayValue: '16.3 billion', sprite: 'pie-slice', explain: 'Fewer slices, so each one is bigger.' }], sentiment: 'positive' };
 const CF8_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'IBM: Poorly Timed Buybacks', value: '$140B spent', detail: 'Bought at peak valuations while the business deteriorated', footer: 'Stock went nowhere for 20 years', sentiment: 'negative', sprite: 'chart-down' };
 const CF8_STAKES_WITH: AnimatedVisual = { type: 'bars', title: 'Apple: Buybacks Cut Share Count', items: [{ label: '2013', value: 100, displayValue: '26.3B shares', sprite: 'stock-ticker', explain: '26.3 billion shares means one share was one 26,300,000,000th of Apple. Every dollar of profit had to be split that many ways before any of it counted as yours.' }, { label: '2024', value: 62, displayValue: '16.3B shares', sprite: 'gem', explain: 'Apple retired 10 billion shares, and it never had to earn one extra dollar to make each survivor count for more. The same profit now splits 16.3 billion ways instead of 26.3 billion.' }], footer: '38% fewer shares, each share worth more, stock up 10x', sentiment: 'positive', sprite: 'pie-slice' };
-const CF8_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Dividends vs. Buybacks', rows: [{ label: 'Dividends', value: 'Sticky, taxed now', explain: 'Sticky means you can raise it and almost never lower it: a cut drops the stock 25 to 35 percent, so every dividend is a promise the company is stuck with. And the tax lands the year the cash arrives, whether you wanted the cash that year or not.' }, { label: 'Buybacks', value: 'Flexible, tax-deferred', explain: 'Nobody punishes a company for buying back less this quarter, and you owe nothing until you sell, so you pick the tax year. That is why S&P 500 buybacks now run roughly twice the size of all dividends combined.' }, { label: 'Buyback rule', value: 'Create value only if undervalued', explain: 'A buyback is the company buying a stock, so the same rule applies to it as to you. Pay $100 for $150 of value and the $50 difference goes to everyone still holding. Pay $120 for that same $100 of value and the $20 gap comes out of their pockets. IBM\'s $140 billion was mostly the second kind.' }], footer: 'Return excess cash after funding all positive-NPV projects', sentiment: 'positive' };
+const CF8_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Cash, or a Bigger Slice?', rows: [{ label: 'Dividend', value: 'Cash in your pocket', explain: 'You pay tax on it this year. And people get upset if it ever gets cut.' }, { label: 'Buyback', value: 'A bigger slice', explain: 'You pay tax only when you sell. The company can stop any time.' }, { label: 'A good price', value: 'Below what it’s worth', explain: 'Paying $0.80 for something worth $1.00 is a win. Paying $1.20 isn’t.' }], sentiment: 'positive' };
 
 // ─── LESSON 9 SVGs (Risk Management & Hedging) ───
-const CF9_HOOK: AnimatedVisual = { type: 'comparison', title: 'Southwest: Fuel Hedge (2008)', rows: [{ label: 'Locked-in price', value: '$51/barrel', percent: 35, explain: 'Southwest signed for this in 2007, a year before the spike. That is the whole trick: you fix the price while oil is still calm, not once everybody can already see the crisis coming.' }, { label: 'Market price', value: '$147/barrel', percent: 100, explain: '$147 is close to three times $51, so every barrel Southwest burned cost it $96 less than the airline parked at the next gate. Across roughly 47.6 million barrels that gap runs into the billions, which is where the headline saving comes from.' }], footer: 'Strategic hedging saved Southwest $3.5B+', sentiment: 'positive' };
+const CF9_HOOK: AnimatedVisual = { type: 'comparison', title: 'A Barrel of Oil in 2008', rows: [{ label: 'At its peak', value: '$147', explain: 'Most airlines had to pay whatever oil cost that day.' }, { label: 'Southwest’s locked-in price', value: 'About $51', explain: 'It had signed deals earlier, for most of its fuel.' }], sentiment: 'positive' };
 const CF9_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'No Risk Management', value: 'FXCM −$225M', detail: 'Swiss franc unpegged in 2015, unhedged firms lost 20-30% overnight', footer: 'Several forex brokers went bankrupt within hours', sentiment: 'negative', sprite: 'chain-break' };
 const CF9_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'P&G: Strategic Hedging', value: '$1.5B saved', detail: 'Hedges ~75% of currency exposure', footer: 'Protected shareholder value when the dollar surged 15%', sentiment: 'positive', sprite: 'umbrella' };
-const CF9_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'Four Risk Categories', items: [{ label: 'Market Risk', value: 'Rates, FX, commodities', color: '#A451E6', sprite: 'stock-ticker', explain: 'This is the only one of the four that Southwest hedged. Rates, exchange rates and fuel prices move every day and nothing the company does inside its own walls can stop them, so it buys a contract instead.' }, { label: 'Credit Risk', value: 'Counterparty default', color: '#A451E6', sprite: 'handshake', explain: 'Your hedge is only as good as whoever sold it to you. A contract that pays you $96 a barrel is worth nothing if the bank on the other side goes under before it wires the money, which is exactly what worried firms in 2008.' }, { label: 'Operational Risk', value: 'Process failure, fraud', color: '#A451E6', sprite: 'crack', explain: 'This one starts inside the building: a payment sent twice, a trader hiding losses, a warehouse that floods. No derivative on earth pays out for it, so the fix is controls, audits and insurance.' }, { label: 'Liquidity Risk', value: 'Can\'t meet obligations', color: '#A451E6', sprite: 'bank-run', explain: 'You can be profitable on paper and still die here. It means the cash is not in the account on Friday when payroll runs, and next year of earnings does not pay this week of bills.' }], footer: 'Hedging creates value through predictability, not profit', sentiment: 'positive', sprite: 'shield' };
+const CF9_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Four Things That Can Go Wrong', rows: [{ label: 'Prices jump', value: 'Market risk', explain: 'Oil, interest rates or other countries’ money.' }, { label: 'Someone doesn’t pay you', value: 'Credit risk', explain: 'A customer goes broke while owing you.' }, { label: 'Something breaks', value: 'Operational risk', explain: 'A computer crashes, or somebody steals.' }, { label: 'You run out of cash', value: 'Liquidity risk', explain: 'People owe you plenty, but rent is due today.' }], sentiment: 'negative' };
 
 // ─── LESSON 10 SVGs (Corporate Governance & Ethics) ───
-const CF10_HOOK: AnimatedVisual = { type: 'metric', title: 'FTX: Governance Collapse', value: '$32B → $0', detail: '$8B in customer funds secretly transferred to Alameda', footer: 'No independent board, no audit committee, no oversight', sentiment: 'negative', sprite: 'crack' };
+const CF10_HOOK: AnimatedVisual = { type: 'comparison', title: 'What FTX Didn’t Have', rows: [{ label: 'Outsiders watching the boss', value: 'None', explain: 'Nobody independent was in charge of saying no.' }, { label: 'A team checking the books', value: 'None', explain: 'Its records were a mess, and nobody had to fix them.' }, { label: 'Customers’ money kept apart', value: 'No', explain: 'It got mixed in and lent to the founder’s other company.' }], sentiment: 'negative' };
 const CF10_STAKES_WITHOUT: AnimatedVisual = { type: 'grid', title: 'Weak Governance', items: [{ label: 'No independent board', color: '#EF4444', sprite: 'question', explain: 'Every seat belonged to insiders. So when 8 billion dollars of customer money moved, the only people who could have said no were the same people moving it.' }, { label: 'No audit committee', color: '#EF4444', sprite: 'magnifier', explain: 'An audit committee exists to check the books before anyone outside sees them. With none, nobody ever compared what customers were told they held against what was actually sitting there.' }, { label: 'QuickBooks for $32B', color: '#EF4444', sprite: 'calculator', explain: 'QuickBooks is what a corner bakery runs its receipts through. Pushing 32 billion dollars through it means no system existed that could even flag an 8 billion dollar hole.' }, { label: '$8B fraud enabled', color: '#EF4444', sprite: 'vault', explain: 'That 8 billion is a full quarter of the 32 billion the company was supposedly worth. Money that size does not slip out quietly, it slips out when nobody has been assigned to look.' }], footer: 'Weak governance enabled catastrophic fraud at FTX', sentiment: 'negative', sprite: 'chain-break' };
 const CF10_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'J&J: Tylenol Crisis (1982)', value: '31M bottles recalled', detail: 'Board prioritized stakeholder safety over a $100M cost', footer: 'Strong governance preserved the brand for decades', sentiment: 'positive', sprite: 'shield' };
-const CF10_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The Governance Structure', nodes: [{ label: 'Shareholders', value: 'Own', sprite: 'key', explain: 'They own the company but never run it, and most will never meet the CEO. Their one real power is voting the board in or out once a year.' }, { label: 'Board', value: 'Oversees', sprite: 'compass', explain: 'This is the only layer that can fire a CEO. Strip out the independent seats, the way FTX did, and the middle of this chain stops being a check and turns into a rubber stamp.' }, { label: 'Management', value: 'Operates', sprite: 'factory', explain: 'Management runs the business day to day and touches the money, which is exactly why it is the layer being watched. That 340 times median pay figure lands here, and the board above it is who sets it.' }], footer: 'Audit, Compensation, and Governance committees provide checks', sentiment: 'positive', sprite: 'scales' };
+const CF10_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'Who Answers to Whom', nodes: [{ label: 'The owners', value: 'Elect the board', sprite: 'crowd', explain: 'Everyone with a share gets a vote.' }, { label: 'The board', value: 'Hires and watches the boss', sprite: 'magnifier', explain: 'It works best when members aren’t the boss’s friends.' }, { label: 'The boss', value: 'Runs the company', sprite: 'briefcase', explain: 'Makes the daily choices, and explains them to the board.' }] };
 
 // ─── LESSON 11 SVGs (Capital Budgeting) ───
-const CF11_HOOK: AnimatedVisual = { type: 'metric', title: 'Netflix Content Spend (2023)', value: '$17 billion', detail: 'Capital budgeting decides which shows to greenlight', footer: 'NPV separates value-creating projects from money pits', sentiment: 'positive', sprite: 'stack-cash' };
+const CF11_HOOK: AnimatedVisual = { type: 'comparison', title: 'One Show, as a Bet (Example)', rows: [{ label: 'Costs today', value: '$5 million', explain: 'Actors, cameras and a very expensive dragon.' }, { label: 'Brings in each year', value: '$1.5 million', explain: 'For 5 years, from people who signed up to watch it.' }, { label: 'Worth it?', value: 'You’re about to find out', explain: 'Later money counts for less, so you can’t just add it up.' }], sentiment: 'positive' };
 const CF11_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Quibi: No NPV Discipline', value: '$1.75B raised', detail: 'Projected cash flows never approached the cost of capital', footer: 'Shut down after 6 months, nearly all capital destroyed', sentiment: 'negative', sprite: 'chart-down' };
 const CF11_STAKES_WITH: AnimatedVisual = { type: 'bars', title: 'Amazon AWS: Disciplined Budgeting', items: [{ label: 'Invested', value: 60, displayValue: '$60B+', sprite: 'factory', explain: 'Sixty billion dollars went into land, buildings and servers before most of those customers existed. That is the number the NPV had to justify years ahead of any of the revenue.' }, { label: 'Annual Revenue', value: 80, displayValue: '$80B+', sprite: 'coin', explain: 'Read the two bars differently: the left one happened over many years, the right one happens every single year. At $80B a year, the entire $60B build is under nine months of revenue.' }], footer: '30%+ margins, one of the greatest capital budgeting wins ever', sentiment: 'positive', sprite: 'chart-up' };
-const CF11_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The NPV Framework', nodes: [{ label: 'Identify Project', sprite: 'lightbulb', explain: 'The only step with no math in it. Somebody has to say "we should build a second plant" before any spreadsheet can test whether that is a good idea.' }, { label: 'Estimate Cash Flows', sprite: 'calculator', explain: 'Every number downstream inherits the mistakes made here. The 65% of projects that blow their budget mostly go wrong at this step, not in the arithmetic that follows.' }, { label: 'Choose Discount Rate', sprite: 'clock', explain: 'This is your WACC, the return investors already expect. At 10%, a dollar arriving in year 5 counts as only 62 cents today, so a late payoff is worth far less than an early one.' }, { label: 'Calculate NPV', sprite: 'scales', explain: 'Add up all those shrunken future dollars, then subtract what you pay now. In the worked example, five years of $3M shrinks to $11.37M, set against a $10M price tag.' }, { label: 'Accept if NPV > 0', sprite: 'check-badge', explain: 'Zero is the entire test, not some minimum size. A $688K NPV and a $688M NPV both pass, because both mean the project beat the 10% your investors already demanded.' }], footer: 'Accept all positive-NPV projects, reject negative-NPV ones', sentiment: 'positive', sprite: 'funnel' };
-const CF11_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'Real-World Complications', items: [{ label: 'Sensitivity Analysis', value: 'Test NPV under varied assumptions', color: '#A451E6', sprite: 'magnifier', explain: 'Run the same project at 5% growth and again at 15%. If NPV stays above zero across that whole range, it is a real project. If it flips negative at 8%, your yes was resting on one optimistic guess.' }, { label: 'Sunk Costs', value: 'Ignore, money already spent', color: '#EF4444', sprite: 'chain-break', explain: 'The $50M is gone whether you continue or quit, so it belongs in neither column. The only live question is what the NEXT dollar earns.' }, { label: 'Opportunity Cost', value: 'Include the next-best alternative', color: '#F59E0B', sprite: 'arrow-split', explain: 'Land you already own is not free. If it could rent for $5M a year, building on it costs the project $5M a year, and that comes straight out of the cash flows.' }], footer: '65% of capital projects come in over budget', sentiment: 'positive', sprite: 'crack' };
+const CF11_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'How to Decide', nodes: [{ label: 'Guess the cash', value: 'Year by year', sprite: 'question', explain: 'How many people will watch it?' }, { label: 'Shrink it', value: 'To what it’s worth today', sprite: 'hourglass', explain: 'Year 5 money shrinks the most.' }, { label: 'Take away the cost', value: 'What you pay now', sprite: 'receipt', explain: 'This part you know for sure.' }, { label: 'Is it above zero?', value: 'Then do it', sprite: 'check-badge', explain: 'It’s worth more than it costs.' }] };
+const CF11_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'What Counts?', rows: [{ label: '$50 million already spent', value: 'Doesn’t count', explain: 'It’s gone either way.' }, { label: 'Land you could sell', value: 'Counts', explain: 'If you build on it, you don’t get the $20 million it would sell for.' }, { label: 'A worse guess', value: 'Try it', explain: 'If the plan still works, it’s a strong plan.' }], sentiment: 'positive' };
 
 // ─── LESSON 12 SVGs (Cost of Capital & WACC) ───
-const CF12_HOOK: AnimatedVisual = { type: 'metric', title: 'Apple\'s Hurdle Rate', value: '~9% WACC', detail: 'Every project must earn MORE than investors expect', footer: 'The single most important number in corporate finance', sentiment: 'positive', sprite: 'target' };
+const CF12_HOOK: AnimatedVisual = { type: 'comparison', title: 'The Same 11% Project', rows: [{ label: 'Company A’s money costs 8%', value: 'Says yes', explain: 'It earns 11%, pays 8%, and keeps 3%.' }, { label: 'Company B’s money costs 14%', value: 'Says no', explain: 'It would earn 11% and pay 14%. That’s a loss.' }], sentiment: 'positive' };
 const CF12_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Dot-Com Bubble: Fake WACC', value: '$5T evaporated', detail: 'Artificially low 3-5% discount rates justified absurd valuations', footer: 'Projects that "passed" at 4% failed at the true 12-15%', sentiment: 'negative', sprite: 'chart-down' };
 const CF12_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Berkshire: Strict Hurdle Rate', value: '15%+ required', detail: 'Refusing to invest below the threshold compounded 20%/yr', footer: '$1,000 became $37 million over 58 years', sentiment: 'positive', sprite: 'chart-up' };
-const CF12_DIAGRAM: AnimatedVisual = { type: 'stack', title: 'WACC = (E/V × Re) + (D/V × Rd × (1−T))', total: 'Blended Cost', segments: [{ label: 'Equity (60%)', value: 'Cost 12%', percent: 60, color: '#A451E6', explain: 'Equity is 60 cents of every dollar funding this company, and shareholders want 12% on it, so equity alone drags 7.2 points into the blend. They get paid last if the company breaks, which is exactly why their number is the big one.' }, { label: 'Debt (40%)', value: 'After-tax 4%', percent: 40, color: '#3B82F6', explain: 'The other 40 cents costs only 4% once the tax deduction is counted, so debt contributes just 1.6 points. Add 7.2 and 1.6 and you get 8.8%: the cheaper 40% is what pulls the whole hurdle down below the 12% equity price.' }], footer: 'Blended cost: 0.6×12% + 0.4×4% = 8.8%', sentiment: 'positive' };
-const CF12_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'CAPM: Cost of Equity', nodes: [{ label: 'Risk-Free Rate', value: '4%', sprite: 'certificate', explain: 'This is what a 10-year Treasury pays for taking essentially no risk. Before a stock has done anything impressive at all, it owes you this 4%, so every cost of equity starts here.' }, { label: '+ Beta × Premium', value: '1.2 × 6%', sprite: 'bolt', explain: 'Beta 1.2 means this stock swings about 20% harder than the market does, so you charge 1.2 times the 6% market premium instead of 6%. That turns a 6 point add-on into 7.2, and a beta of 2 would have made it 12.' }, { label: '= Cost of Equity', value: '11.2%', sprite: 'price-tag', explain: '4 plus 7.2 gives 11.2%, and that is a floor, not a wish. Compare it to the 4.5% the lenders settle for after tax: shareholder money costs roughly two and a half times what borrowed money costs.' }], footer: 'Higher beta means a higher cost of equity and a higher WACC', sentiment: 'positive', sprite: 'calculator' };
+const CF12_DIAGRAM: AnimatedVisual = { type: 'stack', title: 'Blend the Two Prices', total: 'Blended Cost', segments: [{ label: 'Equity (60%)', value: 'Costs 12%', percent: 60, color: '#A451E6', explain: 'Equity is 60 cents of every dollar funding this company, and shareholders want 12% on it, so equity alone drags 7.2 points into the blend. They get paid last if the company breaks, which is exactly why their number is the big one.' }, { label: 'Debt (40%)', value: 'Costs 4%', percent: 40, color: '#3B82F6', explain: 'The other 40 cents costs only 4% once the tax deduction is counted, so debt contributes just 1.6 points. Add 7.2 and 1.6 and you get 8.8%: the cheaper 40% is what pulls the whole hurdle down below the 12% equity price.' }], footer: 'Together, the money costs 8.8%', sentiment: 'positive' };
+const CF12_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'What Owners Expect', nodes: [{ label: 'Risk-Free Rate', value: '4%', sprite: 'certificate', explain: 'This is what a 10-year Treasury pays for taking essentially no risk. Before a stock has done anything impressive at all, it owes you this 4%, so every cost of equity starts here.' }, { label: '+ Beta × Premium', value: '1.2 × 6%', sprite: 'bolt', explain: 'Beta 1.2 means this stock swings about 20% harder than the market does, so you charge 1.2 times the 6% market premium instead of 6%. That turns a 6 point add-on into 7.2, and a beta of 2 would have made it 12.' }, { label: '= Cost of Equity', value: '11.2%', sprite: 'price-tag', explain: '4 plus 7.2 gives 11.2%, and that is a floor, not a wish. Compare it to the 4.5% the lenders settle for after tax: shareholder money costs roughly two and a half times what borrowed money costs.' }], footer: 'Bumpier stocks have to pay owners more', sentiment: 'positive', sprite: 'calculator' };
 
 // ─── LESSON 13 SVGs (Leveraged Buyouts & Private Equity) ───
-const CF13_HOOK: AnimatedVisual = { type: 'stack', title: 'KKR, RJR Nabisco LBO (1988)', total: '$25B Deal', segments: [{ label: 'Debt', value: '$20B', percent: 80, color: '#3B82F6', explain: 'KKR did not have 20 billion dollars. It borrowed the money and then handed the loan to RJR Nabisco itself, so the cookies and cigarettes had to earn every interest payment.' }, { label: 'Equity', value: '$5B', percent: 20, color: '#A451E6', explain: 'Five billion is one fifth of the price, and it bought the entire company. Every dollar the deal earned above 25 billion belonged to that thin purple slice.' }], footer: 'The largest LBO in history, 80% borrowed money', sentiment: 'positive' };
+const CF13_HOOK: AnimatedVisual = { type: 'stack', title: 'KKR, RJR Nabisco LBO (1988)', total: '$25B Deal', segments: [{ label: 'Debt', value: '$20B', percent: 80, color: '#3B82F6', explain: 'KKR did not have 20 billion dollars. It borrowed the money and then handed the loan to RJR Nabisco itself, so the cookies and cigarettes had to earn every interest payment.' }, { label: 'Equity', value: '$5B', percent: 20, color: '#A451E6', explain: 'Five billion is one fifth of the price, and it bought the entire company. Every dollar the deal earned above 25 billion belonged to that thin purple slice.' }], footer: '80% of it was borrowed', sentiment: 'positive' };
 const CF13_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Toys "R" Us LBO', value: '$7.5B debt', detail: '$400M/year in interest drained cash from e-commerce', footer: 'Bankrupt 2017, liquidated, 30,000 jobs destroyed', sentiment: 'negative', sprite: 'crack' };
 const CF13_STAKES_WITH: AnimatedVisual = { type: 'line', title: 'Blackstone, Hilton LBO', points: [{ label: '2007 buy', value: '$26B', explain: 'Blackstone bought at the very top of the credit boom, months before the crash. Buying at the worst possible moment did not kill this deal, because nobody forced them to sell.' }, { label: '2010 trough', value: '$18B', explain: 'Eight billion below the purchase price. The debt did not shrink along with hotel values, so on paper the equity was gone and Blackstone marked the stake down by roughly 70 percent.' }, { label: '2013 exit', value: '$40B', explain: 'Forty billion is only 54 percent above the 26 billion they paid, yet the equity more than tripled. The gap between 54 and 200 is leverage doing its work.' }], trend: 'up', footer: 'Tripled the investment, the largest PE profit in history', sentiment: 'positive' };
-const CF13_DIAGRAM: AnimatedVisual = { type: 'stack', title: 'The LBO Capital Stack', total: '100% Purchase', segments: [{ label: 'Equity', value: '20-40%', percent: 30, color: '#A451E6', explain: 'This purple band is the only money the buyer actually puts up. On a one billion dollar deal, 30 percent means 300 million of real cash and 700 million of borrowed cash.' }, { label: 'Senior Debt', value: '40-50%', percent: 50, color: '#3B82F6', explain: 'The cheapest money in the stack, because it gets paid first and it is secured by the buildings and the inventory. Cheap is exactly why the buyer wants half the deal to be this layer.' }, { label: 'Mezzanine/High-Yield', value: '10-20%', percent: 20, color: '#F59E0B', explain: 'Paid last, so it charges 10 to 12 percent instead of 5. Buyers reach for this layer only to stretch the price past whatever the banks were willing to lend.' }], footer: 'Target cash flows service every layer', sentiment: 'positive' };
-const CF13_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'PE Value Creation Bridge', nodes: [{ label: 'Entry EBITDA', sprite: 'factory', explain: 'Everything gets measured from this number. At 8x, 20 million of EBITDA sets the price at 160 million, and if 65 percent is borrowed the buyer writes a check for only 56 million.' }, { label: 'Operational Improvement', sprite: 'bolt', explain: 'Same sales, fewer costs. Strip 3 million of waste out of a 20 million EBITDA business and at 8x you just made the company 24 million more valuable without selling one extra item.' }, { label: 'Revenue Growth', sprite: 'chart-up', explain: 'Slower and harder than cost cutting, which is why firms squeeze costs in year one and chase revenue in years two and three. Growing EBITDA from 20 to 30 million is worth 100 million at a 10x exit.' }, { label: 'Debt Paydown', sprite: 'chain-break', explain: 'The quiet lever. Debt falling from 104 million to 60 million moves 44 million from the lenders to the owners, and the company does not have to be worth one dollar more for that to happen.' }, { label: 'Multiple Expansion', sprite: 'crowd', explain: 'The lever nobody controls. Selling at 10x what you bought at 8x adds two full turns, which on 30 million of EBITDA is 60 million created by the mood of other buyers, not by your work.' }, { label: 'Exit Value', sprite: 'handshake', explain: 'Three to seven years of work land on one number. Sell for 300 million, hand 60 million back to the lenders, and the 56 million check comes home as 240 million.' }], footer: 'The best PE returns combine all three levers', sentiment: 'positive', sprite: 'ladder' };
+const CF13_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'Who Pays for a $100 Company? (Example)', items: [{ label: 'The buyers', value: 30, displayValue: '$30', sprite: 'coin', explain: 'Mostly money from their investors.' }, { label: 'Bank loans', value: 50, displayValue: '$50', sprite: 'bank', explain: 'The company pays these back first.' }, { label: 'Riskier loans', value: 20, displayValue: '$20', sprite: 'dice', explain: 'These charge more, because they get paid later.' }], sentiment: 'positive' };
+const CF13_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'Where the Profit Comes From', nodes: [{ label: 'Pay off the loan', value: 'Your slice grows', sprite: 'receipt', explain: 'Every payment makes more of the company yours.' }, { label: 'Earn more', value: 'More sales, less waste', sprite: 'chart-up', explain: 'This part takes real work.' }, { label: 'Sell for more', value: 'If the timing is right', sprite: 'trophy', explain: 'Nobody can count on this part.' }] };
 
 // ─── LESSON 14 SVGs (IPOs & Going Public) ───
-const CF14_HOOK: AnimatedVisual = { type: 'comparison', title: 'Snowflake IPO (2020)', rows: [{ label: 'Offer price', value: '$120', percent: 47, explain: 'This is the price Snowflake actually sold at, so every share it issued brought in $120 and not a cent more, no matter what the stock did an hour later.' }, { label: 'Day-one close', value: '$254', percent: 100, explain: 'The market paid $254 for the identical share on the same afternoon. That $134 gap went to whoever was handed an allocation at $120, and none of it reached the company.' }], footer: 'A 112% pop, $3.4B "left on the table"', sentiment: 'negative' };
+const CF14_HOOK: AnimatedVisual = { type: 'comparison', title: 'One Share of Snowflake', rows: [{ label: 'What Snowflake got', value: '$120', explain: 'It sold 28 million of them at this price.' }, { label: 'Worth by the end of the day', value: '$254', explain: 'That extra money went to the buyers.' }], sentiment: 'negative' };
 const CF14_STAKES_WITHOUT: AnimatedVisual = { type: 'line', title: 'WeWork: IPO Pulled', points: [{ label: '2019 S-1 filed', value: '$47B', explain: '$47 billion was the asking price WeWork wanted before any outsider had read the paperwork. That number came from private funding rounds, where nobody has to publish the losses.' }, { label: '2021 SPAC', value: '$9B', explain: 'Two years later the same company went public at $9B, under a fifth of the 2019 ask. The buildings had not changed. What changed is that the public got to check the books.' }, { label: '2023 bankruptcy', value: '$0', explain: '$47B to zero in four years, with shareholders left holding nothing. The valuation was a story, the losses were real, and only one of those survives contact with public markets.' }], trend: 'down', footer: 'The S-1 revealed losses, governance failures, self-dealing', sentiment: 'negative' };
 const CF14_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Google: Dutch Auction IPO', value: '18% pop only', detail: 'Auction pricing captured more of Google\'s own value', footer: '$1.67B raised funded growth to a $2T company', sentiment: 'positive', sprite: 'scales' };
-const CF14_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The IPO Process', nodes: [{ label: 'S-1 Filing', sprite: 'certificate', explain: 'This is the document that killed WeWork. It forces you to publish real losses, real risks and real related-party deals, and the moment it is filed anyone on the internet can read it.' }, { label: 'SEC Review', sprite: 'magnifier', explain: 'The SEC never rules on whether the company is a good buy. It only checks that you disclosed enough, which is why a business losing $1.7B a year can still legally reach this stage.' }, { label: 'Roadshow', sprite: 'plane', explain: 'Roughly two weeks of management flying city to city pitching maybe 50 to 100 large funds. The quiet period bars public hype, so those private rooms are the only place the story gets told.' }, { label: 'Book Building', sprite: 'bar-chart', explain: 'Underwriters write down how many shares each fund wants and at what price. That order book stays private, so only the bank knows whether demand was really sitting at $120 or closer to $250.' }, { label: 'Pricing', sprite: 'price-tag', explain: 'The final number is set the night before trading opens, and it is usually placed below what the order book supports. That deliberate gap is exactly what becomes the pop.' }, { label: 'First Day of Trading', sprite: 'stock-ticker', explain: 'The day Snowflake moved $134 a share, the company earned nothing from it. It had already sold at $120 the previous night, so day one is a scoreboard, not a payday.' }], footer: 'Every dollar of "pop" is money the company left behind', sentiment: 'positive', sprite: 'funnel' };
-const CF14_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'IPO Readiness & Alternatives', items: [{ label: 'Traditional IPO', value: 'Underwriters, new capital', color: '#A451E6', sprite: 'bank', explain: 'New shares get created and sold, so cash genuinely lands in the corporate account. You pay 3 to 7 percent to the underwriter for that, plus whatever the first-day pop quietly costs you on top.' }, { label: 'Direct Listing', value: 'No underwriters, no new capital', color: '#3B82F6', sprite: 'chain-break', explain: 'Spotify skipped the banks and saved around $300 million in fees, but raised zero new money. Existing holders simply start trading, so this only works if you do not actually need the cash.' }, { label: 'SPAC', value: 'Blank-check merger path', color: '#F59E0B', sprite: 'question', explain: 'You merge into a shell that already holds cash and public status, which is fast because it skips the S-1 gauntlet. SPAC deals hit 613 in 2021, then fell more than 90 percent once the returns came in.' }], footer: 'Being public costs $2-5M/year in compliance', sentiment: 'positive', sprite: 'arrow-split' };
+const CF14_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'From Private to Public', nodes: [{ label: 'Pick a bank', value: 'The underwriter', sprite: 'bank', explain: 'It keeps 3% to 7% of the money you raise.' }, { label: 'File the S-1', value: 'Tell people everything', sprite: 'newspaper', explain: 'The government reads it too, and asks questions.' }, { label: 'Go on a roadshow', value: 'Pitch to big buyers', sprite: 'plane', explain: 'About two weeks of meetings.' }, { label: 'Set the price', value: 'The night before', sprite: 'price-tag', explain: 'This is the moment that cost Snowflake billions.' }, { label: 'Start trading', value: 'Now anyone can buy', sprite: 'rocket', explain: 'And the price moves every second.' }] };
+const CF14_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Three Ways to Go Public', rows: [{ label: 'IPO', value: 'A bank helps you sell', explain: 'You raise new money, and the bank keeps some.' }, { label: 'Direct listing', value: 'No bank sets the price', explain: 'The owners sell their shares straight to everyone.' }, { label: 'SPAC', value: 'Join a company that’s already public', explain: 'It has no business yet, just cash. It buys yours.' }], sentiment: 'positive' };
 
 // ─── LESSON 15 SVGs (Financial Distress & Restructuring) ───
-const CF15_HOOK: AnimatedVisual = { type: 'line', title: 'GM: Distress to Rebirth', points: [{ label: '2009 debt', value: '$172B', explain: 'One hundred seventy two billion dollars was more than GM could ever earn its way out of. In a good year the company cleared roughly $7 billion, so paying that back honestly would have taken longer than a whole working life.' }, { label: 'After Chapter 11', value: '$17B', explain: '$172B down to $17B means ninety percent of the debt was not repaid, it was erased. Bondholders were handed stock in the new company and told the old claim no longer existed.' }, { label: '2011 profit', value: '$7.6B', explain: 'Two years after the largest industrial bankruptcy in American history, GM earned $7.6 billion. Same factories, same workers, same cars. The only thing that changed was who had a claim on the cash.' }], trend: 'up', footer: 'Bankruptcy didn\'t kill GM, it saved it', sentiment: 'positive' };
+const CF15_HOOK: AnimatedVisual = { type: 'comparison', title: 'GM in 2009', rows: [{ label: 'June 1', value: 'Bankrupt', explain: 'It owed $172 billion.' }, { label: 'July 10', value: 'Back in business', explain: 'Forty days later, with far less debt and fewer brands.' }, { label: 'From taxpayers', value: '$49.5 billion', explain: 'The government got most of it back, but not all.' }], sentiment: 'positive' };
 const CF15_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Lehman Brothers', value: '$639B bankruptcy', detail: 'No viable restructuring path, pure liquidation', footer: 'Triggered a crisis that destroyed $10T worldwide', sentiment: 'negative', sprite: 'bank-run' };
 const CF15_STAKES_WITH: AnimatedVisual = { type: 'line', title: 'Marvel: Restructured & Reborn', points: [{ label: '1996 debt', value: '$700M', explain: 'Marvel owed $700 million while selling comic books. The characters that would later carry an entire movie industry sat on the books as almost worthless, so creditors saw a dying printer rather than Spider-Man.' }, { label: '1998 restructured', value: '$250M', explain: 'The $700 million was not paid down, it was negotiated down to $250 million. Creditors gave up about 64 cents of every dollar they were owed because a living Marvel was worth more to them than a liquidated one.' }, { label: '2009 Disney sale', value: '$4B', explain: 'Eleven years later the same company sold for $4 billion, nearly six times the debt that almost killed it. Everything Disney paid for already existed in 1996. It just needed the balance sheet cleared before anyone could use it.' }], trend: 'up', footer: 'Marvel IP has since generated $30B+ in box office', sentiment: 'positive' };
-const CF15_DIAGRAM: AnimatedVisual = { type: 'stack', title: 'Absolute Priority Waterfall', total: 'Who Gets Paid', segments: [{ label: 'Secured Creditors', value: 'Paid first', percent: 40, color: '#10B981', explain: 'Secured means a specific object is pledged: a factory, a fleet, a warehouse. They sit at the top because they can point at a thing and call it theirs, which is why they usually recover most of what they lent.' }, { label: 'Unsecured Creditors', value: 'Next', percent: 30, color: '#3B82F6', explain: 'These lenders hold a promise and nothing else. They get only what survives the tier above them, which in Lehman worked out to about 27 cents on the dollar against 40 cents for the secured group.' }, { label: 'Preferred Stock', value: 'Then', percent: 20, color: '#F59E0B', explain: 'Preferred is called stock but it queues behind every lender in the building. The money almost always runs out somewhere above this line, so in practice the tier exists mostly on paper.' }, { label: 'Common Stock', value: 'Last, usually $0', percent: 10, color: '#EF4444', explain: 'Last means you are paid only after everyone above you is made whole, and a company filing for bankruptcy is by definition short of that. This is the real price of the leverage from lesson 4: shareholders keep all the upside and hit zero first.' }], footer: 'Common equity is almost always wiped out', sentiment: 'positive' };
-const CF15_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'Three Paths from Distress', nodes: [{ label: 'Out-of-Court Workout', value: 'Fastest, cheapest', color: '#10B981', sprite: 'handshake', explain: 'No court, no filing, no headline. The catch is that every single creditor has to say yes, so one holdout demanding full payment can push the whole company into Chapter 11 anyway.' }, { label: 'Prepackaged Chapter 11', value: '30-60 days', color: '#3B82F6', sprite: 'stopwatch', explain: 'The deal is agreed before filing, and the court is used only to stamp it and bind the holdouts. That is the whole reason it takes 30 to 60 days instead of a year, and time inside bankruptcy is what actually burns the value.' }, { label: 'Traditional Chapter 11', value: '12-18 months', color: '#F59E0B', sprite: 'hourglass', explain: 'Twelve to eighteen months of lawyers at $50 to $100 million, with the word bankruptcy attached to your name the entire time. For a retailer that is often fatal, because customers stop showing up long before the plan is confirmed.' }], footer: 'Pre-packs preserve business value by minimizing court time', sentiment: 'positive', sprite: 'arrow-split' };
+const CF15_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The Line to Get Paid', nodes: [{ label: 'Safe lenders', value: 'First', sprite: 'vault', explain: 'Their loans were tied to buildings or machines.' }, { label: 'Other lenders', value: 'Next', sprite: 'bank', explain: 'They get what’s left, often only part of it.' }, { label: 'Special shares', value: 'Then', sprite: 'certificate', explain: 'Called preferred stock. They rarely see much.' }, { label: 'Regular owners', value: 'Last', sprite: 'crowd', explain: 'Usually $0.' }] };
+const CF15_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Three Ways Out', rows: [{ label: 'Make a deal', value: 'Fast and cheap', explain: 'But one stubborn lender can ruin it.' }, { label: 'Agree first, then file', value: '30 to 60 days', explain: 'The judge mostly just checks the plan.' }, { label: 'File, then fight it out', value: '12 to 18 months', explain: 'Lawyers get paid the whole time.' }], sentiment: 'positive' };
 
 // ─── LESSON 16 SVGs (International Corporate Finance) ───
-const CF16_HOOK: AnimatedVisual = { type: 'metric', title: 'Swiss Franc Unpegged (2015)', value: '+30% in minutes', detail: 'Unhedged franc-debt obligations exploded overnight', footer: '40% of S&P 500 revenue comes from abroad', sentiment: 'negative', sprite: 'bolt' };
+const CF16_HOOK: AnimatedVisual = { type: 'comparison', title: 'A Home Loan in Francs (Example)', rows: [{ label: 'They owe', value: '100,000 francs', explain: 'That number never changed.' }, { label: 'To pay it on Wednesday', value: '355,000 zlotys', explain: 'Zlotys are the money they earn in Poland.' }, { label: 'To pay it on Friday', value: 'About 420,000 zlotys', explain: 'Same loan, same house, a much bigger bill.' }], sentiment: 'negative' };
 const CF16_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Unmanaged Currency Risk', value: '$50B+ erased', detail: 'The strong 2022 dollar erased multinational profits', footer: 'Microsoft lost $595M in a single quarter on FX', sentiment: 'negative', sprite: 'chart-down' };
 const CF16_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Toyota: Natural Hedging', value: 'Factories in markets', detail: 'US-built cars unaffected when the yen strengthens', footer: 'Operational hedge saved Toyota billions', sentiment: 'positive', sprite: 'factory' };
-const CF16_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'Three Types of FX Exposure', items: [{ label: 'Transaction', value: 'Contractual cash flows', color: '#A451E6', sprite: 'receipt', explain: 'The euro is worth 1.10 dollars the day you sign and 1.05 dollars the day you get paid, so a 10 million euro invoice lands as 10.5 million dollars instead of 11. Same goods, same price, half a million gone between signature and settlement.' }, { label: 'Translation', value: 'Consolidated statements', color: '#3B82F6', sprite: 'book', explain: 'Microsoft\'s European sales in euros did not fall at all. The dollar got stronger, so those same euros converted into 595 million fewer dollars in one quarter. Nothing about the business changed, only the ruler used to measure it.' }, { label: 'Economic', value: 'Long-term competitive position', color: '#F59E0B', sprite: 'hourglass', explain: 'This one has no invoice to hedge. If the yen falls 20 percent, Japanese carmakers can cut US sticker prices 20 percent and still bring home the same yen. No forward contract fixes that, which is why Toyota\'s answer was a factory in Kentucky.' }], footer: 'Match the currency of debt to the currency of revenue', sentiment: 'positive', sprite: 'globe' };
-const CF16_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'Country Risk Spectrum', nodes: [{ label: 'Developed Markets', value: 'Low risk, low returns', color: '#10B981', sprite: 'shield', explain: 'Low returns is not a flaw here, it is the price of a place where courts enforce contracts and nobody seizes your plant. Investors settle for 2 to 3 percent growth because they expect to actually collect it.' }, { label: 'Emerging Markets', value: 'Moderate risk, higher returns', color: '#F59E0B', sprite: 'seedling', explain: 'The 6 to 8 percent growth is the headline, but a Brazil project usually carries a 4 to 5 point country risk premium on top of your US discount rate. Add that first, because the growth number alone will talk you into a bad deal.' }, { label: 'Frontier Markets', value: 'High risk, highest potential', color: '#EF4444', sprite: 'rocket', explain: 'Highest potential is doing heavy lifting in that phrase. At this end the bad outcome is not a weak quarter, it is losing the asset: Western firms wrote off more than 60 billion dollars when Russia moved against their operations in 2022.' }], footer: 'Risk-adjusted returns determine value creation', sentiment: 'positive', sprite: 'compass' };
+const CF16_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Three Kinds of Trouble', rows: [{ label: 'A deal you already made', value: 'Transaction exposure', explain: 'The money changes value before it gets to you.' }, { label: 'A business you own there', value: 'Translation exposure', explain: 'It looks smaller once you count it in dollars.' }, { label: 'Rivals in other countries', value: 'Economic exposure', explain: 'If the yen drops 20%, Japanese cars can get cheaper in America.' }], sentiment: 'negative' };
+const CF16_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Same Store, Three Countries', rows: [{ label: 'Rich and steady', value: 'Less risk, slower growth', explain: 'Like Canada or Germany.' }, { label: 'Growing fast', value: 'More risk, more growth', explain: 'Like India or Brazil.' }, { label: 'Just starting out', value: 'Big risk, big maybe', explain: 'One good year or one bad law can change everything.' }], sentiment: 'positive' };
 
 // ─── LESSON 17 SVGs (Corporate Bonds & Debt Markets) ───
-const CF17_HOOK: AnimatedVisual = { type: 'comparison', title: 'Global Markets Compared', rows: [{ label: 'Bond market', value: '$130T', percent: 100, explain: 'Every dollar of that $130 trillion is somebody\'s written promise to pay somebody else back on a fixed date. It is the bigger bar because almost every government, bank and large company borrows, while only a small slice of companies ever sell stock to the public.' }, { label: 'Stock market', value: '$70T', percent: 54, explain: '$70 trillion sounds enormous until you notice it is barely half the bar above it. Stocks get the headlines, but for every dollar of company ownership traded in the world there is close to two dollars of debt sitting quietly behind it.' }], footer: 'The bond market is how the world actually finances itself', sentiment: 'positive' };
+const CF17_HOOK: AnimatedVisual = { type: 'comparison', title: 'Apple in 2013', rows: [{ label: 'Cash it had', value: '$145 billion', explain: 'Most of it was in other countries.' }, { label: 'Tax to bring it home', value: '35%', explain: 'That was the US rule back then.' }, { label: 'Cost to borrow instead', value: 'About 2.4%', explain: 'Way cheaper than the tax.' }], sentiment: 'positive' };
 const CF17_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Ignored Bond Signals (2007)', value: '$10T destroyed', detail: 'Credit spreads widened, stock investors ignored the warning', footer: 'The bond market sees crises before stocks do', sentiment: 'negative', sprite: 'crack' };
 const CF17_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Apple: Locked-In Low Rates', value: '2.6% for 40 years', detail: 'Issued record bonds when the Fed cut rates to zero', footer: 'Those who waited paid 5%+ by 2023', sentiment: 'positive', sprite: 'lock' };
-const CF17_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'The Yield Ladder', items: [{ label: 'Treasuries', value: 30, displayValue: 'Risk-free', sprite: 'shield', explain: 'This bottom rung is not zero, it is the floor. Treasuries still pay you something like 4%, but that 4% is rent on your time only. You are being paid nothing for default risk, because the lender is the US government.' }, { label: 'Investment Grade', value: 55, displayValue: 'Moderate spread', sprite: 'check-badge', explain: 'An A-rated company pays roughly 120 basis points, meaning 1.2%, on top of that Treasury yield. On a $1 billion bond that gap costs $12 million a year, and that is the annual price of not being the US government.' }, { label: 'High Yield / Junk', value: 100, displayValue: 'Wide spread', sprite: 'flame', explain: 'A BB borrower pays 300 to 500 basis points over Treasuries, so a 4% world becomes 7 to 9% for them. Lenders set that gap against a 2 to 3% chance each year of never seeing the principal again.' }], footer: 'Credit spread = yield above treasuries for default risk', sentiment: 'positive', sprite: 'ladder' };
-const CF17_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'The Debt Financing Spectrum', nodes: [{ label: 'Bank Loans', value: 'Flexible, floating', sprite: 'handshake', explain: 'Floating rate means your interest bill moves every time the Fed does, so you never lock anything in. Companies too small or too unknown for bond buyers start here, because one bank will do the credit homework that thousands of scattered investors will not.' }, { label: 'Investment Grade Bonds', value: 'Fixed, large, cheap', sprite: 'vault', explain: 'This is the cheapest large money on earth. Apple sits here and locked 40-year borrowing at 2.6%, a rate fixed for longer than most of the people who bought those bonds will still be working.' }, { label: 'High-Yield Bonds', value: 'Expensive, growth', sprite: 'rocket', explain: 'Same instrument as the step before it, worse credit: 7 to 8% while Treasuries pay 4%. That extra 3 to 4% is the market charging for a 2 to 3% annual default chance, so this money is only worth taking if it grows something faster than 8%.' }, { label: 'Leveraged Loans', value: 'PE-backed, cov-lite', sprite: 'briefcase', explain: 'In 2021 more than 90% of these loans were covenant-lite, meaning almost no ratio tests the borrower had to keep passing. When conditions turned in 2022, lenders had no tripwire to trigger, so they learned about the trouble late and recovered less.' }], footer: 'Companies refinance when rates decline', sentiment: 'positive', sprite: 'arrow-split' };
+const CF17_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'What They Pay to Borrow (Example)', items: [{ label: 'US government', value: 4, displayValue: '4%', sprite: 'bank', explain: 'The safest one to lend to.' }, { label: 'Strong company', value: 5, displayValue: '5%', sprite: 'factory', explain: 'It will almost certainly pay you back.' }, { label: 'Shaky company', value: 9, displayValue: '9%', sprite: 'crack', explain: 'It might not, so it has to pay you more.' }], sentiment: 'negative' };
+const CF17_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'Cheap to Expensive', nodes: [{ label: 'Strong company', value: 'Pays the least', sprite: 'check-badge', explain: 'Everyone wants to lend to it.' }, { label: 'Okay company', value: 'Pays a bit more', sprite: 'scales', explain: 'Lenders look twice.' }, { label: 'Shaky company', value: 'Pays the most', sprite: 'crack', explain: 'Some of these loans never get paid back.' }] };
 
 // ─── LESSON 18 SVGs (Treasury Management & Cash Flow) ───
-const CF18_HOOK: AnimatedVisual = { type: 'metric', title: 'SVB Collapse (2023)', value: '48 hours', detail: 'Short-term deposits invested in long-term bonds, $17B lost', footer: 'A failure of the most basic treasury function', sentiment: 'negative', sprite: 'bank-run' };
+const CF18_HOOK: AnimatedVisual = { type: 'flow', title: 'How a Bank Runs Dry', nodes: [{ label: 'People put in cash', value: 'They can take it back any day', sprite: 'piggy-bank', explain: 'Many of them were young tech companies.' }, { label: 'The bank buys long bonds', value: 'That money is locked up', sprite: 'lock', explain: 'They looked safe, and they paid a little more.' }, { label: 'Rates go up', value: 'The bonds lose value', sprite: 'chart-down', explain: 'About $17 billion of value was gone.' }, { label: 'Everyone wants cash', value: 'It isn’t there', sprite: 'bank-run', explain: 'In one day, people tried to take out $42 billion.' }] };
 const CF18_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Treasury Failure: SVB', value: '$42B withdrawn', detail: 'Duration mismatch caused $17B in bond losses', footer: 'A bank run collapsed SVB in 48 hours', sentiment: 'negative', sprite: 'crack' };
 const CF18_STAKES_WITH: AnimatedVisual = { type: 'stack', title: 'Microsoft: Treasury Excellence', total: '$111B Managed', segments: [{ label: 'Ultra-safe short-term', value: '80%', percent: 80, color: '#10B981', explain: 'Eighty percent of $111 billion is about $89 billion that Microsoft can turn into spendable cash within a day or two. That is the pile that made a $69 billion cheque for Activision possible without asking anyone for permission.' }, { label: 'Diversified fixed income', value: '20%', percent: 20, color: '#3B82F6', explain: 'Only a fifth is allowed to reach for extra yield, and even that is spread across many issuers. SVB effectively ran this ratio backwards, put the bulk into long bonds, and had almost nothing liquid left when depositors showed up.' }], footer: 'Funded the $69B Activision deal without straining liquidity', sentiment: 'positive' };
-const CF18_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'The Treasurer\'s Mandate', items: [{ label: 'Cash Forecasting', value: '13-week forecast', color: '#A451E6', sprite: 'calendar', explain: 'Thirteen weeks is one quarter written out week by week. The whole point is to spot the week you run short about two months early, not on the morning the payment is due.' }, { label: 'Liquidity Management', value: 'Credit lines & reserves', color: '#A451E6', sprite: 'safety-net', explain: 'A revolver costs a fee every year even when you never touch it. Amazon pays that fee on $10 billion it almost never draws, because the day you actually need the money is the day nobody wants to lend it.' }, { label: 'Short-Term Investing', value: 'Earn on surplus', color: '#A451E6', sprite: 'coin', explain: 'Idle cash is not free, it is a bill you never see. At 4.5 percent, $2 billion parked in a plain account gives up roughly $90 million a year.' }, { label: 'Bank Relationships', value: 'Fees & facilities', color: '#A451E6', sprite: 'handshake', explain: 'Treasurers deliberately split the money across several banks even though one bank would be simpler. SVB depositors who kept everything in one place found out in 48 hours what the simpler version costs.' }], footer: 'The treasurer is the guardian of corporate survival', sentiment: 'positive', sprite: 'shield' };
-const CF18_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'The Cash Flow Statement', nodes: [{ label: 'Operating CF', value: 'Core business cash', sprite: 'factory', explain: 'This is the only one of the three a company can keep doing forever. Apple\'s $110 billion here is money customers actually handed over, not a profit figure an accountant assembled.' }, { label: 'Investing CF', value: 'Growth spending', sprite: 'seedling', explain: 'For a healthy company this number is almost always negative, and that is the good outcome: Apple\'s $11 billion goes out on chips and factories. Take it off the first column and you are left with the $99 billion of free cash flow.' }, { label: 'Financing CF', value: 'Capital provider flows', sprite: 'bank', explain: 'Dividends, buybacks and debt payments all sit here, money going back to the lenders and shareholders from lesson 4. If this is the only column putting cash in, the company is living on other people\'s money.' }], footer: 'Free Cash Flow = Operating CF − CapEx', sentiment: 'positive', sprite: 'stack-cash' };
+const CF18_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'The Treasurer’s Four Jobs', rows: [{ label: 'Look ahead', value: '13 weeks of cash', explain: 'If a bad week is coming, you see it early.' }, { label: 'Have a backup', value: 'A loan that’s ready to go', explain: 'You set it up before you need it.' }, { label: 'Put spare cash to work', value: 'Safe, and easy to reach', explain: 'A little interest on a lot of money adds up.' }, { label: 'Keep the banks close', value: 'Low fees, quick help', explain: 'You want them to pick up when you call.' }], sentiment: 'positive' };
+const CF18_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Where Cash Comes and Goes', rows: [{ label: 'Selling things', value: 'Operating', explain: 'Money from customers, minus the daily bills.' }, { label: 'Buildings and machines', value: 'Investing', explain: 'This is usually money going out.' }, { label: 'Lenders and owners', value: 'Financing', explain: 'Loans come in. Dividends go out.' }], sentiment: 'positive' };
 
 // ─── LESSON 19 SVGs (ESG & Sustainable Finance) ───
-const CF19_HOOK: AnimatedVisual = { type: 'line', title: 'Green Bond Issuance', points: [{ label: '2014', value: '$11B', explain: 'Eleven billion sounds big until you remember the whole bond market that year was counted in trillions. Green bonds were a rounding error.' }, { label: '2019', value: '$258B', explain: 'In five years the number multiplied by 23. Almost nothing in bond markets moves like that, which is when corporate treasurers started returning the calls.' }, { label: '2023', value: '$575B+', explain: '$575 billion is more than 50 times the 2014 figure. Green borrowing stopped being a gesture and became a funding channel companies plan a decade of projects around.' }], trend: 'up', footer: 'From near-zero to $575B+ in under a decade', sentiment: 'positive' };
+const CF19_HOOK: AnimatedVisual = { type: 'bars', title: 'One Bad Day for BP', items: [{ label: 'Worth before the spill', value: 180, displayValue: '$180 billion', sprite: 'factory', explain: 'One of the biggest companies in the world.' }, { label: 'Cost of the spill', value: 65, displayValue: '$65 billion', sprite: 'crack', explain: 'Cleanup, fines and lawsuits, over many years.' }], sentiment: 'negative' };
 const CF19_STAKES_WITHOUT: AnimatedVisual = { type: 'bars', title: 'ESG Failures Destroyed Value', items: [{ label: 'BP Spill', value: 65, displayValue: '$65B', sprite: 'crack', explain: 'Sixty five billion dollars for one blown out well. The market cap before the spill was $180 billion, so a single environmental failure took 36 cents of every dollar BP was worth.' }, { label: 'VW Emissions', value: 33, displayValue: '$33B', sprite: 'car', explain: 'The cheating software saved maybe a few hundred dollars of engineering per car. The bill came to $33 billion, thousands of times what that shortcut was ever worth.' }, { label: 'PG&E Wildfire', value: 30, displayValue: '$30B', sprite: 'flame', explain: 'Thirty billion in wildfire liability was more than the utility could pay, so PG&E filed for bankruptcy. Shareholders did not take a haircut, they were wiped out.' }], footer: 'ESG failures destroyed more value than most firms create', sentiment: 'negative', sprite: 'chart-down' };
 const CF19_STAKES_WITH: AnimatedVisual = { type: 'line', title: 'Orsted: ESG as Strategy', points: [{ label: '2016 share price', value: '$36', explain: 'In 2016 this was still Danish Oil and Natural Gas, an oil and gas utility, and the market priced it like one.' }, { label: '2021 share price', value: '$216', explain: 'From $36 to $216 is six times your money in five years. The company did not paint a green label on an oil business, it sold the oil business and rebuilt around offshore wind.' }], trend: 'up', footer: 'Transformed into the world\'s largest offshore wind developer', sentiment: 'positive' };
-const CF19_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'The Three Pillars of ESG', items: [{ label: 'Environmental', value: 'Carbon, climate risk', color: '#10B981', sprite: 'tree', explain: 'Split this pillar in two. Physical risk is a hurricane flooding your warehouse. Transition risk is a carbon tax making your product uneconomic. A coal miner and a beachfront hotel both carry E risk, and they are opposite kinds.' }, { label: 'Social', value: 'Labor, supply chain', color: '#3B82F6', sprite: 'factory', explain: 'The Nike sweatshop story cut the stock in half, and nobody in that supply chain was a Nike employee. S risk lives in the factories you contract with, not only the ones you own.' }, { label: 'Governance', value: 'Board, transparency', color: '#A451E6', sprite: 'magnifier', explain: 'Cambridge Analytica erased $120 billion at Facebook and no pipeline ever leaked. G is the pillar that decides whether the other two get reported honestly, which is why it links most tightly to returns.' }], footer: 'ESG risks compound, VW\'s scandal hit all three', sentiment: 'positive', sprite: 'scales' };
-const CF19_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'ESG Integration in Valuation', nodes: [{ label: 'ESG Factors', sprite: 'seedling', explain: 'The input, and it is not a score copied off a website. It is the short list of things that can actually move cash in this industry: carbon for a utility, water for a chip plant, almost neither for a software firm.' }, { label: 'Revenue, Costs, WACC, Terminal Value', sprite: 'arrow-split', explain: 'Four doors, not one. Carbon taxes hit costs, a 7 basis point greenium on $1 billion shaves WACC, and stranded assets quietly eat terminal value, which is usually the biggest slice of the whole valuation.' }, { label: 'Adjusted DCF', sprite: 'hourglass', explain: 'This is the same discounted cash flow model from lesson 5, with no new math bolted on. Only the inputs changed, which is why an ESG claim has to become a number before it can reach this box.' }, { label: 'ESG-Integrated Fair Value', sprite: 'price-tag', explain: 'One price comes out the end, not an ESG rating stapled beside the price. If your sustainability view never moves this number, it was a press release, not financial analysis.' }], footer: 'Material ESG factors vary by industry', sentiment: 'positive', sprite: 'calculator' };
+const CF19_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'What Does Each Letter Ask?', rows: [{ label: 'E', value: 'Does it hurt the planet?', explain: 'Pollution, waste and energy.' }, { label: 'S', value: 'Does it treat people well?', explain: 'In the 1990s, Nike lost fans over bad factories.' }, { label: 'G', value: 'Is anyone watching the boss?', explain: 'A board that can say no, and honest numbers.' }], sentiment: 'positive' };
+const CF19_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'From Smoke to Share Price', nodes: [{ label: 'Something goes wrong', value: 'A spill, a fine, a lawsuit', sprite: 'factory', explain: 'Or a new law that charges for pollution.' }, { label: 'The money changes', value: 'Lower sales or higher costs', sprite: 'receipt', explain: 'If nothing changes here, it doesn’t matter to investors.' }, { label: 'The value changes', value: 'And so does the price', sprite: 'chart-down', explain: 'People pay less for a company that will earn less.' }] };
 
 // ─── LESSON 20 SVGs (Financial Regulation & Compliance) ───
-const CF20_HOOK: AnimatedVisual = { type: 'metric', title: 'Dodd-Frank Act (2010)', value: '2,300 pages', detail: 'Born after the crisis destroyed $10T and 8.7M jobs', footer: 'Every major financial regulation was written in blood', sentiment: 'negative', sprite: 'book' };
+const CF20_HOOK: AnimatedVisual = { type: 'flow', title: 'A Disaster, Then a Rule', nodes: [{ label: 'Banks fail', value: '1933', sprite: 'bank-run', explain: 'So the government began protecting your savings account.' }, { label: 'Enron lies', value: '2002', sprite: 'crack', explain: 'So bosses must sign for their numbers. That’s the SOX law.' }, { label: 'Banks bet too much', value: '2010', sprite: 'dice', explain: 'So they face new limits. That’s the Dodd-Frank law.' }, { label: 'Banks run low on cushion', value: '2017', sprite: 'safety-net', explain: 'So the whole world agreed on bigger ones. That’s Basel III.' }] };
 const CF20_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Wirecard: Regulation Circumvented', value: '€1.9B fabricated', detail: 'Auditors failed to verify bank statements for three years', footer: 'The €24B company collapsed in days', sentiment: 'negative', sprite: 'crack' };
 const CF20_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'JPMorgan: Compliance Advantage', value: '$12B/year invested', detail: '$50B+ capital cushion above requirements', footer: 'Compliance enabled the $200B First Republic acquisition', sentiment: 'positive', sprite: 'shield' };
-const CF20_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'Major Financial Regulations', nodes: [{ label: 'Glass-Steagall', value: '1933', sprite: 'bank', explain: '1933 is four years after the crash, and the fix was a wall: the bank holding your family\'s savings could not also gamble in the stock market. That wall stood for 66 years before Congress tore it down in 1999, nine years before the next crash.' }, { label: 'SOX', value: '2002', sprite: 'certificate', explain: 'Enron collapsed in December 2001 and this law was signed seven months later. Congress moves that fast only when 4,500 people have just been laid off in a single week and watched their retirement savings vanish with the stock.' }, { label: 'Dodd-Frank', value: '2010', sprite: 'scales', explain: 'Two years after the crisis, and 2,300 pages long. Compare that with SOX arriving in seven months: the bigger the mess, the thicker the rulebook and the slower it shows up.' }, { label: 'Basel III', value: '2017', sprite: 'vault', explain: 'This is the odd one out, because it is not any single country\'s law. It is banks in dozens of countries agreeing on the same floor, and the floor they picked, 4.5% Common Equity Tier 1, is more than double the 2% that was in place when 2008 hit.' }], footer: 'Compliance is a strategic function, not just a cost center', sentiment: 'positive', sprite: 'calendar' };
-const CF20_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'Compliance in Practice', items: [{ label: 'Tone at the Top', value: 'Leadership sets culture', color: '#A451E6', sprite: 'compass', explain: 'No control catches a boss who wants the numbers to lie. At Wirecard the fake 1.9 billion euros was signed off from the top, so the two layers underneath never stood a chance.' }, { label: 'Controls & Testing', value: 'Verify, don\'t trust', color: '#A451E6', sprite: 'magnifier', explain: 'Verify means a person actually pulls the bank statement and matches the number on it. Wirecard\'s auditors skipped that one step for three years, and three years is how long a 24 billion euro company can look healthy on paper.' }, { label: 'Whistleblower Channels', value: 'Surface issues early', color: '#A451E6', sprite: 'chat', explain: 'Enron\'s Sherron Watkins wrote her warning memo in August 2001, four months before the bankruptcy. A channel that reaches the board instead of the person being accused buys you those four months.' }], footer: 'A culture of regulatory excellence prevents catastrophe', sentiment: 'positive', sprite: 'safety-net' };
+const CF20_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'What Does Each Rule Stop?', rows: [{ label: 'SOX', value: 'Lying about the numbers', explain: 'The boss has to sign, and can go to prison.' }, { label: 'Volcker Rule', value: 'Banks gambling', explain: 'No risky bets just for themselves.' }, { label: 'Stress test', value: 'Nasty surprises', explain: 'Fail it, and the bank can’t pay out as much to its owners.' }, { label: 'Basel III', value: 'Thin cushions', explain: 'The bank’s own money takes the first hit, not yours.' }], sentiment: 'positive' };
+const CF20_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'Three Chances to Catch It', nodes: [{ label: 'The workers', value: 'Do it right', sprite: 'briefcase', explain: 'Most problems should stop here.' }, { label: 'The rules team', value: 'Watch closely', sprite: 'magnifier', explain: 'They look for things that seem off.' }, { label: 'The checkers', value: 'Test everyone', sprite: 'check-badge', explain: 'They don’t work for the people they check.' }] };
 
 // ─── LESSON 21 SVGs (Startup Finance & Venture Funding) ───
-const CF21_HOOK: AnimatedVisual = { type: 'metric', title: 'Thiel\'s Facebook Bet (2004)', value: '$500K → $1B+', detail: '10.2% stake delivered a 2,000x return', footer: 'For every Facebook, a thousand startups return zero', sentiment: 'positive', sprite: 'rocket' };
+const CF21_HOOK: AnimatedVisual = { type: 'bars', title: 'Ten Startups, $1 Million in Each (Example)', items: [{ label: 'Five that failed', value: 0, displayValue: '$0', sprite: 'crack', explain: 'You put in $5 million and got nothing back.' }, { label: 'Four that did okay', value: 8, displayValue: '$8 million', sprite: 'coin', explain: 'You put in $4 million, so you doubled it.' }, { label: 'One big hit', value: 50, displayValue: '$50 million', sprite: 'rocket', explain: 'This one paid for all the others.' }], sentiment: 'positive' };
 const CF21_STAKES_WITHOUT: AnimatedVisual = { type: 'bars', title: 'SoftBank Vision Fund Losses', items: [{ label: 'WeWork', value: 100, displayValue: '$18.5B ~$0', sprite: 'crack', explain: 'SoftBank put in 18.5 billion dollars and got back close to nothing. This one company lost more than half of the fund\'s entire 27 billion in cumulative losses.' }, { label: 'Uber', value: 43, displayValue: '$8B loss', sprite: 'car', explain: 'Uber was a real business that actually went public, and SoftBank still lost 8 billion on it. The company was fine. The price SoftBank paid in 2019 was the problem.' }, { label: 'Wirecard', value: 16, displayValue: '$3B gone', sprite: 'magnifier', explain: 'Wirecard was not a good idea that went wrong, it was a fraud. All 3 billion went to zero with nothing left to sell, which is what happens when nobody checks the books.' }], footer: '$27B in cumulative losses, overpaying destroys returns', sentiment: 'negative', sprite: 'chart-down' };
 const CF21_STAKES_WITH: AnimatedVisual = { type: 'bars', title: 'Sequoia: The Venture Model', items: [{ label: 'Apple', value: 60, displayValue: '$150K → billions', sprite: 'seedling', explain: '150 thousand dollars is less than a parking space in San Francisco costs today, and it bought a slice of Apple. That is why funds will write tiny checks into things that look like toys.' }, { label: 'Google', value: 80, displayValue: '$12.5M → $5B+', sprite: 'tree', explain: '12.5 million became over 5 billion, roughly 400 times the money in. That single line paid for hundreds of Sequoia investments that returned nothing at all.' }, { label: 'WhatsApp', value: 100, displayValue: '$60M → $3B', sprite: 'phone', explain: '60 million became 3 billion in about five years, and it arrived as real cash from Facebook, not as a paper valuation. A 50x return that you can actually spend is rare.' }], footer: 'Invest early, price disciplined, win big, 100x+ to LPs', sentiment: 'positive', sprite: 'chart-up' };
-const CF21_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The Funding Funnel', nodes: [{ label: '1,000 startups', sprite: 'lightbulb', explain: 'Start counting here. Nine hundred of these thousand never raise a single outside dollar, so most founders never even reach the second box.' }, { label: '100 seed funded', sprite: 'coin', explain: 'One in ten gets seed money. That first check is usually 500 thousand to 3 million, and Y Combinator\'s version buys about 7 percent of the whole company.' }, { label: '20 Series A', sprite: 'ladder', explain: 'Four out of five seed funded startups never raise again. Seed money buys roughly 18 months, and if the product has no traction by then the account simply empties.' }, { label: '5 Series C', sprite: 'stack-cash', explain: 'Five out of the original thousand, so half of one percent. By now the company is raising 50 million or more, and the founders have been diluted through four separate rounds.' }, { label: '1-2 IPO/exit', sprite: 'trophy', explain: 'One or two out of a thousand, about 0.15 percent. Those one or two have to cover the 998 that failed and still hand the fund a profit on top.' }], footer: 'The power law: a few winners pay for hundreds of losers', sentiment: 'positive', sprite: 'funnel' };
-const CF21_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'Term Sheet Anatomy', nodes: [{ label: 'Valuation', value: 'Headline number', sprite: 'price-tag', explain: 'This is the only number that makes the press release, and it is the one founders repeat at parties. In any exit under 100 million it matters least, because the next three boxes decide who actually touches the money.' }, { label: 'Liquidation Preference', value: 'Who gets paid first', sprite: 'scale-tip', explain: 'A 1x preference on 10 million invested means that investor takes the first 10 million of any sale. If the company sells for 8 million, the founders who own most of the shares get exactly zero.' }, { label: 'Anti-Dilution', value: 'Downside protection', sprite: 'shield', explain: 'If the next round prices shares lower, this quietly hands the earlier investor extra shares to repair their average price. Those shares come out of everyone without the clause, so a down round lands hardest on the founders.' }, { label: 'Board Composition', value: 'Who controls', sprite: 'key', explain: 'Owning and controlling are two different things. A founder can hold 60 percent of the shares and still be fired, because hiring and firing the CEO is a board vote, not a shareholder vote.' }], footer: 'Terms matter more than the headline valuation', sentiment: 'positive', sprite: 'certificate' };
+const CF21_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'What Happens to 1,000 Startups? (Example)', nodes: [{ label: '1,000 try', value: 'An idea and some friends', sprite: 'lightbulb', explain: 'Most never raise a dollar.' }, { label: '100 get early cash', value: 'A first product', sprite: 'seedling', explain: 'Called the seed round.' }, { label: '20 grow', value: 'Real customers', sprite: 'chart-up', explain: 'This is Series A, B and C.' }, { label: '1 or 2 win big', value: 'Sold, or on the stock market', sprite: 'trophy', explain: 'These pay for everyone else.' }] };
+const CF21_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'More Than Just the Price', rows: [{ label: 'The price', value: 'What’s it worth?', explain: 'Everyone talks about this one.' }, { label: 'Who gets paid first?', value: 'Often the investors', explain: 'In a small sale, there may be nothing left for you.' }, { label: 'Who’s in charge?', value: 'Seats on the board', explain: 'You can lose control and still own a lot.' }], sentiment: 'positive' };
 
 // ─── LESSON 22 SVGs (Executive Compensation & Incentives) ───
-const CF22_HOOK: AnimatedVisual = { type: 'metric', title: 'Musk\'s Tesla Pay (2021)', value: '$56B / $0 salary', detail: 'Entirely tied to market cap and revenue milestones', footer: 'Average S&P 500 CEO: $16.7M, 340x the median worker', sentiment: 'positive', sprite: 'paycheck' };
+const CF22_HOOK: AnimatedVisual = { type: 'comparison', title: 'Two Ways to Pay a Boss', rows: [{ label: 'Musk at Tesla', value: '$0 for sure', explain: 'He could earn up to $56 billion, but only if Tesla grew enormous.' }, { label: 'An average big-company boss', value: '$16.7 million a year', explain: 'That was 2022. Some of it came even in a bad year.' }], sentiment: 'positive' };
 const CF22_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Lehman: Misaligned Pay', value: '$484M to CEO', detail: 'Rewarded short-term risk-taking with no downside', footer: 'Shareholders lost everything; the CEO kept his millions', sentiment: 'negative', sprite: 'scale-tip' };
 const CF22_STAKES_WITH: AnimatedVisual = { type: 'line', title: 'Musk\'s Tesla Plan: Aligned', points: [{ label: 'Start', value: '$50B', explain: '$50B was the price of admission, not the prize. Every tranche of Musk\'s package sat above this line, so on the day it was signed the whole thing was worth exactly zero.' }, { label: 'Milestones', value: '$650B+', explain: '$650B is thirteen times the starting point, and it was the last of twelve separate hurdles. Stop at eleven and that final slice pays nothing, no matter how good the year was.' }, { label: 'Result', value: '$1.2T', explain: '$1.2T is 24 times $50B. Shareholders turned $1 into $24 before Musk collected anything, so the $56B reads as a receipt for their gain rather than a bill charged against it.' }], trend: 'up', footer: 'Pay $0 unless shareholders won, they got a 24x return', sentiment: 'positive' };
-const CF22_DIAGRAM: AnimatedVisual = { type: 'stack', title: 'The CEO Pay Package', total: '100% of Pay', segments: [{ label: 'Base Salary', value: '10-15%', percent: 13, color: '#3B82F6', explain: 'This is the only slice that arrives whether the company doubles or halves. On the median $16.7M package that is roughly $2M of certainty against about $14M of maybe.' }, { label: 'Annual Bonus', value: '15-25%', percent: 22, color: '#F59E0B', explain: 'This slice settles in cash every twelve months, so it only ever pays for what happened this year. That short clock is why an EPS bonus quietly pushes a CEO toward a buyback instead of a research budget.' }, { label: 'Stock Options', value: '25-35%', percent: 30, color: '#A451E6', explain: 'Options are the one slice that can go to zero while the company is still perfectly healthy. End a dollar under the strike price and about 30 percent of the package pays nothing at all.' }, { label: 'Performance Shares', value: '25-35%', percent: 35, color: '#10B981', explain: 'The biggest slice, and the only one that asks how you did against rivals rather than against zero. Beat the peer median on TSR and it vests, merely match it and most of it evaporates.' }], footer: 'Equity-heavy pay creates the strongest alignment', sentiment: 'positive' };
-const CF22_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'Compensation Design Principles', items: [{ label: 'Pay for Performance', value: 'Pay varies with outcomes', color: '#A451E6', sprite: 'target', explain: 'Roughly two thirds of a typical package already moves with the share price, so the real question is not whether pay varies but how far down it can go. If the floor is still $16M, nothing is actually varying.' }, { label: 'Long-Term Orientation', value: '3-5 year vesting', color: '#A451E6', sprite: 'hourglass', explain: 'Three to five years is longer than most bad decisions stay hidden. Vest that slowly and the person who booked the profit is still holding the stock when the bill for it arrives.' }, { label: 'Downside Exposure', value: 'Real losses if poor', color: '#A451E6', sprite: 'chart-down', explain: 'This is the exact rule Lehman skipped. Fuld\'s $484M was already banked, so 2008 cost him future pay and not one dollar of past pay, and past pay was where all the money was.' }], footer: 'The best packages use multiple balanced metrics', sentiment: 'positive', sprite: 'compass' };
+const CF22_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'A Big Boss’s Pay (Example)', items: [{ label: 'Salary', value: 12, displayValue: '12%', sprite: 'paycheck', explain: 'It comes every year, no matter what.' }, { label: 'Yearly bonus', value: 20, displayValue: '20%', sprite: 'gift', explain: 'For hitting this year’s goals.' }, { label: 'Options', value: 32, displayValue: '32%', sprite: 'chart-up', explain: 'Worth nothing unless the stock goes up.' }, { label: 'Shares they earn', value: 36, displayValue: '36%', sprite: 'certificate', explain: 'They have to stay, and often hit goals too.' }], sentiment: 'positive' };
+const CF22_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'What Makes a Good Deal?', rows: [{ label: 'It goes up and down', value: 'Win together, lose together', explain: 'If owners lose money, the boss should too.' }, { label: 'It takes years', value: '3 to 5, not 1', explain: 'So nobody can fake one good year and leave.' }, { label: 'It can be taken back', value: 'Called a clawback', explain: 'If the numbers were fake, the money comes back.' }], sentiment: 'positive' };
 
 // ─── LESSON 23 SVGs (Corporate Tax Strategy) ───
-const CF23_HOOK: AnimatedVisual = { type: 'comparison', title: 'Statutory vs. Effective Tax', rows: [{ label: 'Statutory rate', value: '21%', percent: 100, explain: '21 cents of every dollar of profit is what the law says. Almost no large company hands over that much, so treat 21% as the sticker price, not the final bill.' }, { label: 'Amazon effective (2020)', value: '9.4%', percent: 45, explain: '9.4% of $21.3 billion is about $2.0 billion. At the full 21% the bill would have been $4.5 billion, so the gap kept roughly $2.5 billion inside the company in one year.' }], footer: 'The gap is the value of legal tax strategy', sentiment: 'positive' };
+const CF23_HOOK: AnimatedVisual = { type: 'bars', title: 'Amazon’s US Taxes in 2020', items: [{ label: 'The tax rate', value: 21, displayValue: '21%', sprite: 'tax-form', explain: 'This is the rate on paper.' }, { label: 'What it really paid', value: 9.4, displayValue: '9.4%', sprite: 'receipt', explain: 'It used rules that let it count some costs early.' }], sentiment: 'negative' };
 const CF23_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Apple: Tax Strategy Backfired', value: '€13B back taxes', detail: 'The EU ruled the "Double Irish" structure illegal', footer: 'Aggressive planning created reputational and financial risk', sentiment: 'negative', sprite: 'scales' };
 const CF23_STAKES_WITH: AnimatedVisual = { type: 'grid', title: 'Amazon: Legal Tax Efficiency', items: [{ label: 'Accelerated Depreciation', color: '#10B981', sprite: 'hourglass', explain: 'The warehouse costs the same either way. Taking the deduction now instead of spreading it across the years the building gets used just means Amazon holds that cash while it is still worth the most.' }, { label: 'R&D Tax Credits', color: '#10B981', sprite: 'lightbulb', explain: 'A credit is not a deduction. A dollar of R&D credit cuts the tax bill by a full dollar, while a dollar of deduction only cuts it by 21 cents.' }, { label: 'Stock-Comp Deductions', color: '#10B981', sprite: 'certificate', explain: 'Amazon deducts more than $10 billion a year for shares handed to staff, cash it never wrote a check for. Paying people in stock buys a deduction with paper.' }, { label: 'Loss Carryforwards', color: '#10B981', sprite: 'chart-down', explain: 'The $3 billion Amazon lost back when everyone called it doomed is what shielded its first profitable years. Early failure got banked and spent later.' }], footer: 'Reinvested tax savings funded the AWS empire', sentiment: 'positive', sprite: 'shield' };
-const CF23_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The Tax Funnel', nodes: [{ label: 'Gross Revenue', sprite: 'stack-cash', explain: 'Nothing here is taxed yet. Tax never touches the top line, which is how a company can sell hundreds of billions of dollars of goods and still owe close to nothing.' }, { label: '− COGS & OpEx', sprite: 'factory', explain: 'Wages, shipping, servers. These come off first and nobody calls it tax planning, it is just what the business cost to run.' }, { label: '− Tax Shields', sprite: 'umbrella', explain: 'This is the one step a CFO actually fights over: interest, depreciation and credits. Everything above this line is arithmetic, this line is strategy.' }, { label: 'Taxable Income × Rate', sprite: 'calculator', explain: 'The 21% only bites what survived the funnel. Shrink the number entering this box and the rate itself stops mattering much.' }, { label: 'Taxes Owed', sprite: 'tax-form', explain: 'In the worked case, $1 billion of profit ends up owing $86.5 million. Divide that back out and the real rate is 8.65%, not 21%.' }], footer: 'Interest, depreciation, and credits shrink the bill', sentiment: 'positive', sprite: 'funnel' };
-const CF23_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'Strategic Tax Decisions', items: [{ label: 'Capital Structure', value: 'Interest deductibility', color: '#A451E6', sprite: 'scale-tip', explain: 'Interest is deductible, dividends are not. At 21%, $10 billion of debt carries a shield worth about $2.1 billion, which is why cash-rich firms still borrow.' }, { label: 'Location', value: 'State & country rates', color: '#A451E6', sprite: 'globe', explain: 'Wyoming charges 0%, New Jersey 11.5%, Ireland 12.5%. Moving a legal address is the cheapest move on this board because no factory has to move with it.' }, { label: 'M&A Structure', value: 'Asset vs. stock deal', color: '#A451E6', sprite: 'handshake', explain: 'Same $2 billion price, two different tax outcomes. The asset deal steps the basis up, and that extra depreciation is worth roughly $450 million today, over a fifth of what you paid.' }, { label: 'Stock Comp', value: 'Deduction at vesting', color: '#A451E6', sprite: 'paycheck', explain: 'The deduction lands at vesting, valued at whatever the shares are worth that day. If the stock has run up, the tax break grows even though the cost booked years earlier never changed.' }], footer: 'Taxes influence every major corporate finance decision', sentiment: 'positive', sprite: 'compass' };
+const CF23_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'From Sales to Taxes', nodes: [{ label: 'Money comes in', value: 'All your sales', sprite: 'cart', explain: 'You don’t pay tax on all of it.' }, { label: 'Take off the costs', value: 'Pay, rent, interest', sprite: 'receipt', explain: 'Every real cost makes the bill smaller.' }, { label: 'Pay tax on the rest', value: '21% in America', sprite: 'tax-form', explain: 'Your state may want some too.' }, { label: 'Take off credits', value: 'Straight off the bill', sprite: 'gift', explain: 'Like a coupon for doing research.' }] };
+const CF23_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Where Do Taxes Show Up?', rows: [{ label: 'How you borrow', value: 'Interest lowers your tax', explain: 'Dividends don’t. That’s one reason companies like loans.' }, { label: 'Where you build', value: '0% in some states, 11.5% in New Jersey', explain: 'And 12.5% in Ireland, for a long time.' }, { label: 'How you pay workers', value: 'Shares count as a cost', explain: 'Amazon saves a lot this way.' }], sentiment: 'positive' };
 
 // ─── LESSON 24 SVGs (Financial Engineering & Structured Products) ───
-const CF24_HOOK: AnimatedVisual = { type: 'metric', title: 'CDS Market by 2007', value: '$62 trillion', detail: 'Larger than the entire world\'s GDP', footer: 'Financial engineering amplified a US housing problem globally', sentiment: 'negative', sprite: 'globe' };
+const CF24_HOOK: AnimatedVisual = { type: 'flow', title: 'From Your House to a Stranger', nodes: [{ label: 'You get a home loan', value: 'The bank gives you cash', sprite: 'house', explain: 'You promise to pay it back for 30 years.' }, { label: 'The bank sells it', value: 'It gets its money now', sprite: 'handshake', explain: 'So it cares less if you pay it back.' }, { label: 'Loans go in one pot', value: 'Thousands of them', sprite: 'bank', explain: 'The pot collects everyone’s payments.' }, { label: 'Slices get sold', value: 'Safe ones and risky ones', sprite: 'pie-slice', explain: 'People all over the world buy them.' }] };
 const CF24_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'CDOs Misused', value: 'AAA → massive loss', detail: 'Subprime mortgages packaged as "safe" senior tranches', footer: 'CDOs amplified the housing bust into a global crisis', sentiment: 'negative', sprite: 'crack' };
 const CF24_STAKES_WITH: AnimatedVisual = { type: 'line', title: 'MBS: Engineering Used Well', points: [{ label: 'Past', value: '40% owned', explain: 'Before securitization a bank had to sit on every mortgage for 30 years, so it could only lend what it already held. That ceiling is why only 40 families in 100 owned their home.' }, { label: 'Today', value: '65% owned', explain: 'Selling the loans on lets the same dollar fund a new mortgage every few months. Same bank capital, 25 more families in every 100 with a house, which is what the tool does when nobody abuses it.' }], trend: 'up', footer: 'Securitization funded 50 years of expanding homeownership', sentiment: 'positive' };
-const CF24_DIAGRAM: AnimatedVisual = { type: 'stack', title: 'Tranching a $1B Mortgage Pool', total: '$1B Pool', segments: [{ label: 'Senior (AAA)', value: '$700M', percent: 70, color: '#10B981', explain: 'Seven tenths of the pool sits behind a $300M cushion, so losses must chew through 30 percent of every mortgage before this slice loses a cent. The cushion earned the AAA, not the mortgages.' }, { label: 'Mezzanine (BBB)', value: '$200M', percent: 20, color: '#F59E0B', explain: 'This $200M is protected, but only by a buffer half its own size. It is fine in a normal year and gone fast in a year where the whole country defaults at once.' }, { label: 'Equity (first loss)', value: '$100M', percent: 10, color: '#EF4444', explain: 'This slice eats the first $100M of losses, which is the entire reason it pays 15 percent while the senior slice pays 3. At an 8 percent default rate it loses 80 percent of its value and the other two lose nothing.' }], footer: 'Equity absorbs losses first; senior is paid last', sentiment: 'positive' };
-const CF24_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'Evolution of Financial Engineering', nodes: [{ label: 'Simple Bonds', sprite: 'certificate', explain: 'One borrower, one promise, one payment. You could read the whole deal on a page and name the person who owed you money.' }, { label: 'MBS/ABS (1980s)', sprite: 'house', explain: 'Now it is 10,000 mortgages inside one bond. You stop knowing any single borrower and start trusting the average, which holds up until every borrower has the same bad year.' }, { label: 'CDOs (1990s)', sprite: 'arrow-split', explain: 'This step took the leftover BBB slices from a hundred different MBS deals and sliced them again. Agencies then stamped 83 percent of the result AAA, the same grade as a US Treasury bond.' }, { label: 'Crisis (2008)', sprite: 'bank-run', explain: 'The models assumed house prices had never fallen nationwide, so they counted the pools as diversified. Prices fell about 30 percent everywhere at once and over $300B of AAA paper took losses.' }, { label: 'Simpler CLOs (2010s)', sprite: 'briefcase', explain: 'CLOs pool corporate loans and stop at one layer: no slicing of slices. That discipline is why a $1T market walked through COVID without a rescue.' }, { label: 'Tokenization/AI (2020s)', sprite: 'network', explain: 'The layering is gone, the temptation is not. Every new wrapper claims risk has been engineered away, so the only question worth asking is who holds the first loss.' }], footer: 'The tool is neutral, impact depends on how it\'s used', sentiment: 'positive', sprite: 'hourglass' };
+const CF24_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'Who Loses First? A $1,000 Million Pot', items: [{ label: 'Safe slice', value: 700, displayValue: '$700 million', sprite: 'vault', explain: 'Loses last, and earns the least.' }, { label: 'Middle slice', value: 200, displayValue: '$200 million', sprite: 'scales', explain: 'Loses only after the risky slice is gone.' }, { label: 'Risky slice', value: 100, displayValue: '$100 million', sprite: 'dice', explain: 'Loses first, so it earns the most.' }], sentiment: 'positive' };
+const CF24_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Good Use, Bad Use', rows: [{ label: 'Good', value: 'Spread out the risk', explain: 'Banks can lend more, and buyers know what’s inside.' }, { label: 'Bad', value: 'Hide the risk', explain: 'In 2006, some loans went to people with no job and no savings.' }, { label: 'The fix', value: 'Keep a slice yourself', explain: 'Now banks must often hold 5% of the pot. If it goes bad, they lose too.' }], sentiment: 'negative' };
 
 // ─── LESSON 25 SVGs (Corporate Finance Advanced Capstone) ───
-const CF25_HOOK: AnimatedVisual = { type: 'grid', title: 'The Integrated CFO Framework', items: [{ label: 'Valuation', color: '#A451E6', sprite: 'scales', explain: 'This box sets the ceiling on every deal you sign. If your DCF says 2.5 billion and you pay 3 billion, you just handed the seller 500 million of your shareholders\' money before day one.' }, { label: 'Capital Structure', color: '#3B82F6', sprite: 'scale-tip', explain: 'Microsoft raised 77 billion in debt while sitting on cash. Not because it needed the money, but because debt at those rates cost far less than the roughly 12 percent shareholders demand.' }, { label: 'Risk Management', color: '#F59E0B', sprite: 'shield', explain: 'GE managed risk deal by deal and never at the company level. Nobody added up how much of the whole company\'s earnings depended on one credit market staying open, until 2008 answered it for them.' }, { label: 'Tax & Governance', color: '#10B981', sprite: 'tax-form', explain: 'These two share a box because they fail together. A tax structure that saves 200 million is worthless if the board approving it never asked what it was approving.' }], footer: 'Real decisions pull from every tool simultaneously', sentiment: 'positive', sprite: 'network' };
+const CF25_HOOK: AnimatedVisual = { type: 'comparison', title: 'One Pile of Cash, Four Choices', rows: [{ label: 'Build', value: 'New products, new stores', explain: 'Do it if it earns more than your money costs.' }, { label: 'Buy', value: 'Another company', explain: 'Fine, if you don’t pay too much.' }, { label: 'Pay down loans', value: 'Owe less', explain: 'Smart when trouble might be coming.' }, { label: 'Give it back', value: 'Dividends or buybacks', explain: 'Best when you’ve run out of great ideas.' }], sentiment: 'positive' };
 const CF25_STAKES_WITHOUT: AnimatedVisual = { type: 'line', title: 'GE: Siloed Finance Thinking', points: [{ label: '2000 peak', value: '$500B', explain: 'At 500 billion GE was the most valuable company on earth, and that is exactly why nobody pressed on how the quarterly numbers were being produced.' }, { label: '2008 crisis', value: '$200B', explain: 'Three hundred billion gone in eight years. GE Capital borrowed short and lent long, so when the credit market shut, the finance arm nearly took the jet engine business down with it.' }, { label: '2018', value: '$80B', explain: 'Eighty billion is 16 cents on the 2000 dollar. There is no single bad year in this line, which is the point: twenty years of decisions that each looked defensible on their own.' }], trend: 'down', footer: 'Decades of disconnected decisions lost $200B+', sentiment: 'negative' };
 const CF25_STAKES_WITH: AnimatedVisual = { type: 'line', title: 'Microsoft: Integrated Mastery', points: [{ label: '2014', value: '$300B', explain: 'The starting line is 300 billion, and in 2014 Microsoft was the company that had missed mobile. Nothing in this number promised the next ten years.' }, { label: '2019', value: '$1T', explain: 'Five years to add 700 billion, which is more than GE was worth at its all time peak. It came from the cloud pivot and the buyback program running at the same time, not one after the other.' }, { label: '2024', value: '$3T', explain: 'Three trillion is 10x in ten years. Pull it apart and it is four levers moving together: the 69 billion Activision deal, 77 billion of cheap debt, over 100 billion of buybacks, and pay tied to cloud growth.' }], trend: 'up', footer: 'Every corporate finance lever pulled together, 10x in 10 years', sentiment: 'positive' };
-const CF25_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The CFO Nexus', nodes: [{ label: 'Capital Budgeting', sprite: 'target', explain: 'Money goes in here, and lesson 11\'s rule decides which projects get any. If your WACC is 9 percent, an 8 percent project destroys value even though it turns a profit.' }, { label: 'Capital Structure', sprite: 'ladder', explain: 'This box sets the WACC the box before it has to beat. Swap equity at 12 percent for debt at 6 percent and the hurdle drops, which quietly turns projects you rejected last quarter into approvals.' }, { label: 'Working Capital', sprite: 'hourglass', explain: 'This is the plumbing from lesson 6. Cash stuck in inventory and unpaid invoices is cash you cannot invest, so shortening that cycle funds growth without asking a bank or a shareholder for anything.' }, { label: 'Risk & Tax', sprite: 'umbrella', explain: 'Both change the cash that actually arrives rather than the cash you earn. A hedge, or structuring a deal as an asset purchase, can each be worth 200 million without selling one extra unit.' }, { label: 'Governance & Returns', sprite: 'dividend', explain: 'The board decides what leaves the company. With the stock at 100 and your own DCF at 115, every 100 dollars of buyback buys 115 of value, so the hard part is the decision, not the arithmetic.' }, { label: 'Enterprise Value', sprite: 'gem', explain: 'Everything upstream collapses into one number: future cash flows discounted at WACC. Raise the cash flows or lower the WACC and this box moves. There is no third route to it.' }], footer: 'These are not separate topics, they are one system', sentiment: 'positive', sprite: 'funnel' };
-const CF25_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'The CFO Mindset', items: [{ label: 'Strategist', value: 'What to invest in', color: '#A451E6', sprite: 'compass', explain: 'This is the only one of the four that creates new value. The other three protect it. Rank projects by NPV, stop at the last positive one, and you have done this box\'s entire job.' }, { label: 'Architect', value: 'How to finance it', color: '#3B82F6', sprite: 'bank', explain: 'Same project, different funding, different answer. A billion in convertibles at 4 percent instead of straight bonds at 6 leaves 20 million a year inside the company and holds debt near 45 percent of capital rather than 57.' }, { label: 'Guardian', value: 'How to protect it', color: '#F59E0B', sprite: 'safety-net', explain: 'Guarding is not hoarding. Holding six months of cash while still buying discounted competitors is the version that works, because unused debt capacity is only an asset if you eventually spend it.' }, { label: 'Communicator', value: 'How to explain it', color: '#10B981', sprite: 'chat', explain: 'The role people skip. GE\'s numbers were legal and explained so poorly that the market stopped believing any of them, and a company nobody believes trades below what it is worth no matter what the DCF says.' }], footer: 'Financial flexibility lets you act when competitors can\'t', sentiment: 'positive', sprite: 'briefcase' };
+const CF25_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'Where Should a Dollar Go?', nodes: [{ label: 'Stay alive', value: 'Keep some cash', sprite: 'safety-net', explain: 'You can’t win if you run out.' }, { label: 'Good projects', value: 'Earn more than money costs', sprite: 'rocket', explain: 'This is where most of the value comes from.' }, { label: 'Get ready', value: 'Save for a chance', sprite: 'piggy-bank', explain: 'Great deals show up in bad times.' }, { label: 'Give back the rest', value: 'Dividends or buybacks', sprite: 'gift', explain: 'If you can’t use it well, the owners can.' }] };
+const CF25_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Four Hats, One Head', rows: [{ label: 'The picker', value: 'What do we build?', explain: 'Choose what earns more than it costs.' }, { label: 'The planner', value: 'How do we pay for it?', explain: 'Mix loans and shares, not too much of either.' }, { label: 'The guard', value: 'What could go wrong?', explain: 'Keep cash for the bad day.' }, { label: 'The storyteller', value: 'Why did we do it?', explain: 'Owners trust you when you explain.' }], sentiment: 'positive' };
 
 // Lessons 1-5 are raw object literals rather than L() calls, unlike every other
 // course file. Without this annotation TypeScript widens their `type: 'stack'`
@@ -207,7 +207,7 @@ const CF25_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'The CFO Mindset', 
 const lessons: PathwayLesson[] = [
   {
     num: 1,
-    title: 'What Is Corporate Finance?',
+    title: 'A T-Shirt Shop Grows Up',
     xp: 30,
     steps: [
       {
@@ -509,14 +509,14 @@ const lessons: PathwayLesson[] = [
   // ═══ LESSON 2 ═══
   {
     num: 2,
-    title: 'Financial Statements: The Language of Business',
+    title: 'Enron Looked Great on Paper',
     xp: 35,
     steps: [
       {
         type: 'hookOpener',
-        title: 'Profitable until the day it died',
-        fact: '82% of small businesses that fail blame cash flow problems, and many of them were reporting a profit right up until the day they closed.',
-        outcome: 'By the end you\'ll be able to name what each of the three financial statements shows, spot a company that is profitable on paper but starving for cash, and calculate a profit margin.',
+        title: 'Profitable Until the Day It Died',
+        fact: 'TechFit made a $10 million profit this year. On Friday, it can’t pay its workers. Where did the money go?',
+        outcome: 'Learn the three reports that tell you if a company is really okay.',
         visualDescription: 'A comparison of one company\'s reported profit against the cash it could actually spend',
         visual: {
           type: 'comparison',
@@ -565,26 +565,26 @@ const lessons: PathwayLesson[] = [
       {
         type: 'teachingSlide',
         sectionLabel: 'The three statements',
-        title: 'One company, three questions',
+        title: 'Three Reports, One Company',
         paragraphs: [
-          'Three documents tell a company\'s story. The income statement asks: was there a profit this period? The balance sheet asks: what is owned and owed right now? The cash flow statement asks: what cash moved in and out?',
-      'One can look healthy while another looks sick. That is why investors read all three together instead of trusting a single number.',
-        ],
+        'Every company writes three reports. The income statement says if it made money this year. The balance sheet says what it owns and owes today.',
+        'The cash flow statement follows the real money, in and out. One report can look great while another looks awful. So read all three.',
+      ],
         highlightedTerms: [
           {
             term: 'income statement',
-            definition: 'A report of revenue minus expenses over a period, ending in profit or loss.',
-            example: 'Apple\'s 2023 income statement showed about $383 billion in revenue and $97 billion in profit.',
+            definition: 'What the company sold in a year, minus what it cost. It ends in a profit or a loss.',
+            example: 'Your lemonade stand sold $50 and spent $20. That’s a $30 profit.',
           },
           {
             term: 'balance sheet',
-            definition: 'A snapshot of what a company owns and owes at one moment in time.',
-            example: 'A balance sheet dated December 31 lists that day\'s cash, inventory, and debts.',
+            definition: 'A photo of what a company owns and owes on one day.',
+            example: 'You own a $100 bike, and you owe your sister $40.',
           },
           {
             term: 'cash flow statement',
-            definition: 'A record of actual cash moving in and out during a period.',
-            example: 'A company that collected $80M and spent $95M shows negative $15M in cash flow.',
+            definition: 'A list of the real money that moved in and out.',
+            example: 'Like the list in your bank app, but for a whole company.',
           },
         ],
         diagramDescription: 'The three statements side by side, each labeled with the question it answers',
@@ -613,99 +613,71 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'match',
-        title: 'Match the statement to its job',
+        title: 'Match Each Report to Its Job',
         pairs: [
           [
             'Income statement',
-            'Profit or loss over a period',
+            'Did we make money this year?',
           ],
           [
             'Balance sheet',
-            'What it owns and owes at one moment',
+            'What do we own and owe today?',
           ],
           [
             'Cash flow statement',
-            'Actual cash moving in and out',
+            'Where did the real money go?',
           ],
         ],
       },
       {
         type: 'teachingSlide',
         atlas: {
-          hint: 'Press each of the four bars. Three of them come straight off the income statement, and the fourth one, the tallest, is the reason those three cannot pay anybody on Friday.',
-          recap: 'Profit is a subtraction and cash is a balance, and TechFit shows how far apart the two can drift: $10M reported earned while $120M sits in invoices nobody has paid. Lesson 1 said corporate finance is three decisions about cash. This is the lesson where you learn that the number on the income statement is not the cash those decisions get to spend.',
+          recap: 'Profit is a score. Cash is what pays people. A company can win on the score and still run out of money.',
         },
         sectionLabel: 'The aha',
-        title: 'Profitable and broke at the same time',
+        title: 'Rich on Paper, Broke in Real Life',
         paragraphs: [
-          'TechFit, a fitness app company, billed customers $100M this year and spent $90M, so its income statement shows a $10M profit. But $120M of that billing sits in unpaid invoices, money owed but not received.',
-      'A sale counts when it is earned, not when the cash arrives. So TechFit looks profitable on paper yet cannot cover next month\'s payroll. Profit is an opinion. Cash is a fact.',
-        ],
+        'TechFit sold $100 million and spent $90 million. That’s a $10 million profit, so its profit margin is 10%.',
+        'But customers still owe it $120 million, some from last year. Those unpaid bills are receivables. You can’t pay workers with them.',
+      ],
         highlightedTerms: [
           {
             term: 'receivables',
-            definition: 'Money customers owe a company for sales already made.',
-            example: 'TechFit\'s $120M in unpaid invoices are receivables: real sales, no cash yet.',
+            definition: 'Money customers owe for things they already got.',
+            example: 'You mowed three lawns. Two neighbors said they’d pay you next week.',
           },
           {
             term: 'profit margin',
-            definition: 'Profit divided by revenue, shown as a percent.',
-            example: '$10M profit on $100M revenue is a 10% profit margin.',
+            definition: 'Profit divided by sales, as a percent.',
+            example: 'You sell a $10 shirt that cost you $9. Your margin is 10%.',
           },
         ],
         diagramDescription: 'TechFit\'s revenue, expenses, and paper profit dwarfed by the pile of unpaid invoices',
-        diagramVisual: {
-          type: 'comparison',
-          title: 'TechFit this year',
-          rows: [
-            {
-              label: 'Revenue billed',
-              value: '$100M',
-              percent: 83, explain: 'Billed, not collected. All $100M counted the day the invoices went out, whether the customer paid in a week, paid in a year, or never paid at all.'
-            },
-            {
-              label: 'Expenses',
-              value: '$90M',
-              percent: 75, explain: 'Salaries, servers, rent. Ninety cents of every revenue dollar goes straight back out, and unlike the revenue above it, most of this left as real cash on a real date.'
-            },
-            {
-              label: 'Profit on paper',
-              value: '$10M',
-              percent: 8, explain: 'This is 100 minus 90, a subtraction and nothing more. TechFit never held a $10M pile anywhere: the number exists because two other numbers were put next to each other.'
-            },
-            {
-              label: 'Stuck in unpaid invoices',
-              value: '$120M',
-              percent: 100, explain: 'The tallest bar is money TechFit is owed, not money it has, and it is bigger than a whole year of revenue because invoices from earlier periods are still unpaid too. For every $1 of profit reported, $12 sits in somebody else\'s pocket.'
-            },
-          ],
-          footer: 'The profit is real on paper, but the cash is trapped in receivables',
-          sentiment: 'negative',
-        },
+        diagramVisual: { type: 'comparison', title: 'Where Is TechFit’s Money?', rows: [{ label: 'Sold this year', value: '$100 million', explain: 'It sent out bills for all of this.' }, { label: 'Spent', value: '$90 million', explain: 'Rent, workers and ads.' }, { label: 'Profit on paper', value: '$10 million', explain: 'Sales minus costs. It counts even if nobody has paid yet.' }, { label: 'Still owed to it', value: '$120 million', explain: 'Real money, sitting in other people’s bank accounts.' }], sentiment: 'negative' },
       },
       {
         type: 'microCheck',
-        question: 'TechFit shows a $10M profit, but $120M of its sales sit in unpaid invoices. Can it count on that profit to make payroll this month?',
+        question: 'TechFit shows a $10 million profit, but customers owe it $120 million. Can that profit pay workers on Friday?',
         options: [
-          'Yes, a reported profit means the cash is in the bank',
-          'No, the profit can be stuck in invoices customers have not paid',
+          'Yes, profit means money in the bank',
+          'No, customers still have the money',
         ],
         correct: 1,
-        explanationCorrect: 'Right. The income statement counts sales when they are earned, not when cash arrives. Payroll needs actual cash, which is why the cash flow statement matters most.',
-        explanationWrong: 'Not quite. Profit is an accounting result, not money in the bank. TechFit\'s $10M profit exists on paper while the cash sits in customers\' hands as unpaid invoices.',
+        explanationCorrect: 'The $10 million is only on paper until customers pay. Workers need real cash.',
+        explanationWrong: 'The $10 million is only on paper until customers pay. Workers need real cash.',
       },
       {
         type: 'calculator',
-        title: 'Compute TechFit\'s profit margin',
-        formula: 'profit = revenue - expenses, then margin = profit / revenue x 100. Revenue is $100M and expenses are $90M.',
+        title: 'Find TechFit’s Profit Margin',
+        formula: 'Profit is sales minus costs. Margin is profit divided by sales. TechFit sold $100 million and spent $90 million.',
         blanks: [
           {
-            label: 'Profit in millions of dollars',
+            label: 'Profit, in millions of dollars',
             answer: 10,
             tolerance: 0,
           },
           {
-            label: 'Profit margin in percent',
+            label: 'Profit margin, in percent',
             answer: 10,
             tolerance: 0.5,
           },
@@ -764,21 +736,21 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'scenario',
-        situation: 'You run a sneaker resale page. This month you sold $600 worth of pairs, but $400 of that is IOUs from friends who will pay you next month. You have $200 of actual cash. On Friday a rare pair drops for $350, cash up front.',
+        situation: 'You resell sneakers. You sold $600 this month, but friends still owe you $400 of it. You have $200. On Friday a rare pair drops for $350, cash only.',
         choices: [
           {
-            label: 'Buy it Friday, you made $600 in sales this month',
-            outcome: 'Your $200 does not cover the $350. You are short at the register because $400 of your sales is still in your friends\' pockets, not yours.',
+            label: 'Buy it, you sold $600 this month',
+            outcome: 'You only have $200. At the counter, you come up short.',
             correct: false,
           },
           {
-            label: 'Check your actual cash first and skip this drop',
-            outcome: 'Smart. Your income statement says $600, but your cash flow says $200. You wait, collect the IOUs next month, and buy the next drop without borrowing.',
+            label: 'Check your cash and skip this one',
+            outcome: 'Good call. You sold $600, but you have $200. Collect from your friends, and you can get the next one.',
             correct: true,
           },
           {
-            label: 'Promise the seller you will pay next week when the IOUs come in',
-            outcome: 'The seller wants cash up front and sells to someone else. Counting money you have not collected as money you can spend is exactly how businesses get burned.',
+            label: 'Offer to pay the seller next week',
+            outcome: 'They sell it to someone with cash. Money you’re owed isn’t money you have.',
             correct: false,
           },
         ],
@@ -787,19 +759,19 @@ const lessons: PathwayLesson[] = [
         type: 'trueFalse',
         statements: [
           {
-            s: 'A company can report a profit and still run out of cash.',
+            s: 'A company can make a profit and still run out of cash.',
             a: true,
           },
           {
-            s: 'The balance sheet covers a period of time, like a full year.',
+            s: 'The balance sheet covers a whole year.',
             a: false,
           },
           {
-            s: 'A sale can count as revenue before the money reaches the bank account.',
+            s: 'A sale can count before the money shows up.',
             a: true,
           },
           {
-            s: 'If cash flow is negative for one period, the company must be unprofitable.',
+            s: 'If more cash went out than came in, the company must be losing money.',
             a: false,
           },
         ],
@@ -876,14 +848,14 @@ const lessons: PathwayLesson[] = [
   },
   {
     num: 3,
-    title: 'Time Value of Money',
+    title: 'Was Manhattan a Bad Deal?',
     xp: 35,
     steps: [
       {
         type: 'hookOpener',
         title: 'The $24 island',
-        fact: 'In 1626, Peter Minuit bought Manhattan from the Lenape for goods worth about $24. Invested at 7% a year, that $24 would be worth over $12 trillion today, more than all the real estate in Manhattan combined.',
-        outcome: 'By the end you\'ll be able to turn any future dollar amount into what it\'s worth today, and use that to judge whether a deal is worth taking.',
+        fact: 'In 1626, the Dutch paid about $24 for Manhattan. Put that $24 somewhere earning 7% a year, and today it’s over $12 trillion. How?',
+        outcome: 'Learn to turn money you’ll get later into what it’s worth today.',
         visualDescription: 'A line showing $24 in 1626 compounding at 7% into trillions by 2026',
         visual: {
           type: 'line',
@@ -965,21 +937,21 @@ const lessons: PathwayLesson[] = [
       {
         type: 'teachingSlide',
         sectionLabel: 'The core idea',
-        title: 'Why today\'s dollar wins',
+        title: 'Why Today’s Dollar Wins',
         paragraphs: [
-          'A dollar today can be invested right now. At 7%, $100 today becomes $107 in a year. So $100 promised a year from now is worth less than $100 today, because you skip a year of growth.',
-      'That is the time value of money: cash has a time cost. To compare money arriving at different times, you pull future dollars back to today, a move called discounting.',
-        ],
+        'Put $100 somewhere earning 7%, and next year you have $107. So $100 today beats $100 next year. That’s the time value of money.',
+        'To compare them fairly, shrink the later money down to what it’s worth today. That’s discounting.',
+      ],
         highlightedTerms: [
           {
             term: 'time value of money',
-            definition: 'The idea that money today is worth more than the same amount later, because today\'s money can be invested and grow.',
-            example: '$100 today beats $100 next year, since today\'s $100 can become $107.',
+            definition: 'Money today is worth more than the same money later, because you can put it to work.',
+            example: 'Your uncle offers $100 now, or $100 on your next birthday. Take it now.',
           },
           {
             term: 'discounting',
-            definition: 'Shrinking a future amount back to its value today.',
-            example: '$107 arriving in one year, discounted at 7%, is worth $100 today.',
+            definition: 'Shrinking money you’ll get later down to what it’s worth today.',
+            example: 'If you can earn 7%, then $107 next year is worth $100 today.',
           },
         ],
         diagramDescription: 'Money flowing from today into an investment and coming out bigger a year later',
@@ -1005,21 +977,21 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'microCheck',
-        question: 'You can take $100 today or $100 in one year. Your money can earn 7% in an index fund. Which is worth more?',
+        question: 'You can have $100 today or $100 in a year. You can earn 7%. Which is worth more?',
         options: [
           '$100 today',
-          '$100 in one year',
+          '$100 in a year',
         ],
         correct: 0,
-        explanationCorrect: 'Yes. Today\'s $100 can be invested and grow to $107 by next year, so it beats $100 arriving later.',
-        explanationWrong: 'Not quite. If you take the $100 today and invest it at 7%, you have $107 next year. Waiting for $100 means giving up that $7 of growth.',
+        explanationCorrect: 'Take it today, earn 7%, and you’ll have $107. Waiting only gets you $100.',
+        explanationWrong: 'Take it today, earn 7%, and you’ll have $107. Waiting only gets you $100.',
       },
       {
         type: 'explorable',
         widget: 'compoundGrowthLab',
-        title: 'Replay the Manhattan trade',
-        prompt: 'Start with $24 at 7% and drag the years slider up. Notice how the curve barely moves for decades, then explodes. That explosion is exactly why future money must be discounted.',
-        insight: 'Each extra year multiplies everything that came before, so the last stretch of the curve dwarfs the first. Run it backward and the same force shrinks future dollars: money promised years from now is worth far less today.',
+        title: 'Grow $24 for 400 Years',
+        prompt: 'Drag the years up. Almost nothing happens for a long time. Then watch.',
+        insight: 'Every year multiplies all the years before it. That’s why the end is so steep.',
         params: {
           startingAmount: 24,
           annualReturn: 7,
@@ -1030,25 +1002,24 @@ const lessons: PathwayLesson[] = [
       {
         type: 'teachingSlide',
         atlas: {
-          hint: 'Press any bar to see what that one step back from $1,000 actually costs you.',
-          recap: 'Keep this one thing: a dollar has a date stamped on it, and the date changes what it is worth. $1,000 three years out is $751 today, not $1,000, and the whole move is one division by 1.10 for each year of waiting. Lesson 2 showed you statements reporting money that already arrived. Discounting is how you put a price on money that has not arrived yet.',
+          recap: 'Every dollar has a date on it. The later the date, the less it’s worth today.',
         },
         sectionLabel: 'The tool',
-        title: 'Present value: dragging money back to today',
+        title: 'Pull the Money Back to Today',
         paragraphs: [
-          'To find what future money is worth now, divide by (1 + r) once for each year of waiting, where r is the discount rate. The answer is the present value.',
-      ' $1,000 arriving in 3 years at a 10% discount rate: dividing by 1.10 three times gives $909, then $826, then $751. Put $751 in an account earning 10% and it grows back to $1,000.',
-        ],
+        'You’ll get $1,000 in 3 years, and you could earn 10% a year. Divide by 1.10 once for each year: $909, $826, $751.',
+        'So $751 is its present value. The 10% is your discount rate.',
+      ],
         highlightedTerms: [
           {
             term: 'present value',
-            definition: 'What a future amount of money is worth today after discounting.',
-            example: '$1,000 in 3 years at a 10% discount rate has a present value of about $751.',
+            definition: 'What later money is worth today.',
+            example: 'If you can earn 10%, then $1,000 in 3 years is worth $751 now.',
           },
           {
             term: 'discount rate',
-            definition: 'The yearly rate used to shrink future money back to today, usually the return you could earn elsewhere.',
-            example: 'If your money could earn 10% invested, you discount future cash at 10%.',
+            definition: 'The percent you shrink by each year. It’s what you could earn somewhere else.',
+            example: 'If your savings could earn 10%, use 10%.',
           },
         ],
         diagramDescription: 'Bars showing $1,000 shrinking each year it is discounted back toward today',
@@ -1083,16 +1054,16 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'calculator',
-        title: 'Discount $1,000 back to today',
-        formula: 'PV = FV / (1 + r)^n, with FV = $1,000, r = 10%, n = 3 years',
+        title: 'Bring $1,000 Back to Today',
+        formula: 'You’ll get $1,000 in 3 years, and you could earn 10% a year. So divide by 1.10 three times.',
         blanks: [
           {
-            label: 'First compute (1.10)^3',
+            label: '1.10 × 1.10 × 1.10',
             answer: 1.331,
             tolerance: 0.01,
           },
           {
-            label: 'Now PV = 1,000 / 1.331, in dollars',
+            label: '$1,000 ÷ 1.331, in dollars',
             answer: 751,
             tolerance: 5,
           },
@@ -1100,7 +1071,7 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'fillBlank',
-        sentence: 'To compare future money with money today, you shrink it using a ____ rate.',
+        sentence: 'To compare later money with money today, you shrink it by a ____ rate.',
         options: [
           'growth',
           'discount',
@@ -1139,21 +1110,21 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'scenario',
-        situation: 'You run a sneaker resale side hustle. A supplier offers a deal: pay $1,000 today, and when the shipment sells in one year you get $1,200 back. Your other option is parking the $1,000 in an index fund you expect to earn 10%. What do you do?',
+        situation: 'A supplier offers you a deal: pay $1,000 now and get $1,200 back in a year. Or you could earn 10% somewhere else. What do you do?',
         choices: [
           {
-            label: 'Reject it, $1,200 later feels too far away',
-            outcome: 'You passed on value. The present value of $1,200 in one year at 10% is $1,200 / 1.10, about $1,091. That beats the $1,000 cost by $91 in today\'s dollars.',
+            label: 'Say no, since a year is much too far away',
+            outcome: 'You passed on a good one. $1,200 in a year is worth about $1,091 today, and it only costs $1,000.',
             correct: false,
           },
           {
-            label: 'Take the deal after discounting the $1,200',
-            outcome: 'Right call. $1,200 / 1.10 is about $1,091 today, which is more than the $1,000 it costs. The deal beats your 10% alternative, so it creates about $91 of value.',
+            label: 'Shrink the $1,200 first, then say yes',
+            outcome: 'Right. It’s worth about $1,091 today and costs you $1,000. You come out ahead.',
             correct: true,
           },
           {
-            label: 'Take it because $1,200 is simply bigger than $1,000',
-            outcome: 'Right answer, wrong reason. Comparing raw numbers across time is how companies overpay. If the payout were $1,050, it would still be bigger than $1,000 but worth only $955 today, a losing deal.',
+            label: 'Say yes, $1,200 is more than $1,000',
+            outcome: 'You got lucky. If you could earn 25% somewhere else, this same deal would lose. Always shrink first.',
             correct: false,
           },
         ],
@@ -1273,14 +1244,14 @@ const lessons: PathwayLesson[] = [
   },
   {
     num: 4,
-    title: 'Capital Structure: Debt vs. Equity',
+    title: 'Borrow It, or Sell a Slice?',
     xp: 35,
     steps: [
       {
         type: 'hookOpener',
-        title: 'How Companies Raise Money',
-        fact: 'In August 2017, Amazon borrowed $16 billion in a single bond sale to help buy Whole Foods. It could have sold more of its own stock instead, but chose to go into debt on purpose.',
-        outcome: 'By the end you\'ll be able to explain the two ways companies raise money, why cheap debt can be dangerous, and why selling ownership is never free.',
+        title: 'Why Did Amazon Go Into Debt?',
+        fact: 'In 2017, Amazon wanted to buy Whole Foods. It could have sold more stock. It borrowed $16 billion instead. Why would you choose debt?',
+        outcome: 'Learn two ways to raise money, and the danger in each one.',
         visualDescription: 'A stacked bar showing a sample company funded 40% by debt and 60% by equity',
         visual: {
           type: 'stack',
@@ -1330,21 +1301,21 @@ const lessons: PathwayLesson[] = [
       {
         type: 'teachingSlide',
         sectionLabel: 'The two doors',
-        title: 'Borrow it, or sell a piece',
+        title: 'Two Ways to Raise Money',
         paragraphs: [
-          'Companies raise money two ways. Debt means borrowing, usually by selling bonds, and paying it back with interest no matter what. Equity means selling shares, small slices of ownership, with nothing to pay back.',
-      'The mix is called capital structure. A company that is 40% debt and 60% equity used $40 of loans for every $60 of ownership sold. Equity holders own part of every future profit.',
-        ],
+        'Debt means borrowing. A company can sell a bond, then pay it back with interest. Equity means selling slices of the company. You never pay that back, but the new owners share every profit.',
+        'The mix of the two is its capital structure.',
+      ],
         highlightedTerms: [
           {
             term: 'capital structure',
-            definition: 'The mix of debt and equity a company uses to fund itself.',
-            example: 'A firm funded with $4M of loans and $6M of shareholder money has a 40/60 capital structure.',
+            definition: 'How much of a company’s money is borrowed, and how much came from owners.',
+            example: '$40 from lenders and $60 from owners means 40% debt.',
           },
           {
             term: 'bond',
-            definition: 'An IOU a company sells to investors. The company pays interest and repays the full amount on a set date.',
-            example: 'Amazon sold $16 billion of bonds in 2017 to help buy Whole Foods.',
+            definition: 'A loan that a company sells to people. It pays them interest, then pays it all back.',
+            example: 'You lend a company $1,000. It pays you $50 a year, then gives the $1,000 back.',
           },
         ],
         diagramDescription: 'Money flowing into a company from two sources: lenders on one side, shareholders on the other',
@@ -1368,70 +1339,52 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'microCheck',
-        question: 'A company raises $10 million and never has to pay a cent of it back. Which door did it use?',
+        question: 'A company gets $10 million and never has to pay it back. What did it do?',
         options: [
-          'Debt',
-          'Equity',
+          'It borrowed the money',
+          'It sold a slice of itself',
         ],
         correct: 1,
-        explanationCorrect: 'Yes. Equity is sold, not borrowed. There is no repayment, because investors got ownership instead of an IOU.',
-        explanationWrong: 'Not quite. Debt always comes with a repayment promise. Money with no repayment attached means the company sold ownership, which is equity.',
+        explanationCorrect: 'Loans get paid back. If nobody has to be paid back, somebody new owns a piece.',
+        explanationWrong: 'Loans get paid back. If nobody has to be paid back, somebody new owns a piece.',
       },
       {
         type: 'teachingSlide',
         atlas: {
-          hint: 'Press either bar to see what that percent really costs. One of them is a bill with a due date, the other is a promise that never expires.',
-          recap: 'The gap is 5% against 15%, so debt looks like the obvious winner three times over. The thing that flips it is the bad year: the 5% is still due when sales collapse, and the 15% is not. Lesson 3 taught you to discount future money by a rate. Now you know where those rates come from, because 5% and 15% are just the prices two different groups charge a company for the same dollar.',
+          recap: 'Debt costs less, but it never waits. Owners cost more, but they’ll wait with you.',
         },
         sectionLabel: 'The aha',
-        title: 'Debt is cheap but dangerous. Equity is safe but expensive.',
+        title: 'Debt Is Cheap, Until It Isn’t',
         paragraphs: [
-          'Debt is the cheaper option. Lenders charge less than shareholders expect to earn, and interest payments are tax deductible, so the government effectively covers part of the bill.',
-      'The catch: interest is due even in a bad year, and missing payments can mean bankruptcy. Using debt to boost returns is called leverage. Issuing new shares, which shrinks everyone\'s slice, is called dilution.',
-        ],
+        'Lenders ask for less than owners do, and interest cuts your taxes. But the payment is due even in a terrible year. Using debt to grow is leverage.',
+        'Selling more shares makes every old slice smaller. That’s dilution.',
+      ],
         highlightedTerms: [
           {
             term: 'leverage',
-            definition: 'Using borrowed money to fund a company, which magnifies both gains and losses.',
-            example: 'Lehman Brothers used about 30 to 1 leverage before it collapsed in 2008.',
+            definition: 'Using borrowed money. It makes a win bigger, and a loss bigger too.',
+            example: 'You buy a $100 card, half with a friend’s $50. It drops to $60. You pay your friend, and you have $10 left.',
           },
           {
             term: 'dilution',
-            definition: 'When new shares are sold, every existing owner\'s percentage of the company shrinks.',
-            example: 'If a founder owns 50% and the company sells new shares equal to a quarter of the total, the founder\'s stake drops to 40%.',
+            definition: 'New shares get sold, so each old share owns a smaller part.',
+            example: 'Four friends split a pizza. A fifth shows up, and every slice shrinks.',
           },
         ],
         diagramDescription: 'A comparison of what debt costs a company versus what equity investors expect to earn',
-        diagramVisual: {
-          type: 'comparison',
-          title: 'The price of each door',
-          rows: [
-            {
-              label: 'Typical after tax cost of debt',
-              value: '~5%',
-              percent: 25, explain: 'Borrow $10 million at this rate and you owe $500,000 in interest every single year. It stays this low for two reasons: the lender is first in line if the company fails, and the tax deduction on interest means the government quietly pays part of that bill.'
-            },
-            {
-              label: 'Return equity investors expect',
-              value: '~15%',
-              percent: 75, explain: 'Nobody writes a 15% check, which is exactly why equity feels free. But 15% a year triples an investment in about eight years, and shareholders bought their slice expecting that. Every dollar of profit left after the interest is theirs, permanently.'
-            },
-          ],
-          footer: 'Debt is roughly 3x cheaper, but it must be paid even in a bad year',
-          sentiment: 'positive',
-        },
+        diagramVisual: { type: 'comparison', title: 'What Each Dollar Costs (Example)', rows: [{ label: 'From lenders', value: 'About 5% a year', explain: 'It’s cheap, but it’s due every year, good or bad.' }, { label: 'From owners', value: 'About 15% a year', explain: 'Nothing is ever due. But they expect a lot more in the end.' }], sentiment: 'negative' },
       },
       {
         type: 'quiz',
-        question: 'A profitable company can raise money either way. Why might it pick debt over selling shares?',
+        question: 'A company is making good money. Why might it borrow instead of selling shares?',
         options: [
-          'Debt is free because it never has to be repaid',
-          'Lenders become part owners and share the losses',
-          'Interest is tax deductible and no ownership is given up',
-          'Banks do not charge interest to profitable companies',
+          'Debt is free, because nobody pays it back',
+          'Lenders share in the losses too',
+          'It pays less tax and keeps every slice',
+          'Banks don’t charge good companies interest',
         ],
         correct: 2,
-        explanation: 'Debt has two big perks: the tax code lets companies deduct interest payments, and lenders get zero ownership. The company keeps every slice of its future profits, as long as it can make the payments.',
+        explanation: 'Interest cuts the tax bill, and lenders don’t own any of the company. The catch is that the payments never stop.',
       },
       {
         type: 'caseStudy',
@@ -1484,7 +1437,7 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'fillBlank',
-        sentence: 'When a company sells new shares and every existing owner\'s slice of the pie shrinks, that is called ____.',
+        sentence: 'A company sells new shares, so every old slice gets smaller. That’s ____.',
         options: [
           'dilution',
           'leverage',
@@ -1494,16 +1447,16 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'scenario',
-        situation: 'You founded a sneaker resale platform that now earns a steady $2 million a year in profit. You need $5 million to expand. A bank offers a $5 million loan at 9% interest. A venture capital firm offers $5 million for 30% of your company.',
+        situation: 'You run a sneaker app that makes a steady $2 million a year. You need $5 million to grow. A bank wants 9% interest. An investor wants 30% of your company.',
         choices: [
           {
-            label: 'Take the 9% loan',
-            outcome: 'You pay about $450,000 a year in interest, which your steady profits easily cover and which is tax deductible. The bank gets paid even in a bad year, but you keep 100% of the company you built.',
+            label: 'Take the loan at 9%',
+            outcome: 'You pay about $450,000 a year, and your $2 million covers it easily. You still own everything.',
             correct: true,
           },
           {
-            label: 'Sell 30% to the VC',
-            outcome: 'No repayments ever, and the VC brings connections. But if you sell the company for $50 million someday, their 30% is worth $15 million. You paid $15 million for $5 million because you gave up ownership you did not need to.',
+            label: 'Sell 30% to the investor',
+            outcome: 'No payments. But if you sell the app for $50 million one day, $15 million of it isn’t yours.',
             correct: false,
           },
         ],
@@ -1512,19 +1465,19 @@ const lessons: PathwayLesson[] = [
         type: 'trueFalse',
         statements: [
           {
-            s: 'Interest payments on company debt are tax deductible.',
+            s: 'Interest on a company’s debt cuts its taxes.',
             a: true,
           },
           {
-            s: 'A company that sells shares must repay those investors on a set date.',
+            s: 'A company has to pay back the people who bought its shares.',
             a: false,
           },
           {
-            s: 'If a company misses its bond payments, lenders can force it into bankruptcy.',
+            s: 'Miss enough bond payments, and lenders can push you into bankruptcy.',
             a: true,
           },
           {
-            s: 'A company with zero debt is always making the smartest financial choice.',
+            s: 'The smartest companies never have any debt.',
             a: false,
           },
         ],
@@ -1534,7 +1487,7 @@ const lessons: PathwayLesson[] = [
         terms: [
           {
             term: 'capital structure',
-            definition: 'The mix of debt and equity a company uses to fund itself.',
+            definition: 'How much of a company’s money is borrowed, and how much came from owners.',
             example: '40% debt and 60% equity is a common blend for a stable company.',
             sentence: 'Amazon\'s capital structure shifted toward debt as its cash flow became predictable.',
           },
@@ -1560,7 +1513,7 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'summaryCards',
-        lessonTitle: 'How Companies Raise Money',
+        lessonTitle: 'Why Did Amazon Go Into Debt?',
         cards: [
           {
             takeaway: 'Companies raise money through two doors',
@@ -1627,38 +1580,16 @@ const lessons: PathwayLesson[] = [
   },
   {
     num: 5,
-    title: 'Valuing a Company',
+    title: 'One Company, Two Price Tags',
     xp: 30,
     steps: [
       {
         type: 'hookOpener',
-        title: 'One company, two wildly different price tags',
-        fact: 'In 2022, professional analysts published price targets for Tesla ranging from about $67 a share to over $1,500 a share. Same company, same public numbers, a 22x gap.',
-        outcome: 'By the end you\'ll be able to explain what a company is really worth, discount a future cash flow back to today, and read a P/E ratio like an analyst.',
+        title: 'One Company, Two Price Tags',
+        fact: 'In 2022, one expert said a Tesla share was worth about $67. Another said over $1,500. They read the same reports. Who was right?',
+        outcome: 'Learn two ways to work out what a company is worth.',
         visualDescription: 'Bars showing the huge spread between the lowest analyst target, the average, and the highest for the same stock',
-        visual: {
-          type: 'bars',
-          title: 'Analyst price targets, same stock',
-          items: [
-            {
-              label: 'Lowest',
-              value: 67,
-              displayValue: '$67', sprite: 'bear', explain: 'The $67 target prices Tesla as a carmaker that has stopped growing. You are paying for the cars it sells today and nothing beyond that.'
-            },
-            {
-              label: 'Average',
-              value: 300,
-              displayValue: '$300', sprite: 'crowd', explain: 'The $300 average is nowhere near either end, so it describes almost no analyst\'s real view. Averaging a $67 forecast with a $1,500 one hides that the two sides disagree about the whole business.'
-            },
-            {
-              label: 'Highest',
-              value: 1500,
-              displayValue: '$1,500', sprite: 'bull', explain: '$1,500 is 22 times the low target. Every dollar above $67 is payment for a future nobody has seen yet, so about $1,433 of that price is pure assumption.'
-            },
-          ],
-          footer: 'Valuation depends on assumptions about the future',
-          sentiment: 'positive', sprite: 'arrow-split'
-        },
+        visual: { type: 'bars', title: 'Two Guesses for One Share', items: [{ label: 'Lowest guess', value: 67, displayValue: 'About $67', sprite: 'chart-down', explain: 'This expert thought other car makers would catch up.' }, { label: 'Highest guess', value: 1500, displayValue: 'Over $1,500', sprite: 'chart-up', explain: 'This one thought Tesla would keep growing for years.' }], sentiment: 'negative' },
       },
       {
         type: 'stakesCard',
@@ -1706,21 +1637,21 @@ const lessons: PathwayLesson[] = [
       {
         type: 'teachingSlide',
         sectionLabel: 'The big idea',
-        title: 'A company is worth its future cash, counted today',
+        title: 'It’s Worth Its Future Cash',
         paragraphs: [
-          'A company\'s value is not its stock price. It is all the cash the business will make in the future, adjusted because money later is worth less than money now.',
-      'That adjustment is called discounting. $100 arriving next year is worth about $91 today at a 10% discount rate, because $91 invested at 10% grows into $100 in a year.',
-        ],
+        'A share price is what people pay today. Valuation asks what the company is really worth: all the cash it will ever make.',
+        'Later cash counts for less, so you shrink it first. Add it all up, and that’s discounted cash flow.',
+      ],
         highlightedTerms: [
           {
             term: 'valuation',
-            definition: 'Estimating what a business is actually worth, separate from its current price.',
-            example: 'An analyst values a sneaker brand at $50 per share while it trades at $70.',
+            definition: 'Working out what a business is really worth, whatever its price says.',
+            example: 'A $5 toy at a yard sale might really be worth $50.',
           },
           {
             term: 'discounted cash flow',
-            definition: 'A method that values a company as the sum of its future cash flows, each shrunk back to today\'s dollars.',
-            example: '$100 arriving in 10 years at a 10% rate counts as only about $39 today.',
+            definition: 'Guess the cash for each future year, shrink each one to today, and add them up.',
+            example: 'At 10%, $100 next year counts as about $91 today.',
           },
         ],
         diagramDescription: 'Bars showing the same future $100 shrinking the further away it is',
@@ -1750,58 +1681,40 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'microCheck',
-        question: 'According to valuation theory, what makes a company valuable?',
+        question: 'What makes a company valuable?',
         options: [
-          'The cash it will generate in the future',
-          'Its current stock price',
+          'The cash it will make',
+          'Its share price today',
         ],
         correct: 0,
-        explanationCorrect: 'Yes. Price is just what people are paying today. Value is the discounted sum of all future cash flows.',
-        explanationWrong: 'Not quite. The stock price is an opinion that changes daily. Value comes from the cash the business will produce over its life.',
+        explanationCorrect: 'The price moves every day. The value comes from the cash the business will make.',
+        explanationWrong: 'The price moves every day. The value comes from the cash the business will make.',
       },
       {
         type: 'teachingSlide',
         sectionLabel: 'The method',
-        title: 'DCF in three moves',
+        title: 'Three Steps, One Big Guess',
         paragraphs: [
-          'A discounted cash flow, or DCF, has three steps. Project the cash for 5 to 10 years, plus a terminal value for everything after. Discount each year by dividing by (1 + r)^n. Add it up.',
-      'Small changes in growth or discount assumptions compound over decades, so careful analysts land far apart. That is how Tesla got targets of $67 and $1,500 at the same time.',
-        ],
+        'Guess the cash for the next 10 years. Shrink each year to today. Then add one number for every year after that: the terminal value.',
+        'Change one guess a little, and the answer jumps. That’s how Tesla got both $67 and $1,500.',
+      ],
         highlightedTerms: [
           {
             term: 'terminal value',
-            definition: 'One lump number standing in for all the cash flows beyond your forecast years.',
-            example: 'Years 11 and onward might be captured as one $80 billion terminal value.',
+            definition: 'One number that stands for all the years after your guesses stop.',
+            example: 'You guess 10 years of apples from an orchard, then one price for the whole orchard.',
           },
         ],
         diagramDescription: 'A left to right flow from projecting cash flows, to discounting them, to summing into a value',
-        diagramVisual: {
-          type: 'flow',
-          title: 'The DCF pipeline',
-          nodes: [
-            {
-              label: 'Project cash flows',
-              value: 'years 1 to 10', sprite: 'calendar', explain: 'Ten years of numbers, and every one is a guess. Year 1 you can probably get within a few percent, year 10 is closer to a story than a measurement.'
-            },
-            {
-              label: 'Discount each one',
-              value: 'divide by (1 + r)^n', sprite: 'calculator', explain: 'The exponent is what does the damage. At 10% you divide by 1.1 ten times, and 39 cents of each future dollar is all that survives.'
-            },
-            {
-              label: 'Sum them up',
-              value: '= company value', sprite: 'price-tag', explain: 'Add the ten shrunken numbers and you get one price for the entire business. Move r from 10% to 8% and that single number can jump by half.'
-            },
-          ],
-          sentiment: 'positive', sprite: 'funnel'
-        },
+        diagramVisual: { type: 'flow', title: 'Three Steps', nodes: [{ label: 'Guess the cash', value: 'Years 1 to 10', sprite: 'question', explain: 'Nobody knows these numbers. You do your best.' }, { label: 'Shrink each year', value: 'Later counts for less', sprite: 'hourglass', explain: 'Year 10 shrinks the most.' }, { label: 'Add it all up', value: 'That’s the value', sprite: 'calculator', explain: 'Now compare it with the price.' }] },
       },
       {
         type: 'calculator',
-        title: 'Discount it yourself',
-        formula: 'PV = FV / (1 + r)^n',
+        title: 'Your Turn: Shrink $121',
+        formula: 'Divide by 1.1 once for each year you wait',
         blanks: [
           {
-            label: 'A company will hand you $121 in 2 years. At a 10% discount rate, what is that worth today? ($121 divided by 1.1, twice)',
+            label: 'You’ll get $121 in 2 years, and you could earn 10% a year. What’s it worth today, in dollars?',
             answer: 100,
             tolerance: 2,
           },
@@ -1810,20 +1723,19 @@ const lessons: PathwayLesson[] = [
       {
         type: 'teachingSlide',
         atlas: {
-          hint: 'Press each of the three multiples. The utility and the growth stock are buying the exact same thing, $1 of yearly profit, at prices four times apart.',
-          recap: 'P/E is the discounting you met in lesson 3, squashed into one number: it is the entire future of a business priced against a single year of profit. So 12x is not cheap and 50x is not expensive until you know how fast those earnings are actually growing.',
+          recap: 'A P/E of 12 isn’t always cheap, and 50 isn’t always too much. It depends how fast the profit grows.',
         },
         sectionLabel: 'The shortcut',
-        title: 'P/E: valuation in one number',
+        title: 'The Quick Way: P/E',
         paragraphs: [
-          'The price to earnings ratio, or P/E, is the quick version of a DCF: divide the share price by earnings per share.',
-      'A company earning $2 per share and trading at $40 has a P/E of 20. You pay $20 for every $1 of yearly profit. A higher P/E means the market expects faster growth.',
-        ],
+        'The quick way is the price to earnings ratio, or P/E. Divide the share price by the profit per share.',
+        'A $40 share that earns $2 has a P/E of 20. You pay $20 for every $1 of yearly profit. Fast growers cost more.',
+      ],
         highlightedTerms: [
           {
             term: 'price to earnings',
-            definition: 'Share price divided by earnings per share. It tells you how many dollars you pay per dollar of annual profit.',
-            example: '$40 price with $2 of earnings per share is a P/E of 20.',
+            definition: 'Share price divided by yearly profit per share. It’s what you pay for $1 of profit.',
+            example: 'A lemonade stand earns $100 a year. Buy it for $500, and its P/E is 5.',
           },
         ],
         diagramDescription: 'Comparison bars showing typical P/E levels from a slow utility to a hot growth stock',
@@ -1847,13 +1759,13 @@ const lessons: PathwayLesson[] = [
               percent: 100, explain: 'At 50x you pay more than four times what the utility buyer pays for the same $1 of profit. That only works out if earnings roughly quadruple, and quadrupling is a promise, not a fact.'
             },
           ],
-          footer: 'Higher multiples bake in bigger growth expectations',
+          footer: 'People pay more when they expect fast growth',
           sentiment: 'positive',
         },
       },
       {
         type: 'fillBlank',
-        sentence: 'A company earning $2 per share and trading at $40 has a P/E of ____.',
+        sentence: 'A share costs $40 and earns $2 a year. Its P/E is ____.',
         options: [
           '20',
           '80',
@@ -1862,15 +1774,15 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'quiz',
-        question: 'An analyst raises her long term growth assumption from 3% to 5%. What happens to her DCF value?',
+        question: 'You raise your guess for a company’s growth from 3% to 5% a year. What happens to its value?',
         options: [
-          'It rises by exactly 2 percentage points',
-          'It rises sharply, growth compounds for years',
-          'It stays the same until profits change',
-          'It falls because faster growth is riskier',
+          'It goes up by exactly 2%',
+          'It jumps, since growth stacks up',
+          'It stays about the same for a while',
+          'It falls, since growth is risky',
         ],
         correct: 1,
-        explanation: 'Growth compounds over every forecast year and inflates the terminal value, so a 2 point change in the assumption can swing the final number by 50% or more. This sensitivity is why honest analysts disagree so much.',
+        explanation: 'Each year’s growth builds on the last one. A tiny change in the guess can move the answer by half.',
       },
       {
         type: 'keyTermsCards',
@@ -1903,21 +1815,21 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'scenario',
-        situation: 'A stock you like trades at a P/E of 50 while the market average is 20. Your friend says sell it immediately. What do you do?',
+        situation: 'A stock you like has a P/E of 50. The average is 20. Your friend says to sell it today. What do you do?',
         choices: [
           {
-            label: 'Buy more, a high P/E means everyone loves it',
-            outcome: 'Popularity is not value. Peloton was loved at its peak too, right before growth stalled and the stock lost about 95%. Paying any price for hype is how you overpay.',
+            label: 'Buy more, everybody loves it',
+            outcome: 'Being popular isn’t the same as being worth it. Lots of loved stocks crashed when growth stopped.',
             correct: false,
           },
           {
-            label: 'Check its earnings growth before judging',
-            outcome: 'Smart. You find profits growing 40% a year, which would nearly triple earnings in 3 years and pull the P/E down fast if the price stayed flat. A 50 P/E can be earned, but only by real, durable growth. Now you can decide with evidence.',
+            label: 'Check how fast its profit is growing',
+            outcome: 'Smart. Profit growing 40% a year almost triples in 3 years. Then 50 might be fair.',
             correct: true,
           },
           {
-            label: 'Sell now, a P/E of 50 always means overvalued',
-            outcome: 'Not always. Amazon traded above a P/E of 50 for most of the 2010s while the stock rose more than 10x, because earnings kept catching up. A high multiple is a question to investigate, not an automatic verdict.',
+            label: 'Sell, 50 is always too much',
+            outcome: 'Not always. Amazon’s was above 50 for most of the 2010s, and its stock kept climbing.',
             correct: false,
           },
         ],
@@ -2014,179 +1926,214 @@ const lessons: PathwayLesson[] = [
       },
     ],
   },
-  L(6,'Working Capital Management',30,[
-    hookOpener('Working Capital Management','Dell revolutionized manufacturing by collecting payment from customers BEFORE paying suppliers, creating negative working capital that funded its explosive growth without external financing. At its peak, Dell had −$7 billion in working capital, meaning customers funded the entire operation.','By the end of this lesson, you\'ll understand the cash conversion cycle, how to optimize receivables, inventory, and payables, and why working capital efficiency can make or break a company.','Cash conversion cycle diagram showing days inventory → days receivable → days payable',CF6_HOOK),
+  L(6,'Running on Other People’s Money',30,[
+    hookOpener('Running on Other People’s Money','Dell got paid for your computer before it paid for the parts. So its customers paid for its growth. How do you pull that off?','Learn to count the days a company waits for its own money.','Cash conversion cycle diagram showing days inventory → days receivable → days payable',CF6_HOOK),
     stakesCard(
       { label: 'Poor working capital management', detail: 'Sears had $8B in inventory but only $1B in cash. Slow inventory turns tied up capital that could\'ve funded its digital transformation. The company filed bankruptcy in 2018 after 130 years.' },
       { label: 'Efficient working capital', detail: 'Amazon\'s negative working capital cycle means it collects cash from customers ~20 days before paying suppliers. This $30B+ "float" has funded decades of growth without proportional debt or equity issuance.' },
       { withoutVisual: CF6_STAKES_WITHOUT, withVisual: CF6_STAKES_WITH }
     ),
-    teachingSlide('The cash cycle','How Cash Flows Through a Business',
-      ['Working capital is current assets minus current liabilities: the cash a business has for daily costs. Too little risks missed payroll or supplier payments. Too much traps money in low return assets instead of growth.',
-      'The cash conversion cycle, days to turn inventory into cash, equals days inventory outstanding plus days sales outstanding minus days payable outstanding. Sell stock faster, collect faster, pay suppliers later. Amazon\'s cycle is negative: customers pay first.'],
-      [{ term: 'Cash Conversion Cycle', definition: 'DIO + DSO − DPO. Days from paying for inventory to collecting cash from customers.', example: 'A company with 45 DIO, 30 DSO, and 60 DPO has CCC = 45+30−60 = 15 days.' },
-       { term: 'Days Sales Outstanding', definition: 'Average days to collect payment after a sale. Lower is better.', example: 'DSO of 30 means the company collects cash 30 days after invoicing customers.' }],
+    teachingSlide('The cash cycle','How Long Is Your Money Stuck?',
+      [
+        'You buy shirts to sell. They sit for 45 days. Then buyers take 30 days to pay. That second wait is your days sales outstanding.',
+        'Your supplier gives you 60 days to pay. So 45 plus 30, minus 60: your money is stuck for 15 days. That’s the cash conversion cycle.',
+      ],
+      [{ term: 'Cash Conversion Cycle', definition: 'Days your stock sits, plus days to get paid, minus days you can wait to pay.', example: '45 days plus 30, minus 60, is 15 days.' },
+       { term: 'Days Sales Outstanding', definition: 'How many days customers take to pay you after a sale. Lower is better.', example: 'You sell a shirt today and get the money 30 days from now. That’s 30.' }],
       'Circular flow: Cash → Inventory → Sale → Receivable → Cash, with DIO, DSO, and DPO labeled on each segment', undefined, CF6_DIAGRAM,
       {
-        hint: 'Press each bar. DIO and DSO pile days onto the wait, DPO takes days off, and the last bar is whatever is left over.',
-        recap: 'The whole lesson is one subtraction: 45 plus 30 minus 60 leaves 15 days you fund yourself. Lesson 3 said cash today beats cash later, and the cash cycle is where that idea shows up on an actual calendar. Every day you cut off the cycle is a day you finance instead of a bank.',
+        recap: 'Sell fast, get paid fast, and pay later. Then less of your own money gets stuck.',
       }),
-    microCheck('A company has DIO of 60 days, DSO of 45 days, and DPO of 30 days. What is the Cash Conversion Cycle?',
+    microCheck('A store’s stock sits for 60 days. Buyers pay after 45 days. The store pays its supplier after 30 days. How long is its money stuck?',
       ['15 days','75 days','35 days','135 days'], 1,
-      'Correct! CCC = DIO + DSO − DPO = 60 + 45 − 30 = 75 days. This company waits 75 days between paying for inventory and collecting cash from sales.',
-      'CCC = DIO (60) + DSO (45) − DPO (30) = 75 days. The company funds 75 days of operations out of its own cash before the cycle completes.'),
-    fb('The Cash Conversion Cycle equals Days Inventory Outstanding + Days Sales Outstanding minus Days ___ Outstanding.',['Revenue','Payable','Equity','Profit'],1),
-    q('Which company has better working capital efficiency: Company A (CCC = 45 days) or Company B (CCC = −10 days)?',
-      ['Company A, a positive CCC means the company is comfortably collecting cash and never has to wait on its own money','Company B, negative CCC means it collects from customers before paying suppliers','They\'re equal, since CCC only measures timing and timing has no effect on how much cash a company keeps','Cannot determine, because working capital efficiency depends entirely on the size of the company and its industry'],
-      1,'A negative CCC means the company collects customer cash BEFORE paying suppliers. This is the gold standard of working capital efficiency, Amazon, Dell, and Costco all operate with negative or near-zero CCCs.'),
-    summaryCards('Working Capital Management',[
+      '60 plus 45, minus 30, is 75. The store covers 75 days with its own money.',
+      '60 plus 45, minus 30, is 75. The store covers 75 days with its own money.'),
+    interactiveGraph('Working capital','Get Your Money Unstuck','comparison',
+      'Change how long you wait, and see how much of your own money gets stuck.',
+      ['Your money is stuck from the day you buy stock until the day you get paid, minus the days your supplier lets you wait.'],
+      [],
+      ['Your money is stuck from the day you buy stock until the day you get paid, minus the days your supplier lets you wait.'],
+      [{ label: 'Days the shirts sit', min: 0, max: 90, default: 45, unit: 'days' }, { label: 'Days buyers take to pay', min: 0, max: 60, default: 30, unit: 'days' }, { label: 'Days you can wait to pay', min: 0, max: 90, default: 30, unit: 'days' }]),
+    fb('Days your money is stuck = days stock sits + days to get paid − days until you ___.',['earn','pay','own','grow'],1),
+    q('Shop A’s money is stuck for 45 days. Shop B gets paid 10 days before it pays anyone. Who needs less of its own money?',
+      ['Shop A, since 45 is a bigger number','Shop B, since its customers pay first','It’s a tie, since timing doesn’t matter','You can’t tell without their size'],
+      1,'Shop B buys its stock with its customers’ money. Amazon has done this for years.'),
+    summaryCards('Running on Other People’s Money',[
       { takeaway: 'Working capital is the cash cycle', detail: 'CCC = DIO + DSO − DPO. A shorter cycle means faster cash recovery. Negative CCC means customers fund your operations.' },
       { takeaway: 'Each day matters', detail: 'One day of improvement in CCC frees up cash equal to one day of operating costs. For a $10B/year company, that\'s $27M per day.' },
       { takeaway: 'Efficiency funds growth', detail: 'Amazon, Dell, and Apple use working capital efficiency as a competitive advantage, funding growth without external capital.' }
     ]),
-    whatsNext('Working Capital Management','Mergers & Acquisitions','You\'ll explore how companies buy, merge with, and integrate other businesses, including deal structures, synergy analysis, and why 70% of acquisitions fail to create value.',25)
+    whatsNext('Running on Other People’s Money','Mergers & Acquisitions','You\'ll explore how companies buy, merge with, and integrate other businesses, including deal structures, synergy analysis, and why 70% of acquisitions fail to create value.',25)
   ],[
     cq('What is the Cash Conversion Cycle formula?',['Revenue ÷ Expenses','DIO + DSO − DPO','Assets − Liabilities','Cash In − Cash Out'],1,'CCC = Days Inventory Outstanding + Days Sales Outstanding − Days Payable Outstanding. It measures the days between paying for inventory and collecting cash from customers.'),
     cq('Why is a negative CCC advantageous?',['It means the company is losing money, since any number below zero on a financial metric signals a loss','It means the company collects customer payments before paying suppliers, creating free financing','It indicates bankruptcy risk, because a company with negative working capital cannot cover its debts','It\'s not, a positive CCC is always better since the company holds cash for longer before spending it'],1,'Negative CCC means customers fund your operations. Amazon collects payment immediately but pays suppliers 60+ days later, creating billions in interest-free financing.'),
     cq('A company reduces its DSO from 60 to 45 days. Annual revenue is $3.65B. How much cash is freed?',['$150M','$45M','$60M','$300M'],0,'Daily revenue = $3.65B ÷ 365 = $10M. Reducing DSO by 15 days frees 15 × $10M = $150M in cash.')
   ]),
-  L(7,'Mergers & Acquisitions',30,[
-    hookOpener('Mergers & Acquisitions','In 2000, AOL acquired Time Warner for $164 billion, the largest merger in history. Within two years, the combined company wrote off $99 billion in value, making it the most destructive deal ever. Why do so many acquisitions fail, and what separates the rare successes?','By the end of this lesson, you\'ll understand deal structures, synergy analysis, due diligence, and why disciplined M&A creates value while empire-building destroys it.','Timeline showing the AOL-Time Warner deal from announcement to $99B writeoff',CF7_HOOK),
+  L(7,'The Worst Deal Ever Made?',30,[
+    hookOpener('The Worst Deal Ever Made?','In 2000, AOL agreed to buy Time Warner for $164 billion. Two years later, the new company lost $99 billion. What went wrong?','Learn why companies buy each other, and why it often goes badly.','Timeline showing the AOL-Time Warner deal from announcement to $99B writeoff',CF7_HOOK),
     stakesCard(
       { label: 'Undisciplined M&A', detail: 'AOL-Time Warner ($164B) lost $99B. HP-Autonomy ($11B) wrote off $8.8B. Sprint-Nextel ($35B) wrote off $30B. Studies show 70% of acquisitions fail to create value, overpayment and failed integration are the top killers.' },
       { label: 'Disciplined M&A', detail: 'Disney acquired Pixar ($7.4B, 2006), Marvel ($4B, 2009), and Lucasfilm ($4B, 2012). Combined, these three acquisitions generated over $50 billion in cumulative revenue. The difference: strategic fit, fair pricing, and cultural integration.' },
       { withoutVisual: CF7_STAKES_WITHOUT, withVisual: CF7_STAKES_WITH }
     ),
-    teachingSlide('The M&A framework','How Deals Are Structured and Why Most Fail',
-      ['Mergers and acquisitions take three shapes: horizontal, same industry, like Disney buying Pixar; vertical, along the supply chain, like Amazon buying Whole Foods; conglomerate, unrelated, like GE buying NBC. The type sets which savings are possible.',
-      'Synergies are the value from combining firms: only 30% of revenue synergies appear, versus 60-70% of cost cuts. Due diligence, checking the target before closing, matters: HP found $8.8B of its $11B Autonomy price rested on fraud.'],
-      [{ term: 'Synergies', definition: 'Value created by combining two companies that neither could achieve alone. Cost synergies (cutting redundancies) and revenue synergies (cross-selling).', example: 'When Disney acquired 21st Century Fox, cost synergies from eliminating duplicate corporate functions saved $2B+ annually.' },
-       { term: 'Due Diligence', definition: 'The investigation of a target company\'s financials, operations, legal status, and strategic fit before acquisition.', example: 'Thorough due diligence of Whole Foods revealed consistent same-store sales and prime real estate locations that justified Amazon\'s $13.7B price.' },
-       { term: 'Control Premium', definition: 'The amount paid above market price for full ownership, typically 20-40% for public companies.', example: 'Microsoft paid a 45% premium for Activision Blizzard ($95/share vs. $65 pre-announcement).' }],
+    teachingSlide('The M&A framework','Why Buy a Whole Company?',
+      [
+        'Two pizza shops join, and now they need only one van. Savings like that are synergies. To get them, a buyer pays extra: the control premium.',
+        'First comes due diligence: checking everything before you sign. HP paid $11 billion for Autonomy, then said $8.8 billion of it was gone.',
+      ],
+      [{ term: 'Synergies', definition: 'The extra value you get from joining two companies. Often it’s money saved.', example: 'Two shops join and need one van, one phone line and one manager.' },
+       { term: 'Due Diligence', definition: 'Checking a company’s books, customers and problems before you buy it.', example: 'Before you buy a used car, a mechanic looks under the hood.' },
+       { term: 'Control Premium', definition: 'The extra you pay above the share price to own the whole thing. Often 20% to 40%.', example: 'Microsoft paid $95 a share for Activision. The shares had been at $65.' }],
       'Funnel diagram: Target Identification → Valuation → Due Diligence → Negotiation → Integration → Value Creation (or Destruction)', undefined, CF7_DIAGRAM,
       {
-        hint: 'Press each stage. The deal is usually won or lost in the last one, not the first.',
-        recap: 'Between 70 and 90 percent of acquisitions fail to earn back what was paid, and almost none of them fail at the price. They fail at integration, where two payrolls, two systems and two ways of doing things have to become one. AOL and Time Warner agreed a $164 billion deal and wrote off $99 billion of it, which is the largest single admission in corporate history that buying a company and running one are different skills.',
+        recap: 'Buying a company is the easy part. Making two companies work as one is the hard part.',
       }),
-    microCheck('A company acquires a target for $10B, projecting $2B in synergies (60% cost, 40% revenue). If historical data shows 70% of cost synergies and 30% of revenue synergies are typically realized, what is the realistic synergy value?',
-      ['$2B','$1.08B','$1.5B','$0.5B'], 1,
-      'Correct! Cost synergies: $1.2B × 70% = $840M. Revenue synergies: $800M × 30% = $240M. Total: $1.08B, roughly half the projected $2B. This is why disciplined acquirers discount projected synergies heavily.',
-      'Cost synergies realized: $1.2B × 0.70 = $840M. Revenue synergies realized: $800M × 0.30 = $240M. Realistic total: $1.08B. Most deals overestimate synergies by 40-60%.'),
-    fb('The amount paid above market price for full ownership of a target is called the ___ premium.',['control','synergy','market','strategic'],0),
-    q('Why did Disney\'s acquisitions of Pixar, Marvel, and Lucasfilm succeed while most acquisitions fail?',
-      ['Disney paid the lowest price possible','Strategic fit was clear, prices were disciplined relative to cash flow potential, and Disney preserved each brand\'s creative culture during integration','Disney got lucky three times','The targets were too small to fail'],
-      1,'Disney paid fair prices for studios with proven IP, maintained creative independence (critical for content companies), and leveraged Disney\'s distribution to amplify each studio\'s revenue. Strategic fit + fair pricing + smart integration = rare M&A success.'),
-    summaryCards('Mergers & Acquisitions',[
+    microCheck('A buyer hopes for $1.2 billion in savings and $800 million in extra sales. Only 70% of the savings and 30% of the sales show up. What does it get?',
+      ['$2 billion','$1.08 billion','$1.5 billion','$0.5 billion'], 1,
+      '70% of $1.2 billion is $840 million. 30% of $800 million is $240 million. Together that’s $1.08 billion, about half of what it hoped for.',
+      '70% of $1.2 billion is $840 million. 30% of $800 million is $240 million. Together that’s $1.08 billion, about half of what it hoped for.'),
+    interactiveGraph('Mergers','Is the Deal Worth It?','comparison',
+      'Change what you pay and how many savings show up.',
+      ['A deal wins when what you get is worth more than what you pay.'],
+      [],
+      ['A deal wins when what you get is worth more than what you pay.'],
+      [{ label: 'Extra you pay above the share price', min: 0, max: 60, default: 30, unit: '%' }, { label: 'Savings that really show up', min: 0, max: 100, default: 100, unit: '%' }]),
+    fb('The extra you pay above the share price to own it all is the ___ premium.',['control','synergy','market','strategic'],0),
+    q('Disney bought Pixar, Marvel and Lucasfilm, and the hits kept coming. What did Disney get right?',
+      ['It always paid the lowest price it could','It picked good fits and let them be','It got lucky three times in a row','It only bought tiny companies'],
+      1,'Disney had the parks, toys and theaters to use their stories. And it let the artists keep working their own way.'),
+    summaryCards('The Worst Deal Ever Made?',[
       { takeaway: '70% of acquisitions fail to create value', detail: 'Overpayment, unrealistic synergies, and botched integration are the top three killers. Empire-building CEOs are the biggest risk factor.' },
       { takeaway: 'Cost synergies are reliable, revenue synergies aren\'t', detail: 'Historical data: 60-70% of cost synergies materialize vs. only 30% of revenue synergies. Smart acquirers only pay for cost synergies.' },
       { takeaway: 'Due diligence is non-negotiable', detail: 'HP lost $8.8B because it rushed due diligence on Autonomy. Spending 3-6 months verifying financials, operations, and culture can save billions.' }
     ]),
-    whatsNext('Mergers & Acquisitions','Dividend Policy & Share Buybacks','You\'ll learn how companies return cash to shareholders, the trade-offs between dividends and buybacks, why some companies pay no dividends at all, and how buyback timing creates or destroys value.',25)
+    whatsNext('The Worst Deal Ever Made?','Dividend Policy & Share Buybacks','You\'ll learn how companies return cash to shareholders, the trade-offs between dividends and buybacks, why some companies pay no dividends at all, and how buyback timing creates or destroys value.',25)
   ],[
     cq('What percentage of acquisitions historically fail to create shareholder value?',['30%','50%','70%','90%'],2,'Studies consistently show approximately 70% of acquisitions fail to create the value projected at announcement. Overpayment, integration failure, and unrealistic synergy assumptions are the primary causes.'),
     cq('What made Disney\'s acquisitions of Pixar ($7.4B), Marvel ($4B), and Lucasfilm ($4B) successful?',['They were cheap, and a low purchase price alone is what guarantees an acquisition will create value','Strategic fit, fair pricing, cultural preservation, and leveraging Disney\'s distribution created $50B+ in cumulative value','Disney fired all existing management and replaced the creative teams to impose its own corporate processes','The acquisitions were too small to fail, since a small target carries almost no integration or financial risk'],1,'Disney preserved each studio\'s creative independence while amplifying revenue through Disney\'s massive distribution network. Prices were reasonable relative to cash flow potential.'),
     cq('Cost synergies vs. revenue synergies: which are more likely to materialize?',['Revenue synergies (30% realization rate)','Cost synergies (60-70% realization rate)','Both materialize at the same rate, since any synergy promised in a deal model is equally achievable','Neither typically materializes, so projected synergies should always be treated as pure marketing'],1,'Cost synergies (eliminating duplicates, economies of scale) are controllable and predictable, 60-70% realization. Revenue synergies (cross-selling, new markets) depend on customer behavior and competition, only 30% materialize.')
   ]),
-  L(8,'Dividend Policy & Share Buybacks',30,[
-    hookOpener('Dividend Policy & Share Buybacks','Apple has returned over $600 billion to shareholders since 2012, more than the GDP of Sweden, through dividends and share buybacks. The buyback program reduced Apple\'s share count by 38%, meaning each remaining share represents a larger piece of the company. This is the third decision in corporate finance: how much profit to return to owners.','By the end of this lesson, you\'ll understand dividend policy, share buyback mechanics, and how to evaluate whether a company\'s capital return strategy creates or destroys value.','Pie chart showing Apple\'s $600B+ capital returns split between dividends and buybacks',CF8_HOOK),
+  L(8,'Why Would a Company Buy Itself?',30,[
+    hookOpener('Why Would a Company Buy Itself?','Apple has spent hundreds of billions of dollars buying its own shares. Why would a company buy itself?','Learn two ways a company hands money back to its owners.','Pie chart showing Apple\'s $600B+ capital returns split between dividends and buybacks',CF8_HOOK),
     stakesCard(
       { label: 'Poorly timed buybacks', detail: 'IBM spent $140 billion on buybacks from 2000-2020 while its stock went nowhere. Much of the buying occurred at peak valuations, propping up EPS artificially while the underlying business deteriorated. Shareholders would have been better served by R&D investment.' },
       { label: 'Brilliant capital returns', detail: 'Apple bought back $600B+ of stock, reducing share count by 38% since 2013. Because Apple generates massive FCF and buys consistently, the per-share value of every remaining share increased dramatically, contributing to a 10x stock price increase.' },
       { withoutVisual: CF8_STAKES_WITHOUT, withVisual: CF8_STAKES_WITH }
     ),
-    teachingSlide('Returning cash','Dividends vs. Buybacks',
-      ['After a company funds every worthwhile investment, it can return spare cash to shareholders two ways: dividends, which are cash payments per share, and buybacks, where the company repurchases its own stock.',
-      'Dividends are sticky: cutting one signals trouble and usually drops the stock 25-35%. Buybacks flex freely and defer tax. They only create value if the stock is cheap: paying $0.80 for $1.00 of value beats paying $1.20.'],
-      [{ term: 'Dividend Yield', definition: 'Annual dividends per share ÷ stock price. Measures the income return from dividends.', example: 'A stock paying $4/year in dividends at a $100 stock price has a 4% dividend yield.' },
-       { term: 'Share Buyback', definition: 'A company repurchasing its own shares on the open market, reducing share count and increasing per-share ownership.', example: 'If a company with 1B shares buys back 100M, each remaining share now represents 1/900M of the company instead of 1/1B.' },
-       { term: 'Payout Ratio', definition: 'Dividends ÷ Net Income. Measures what percentage of profits is returned to shareholders as dividends.', example: 'A company earning $10/share and paying $3/share in dividends has a 30% payout ratio.' }],
+    teachingSlide('Returning cash','Two Ways to Share the Profit',
+      [
+        'A company can send its owners cash, called a dividend. Divide it by the share price for the dividend yield. Divide it by profit for the payout ratio.',
+        'Or it can do a share buyback: buy its own shares and get rid of them. Now each share left owns a bigger slice.',
+      ],
+      [{ term: 'Dividend Yield', definition: 'The yearly dividend divided by the share price.', example: 'A $100 share that pays $4 a year has a yield of 4%.' },
+       { term: 'Share Buyback', definition: 'A company buys its own shares, so fewer are left.', example: 'Ten friends own a pizza. Two sell their slices back. Now eight friends share it all.' },
+       { term: 'Payout Ratio', definition: 'How much of the profit gets paid out as dividends.', example: 'A company earns $10 a share and pays out $3. That’s 30%.' }],
       'Two channels from company profits: Dividends (steady stream to shareholders) and Buybacks (recycling shares back to treasury), with the remaining flowing to reinvestment', undefined, CF8_DIAGRAM,
       {
-        hint: 'Press either payout row and I will show you why one is a promise the company cannot take back and the other is a choice it can pause. The third row is the test that decides whether a buyback was worth doing at all.',
-        recap: 'A buyback is just the company buying its own stock, so whether it built or burned money comes down to price against intrinsic value, the number you learned to estimate in lesson 5. Apple bought below that number for a decade and turned 26.3 billion shares into 16.3 billion. IBM spent $140 billion near the top and had nothing to show for twenty years. Dividends and buybacks are not good or bad on their own: the price paid decides.',
+        recap: 'A buyback is only as good as its price. Buy cheap, and the owners who stay win. Overpay, and they lose.',
       }),
-    microCheck('Apple reduced its share count from 26.3B to 16.3B through buybacks (38% reduction). If earnings stayed flat, what happened to EPS?',
-      ['EPS stayed flat','EPS increased ~61%','EPS decreased 38%','Cannot determine'], 1,
-      'Correct! Same total earnings spread across 38% fewer shares means each share gets ~61% more earnings. If total earnings were $100B: before: $100B/26.3B = $3.80 EPS. After: $100B/16.3B = $6.13 EPS. That\'s a 61% increase in EPS from financial engineering alone.',
-      'When share count drops 38% (from 26.3B to 16.3B), each remaining share captures proportionally more earnings. $100B ÷ 16.3B = $6.13 vs. $100B ÷ 26.3B = $3.80, a 61% EPS increase with zero operational improvement.'),
-    fb('A company that has increased its dividend every year for 25+ consecutive years is called a Dividend ___.',['King, which is the title for a company that has raised dividends for 50+ straight years','Aristocrat','Champion, which is the title for a company with the single highest dividend yield','Hero, which is the informal name for any company that pays a dividend at all'],1),
-    q('A company has $500M in excess cash, a stock price of $100/share, and intrinsic value of $150/share. What is the best use of excess cash?',
-      ['Pay a special dividend, since handing cash directly to shareholders is always the safest option','Buy back shares, the stock is 33% undervalued, so each buyback dollar acquires $1.50 of intrinsic value','Acquire a competitor, because spending excess cash on growth is better than returning it to owners','Hold the cash as reserves, since a large cash pile protects the company no matter what the stock price is'],
-      1,'When a stock trades at a 33% discount to intrinsic value, buybacks are the highest-return use of capital. Each $100 spent buys $150 of intrinsic value. This is the scenario where buybacks create the most shareholder value.'),
-    summaryCards('Dividend Policy & Share Buybacks',[
+    microCheck('A company makes $100 billion and has 26.3 billion shares. It buys back 10 billion of them. What happens to the profit per share?',
+      ['It stays the same','It goes up about 61%','It drops 38%','You can’t tell'], 1,
+      'It’s the same profit, cut into fewer slices. Each share goes from $3.80 of profit to $6.13.',
+      'It’s the same profit, cut into fewer slices. Each share goes from $3.80 of profit to $6.13.'),
+    interactiveGraph('Buybacks','Buy Cheap or Overpay?','comparison',
+      'Change the price a company pays for its own shares.',
+      ['Buying shares for less than they are worth makes every share that is left worth more.'],
+      [],
+      ['Buying shares for less than they are worth makes every share that is left worth more.'],
+      [{ label: 'Price it pays for each share', min: 40, max: 160, default: 100, unit: '$' }]),
+    fb('A big company that has raised its dividend 25 years in a row is called a Dividend ___.',['Emperor','Aristocrat','Captain','Hero'],1),
+    q('A company has $500 million to spare. Its shares cost $100, but they’re really worth $150. What’s the best use of the money?',
+      ['Pay it all out, since cash is safest','Buy back shares while they’re cheap','Buy a rival, bigger is better','Keep it all, you never know'],
+      1,'Every $100 it spends buys $150 worth of company for the owners who stay.'),
+    summaryCards('Why Would a Company Buy Itself?',[
       { takeaway: 'Return excess cash after funding all positive-NPV investments', detail: 'Cash that can\'t earn above cost of capital should go back to shareholders, via dividends or buybacks. Hoarding cash is a tax on shareholders.' },
       { takeaway: 'Buybacks create value only when shares are undervalued', detail: 'Apple\'s $600B in buybacks created enormous value because the company consistently generated more cash than the market expected. IBM\'s $140B in buybacks destroyed value because the stock was overvalued.' },
       { takeaway: 'Dividends are sticky, buybacks are flexible', detail: 'Cutting dividends signals distress (stock drops 25-35%). Buybacks can be paused without stigma. This flexibility makes buybacks the preferred method for most companies.' }
     ]),
-    whatsNext('Dividend Policy & Share Buybacks','Risk Management & Hedging','You\'ll learn how companies protect themselves from financial risks, currency fluctuations, interest rate changes, and commodity price swings, using derivatives, insurance, and strategic hedging.',25)
+    whatsNext('Why Would a Company Buy Itself?','Risk Management & Hedging','You\'ll learn how companies protect themselves from financial risks, currency fluctuations, interest rate changes, and commodity price swings, using derivatives, insurance, and strategic hedging.',25)
   ],[
     cq('Why are share buybacks generally preferred over dividends by most corporations today?',['Buybacks cost the company nothing, since repurchased shares can simply be resold later at a profit','Buybacks are tax-advantaged (deferring capital gains vs. immediate dividend tax) and flexible (can be paused without negative signals)','Dividends are illegal for technology companies, so growth firms have no choice but to repurchase shares','Buybacks always increase the stock price, because reducing share count mechanically guarantees a higher valuation'],1,'Buybacks defer taxes (capital gains vs. immediate dividend income tax) and can be adjusted flexibly. Cutting a dividend signals distress; pausing buybacks doesn\'t. This flexibility is why S&P 500 buybacks exceed dividends by ~2:1.'),
     cq('When do share buybacks DESTROY value?',['Never, buybacks always help shareholders because a smaller share count is good in every situation','When the company repurchases overvalued stock, paying more per share than the intrinsic value','Only during recessions, since buybacks are safe and value-creating in any normal economic environment','Whenever the company has excess cash, because returning cash to owners is always a waste of capital'],1,'Buying back overvalued stock means paying $1.20 for $1.00 of intrinsic value, wealth transfer from remaining shareholders to selling shareholders. IBM\'s $140B in buybacks at peak valuations created zero value.'),
     cq('Apple reduced share count by 38%. If total earnings stay constant, EPS increases by approximately:',['38%','61%','0%, earnings per share is based on total earnings','100%'],1,'With 38% fewer shares, same earnings: EPS = E/(0.62×S) = 1.61 × (E/S). Each share captures 61% more earnings, which is why the stock price increased proportionally.')
   ]),
-  L(9,'Risk Management & Hedging',25,[
-    hookOpener('Risk Management & Hedging','Southwest Airlines locked in jet fuel prices at $51/barrel through hedging contracts in 2007. When oil spiked to $147/barrel in 2008, competitors paid triple the fuel cost, but Southwest saved over $3.5 billion. Strategic hedging can be the difference between thriving and bankruptcy during a crisis.','By the end of this lesson, you\'ll understand the main financial risks companies face, how derivatives and hedging work, and when risk management creates value.','Price chart showing Southwest\'s locked fuel costs vs. market price during the 2008 oil spike',CF9_HOOK),
+  L(9,'How Southwest Beat $147 Oil',25,[
+    hookOpener('How Southwest Beat $147 Oil','In 2008, oil hit $147 a barrel, and airlines were losing money fast. Southwest paid about $51 for most of its fuel. How?','Learn how a company protects itself from prices it can’t control.','Price chart showing Southwest\'s locked fuel costs vs. market price during the 2008 oil spike',CF9_HOOK),
     stakesCard(
       { label: 'No risk management', detail: 'When the Swiss franc was unpegged from the Euro in 2015, unhedged companies lost 20-30% of European revenue overnight. Several forex brokers went bankrupt within hours. FXCM, the largest US retail forex broker, lost $225M in a single day.' },
       { label: 'Strategic hedging', detail: 'Procter & Gamble hedges ~75% of its currency exposure. When the dollar strengthened 15% in 2022, P&G\'s hedges saved an estimated $1.5 billion in translated international earnings, protecting shareholder value while competitors scrambled.' },
       { withoutVisual: CF9_STAKES_WITHOUT, withVisual: CF9_STAKES_WITH }
     ),
-    teachingSlide('Managing risk','How Companies Protect Against Financial Uncertainty',
-      ['Risk management means spotting and reducing financial dangers. Four types: market risk (interest rates, exchange rates, commodity prices), credit risk (customers not paying), operational risk (process failures, fraud, disasters), and liquidity risk (no cash for short-term bills).',
-      'Derivatives are contracts whose value comes from an underlying asset. Forwards and futures lock in a future price. Options give the right, not the duty, to buy or sell. Swaps trade one cash flow for another, like fixed for floating.'],
-      [{ term: 'Hedge', definition: 'A financial position taken to offset potential losses from an adverse price movement in an existing exposure.', example: 'A US company expecting €100M in revenue hedges by buying a forward contract to sell €100M at today\'s exchange rate.' },
-       { term: 'Derivative', definition: 'A financial contract whose value is based on (derived from) an underlying asset like a commodity, currency, or interest rate.', example: 'An oil futures contract is a derivative, its value changes based on the underlying oil price.' },
-       { term: 'Value at Risk (VaR)', definition: 'The maximum expected loss over a given period at a specific confidence level.', example: 'A 95% daily VaR of $10M means there\'s a 95% chance the company won\'t lose more than $10M in a single day.' }],
+    teachingSlide('Managing risk','Lock In the Price Today',
+      [
+        'A bakery is scared flour will get expensive. So it signs a deal to buy next year’s flour at today’s price. That’s a hedge.',
+        'The deal is a derivative: its value comes from the price of flour. And value at risk (VaR) is a guess at how bad a bad day gets.',
+      ],
+      [{ term: 'Hedge', definition: 'A deal that protects you if a price moves the wrong way.', example: 'You buy concert tickets early, so you don’t care if they double.' },
+       { term: 'Derivative', definition: 'A contract whose value comes from something else, like oil or wheat.', example: 'A coupon for a $5 pizza is worth a lot more if pizzas go up to $15.' },
+       { term: 'Value at Risk (VaR)', definition: 'The most you’d expect to lose, except on the very worst days.', example: '“On 95 days out of 100, we won’t lose more than $10,000.”' }],
       'Shield diagram with four quadrants (Market, Credit, Operational, Liquidity risk) and derivative instruments pointing at each', undefined, CF9_DIAGRAM,
       {
-        hint: 'Press any of the four risk boxes and I will tell you which ones a hedging contract can actually cover, and which ones no contract will touch.',
-        recap: 'Southwest did not get rich betting on oil, it made its biggest cost knowable a year in advance, and that is what hedging buys: predictability, not profit. Look at the grid again and notice only market risk sits at the end of a derivative. Credit risk depends on somebody else staying solvent, operational risk on your own controls, and liquidity risk on having cash on hand this week, which is the same cushion lesson 6 called working capital.',
+        recap: 'A hedge isn’t a way to get rich. It turns a scary surprise into a price you already know.',
       }),
-    microCheck('Southwest Airlines locks in jet fuel at $51/barrel. Market price rises to $147/barrel. Southwest saves $96/barrel. On 2 billion gallons (~47.6 million barrels), what are the approximate savings?',
+    microCheck('An airline locked in oil at $51 a barrel. Then it jumps to $147. The airline needs 47.6 million barrels. About how much does it save?',
       ['$96 million','$4.6 billion','$960 million','$9.6 billion'], 1,
-      'Correct! $96 savings/barrel × ~47.6M barrels ≈ $4.6 billion. This hedge effectively funded Southwest\'s operations for the entire crisis while competitors were hemorrhaging cash.',
-      '$96/barrel × 47.6M barrels = ~$4.57 billion in savings. This massive hedge payoff illustrates why strategic risk management is a competitive advantage, not just an insurance cost.'),
-    fb('A financial contract whose value is derived from an underlying asset is called a ___.',['stock, which represents direct fractional ownership of the underlying company itself','derivative','dividend, which is the periodic cash payment a company makes to its shareholders','premium, which is the upfront price a buyer pays to enter an options contract'],1),
-    summaryCards('Risk Management & Hedging',[
+      'It saves $96 on every barrel. $96 times 47.6 million is about $4.6 billion.',
+      'It saves $96 on every barrel. $96 times 47.6 million is about $4.6 billion.'),
+    interactiveGraph('Hedging','Lock It In, or Take Your Chances?','comparison',
+      'Change the price of fuel and how much of it you locked in.',
+      ['The more you lock in, the flatter your cost gets.'],
+      [],
+      ['The more you lock in, the flatter your cost gets.'],
+      [{ label: 'Price of fuel next year', min: 40, max: 160, default: 100, unit: '$' }, { label: 'Fuel you locked in at $80', min: 0, max: 100, default: 0, unit: '%' }]),
+    fb('A contract whose value comes from something else, like oil, is called a ___.',['stock','derivative','dividend','premium'],1),
+    summaryCards('How Southwest Beat $147 Oil',[
       { takeaway: 'Hedging creates value through predictability, not profit', detail: 'The goal isn\'t to make money on derivatives, it\'s to stabilize cash flows so the company can invest, price, and plan with confidence.' },
       { takeaway: 'Four risk categories demand different tools', detail: 'Market risk (derivatives), Credit risk (diversification, insurance), Operational risk (controls, insurance), Liquidity risk (cash reserves, credit lines).' },
       { takeaway: 'Strategic hedging is a competitive advantage', detail: 'Southwest\'s fuel hedging saved $3.5B+. P&G\'s currency hedging saved $1.5B. Companies that manage risk outperform those that gamble on price movements.' }
     ]),
-    whatsNext('Risk Management & Hedging','Corporate Governance & Ethics','You\'ll learn how governance structures protect shareholders, why boards matter, and the scandals (Enron, WorldCom, FTX) that shaped modern corporate governance regulations.',25)
+    whatsNext('How Southwest Beat $147 Oil','Corporate Governance & Ethics','You\'ll learn how governance structures protect shareholders, why boards matter, and the scandals (Enron, WorldCom, FTX) that shaped modern corporate governance regulations.',25)
   ],[
     cq('What is the primary goal of corporate hedging?',['To make a profit on derivatives, treating the hedging desk as a way to speculate on price moves','To eliminate every financial risk the company faces, so that no outcome is ever uncertain again','To reduce cash flow uncertainty so the company can plan and invest with confidence','To increase the stock price, since investors reward any company that trades derivatives actively'],2,'Hedging doesn\'t aim for derivative profits or zero risk, it stabilizes cash flows. Southwest hedges fuel to set ticket prices confidently, not to speculate on oil.'),
     cq('Southwest saved ~$3.5B by hedging fuel at $51/barrel when prices hit $147. This illustrates:',['Hedging always makes money, since the hedge will gain value no matter which way prices move','Derivatives are simply gambling, because the outcome of a hedge depends entirely on luck','Strategic hedging can be the difference between thriving and bankruptcy during a crisis','Companies should always hedge 100% of every exposure, since more hedging is always safer'],2,'Southwest\'s hedge protected against an extreme scenario. The savings funded operations while competitors were grounding flights and losing money.'),
     cq('What are the three main types of derivatives used in corporate hedging?',['Stocks, bonds, and mutual funds','Forwards/Futures, Options, and Swaps','Insurance, reserves, and credit lines','P/E ratios, EV/EBITDA, and DCF'],1,'Forwards/Futures lock in prices, Options give the right (not obligation) to transact at set prices, and Swaps exchange cash flow types (e.g., fixed for floating interest rates).')
   ]),
-  L(10,'Corporate Governance & Ethics',25,[
-    hookOpener('Corporate Governance & Ethics','FTX, once valued at $32 billion, collapsed in November 2022 when it was revealed that founder Sam Bankman-Fried had secretly transferred $8 billion in customer funds to his trading firm Alameda Research. No independent board oversight, no real audit committee, no separation of duties, the governance failures were as catastrophic as the fraud itself.','By the end of this lesson, you\'ll understand how corporate governance protects shareholders, why independent boards matter, and the regulatory framework built from scandal after scandal.','Governance structure diagram: Shareholders → Board → Management → Operations, with checks at each level',CF10_HOOK),
+  L(10,'Nobody Was Checking',25,[
+    hookOpener('Nobody Was Checking','FTX was worth $32 billion. Then in November 2022, $8 billion of its customers’ money was missing. Why didn’t anyone notice?','Learn who’s supposed to keep an eye on the boss.','Governance structure diagram: Shareholders → Board → Management → Operations, with checks at each level',CF10_HOOK),
     stakesCard(
       { label: 'Weak governance', detail: 'FTX had no independent board members, no audit committee, and used QuickBooks for accounting a $32B company. Enron\'s board waived its own conflict-of-interest policies to allow CFO partnerships that hid $63B in debt. In both cases, weak governance enabled catastrophic fraud.' },
       { label: 'Strong governance', detail: 'Johnson & Johnson\'s Tylenol crisis (1982): when 7 people died from cyanide-laced capsules, the board immediately recalled 31 million bottles at a $100M cost, prioritizing stakeholder safety over short-term profits. The decision, guided by their governance credo, preserved the brand and is taught in every business school.' },
       { withoutVisual: CF10_STAKES_WITHOUT, withVisual: CF10_STAKES_WITH }
     ),
-    teachingSlide('The governance framework','How Companies Are Supervised and Controlled',
-      ['Corporate governance is the system of rules that directs and controls a company, balancing owners, managers, customers and the public. After Enron collapsed, the Sarbanes-Oxley (SOX) law required audit committees to be independent, meaning no financial ties to management.',
-      'The board\'s committees handle financial reporting, executive pay and board membership. CEOs average 340x the median worker\'s pay (AFL-CIO, 2024). Well-governed boards tie most CEO pay to long-term stock performance, so the CEO gains only when shareholders do.'],
-      [{ term: 'Board of Directors', definition: 'Elected representatives of shareholders who oversee management, set strategy, and ensure accountability.', example: 'Apple\'s board includes independent directors from diverse backgrounds, finance, tech, public policy, providing broad oversight.' },
-       { term: 'Sarbanes-Oxley (SOX)', definition: 'A 2002 US law mandating stricter financial reporting, independent audits, and CEO/CFO personal certification of financial statements. Enacted after Enron and WorldCom.', example: 'Under SOX, CEOs must personally certify financial statements, making them criminally liable for fraud.' },
-       { term: 'Fiduciary Duty', definition: 'The legal obligation of board members and officers to act in the best interest of shareholders, with loyalty and care.', example: 'A board member who approves a deal benefiting themselves personally violates fiduciary duty and can face lawsuits.' }],
+    teachingSlide('The governance framework','Who Watches the Boss?',
+      [
+        'Owners can’t run a company every day. So they elect a board of directors to hire and watch the boss. The board has a fiduciary duty: put the owners first.',
+        'After Enron lied about its profits, a law called Sarbanes-Oxley (SOX) made bosses sign that their numbers are true.',
+      ],
+      [{ term: 'Board of Directors', definition: 'People the owners elect to hire, watch and fire the boss.', example: 'Like a school board that picks the principal.' },
+       { term: 'Sarbanes-Oxley (SOX)', definition: 'A 2002 US law. Bosses must sign their money reports, and lying can mean prison.', example: 'Sign a false report on purpose, and you can get up to 20 years.' },
+       { term: 'Fiduciary Duty', definition: 'A legal promise to put someone else’s interests ahead of your own.', example: 'A lawyer can’t sell your secrets, even for a lot of money.' }],
       'Three-layer pyramid: Shareholders (own) → Board (oversees) → Management (operates), with Audit, Compensation, and Governance committees as supporting pillars', undefined, CF10_DIAGRAM,
       {
-        hint: 'Press each of the three layers, Shareholders, Board and Management, to see what power that layer actually holds and what breaks when it goes missing.',
-        recap: 'Every number you learned to read in lesson 2 is only worth as much as the oversight standing behind it. FTX\'s books said 32 billion and the true answer was zero, because no independent person ever checked. Governance is not paperwork, it is the reason you can trust a statement you did not audit yourself.',
+        recap: 'A company’s numbers are only as good as the people checking them. At FTX, nobody was.',
       }),
-    microCheck('Which governance failure was most critical in FTX\'s collapse?',
-      ['The company grew too fast','There were no independent board members, no audit committee, and no separation between customer funds and corporate operations','The CEO was too young','Cryptocurrency is inherently risky'], 1,
-      'Correct! FTX had zero independent oversight. Without an independent board or audit committee, there was no one to question the $8B transfer of customer funds. The governance vacuum enabled the fraud.',
-      'FTX\'s governance was virtually nonexistent: no independent board, no audit committee, no proper accounting systems. These structures exist specifically to prevent exactly what happened, management misusing stakeholder money without oversight.'),
-    fb('The 2002 law requiring CEO/CFO certification of financial statements, enacted after Enron, is called the ___-Oxley Act.',['Dodd','Glass','Sarbanes','Sherman'],2),
-    summaryCards('Corporate Governance & Ethics',[
+    microCheck('What would have helped most at FTX?',
+      ['Growing a little more slowly','Outsiders checking the accounts','Hiring a much older boss','Selling something besides crypto'], 1,
+      'Someone independent, looking at the accounts, could have seen that customers’ money was gone.',
+      'Someone independent, looking at the accounts, could have seen that customers’ money was gone.'),
+    interactiveGraph('Governance','How Long Can a Lie Last?','comparison',
+      'Change how many people check, and how hard they look.',
+      ['Every extra person who really checks makes it more likely that a lie comes out.'],
+      [],
+      ['Every extra person who really checks makes it more likely that a lie comes out.'],
+      [{ label: 'People checking the books', min: 0, max: 5, default: 1, unit: '' }, { label: 'Chance each one spots it in a year', min: 5, max: 50, default: 20, unit: '%' }]),
+    fb('The 2002 law that makes bosses sign their money reports is the ___-Oxley Act.',['Dodd','Glass','Sarbanes','Sherman'],2),
+    summaryCards('Nobody Was Checking',[
       { takeaway: 'Governance exists because humans are fallible', detail: 'Independent boards, audit committees, and regulations like SOX exist because history proves that without oversight, even respected executives commit fraud (Enron, WorldCom, FTX).' },
       { takeaway: 'Board independence is non-negotiable', detail: 'Independent directors with no financial ties to management provide objective oversight. FTX had zero; J&J\'s strong board saved the Tylenol brand. The correlation between governance quality and outcomes is clear.' },
       { takeaway: 'Executive compensation should align with shareholders', detail: 'The best governance ties CEO pay to long-term stock performance. Short-term bonuses incentivize short-term thinking and risk-taking, exactly what destroyed Lehman, Enron, and others.' }
     ]),
-    whatsNext('Corporate Governance & Ethics','Capital Budgeting & Project Evaluation','You\'ll learn how companies evaluate potential investments using NPV, IRR, and payback period, the quantitative tools behind every major capital allocation decision.',25)
+    whatsNext('Nobody Was Checking','Capital Budgeting & Project Evaluation','You\'ll learn how companies evaluate potential investments using NPV, IRR, and payback period, the quantitative tools behind every major capital allocation decision.',25)
   ],[
     cq('What was the primary governance failure at FTX?',['Bad cryptocurrency picks, since the collapse came from holding tokens that lost most of their value','No independent board members, no audit committee, no separation of customer and corporate funds, zero oversight of management','The company was simply too small to need any real governance structures or independent oversight','Government interference, because regulators forced FTX into decisions that drained its customer funds'],1,'FTX lacked every basic governance structure: no independent board, no audit committee, using QuickBooks for a $32B company. Without oversight, management freely transferred $8B in customer funds.'),
     cq('What did the Sarbanes-Oxley Act (2002) mandate?',['Lower executive pay, by capping how much a public company CEO is allowed to earn each year','Independent audit committees, CEO/CFO personal certification of financials, and stricter internal controls, enacted after Enron and WorldCom','Higher dividend payments, by requiring public companies to return a fixed share of profits to shareholders','Government ownership of public companies, placing federal regulators directly on every corporate board'],1,'SOX was the direct regulatory response to Enron and WorldCom. It made CEOs personally criminally liable for financial fraud and required independent audit committees.'),
@@ -2196,24 +2143,26 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 11, Capital Budgeting & Project Evaluation
   // ═══════════════════════════════════════════════════════════════
-  L(11,'Capital Budgeting & Project Evaluation',35,[
-    hookOpener('Capital Budgeting & Project Evaluation','Netflix spent $17 billion on content in 2023 alone, but how does it decide which shows to greenlight and which to kill? Behind every investment decision is capital budgeting: the quantitative framework that separates value-creating projects from money pits. Companies that master this process compound wealth; those that don\'t waste billions on bad bets.','By the end of this lesson, you\'ll understand NPV, IRR, payback period, and how companies evaluate whether a project is worth pursuing, the same tools used by every CFO on the planet.','NPV decision tree showing project cash flows discounted back to present value',CF11_HOOK),
+  L(11,'Which Shows Should Netflix Make?',35,[
+    hookOpener('Which Shows Should Netflix Make?','Netflix spends more than $10 billion a year on shows. Every show is a guess. How do you decide which guesses to pay for?','Learn how to tell if a big idea is worth the money.','NPV decision tree showing project cash flows discounted back to present value',CF11_HOOK),
     stakesCard(
       { label: 'Poor capital budgeting', detail: 'Quibi raised $1.75 billion for a short-form streaming service in 2020. No rigorous NPV analysis could have justified the investment, the projected cash flows never came close to the cost of capital. It shut down after 6 months, destroying nearly all invested capital.' },
       { label: 'Disciplined capital budgeting', detail: 'Amazon evaluated AWS infrastructure investments using rigorous NPV models with conservative assumptions. The $60B+ invested in data centers has generated over $80B in annual revenue with 30%+ margins, one of the greatest capital budgeting successes in corporate history.' },
       { withoutVisual: CF11_STAKES_WITHOUT, withVisual: CF11_STAKES_WITH }
     ),
-    teachingSlide('The NPV framework','How Companies Decide What to Invest In',
-      ['Capital budgeting means judging long-term investments: a new factory, product, or acquisition. The test is net present value (NPV), the future cash flows converted into today\'s money, minus what you pay up front.',
-      'NPV above 0 creates value. Below 0 destroys it. The discount rate is usually the weighted average cost of capital (WACC), the minimum return investors expect. With limited money, fund the highest NPV projects first.'],
-      [{ term: 'Net Present Value (NPV)', definition: 'The sum of all future cash flows discounted to today\'s value, minus the initial investment. Positive NPV = value creation.', example: 'A project costing $10M today that generates $3M/year for 5 years at a 10% discount rate has NPV = $1.37M, it creates value.' },
-       { term: 'Discount Rate', definition: 'The rate used to convert future cash flows to present value, typically the company\'s WACC.', example: 'If WACC is 10%, $100 received in one year is worth $100/1.10 = $90.91 today.' },
-       { term: 'Capital Rationing', definition: 'When a company has more positive-NPV projects than available capital, forcing it to prioritize.', example: 'With $500M to invest and $800M in positive-NPV projects, the CFO must rank and select the highest-value combination.' }],
+    teachingSlide('The NPV framework','Is It Worth More Than It Costs?',
+      [
+        'Guess the money a project will bring in. Shrink it to today with your discount rate, then take away the cost. What’s left is the net present value (NPV).',
+        'Above zero? Do it. Below zero? Don’t. Can’t afford every good one? Pick the best. That’s capital rationing.',
+      ],
+      [{ term: 'Net Present Value (NPV)', definition: 'What a project adds, after shrinking later money and paying the cost.', example: 'It costs $5 million and is worth $6 million today. The NPV is $1 million.' },
+       { term: 'Discount Rate', definition: 'The percent you shrink later money by each year.', example: 'If your money could earn 10% somewhere else, use 10%.' },
+       { term: 'Capital Rationing', definition: 'When you have more good ideas than money, so you have to choose.', example: 'You have $500, and $800 worth of good ideas.' }],
       'Flowchart: Identify Project → Estimate Cash Flows → Choose Discount Rate → Calculate NPV → Accept if NPV > 0', undefined, CF11_DIAGRAM),
-    microCheck('A project costs $5M upfront and generates $1.5M per year for 5 years. The discount rate is 10%. The NPV is approximately $688K. Should the company invest?',
-      ['No, a $688K NPV is too small relative to the $5M cost to be worth pursuing','Yes, any positive NPV means the project creates shareholder value','Only if there are no other projects available, since small-NPV projects are a last resort','Need more information, because NPV alone can never tell you whether to accept a project'], 1,
-      'Correct! The NPV rule says accept ALL positive-NPV projects. $688K of value creation means this project earns more than the 10% cost of capital. Every positive-NPV project, regardless of size, creates shareholder wealth.',
-      'Any positive NPV means the project returns MORE than the cost of capital. Even $688K of value creation is better than zero. The NPV rule: accept all positive-NPV projects when capital is available.'),
+    microCheck('A show costs $5 million. All the money it will bring in is worth $5.7 million today. Should you make it?',
+      ['No, that’s too small a win','Yes, it’s worth more than it costs','Only if you have no other ideas','You can’t tell from those numbers'], 1,
+      'It adds about $700,000, even after shrinking the later money. Anything above zero is a win.',
+      'It adds about $700,000, even after shrinking the later money. Anything above zero is a win.'),
     interactiveGraph('Beyond NPV','Internal Rate of Return & Payback Period','comparison',
       'Compare three capital budgeting metrics: NPV (the gold standard), IRR (the percentage return), and Payback Period (how quickly you get your money back).',
       ['Internal Rate of Return (IRR) is the discount rate that makes NPV equal to zero. Think of it as the project\'s percentage return. If IRR > WACC, the project creates value. IRR is intuitive, "this project returns 18%" is easier to grasp than "the NPV is $2.3M." But IRR has pitfalls: it can give multiple answers for unconventional cash flows and doesn\'t account for project scale.',
@@ -2227,29 +2176,26 @@ const lessons: PathwayLesson[] = [
       [{ label: 'Discount Rate (WACC)', min: 4, max: 20, default: 10, unit: '%' },
        { label: 'Project Duration', min: 3, max: 20, default: 10, unit: 'years' }],
       undefined),
-    teachingSlide('Real-world complications','Why Capital Budgeting Is Hard in Practice',
-      ['Real cash flows are guesses, and often wrong: 65% of capital projects run over budget and under-deliver. Use sensitivity analysis, retesting NPV with worse assumptions. A project that stays positive under pessimistic numbers is robust.',
-      'Sunk costs, money already spent and unrecoverable, never count. If $50M went into a failed product, that $50M is gone. Opportunity cost does count: land worth $20M used for a factory is a real $20M cost.'],
-      [{ term: 'Sensitivity Analysis', definition: 'Testing how changes in key assumptions (growth rate, costs, discount rate) affect NPV to assess project robustness.', example: 'If NPV is positive under all scenarios from 5% to 15% growth, the project is robust. If it turns negative at 8% growth, it\'s risky.' },
-       { term: 'Sunk Cost', definition: 'Money already spent that cannot be recovered and should not influence future investment decisions.', example: 'A company spent $30M developing a drug that failed trials. The $30M is sunk, only future costs and revenues matter for the next decision.' },
-       { term: 'Opportunity Cost', definition: 'The value of the next best alternative foregone when making a decision.', example: 'Using a warehouse for manufacturing means forgoing $5M/year in rental income, that\'s an opportunity cost of the manufacturing project.' }],
+    teachingSlide('Real-world complications','Forget What You Already Spent',
+      [
+        'Money you can’t get back is a sunk cost. Ignore it. What you give up to do this is the opportunity cost. Count it.',
+        'And your guesses will be wrong. Try worse ones, and see if the plan still works. That’s sensitivity analysis.',
+      ],
+      [{ term: 'Sensitivity Analysis', definition: 'Changing your guesses to see if the answer still holds.', example: 'What if only half as many people buy it? Still okay? Good sign.' },
+       { term: 'Sunk Cost', definition: 'Money that’s gone, whatever you do next.', example: 'The movie is terrible, and your $15 is gone. You can still leave.' },
+       { term: 'Opportunity Cost', definition: 'What you give up by choosing this.', example: 'Your band practices in the garage. You could have rented it out for $100 a month.' }],
       'Decision matrix showing optimistic, base, and pessimistic scenarios for a project, with NPV calculated under each', undefined, CF11_DIAGRAM2,
       {
-        hint: 'Press each of the three tiles: one thing you test, one thing you refuse to count, and one thing people forget to charge the project for.',
-        recap: 'NPV is lesson 3 doing real work: drag every future dollar back to today, then check it clears what you pay now. Notice that nothing hard here is in the formula. It is all in the inputs. Guess the cash flows honestly, charge the project for the alternative you gave up, and let the $50M you already burned stay burned.',
+        recap: 'The math is easy. The guesses are hard. And don’t let money you’ve already lost talk you into losing more.',
       }),
     fb('The capital budgeting metric that calculates the discount rate making NPV equal to zero is called the ___ Rate of Return.',['Internal','External','Required','Expected'],0),
-    q('Project A: NPV = $5M, IRR = 15%, Payback = 6 years. Project B: NPV = $2M, IRR = 25%, Payback = 2 years. You can only choose one. Which should you pick?',
-      ['Project B, a higher IRR percentage always means a better project regardless of its scale','Project A, higher NPV means more total value created for shareholders','Project B, a shorter payback is safer, so it should win even when its NPV is much lower','Cannot determine without more information, since NPV and IRR together still tell you nothing'],
-      1,'NPV is the definitive metric for capital budgeting decisions. Project A creates $5M in shareholder value vs. $2M for Project B. IRR can be misleading about scale, a 25% return on a small project creates less value than a 15% return on a larger one. Always maximize NPV.'),
-    pc('NPV Calculation',[
-      { label: 'Initial Investment', formula: 'Cost today', result: '-$10,000,000' },
-      { label: 'Year 1 PV', formula: '$3M ÷ 1.10', result: '$2,727,273' },
-      { label: 'Year 2 PV', formula: '$3M ÷ 1.10²', result: '$2,479,339' },
-      { label: 'Year 3 PV', formula: '$3M ÷ 1.10³', result: '$2,253,944' },
-      { label: 'Year 4 PV', formula: '$3M ÷ 1.10⁴', result: '$2,049,040' },
-      { label: 'Year 5 PV', formula: '$3M ÷ 1.10⁵', result: '$1,862,764' },
-      { label: 'NPV', formula: 'Sum of PVs − Investment', result: '+$1,372,360' }
+    q('You can pick one. Project A adds $5 million and earns 15% a year. Project B adds $2 million and earns 25% a year.',
+      ['B, since 25% is more than 15%','A, since it adds more money','B, since smaller is safer','You can’t tell from this'],
+      1,'You can’t spend a percent. Project A leaves you with $3 million more.'),
+    pc('Your Turn: Is It Worth $10 Million?',[
+      { prompt: 'A game costs $10 million. It brings in $3 million a year for 5 years. How much is that in all?', options: ['$3 million', '$8 million', '$15 million'], correct: 2, explanation: '$3 million times 5. But most of it comes later, so it isn’t worth $15 million today.' },
+      { prompt: 'You could earn 10% somewhere else. What’s year one’s $3 million worth today?', options: ['$2.73 million', '$3 million', '$3.3 million'], correct: 0, explanation: 'Divide $3 million by 1.10. Every later year shrinks even more.' },
+      { prompt: 'Shrink all 5 years, and they’re worth $11.4 million today. The game costs $10 million. What do you do?', options: ['Skip it', 'Make it', 'Wait 5 years'], correct: 1, explanation: 'It adds about $1.4 million. That’s above zero, so it’s worth making.' },
     ]),
     tr('Capital Budgeting Essentials',[
       ['What is the NPV rule?','Accept all projects with NPV > 0 (they create value). Reject all projects with NPV < 0 (they destroy value). When capital is limited, rank by NPV.', { stat: 'Bar to clear: $0', sprite: 'target' }],
@@ -2257,10 +2203,10 @@ const lessons: PathwayLesson[] = [
       ['What are sunk costs and why do they matter?','Costs already incurred that can\'t be recovered. They should NEVER influence future decisions. "We\'ve already spent $50M" is not a reason to spend more.', { stat: '$50M already gone', sprite: 'receipt' }],
       ['How does sensitivity analysis help?','By testing NPV under different assumptions (optimistic, base, pessimistic), it reveals how robust a project is and which assumptions matter most.', { stat: '3 scenarios, 1 answer', sprite: 'shield' }]
     ]),
-    sc('You\'re a project manager. Your team has spent $8M over 2 years developing a product. Testing reveals it needs another $5M to launch, with projected revenues of $4M/year for 3 years. WACC is 10%. The NPV of the REMAINING investment is approximately -$50K. What do you recommend?',
-      [{ label: 'Continue, we\'ve already invested $8M and can\'t waste it', outcome: 'This is the sunk cost fallacy. The $8M is gone regardless. The remaining investment has negative NPV, you\'d be investing $5M to get back less than $5M in present value. Continuing destroys MORE value.', correct: false },
-       { label: 'Kill the project, the remaining NPV is negative, and the $8M is a sunk cost', outcome: 'Correct but painful. The $8M is a sunk cost, it cannot be recovered. The only question is: does investing the NEXT $5M create value? With negative NPV, it doesn\'t. Killing the project prevents further value destruction.', correct: true },
-       { label: 'Reduce scope to lower the remaining investment needed and re-evaluate', outcome: 'Creative problem-solving. If you can reduce the $5M to $3M while preserving most revenue, NPV may turn positive. This is the best of both worlds, but only if the numbers actually work.', correct: true }]),
+    sc('Your team has spent $8 million on an app. It needs $5 million more, and it will bring back a bit less than that. What do you do?',
+      [{ label: 'Finish it, we can’t waste $8 million', outcome: 'The $8 million is gone either way. Now you’d lose a little more on top.', correct: false },
+       { label: 'Stop, the next $5 million loses money', outcome: 'Hard, but right. The only question is what the next dollar does.', correct: true },
+       { label: 'Make it smaller and check again', outcome: 'Smart. If $3 million gets you most of it, the answer could change.', correct: true }]),
     tf([{ s: 'NPV is the most theoretically sound capital budgeting metric', a: true },
         { s: 'A project with a short payback period is always better than one with a long payback', a: false },
         { s: 'Sunk costs should be included in NPV calculations', a: false },
@@ -2273,13 +2219,13 @@ const lessons: PathwayLesson[] = [
       ['Sunk Cost','Past expenditure irrelevant to future decisions'],
       ['Opportunity Cost','Value of the best alternative foregone']
     ]),
-    ds('Rank these capital budgeting steps in correct order:',[
-      'Identify the investment opportunity',
-      'Estimate future cash flows',
-      'Determine the appropriate discount rate (WACC)',
-      'Calculate NPV and IRR',
-      'Perform sensitivity analysis',
-      'Make accept/reject decision'
+    ds('How do you judge a big idea? Put the steps in order.',[
+      'Find an idea',
+      'Guess the money it will bring in',
+      'Pick your discount rate',
+      'Shrink the money, then take away the cost',
+      'Try some worse guesses',
+      'Say yes or no'
     ]),
     simulationFinale('Capital Budgeting Analyst','You\'re a financial analyst at a manufacturing company. The CEO presents three potential projects and asks for your recommendation. The company has $20M available and a WACC of 10%.',
       [{ prompt: 'Project Alpha: New factory costing $15M, expected to generate $4M/year for 8 years. NPV at 10% = $6.3M, IRR = 20%. Project Beta: Equipment upgrade costing $8M, expected to generate $2.5M/year for 5 years. NPV at 10% = $1.5M, IRR = 17%. Which do you recommend given the $20M budget?',
@@ -2304,12 +2250,12 @@ const lessons: PathwayLesson[] = [
       'Funding Alpha within budget constraints, pushing back on negative-NPV vanity projects with data, and correctly applying sunk-cost logic to the mid-project evaluation, scoring 9/9.',
       'Capital budgeting is where corporate finance theory meets reality. The best analysts combine quantitative rigor (NPV, IRR) with practical judgment (sensitivity analysis, sunk cost discipline) to recommend decisions that maximize shareholder value, even when those decisions are unpopular.'
     ),
-    summaryCards('Capital Budgeting & Project Evaluation',[
+    summaryCards('Which Shows Should Netflix Make?',[
       { takeaway: 'NPV is the gold standard of capital budgeting', detail: 'Accept projects with positive NPV, reject those with negative NPV. When capital is limited, rank by NPV and fund from highest to lowest.' },
       { takeaway: 'IRR and Payback complement but don\'t replace NPV', detail: 'IRR communicates returns intuitively but ignores scale. Payback measures liquidity risk but ignores time value and post-payback cash flows. Use all three together.' },
       { takeaway: 'Sunk costs are irrelevant; opportunity costs are essential', detail: 'Never let past spending influence future decisions. Always include the value of alternatives foregone. These two principles prevent the most common capital budgeting errors.' }
     ]),
-    whatsNext('Capital Budgeting & Project Evaluation','Cost of Capital & WACC','You\'ll learn how companies calculate their cost of capital, the hurdle rate that every investment must clear, and why getting WACC wrong can lead to billions in misallocated capital.',25)
+    whatsNext('Which Shows Should Netflix Make?','Cost of Capital & WACC','You\'ll learn how companies calculate their cost of capital, the hurdle rate that every investment must clear, and why getting WACC wrong can lead to billions in misallocated capital.',25)
   ],[
     cq('What does a positive NPV indicate about a project?',['The project will definitely be profitable, since a positive NPV is a guarantee of actual cash earnings','The project is expected to create shareholder value by earning returns above the cost of capital','The project carries no risk at all, because a positive NPV removes the chance of any loss','The project will pay back quickly, since a positive NPV always means a short payback period'],1,'Positive NPV means discounted future cash flows exceed the initial investment, the project earns more than the cost of capital, creating value for shareholders.'),
     cq('A company spent $20M developing a product. Testing shows it needs $5M more to launch, with projected NPV of -$200K on the remaining investment. What should they do?',['Continue, because abandoning the project would waste the $20M that has already been spent','Kill the project, the $20M is a sunk cost and the remaining NPV is negative','Invest half the amount as a compromise, splitting the difference to limit the loss','Sell the project to a competitor, since any half-finished product can be sold for a profit'],1,'The $20M is a sunk cost, gone regardless. The only question is whether investing the NEXT $5M creates value. With negative NPV, it doesn\'t. Continuing wastes more money.'),
@@ -2321,24 +2267,26 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 12, Cost of Capital & WACC
   // ═══════════════════════════════════════════════════════════════
-  L(12,'Cost of Capital & WACC',35,[
-    hookOpener('Cost of Capital & WACC','When Apple evaluates whether to build a new chip fabrication plant, it doesn\'t just ask "will this make money?" It asks "will this earn MORE than the 9% our investors expect?" That 9%, Apple\'s cost of capital, is the single most important number in corporate finance. Get it wrong, and you\'ll approve projects that destroy billions in value.','By the end of this lesson, you\'ll understand how to calculate WACC, why it matters as the hurdle rate for every investment, and how capital structure choices affect a company\'s cost of capital.','WACC formula diagram showing debt and equity components combining into a weighted average',CF12_HOOK),
+  L(12,'One Project, Two Right Answers',35,[
+    hookOpener('One Project, Two Right Answers','A project will earn 11% a year. One company says yes. Another says no. And they’re both right. How?','Learn the lowest return a company can say yes to, and why.','WACC formula diagram showing debt and equity components combining into a weighted average',CF12_HOOK),
     stakesCard(
       { label: 'WACC miscalculated', detail: 'During the dot-com bubble, many companies used artificially low discount rates (3-5%) to justify absurd valuations. When reality hit, projects that "passed" the hurdle rate at 4% failed catastrophically at the true 12-15% cost of capital. $5 trillion in market value evaporated.' },
       { label: 'WACC applied rigorously', detail: 'Berkshire Hathaway uses a strict 15%+ hurdle rate for all investments. By refusing to invest below this threshold, Warren Buffett has compounded capital at 20% annually for 58 years, turning $1,000 into $37 million. Discipline in setting the hurdle rate IS the strategy.' },
       { withoutVisual: CF12_STAKES_WITHOUT, withVisual: CF12_STAKES_WITH }
     ),
-    teachingSlide('The WACC formula','How Companies Calculate Their Cost of Capital',
-      ['WACC, the weighted average cost of capital, mixes debt and equity costs by funding share: WACC = (E/V × Re) + (D/V × Rd × (1-T)). Equity E plus debt D equals total V; T is tax rate.',
-      'Rd is the interest rate on debt. Interest is tax deductible, so 6% debt at a 25% tax rate costs 4.5%. Re uses the capital asset pricing model: Re = Rf + β × (Rm - Rf).'],
-      [{ term: 'WACC', definition: 'Weighted Average Cost of Capital, the blended cost of all capital sources, used as the discount rate for evaluating investments.', example: 'A company funded 60% by equity (cost 12%) and 40% by debt (after-tax cost 4%) has WACC = 0.6×12% + 0.4×4% = 8.8%.' },
-       { term: 'Beta (β)', definition: 'A measure of a stock\'s volatility relative to the overall market. β=1 means it moves with the market; β>1 means more volatile.', example: 'Tesla\'s beta of ~2.0 means it tends to move twice as much as the market, making its cost of equity much higher than a utility company with β=0.5.' },
-       { term: 'Tax Shield', definition: 'The tax savings from deducting interest payments, which reduces the effective cost of debt financing.', example: 'At a 25% tax rate, $100M in interest payments saves $25M in taxes, the debt effectively costs 25% less than the stated interest rate.' }],
+    teachingSlide('The WACC formula','What Does Your Money Cost?',
+      [
+        'Lenders want interest. Owners want a bigger return, and even more if the stock swings a lot. That swing is its beta (β).',
+        'Blend the two by how much each one gave you, and you get the WACC. Interest also cuts your taxes, a tax shield that makes debt cheaper.',
+      ],
+      [{ term: 'WACC', definition: 'What a company pays for its money, on average, across lenders and owners.', example: '60% from owners at 12%, plus 40% from lenders at 4%, blends to 8.8%.' },
+       { term: 'Beta (β)', definition: 'How much a stock swings compared with the whole market. 1 means about the same.', example: 'The market drops 10%. A stock with a beta of 2 usually drops about 20%.' },
+       { term: 'Tax Shield', definition: 'Tax you don’t pay, because interest counts as a cost.', example: 'You pay $100 in interest. At a 25% tax rate, your tax bill drops by $25.' }],
       'Balance scale with Equity (higher cost, no tax benefit) on one side and Debt (lower cost, tax-deductible) on the other, balanced at the WACC fulcrum', undefined, CF12_DIAGRAM),
-    microCheck('A company has 70% equity (cost 11%) and 30% debt (cost 6%, tax rate 25%). What is the WACC?',
+    microCheck('Owners gave 70% of the money, and they want 11%. Lenders gave 30%, and it costs 4.5% after taxes. What’s the blend?',
       ['8.5%','9.05%','7.7%','10.3%'], 1,
-      'Correct! WACC = (0.70 × 11%) + (0.30 × 6% × (1-0.25)) = 7.7% + 1.35% = 9.05%. The after-tax cost of debt (4.5%) is much cheaper than equity (11%), pulling the WACC below the equity cost.',
-      'WACC = (E/V × Re) + (D/V × Rd × (1-T)) = (0.70 × 11%) + (0.30 × 6% × 0.75) = 7.7% + 1.35% = 9.05%.'),
+      '70% of 11 is 7.7. 30% of 4.5 is 1.35. Together, that’s 9.05%.',
+      '70% of 11 is 7.7. 30% of 4.5 is 1.35. Together, that’s 9.05%.'),
     interactiveGraph('The optimal mix','How Capital Structure Affects WACC','comparison',
       'Adjust the debt-to-equity ratio to see how WACC changes. More debt lowers WACC (due to the tax shield) up to a point, then bankruptcy risk makes everything more expensive.',
       ['As a company adds debt, WACC initially declines because debt is cheaper than equity (after-tax). This is the tax shield effect. But beyond a certain point, additional debt increases bankruptcy risk. Lenders demand higher interest rates, shareholders demand higher returns for the increased risk, and WACC begins to rise.',
@@ -2351,31 +2299,28 @@ const lessons: PathwayLesson[] = [
        'The "optimal" capital structure varies by industry: utilities can support 60%+ debt; tech companies often use under 20%.'],
       [{ label: 'Debt Percentage', min: 0, max: 80, default: 30, unit: '%' },
        { label: 'Interest Rate', min: 3, max: 15, default: 6, unit: '%' }]),
-    teachingSlide('CAPM & cost of equity','Calculating What Shareholders Expect',
-      ['CAPM estimates the cost of equity: Re = Rf + β × (Rm - Rf). With a 4% risk-free rate (10-year Treasury), a 6% market risk premium and beta 1.2, Re = 11.2%. Shareholders expect at least that.',
-      'Beta measures risk you cannot diversify away: beta 1.5 means 50% more volatile than the market, so higher beta raises WACC. The market risk premium, typically 5-7%, is the extra return over government bonds. Small shifts matter.'],
-      [{ term: 'CAPM', definition: 'Capital Asset Pricing Model, estimates cost of equity based on the risk-free rate, beta, and market risk premium.', example: 'Re = 4% + 1.3 × 6% = 11.8% for a stock with beta of 1.3.' },
-       { term: 'Risk-Free Rate', definition: 'The return on a theoretically zero-risk investment, typically the 10-year US Treasury bond yield.', example: 'In 2024, the risk-free rate was approximately 4-4.5%, reflecting treasury bond yields.' },
-       { term: 'Market Risk Premium', definition: 'The excess return expected from the stock market above the risk-free rate, historically averaging 5-7%.', example: 'If stocks return 10% on average and treasuries yield 4%, the market risk premium is 6%.' }],
+    teachingSlide('CAPM & cost of equity','How Much Do Owners Want?',
+      [
+        'Start with what a super safe loan to the government pays, the risk-free rate. Then add extra for the scary ride of stocks, the market risk premium, times the stock’s beta.',
+        'That recipe is CAPM. 4% plus 1.2 times 6% makes 11.2%.',
+      ],
+      [{ term: 'CAPM', definition: 'A recipe for what owners expect: a safe rate, plus extra for risk.', example: '4% for safe, plus 1.2 × 6% for the ride, makes 11.2%.' },
+       { term: 'Risk-Free Rate', definition: 'What you can earn with almost no risk, like lending to the US government.', example: 'A 10-year US Treasury bond that pays 4% a year.' },
+       { term: 'Market Risk Premium', definition: 'The extra people want for owning stocks instead of something safe.', example: 'Safe pays 4%. People want 10% from stocks. The extra is 6%.' }],
       'CAPM formula with visual: risk-free foundation + beta multiplier × market premium = cost of equity', undefined, CF12_DIAGRAM2,
       {
-        hint: 'Press each block in the CAPM chain to see where 11.2% actually comes from, starting at the Treasury rate and ending at the number your shareholders will not go below.',
-        recap: 'WACC is not a fact about the project, it is a fact about who paid for it. Shareholders here charge 11.2%, lenders charge 4.5% after tax, and blending them by how much of each you used gives the hurdle every project has to clear. That blended rate is the same discount rate you were using on project cash flows back in lesson 11, so a WACC that is off by two points quietly makes every NPV you calculate wrong.',
+        recap: 'A project has to beat the price of the money behind it. If your money is cheap, more projects are worth doing.',
       }),
     fb('The tax benefit of deducting interest payments from taxable income is called the tax ___.',['credit','shield','rebate','haven'],1),
-    q('Company A has WACC of 8%. Company B has WACC of 14%. Both evaluate a project returning 11%. What happens?',
-      ['Both should accept, an 11% return is good in absolute terms regardless of each firm\'s WACC','Both should reject, since an 11% return is never high enough to justify a real investment','A should accept (11% > 8% WACC) but B should reject (11% < 14% WACC)','The project is equally valuable to both, because WACC has no effect on whether a return is acceptable'],
-      2,'WACC is the hurdle rate. Company A\'s cost of capital is 8%, so an 11% return creates 3% of excess value, accept. Company B\'s cost of capital is 14%, so an 11% return destroys 3% of value, reject. The same project can be value-creating for one company and value-destroying for another.'),
-    pc('WACC Calculation',[
-      { label: 'Equity weight', formula: '$600M ÷ $1,000M', result: '60%' },
-      { label: 'Cost of equity (CAPM)', formula: '4% + 1.2 × 6%', result: '11.2%' },
-      { label: 'Equity component', formula: '60% × 11.2%', result: '6.72%' },
-      { label: 'Debt weight', formula: '$400M ÷ $1,000M', result: '40%' },
-      { label: 'After-tax cost of debt', formula: '6% × (1 - 0.25)', result: '4.5%' },
-      { label: 'Debt component', formula: '40% × 4.5%', result: '1.80%' },
-      { label: 'WACC', formula: '6.72% + 1.80%', result: '8.52%' }
+    q('A project earns 11% a year. Company A’s money costs 8%. Company B’s money costs 14%. Who should do it?',
+      ['Both, 11% is a good return','Neither, 11% isn’t enough','A should, and B shouldn’t','Both, the cost doesn’t matter'],
+      2,'A keeps 3% after paying for its money. B would lose 3%.'),
+    pc('Your Turn: Blend the Price',[
+      { prompt: 'A company got $600 million from owners and $400 million from lenders. How much of its money came from owners?', options: ['40%', '60%', '66%'], correct: 1, explanation: '$600 million out of $1,000 million is 60%.' },
+      { prompt: 'Lenders charge 6%. But interest saves 25% of itself in taxes. What does the debt really cost?', options: ['4.5%', '6%', '7.5%'], correct: 0, explanation: 'You get a quarter of the 6% back. That leaves 4.5%.' },
+      { prompt: 'Owners want 11.2% on their 60%. Debt costs 4.5% on its 40%. What’s the blend?', options: ['4.5%', '7.85%', '8.52%'], correct: 2, explanation: '60% of 11.2 is 6.72. 40% of 4.5 is 1.8. Add them, and you get 8.52%.' },
     ]),
-    sl('What is the typical market risk premium used in CAPM calculations?',2,12,6,'%'),
+    sl('Lending to the government pays a safe rate. About how much extra do people usually want from stocks?',2,12,6,'%'),
     tf([{ s: 'WACC decreases as a company adds more and more debt without limit', a: false },
         { s: 'Interest payments on debt are tax-deductible, reducing the effective cost of debt', a: true },
         { s: 'A stock with beta of 2.0 is expected to be twice as volatile as the market', a: true },
@@ -2388,16 +2333,16 @@ const lessons: PathwayLesson[] = [
       ['Market Risk Premium','Extra return demanded for stocks over bonds'],
       ['WACC','Blended cost of all capital sources']
     ]),
-    sc('Your company\'s current WACC is 9%. The CFO proposes issuing $500M in cheap debt at 5% (after-tax: 3.75%) to buy back equity. This would move from 30% debt to 55% debt. What do you think?',
-      [{ label: 'Great idea, replacing expensive equity with cheap debt will lower WACC', outcome: 'Partially correct in theory, but 55% debt is aggressive. While the tax shield benefit is real, this level of leverage increases bankruptcy risk. Credit agencies may downgrade the debt, raising future borrowing costs. The initial WACC drop may reverse as risk premiums climb.', correct: false },
-       { label: 'Risky, the tax shield helps but 55% debt significantly increases bankruptcy risk, and the WACC reduction may be offset by higher risk premiums', outcome: 'Excellent analysis. You recognize the trade-off: the tax shield lowers WACC initially, but excessive leverage raises both the cost of debt (credit risk) and cost of equity (financial risk). The optimal point is likely somewhere between 30% and 55%.', correct: true },
-       { label: 'Reject entirely, the company should have zero debt', outcome: 'Zero debt means missing the tax shield entirely. Some debt is almost always optimal because interest tax deductions reduce WACC. The question is how much, not whether to use it at all.', correct: false }]),
-    summaryCards('Cost of Capital & WACC',[
+    sc('A company’s money costs 9%. The boss wants to borrow $500 million cheaply and buy back shares. Debt would jump from 30% to 55%. Good idea?',
+      [{ label: 'Yes, cheap debt always helps', outcome: 'At first. But with that much debt, lenders get nervous and ask for more.', correct: false },
+       { label: 'Careful, too much debt gets expensive', outcome: 'Right. Some debt saves tax. A lot of debt makes everyone ask for more.', correct: true },
+       { label: 'No, companies should never borrow any money', outcome: 'Then it misses the tax savings. Most companies do best with some debt.', correct: false }]),
+    summaryCards('One Project, Two Right Answers',[
       { takeaway: 'WACC is the hurdle rate for all investments', detail: 'Every project must earn above WACC to create value. WACC = (E/V × Re) + (D/V × Rd × (1-T)). It blends the cost of equity and after-tax cost of debt by their weights.' },
       { takeaway: 'The tax shield makes debt cheaper, up to a point', detail: 'Tax-deductible interest reduces debt\'s effective cost by the tax rate. But too much debt increases bankruptcy risk, raising all costs. The optimal capital structure balances these forces.' },
       { takeaway: 'CAPM estimates the cost of equity', detail: 'Re = Rf + β × (Rm - Rf). Higher beta means more volatility, higher cost of equity, and a higher WACC hurdle rate. Risky companies need higher-return projects to create value.' }
     ]),
-    whatsNext('Cost of Capital & WACC','Leveraged Buyouts & Private Equity','You\'ll learn how private equity firms use massive amounts of debt to acquire companies, restructure them, and sell them for profit, and why LBOs can either create enormous value or lead to spectacular collapses.',25)
+    whatsNext('One Project, Two Right Answers','Leveraged Buyouts & Private Equity','You\'ll learn how private equity firms use massive amounts of debt to acquire companies, restructure them, and sell them for profit, and why LBOs can either create enormous value or lead to spectacular collapses.',25)
   ],[
     cq('What is the WACC formula?',['Revenue ÷ Assets, the ratio that measures how efficiently a company uses what it owns','(E/V × Re) + (D/V × Rd × (1-T))','Net Income ÷ Equity, which is actually the return on equity rather than the cost of capital','Assets − Liabilities, which is the formula for shareholders\' equity, not the cost of capital'],1,'WACC blends the cost of equity and after-tax cost of debt, weighted by their proportions: (E/V × Re) + (D/V × Rd × (1-T)). The (1-T) factor captures the tax shield on debt.'),
     cq('Why is the after-tax cost of debt lower than the stated interest rate?',['Companies negotiate the rate down over time, so the stated rate is never the rate actually paid','Interest payments are tax-deductible, creating a tax shield that reduces the effective cost by the tax rate','Debt is risk-free, so lenders charge corporations almost nothing in real interest costs','Banks give large companies automatic discounts that quietly lower the true interest expense'],1,'At a 25% tax rate, a 6% interest rate effectively costs only 4.5% because $1.50 of every $6 in interest saves the company $1.50 in taxes. This tax shield makes debt cheaper than equity.'),
@@ -2409,24 +2354,26 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 13, Leveraged Buyouts & Private Equity
   // ═══════════════════════════════════════════════════════════════
-  L(13,'Leveraged Buyouts & Private Equity',35,[
-    hookOpener('Leveraged Buyouts & Private Equity','In 1988, KKR acquired RJR Nabisco for $25 billion in the largest leveraged buyout in history, using $20 billion in borrowed money. The deal, immortalized in "Barbarians at the Gate," transformed corporate America forever. Today, private equity firms manage over $8 trillion in assets and control companies employing 20 million Americans.','By the end of this lesson, you\'ll understand how LBOs work, how private equity firms create (and sometimes destroy) value, and the financial engineering behind the world\'s biggest deals.','LBO structure diagram showing equity contribution, debt layers, and target company cash flows',CF13_HOOK),
+  L(13,'Buy a Company With Its Own Money',35,[
+    hookOpener('Buy a Company With Its Own Money','In 1988, KKR bought RJR Nabisco for $25 billion. It borrowed $20 billion of that. And Nabisco had to pay it back. Is that even allowed?','Learn how a small pile of money can buy a giant company.','LBO structure diagram showing equity contribution, debt layers, and target company cash flows',CF13_HOOK),
     stakesCard(
       { label: 'LBO gone wrong', detail: 'In 2005, private equity firms loaded Toys "R" Us with $7.5 billion in debt through an LBO. The massive interest payments ($400M/year) drained cash that could have funded e-commerce and store modernization. The company filed for bankruptcy in 2017 and liquidated, destroying 30,000 jobs.' },
       { label: 'LBO done right', detail: 'In 2013, Hilton Hotels was taken public after a Blackstone LBO. Blackstone bought Hilton for $26 billion in 2007, improved operations, expanded globally, and sold its stake for $14 billion profit, tripling its investment. The largest PE profit in history.' },
       { withoutVisual: CF13_STAKES_WITHOUT, withVisual: CF13_STAKES_WITH }
     ),
-    teachingSlide('LBO mechanics','How Leveraged Buyouts Actually Work',
-      ['An LBO, or leveraged buyout, buys a company with borrowed money: typically 60-80% debt and 20-40% equity, like a house with 20% down and 80% mortgage. The company\'s own assets and cash flows back the loans.',
-      'Returns of 20-30% yearly come from paying debt, growing profit (EBITDA), and selling at 10x after buying at 8x. Investors supply 95-99% of cash; the firm adds 1-5%, charges 2% fees plus 20% of profits, holding 3-7 years.'],
-      [{ term: 'Leveraged Buyout (LBO)', definition: 'Acquisition of a company using primarily borrowed money, with the target\'s cash flows and assets serving as collateral.', example: 'KKR acquired RJR Nabisco for $25B using $20B in debt (80%) and $5B in equity (20%).' },
-       { term: 'EBITDA Multiple', definition: 'Enterprise Value divided by EBITDA, the standard valuation metric in PE. Buy low, sell high.', example: 'Buying at 8x EBITDA ($800M for $100M EBITDA) and selling at 10x ($1B) creates $200M in value from multiple expansion alone.' },
-       { term: '2 and 20', definition: 'Standard PE fee structure: 2% annual management fee on committed capital plus 20% of profits above a hurdle rate.', example: 'On a $10B fund, the PE firm earns $200M/year in management fees plus 20% of any gains above the 8% preferred return.' }],
+    teachingSlide('LBO mechanics','Like a House With 20% Down',
+      [
+        'You buy a house with 20% down. A leveraged buyout (LBO) buys a company that way. But the company itself pays back the loan.',
+        'The price is an EBITDA multiple, like 8 years of profit. And the buyers charge their investors 2 and 20: 2% a year, plus 20% of the winnings.',
+      ],
+      [{ term: 'Leveraged Buyout (LBO)', definition: 'Buying a company mostly with loans that the company itself has to pay back.', example: 'You buy a $100 million company with $30 million from you and $70 million in loans.' },
+       { term: 'EBITDA Multiple', definition: 'The price divided by one year’s profit, before interest, taxes and wear and tear.', example: 'It makes $20 million a year and costs $160 million. That’s 8 times.' },
+       { term: '2 and 20', definition: 'What these firms charge: 2% of the money each year, plus 20% of the winnings.', example: 'You put in $1,000, and it grows by $500. They take $100 of that, plus $20 a year.' }],
       'LBO stack: Top layer (Equity 20-40%), Middle layer (Senior Debt 40-50%), Bottom layer (Mezzanine/High-Yield 10-20%), with arrows showing cash flow from target company servicing each layer', undefined, CF13_DIAGRAM),
-    microCheck('An LBO uses 70% debt to acquire a company for $1 billion. The PE firm invests $300M in equity. After 5 years, the company is sold for $2 billion and all debt ($700M) is repaid. What is the equity return?',
-      ['100% ($2B - $1B = $1B profit, measuring the total company gain not the equity gain)','333% ($1B profit ÷ $300M equity)','200% ($2B sale ÷ $1B purchase, ignoring that the debt must be repaid out of the proceeds)','43% ($300M equity ÷ $700M debt, which is a leverage ratio rather than a return figure)'], 1,
-      'Correct! Sale: $2B. Repay debt: $700M. Equity value: $1.3B. Profit on $300M equity: $1B. Return: $1B ÷ $300M = 333%. This is leverage in action, the total return was 100% but the EQUITY return was 333% because debt amplified it.',
-      'Equity investors receive: $2B sale price − $700M debt repaid = $1.3B. They invested $300M, so profit = $1B. Return = $1B ÷ $300M = 333%. Leverage amplified the 100% total return into a 333% equity return.'),
+    microCheck('Buyers put in $300 million and borrow $700 million to get a company. Later they sell it for $2 billion and pay off the loan. What’s their profit?',
+      ['$300 million','$1 billion','$1.3 billion','$2 billion'], 1,
+      '$2 billion minus the $700 million loan is $1.3 billion. They put in $300 million. So they made $1 billion, more than three times what they put in.',
+      '$2 billion minus the $700 million loan is $1.3 billion. They put in $300 million. So they made $1 billion, more than three times what they put in.'),
     interactiveGraph('Leverage amplification','How Debt Magnifies Returns (And Losses)','comparison',
       'Adjust the debt level and exit multiple to see how leverage amplifies both gains and losses for equity investors.',
       ['Leverage is a double-edged sword. In the Hilton example, Blackstone\'s 3x return was amplified to a much higher equity return because debt magnified the gains. But in the Toys "R" Us example, the same leverage mechanism worked in reverse, when cash flows declined, there wasn\'t enough to service the debt, leading to bankruptcy and total equity loss.',
@@ -2438,30 +2385,31 @@ const lessons: PathwayLesson[] = [
        'The best PE returns come from operational improvement + debt paydown, not just financial engineering.'],
       [{ label: 'Debt Level', min: 30, max: 85, default: 65, unit: '%' },
        { label: 'Exit Multiple (x EBITDA)', min: 5, max: 14, default: 9, unit: 'x' }]),
-    teachingSlide('PE value creation','What Private Equity Firms Actually Do',
-      ['The best private equity (PE) firms operate, not just finance. After buying, they install strong management and cut waste. Dollar General\'s PE owners turned a struggling retailer into one of America\'s fastest-growing stores by fixing supply chain, locations and pricing.',
-      'Returns come from debt paydown (most reliable), profit growth (moderate), and multiple expansion (least, market-dependent). Critics point to Toys "R" Us and Sears: cut too hard, debt too high. Defenders cite capital and expertise. Truth varies by deal.'],
-      [{ term: 'Bolt-on Acquisition', definition: 'A smaller acquisition made by a PE portfolio company to add capabilities, customers, or geographic reach.', example: 'After acquiring a regional dental chain, a PE firm buys 15 smaller practices to create a national platform, a "buy and build" strategy.' },
-       { term: 'Exit Strategy', definition: 'How a PE firm sells its investment, typically through IPO, sale to a strategic buyer, or sale to another PE firm.', example: 'Blackstone took Hilton public via IPO in 2013, gradually selling shares over the following years for a total $14B profit.' }],
+    teachingSlide('PE value creation','The Company Carries the Loan',
+      [
+        'Good owners fix things: better stores, less waste, maybe a small add-on, called a bolt-on acquisition. Then comes the exit strategy: sell it for more.',
+        'But borrow too much, and you get Toys “R” Us. It went broke under its loans.',
+      ],
+      [{ term: 'Bolt-on Acquisition', definition: 'A small company you buy to add to a bigger one you already own.', example: 'You own a pizza chain, so you buy a little dough company.' },
+       { term: 'Exit Strategy', definition: 'The plan for how you’ll sell it later, and to whom.', example: 'Sell it to a bigger rival, or sell shares to everyone.' }],
       'Value creation bridge: Entry EBITDA → Operational Improvement → Revenue Growth → Debt Paydown → Multiple Expansion → Exit Value', undefined, CF13_DIAGRAM2,
       {
-        hint: 'Press each block in the bridge. Entry EBITDA is where the money goes in and Exit Value is where it comes out, and the four blocks between them are the only places a return can possibly come from.',
-        recap: 'In the deal you just worked, the company gained 88 percent and the equity gained 329 percent, and the whole lesson lives in that gap. Lesson 4 called debt the cheaper slice of the capital structure; an LBO pushes that slice to 65 percent, and Toys "R" Us is what the same arithmetic looks like running backwards.',
+        recap: 'Borrowed money makes a good deal great. It makes a bad deal a disaster, and the company pays for it.',
       }),
-    fb('The standard private equity fee structure of 2% management fee plus 20% of profits is called ___.',['2 and 20','fee and carry','management premium','performance fee'],0),
-    q('A PE firm buys a company for 8x EBITDA ($160M for $20M EBITDA) using 65% debt. Over 4 years, EBITDA grows to $30M and they sell at 10x ($300M). The remaining debt is $60M. What is the approximate equity return?',
-      ['88% total return, measuring the rise in company value rather than the return on equity invested','329% equity return, ($300M - $60M debt - $56M original equity) = $184M profit on $56M invested','140% return, dividing the profit by the full $160M purchase price instead of the equity invested','50% return, applying the EBITDA growth rate as if it were the return to equity holders'],
-      1,'Original equity: 35% × $160M = $56M. Exit: $300M − $60M remaining debt = $240M equity value. Profit: $184M on $56M = 329%. All three value levers fired: EBITDA grew 50%, multiple expanded from 8x to 10x, and debt paydown converted $44M of debt into equity value.'),
+    fb('These firms charge 2% a year, plus 20% of the winnings. People call that ___.',['2 and 20','cash and carry','20 for 20','buy and hold'],0),
+    q('A firm buys a company for $160 million, with $56 million of its own. It sells for $300 million, with $60 million of loans left. What’s its profit?',
+      ['$140 million','$184 million','$240 million','$300 million'],
+      1,'$300 million minus $60 million of loans is $240 million. Take away the $56 million it put in. It more than quadrupled its money.'),
     tr('LBO & Private Equity Essentials',[
       ['What makes a good LBO target?','Stable cash flows, strong market position, improvement potential, low existing debt, and valuable assets for collateral.', { stat: '5 boxes, and cash flow holds the veto', sprite: 'magnifier' }],
       ['What are the three PE value creation levers?','Debt paydown (reliable), operational improvement (moderate), and multiple expansion (market-dependent).', { stat: '3 levers, only 1 is guaranteed', sprite: 'arrow-split' }],
       ['Why is leverage a double-edged sword?','It amplifies both gains and losses. 70% debt turns a 20% gain into 67% equity return, but a 30% decline wipes out all equity.', { stat: '+20% value turns into +67% equity', sprite: 'scale-tip' }],
       ['What is the "2 and 20" model?','PE firms charge 2% annual management fee on capital plus 20% of profits above a hurdle rate (typically 8%).', { stat: '$200M a year in fees on a $10B fund', sprite: 'paycheck' }]
     ]),
-    sc('A PE firm is evaluating two LBO targets. Company A: Stable utility with $50M EBITDA, 5% growth, but already efficient. Company B: Turnaround retailer with $30M EBITDA declining 3%/year, but potential for major operational improvement. Which is better?',
-      [{ label: 'Company A, stable cash flows are perfect for LBO debt service', outcome: 'Good instinct on cash flow stability, but limited upside. With only 5% growth and no improvement opportunity, returns will come mainly from debt paydown and multiple expansion, typically generating 12-15% IRR. Solid but not spectacular.', correct: true },
-       { label: 'Company B, turnaround potential means higher returns', outcome: 'High risk, high reward. Declining EBITDA means debt service could become unsustainable. Turnaround success rates are only ~30%. If it works, returns could be 40%+; if it fails, total equity loss. Most PE firms avoid declining businesses for LBOs.', correct: false },
-       { label: 'Neither, too much risk in both', outcome: 'Company A is actually a classic PE target. Stable cash flows, reasonable growth, and low risk of debt distress. Being too conservative means missing solid opportunities.', correct: false }]),
+    sc('You’re buying a company with lots of loans. One is a boring water company that makes $50 million every year. The other is a shrinking store chain that might bounce back.',
+      [{ label: 'The boring water company', outcome: 'Boring is good here. Steady cash pays the loan every year, even a bad one.', correct: true },
+       { label: 'The store chain, it could bounce back', outcome: 'Maybe. But the loan is due every month while you’re still fixing things.', correct: false },
+       { label: 'Neither, both are too risky', outcome: 'The water company is just what these buyers want. Steady money makes loans safer.', correct: false }]),
     tf([{ s: 'LBOs typically use 60-80% debt financing', a: true },
         { s: 'Private equity firms typically hold investments for 15-20 years', a: false },
         { s: 'The target company\'s cash flows are used to repay LBO debt', a: true },
@@ -2474,20 +2422,20 @@ const lessons: PathwayLesson[] = [
       ['Exit Strategy','How the PE firm eventually sells the investment'],
       ['Carry','The 20% share of profits PE managers earn']
     ]),
-    ds('Order the LBO process from start to finish:',[
-      'Identify target company with stable cash flows',
-      'Arrange debt financing (bank loans, bonds)',
-      'Contribute PE equity (20-40% of purchase price)',
-      'Close acquisition and install new management',
-      'Implement operational improvements and pay down debt',
-      'Exit via IPO or sale after 3-7 years'
+    ds('How does it work, from start to finish?',[
+      'Find a company with steady cash',
+      'Line up the loans',
+      'Put in some of your own money',
+      'Buy it and pick the bosses',
+      'Fix it up and pay down the loans',
+      'Sell it'
     ]),
-    summaryCards('Leveraged Buyouts & Private Equity',[
+    summaryCards('Buy a Company With Its Own Money',[
       { takeaway: 'LBOs use debt to amplify equity returns', detail: '60-80% debt means a 20% increase in company value can translate to 60-80% equity return. But leverage amplifies losses too, a 30% decline at 70% leverage wipes out all equity.' },
       { takeaway: 'PE value creation has three levers', detail: 'Debt paydown (most reliable), operational improvement (moderate), and multiple expansion (market-dependent). The best PE returns combine all three.' },
       { takeaway: 'The ideal LBO target has stable, predictable cash flows', detail: 'Debt service requires consistent cash generation. Companies with volatile earnings make poor LBO candidates because a bad year can trigger default.' }
     ]),
-    whatsNext('Leveraged Buyouts & Private Equity','IPOs & Going Public','You\'ll learn what happens when private companies go public, the IPO process, pricing mechanics, and why the biggest "pop" on IPO day actually means the company left money on the table.',25)
+    whatsNext('Buy a Company With Its Own Money','IPOs & Going Public','You\'ll learn what happens when private companies go public, the IPO process, pricing mechanics, and why the biggest "pop" on IPO day actually means the company left money on the table.',25)
   ],[
     cq('In an LBO, what serves as collateral for the acquisition debt?',['The PE firm\'s other portfolio companies, which are pledged to back each new acquisition loan','The target company\'s own assets and cash flows','Government guarantees, since federal programs backstop the debt used in private equity deals','The broader stock market, with the lender holding shares of unrelated public companies as security'],1,'LBO debt is secured by the acquired company\'s assets and repaid from its cash flows. This is why stable, asset-rich companies with predictable cash flows are ideal LBO targets.'),
     cq('A PE firm invests $200M equity in an LBO. Five years later, the equity is worth $800M. What is the return?',['200%','300%','400%','600%'],1,'Return = ($800M - $200M) ÷ $200M = 300%. The PE firm quadrupled its money (4x), which is a 300% return. This is typical of a successful LBO where all three value levers fire.'),
@@ -2499,25 +2447,27 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 14, IPOs & Going Public
   // ═══════════════════════════════════════════════════════════════
-  L(14,'IPOs & Going Public',35,[
-    hookOpener('IPOs & Going Public','When Facebook went public in May 2012 at $38/share, it raised $16 billion, the largest tech IPO in history. But the stock dropped 50% within months as investors questioned its mobile strategy. Meanwhile, when Snowflake IPO\'d in 2020 at $120, the stock doubled on day one to $245, meaning the company "left" $3.4 billion on the table. The IPO process is one of the most consequential and misunderstood events in corporate finance.','By the end of this lesson, you\'ll understand how the IPO process works, the role of underwriters, pricing mechanics, and why the biggest first-day "pop" actually represents money the company gave away.','IPO timeline from S-1 filing through roadshow to first-day trading',CF14_HOOK),
+  L(14,'The Party That Cost Billions',35,[
+    hookOpener('The Party That Cost Billions','In 2020, Snowflake sold its first shares for $120. By the end of the day, they were worth $254. Why should Snowflake have been upset?','Learn how a company sells its first shares, and who sets the price.','IPO timeline from S-1 filing through roadshow to first-day trading',CF14_HOOK),
     stakesCard(
       { label: 'IPO mispriced', detail: 'WeWork filed for an IPO at a $47 billion valuation in 2019. During the roadshow, investors analyzed the S-1 and discovered staggering losses, governance nightmares, and self-dealing by CEO Adam Neumann. The IPO was pulled. When WeWork finally went public via SPAC in 2021 at $9B, it later filed for bankruptcy.' },
       { label: 'IPO executed well', detail: 'Google\'s 2004 IPO used a Dutch auction to set the price at $85/share, minimizing the first-day pop to 18%. This meant Google captured more of its own value versus giving it away to institutional investors who flip shares on day one. Google\'s $1.67B raised funded the growth to a $2T company.' },
       { withoutVisual: CF14_STAKES_WITHOUT, withVisual: CF14_STAKES_WITH }
     ),
-    teachingSlide('The IPO process','How Private Companies Become Public',
-      ['An IPO (initial public offering) is a company\'s first public share sale. Banks like Goldman Sachs or Morgan Stanley underwrite it: an S-1 filing with the SEC, a 2 week roadshow, then pricing. Total: 6-12 months, 3-7% of proceeds.',
-      'Banks often price low so the stock pops 15-25% on day one, rewarding their clients. That pop is money the company gave up: a 50% pop on a $10B IPO costs it $5 billion.'],
-      [{ term: 'IPO (Initial Public Offering)', definition: 'The first sale of a company\'s stock to public investors, transitioning from private to public ownership.', example: 'Airbnb\'s December 2020 IPO priced at $68/share, raising $3.5B. It opened at $146, a 115% pop.' },
-       { term: 'Underwriter', definition: 'An investment bank that manages the IPO process: due diligence, SEC filing, roadshow, pricing, and share distribution.', example: 'Goldman Sachs and Morgan Stanley co-led Facebook\'s $16B IPO, earning ~$176M in underwriting fees.' },
-       { term: 'S-1 Filing', definition: 'The SEC registration statement disclosing a company\'s financials, business model, risks, and planned use of IPO proceeds.', example: 'WeWork\'s S-1 revealed $1.7B in losses on $1.8B revenue, governance red flags, and CEO self-dealing, killing the IPO.' },
-       { term: 'First-Day Pop', definition: 'The percentage increase from IPO offer price to the closing price on the first day of trading. Represents money left on the table.', example: 'Snowflake IPO\'d at $120, closed at $254 on day one, a 112% pop, meaning ~$3.4B left on the table.' }],
+    teachingSlide('The IPO process','Selling Slices to Everyone',
+      [
+        'An IPO (initial public offering) is when anyone can finally buy a slice of a company. It shares its secrets in an s-1 filing. A bank, the underwriter, sets the price.',
+        'Price it too low, and the stock jumps: a first-day pop. The company misses out on all of it.',
+      ],
+      [{ term: 'IPO (Initial Public Offering)', definition: 'The first time a company sells its shares to the public.', example: 'Facebook sold its first shares in 2012, for $38 each.' },
+       { term: 'Underwriter', definition: 'The bank that sets the price and finds the first buyers.', example: 'Like an agent who sells your house and helps pick the price.' },
+       { term: 'S-1 Filing', definition: 'A long report that tells buyers everything, good and bad.', example: 'It even has a whole part about what could go wrong.' },
+       { term: 'First-Day Pop', definition: 'How much the stock jumps on its first day.', example: 'It sells for $20 and ends the day at $30. That’s a 50% pop.' }],
       'Funnel diagram: S-1 Filing → SEC Review → Roadshow → Book Building → Pricing → First Day of Trading', undefined, CF14_DIAGRAM),
-    microCheck('Snowflake priced its IPO at $120/share, selling 28M shares. The stock closed at $254 on day one. How much money did Snowflake "leave on the table"?',
+    microCheck('Snowflake sold 28 million shares at $120. They ended the day at $254. How much money did it miss out on?',
       ['$1.34 billion','$3.75 billion','$254 million','$7.1 billion'], 1,
-      'Correct! ($254 - $120) × 28M shares = $134 × 28M = $3.75 billion. If Snowflake had priced at $254, it could have raised an additional $3.75B. That "pop" was a transfer of wealth from Snowflake to investors who received IPO allocations.',
-      'Money left on the table = (Close price - Offer price) × Shares sold = ($254 - $120) × 28M = $3.75B. The underwriters\' institutional clients captured this value, not Snowflake.'),
+      '$254 minus $120 is $134 a share. Times 28 million shares, that’s about $3.75 billion. The first buyers got it.',
+      '$254 minus $120 is $134 a share. Times 28 million shares, that’s about $3.75 billion. The first buyers got it.'),
     interactiveGraph('IPO pricing dynamics','How Underpricing Transfers Wealth','comparison',
       'Adjust the IPO offer price and first-day close to see how much money gets left on the table versus raised for the company.',
       ['IPO underpricing is systematic, the average first-day return for US IPOs has been 15-20% since the 1990s. This means companies collectively leave billions on the table annually. Why does it persist? Underwriters benefit from rewarding institutional clients with cheap shares. Institutional investors reciprocate with trading commissions and future business.',
@@ -2531,33 +2481,31 @@ const lessons: PathwayLesson[] = [
        'SPAC mergers peaked at 613 deals in 2021 but declined 90%+ as regulatory scrutiny increased and returns disappointed.'],
       [{ label: 'Offer Price ($)', min: 20, max: 200, default: 100, unit: '$' },
        { label: 'First-Day Close ($)', min: 20, max: 400, default: 140, unit: '$' }]),
-    teachingSlide('IPO readiness & alternatives','When and Why Companies Go Public',
-      ['Good IPO candidates grow revenue 25%+, show a path to profit, a big market, strong leaders and a clear story. Going public too early brings quarterly earnings pressure and short sellers, traders who bet the stock falls.',
-      'Staying public costs $2-5M/year under SOX reporting rules, so Dell went private in 2013. Warren Buffett keeps Berkshire Hathaway public but shielded from short term pressure. Founders keep control too: Zuckerberg and Brin/Page hold shares with 10x the votes.'],
-      [{ term: 'Dual-Class Shares', definition: 'A share structure where founders hold shares with 10x voting power, maintaining control even after going public.', example: 'Mark Zuckerberg controls 58% of Facebook\'s voting power with only 13% economic ownership through Class B shares (10 votes each).' },
-       { term: 'Quiet Period', definition: 'SEC-mandated period before and after an IPO when the company cannot make promotional statements about the stock.', example: 'During the quiet period, the CEO cannot give media interviews hyping the stock, only the prospectus speaks.' },
-       { term: 'Green Shoe Option', definition: 'An overallotment option allowing underwriters to sell up to 15% more shares than originally planned if demand is strong.', example: 'If an IPO sells 10M shares, the green shoe allows selling up to 11.5M shares to meet excess demand.' }],
+    teachingSlide('IPO readiness & alternatives','Going Public Has a Price',
+      [
+        'Now strangers judge you every three months. Some founders keep control with dual-class shares: each of theirs gets 10 votes.',
+        'There are rules too. In the quiet period, you can’t hype your stock. And a green shoe option lets the bank sell 15% more.',
+      ],
+      [{ term: 'Dual-Class Shares', definition: 'Two kinds of shares, where the founders’ kind gets more votes.', example: 'Mark Zuckerberg owns a small part of Meta, but has most of the votes.' },
+       { term: 'Quiet Period', definition: 'A stretch of time around an IPO when the company can’t promote its stock.', example: 'No bragging on TV the week before you sell your shares.' },
+       { term: 'Green Shoe Option', definition: 'The bank can sell up to 15% more shares if lots of people want them.', example: 'It’s named after the first company to use it, Green Shoe.' }],
       'Decision tree: Stay Private (control, privacy, flexibility) vs. Go Public (capital, liquidity, visibility, but quarterly scrutiny and compliance costs)', undefined, CF14_DIAGRAM2,
       {
-        hint: 'Press each of the three routes. Every one of them charges you something different: banker fees, the pop, or the new capital you never raise at all.',
-        recap: 'Snowflake sold shares at $120 and the market said $254 the same afternoon, so $3.75 billion of real capital went to whoever held an allocation instead of into the company. Lesson 5 taught you to value a company yourself, and pricing night is the day that skill pays: if you cannot defend your own number against the bank setting the price, that gap becomes somebody else\'s profit and it is gone permanently.',
+        recap: 'A big first day looks like a win. But the company already sold its shares, at the low price.',
       }),
     fb('The SEC registration document that discloses a company\'s financials, risks, and business model before an IPO is called the ___.',['10-K','S-1','10-Q','8-K'],1),
-    q('Google used a Dutch auction for its IPO instead of the traditional book-building process. Why?',
-      ['It was cheaper to administer, since a Dutch auction skips the underwriting fees of a normal IPO','A Dutch auction lets the market set the price directly, minimizing the first-day pop and ensuring the company captures more of its own value instead of gifting it to institutional investors','Google\'s bankers strongly recommended it, as it gave the underwriters more control over allocations','It was required by the SEC, which mandates Dutch auctions for any technology company going public'],
-      1,'In a Dutch auction, all investors bid and the price is set where demand meets supply. This reduces the underwriter\'s ability to underprice the stock for their clients. Google\'s 18% first-day pop was much smaller than the 40-80% pops common in 2004 tech IPOs.'),
-    pc('IPO Money Left on the Table',[
-      { label: 'Shares offered', formula: '28M shares', result: '28,000,000' },
-      { label: 'IPO offer price', formula: 'Set by underwriters', result: '$120' },
-      { label: 'Capital raised', formula: '28M × $120', result: '$3.36B' },
-      { label: 'Day-one close', formula: 'Market price', result: '$254' },
-      { label: 'Money left on table', formula: '($254 − $120) × 28M', result: '$3.75B' },
-      { label: 'Effective underpricing', formula: '$3.75B ÷ ($3.36B + $3.75B)', result: '52.7%' }
+    q('Google let people bid for its first shares, like at an auction. Why?',
+      ['To save on paperwork','So buyers set the price, not a bank','To keep regular people from buying any','The law said it had to'],
+      1,'Its shares still jumped 18%, but that’s small. In a normal IPO, a bank’s favorite clients often get a much bigger jump.'),
+    pc('Your Turn: Price an IPO',[
+      { prompt: 'You sell 10 million shares for $20 each. How much do you raise?', options: ['$20 million', '$200 million', '$2 billion'], correct: 1, explanation: '10 million times $20 is $200 million.' },
+      { prompt: 'The stock ends the day at $30. How much more could you have raised?', options: ['$100 million', '$300 million', '$30 million'], correct: 0, explanation: 'That’s $10 more for each share, times 10 million shares.' },
+      { prompt: 'It went from $20 to $30. How big was the first-day pop?', options: ['10%', '30%', '50%'], correct: 2, explanation: 'It went up $10, and half of $20 is $10. So that’s 50%.' },
     ]),
-    sc('You\'re the CFO of a fast-growing SaaS company with $500M ARR growing 40%/year. Your board wants to IPO. The lead underwriter (Goldman Sachs) suggests pricing at $8B valuation, but your DCF shows $12B intrinsic value. What do you do?',
-      [{ label: 'Accept the $8B pricing, Goldman knows the market and a big first-day pop will generate positive press', outcome: 'You just gave away ~$4B in value. A 50% first-day pop means institutional investors captured $4B that should have gone to your company and existing shareholders. Positive press from a pop is fleeting; the lost capital is permanent.', correct: false },
-       { label: 'Push back hard, present your DCF analysis, demand $11-12B pricing, and threaten to switch underwriters or pursue a direct listing if they won\'t negotiate', outcome: 'Excellent. You have leverage, a hot company with 40% growth doesn\'t need to accept lowball pricing. The threat of a direct listing removes the underwriter\'s monopoly power. Pricing closer to intrinsic value maximizes capital raised for your shareholders.', correct: true },
-       { label: 'Cancel the IPO and stay private until the market values you at $12B+', outcome: 'Not unreasonable, but you lose the opportunity to raise growth capital and provide employee liquidity. A better approach is to negotiate harder on pricing rather than abandoning the IPO entirely.', correct: false }]),
+    sc('Your bank wants to price your company at $8 billion. You did the math, and you think it’s worth $12 billion. What do you do?',
+      [{ label: 'Say yes, a big pop looks great', outcome: 'It looks great on TV. It also costs you about $4 billion of value.', correct: false },
+       { label: 'Show your math and push for more', outcome: 'Right. And if they won’t budge, other banks want your business too.', correct: true },
+       { label: 'Cancel the whole thing', outcome: 'You keep your company. But you don’t get the money you needed to grow.', correct: false }]),
     tf([{ s: 'An IPO first-day "pop" is always good for the company going public', a: false },
         { s: 'The S-1 filing must disclose the company\'s financials, risks, and use of proceeds', a: true },
         { s: 'A direct listing allows a company to go public without underwriters or new share issuance', a: true },
@@ -2570,21 +2518,21 @@ const lessons: PathwayLesson[] = [
       ['Direct Listing','Going public without underwriters or new shares'],
       ['Dutch Auction','Market-based pricing where investors bid directly']
     ]),
-    ds('Order the traditional IPO process:',[
-      'Select investment bank underwriters',
-      'File S-1 registration statement with the SEC',
-      'SEC review, comments, and amendments',
-      'Management roadshow to institutional investors (2 weeks)',
-      'Book building, collect investor demand and set price range',
-      'Final pricing set the night before trading begins',
-      'First day of public trading on the exchange'
+    ds('Put the steps of an IPO in order.',[
+      'Pick a bank',
+      'File the S-1 report',
+      'Answer the government’s questions',
+      'Pitch to big buyers on the roadshow',
+      'Count how many people want in',
+      'Set the price the night before',
+      'Start trading'
     ]),
-    summaryCards('IPOs & Going Public',[
+    summaryCards('The Party That Cost Billions',[
       { takeaway: 'The IPO process is designed to benefit underwriters and their clients', detail: 'Systematic 15-20% first-day underpricing transfers billions annually from issuing companies to institutional investors. The underwriter profits by rewarding its buy-side clients, who reciprocate with commissions.' },
       { takeaway: 'First-day pops represent money left on the table', detail: 'A 50% pop on a $10B IPO means $5B the company could have raised. Alternatives like direct listings and Dutch auctions reduce this wealth transfer.' },
       { takeaway: 'Going public is a trade-off: capital and liquidity vs. control and privacy', detail: 'Public markets provide growth capital and employee liquidity but impose quarterly scrutiny, compliance costs ($2-5M/year for SOX), and vulnerability to activist investors.' }
     ]),
-    whatsNext('IPOs & Going Public','Financial Distress & Restructuring','You\'ll learn what happens when companies can\'t pay their debts, the mechanics of bankruptcy, restructuring, and how distressed investors turn corporate catastrophe into profit.',30)
+    whatsNext('The Party That Cost Billions','Financial Distress & Restructuring','You\'ll learn what happens when companies can\'t pay their debts, the mechanics of bankruptcy, restructuring, and how distressed investors turn corporate catastrophe into profit.',30)
   ],[
     cq('What does "money left on the table" mean in an IPO context?',['The fees paid to underwriters, which reduce the net proceeds the company ultimately receives','The difference between the first-day closing price and the IPO offer price, multiplied by shares sold, representing capital the company could have raised','The cash the company sets aside in reserve rather than using it to fund growth projects','The taxes paid on the IPO proceeds, which lower the amount the company gets to keep'],1,'If the stock closes 50% above the offer price, the company could have priced 50% higher and raised more capital. That difference is wealth transferred from the company to IPO investors.'),
     cq('Snowflake IPO\'d at $120 and closed day one at $254. With 28M shares sold, how much was left on the table?',['$120M','$3.75B','$7.1B','$254M'],1,'($254 − $120) × 28M = $134 × 28M = $3.75B. Snowflake effectively gave $3.75B to investors who received IPO allocations at $120.'),
@@ -2596,25 +2544,27 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 15, Financial Distress & Restructuring
   // ═══════════════════════════════════════════════════════════════
-  L(15,'Financial Distress & Restructuring',35,[
-    hookOpener('Financial Distress & Restructuring','In 2009, General Motors, once the world\'s largest company, filed for Chapter 11 bankruptcy with $172 billion in debt. The US government injected $49.5 billion in taxpayer money. Forty days later, a "New GM" emerged: leaner, debt-free, and on a path to profitability. Bankruptcy didn\'t kill GM, it saved it. Understanding financial distress is understanding how companies die, survive, and sometimes come back stronger.','By the end of this lesson, you\'ll understand the causes of financial distress, Chapter 7 vs. Chapter 11 bankruptcy, the restructuring process, and how distressed debt investors profit from corporate catastrophe.','Timeline showing GM\'s journey from $172B debt to Chapter 11 to emergence as New GM',CF15_HOOK),
+  L(15,'How Going Broke Saved GM',35,[
+    hookOpener('How Going Broke Saved GM','In 2009, General Motors owed $172 billion and went bankrupt. Forty days later, it was open for business again. How can going broke save you?','Learn what happens when a company can’t pay, and who gets paid first.','Timeline showing GM\'s journey from $172B debt to Chapter 11 to emergence as New GM',CF15_HOOK),
     stakesCard(
       { label: 'No restructuring option', detail: 'Lehman Brothers filed for Chapter 11 in September 2008, the largest bankruptcy in US history at $639 billion in assets. Unlike GM, Lehman had no viable restructuring path. The liquidation triggered a global financial crisis that destroyed $10 trillion in wealth worldwide.' },
       { label: 'Successful restructuring', detail: 'Marvel Entertainment filed for bankruptcy in 1996 with $700M in debt. Through Chapter 11 restructuring, it shed debt, retained its IP portfolio, and emerged lean. Disney later acquired Marvel for $4 billion in 2009. Today, Marvel IP has generated $30B+ in box office revenue alone.' },
       { withoutVisual: CF15_STAKES_WITHOUT, withVisual: CF15_STAKES_WITH }
     ),
-    teachingSlide('When companies can\'t pay','The Mechanics of Financial Distress',
-      ['Financial distress means a company cannot pay its debts. Warning signs: falling cash flow, rising debt, broken loan rules, credit downgrades. Near insolvency, when debts approach assets, managers owe their duty to creditors, not shareholders.',
-      'Chapter 7 bankruptcy is liquidation: assets are sold and paid out in strict order, secured creditors, then unsecured, then preferred stock, then common stock. Chapter 11 lets the firm keep trading while it restructures. Common shareholders usually get nothing.'],
-      [{ term: 'Chapter 11', definition: 'Bankruptcy reorganization, the company continues operating while restructuring debts under court supervision. A plan must be approved by creditors.', example: 'GM used Chapter 11 to shed $172B in debt, close unprofitable brands (Pontiac, Saturn), and emerge in 40 days as a viable company.' },
-       { term: 'Chapter 7', definition: 'Bankruptcy liquidation, the company ceases all operations. A trustee sells assets and distributes proceeds to creditors by priority.', example: 'Toys "R" Us converted from Chapter 11 to Chapter 7 in 2018 when no viable reorganization plan could be developed, liquidating all 735 US stores.' },
-       { term: 'Absolute Priority Rule', definition: 'The legal order of payment in bankruptcy: secured debt → unsecured debt → preferred equity → common equity.', example: 'In Lehman\'s bankruptcy, secured creditors recovered ~40 cents on the dollar. Unsecured creditors got ~27 cents. Common shareholders got zero.' },
-       { term: 'Debtor-in-Possession (DIP)', definition: 'In Chapter 11, the existing management typically continues running the company under court oversight, known as debtor-in-possession.', example: 'GM\'s management stayed in place during Chapter 11 to maintain operational continuity while restructuring the balance sheet.' }],
+    teachingSlide('When companies can\'t pay','Fix It, or Sell It Off',
+      [
+        'Chapter 7 means it’s over: sell everything. Chapter 11 means keep working while a judge helps cut the debt. The same bosses often stay, as a debtor-in-possession (DIP).',
+        'Money gets paid out in a strict line, the absolute priority rule. Safe lenders go first. Owners go last, and usually get nothing.',
+      ],
+      [{ term: 'Chapter 11', definition: 'Bankruptcy where the company keeps running while it fixes its debts.', example: 'Delta, United and American Airlines all did this, and they kept flying.' },
+       { term: 'Chapter 7', definition: 'Bankruptcy where the company closes and everything gets sold.', example: 'The sign on the store says “Everything must go.”' },
+       { term: 'Absolute Priority Rule', definition: 'The strict order for who gets paid when there isn’t enough.', example: 'It’s a line for the last pizza, and owners stand at the back.' },
+       { term: 'Debtor-in-Possession (DIP)', definition: 'The company’s own bosses keep running it, with a judge watching.', example: 'You’re in trouble, but you still run your lemonade stand. Mom just checks the cash box.' }],
       'Priority waterfall: Secured Creditors (top, most protected) → Unsecured Creditors → Preferred Stock → Common Stock (bottom, wiped out first)', undefined, CF15_DIAGRAM),
-    microCheck('A company in Chapter 11 has $500M in assets. It owes $300M to secured creditors, $250M to unsecured creditors, and has $100M in equity. After reorganization, assets are revalued at $400M. Who gets what?',
-      ['Everyone gets a proportional share, with the $400M divided in proportion to what each is owed','Secured creditors get $300M in full, unsecured get $100M (40 cents on the dollar), equity gets $0','Each of the three groups splits the $400M equally, taking roughly $133M apiece regardless of priority','Secured creditors get $200M and unsecured get $200M, splitting the assets evenly between the two'], 1,
-      'Correct! The Absolute Priority Rule: secured creditors are paid first ($300M in full from $400M), leaving $100M for unsecured creditors ($100M/$250M = 40 cents on the dollar). Common equity is wiped out, nothing remains after creditors.',
-      'Absolute Priority: Secured creditors ($300M) → Remaining: $100M → Unsecured creditors get $100M of $250M owed (40¢/$1) → Equity: $0. Shareholders are last in line and first to lose everything.'),
+    microCheck('A broke company has $400 million. It owes safe lenders $300 million and other lenders $250 million. What do the owners get?',
+      ['An equal share','Nothing','$100 million','$150 million'], 1,
+      'Safe lenders take $300 million. Other lenders get the last $100 million, just 40 cents for each dollar they’re owed. Then it’s gone.',
+      'Safe lenders take $300 million. Other lenders get the last $100 million, just 40 cents for each dollar they’re owed. Then it’s gone.'),
     interactiveGraph('Distressed debt investing','How Investors Profit from Bankruptcy','comparison',
       'Adjust the recovery rate and purchase price to see how distressed debt investors profit by buying bonds of bankrupt companies at deep discounts.',
       ['Distressed debt investors (like Oaktree Capital, Apollo) buy the bonds of bankrupt or near-bankrupt companies at 20-40 cents on the dollar, then profit when restructuring recovers 50-80 cents. The spread between purchase price and recovery is the profit. Howard Marks built a $180 billion empire at Oaktree primarily through distressed debt investing.',
@@ -2627,48 +2577,49 @@ const lessons: PathwayLesson[] = [
        'Approximately 70% of companies that file Chapter 11 successfully reorganize; 30% convert to Chapter 7 liquidation.'],
       [{ label: 'Bond Purchase Price (¢/$1)', min: 5, max: 60, default: 30, unit: '¢' },
        { label: 'Recovery Rate (¢/$1)', min: 20, max: 90, default: 60, unit: '¢' }]),
-    teachingSlide('Restructuring strategies','How Companies Come Back from the Brink',
-      ['Out of court restructuring, called a workout, means negotiating with creditors directly to stretch deadlines or swap debt for shares. It is cheap and fast, but one holdout creditor can force a bankruptcy filing.',
-      'GM closed Pontiac, Saturn, Hummer and Saab, and focused on Chevrolet, Buick, GMC and Cadillac, lifting margins. In a prepackaged bankruptcy, the plan is agreed first, so Chapter 11 takes 30-60 days, not 12-18 months.'],
-      [{ term: 'Workout', definition: 'An out-of-court restructuring where the company negotiates directly with creditors to modify debt terms without filing for bankruptcy.', example: 'A company might negotiate extending bond maturities from 3 years to 7 years and reducing the interest rate from 8% to 5% in a workout.' },
-       { term: 'Prepackaged Bankruptcy', definition: 'A restructuring plan negotiated with creditors before filing Chapter 11, allowing rapid emergence (30-60 days vs. 12-18 months).', example: 'CEC Entertainment (Chuck E. Cheese) used a pre-pack to restructure $1.9B in debt and emerge from Chapter 11 in just 6 months during COVID.' }],
+    teachingSlide('Restructuring strategies','Make a Deal Before the Judge',
+      [
+        'Lenders would rather get something than nothing. In a workout, they give you more time or take shares, with no judge.',
+        'In a prepackaged bankruptcy, everyone agrees first, then goes to court. It takes 30 to 60 days, not 12 to 18 months.',
+      ],
+      [{ term: 'Workout', definition: 'A deal with your lenders to change the loan, without going to court.', example: '“Give me 3 more years, and you can have a piece of the company.”' },
+       { term: 'Prepackaged Bankruptcy', definition: 'Everyone agrees on the plan before the company files, so it goes quickly.', example: 'Like doing your homework before class, so you can hand it right in.' }],
       'Three paths from distress: Out-of-Court Workout (fastest, cheapest) → Prepackaged Chapter 11 (moderate) → Traditional Chapter 11 (longest, most expensive)', undefined, CF15_DIAGRAM2,
       {
-        hint: 'Press each of the three paths. All three end with less debt, and what really separates them is how many months the word bankruptcy sits next to the company name.',
-        recap: 'Bankruptcy is not the end of a company, it is a court forcing the debt down to what the business can actually carry. The bill is paid in time: 60 days in a pre-pack against 18 months of fees and nervous customers. That is the other half of lesson 4, borrowing is cheap right up to the day you cannot pay, and after that the lenders own the decision.',
+        recap: 'Going bankrupt isn’t always the end. It can shrink the debt down to what the business can really carry.',
       }),
-    fb('The bankruptcy chapter that allows a company to continue operating while restructuring debts is Chapter ___.',['7','11','13','15'],1),
-    q('A company\'s bonds trade at 25 cents on the dollar. A distressed investor buys $100M face value for $25M. After restructuring, bonds recover at 55 cents. What is the investor\'s return?',
-      ['55% return, mistaking the 55-cent recovery rate itself for the investor\'s percentage gain','120% return, ($55M - $25M) / $25M = 120%','30% return, taking the gap between the 55-cent recovery and the 25-cent cost as the return','200% return, dividing the $55M recovery by the $25M cost without subtracting the cost first'],
-      1,'Purchase: $25M. Recovery: 55% × $100M = $55M. Profit: $30M. Return: $30M/$25M = 120%. This is the distressed debt playbook, buy at deep discounts, profit from restructuring recovery.'),
+    fb('The kind of bankruptcy that lets a company keep running is Chapter ___.',['7','11','13','15'],1),
+    q('A broke company’s bonds cost 25 cents for each dollar it owes. You spend $25 million on them. In the end, they pay 55 cents. What’s your profit?',
+      ['$5 million','$30 million','$55 million','$75 million'],
+      1,'Your $25 million bought $100 million of debt. It paid you $55 million, so you made $30 million. You more than doubled your money.'),
     tr('Financial Distress Essentials',[
       ['What triggers financial distress?','Declining cash flows, covenant violations, inability to service debt, credit downgrades, and negative working capital.', { stat: '5 red flags', sprite: 'chart-down' }],
       ['Chapter 7 vs. Chapter 11?','Chapter 7 = liquidation (company dies). Chapter 11 = reorganization (company restructures and continues operating).', { stat: '7 vs 11', sprite: 'scales' }],
       ['What is the Absolute Priority Rule?','Secured creditors → Unsecured creditors → Preferred equity → Common equity. Each level must be fully paid before the next receives anything.', { stat: '4 tiers', sprite: 'ladder' }],
       ['How do distressed investors profit?','Buy bonds at 20-40 cents, wait for restructuring to recover 50-80 cents. The spread is the profit.', { stat: '30¢ in, 60¢ out', sprite: 'price-tag' }]
     ]),
-    sc('You\'re on the board of a retail chain with $2B in debt and declining revenues. The company has 6 months of cash left. A creditor group offers a workout: extend maturities 3 years and reduce interest by 2%, in exchange for 30% equity. The alternative is Chapter 11. What do you recommend?',
-      [{ label: 'Accept the workout, Chapter 11 would destroy the brand and scare away customers', outcome: 'Good instinct. The workout avoids $50-100M in bankruptcy costs, preserves customer confidence, and keeps control with existing management. Giving up 30% equity is painful but better than the uncertainty and cost of Chapter 11.', correct: true },
-       { label: 'File Chapter 11 to get better terms, the automatic stay gives us leverage', outcome: 'Risky. Chapter 11 costs $50-100M in legal/advisory fees, takes 12-18 months, and "bankruptcy" headlines drive away customers. For a retailer, lost foot traffic during bankruptcy can be fatal. The workout offer is reasonable.', correct: false },
-       { label: 'Reject both and try to grow out of the debt', outcome: 'With only 6 months of cash, there\'s no time to "grow out" of $2B in debt. This is denial, the most dangerous response to financial distress. Action must be taken now.', correct: false }]),
+    sc('Your store chain owes $2 billion and has 6 months of cash left. Your lenders offer 3 more years and lower interest, if they get 30% of the company.',
+      [{ label: 'Take the deal', outcome: 'You skip a long, costly court fight. And your customers never hear the word “bankrupt.”', correct: true },
+       { label: 'Go to court for a better deal', outcome: 'You might get one. But it could take 18 months, and shoppers may not wait.', correct: false },
+       { label: 'Say no and grow your way out', outcome: 'With 6 months of cash? There isn’t enough time.', correct: false }]),
     tf([{ s: 'In Chapter 7 bankruptcy, the company continues operating', a: false },
         { s: 'Common stockholders are typically wiped out in bankruptcy', a: true },
         { s: 'The automatic stay prevents creditors from seizing assets during Chapter 11', a: true },
         { s: 'A prepackaged bankruptcy takes the same amount of time as a traditional Chapter 11', a: false },
         { s: 'Distressed debt investors buy bonds at face value and wait for interest payments', a: false }]),
-    m('Match the Restructuring Term',[
-      ['Chapter 7','Complete liquidation, company ceases to exist'],
-      ['Chapter 11','Reorganization, company restructures and survives'],
-      ['Automatic Stay','Court order halting all creditor actions'],
-      ['DIP Financing','New loans to a company during bankruptcy'],
-      ['Pre-pack','Restructuring plan negotiated before filing']
+    m('Match Each One to What It Means',[
+      ['Chapter 7','Sell everything and close'],
+      ['Chapter 11','Keep running and fix the debt'],
+      ['Automatic Stay','Lenders have to stop collecting for now'],
+      ['DIP Financing','A new loan during bankruptcy'],
+      ['Pre-pack','Everyone agrees before filing']
     ]),
-    summaryCards('Financial Distress & Restructuring',[
+    summaryCards('How Going Broke Saved GM',[
       { takeaway: 'Bankruptcy is not always death, it can be rebirth', detail: 'Chapter 11 allows companies to shed unsustainable debt and emerge stronger. GM, Marvel, and American Airlines all used Chapter 11 to restructure and thrive. Chapter 7 liquidation is the true death.' },
       { takeaway: 'The Absolute Priority Rule determines who gets paid', detail: 'Secured creditors first, common equity last. Shareholders are almost always wiped out, which is why excessive leverage is so dangerous for equity investors.' },
       { takeaway: 'Distressed debt investing profits from the spread between panic and recovery', detail: 'Buying bonds at 20-40 cents when the market panics, then recovering 50-80 cents through restructuring, generates 50-200% returns for patient, analytical investors.' }
     ]),
-    whatsNext('Financial Distress & Restructuring','International Corporate Finance','You\'ll learn how multinational corporations manage currency risk, navigate different legal and tax systems, and structure cross-border deals, where a single currency move can erase billions in value.',30)
+    whatsNext('How Going Broke Saved GM','International Corporate Finance','You\'ll learn how multinational corporations manage currency risk, navigate different legal and tax systems, and structure cross-border deals, where a single currency move can erase billions in value.',30)
   ],[
     cq('What is the key difference between Chapter 7 and Chapter 11 bankruptcy?',['Chapter 7 is only for small companies while Chapter 11 is reserved for large corporations','Chapter 7 is liquidation (company dies), Chapter 11 is reorganization (company restructures debts and continues operating)','Chapter 7 is always voluntary while Chapter 11 can only be triggered by creditors filing against the firm','There is no real difference, the two chapters are just alternative names for the same process'],1,'Chapter 7 = death (assets sold, company dissolved). Chapter 11 = surgery (debts restructured, company continues). GM used Chapter 11 to shed $172B in debt and emerge viable in 40 days.'),
     cq('Under the Absolute Priority Rule, who gets paid last in bankruptcy?',['Secured creditors','Unsecured bondholders','Preferred stockholders','Common stockholders'],3,'Common stockholders are at the bottom of the priority waterfall. Secured creditors, unsecured creditors, and preferred stock must all be fully satisfied before common equity receives anything, which almost never happens.'),
@@ -2680,24 +2631,26 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 16, International Corporate Finance
   // ═══════════════════════════════════════════════════════════════
-  L(16,'International Corporate Finance',40,[
-    hookOpener('International Corporate Finance','When the Swiss National Bank unexpectedly removed the franc\'s peg to the Euro in January 2015, the franc appreciated 30% in minutes. Companies with unhedged Swiss franc debt saw their obligations explode overnight, several Eastern European borrowers defaulted within weeks. In a world where 40% of S&P 500 revenue comes from abroad, managing international finance is not optional, it\'s survival.','By the end of this lesson, you\'ll understand currency risk, cross-border capital structure, international tax planning, and how multinational corporations navigate the complexities of operating across borders.','World map showing currency flows between major economies with exchange rate volatility indicators',CF16_HOOK),
+  L(16,'The Loan That Grew Overnight',40,[
+    hookOpener('The Loan That Grew Overnight','In January 2015, the Swiss franc jumped about 30% in minutes. A family in Poland had a home loan in francs. What happened to them?','Learn what to do when you earn one kind of money and owe another.','World map showing currency flows between major economies with exchange rate volatility indicators',CF16_HOOK),
     stakesCard(
       { label: 'Unmanaged currency risk', detail: 'In 2022, the strong US dollar erased $50+ billion in profits for American multinationals. Microsoft lost $595M in a single quarter from currency translation alone. Companies that didn\'t hedge international exposure saw earnings fall 5-10% even as underlying business performance improved.' },
       { label: 'Strategic international finance', detail: 'Toyota pioneered "natural hedging" by building factories in its major markets. When the yen strengthens, Toyota\'s Japanese exports become more expensive, but its US-built cars are unaffected. This operational hedge saved Toyota billions compared to competitors who relied solely on financial derivatives.' },
       { withoutVisual: CF16_STAKES_WITHOUT, withVisual: CF16_STAKES_WITH }
     ),
-    teachingSlide('Currency risk','The Three Types of Foreign Exchange Exposure',
-      ['Transaction exposure is contract risk: rates move between deal and payment. A US firm invoicing €10M for delivery in 90 days is exposed, that €10M is worth $11M today but maybe only $10.5M later.',
-      'Translation exposure changes reported numbers when foreign subsidiaries are converted into the parent\'s currency: Microsoft\'s $595M loss. Economic exposure shifts competitiveness: a yen 20% weaker lets Japanese carmakers cut US prices 20%, so Toyota builds factories locally.'],
-      [{ term: 'Transaction Exposure', definition: 'Risk from contractual foreign currency cash flows between agreement and settlement dates.', example: 'A US exporter agrees to sell goods for ¥1 billion. If the yen weakens from ¥110/$ to ¥120/$, the $9.09M expected becomes only $8.33M, a $760K loss.' },
-       { term: 'Translation Exposure', definition: 'The impact of exchange rate changes on consolidated financial statements of a multinational.', example: 'Microsoft\'s European revenue in Euros didn\'t change, but the strong dollar meant those Euros translated into fewer dollars on the income statement.' },
-       { term: 'Natural Hedge', definition: 'Matching revenue and costs in the same currency through operational decisions like local production.', example: 'Toyota builds Camrys in Kentucky, US dollar revenue matched with US dollar costs, eliminating currency risk on those units.' }],
+    teachingSlide('Currency risk','Three Ways Money Can Trip You',
+      [
+        'You sell €100 of shoes to Paris and get paid in 90 days. If the euro drops, you get fewer dollars. That’s transaction exposure.',
+        'A store you own there looks smaller in dollars too: Translation exposure. One fix is a natural hedge: make and sell in the same place.',
+      ],
+      [{ term: 'Transaction Exposure', definition: 'The risk that money changes value between the sale and the payment.', example: '€100 was worth $110 when you sold, and $105 when it arrived.' },
+       { term: 'Translation Exposure', definition: 'Your numbers shrink when you turn them into dollars, even if nothing else changed.', example: 'The Paris store earned the same, but the euro fell. On paper, it looks worse.' },
+       { term: 'Natural Hedge', definition: 'Earning and spending in the same kind of money.', example: 'Toyota builds trucks in Texas and sells them in America.' }],
       'Three concentric rings: Transaction (inner, short-term) → Translation (middle, quarterly) → Economic (outer, long-term competitive position)', undefined, CF16_DIAGRAM),
-    microCheck('A US company expects to receive €50M in 90 days. Today\'s rate is $1.10/€. In 90 days, the rate moves to $1.05/€. What is the transaction loss?',
-      ['$500,000, taking only a tenth of the true currency move when calculating the loss','$2.5 million','$5 million, doubling the actual loss by applying the rate change twice to the same euros','$50 million'], 1,
-      'Correct! Expected: €50M × $1.10 = $55M. Actual: €50M × $1.05 = $52.5M. Loss: $55M − $52.5M = $2.5M. A 4.5% currency move cost $2.5M in real cash, and the company did nothing wrong operationally.',
-      'At $1.10/€: $55M expected. At $1.05/€: $52.5M received. Transaction loss = $2.5M from currency movement alone.'),
+    microCheck('A US company will get €50 million in 90 days. Today €1 is worth $1.10. When the money comes, it’s $1.05. How much did it lose?',
+      ['$500,000','$2.5 million','$5 million','$50 million'], 1,
+      '€50 million was worth $55 million. Now it’s worth $52.5 million. Nobody made a mistake. The money just moved.',
+      '€50 million was worth $55 million. Now it’s worth $52.5 million. Nobody made a mistake. The money just moved.'),
     interactiveGraph('Global capital structure','How Multinationals Optimize Across Borders','comparison',
       'Adjust currency mix and tax rates to see how multinational corporations structure capital across different countries.',
       ['Cross-border capital structure decisions are far more complex than domestic ones. Companies must consider: (1) Different tax rates (Ireland 12.5% vs. US 21% vs. France 25%), (2) Currency of debt matching currency of assets, (3) Repatriation costs and withholding taxes, (4) Transfer pricing regulations, and (5) Political and legal risks that vary by country.',
@@ -2710,43 +2663,44 @@ const lessons: PathwayLesson[] = [
        'Natural hedging (matching revenue and cost currencies) can eliminate 60-80% of transaction exposure without derivative costs.'],
       [{ label: 'Home Tax Rate', min: 10, max: 35, default: 21, unit: '%' },
        { label: 'Foreign Tax Rate', min: 5, max: 35, default: 12, unit: '%' }]),
-    teachingSlide('Cross-border deals & political risk','Navigating International Complexity',
-      ['Cross-border deals add legal, regulatory and currency hurdles. When InBev bought Anheuser-Busch for $52 billion in 2008, it cleared US, Brazilian and Belgian regulators and hedged a dollar deal funded partly in euros.',
-      'Political risk means governments acting against business: Russia\'s seizures after the 2022 Ukraine invasion cost Western firms $60+ billion. Insurance, local partners and diversification help. Emerging markets grow 6-8% versus 2-3%, but judge risk-adjusted returns.'],
-      [{ term: 'Political Risk', definition: 'The risk that government actions (regulation, expropriation, sanctions) will adversely affect business operations or investment value.', example: 'Western companies wrote off $60B+ in Russian assets after the 2022 invasion of Ukraine, political risk materialized overnight.' },
-       { term: 'Country Risk Premium', definition: 'Additional return demanded by investors for investing in a country with higher political, economic, or legal risk compared to developed markets.', example: 'An investment in Brazil might require a 4-5% country risk premium above the US-based discount rate to compensate for currency volatility and political uncertainty.' }],
+    teachingSlide('Cross-border deals & political risk','Some Places Cost Extra',
+      [
+        'A government can change the rules, or take your factory. That’s political risk. After Russia invaded Ukraine in 2022, Western companies lost over $60 billion there.',
+        'So investors want a bigger return in risky places. The extra is the country risk premium.',
+      ],
+      [{ term: 'Political Risk', definition: 'The chance that a government does something that hurts your business.', example: 'A new law says foreigners can’t own stores anymore.' },
+       { term: 'Country Risk Premium', definition: 'The extra return people want for investing somewhere risky.', example: '9% is enough at home. In a shakier country, they want 14%.' }],
       'Risk map: Developed Markets (low political risk, low returns) → Emerging Markets (moderate risk, higher returns) → Frontier Markets (high risk, highest potential returns)', undefined, CF16_DIAGRAM2,
       {
-        hint: 'Press each band of the spectrum, developed through frontier, to see what that extra return is actually paying you to accept.',
-        recap: 'This spectrum is a price list, not a ranking of good and bad countries. A frontier project has to clear a hurdle rate 4 or 5 points above the same project at home, and that is exactly the discount rate you built in lesson 12: raise the rate for the risk, then let the numbers say whether the growth is worth it.',
+        recap: 'Try to earn and owe the same kind of money. And ask for more when the place is riskier.',
       }),
-    fb('The strategy of matching revenue and cost currencies through local production to reduce currency risk is called ___ hedging.',['financial','natural','synthetic','speculative'],1),
+    fb('You make and sell in the same country, so your money matches. That’s a ___ hedge.',['financial','natural','synthetic','speculative'],1),
     q('Microsoft reports €5B in European revenue. The dollar strengthens 10% against the Euro. What happens to Microsoft\'s reported revenue (in dollars)?',
       ['Increases ~10%, assuming a stronger dollar lifts the dollar value of euro-denominated sales','Decreases ~10%, the same Euros translate into fewer dollars, reducing reported revenue by ~$500M','Stays the same, since the European business itself did not change its underlying performance','Increases by €500M, confusing the currency effect with real growth in the European unit'],
       1,'Translation exposure: €5B at the old rate might equal $5.5B. After a 10% dollar strengthening, €5B translates to ~$5B, a $500M decrease in reported revenue even though the European business performed identically.'),
-    q('How would you hedge a $100M receivable in Japanese Yen due in 6 months?',['Buy a forward contract to sell ¥ at today\'s rate in 6 months, locking in the dollar value regardless of future exchange rate movements. Cost: the forward premium (typically 1-3% annualized). This eliminates transaction exposure completely.','Build a factory in Japan immediately.','Convert all company assets to Yen.','Ignore it, currencies usually don\'t move much.'],0,'A forward contract is the textbook hedge for a known foreign-currency receivable: it locks in the exchange rate for a small premium, removing transaction exposure entirely. Building a factory or converting all assets are drastic, costly overreactions, and ignoring the exposure leaves $100M at the mercy of currency swings.'),
-    sc('Your company is expanding to Brazil. Revenue will be in Brazilian Reais (BRL), but your debt is in US dollars. The Real has depreciated 40% against the dollar over the past 5 years. How do you structure the financing?',
-      [{ label: 'Borrow in BRL locally to match revenue currency, even though interest rates are higher (12% vs. 5% USD)', outcome: 'Smart currency matching. Higher interest rates in Brazil reflect expected Real depreciation, the "real" cost difference is smaller than it appears. Borrowing in BRL means your debt payments decline in dollar terms as the Real weakens, matching your declining translated revenue.', correct: true },
-       { label: 'Borrow in USD at 5% and save on interest costs', outcome: 'Dangerous currency mismatch. If the Real depreciates another 40%, your BRL revenue buys fewer dollars, but your USD debt stays the same. Many Latin American companies have been bankrupted by exactly this mismatch. The 7% interest rate "savings" is illusory.', correct: false },
-       { label: 'Don\'t expand to Brazil, the currency risk is too high', outcome: 'Currency risk can be managed through proper structuring. Avoiding a high-growth market (Brazil GDP ~$2T) because of currency risk means forfeiting substantial opportunities. The answer is to hedge, not avoid.', correct: false }]),
+    q('A customer in Japan will pay you $100 million worth of yen in 6 months. How do you stay safe?',['Agree on a price for the yen today','Build a factory in Japan right now','Turn everything you own into yen','Do nothing, since the yen never moves'],0,'A deal to trade the yen later at a price you set now is called a forward. It costs a little, and the surprise is gone.'),
+    sc('You’re opening stores in Brazil, so you’ll earn Brazilian reais. The real has lost 40% against the dollar in 5 years. How do you borrow?',
+      [{ label: 'In reais, at 12%', outcome: 'It costs more. But your sales and your loan move together, so no nasty surprises.', correct: true },
+       { label: 'In dollars, at 5%', outcome: 'If the real drops 40% again, you’d need far more sales to pay the same loan.', correct: false },
+       { label: 'Don’t go, it’s too risky', outcome: 'You’d miss a huge market. Matching your money takes care of a lot of the risk.', correct: false }]),
     tf([{ s: 'Transaction exposure affects contractual cash flows in foreign currencies', a: true },
         { s: 'Translation exposure changes the actual cash flows of foreign operations', a: false },
         { s: 'Natural hedging involves matching revenue and cost currencies through operational decisions', a: true },
         { s: 'Transfer pricing is illegal in all jurisdictions', a: false },
         { s: 'The OECD global minimum tax is set at 15%', a: true }]),
-    m('Match the International Finance Term',[
-      ['Transaction Exposure','Risk on contractual foreign currency cash flows'],
-      ['Translation Exposure','Impact of FX on consolidated financial statements'],
-      ['Economic Exposure','Long-term competitive position affected by FX'],
-      ['Transfer Pricing','Intercompany prices to allocate profits globally'],
-      ['Country Risk Premium','Extra return demanded for emerging market risk']
+    m('Match Each One to What It Means',[
+      ['Transaction Exposure','Money changes value before you’re paid'],
+      ['Translation Exposure','Your books look smaller in dollars'],
+      ['Economic Exposure','Rivals in other countries get cheaper'],
+      ['Transfer Pricing','What a company charges itself across borders'],
+      ['Country Risk Premium','Extra return for risky places']
     ]),
-    summaryCards('International Corporate Finance',[
+    summaryCards('The Loan That Grew Overnight',[
       { takeaway: 'Currency risk comes in three forms: transaction, translation, and economic', detail: 'Transaction is short-term and hedgeable. Translation affects reported financials but not cash flows. Economic exposure affects long-term competitive position and requires operational strategies like natural hedging.' },
       { takeaway: 'Match the currency of debt to the currency of revenue', detail: 'Currency mismatches have bankrupted countless companies. Borrowing in dollars when revenue is in a depreciating local currency is a ticking time bomb.' },
       { takeaway: 'International tax planning is being transformed by global coordination', detail: 'The OECD\'s 15% global minimum tax and BEPS regulations are reducing the benefits of pure profit-shifting strategies. Substance-based planning is the future.' }
     ]),
-    whatsNext('International Corporate Finance','Corporate Bonds & Debt Markets','You\'ll learn how the $130 trillion global bond market works, credit ratings, yield spreads, covenants, and why understanding debt markets is essential for every corporate finance professional.',30)
+    whatsNext('The Loan That Grew Overnight','Corporate Bonds & Debt Markets','You\'ll learn how the $130 trillion global bond market works, credit ratings, yield spreads, covenants, and why understanding debt markets is essential for every corporate finance professional.',30)
   ],[
     cq('What are the three types of foreign exchange exposure?',['Short-term, medium-term, and long-term, categorizing FX risk simply by the time horizon involved','Transaction (contractual cash flows), Translation (financial statements), and Economic (competitive position)','Import, export, and domestic, sorting exposure by the direction goods flow across a border','Hedged, unhedged, and partial, classifying exposure by how much protection has been put in place'],1,'Transaction = cash flow risk on specific deals. Translation = reporting risk on consolidated statements. Economic = strategic risk to competitive positioning from long-term FX shifts.'),
     cq('A US company receives €50M when the rate is $1.05/€ instead of the expected $1.10/€. What is the transaction loss?',['$2.5M','$5M','$500K','$50M'],0,'Expected: €50M × $1.10 = $55M. Received: €50M × $1.05 = $52.5M. Loss = $2.5M from the 4.5% Euro depreciation.'),
@@ -2758,25 +2712,27 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 17, Corporate Bonds & Debt Markets
   // ═══════════════════════════════════════════════════════════════
-  L(17,'Corporate Bonds & Debt Markets',40,[
-    hookOpener('Corporate Bonds & Debt Markets','The global bond market is worth $130 trillion, nearly double the $70 trillion stock market, yet most people know almost nothing about it. When Apple issued $17 billion in bonds in 2013, it was the largest corporate bond offering in history. Apple had $145 billion in cash, so why borrow? Because the after-tax cost of debt (2.4%) was cheaper than repatriating overseas cash (35% tax rate). Understanding debt markets is understanding how the world actually finances itself.','By the end of this lesson, you\'ll understand how corporate bonds work, credit ratings, yield spreads, bond covenants, and why the debt market is the true foundation of global finance.','Bond yield curve showing the relationship between credit quality and borrowing costs across maturities',CF17_HOOK),
+  L(17,'Why Would Apple Need a Loan?',40,[
+    hookOpener('Why Would Apple Need a Loan?','In 2013, Apple had $145 billion in cash. Then it borrowed $17 billion more. Why would someone that rich take out a loan?','Learn how companies borrow from people like you, and what sets the price.','Bond yield curve showing the relationship between credit quality and borrowing costs across maturities',CF17_HOOK),
     stakesCard(
       { label: 'Ignored bond market signals', detail: 'In 2007, credit spreads on mortgage-backed securities widened dramatically, bond markets were screaming "danger." Stock investors ignored the signals. Within 18 months, the financial crisis destroyed $10 trillion in wealth. The bond market is the "smart money", it sees crises before the stock market.' },
       { label: 'Understood bond markets', detail: 'In 2020, the Fed cut rates to zero and launched massive bond buying. Companies that understood debt markets issued record bonds at historically low rates, Apple locked in 40-year money at 2.6%, saving billions in future interest costs. Those who waited paid 5%+ by 2023.' },
       { withoutVisual: CF17_STAKES_WITHOUT, withVisual: CF17_STAKES_WITH }
     ),
-    teachingSlide('How bonds work','The Mechanics of Corporate Debt',
-      ['A corporate bond is a loan from investors to a company. The company promises regular interest payments, called coupons, plus the principal back at maturity. A $1,000 bond with a 5% coupon pays $50/year and returns $1,000 at the end.',
-      'Prices and yields move opposite ways: a 1% rise in rates cuts a 10-year bond\'s price by roughly 7-8%. Credit ratings from Moody\'s, S&P and Fitch grade default risk. Below BBB is high yield, or junk, and pays more.'],
-      [{ term: 'Coupon Rate', definition: 'The annual interest rate paid on the bond\'s face value, expressed as a percentage.', example: 'A $1,000 bond with a 5% coupon pays $50/year in interest ($25 semi-annually).' },
-       { term: 'Yield to Maturity (YTM)', definition: 'The total annual return if the bond is held to maturity, accounting for coupon payments and the difference between purchase price and face value.', example: 'A bond bought at $950 with a 5% coupon maturing in 5 years has a YTM of ~6.2% because you also gain $50 at maturity.' },
-       { term: 'Credit Spread', definition: 'The additional yield a corporate bond pays above a risk-free treasury bond of the same maturity. Compensates for default risk.', example: 'If 10-year treasuries yield 4% and an A-rated corporate bond yields 5.2%, the credit spread is 120 basis points (1.2%).' },
-       { term: 'Bond Covenant', definition: 'Contractual restrictions in a bond agreement that limit the issuer\'s actions to protect bondholders (e.g., limits on additional debt, required financial ratios).', example: 'A covenant might require the company to maintain a debt-to-EBITDA ratio below 4.0x, preventing excessive additional borrowing.' }],
+    teachingSlide('How bonds work','A Loan You Can Buy',
+      [
+        'A bond is a loan you can buy. Lend $1,000 at a 5% coupon rate, and you get $50 a year, then your $1,000 back.',
+        'Risky companies pay more. The extra is the credit spread. Yield to maturity (YTM) is what you really earn. A bond covenant is a promise to lenders.',
+      ],
+      [{ term: 'Coupon Rate', definition: 'The interest a bond pays each year, as a percent of its full amount.', example: 'A $1,000 bond at 5% pays you $50 a year.' },
+       { term: 'Yield to Maturity (YTM)', definition: 'What you earn each year if you keep the bond to the end, counting the price you paid.', example: 'You buy a $1,000 bond for $950. You get the interest, plus an extra $50 at the end.' },
+       { term: 'Credit Spread', definition: 'The extra interest a company pays compared with the US government.', example: 'The government pays 4%. A shaky company pays 9%. The spread is 5%.' },
+       { term: 'Bond Covenant', definition: 'A promise the company makes to protect the people who lent to it.', example: '“We won’t borrow any more until we’ve paid you back.”' }],
       'Yield ladder: Treasury Bonds (lowest yield, risk-free) → Investment Grade (moderate spread) → High Yield/Junk (wide spread, highest yield, highest default risk)', undefined, CF17_DIAGRAM),
-    microCheck('If interest rates rise 1% and you hold a 10-year bond with a duration of 8 years, what happens to the bond\'s price?',
-      ['Rises approximately 8%, assuming bond prices move in the same direction as interest rates','Falls approximately 8%','Stays the same, since the coupon payments on the bond are fixed and do not change','Falls 1%, applying the rate change directly as the price change instead of using duration'], 1,
-      'Correct! Duration measures price sensitivity to interest rate changes. A duration of 8 means a 1% rate increase causes an approximately 8% price decline. This is why rising rates are devastating for long-term bondholders.',
-      'Price change ≈ −Duration × Change in yield = −8 × 1% = −8%. Longer-duration bonds are more sensitive to rate changes.'),
+    microCheck('You own a 10-year bond. Then interest rates go up by 1%. What happens to the price of your bond?',
+      ['It goes up about 8%','It drops about 8%','It stays the same','It drops 1%'], 1,
+      'New bonds pay more now, so nobody wants yours unless it’s cheaper. The longer the bond, the bigger the drop.',
+      'New bonds pay more now, so nobody wants yours unless it’s cheaper. The longer the bond, the bigger the drop.'),
     interactiveGraph('Credit spreads & risk','How the Market Prices Default Risk','comparison',
       'Adjust the credit rating and economic conditions to see how corporate bond spreads change relative to treasuries.',
       ['Credit spreads reflect the market\'s collective assessment of default probability. AAA companies (Apple, Microsoft, Johnson & Johnson) borrow at 50-80 basis points above treasuries. BB-rated "junk" companies pay 300-500 basis points more. CCC-rated companies pay 800-1500+ basis points, sometimes reflecting expected default.',
@@ -2789,33 +2745,31 @@ const lessons: PathwayLesson[] = [
        'During the 2008 crisis, investment grade spreads widened from 100bp to 600bp+, a 6x increase reflecting systemic panic.'],
       [{ label: 'Credit Rating (1=AAA, 10=CCC)', min: 1, max: 10, default: 4, unit: '' },
        { label: 'Economic Stress Index', min: 1, max: 10, default: 3, unit: '' }]),
-    teachingSlide('Bond issuance & strategy','How Companies Use Debt Markets Strategically',
-      ['Big, safe companies borrow by issuing bonds: public loans at a fixed rate. Smaller, riskier ones use bank loans instead. Companies also refinance, issuing new bonds to repay old ones, as Apple did when rates fell.',
-      'Wait too long and you hit a maturity wall: lots of debt due at once, refinanced at higher rates. Michael Milken\'s 1980s high-yield (junk) bonds let riskier firms borrow too, a market now above $1.5 trillion.'],
-      [{ term: 'Investment Grade', definition: 'Bonds rated BBB/Baa or above by rating agencies. Lower default risk, lower yields. Eligible for most institutional portfolios.', example: 'Apple\'s AA+ rated bonds yield about 0.5-1% above treasuries, extremely cheap debt for the company.' },
-       { term: 'High-Yield (Junk) Bonds', definition: 'Bonds rated below BBB/Baa. Higher default risk, higher yields. Also called "speculative grade" or "junk bonds."', example: 'A BB-rated company might issue bonds at 7-8% when treasuries yield 4%, the 3-4% spread compensates for 2-3% annual default probability.' },
-       { term: 'Maturity Wall', definition: 'A concentration of debt maturities in a short period, creating refinancing risk if market conditions are unfavorable.', example: 'A company with $5B in bonds maturing in 2025-2026 faces a "maturity wall", if rates are high and credit is tight, refinancing becomes expensive or impossible.' }],
+    teachingSlide('Bond issuance & strategy','Don’t Let It All Come Due at Once',
+      [
+        'Strong companies are investment grade, so they borrow cheaply. Weaker ones sell high-yield (junk) bonds and pay more.',
+        'When a loan ends, most companies take a new one. If lots end at once, that’s a maturity wall. If rates have jumped, ouch.',
+      ],
+      [{ term: 'Investment Grade', definition: 'A good grade for a borrower: BBB or better. It will probably pay you back.', example: 'Like a friend who always pays you back on time.' },
+       { term: 'High-Yield (Junk) Bonds', definition: 'Bonds from companies that might not pay. They offer more interest to make up for it.', example: 'An airline that almost went broke might have to pay 9%, not 5%.' },
+       { term: 'Maturity Wall', definition: 'Lots of loans that all have to be paid back around the same time.', example: 'Your rent, car and phone are all due on the same Friday.' }],
       'Spectrum: Bank Loans (flexible, floating rate, smaller) → Investment Grade Bonds (fixed rate, large, cheap) → High-Yield Bonds (expensive, growth-oriented) → Leveraged Loans (PE-backed, covenant-lite)', undefined, CF17_DIAGRAM2,
       {
-        hint: 'Press any of the four stops on this spectrum, from bank loans out to leveraged loans, and I will tell you what that borrower actually pays and who is willing to lend to them.',
-        recap: 'Moving right along this spectrum is not a change of product, it is a change of price: the paperwork is nearly identical from Apple to a junk issuer, and the 2.6% versus 8% gap is almost entirely the lender\'s guess about getting paid back. Lesson 4 asked debt or equity as if debt were one thing. It is four things, and which one you qualify for is decided by your credit, not your preference.',
+        recap: 'Everyone pays a different price to borrow. The shakier you look, the more you pay.',
       }),
-    fb('The additional yield a corporate bond pays above a risk-free treasury bond is called the credit ___.',['premium','spread','margin','buffer'],1),
-    q('Apple had $145B in cash but issued $17B in bonds at 2.4% after-tax cost. Why borrow when you have cash?',
-      ['Apple genuinely could not access its cash, since the $145B was frozen and unavailable to spend','The after-tax cost of debt (2.4%) was far cheaper than repatriating overseas cash at a 35% tax rate, borrowing domestically and using foreign cash for international operations was value-maximizing','Apple\'s CFO simply made a mistake, since a company with that much cash never needs to borrow','Bond markets required it, forcing any large company to issue debt before it can use its own cash'],
-      1,'Apple\'s cash was largely overseas. Bringing it home would cost 35% in taxes. Borrowing at 2.4% after-tax was dramatically cheaper. This "synthetic repatriation" is a textbook example of optimal capital structure decision-making.'),
-    pc('Bond Yield Calculation',[
-      { label: 'Face value', formula: 'Par amount', result: '$1,000' },
-      { label: 'Coupon rate', formula: 'Annual interest / Face', result: '5%' },
-      { label: 'Annual coupon', formula: '$1,000 × 5%', result: '$50' },
-      { label: 'Purchase price', formula: 'Market price', result: '$950' },
-      { label: 'Current yield', formula: '$50 / $950', result: '5.26%' },
-      { label: 'Approx. YTM (5yr)', formula: '($50 + ($1000-$950)/5) / (($1000+$950)/2)', result: '~5.8%' }
+    fb('The extra interest a company pays, compared with the US government, is the credit ___.',['premium','spread','margin','buffer'],1),
+    q('Apple had $145 billion, mostly in other countries. Why did it borrow $17 billion?',
+      ['It couldn’t touch its cash at all','Borrowing cost less than the tax','It wanted to look poor','Its bank forced it to'],
+      1,'Bringing the cash home meant paying a 35% tax. Borrowing cost about 2.4%. That’s an easy choice.'),
+    pc('Your Turn: What Does This Bond Pay?',[
+      { prompt: 'A $1,000 bond has a 5% coupon. How much does it pay you each year?', options: ['$5', '$50', '$500'], correct: 1, explanation: '5% of $1,000 is $50.' },
+      { prompt: 'You find it on sale for $950. What does that do to your return?', options: ['It goes up', 'It goes down', 'Nothing'], correct: 0, explanation: 'You still get $50 a year, but you paid less. That’s 5.26% a year now.' },
+      { prompt: 'In 5 years, it pays back the full $1,000. How much extra is that for you?', options: ['Nothing', '$950', '$50'], correct: 2, explanation: 'You paid $950 and get $1,000. Count that too, and you earn a bit over 6% a year.' },
     ]),
-    sc('Your company has $2B in bonds maturing in 18 months. Current rates are 5.5% (your existing bonds pay 3.5%). The CFO wants to wait, hoping rates will fall. The credit markets are tightening. What do you advise?',
-      [{ label: 'Wait for lower rates, the Fed might cut soon', outcome: 'Dangerous gamble. If credit spreads widen or your company faces any operational issues before refinancing, you could face a liquidity crisis. Maturity walls have bankrupted companies that waited too long. The 2% rate increase is painful but manageable.', correct: false },
-       { label: 'Refinance now at 5.5%, lock in certainty and eliminate the maturity wall risk, even though it costs 2% more than the old bonds', outcome: 'Prudent risk management. The $40M/year in additional interest ($2B × 2%) is the cost of certainty. If credit markets seize up in the next 18 months, you could face far worse: distressed rates of 8-10% or inability to refinance at all.', correct: true },
-       { label: 'Refinance half now and half later, split the difference', outcome: 'A reasonable compromise, but you still face $1B in maturity wall risk. Given tightening credit conditions, eliminating the risk entirely is more prudent for a $2B exposure.', correct: false }]),
+    sc('Your company has to pay back $2 billion in 18 months. That loan costs 3.5%. New loans cost 5.5%, and lenders are getting pickier. What do you do?',
+      [{ label: 'Wait a while, since rates might fall', outcome: 'They might. But if lenders stop lending, you can’t pay the $2 billion at all.', correct: false },
+       { label: 'Take a new loan now at 5.5%', outcome: 'It costs $40 million more a year. But now you know you’ll make it.', correct: true },
+       { label: 'Do half now and half later', outcome: 'That’s fair. But you could still get stuck with $1 billion.', correct: false }]),
     tf([{ s: 'Bond prices and interest rates move in the same direction', a: false },
         { s: 'AAA-rated bonds have the lowest credit spreads', a: true },
         { s: 'High-yield bonds are rated BBB and above', a: false },
@@ -2828,12 +2782,12 @@ const lessons: PathwayLesson[] = [
       ['Covenant','Contractual restriction protecting bondholders'],
       ['Maturity Wall','Concentration of debt coming due in a short period']
     ]),
-    summaryCards('Corporate Bonds & Debt Markets',[
+    summaryCards('Why Would Apple Need a Loan?',[
       { takeaway: 'The bond market is the foundation of global finance at $130 trillion', detail: 'It\'s nearly double the stock market in size and often leads equity markets in signaling economic stress. Widening credit spreads predicted the 2008 crisis months before stocks crashed.' },
       { takeaway: 'Bond prices and yields move inversely', detail: 'When rates rise, existing bond prices fall. Duration measures sensitivity: a 10-year bond with duration 8 loses ~8% for each 1% rate increase. This relationship is the bedrock of fixed income.' },
       { takeaway: 'Credit spreads price default risk and economic health', detail: 'AAA spreads: 50-80bp. Junk spreads: 300-1500bp. Spread movements are a real-time gauge of economic confidence, widening means trouble, tightening means optimism.' }
     ]),
-    whatsNext('Corporate Bonds & Debt Markets','Treasury Management & Cash Flow','You\'ll learn how corporate treasurers manage the daily reality of cash, forecasting, investing short-term surplus, managing bank relationships, and ensuring the company never runs out of money.',30)
+    whatsNext('Why Would Apple Need a Loan?','Treasury Management & Cash Flow','You\'ll learn how corporate treasurers manage the daily reality of cash, forecasting, investing short-term surplus, managing bank relationships, and ensuring the company never runs out of money.',30)
   ],[
     cq('Why do bond prices fall when interest rates rise?',['The companies that issued the bonds become less profitable whenever interest rates go up','Existing bonds with lower coupons become less attractive compared to new bonds issued at higher rates, so their prices drop to equalize yields','Higher rates cause inflation, and inflation directly destroys the face value printed on the bond','Rating agencies automatically downgrade every bond whenever market interest rates increase'],1,'If new bonds pay 6% and your bond pays 4%, no one will pay face value for your bond. The price must drop until the yield on your bond matches the new 6% market rate. This inverse relationship is the most fundamental concept in fixed income.'),
     cq('What does a credit spread of 200 basis points mean?',['The bond yields 200% per year, treating each basis point as a full percentage point of yield','The bond yields 2% more than a comparable-maturity treasury bond, compensating investors for the company\'s default risk','The bond\'s price is 200% of its face value, so it trades at double what it will repay at maturity','The company has 200 days left until it defaults, with the spread acting as a countdown to failure'],1,'200 basis points = 2.00%. If treasuries yield 4%, this bond yields 6%. The 2% spread compensates for the risk that the company might default. Higher risk = wider spread.'),
@@ -2845,24 +2799,26 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 18, Treasury Management & Cash Flow
   // ═══════════════════════════════════════════════════════════════
-  L(18,'Treasury Management & Cash Flow',40,[
-    hookOpener('Treasury Management & Cash Flow','In March 2023, Silicon Valley Bank collapsed in 48 hours, the second-largest bank failure in US history, partly because it failed at the most basic treasury function: matching the duration of assets and liabilities. SVB invested short-term deposits into long-term bonds, and when rates rose, the bonds lost $17 billion in value. Treasury management isn\'t glamorous, but when it fails, companies die overnight.','By the end of this lesson, you\'ll understand cash flow forecasting, short-term investment strategies, bank relationship management, and why the corporate treasurer is the unsung guardian of a company\'s survival.','Dashboard showing cash inflows, outflows, and the critical minimum cash balance line',CF18_HOOK),
+  L(18,'The Bank That Died in Two Days',40,[
+    hookOpener('The Bank That Died in Two Days','In March 2023, Silicon Valley Bank collapsed in 48 hours. A year earlier, almost everyone thought it was safe. What did it forget?','Learn how a company makes sure it never runs out of cash.','Dashboard showing cash inflows, outflows, and the critical minimum cash balance line',CF18_HOOK),
     stakesCard(
       { label: 'Treasury failure', detail: 'Silicon Valley Bank invested deposits in long-duration bonds. When rates rose, those bonds lost $17B in value. A bank run followed, $42B withdrawn in one day. SVB collapsed in 48 hours. MF Global (2011) also failed from treasury mismanagement, losing $1.6B in customer funds through unauthorized bets on European sovereign debt.' },
       { label: 'Treasury excellence', detail: 'Microsoft\'s treasury team manages $111B in cash and investments with military precision: 80% in ultra-safe short-term instruments, 20% in diversified fixed income. This conservative approach has provided Microsoft with unlimited strategic flexibility, funding the $69B Activision acquisition entirely from cash and debt without straining liquidity.' },
       { withoutVisual: CF18_STAKES_WITHOUT, withVisual: CF18_STAKES_WITH }
     ),
-    teachingSlide('The treasurer\'s mandate','Managing the Lifeblood of the Company',
-      ['A corporate treasurer keeps enough cash on hand to pay bills, and earns a return on the rest. The job: forecast cash, keep credit lines ready, invest spare cash, and manage bank fees and facilities.',
-      'The 13-week cash flow forecast lists every expected inflow and outflow for a quarter. Too much cash drags on returns, too little means missed payments. Apple and Google hold extra cash, though investors push for payouts.'],
-      [{ term: 'Cash Flow Forecasting', definition: 'Predicting future cash inflows and outflows to ensure the company can meet all obligations and invest surplus optimally.', example: 'A 13-week forecast might show a $50M shortfall in week 8 when a bond payment is due, allowing the treasurer to arrange a credit line draw in advance.' },
-       { term: 'Revolving Credit Facility', definition: 'A committed credit line from banks that allows the company to borrow and repay repeatedly, providing a liquidity backstop.', example: 'Amazon maintains a $10B revolving credit facility, it rarely draws on it, but having it ensures liquidity in any crisis.' },
-       { term: 'Money Market Funds', definition: 'Short-term investment vehicles that invest in treasuries, commercial paper, and repos, providing near-cash returns with high liquidity.', example: 'Corporate treasurers park excess cash in money market funds yielding 4-5% while maintaining same-day liquidity.' }],
+    teachingSlide('The treasurer\'s mandate','Enough Cash, but Not Too Much',
+      [
+        'A treasurer makes sure the bills get paid. Step one is cash flow forecasting: list every dollar coming in and going out, 13 weeks ahead.',
+        'For surprises, there’s a revolving credit facility, like a credit card from the bank. Spare cash sits in money market funds, earning a little.',
+      ],
+      [{ term: 'Cash Flow Forecasting', definition: 'Guessing what cash comes in and goes out, so nothing surprises you.', example: 'Payday is Friday, and rent is due Monday. Will you make it?' },
+       { term: 'Revolving Credit Facility', definition: 'A loan the bank promises you ahead of time. Borrow it, pay it back, and borrow again.', example: 'Like a credit card with a $500 million limit.' },
+       { term: 'Money Market Funds', definition: 'A very safe place to park cash. It pays a little, and you can get it back fast.', example: 'Like a savings account for companies.' }],
       'Treasury dashboard: Cash inflows → Cash pool → Three buckets: Operating cash (daily needs), Reserve cash (buffer), Investment cash (earn returns)', undefined, CF18_DIAGRAM),
-    microCheck('A company has $500M in cash, $200M in weekly operating expenses, and a policy of maintaining 4 weeks of cash reserves. How much "free cash" is available for short-term investment?',
-      ['$500M, treating the entire cash balance as free to invest with no reserve set aside','$300M, reserving only one week of expenses instead of the required four weeks','$0, the company needs $800M but only has $500M, indicating a liquidity shortfall','$100M, subtracting an arbitrary reserve without checking it against the 4-week policy'], 2,
-      'Correct! 4 weeks × $200M/week = $800M needed in reserves. The company only has $500M, it has a $300M liquidity gap. The treasurer needs to draw on credit lines or reduce the reserve requirement. This is exactly why cash forecasting matters.',
-      '$200M/week × 4 weeks = $800M needed. $500M available. Gap = $300M. The company cannot invest anything, it doesn\'t have enough for its own reserve policy.'),
+    microCheck('A company has $500 million. It spends $200 million a week, and it wants to keep 4 weeks of cash handy. How much can it invest?',
+      ['$500 million','$300 million','Nothing, it’s short','$100 million'], 2,
+      '4 weeks of spending is $800 million. It only has $500 million, so it needs $300 million more first.',
+      '4 weeks of spending is $800 million. It only has $500 million, so it needs $300 million more first.'),
     interactiveGraph('Cash management optimization','Balancing Safety, Liquidity, and Return','comparison',
       'Adjust the allocation between cash, short-term investments, and longer-term investments to see how the return profile changes against the liquidity risk.',
       ['The investment policy statement (IPS) governs how corporate treasurers invest surplus cash. Typical priorities in order: (1) Safety of principal, never lose money. (2) Liquidity, ability to access cash quickly. (3) Return, earn as much as possible given constraints 1 and 2. This "SLR" hierarchy is the opposite of how most individual investors think.',
@@ -2875,48 +2831,49 @@ const lessons: PathwayLesson[] = [
        'The average corporate money market fund returned 4.5-5% in 2024, up from near-zero in 2020-2021.'],
       [{ label: 'Cash Reserve (%)', min: 10, max: 60, default: 30, unit: '%' },
        { label: 'Short-Term Investment Yield', min: 1, max: 6, default: 4.5, unit: '%' }]),
-    teachingSlide('Cash flow analysis','Reading the Cash Flow Statement Like a Pro',
-      ['The cash flow statement has three parts: operating cash flow (OCF) from the core business, investing cash flow (ICF) for long term assets, and financing cash flow from lenders and shareholders.',
-      'Free cash flow (FCF) is operating cash flow minus capital spending. Profit can look positive while FCF is negative, as Enron showed for years. A FCF to net income ratio under 0.8 is a red flag.'],
-      [{ term: 'Free Cash Flow (FCF)', definition: 'Operating Cash Flow minus Capital Expenditures. Cash available to all capital providers after maintaining and growing the business.', example: 'Apple: $110B operating cash flow − $11B CapEx = $99B in FCF, the engine behind $600B+ in shareholder returns.' },
-       { term: 'Cash Conversion Ratio', definition: 'FCF ÷ Net Income. Measures how efficiently a company converts accounting profits into real cash. Above 1.0 is ideal.', example: 'A cash conversion ratio of 1.2 means the company generates 20% more cash than reported profits, strong quality of earnings.' }],
+    teachingSlide('Cash flow analysis','Cash Is Harder to Fake',
+      [
+        'Take the cash a business makes, minus what it spends on buildings and machines. That’s free cash flow (FCF).',
+        'Divide it by profit for the cash conversion ratio. Enron showed big profits for years, but much less real cash. That was a clue.',
+      ],
+      [{ term: 'Free Cash Flow (FCF)', definition: 'The cash left after running the business and buying what it needs.', example: 'Your mowing business makes $500. A new mower costs $200. You have $300 free.' },
+       { term: 'Cash Conversion Ratio', definition: 'How much of the profit turns into real cash. Around 1 or higher is good.', example: '$500 of profit and $600 of cash is 1.2, which is great. Only $200 of cash is 0.4. Uh-oh.' }],
       'Three columns: Operating CF (core business cash) → Investing CF (growth spending) → Financing CF (capital provider flows) → Net change in cash position', undefined, CF18_DIAGRAM2,
       {
-        hint: 'Press each of the three columns. Only one of them actually brings money in, the other two mostly send it out, and which column a company leans on tells you how long it can keep going.',
-        recap: 'Free cash flow is just the first column minus the second: $110 billion in from customers, $11 billion out on equipment, $99 billion left over. Lesson 2 showed you an income statement where profit depends on timing choices somebody made. This statement has to match the bank balance, which is why Enron could post rising profits for years while the cash was quietly running the other way.',
+        recap: 'The job is simple to say: never run out. Look ahead, keep a backup, and watch the real cash.',
       }),
-    fb('The most important cash flow metric, calculated as Operating Cash Flow minus Capital Expenditures, is called ___ Cash Flow.',['Gross','Net','Free','Total'],2),
-    q('Company A: Net Income $500M, FCF $600M. Company B: Net Income $500M, FCF $200M. Which has better earnings quality?',
-      ['Both are equal, since they report the same net income and net income is what defines quality','Company A, its FCF exceeds net income (1.2x cash conversion), indicating high-quality sustainable earnings','Company B, a lower FCF means the company is plowing more cash back into growth investments','Cannot determine, because earnings quality cannot be judged from net income and FCF alone'],
-      1,'Company A converts 120% of net income to cash, excellent quality. Company B converts only 40%, a red flag suggesting aggressive revenue recognition, inventory buildup, or delayed CapEx maintenance. Cash doesn\'t lie; accounting earnings can.'),
+    fb('Cash from the business, minus what it spends on buildings and machines, is ___ Cash Flow.',['Gross','Net','Free','Total'],2),
+    q('Two companies each made $500 million of profit. A has $600 million of cash to show for it. B has $200 million. Which profit do you trust more?',
+      ['Both, since the profits are equal','A, since the cash showed up','B, since it must be growing','Neither, profit is always fake'],
+      1,'A turned all its profit into cash, and then some. At B, most of it is missing. Ask where it went.'),
     tr('Treasury Management Essentials',[
       ['What is the 13-week cash flow forecast?','A rolling quarterly projection of all expected cash inflows and outflows, used to ensure the company can meet obligations and identify investment opportunities.', { stat: '13 weeks out', sprite: 'compass' }],
       ['What is the SLR hierarchy?','Safety → Liquidity → Return. Corporate treasurers prioritize not losing money, then accessibility, then yield, the opposite of most investment approaches.', { stat: 'Return ranks last of three', sprite: 'ladder' }],
       ['What caused SVB\'s collapse?','Duration mismatch: short-term deposits invested in long-term bonds. When rates rose, bonds lost $17B in value, triggering a bank run.', { stat: '$17B of bond losses', sprite: 'scale-tip' }],
       ['Why is FCF more reliable than net income?','FCF represents actual cash generated; net income can be manipulated through accounting choices. Enron had positive net income but negative FCF for years before collapse.', { stat: 'Below 0.8x is a red flag', sprite: 'magnifier' }]
     ]),
-    sc('You\'re the treasurer of a tech company with $2B in cash. The CEO wants to invest 60% in higher-yielding corporate bonds (2-3 year maturity) and 40% in money market funds. Your operating expenses are $300M/month. What\'s your recommendation?',
-      [{ label: 'Agree with the CEO, the higher yield on corporate bonds will generate $20-30M more per year', outcome: 'Dangerous. $1.2B in 2-3 year bonds is illiquid relative to $300M/month in operating expenses. If a downturn hits and revenue drops, you need that cash accessible. SVB failed precisely because of this duration mismatch.', correct: false },
-       { label: 'Recommend 75% money market / 25% short-term bonds, maintain at least 6 months of operating expenses ($1.8B) in highly liquid instruments', outcome: 'Excellent treasury management. 6 months of operating cash ($1.8B) in liquid instruments provides a robust safety buffer. The remaining $200M can be invested in slightly longer-duration instruments for extra yield. Safety and liquidity first, return third.', correct: true },
-       { label: 'Keep 100% in cash, earn nothing but be completely safe', outcome: 'Overly conservative. With money market funds yielding 4-5%, keeping $2B entirely in non-interest-bearing cash costs $80-100M/year in forgone income. Some yield optimization is appropriate within the safety-first framework.', correct: false }]),
+    sc('Your company has $2 billion and spends $300 million a month. The boss wants to lock up 60% of the cash for 2 or 3 years, to earn more.',
+      [{ label: 'Sure, more interest is good', outcome: 'Then you can only reach $800 million. That lasts less than 3 months.', correct: false },
+       { label: 'Keep 6 months handy, invest the rest', outcome: 'Right. That’s $1.8 billion you can reach any day. The rest can earn more.', correct: true },
+       { label: 'Leave it all in a plain bank account', outcome: 'It’s safe, but you’d miss out on millions in easy interest.', correct: false }]),
     tf([{ s: 'Free Cash Flow equals Operating Cash Flow minus Capital Expenditures', a: true },
         { s: 'Corporate treasurers prioritize return above safety and liquidity', a: false },
         { s: 'SVB collapsed because of a duration mismatch between assets and liabilities', a: true },
         { s: 'A cash conversion ratio above 1.0 indicates high earnings quality', a: true },
         { s: 'Companies should invest all surplus cash in long-term bonds for maximum yield', a: false }]),
-    m('Match the Treasury Term',[
-      ['13-Week Forecast','Rolling quarterly projection of cash inflows and outflows'],
-      ['Revolving Credit Facility','Committed credit line for liquidity backup'],
-      ['Commercial Paper','Short-term unsecured corporate debt instrument'],
-      ['Free Cash Flow','OCF minus CapEx, cash available to capital providers'],
-      ['Duration Mismatch','Assets and liabilities with different maturity profiles']
+    m('Match Each One to What It Means',[
+      ['13-Week Forecast','Every dollar in and out, 3 months ahead'],
+      ['Revolving Credit Facility','A loan the bank has ready for you'],
+      ['Commercial Paper','A quick loan that big companies sell'],
+      ['Free Cash Flow','Cash left after buying what you need'],
+      ['Duration Mismatch','People want cash now, but it’s locked up']
     ]),
-    summaryCards('Treasury Management & Cash Flow',[
+    summaryCards('The Bank That Died in Two Days',[
       { takeaway: 'The treasurer\'s job is to ensure the company never runs out of cash', detail: '13-week cash flow forecasting, revolving credit facilities, and conservative investment policies form the foundation. SVB\'s failure shows what happens when treasury fundamentals are ignored.' },
       { takeaway: 'Safety → Liquidity → Return is the sacred order', detail: 'Corporate treasurers must never lose principal, must maintain access to cash, and only then optimize for yield. This SLR hierarchy has been validated by every corporate treasury disaster in history.' },
       { takeaway: 'Free Cash Flow is the truth that accounting earnings can hide', detail: 'FCF = OCF − CapEx. A cash conversion ratio consistently below 0.8x is a red flag. Enron, WorldCom, and countless frauds were detectable through cash flow analysis long before the accounting fraud was revealed.' }
     ]),
-    whatsNext('Treasury Management & Cash Flow','ESG & Sustainable Finance','You\'ll learn how environmental, social, and governance factors are transforming corporate finance, from green bonds to carbon pricing, and why ESG is no longer optional for companies accessing capital markets.',35)
+    whatsNext('The Bank That Died in Two Days','ESG & Sustainable Finance','You\'ll learn how environmental, social, and governance factors are transforming corporate finance, from green bonds to carbon pricing, and why ESG is no longer optional for companies accessing capital markets.',35)
   ],[
     cq('What caused Silicon Valley Bank\'s collapse?',['Bad loans to tech startups that defaulted in large numbers and wiped out the bank\'s capital','A duration mismatch, short-term deposits invested in long-term bonds that lost $17B when rates rose, triggering a $42B bank run in one day','Heavy losses on cryptocurrency holdings that the bank had bought during the 2021 market boom','Sudden government regulation that forced the bank to shut down its core lending operations'],1,'SVB invested deposits in long-duration bonds. When rates rose, those bonds lost massive value. Depositors panicked, withdrew $42B in one day, and SVB collapsed in 48 hours, a textbook treasury management failure.'),
     cq('What is Free Cash Flow and why does it matter?',['Revenue minus expenses, which is actually the definition of net income rather than free cash flow','Operating Cash Flow minus Capital Expenditures, it represents actual cash available to capital providers and cannot be manipulated as easily as accounting earnings','Profit after taxes, the bottom-line earnings figure that appears on the income statement','The total cash sitting in the company\'s bank accounts at the end of the reporting period'],1,'FCF = OCF − CapEx. It measures real cash generation. Companies like Enron reported growing profits while FCF was negative, cash flow analysis would have detected the fraud years earlier.'),
@@ -2928,25 +2885,27 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 19, ESG & Sustainable Finance
   // ═══════════════════════════════════════════════════════════════
-  L(19,'ESG & Sustainable Finance',40,[
-    hookOpener('ESG & Sustainable Finance','In 2023, global green bond issuance exceeded $575 billion, from near-zero a decade earlier. BlackRock, the world\'s largest asset manager with $10 trillion under management, now requires all portfolio companies to disclose climate risks. When Larry Fink, BlackRock\'s CEO, says "climate risk is investment risk," it\'s not activism, it\'s fiduciary duty. ESG has moved from the fringe to the center of corporate finance.','By the end of this lesson, you\'ll understand how ESG factors affect corporate valuation, the mechanics of green bonds and sustainability-linked loans, and why ignoring ESG is now a financial risk, not just an ethical choice.','Chart showing the exponential growth of green bond issuance from $11B (2014) to $575B+ (2023)',CF19_HOOK),
+  L(19,'The Spill That Cost $65 Billion',40,[
+    hookOpener('The Spill That Cost $65 Billion','In 2010, one of BP’s oil wells blew up. It cost the company about $65 billion. Could investors have seen it coming?','Learn how pollution, people and bosses change what a company is worth.','Chart showing the exponential growth of green bond issuance from $11B (2014) to $575B+ (2023)',CF19_HOOK),
     stakesCard(
       { label: 'ESG risks ignored', detail: 'BP\'s Deepwater Horizon spill (2010) cost $65 billion in cleanup, fines, and settlements. Volkswagen\'s emissions fraud (2015) cost $33 billion. PG&E\'s wildfire liability (2019) forced bankruptcy at $30 billion. In each case, ESG failures, environmental negligence, governance fraud, destroyed more value than most companies ever create.' },
       { label: 'ESG integrated strategically', detail: 'Orsted (formerly Danish Oil and Natural Gas) transformed from a fossil fuel company into the world\'s largest offshore wind developer. Its stock price increased 500% from 2016-2021. Tesla\'s EV focus aligned financial incentives with environmental impact, creating a $800B+ company. ESG integration can be the strategy, not a constraint.' },
       { withoutVisual: CF19_STAKES_WITHOUT, withVisual: CF19_STAKES_WITH }
     ),
-    teachingSlide('The three pillars of ESG','Environmental, Social, and Governance in Finance',
-      ['Environmental factors cover carbon emissions, energy use and waste. Climate brings physical risk, damage from extreme weather, and transition risk, from new policies or technology. A coal company faces transition risk, a coastal property company faces physical risk.',
-      'Social factors are labor practices, diversity and data privacy. Nike\'s 1990s sweatshop scandal cut its stock 50%, and Facebook\'s Cambridge Analytica scandal erased $120 billion. Governance, meaning board independence and honest reporting, links most clearly to performance.'],
-      [{ term: 'ESG', definition: 'Environmental, Social, and Governance, the three categories of non-financial factors that affect a company\'s risk profile and long-term value.', example: 'A company with high carbon emissions (E risk), poor labor practices (S risk), and a captured board (G risk) faces compounding ESG risk.' },
-       { term: 'Green Bond', definition: 'A bond where proceeds are specifically allocated to environmental projects (renewable energy, clean transportation, sustainable buildings).', example: 'Apple issued a $4.7B green bond to fund renewable energy projects, waste reduction, and recycled materials in its supply chain.' },
-       { term: 'Carbon Pricing', definition: 'A mechanism that puts a cost on carbon emissions, through carbon taxes or cap-and-trade systems, to incentivize emission reduction.', example: 'The EU Emissions Trading System prices carbon at €80-100/ton, making fossil fuels more expensive and renewables more competitive.' },
-       { term: 'Stranded Assets', definition: 'Assets that lose value prematurely due to the energy transition, fossil fuel reserves that cannot be burned under climate targets.', example: 'If carbon budgets are enforced, an estimated $10-20 trillion in fossil fuel reserves may become stranded, worthless.' }],
+    teachingSlide('The three pillars of ESG','Three Letters: E, S and G',
+      [
+        'ESG is three questions. Does it pollute? Does it treat people well? Is anyone watching the boss? Get one wrong, and it can cost billions.',
+        'Some places charge for pollution: Carbon pricing. That can make coal mines stranded assets, too costly to use. A green bond is a loan for cleaner projects.',
+      ],
+      [{ term: 'ESG', definition: 'Environmental, social and governance: the planet, the people, and who’s in charge.', example: 'Would you be proud to see how this company works on the news?' },
+       { term: 'Green Bond', definition: 'A loan where the money has to go to something good for the planet.', example: 'A city borrows money to build a solar farm.' },
+       { term: 'Carbon Pricing', definition: 'Making companies pay for the pollution they put in the air.', example: 'It costs $80 for every ton. Make 10 tons, and you pay $800.' },
+       { term: 'Stranded Assets', definition: 'Things that lose their value because the world moved on.', example: 'A coal plant that nobody wants to run anymore.' }],
       'Three interconnected circles: Environmental (planet), Social (people), Governance (process), with financial performance at the intersection', undefined, CF19_DIAGRAM),
-    microCheck('BP\'s Deepwater Horizon spill cost $65 billion. If BP\'s market cap was $180 billion before the spill, what percentage of company value was destroyed?',
+    microCheck('BP was worth $180 billion before the spill. The spill cost $65 billion. About how much of the company is that?',
       ['10%','36%','65%','50%'], 1,
-      'Correct! $65B ÷ $180B = 36% of company value destroyed by a single environmental failure. And this understates the total impact, BP\'s stock underperformed for a decade afterward. Environmental risk is financial risk.',
-      '$65B cost ÷ $180B pre-spill market cap = 36% value destruction. BP\'s stock dropped even more than this initially, reflecting uncertainty about total costs.'),
+      '$65 billion out of $180 billion is about 36%. That’s more than a third, from one well.',
+      '$65 billion out of $180 billion is about 36%. That’s more than a third, from one well.'),
     interactiveGraph('Green finance growth','How ESG is Reshaping Capital Markets','comparison',
       'Adjust the ESG score and capital cost to see how sustainability performance affects a company\'s cost of capital and access to funding.',
       ['The "greenium", the lower yield (cheaper borrowing cost) on green bonds compared to conventional bonds from the same issuer, has averaged 2-10 basis points. It\'s small but growing as demand from ESG-mandated investors exceeds supply. More importantly, companies with poor ESG scores face a "brown penalty", higher costs and reduced access to capital as investors exclude them.',
@@ -2959,31 +2918,32 @@ const lessons: PathwayLesson[] = [
        'The EU carbon price reached €100/ton in 2023, a 10x increase from €10/ton in 2018.'],
       [{ label: 'ESG Score (1-100)', min: 10, max: 100, default: 65, unit: '' },
        { label: 'Carbon Price ($/ton)', min: 10, max: 200, default: 80, unit: '$' }]),
-    teachingSlide('ESG integration in valuation','How Sustainability Affects the Numbers',
-      ['ESG changes a DCF, a discounted cash flow valuation, four ways: revenue, costs from carbon taxes and fines, WACC, the cost of capital, where leaders borrow cheaply, a greenium, laggards pay a brown penalty, and terminal value.',
-      'What counts varies by industry: carbon for energy firms, water for semiconductors. SASB, the Sustainability Accounting Standards Board, maps material factors for 77 industries. Rigorous ESG catches risks like Deepwater Horizon and VW\'s emissions fraud, marketing labels do not.'],
-      [{ term: 'Materiality', definition: 'The concept that specific ESG factors vary in financial relevance by industry, only material factors should affect valuation.', example: 'Carbon emissions are highly material for utilities (regulated, carbon-taxed) but low materiality for a software company with minimal emissions.' },
-       { term: 'Greenwashing', definition: 'Making misleading claims about a company\'s or product\'s environmental credentials to attract ESG-conscious investors or customers.', example: 'A fossil fuel company claiming to be "net zero by 2050" without a credible transition plan, stated ambitions without concrete actions.' }],
+    teachingSlide('ESG integration in valuation','Does It Change the Numbers?',
+      [
+        'Only some of this matters for each company. Water matters a lot to a chip maker, and not much to a bank. That’s materiality.',
+        'And watch for greenwashing: a leaf on the label, and nothing behind it. Ask what changes: sales, costs or risk.',
+      ],
+      [{ term: 'Materiality', definition: 'Whether something is big enough to really change what a company is worth.', example: 'A dry river can stop a chip factory. A bank barely notices.' },
+       { term: 'Greenwashing', definition: 'Pretending to be good for the planet, just to look good.', example: 'Volkswagen sold “clean diesel” cars that cheated on pollution tests.' }],
       'Valuation impact flowchart: ESG Factors → Revenue, Costs, WACC, Terminal Value → Adjusted DCF → ESG-Integrated Fair Value', undefined, CF19_DIAGRAM2,
       {
-        hint: 'Press any box in this chain to see where sustainability actually touches the price. One of the four inputs swallows most of the value, and it is not the obvious one.',
-        recap: 'ESG only counts as finance when it lands on one of those four inputs: revenue, costs, WACC or terminal value. Lesson 5 gave you the DCF and lesson 12 gave you WACC, and this lesson replaces neither. It changes what you feed them. That is the whole gap between BP losing 36 percent of its value in one afternoon and a company that priced the risk before the well blew.',
+        recap: 'If it doesn’t change sales, costs or risk, it’s just a nice ad. If it does, it’s finance.',
       }),
-    fb('A bond where proceeds are specifically allocated to environmental projects is called a ___ bond.',['social','sustainability','green','impact'],2),
-    q('Volkswagen\'s emissions fraud cost $33 billion. This is an example of which ESG risk category?',
-      ['Environmental only, since the scandal was entirely about the level of emissions from the cars','Social only, since the harm was limited to deceiving the public about vehicle performance','Governance only, the fraud was a failure of internal controls, board oversight, and corporate culture','All three: Environmental (emissions), Social (public health deception), and Governance (management fraud and board failure)'],
-      3,'VW\'s scandal hit all three pillars: Environmental (excess emissions), Social (deceiving regulators and consumers about public health impacts), and Governance (management-directed fraud with inadequate board oversight). ESG risks compound.'),
-    ds('Order the ESG investment approaches from least to most integrated:',[
-      'Negative screening, exclude sin stocks (tobacco, weapons)',
-      'ESG integration, incorporate material ESG factors into financial analysis',
-      'Best-in-class, invest in ESG leaders within each sector',
-      'Impact investing, target measurable social/environmental outcomes alongside returns',
-      'Thematic investing, focus on sustainability themes (clean energy, water)'
+    fb('A loan where the money must go to projects that help the planet is a ___ bond.',['social','sustainability','green','impact'],2),
+    q('Volkswagen cheated on pollution tests, and it cost $33 billion. Which letter did it get wrong?',
+      ['Only E, it was about pollution','Only S, it was about trust','Only G, it was about bosses','All three at once'],
+      3,'The cars polluted. The buyers got fooled. And nobody stopped the people in charge.'),
+    ds('How did one mistake cost BP so much? Put it in order.',[
+      'It cuts corners on safety',
+      'The well blows up',
+      'The stock falls within days',
+      'Cleanup bills and fines pile up',
+      'It sells off parts of itself to pay them'
     ]),
-    sc('Your company\'s board is debating whether to issue a green bond or a conventional bond. The green bond would cost $2M more in verification and reporting but offers a 7 basis point lower yield on $1 billion. What do you recommend?',
-      [{ label: 'Issue the conventional bond, the 7bp savings don\'t justify $2M in extra costs', outcome: 'Let\'s check the math: 7bp on $1B = $700K/year savings. On a 10-year bond, that\'s $7M in total savings vs. $2M in costs. Net benefit: $5M. Plus, the green bond signals ESG commitment to the growing pool of ESG-mandated investors, improving future capital access.', correct: false },
-       { label: 'Issue the green bond, the $7M in interest savings over 10 years exceeds the $2M cost, and it positions the company favorably with ESG investors for future financing', outcome: 'Excellent financial and strategic thinking. The greenium delivers clear NPV-positive savings ($5M net over 10 years). The strategic benefit, demonstrated ESG commitment to a rapidly growing investor base, is potentially worth even more in future financing cost reductions.', correct: true },
-       { label: 'Issue both, conventional for general purposes, green for specific projects', outcome: 'Not unreasonable for large issuers, but if the company has qualifying green projects, the green bond dominates the conventional bond financially (lower cost) and strategically (ESG signaling).', correct: false }]),
+    sc('Your company needs $1 billion for 10 years. A green bond costs $2 million more in paperwork, but saves $700,000 a year in interest.',
+      [{ label: 'Skip it, $2 million is too much', outcome: 'It saves $7 million over 10 years. That beats $2 million.', correct: false },
+       { label: 'Take the green bond', outcome: 'Right. You save $7 million and spend $2 million. Just make sure the project really is green.', correct: true },
+       { label: 'Do one of each', outcome: 'That can work. But if your project counts as green, why give up the savings?', correct: false }]),
     tf([{ s: 'ESG stands for Environmental, Social, and Governance', a: true },
         { s: 'Green bonds always have higher yields than conventional bonds', a: false },
         { s: 'Climate risk is only relevant for energy companies', a: false },
@@ -2996,12 +2956,12 @@ const lessons: PathwayLesson[] = [
       ['Transition Risk','Risk from policy changes, carbon pricing, and technology shifts'],
       ['Greenwashing','Misleading claims about environmental credentials']
     ]),
-    summaryCards('ESG & Sustainable Finance',[
+    summaryCards('The Spill That Cost $65 Billion',[
       { takeaway: 'ESG risk is financial risk, the numbers prove it', detail: 'BP ($65B), VW ($33B), PG&E ($30B in bankruptcy), ESG failures have destroyed more value than most companies ever create. Ignoring ESG is not a neutral financial decision.' },
       { takeaway: 'Green finance has moved from niche to mainstream', detail: 'Green bonds ($575B+), sustainability-linked loans ($350B+), and ESG-mandated assets ($35T+) have created a parallel financing system that rewards ESG leaders and penalizes laggards.' },
       { takeaway: 'ESG integration improves valuation accuracy when done rigorously', detail: 'Material ESG factors affect revenue, costs, WACC, and terminal value. Industry-specific materiality (SASB framework) ensures analysis focuses on financially relevant factors, not greenwashing.' }
     ]),
-    whatsNext('ESG & Sustainable Finance','Financial Regulation & Compliance','You\'ll learn how regulations like Dodd-Frank, Basel III, and SOX shape every aspect of corporate finance, and why understanding the regulatory landscape is essential for any finance professional.',35)
+    whatsNext('The Spill That Cost $65 Billion','Financial Regulation & Compliance','You\'ll learn how regulations like Dodd-Frank, Basel III, and SOX shape every aspect of corporate finance, and why understanding the regulatory landscape is essential for any finance professional.',35)
   ],[
     cq('Why did BlackRock\'s CEO say "climate risk is investment risk"?',['It was purely marketing, a statement designed to attract more ESG-minded clients to the firm','Because physical climate risks (extreme weather, sea level rise) and transition risks (carbon pricing, policy changes) directly affect the financial performance and valuation of portfolio companies','The government legally required him to make the statement as a condition of operating the firm','Climate change is not a real financial risk, and the comment had no basis in portfolio analysis'],1,'Climate risk affects asset values through two channels: physical risk (direct damage) and transition risk (policy/technology changes). Companies that don\'t plan for these risks face potential value destruction, making it a fiduciary obligation to assess them.'),
     cq('What is a "greenium" in bond markets?',['A premium charged for green bonds','The lower yield (cheaper borrowing cost) on green bonds compared to conventional bonds from the same issuer, reflecting excess demand from ESG-mandated investors','A government subsidy for green companies','A tax on polluting companies'],1,'ESG-mandated investors (pension funds, sovereign wealth funds) must buy green bonds, creating demand that exceeds supply. This excess demand pushes yields down, the greenium, making green financing cheaper.'),
@@ -3013,25 +2973,27 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 20, Financial Regulation & Compliance
   // ═══════════════════════════════════════════════════════════════
-  L(20,'Financial Regulation & Compliance',40,[
-    hookOpener('Financial Regulation & Compliance','After the 2008 financial crisis destroyed $10 trillion in wealth and cost 8.7 million jobs, Congress passed the Dodd-Frank Act, 2,300 pages of regulation that fundamentally restructured financial oversight. Banks that were "too big to fail" now face stress tests, higher capital requirements, and restrictions on proprietary trading. Every major financial regulation was written in blood, born from a crisis that cost people their jobs, homes, and savings.','By the end of this lesson, you\'ll understand the regulatory framework governing corporate finance, key regulations like SOX, Dodd-Frank, and Basel III, and why compliance is a strategic function, not just a cost center.','Timeline of major financial regulations: Glass-Steagall (1933) → SOX (2002) → Dodd-Frank (2010) → Basel III (2017)',CF20_HOOK),
+  L(20,'Every Rule Has a Scary Story',40,[
+    hookOpener('Every Rule Has a Scary Story','In 2008, banks bet so badly that 8.7 million Americans lost their jobs. Now the government makes banks pass a pretend disaster every year.','Learn why money rules exist, and what happens when a company skips them.','Timeline of major financial regulations: Glass-Steagall (1933) → SOX (2002) → Dodd-Frank (2010) → Basel III (2017)',CF20_HOOK),
     stakesCard(
       { label: 'Regulation ignored or circumvented', detail: 'Wirecard, the German payment company, fabricated €1.9 billion in cash that didn\'t exist. Auditors (EY) failed to verify basic bank statements for three years. When the fraud was exposed in 2020, the €24 billion company collapsed in days. The failure was in both the company\'s compliance and the regulatory framework\'s enforcement.' },
       { label: 'Regulation as competitive advantage', detail: 'JPMorgan Chase invested $12 billion/year in compliance and technology, building systems that exceeded regulatory requirements. During the 2023 banking crisis, JPMorgan\'s regulatory capital cushion ($50B+ above requirements) allowed it to absorb First Republic Bank, turning compliance investment into a $200B asset acquisition opportunity.' },
       { withoutVisual: CF20_STAKES_WITHOUT, withVisual: CF20_STAKES_WITH }
     ),
-    teachingSlide('The regulatory framework','Key Regulations Every Finance Professional Must Know',
-      ['Sarbanes-Oxley (SOX, 2002) followed Enron and WorldCom: bosses certify financials, Section 404 tests controls, costing $2-5M/year. Fraud fell 40%. Dodd-Frank (2010) answered 2008 with the CFPB consumer watchdog, stress tests, the Volcker Rule, and buffers that eased 2023 bank stress.',
-      'Basel III (2017) makes banks hold more capital, the cushion that absorbs losses: Common Equity Tier 1 of 4.5%, up from 2% under Basel II. Banks met the 2020 COVID crisis with 2-3x their 2008 capital.'],
-      [{ term: 'SOX Section 404', definition: 'Requires companies to document, test, and report on the effectiveness of internal controls over financial reporting. The most costly and impactful provision of SOX.', example: 'A company must test every control in its financial reporting process, from invoice approval to journal entry review, and have its auditor opine on effectiveness.' },
-       { term: 'Volcker Rule', definition: 'A Dodd-Frank provision prohibiting banks from proprietary trading (trading for their own profit) and limiting investments in hedge funds and private equity.', example: 'Goldman Sachs shut down its proprietary trading desk after Volcker Rule implementation, pivoting those traders to client-facing roles.' },
-       { term: 'Stress Test', definition: 'Annual regulatory exercise where the Fed evaluates whether large banks can withstand severe economic scenarios (deep recession, market crash) and still maintain adequate capital.', example: 'The Fed\'s 2024 stress test modeled a 40% stock market crash, 10% unemployment, and 36% home price decline, banks had to prove survival with capital above minimums.' },
-       { term: 'Basel III', definition: 'International banking regulation framework requiring higher capital ratios, better liquidity management, and leverage limits for banks.', example: 'Basel III\'s Liquidity Coverage Ratio requires banks to hold enough liquid assets to cover 30 days of cash outflows in a stress scenario.' }],
+    teachingSlide('The regulatory framework','Sign Your Name on It',
+      [
+        'After Enron lied, bosses had to sign for their numbers. SOX section 404 makes companies test that those numbers can be trusted.',
+        'After 2008 came more. The volcker rule stops banks from gambling for themselves. A stress test is a pretend disaster. Basel III makes banks keep a bigger cushion.',
+      ],
+      [{ term: 'SOX Section 404', definition: 'A rule that makes companies check the systems behind their numbers.', example: 'One person writes the checks, and someone else has to approve them.' },
+       { term: 'Volcker Rule', definition: 'Banks can’t make risky bets just to earn money for themselves.', example: 'Your bank can hold your savings. It can’t take that safety and go to the casino.' },
+       { term: 'Stress Test', definition: 'A pretend disaster that shows if a bank would survive a real one.', example: 'Like a fire drill, but for a crash.' },
+       { term: 'Basel III', definition: 'Rules many countries share about how much of its own money a bank must keep.', example: 'Keep a spare tire in the car, even if you never get a flat.' }],
       'Regulatory pyramid: Basel III (foundation/capital) → Dodd-Frank (systemic risk/consumer protection) → SOX (financial reporting/internal controls) → SEC/PCAOB (enforcement)', undefined, CF20_DIAGRAM),
-    microCheck('SOX requires CEO/CFO personal certification of financial statements. If fraud is later discovered, what is the consequence?',
-      ['A small fine','Criminal prosecution, CEOs face up to 20 years in prison and $5 million in personal fines for knowingly certifying false financials','Nothing, certification is symbolic','The company pays a fine, not the CEO'],1,
-      'Correct! SOX Section 906 makes personal certification a criminal act if knowingly false. This is why Enron-style CEO denials of knowledge no longer work as a defense, you signed it, you\'re responsible.',
-      'SOX Section 302 (civil) and Section 906 (criminal) hold executives personally liable. Up to 20 years imprisonment and $5M fine for knowing certification of false financials.'),
+    microCheck('A boss signs the company’s numbers, knowing they’re fake. What can happen?',
+      ['A small fine for the company','Up to 20 years in prison','Nothing, signing is just for show','They have to sign again'],1,
+      'It can also cost them $5 million of their own money. That’s why the signature matters.',
+      'It can also cost them $5 million of their own money. That’s why the signature matters.'),
     interactiveGraph('Compliance cost vs. benefit','The Economics of Financial Regulation','comparison',
       'Adjust the compliance investment level and regulatory environment to see how costs compare to the potential losses from non-compliance.',
       ['The cost of compliance is significant but quantifiable: SOX compliance costs $2-5M/year for public companies. Dodd-Frank compliance costs large banks $1-2B/year collectively. But the cost of non-compliance is catastrophic and unpredictable: fines, criminal prosecution, reputational destruction, and potential bankruptcy.',
@@ -3044,48 +3006,49 @@ const lessons: PathwayLesson[] = [
        'Wirecard\'s regulatory failure cost €24B in market value and destroyed Germany\'s reputation as a well-regulated market.'],
       [{ label: 'Annual Compliance Budget ($M)', min: 1, max: 20, default: 5, unit: '$M' },
        { label: 'Regulatory Scrutiny Level', min: 1, max: 10, default: 6, unit: '' }]),
-    teachingSlide('Compliance in practice','Building a Culture of Regulatory Excellence',
-      ['Three lines of defense: (1) business units own their risks daily, (2) compliance and risk teams set policy and monitor, (3) internal audit independently checks lines 1 and 2. No single point of failure.',
-      'AML (anti-money laundering) and KYC (know your customer) rules make banks verify identities and watch transactions. Penalties bite: HSBC paid $1.9B. Danske Bank faced $2B+ for €200B in suspicious Russian flows. Regulators now use AI too.'],
-      [{ term: 'Three Lines of Defense', definition: 'A governance model where business units (1st), compliance functions (2nd), and internal audit (3rd) each play distinct roles in managing risk and ensuring regulatory compliance.', example: 'A trader (1st line) follows trading limits. Compliance (2nd line) monitors for breaches. Internal audit (3rd line) tests whether monitoring is effective.' },
-       { term: 'AML/KYC', definition: 'Anti-Money Laundering and Know Your Customer, regulations requiring financial institutions to verify identities and monitor for illicit financial activity.', example: 'Opening a bank account requires government ID verification, source-of-funds documentation, and ongoing transaction monitoring, all KYC/AML requirements.' }],
+    teachingSlide('Compliance in practice','Three Sets of Eyes',
+      [
+        'Good companies use three lines of defense: workers are careful, a rules team watches, and a third team checks everyone.',
+        'Banks must also know who you are and watch for dirty money. That’s AML/KYC. HSBC skipped too much of it and paid $1.9 billion.',
+      ],
+      [{ term: 'Three Lines of Defense', definition: 'Three groups that check, so one mistake can’t slip past everybody.', example: 'You check your homework, a friend checks it, and then the teacher does.' },
+       { term: 'AML/KYC', definition: 'Rules for banks: know your customer, and stop dirty money.', example: 'It’s why a bank asks for your ID before it opens an account.' }],
       'Three Lines of Defense: 1st Line (Business, owns risk) → 2nd Line (Compliance, monitors) → 3rd Line (Internal Audit, verifies) → Board/Regulators (oversee all)', undefined, CF20_DIAGRAM2,
       {
-        hint: 'Press each of the three boxes. All three of these failed at Wirecard, and the one sitting at the top is the reason the other two never had a chance.',
-        recap: 'Rules only work in layers, and the top layer decides whether the other two matter. Lesson 10 called governance the people watching the company from inside. Regulation is that same job done from outside, and it only ever gets written after the inside version fails: Enron bought you SOX, 2008 bought you Dodd-Frank. Every date on that timeline is a crisis somebody already paid for.',
+        recap: 'Every one of these rules was written after something went wrong. Skipping them is how it goes wrong again.',
       }),
-    fb('The Dodd-Frank provision prohibiting banks from proprietary trading is called the ___ Rule.',['Volcker','Glass','Sherman','Clayton'],0),
-    q('HSBC paid $1.9B in fines for AML failures. Danske Bank faced $2B+ for €200B in suspicious flows. What do these cases demonstrate?',
-      ['AML regulations are too strict','The cost of compliance failure far exceeds the cost of compliance, and criminal penalties can threaten institutional survival','Banks should avoid international operations','Regulators are unfair to banks'],
-      1,'$1.9B and $2B+ in fines vs. perhaps $50-100M/year in robust AML systems. The math is clear: invest in compliance or face existential penalties. Both cases also led to criminal charges against individual executives.'),
+    fb('The rule that stops banks from gambling for themselves is the ___ Rule.',['Volcker','Glass','Sherman','Clayton'],0),
+    q('HSBC paid $1.9 billion because it didn’t watch for dirty money. What’s the lesson?',
+      ['The rules are too strict','Skipping the rules costs far more','Banks should only work in one country','Fines are just bad luck'],
+      1,'A good team of checkers isn’t cheap. But it costs a lot less than a $1.9 billion fine.'),
     tr('Financial Regulation Essentials',[
       ['What triggered SOX?','Enron and WorldCom accounting frauds. SOX requires CEO/CFO certification, independent audits, and internal controls testing.', { stat: 'Signed 7 months after Enron', sprite: 'stopwatch' }],
       ['What triggered Dodd-Frank?','The 2008 financial crisis. Dodd-Frank imposed stress tests, restricted proprietary trading (Volcker Rule), and created consumer protections.', { stat: '2,300 pages', sprite: 'bank-run' }],
       ['What is Basel III?','International banking capital requirements: minimum 4.5% CET1 ratio, liquidity coverage ratio, and leverage limits. Banks now hold 2-3x the capital they had in 2008.', { stat: 'Up from 2% under Basel II', sprite: 'piggy-bank' }],
       ['What are the three lines of defense?','Business units own risk (1st), compliance monitors and advises (2nd), internal audit independently verifies (3rd).', { stat: '3 lines, 1 fully independent', sprite: 'check-badge' }]
     ]),
-    sc('Your company is preparing for its first SOX audit. The CFO wants to minimize compliance costs by testing only "the most important" controls. The auditor insists on testing all material controls. What do you advise?',
-      [{ label: 'Side with the CFO, testing fewer controls saves money', outcome: 'Dangerous shortcut. SOX Section 404 requires testing ALL material controls. If the auditor issues an adverse opinion on internal controls, the stock price typically drops 5-10% and institutional investors flee. The $500K saved on testing is dwarfed by potential losses.', correct: false },
-       { label: 'Side with the auditor, test all material controls. The cost of a failed SOX audit (adverse opinion, stock decline, investor flight) far exceeds the cost of thorough testing', outcome: 'Correct and prudent. A SOX failure has cascading consequences: adverse audit opinion → stock decline → institutional selling → higher cost of capital → potential SEC investigation. The $2-5M investment in proper compliance is insurance against much larger losses.', correct: true },
-       { label: 'Delay the SOX audit by a quarter to reduce costs through a phased approach', outcome: 'SOX deadlines are regulatory requirements, not suggestions. Missing the deadline triggers SEC enforcement action and signals governance failure to investors. Compliance must be on time and thorough.', correct: false }]),
+    sc('It’s your company’s first SOX check. Your boss wants to test only a few things, to save money. The checker wants to test everything that matters.',
+      [{ label: 'Side with the boss and save money', outcome: 'If you fail, investors run. That costs far more than you saved.', correct: false },
+       { label: 'Test everything that matters', outcome: 'It costs more today. But you find the problems before someone else does.', correct: true },
+       { label: 'Push it back a few months', outcome: 'The deadline is the law. Missing it scares investors too.', correct: false }]),
     tf([{ s: 'SOX was enacted in response to the 2008 financial crisis', a: false },
         { s: 'The Volcker Rule restricts banks from proprietary trading', a: true },
         { s: 'Basel III requires banks to hold less capital than Basel II', a: false },
         { s: 'CEO/CFO can face criminal prosecution for certifying false financial statements under SOX', a: true },
         { s: 'The three lines of defense model uses business, compliance, and internal audit', a: true }]),
-    m('Match the Regulation to Its Trigger',[
-      ['Glass-Steagall (1933)','The Great Depression and bank failures'],
-      ['Sarbanes-Oxley (2002)','Enron and WorldCom accounting frauds'],
-      ['Dodd-Frank (2010)','The 2008 financial crisis'],
-      ['Basel III (2017)','Global banking system fragility'],
-      ['CSRD (2024)','ESG disclosure and climate risk requirements']
+    m('Match the Rule to When It Kicks In',[
+      ['Glass-Steagall (1933)','Banks failing in the Great Depression'],
+      ['Sarbanes-Oxley (2002)','Enron and WorldCom lying'],
+      ['Dodd-Frank (2010)','The 2008 crash'],
+      ['Basel III (2017)','Banks with thin cushions'],
+      ['CSRD (2024)','Companies hiding climate risks']
     ]),
-    summaryCards('Financial Regulation & Compliance',[
+    summaryCards('Every Rule Has a Scary Story',[
       { takeaway: 'Every major regulation was written in the aftermath of a crisis', detail: 'Glass-Steagall (Depression), SOX (Enron), Dodd-Frank (2008 crisis), Basel III (bank failures). Regulation is reactive, the cost of the crisis always exceeds the cost of the regulation that follows.' },
       { takeaway: 'Compliance is an investment, not just a cost', detail: 'JPMorgan\'s $12B/year tech and compliance spend enabled it to absorb First Republic during the 2023 crisis. Strong compliance creates competitive advantage through operational resilience and regulatory trust.' },
       { takeaway: 'Personal liability changed corporate behavior', detail: 'SOX\'s CEO/CFO criminal certification provisions fundamentally changed the incentive structure. When executives face prison for fraud, the quality of financial reporting improves dramatically.' }
     ]),
-    whatsNext('Financial Regulation & Compliance','Startup Finance & Venture Funding','You\'ll learn how startups raise capital from angels to Series A to IPO, the venture capital ecosystem, term sheets, valuation methods, and why 90% of startups fail but the winners generate extraordinary returns.',35)
+    whatsNext('Every Rule Has a Scary Story','Startup Finance & Venture Funding','You\'ll learn how startups raise capital from angels to Series A to IPO, the venture capital ecosystem, term sheets, valuation methods, and why 90% of startups fail but the winners generate extraordinary returns.',35)
   ],[
     cq('What triggered the Sarbanes-Oxley Act?',['The 2008 financial crisis','The Enron and WorldCom accounting scandals, SOX mandated CEO/CFO certification, independent audit committees, and internal controls testing to prevent future financial fraud','The dot-com bubble','The 1987 stock market crash'],1,'Enron ($63B) and WorldCom ($11B) were the largest accounting frauds in history at the time. SOX was the direct legislative response, making executives personally criminally liable for false financial statements.'),
     cq('Under the Volcker Rule, what are banks prohibited from doing?',['Making loans to consumers','Proprietary trading, trading securities for the bank\'s own profit rather than on behalf of clients','Paying dividends during recessions','Hiring new employees'],1,'The Volcker Rule separates client-facing market-making (allowed) from speculative proprietary trading (prohibited). This prevents banks from gambling with depositor money while receiving government backstop protection.'),
@@ -3097,24 +3060,26 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 21, Startup Finance & Venture Funding
   // ═══════════════════════════════════════════════════════════════
-  L(21,'Startup Finance & Venture Funding',45,[
-    hookOpener('Startup Finance & Venture Funding','In 2004, Peter Thiel wrote a $500,000 check for 10.2% of a startup called Facebook. When Facebook IPO\'d in 2012, that stake was worth over $1 billion, a 2,000x return. But for every Facebook, there are a thousand startups that returned zero. Venture capital is the highest-risk, highest-reward corner of corporate finance, where $500K can become $1B or vanish entirely.','By the end of this lesson, you\'ll understand how startups raise capital through each stage, how VCs evaluate investments, term sheet mechanics, and why the venture model only works because a few massive winners pay for hundreds of losers.','Funding lifecycle: Pre-seed → Seed → Series A → Series B → Growth → IPO/Exit, with typical valuations at each stage',CF21_HOOK),
+  L(21,'One Winner Pays for Everyone',45,[
+    hookOpener('One Winner Pays for Everyone','In 2004, Peter Thiel put $500,000 into tiny Facebook. It grew to over $1 billion. So why do most startup bets lose?','Learn how startups raise money, and why one hit pays for all the misses.','Funding lifecycle: Pre-seed → Seed → Series A → Series B → Growth → IPO/Exit, with typical valuations at each stage',CF21_HOOK),
     stakesCard(
       { label: 'Venture investing gone wrong', detail: 'SoftBank\'s Vision Fund invested $100 billion across hundreds of startups at peak valuations in 2019-2021, including $18.5B in WeWork (wrote down to near zero), $8B in Uber (sold at a loss), and $3B in Wirecard (total loss). The fund posted $27B in cumulative losses by 2023. Overpaying, even for great ideas, destroys returns.' },
       { label: 'Venture investing done right', detail: 'Sequoia Capital\'s early investments in Apple ($150K → billions), Google ($12.5M → $5B+), and WhatsApp ($60M → $3B return from Facebook acquisition) demonstrate the venture model: invest early, price disciplined, win big on the hits. Sequoia has returned 100x+ to its LPs over its lifetime.' },
       { withoutVisual: CF21_STAKES_WITHOUT, withVisual: CF21_STAKES_WITH }
     ),
-    teachingSlide('The venture lifecycle','From Idea to IPO',
-      ['Pre-seed and seed: $50K-$3M at $1-15M valuation builds a minimum viable product, a basic working version. Y Combinator pays $500K for ~7%. Series A-C: $5M-$200M at $15M-$2B+, selling 15-25% each round.',
-      'Returns follow a power law: 50% of investments return zero, 30% return 1-3x, and the top 5-10% make 90%+ of profits. One Airbnb, Dropbox, Stripe, Facebook or Google can return a fund 3-5x.'],
-      [{ term: 'Dilution', definition: 'The reduction in ownership percentage that existing shareholders experience when new shares are issued to new investors.', example: 'A founder who owns 100% raises a Series A selling 20% to VCs. The founder now owns 80%. After Series B (another 20%), they own 64% (80% × 0.80).' },
-       { term: 'Valuation (Pre-Money/Post-Money)', definition: 'Pre-money valuation is the company\'s worth before new investment. Post-money = Pre-money + New investment.', example: '$10M pre-money + $5M investment = $15M post-money. The investor owns $5M/$15M = 33.3% of the company.' },
-       { term: 'Power Law', definition: 'The statistical distribution where a small number of extreme winners generate the vast majority of returns. Fundamental to venture capital.', example: 'In Sequoia\'s portfolio, investments in Apple, Google, and WhatsApp generated more returns than hundreds of other investments combined.' }],
+    teachingSlide('The venture lifecycle','Selling Slices to Grow',
+      [
+        'Startups sell slices of themselves for cash. Your slice shrinks each time. That’s dilution. The hope is that the pie grows faster.',
+        'The valuation (Pre-Money/Post-Money) is the price, before and after the new cash. Most startups fail, and a few win huge. That’s the power law.',
+      ],
+      [{ term: 'Dilution', definition: 'Your slice gets smaller when the company sells new shares.', example: 'You own all of it. You sell 20%, and now you own 80%.' },
+       { term: 'Valuation (Pre-Money/Post-Money)', definition: 'What the company is worth just before the new cash comes in, and just after.', example: 'It’s worth $4 million. Someone adds $1 million. Now it’s worth $5 million, and they own 20%.' },
+       { term: 'Power Law', definition: 'A few giant winners bring in almost all the money.', example: 'Like YouTube, where a few videos get almost all the views.' }],
       'Funding funnel: 1,000 startups → 100 get seed funding → 20 get Series A → 5 reach Series C → 1-2 achieve IPO/major exit', undefined, CF21_DIAGRAM),
-    microCheck('A founder owns 100% of a startup. They raise a Seed round selling 15%, then Series A selling 20%, then Series B selling 20%. What percentage does the founder own after all three rounds?',
+    microCheck('You own 100% of your startup. You sell 15%, then 20%, then 20% again. How much is still yours?',
       ['45%','54.4%','65%','50%'], 1,
-      'Correct! After Seed: 100% × 0.85 = 85%. After Series A: 85% × 0.80 = 68%. After Series B: 68% × 0.80 = 54.4%. Each round multiplicatively dilutes previous shareholders. Founders must balance raising capital with preserving enough ownership to stay motivated.',
-      'Dilution is multiplicative: 100% × (1-0.15) × (1-0.20) × (1-0.20) = 100% × 0.85 × 0.80 × 0.80 = 54.4%.'),
+      'Each sale shrinks what’s left. 100% becomes 85%, then 68%, then 54.4%.',
+      'Each sale shrinks what’s left. 100% becomes 85%, then 68%, then 54.4%.'),
     interactiveGraph('Venture returns','The Power Law in Action','comparison',
       'Adjust the portfolio size and hit rate to see how the power law drives venture fund returns.',
       ['A typical VC fund invests in 20-30 companies over 3-4 years. The expected return distribution: ~50% return 0-1x (losses), ~30% return 1-5x (modest wins), ~15% return 5-20x (good wins), and ~5% return 20x+ (home runs). A single 50x return in a 20-company portfolio delivers 2.5x on the entire fund, even if everything else goes to zero.',
@@ -3127,32 +3092,33 @@ const lessons: PathwayLesson[] = [
        'Y Combinator has funded 4,000+ startups with combined valuation exceeding $600B.'],
       [{ label: 'Portfolio Companies', min: 10, max: 50, default: 25, unit: '' },
        { label: 'Home Run Multiple (x)', min: 20, max: 200, default: 50, unit: 'x' }]),
-    teachingSlide('Term sheets & negotiation','The Economics Behind Startup Deals',
-      ['A high valuation is worthless with harsh terms: 2x participating liquidation preference, full ratchet anti-dilution, board control. Y Combinator\'s SAFEs, simple agreements for future equity, and convertible notes defer pricing to Series A, using a 20% discount and valuation cap.',
-      'A down round means raising at a lower valuation. In 2022-2023, the zero interest rate phenomenon hangover hit: startups priced at 50-100x revenue in 2021 raised at 10-20x. Instacart fell from $39B to $13B, Stripe from $95B to $50B.'],
-      [{ term: 'SAFE', definition: 'Simple Agreement for Future Equity, a seed-stage investment instrument that converts to equity at the next priced round, with a valuation cap and/or discount.', example: 'An investor puts in $500K via SAFE with a $10M cap. At Series A valued at $20M, the SAFE converts at the $10M cap, giving the investor 2x the shares they\'d get at Series A price.' },
-       { term: 'Down Round', definition: 'A funding round at a lower valuation than the previous round, triggering anti-dilution protections and signaling company distress.', example: 'Instacart raised at $39B in 2021, then was valued at $13B in 2023, a 67% down round that massively diluted earlier investors.' }],
+    teachingSlide('Term sheets & negotiation','Read the Small Print',
+      [
+        'Early on, nobody knows a startup’s worth. With a SAFE, you hand over cash now and get shares later.',
+        'If the price falls the next time you raise money, that’s a down round. In 2023, Stripe went from $95 billion to $50 billion.',
+      ],
+      [{ term: 'SAFE', definition: 'Give a startup money now, and get shares at the next sale.', example: 'Like buying a gift card for a store that isn’t open yet.' },
+       { term: 'Down Round', definition: 'Selling shares for less than last time.', example: 'You paid $10 a share last year. Now it’s selling for $6.' }],
       'Term sheet anatomy: Valuation (headline) → Liquidation Preference (who gets paid first) → Anti-Dilution (downside protection) → Board Composition (who controls decisions) → Vesting (founder commitment)', undefined, CF21_DIAGRAM2,
       {
-        hint: 'Press each of the four boxes on this term sheet. Valuation is the box everyone quotes, and it is the box that protects you least.',
-        recap: 'Judge the whole package, never the headline. A 30 million valuation carrying a 2x participating preference pays founders less than a 20 million valuation with clean 1x terms in almost every exit below 100 million. Lesson 15 showed you the distress waterfall, where senior claims swallow the estate before anyone junior is paid: a liquidation preference builds that same waterfall into a company that is doing perfectly well, and it puts the founders at the bottom of it.',
+        recap: 'A high price can hide a bad deal. Ask who gets paid first, and how much.',
       }),
-    fb('In venture capital, the distribution where a few massive winners generate most returns is called the ___ law.',['power','Pareto','normal','exponential'],0),
-    q('A VC invests $10M at a $40M post-money valuation with a 1x participating liquidation preference. The company later sells for $30M. How much does the VC receive?',
-      ['$7.5M (their 25% share)','$10M liquidation preference first, then 25% of remaining $20M = $10M + $5M = $15M','$10M (just their money back)','$30M (everything)'],
-      1,'Participating preference means "double-dipping": (1) Get $10M back first (liquidation preference). (2) Then participate pro-rata in the remaining $20M: 25% × $20M = $5M. Total: $15M on a $30M exit, the VC gets 50% of proceeds despite owning only 25%. This is why term sheet details matter more than valuation.'),
-    ds('Order the startup funding stages:',[
-      'Pre-seed: Founders, friends, and family ($50-500K)',
-      'Seed: Angel investors and accelerators ($500K-$3M)',
-      'Series A: First institutional VC round ($5-15M)',
-      'Series B: Scaling the business ($15-50M)',
-      'Series C+: Market dominance and pre-IPO ($50-200M+)',
-      'IPO or M&A exit'
+    fb('A few giant winners bring in most of the money. That’s called the ___ law.',['power','Pareto','normal','exponential'],0),
+    q('An investor put in $10 million for 25%. The deal says they get their $10 million back first, then 25% of the rest. The company sells for $30 million. What do they get?',
+      ['$7.5 million','$15 million','$10 million','$30 million'],
+      1,'First they take $10 million. Then they get 25% of the last $20 million, which is $5 million. They own a quarter and got half.'),
+    ds('Order the ways a startup raises money.',[
+      'Friends and family chip in',
+      'Seed round from early believers',
+      'Series A, the first big check',
+      'Series B, to grow fast',
+      'Series C, to get huge',
+      'Sell it, or go public'
     ]),
-    sc('You\'re a startup founder with two term sheets. VC A offers $5M at $20M pre-money (20% dilution) with a 1x non-participating liquidation preference. VC B offers $5M at $30M pre-money (14.3% dilution) with a 2x participating liquidation preference and full ratchet anti-dilution. Which is better?',
-      [{ label: 'VC B, higher valuation means less dilution', outcome: 'The higher valuation is a trap. The 2x participating liquidation preference means VC B gets $10M back before founders see anything, THEN participates in remaining proceeds. Full ratchet anti-dilution means any down round massively dilutes founders. In most exit scenarios below $100M, VC B\'s terms give founders LESS than VC A\'s "lower" valuation.', correct: false },
-       { label: 'VC A, the cleaner terms (1x non-participating) make the lower valuation actually better for founders in most exit scenarios', outcome: 'Excellent analysis. With 1x non-participating preference, VC A chooses the greater of: $5M (liquidation preference) or 20% of exit value. At a $50M exit: VC A gets $10M (20%), founders get $40M. Under VC B at $50M: VC B gets $10M (2x pref) + 14.3% × $40M remaining ($5.7M) = $15.7M, founders get $34.3M. Cleaner terms win.', correct: true },
-       { label: 'Neither, negotiate a third option', outcome: 'Not wrong in spirit, but in practice founders don\'t always have unlimited options. Evaluating the terms you have is essential, and VC A is clearly superior despite the lower headline valuation.', correct: false }]),
+    sc('Two investors each offer you $5 million. A says you’re worth $20 million, with simple terms. B says $30 million, but gets double their money back first.',
+      [{ label: 'Take B, $30 million sounds better', outcome: 'If you sell for $20 million, B takes the first $10 million before you see a cent.', correct: false },
+       { label: 'Take A, the terms are simple', outcome: 'Right. You give up a bit more, but you get paid fairly when you sell.', correct: true },
+       { label: 'Ask for a better deal', outcome: 'Always worth a try. But if it’s one of these two, take the simple one.', correct: false }]),
     tf([{ s: 'The power law means most VC returns come from a small number of huge winners', a: true },
         { s: 'A SAFE is a loan that must be repaid with interest', a: false },
         { s: 'Dilution from fundraising is multiplicative, each round dilutes ALL previous shareholders', a: true },
@@ -3165,12 +3131,12 @@ const lessons: PathwayLesson[] = [
       ['Power Law','A few winners generate most fund returns'],
       ['Down Round','Funding at a lower valuation than the previous round']
     ]),
-    summaryCards('Startup Finance & Venture Funding',[
+    summaryCards('One Winner Pays for Everyone',[
       { takeaway: 'The power law governs venture returns, a few winners pay for everything', detail: '50% of VC investments return zero. The top 5% generate 90%+ of returns. A single Facebook or Google can return an entire fund 3-5x. This is why VCs chase massive outcomes, not modest returns.' },
       { takeaway: 'Term sheet details matter more than headline valuation', detail: 'Liquidation preferences, anti-dilution provisions, and participation rights can make a "high" valuation worthless in practice. Founders must evaluate the full economic package, not just the number on the press release.' },
       { takeaway: 'Each funding round multiplicatively dilutes all previous shareholders', detail: 'Three rounds of 20% dilution doesn\'t leave you with 40%, it leaves you with 51.2% (80%^3). Founders must balance raising enough capital to grow with preserving enough equity to stay motivated through the 7-10 year journey to exit.' }
     ]),
-    whatsNext('Startup Finance & Venture Funding','Executive Compensation & Incentives','You\'ll learn how companies design pay packages to align executive behavior with shareholder value, stock options, performance shares, golden parachutes, and why CEO pay has become the most debated topic in corporate governance.',35)
+    whatsNext('One Winner Pays for Everyone','Executive Compensation & Incentives','You\'ll learn how companies design pay packages to align executive behavior with shareholder value, stock options, performance shares, golden parachutes, and why CEO pay has become the most debated topic in corporate governance.',35)
   ],[
     cq('Peter Thiel invested $500K in Facebook for 10.2% and made $1B+. This is an example of:',['Lucky gambling','The venture capital power law, a single extreme winner generating returns that dwarf everything else in the portfolio','Standard stock market investing','Private equity'],1,'Thiel\'s Facebook investment returned 2,000x. This single outcome was worth more than most entire VC funds. The power law means a few extreme winners drive virtually all venture returns.'),
     cq('A founder owns 100% and raises three rounds, each selling 20%. What does the founder own afterward?',['40%','54.4%','51.2%','60%'],2,'Dilution is multiplicative: 100% × 0.80 × 0.80 × 0.80 = 51.2%. Each round dilutes ALL prior shareholders, not just the founder, this is why early investors also push for anti-dilution protection.'),
@@ -3182,25 +3148,27 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 22, Executive Compensation & Incentives
   // ═══════════════════════════════════════════════════════════════
-  L(22,'Executive Compensation & Incentives',45,[
-    hookOpener('Executive Compensation & Incentives','In 2021, Elon Musk earned $0 in salary from Tesla, yet his compensation was worth $56 billion through stock options tied to Tesla reaching specific market cap and revenue milestones. Meanwhile, the average S&P 500 CEO earned $16.7 million, 340 times the median worker\'s pay. Executive compensation is the most visible, controversial, and financially consequential governance issue in corporate finance.','By the end of this lesson, you\'ll understand how executive pay packages are structured, the economics of stock options and performance shares, the principal-agent problem, and how to evaluate whether CEO pay creates or destroys shareholder value.','Pay structure breakdown: Base Salary (10-15%) → Annual Bonus (15-25%) → Stock Options (25-35%) → Performance Shares (25-35%)',CF22_HOOK),
+  L(22,'He Got $0. Then $56 Billion.',45,[
+    hookOpener('He Got $0. Then $56 Billion.','In 2018, Tesla offered Elon Musk a strange deal: $0, unless Tesla became one of the biggest companies on Earth. Would you take it?','Learn how a boss’s pay changes what the boss does.','Pay structure breakdown: Base Salary (10-15%) → Annual Bonus (15-25%) → Stock Options (25-35%) → Performance Shares (25-35%)',CF22_HOOK),
     stakesCard(
       { label: 'Misaligned compensation', detail: 'Lehman Brothers\' CEO Dick Fuld earned $484 million in salary and bonuses from 2000-2007, incentivizing short-term risk-taking. When Lehman collapsed in 2008, shareholders lost everything, but Fuld kept his hundreds of millions. The compensation structure rewarded risk-taking with no downside for executives.' },
       { label: 'Well-aligned compensation', detail: 'Elon Musk\'s Tesla compensation plan paid $0 unless Tesla\'s market cap grew from $50B to $650B+ AND revenue/profit targets were met. Musk earned $56B because Tesla grew from $50B to $1.2T, shareholders got a 24x return alongside the CEO. The incentive alignment was nearly perfect.' },
       { withoutVisual: CF22_STAKES_WITHOUT, withVisual: CF22_STAKES_WITH }
     ),
-    teachingSlide('The pay package','How Executive Compensation Is Structured',
-      ['CEO pay has four parts: base salary ($1-2M, about 10-15% of total pay), annual bonus (0-200% of salary), stock options (the right to buy shares at today\'s price), and performance shares or RSUs vesting over 3-5 years.',
-      'The principal-agent problem: owners, the principals, want long-term value, while managers, the agents, may chase short-term wins. Tying most pay to the share price aims to align them. Independent directors on a board committee set the package, benchmarked against peers.'],
-      [{ term: 'Stock Options', definition: 'The right to purchase company stock at a predetermined "strike" price, typically today\'s market price. Valuable only if the stock price rises above the strike.', example: 'A CEO receives options to buy 1M shares at $100 (today\'s price). If the stock rises to $150, each option is worth $50, total: $50M.' },
-       { term: 'RSUs (Restricted Stock Units)', definition: 'Shares granted to executives that vest over time (typically 3-4 years), sometimes contingent on performance targets.', example: 'A CEO receives 100,000 RSUs vesting over 4 years. At $200/share, the grant is worth $20M if the executive stays and meets performance conditions.' },
-       { term: 'Principal-Agent Problem', definition: 'The conflict of interest between shareholders (principals) who want long-term value and managers (agents) who may pursue personal interests.', example: 'A CEO might resist a beneficial acquisition because it risks their job, even though shareholders would benefit from the deal.' },
-       { term: 'Golden Parachute', definition: 'A large severance package triggered by termination following a change of control (acquisition). Designed to reduce CEO resistance to beneficial takeovers.', example: 'A golden parachute might pay the CEO 3x salary + bonus ($15-50M) if the company is acquired and they are terminated.' }],
+    teachingSlide('The pay package','You Get What You Pay For',
+      [
+        'You hire a manager for your store. They want an easy day. You want a great store. That’s the principal-agent problem.',
+        'So bosses get paid in shares. Stock options let them buy later at today’s price. RSUs (restricted stock units) are earned over years. A golden parachute is a big goodbye check.',
+      ],
+      [{ term: 'Stock Options', definition: 'The right to buy shares later at today’s price.', example: 'You can buy at $80 anytime. If the stock hits $120, you make $40 a share.' },
+       { term: 'RSUs (Restricted Stock Units)', definition: 'Shares you get bit by bit, if you stay.', example: 'You’re promised 400 shares, and you get 100 a year for 4 years.' },
+       { term: 'Principal-Agent Problem', definition: 'The person running it and the person who owns it want different things.', example: 'A babysitter who’s paid by the hour isn’t in a hurry for you to get home.' },
+       { term: 'Golden Parachute', definition: 'A big payout for a boss who loses the job when the company is sold.', example: 'The company gets sold, the boss is out, and still leaves with $20 million.' }],
       'Alignment spectrum: Salary-heavy (low alignment) → Bonus-heavy (short-term alignment) → Equity-heavy (long-term alignment) → Performance-equity-heavy (strongest alignment)', undefined, CF22_DIAGRAM),
-    microCheck('A CEO has options to buy 2M shares at $80 (the strike price). The stock is now $120. What is the value of the options?',
-      ['$240M','$160M','$80M','$40M'], 2,
-      'Correct! Option value = (Market price − Strike price) × Number of options = ($120 − $80) × 2M = $40 per option × 2M = $80M. Options only have value if the stock price exceeds the strike price.',
-      'Each option is worth: $120 (current) − $80 (strike) = $40. Total: $40 × 2M options = $80M. If the stock were below $80, the options would be worthless ("underwater").'),
+    microCheck('A boss can buy 2 million shares at $80 each. Today they cost $120. What is that worth?',
+      ['$240 million','$160 million','$80 million','$40 million'], 2,
+      'They save $40 on every share. Times 2 million, that’s $80 million.',
+      'They save $40 on every share. Times 2 million, that’s $80 million.'),
     interactiveGraph('Pay for performance','Does CEO Compensation Actually Align with Shareholder Returns?','comparison',
       'Adjust the stock performance and CEO pay levels to see how different pay structures affect alignment between executives and shareholders.',
       ['The "Say on Pay" provision in Dodd-Frank gives shareholders a non-binding vote on executive compensation. While advisory only, companies that receive less than 70% support typically make significant changes. In 2024, 97% of S&P 500 companies received majority support, but the 3% that didn\'t faced intense pressure and board-level changes.',
@@ -3213,48 +3181,49 @@ const lessons: PathwayLesson[] = [
        'Elon Musk\'s $56B Tesla pay package was the largest in history, but required Tesla to grow from $50B to $650B+ market cap.'],
       [{ label: 'Stock Price Change (%)', min: -50, max: 100, default: 20, unit: '%' },
        { label: 'CEO Pay ($M)', min: 5, max: 100, default: 20, unit: '$M' }]),
-    teachingSlide('Compensation design','Building Pay Packages That Actually Work',
-      ['Good design: most pay varies with results; shares vest, meaning you only own them after 3-5 years; and executives lose real money when performance is poor. Grants often use relative TSR, total shareholder return versus peers.',
-      'Every metric can be gamed: options reward risky bets, and bonuses tied to EPS, earnings per share, favor buybacks over research. Use several metrics. Broad employee ownership helps too: at Microsoft, thousands of employees became millionaires as equity paid off.'],
-      [{ term: 'Total Shareholder Return (TSR)', definition: 'Stock price appreciation plus dividends, the total return shareholders receive. Often used as a performance metric relative to a peer group.', example: 'A CEO\'s performance shares vest only if the company\'s 3-year TSR is in the top quartile versus its peer group, rewarding relative outperformance.' },
-       { term: 'ESOP', definition: 'Employee Stock Ownership Plan, a retirement plan that invests primarily in company stock, giving all employees an ownership stake.', example: 'Publix Super Markets is 100% employee-owned through its ESOP, with employees collectively owning $40B+ in company stock.' }],
+    teachingSlide('Compensation design','People Chase the Prize',
+      [
+        'Pay for the wrong thing, and you’ll get it. So good deals use total shareholder return (TSR): did the owners do well too?',
+        'Some companies give everyone shares, through an ESOP. Now the whole team cares about the price.',
+      ],
+      [{ term: 'Total Shareholder Return (TSR)', definition: 'What owners really earned: the stock going up, plus dividends.', example: 'A $100 stock goes to $110 and pays you $3. That’s 13%.' },
+       { term: 'ESOP', definition: 'A plan that makes workers part owners of the company.', example: 'At Publix, the people stocking the shelves own part of the store.' }],
       'Compensation matrix: Metric (Revenue, EPS, TSR, ROIC) × Time Horizon (1-year bonus, 3-year vesting, 5-year performance) → Balanced alignment', undefined, CF22_DIAGRAM2,
       {
-        hint: 'Press each of the three principles. They are not three ways of saying the same thing: one sets what the pay depends on, one sets how long you wait for it, and one sets what happens when the number goes the wrong way.',
-        recap: 'The whole lesson is one sentence: whatever you measure is what you get. A bonus tied to EPS is a standing order to buy back stock, which is the exact lever you met in lesson 8, and it costs the CEO nothing to pull. That is why the design that worked paid $0 until $50B became $1.2T, and why the design that failed handed over $484M with no way to take any of it back.',
+        recap: 'Whatever you pay for is what you get. So be careful what you pay for.',
       }),
-    fb('The governance mechanism giving shareholders a non-binding vote on executive pay is called "Say on ___."',['Pay','Compensation','Performance','Stock'],0),
-    q('Dick Fuld earned $484M from Lehman while shareholders lost everything. Elon Musk earned $56B from Tesla while shareholders earned 24x. What\'s the key design difference?',
-      ['Fuld was paid more','Musk was paid entirely in performance-based equity that was worthless unless shareholders earned massive returns. Fuld was paid in salary, bonuses, and time-vested equity regardless of long-term outcomes.','Musk worked harder','The companies were in different industries'],
-      1,'Musk\'s compensation was all-or-nothing: $0 unless Tesla hit market cap and operational milestones. Fuld\'s was heavily weighted toward annual cash and bonuses that rewarded short-term metrics. The design determined the alignment.'),
+    fb('Owners get to vote on what the boss earns. It’s called Say on ___.',['Pay','Compensation','Performance','Stock'],0),
+    q('Lehman’s boss took home $484 million, and the bank went broke. At Tesla, Musk got nothing unless owners got rich first. What was the big difference?',
+      ['Lehman’s boss worked less','Musk only won if owners won','Tesla is a bigger company','Musk asked for less money'],
+      1,'Lehman’s boss kept getting paid while the risks piled up. Musk’s deal paid $0 until Tesla grew.'),
     tr('Executive Compensation Essentials',[
       ['What are the four components of CEO pay?','Base salary (10-15%), annual bonus (15-25%), stock options (25-35%), and performance shares/RSUs (25-35%).', { stat: 'About 65% of it is equity', sprite: 'pie-slice' }],
       ['What is the principal-agent problem?','Shareholders want long-term value; managers might prefer short-term gains, perks, or risk avoidance. Compensation tries to align these interests.', { stat: 'Two clocks, one wallet', sprite: 'arrow-split' }],
       ['What is a clawback provision?','A requirement for executives to return compensation if financial results are restated. The SEC mandated universal clawbacks in 2023.', { stat: '$75M pulled back from Stumpf', sprite: 'magnet' }],
       ['Why is the CEO-to-worker ratio controversial?','At 340:1, critics say it reflects governance capture. Defenders say it reflects scarce talent pricing. Both have merit.', { stat: '340:1', sprite: 'wage-gap' }]
     ]),
-    sc('The compensation committee is designing a new CEO pay package. Option A: $2M salary + $5M cash bonus tied to annual EPS + $10M in time-vested RSUs. Option B: $1M salary + $2M cash bonus + $15M in performance shares vesting only if 3-year TSR exceeds the peer median. Which is better?',
-      [{ label: 'Option A, more cash provides security and the RSUs provide equity alignment', outcome: 'Weak alignment. The $5M EPS bonus incentivizes buybacks over investment. Time-vested RSUs reward tenure, not performance, the CEO gets $10M just for staying, even if the stock drops 50%. Total pay has minimal connection to shareholder outcomes.', correct: false },
-       { label: 'Option B, the performance shares create strong alignment because the CEO only earns the big payout if shareholders earn above-median returns over 3 years', outcome: 'Excellent. 83% of total pay ($15M/$18M) is contingent on 3-year relative performance. The CEO is incentivized to outperform peers, not just meet absolute targets that could be achieved in a rising market. The lower cash base also creates urgency.', correct: true },
-       { label: 'Neither, just pay a high salary and avoid the complexity', outcome: 'High fixed salary creates zero incentive for performance. This is the worst possible compensation structure from a shareholder alignment perspective.', correct: false }]),
+    sc('You’re picking a new boss’s pay. Plan A is mostly cash and shares they get just for staying. Plan B is mostly shares they get only if owners do well for 3 years.',
+      [{ label: 'Plan A, it’s safer', outcome: 'It’s safer for the boss. They get paid even if the owners lose.', correct: false },
+       { label: 'Plan B, win together', outcome: 'Right. The big money only comes if the owners make money first.', correct: true },
+       { label: 'Just pay a huge salary', outcome: 'Then there’s no reason to try harder. The check comes either way.', correct: false }]),
     tf([{ s: 'Stock options are valuable even if the stock price stays flat or declines', a: false },
         { s: 'The principal-agent problem describes the conflict between shareholders and managers', a: true },
         { s: 'Say on Pay votes are legally binding on the board', a: false },
         { s: 'Clawback provisions allow recovery of executive compensation after financial restatements', a: true },
         { s: 'CEO pay in the S&P 500 averages about 5x the median worker pay', a: false }]),
-    m('Match the Compensation Term',[
-      ['Stock Options','Right to buy shares at a preset strike price'],
-      ['RSUs','Shares that vest over time, sometimes with performance conditions'],
-      ['Golden Parachute','Large severance triggered by acquisition and termination'],
-      ['Say on Pay','Shareholder vote on executive compensation'],
-      ['Clawback','Recovery of pay after financial restatements']
+    m('Match Each One to What It Means',[
+      ['Stock Options','Buy later at today’s price'],
+      ['RSUs','Shares you earn by staying'],
+      ['Golden Parachute','A big goodbye check'],
+      ['Say on Pay','Owners vote on the boss’s pay'],
+      ['Clawback','Taking the money back']
     ]),
-    summaryCards('Executive Compensation & Incentives',[
+    summaryCards('He Got $0. Then $56 Billion.',[
       { takeaway: 'Compensation design determines executive behavior', detail: 'Lehman\'s cash-heavy pay rewarded short-term risk-taking. Tesla\'s all-equity milestone-based plan rewarded long-term shareholder value creation. The design IS the incentive.' },
       { takeaway: 'The principal-agent problem is the central challenge', detail: 'Shareholders want long-term value; managers may pursue short-term gains. Well-designed compensation, performance shares, relative TSR hurdles, clawbacks, bridges this gap.' },
       { takeaway: 'Every compensation metric can be gamed', detail: 'EPS targets incentivize buybacks. Revenue targets incentivize unprofitable growth. The best packages use multiple metrics (financial, operational, relative) with balancing checks and 3-5 year vesting.' }
     ]),
-    whatsNext('Executive Compensation & Incentives','Corporate Tax Strategy','You\'ll learn how corporate tax strategy affects every aspect of finance, from capital structure decisions to international operations, and why understanding tax is essential for evaluating any corporate finance decision.',40)
+    whatsNext('He Got $0. Then $56 Billion.','Corporate Tax Strategy','You\'ll learn how corporate tax strategy affects every aspect of finance, from capital structure decisions to international operations, and why understanding tax is essential for evaluating any corporate finance decision.',40)
   ],[
     cq('What is the principal-agent problem in executive compensation?',['CEOs are paid too much','The conflict between shareholders (who want long-term value) and managers (who may prefer short-term gains, perks, or risk avoidance), compensation design tries to align these interests','Agents don\'t understand finance','Boards are too small'],1,'The principal-agent problem is the fundamental tension compensation tries to resolve. Without alignment mechanisms, executives might build empires, avoid risk, or focus on short-term metrics that boost their bonuses at the expense of long-term value.'),
     cq('A CEO has 1M stock options with a $50 strike price. The stock is at $75. What are the options worth?',['$75M','$50M','$25M','$125M'],2,'Value = (Market - Strike) × Options = ($75 - $50) × 1M = $25M. Options only have value when the stock exceeds the strike price.'),
@@ -3266,25 +3235,27 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 23, Corporate Tax Strategy
   // ═══════════════════════════════════════════════════════════════
-  L(23,'Corporate Tax Strategy',45,[
-    hookOpener('Corporate Tax Strategy','In 2020, Amazon reported $21.3 billion in pre-tax US income but paid an effective federal tax rate of just 9.4%, well below the statutory 21% rate. Apple has held over $250 billion offshore, routed through Irish subsidiaries that at one point paid an effective tax rate of 0.005%. Corporate tax strategy is not about illegal evasion, it\'s about understanding the legal framework that determines how much companies actually pay, and why the gap between statutory and effective rates matters for every valuation.','By the end of this lesson, you\'ll understand how tax strategy affects corporate finance decisions, the difference between tax avoidance and evasion, international tax structures, and how taxes influence capital structure, location, and investment choices.','Comparison chart: Statutory Tax Rate (21%) vs. Effective Tax Rates for major tech companies (7-15%)',CF23_HOOK),
+  L(23,'Amazon Paid 9%. You Paid More.',45,[
+    hookOpener('Amazon Paid 9%. You Paid More.','In 2020, Amazon made over $20 billion in America. The tax rate was 21%. It paid about 9.4%. Did it break the law?','Learn how companies shrink their taxes, and where the line is.','Comparison chart: Statutory Tax Rate (21%) vs. Effective Tax Rates for major tech companies (7-15%)',CF23_HOOK),
     stakesCard(
       { label: 'Tax strategy failure', detail: 'In 2016, the EU ruled that Ireland gave Apple illegal tax benefits, ordering Apple to pay €13 billion in back taxes. The case highlighted the reputational and financial risks of aggressive tax planning, even if technically legal at the time. Apple\'s "Double Irish" structure became politically toxic, forcing restructuring of its entire international tax approach.' },
       { label: 'Tax-efficient finance', detail: 'Amazon\'s tax strategy is entirely legal: accelerated depreciation on massive warehouse investments, R&D tax credits on $73B in cumulative R&D spending, stock-based compensation deductions, and strategic loss carryforwards from its unprofitable early years. The result: Amazon reinvested billions that would have gone to taxes into growth, funding the AWS and logistics empire.' },
       { withoutVisual: CF23_STAKES_WITHOUT, withVisual: CF23_STAKES_WITH }
     ),
-    teachingSlide('Tax fundamentals','How Corporate Taxes Actually Work',
-      ['The US federal corporate tax rate is 21%, cut from 35% by the 2017 Tax Cuts and Jobs Act. But the effective rate, what firms actually pay, runs 12-18% for large companies thanks to deductions, credits and deferrals.',
-      'Tax shields cut the bill: interest on debt is deductible, depreciation spreads an asset\'s cost into yearly deductions, R&D credits reward research, and past losses offset future profits. Avoidance is legal planning. Evasion, hiding income, is a crime.'],
-      [{ term: 'Effective Tax Rate', definition: 'Taxes actually paid ÷ Pre-tax income. Usually lower than the statutory rate due to legal deductions, credits, and deferrals.', example: 'A company with $1B pre-tax income pays $140M in taxes: effective rate = 14%, versus the 21% statutory rate. The 7% gap reflects tax strategy value.' },
-       { term: 'Tax Shield', definition: 'A reduction in taxable income from deductible expenses, most commonly interest payments and depreciation.', example: 'A company with $500M in interest expense at a 21% tax rate saves $105M in taxes, the interest tax shield that makes debt cheaper than equity.' },
-       { term: 'Loss Carryforward', definition: 'The ability to use past operating losses to offset future taxable income, reducing future tax payments.', example: 'Amazon accumulated $3B+ in net operating losses in its early unprofitable years and used them to reduce taxes for years after becoming profitable.' },
-       { term: 'Accelerated Depreciation', definition: 'Front-loading depreciation deductions to reduce taxable income in earlier years, creating a time-value benefit compared to straight-line depreciation.', example: 'Bonus depreciation allows 100% deduction of equipment costs in the first year instead of spreading over 5-7 years, immediate tax savings.' }],
+    teachingSlide('Tax fundamentals','Shrinking the Bill',
+      [
+        'Companies pay tax on what’s left after costs. A tax shield is a cost that lowers the bill, like loan interest. Accelerated depreciation counts a machine’s cost sooner.',
+        'Lost money before? A loss carryforward cuts taxes later. What you really pay is the effective tax rate.',
+      ],
+      [{ term: 'Effective Tax Rate', definition: 'The share of your profit that really goes to taxes.', example: 'You made $100 and paid $9 in tax. Your rate is 9%.' },
+       { term: 'Tax Shield', definition: 'A cost that makes your tax bill smaller.', example: 'You pay $100 in interest. At 21%, that saves you $21 of tax.' },
+       { term: 'Loss Carryforward', definition: 'Using an old loss to lower a new tax bill.', example: 'You lost $50 last year and made $80 this year. You may only pay tax on part of it.' },
+       { term: 'Accelerated Depreciation', definition: 'Counting more of a machine’s cost in the first years.', example: 'You buy a $1,000 truck and count $600 of it this year.' }],
       'Tax funnel: Gross Revenue → minus COGS → minus Operating Expenses → minus Tax Shields (Interest, Depreciation, Credits) → Taxable Income × Rate = Taxes Owed', undefined, CF23_DIAGRAM),
-    microCheck('A company has $1B pre-tax income, $200M in interest expense, $150M in depreciation, and $50M in R&D credits. The tax rate is 21%. What is the approximate tax savings from these shields?',
-      ['$400M','$73.5M from deductions + $50M credit = $123.5M total','$84M','$50M'], 1,
-      'Correct! Interest + Depreciation deductions: ($200M + $150M) × 21% = $73.5M in tax savings. Plus $50M R&D tax credit (dollar-for-dollar). Total savings: $123.5M. The effective tax on $1B changes from $210M (21%) to $86.5M (8.7% effective rate).',
-      'Deduction value: ($200M + $150M) × 0.21 = $73.5M. R&D credit: $50M. Total: $123.5M. This reduces the effective tax rate from 21% to ($210M - $123.5M) ÷ $1B = 8.65%.'),
+    microCheck('You have $200 million of interest and $150 million of worn-out machines to count as costs. The tax rate is 21%. You also get a $50 million credit. How much tax do you save?',
+      ['$400 million','$123.5 million','$84 million','$50 million'], 1,
+      '$350 million of costs saves 21% of that, or $73.5 million. The credit saves its full $50 million. Credits are stronger than costs.',
+      '$350 million of costs saves 21% of that, or $73.5 million. The credit saves its full $50 million. Credits are stronger than costs.'),
     interactiveGraph('Tax strategy impact','How Tax Decisions Affect Corporate Value','comparison',
       'Adjust the debt level and depreciation method to see how tax strategy impacts after-tax cash flows and company value.',
       ['Capital structure and taxes are deeply intertwined. The Modigliani-Miller theorem with taxes shows that company value increases with debt because of the interest tax shield: Value of tax shield = Tax rate × Debt. With 21% tax rate and $10B in debt, the tax shield is worth $2.1B. This is a primary reason companies maintain significant debt even when they have plenty of cash.',
@@ -3297,34 +3268,30 @@ const lessons: PathwayLesson[] = [
        'The OECD global minimum tax of 15% affects multinationals with €750M+ in revenue.'],
       [{ label: 'Debt Level ($B)', min: 0, max: 20, default: 5, unit: '$B' },
        { label: 'Tax Rate (%)', min: 10, max: 30, default: 21, unit: '%' }]),
-    teachingSlide('Taxes in practice','Strategic Tax Decisions Every CFO Makes',
-      ['State corporate tax rates run from 0% in Wyoming, Nevada and South Dakota to 11.5% in New Jersey. Ireland\'s 12.5% rate drew hundreds of US tech firms, so location choices are often tax driven.',
-      'Stock pay is a shield too: Amazon deducts the share value when options vest, $10B+ a year, holding its effective rate below 21%. The 2017 TCJA cut 35% to 21%, lifting after-tax earnings ~20%; a reversal would hurt.'],
-      [{ term: 'TCJA', definition: 'Tax Cuts and Jobs Act (2017), reduced the US federal corporate tax rate from 35% to 21% and moved to a territorial system for international taxation.', example: 'The TCJA increased S&P 500 after-tax earnings by approximately 20%, contributing to the stock market rally from 2018-2019.' },
-       { term: 'Territorial System', definition: 'A tax system where a country taxes only domestic income, not foreign income. Replaced the US worldwide system under the TCJA.', example: 'Under the old system, Apple owed US taxes on all global profits. Under the territorial system, only US-sourced profits are taxed at the US rate.' }],
+    teachingSlide('Taxes in practice','Taxes Change the Plan',
+      [
+        'In 2017, a law called the TCJA cut the US rate from 35% to 21%. It also moved toward a territorial system: mostly tax what’s earned at home.',
+        'So taxes shape big choices, like where to build and how much to borrow.',
+      ],
+      [{ term: 'TCJA', definition: 'The 2017 law that cut the company tax rate from 35% to 21%.', example: 'On $100 of profit, the tax went from $35 to $21.' },
+       { term: 'Territorial System', definition: 'A country mostly taxes what you earn inside its borders.', example: 'A US company’s shop in Paris mostly pays tax in France.' }],
       'Decision matrix: Tax Factor × Business Decision = Capital Structure (debt vs. equity) × Location (state/country) × Investment (accelerated depreciation) × M&A (asset vs. stock deal)', undefined, CF23_DIAGRAM2,
       {
-        hint: 'Press each of the four decisions. Every one is a spot where the tax code changes what a CFO actually does, not just what gets reported afterward.',
-        recap: 'None of these four are tricks bolted on at the end of the year. Back in lesson 4, debt looked cheaper than equity, and this is the whole reason why: interest is deductible and dividends are not. Tax is not a bill that arrives after the decisions, it is sitting inside them.',
+        recap: 'Using the rules to pay less is legal. Hiding money is a crime. Everything else is about which costs count.',
       }),
-    fb('The 2017 law that reduced the US corporate tax rate from 35% to 21% is called the Tax Cuts and ___ Act.',['Reform','Jobs','Recovery','Growth'],1),
-    q('Amazon reports $21.3B pre-tax income but pays only 9.4% effective tax. Is this legal?',
-      ['No, Amazon is evading taxes','Yes, Amazon uses legal strategies: accelerated depreciation on warehouses, R&D credits, stock compensation deductions, and loss carryforwards from its unprofitable years','Amazon doesn\'t pay any taxes','Only the US portion is legal'],
-      1,'Every element of Amazon\'s tax strategy uses provisions Congress specifically created to incentivize investment, R&D, and employee equity compensation. Whether these incentives are good policy is debatable; their legality is not.'),
-    pc('Corporate Tax Shield Calculation',[
-      { label: 'Pre-tax income', formula: 'Revenue − Expenses', result: '$1,000M' },
-      { label: 'Interest deduction', formula: '$200M debt payments', result: '−$200M' },
-      { label: 'Depreciation deduction', formula: 'Accelerated method', result: '−$150M' },
-      { label: 'Taxable income', formula: '$1B − $200M − $150M', result: '$650M' },
-      { label: 'Tax at 21%', formula: '$650M × 0.21', result: '$136.5M' },
-      { label: 'R&D credit', formula: 'Dollar-for-dollar', result: '−$50M' },
-      { label: 'Total tax owed', formula: '$136.5M − $50M', result: '$86.5M' },
-      { label: 'Effective rate', formula: '$86.5M ÷ $1,000M', result: '8.65%' }
+    fb('The 2017 law that cut the company tax rate from 35% to 21% is the Tax Cuts and ___ Act.',['Reform','Jobs','Recovery','Growth'],1),
+    q('Amazon made over $20 billion and paid 9.4%, not 21%. Is that legal?',
+      ['No, it’s hiding money','Yes, it used rules Congress wrote','No, but nobody checked','Only if it pays all the rest later on'],
+      1,'It counted research, new warehouses and shares for workers. You can still argue about whether the rules are fair.'),
+    pc('Your Turn: Shrink the Tax Bill',[
+      { prompt: 'You made $1,000. You paid $200 in interest and count $150 for machines. How much gets taxed?', options: ['$1,350', '$650', '$1,000'], correct: 1, explanation: '$1,000 minus $200 minus $150 is $650.' },
+      { prompt: 'The rate is 21%. What’s the tax on $650?', options: ['$210', '$350', '$136.50'], correct: 2, explanation: '21% of $650 is $136.50. On the full $1,000, it would have been $210.' },
+      { prompt: 'Now use a $50 credit. What do you pay?', options: ['$86.50', '$126', '$136.50'], correct: 0, explanation: 'A credit comes straight off the bill. You pay $86.50, which is under 9% of the $1,000.' },
     ]),
-    sc('Your company is acquiring a target for $2B. You can structure it as an asset purchase (stepped-up basis: $4B in depreciation deductions over 15 years) or a stock purchase (target\'s $500M existing basis continues). Tax rate is 21%. Which structure is better from a tax perspective?',
-      [{ label: 'Stock purchase, simpler and faster to close', outcome: 'Simpler, yes. But you\'re leaving massive tax value on the table. The asset purchase creates $3.5B more in depreciation deductions ($4B − $0.5B), saving $735M in taxes over 15 years. On a PV basis at 8% discount rate, that\'s ~$450M in value. Tax structuring matters.', correct: false },
-       { label: 'Asset purchase, the $3.5B additional depreciation creates ~$735M in tax savings ($3.5B × 21%), worth ~$450M in present value, a significant portion of the deal economics', outcome: 'Excellent tax analysis. The $450M PV of tax savings is 22.5% of the $2B deal price. Many deals that look marginal on pre-tax economics become value-creating after proper tax structuring. This is why tax advisors sit at the deal table.', correct: true },
-       { label: 'It doesn\'t matter, taxes are an afterthought in M&A', outcome: 'Taxes are NEVER an afterthought in M&A. Tax structure differences routinely represent 5-10% of deal value. Ignoring tax optimization in a $2B deal means potentially forfeiting $450M.', correct: false }]),
+    sc('You’re buying a company for $2 billion. You can buy its things, and count $3.5 billion more in costs over 15 years. Or buy its shares, which is quicker. The rate is 21%.',
+      [{ label: 'Buy the shares, it’s quicker', outcome: 'It is. But you’d miss about $735 million of tax savings.', correct: false },
+       { label: 'Buy the things, count the costs', outcome: 'Right. 21% of $3.5 billion is about $735 million you don’t pay in tax.', correct: true },
+       { label: 'It doesn’t matter', outcome: '$735 million matters. On a $2 billion deal, that’s huge.', correct: false }]),
     tf([{ s: 'The US statutory corporate tax rate is 21%', a: true },
         { s: 'Interest on corporate debt is not tax-deductible', a: false },
         { s: 'Tax avoidance and tax evasion are the same thing', a: false },
@@ -3337,12 +3304,12 @@ const lessons: PathwayLesson[] = [
       ['Stepped-Up Basis','Revaluing acquired assets for higher depreciation deductions'],
       ['Accelerated Depreciation','Front-loading asset deductions for earlier tax savings']
     ]),
-    summaryCards('Corporate Tax Strategy',[
+    summaryCards('Amazon Paid 9%. You Paid More.',[
       { takeaway: 'The gap between statutory and effective tax rates represents tax strategy value', detail: 'The US statutory rate is 21%, but S&P 500 effective rates average 15-18%. Interest deductions, depreciation, R&D credits, and loss carryforwards account for the difference, all legal, all material to valuation.' },
       { takeaway: 'Taxes influence every major corporate finance decision', detail: 'Capital structure (interest deductibility favors debt), location (state and international rate differences), M&A (asset vs. stock purchase), and investment timing (accelerated depreciation) are all tax-influenced.' },
       { takeaway: 'International tax is being transformed by the global minimum tax', detail: 'The OECD\'s 15% floor reduces but doesn\'t eliminate benefits of low-tax jurisdictions. Companies are shifting from pure profit-shifting to substance-based planning.' }
     ]),
-    whatsNext('Corporate Tax Strategy','Financial Engineering & Structured Products','You\'ll learn how financial engineers create complex instruments, securitization, derivatives, and structured products, that can either manage risk brilliantly or, when misused, trigger global financial crises.',40)
+    whatsNext('Amazon Paid 9%. You Paid More.','Financial Engineering & Structured Products','You\'ll learn how financial engineers create complex instruments, securitization, derivatives, and structured products, that can either manage risk brilliantly or, when misused, trigger global financial crises.',40)
   ],[
     cq('Why is Amazon\'s effective tax rate significantly below the 21% statutory rate?',['Amazon illegally avoids taxes','Amazon legally uses accelerated depreciation, R&D credits, stock compensation deductions, and loss carryforwards, all provisions Congress created to incentivize investment and innovation','Amazon doesn\'t earn any profits','The 21% rate doesn\'t apply to tech companies'],1,'Every element of Amazon\'s tax strategy uses legislated incentives. Accelerated depreciation encourages capital investment. R&D credits encourage innovation. These are policy tools, not loopholes.'),
     cq('A company has $500M in debt at 6% interest and a 21% tax rate. What is the annual interest tax shield?',['$30M','$6.3M','$105M','$500M'],0,'Interest expense: $500M × 6% = $30M. Tax shield: $30M × 21% = $6.3M. Wait, the question asks for the tax shield: $30M × 0.21 = $6.3M annually. The $6.3M in tax savings is why debt is cheaper than equity after taxes.'),
@@ -3354,25 +3321,27 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 24, Financial Engineering & Structured Products
   // ═══════════════════════════════════════════════════════════════
-  L(24,'Financial Engineering & Structured Products',45,[
-    hookOpener('Financial Engineering & Structured Products','In 2005, a team at JPMorgan invented the credit default swap (CDS), a derivative that let investors buy insurance against bond defaults. By 2007, the CDS market had grown to $62 trillion, larger than the entire world\'s GDP. When the housing market collapsed, these instruments amplified losses across the global financial system, turning a US housing problem into a worldwide crisis that destroyed $10 trillion in wealth. Financial engineering is the most powerful, and most dangerous, tool in finance.','By the end of this lesson, you\'ll understand securitization, derivatives engineering, structured products, and how these tools can either manage risk brilliantly or create systemic catastrophe when misused.','Securitization flow: Individual Mortgages → Pool → Tranches (AAA/AA/BBB/Equity) → Investors',CF24_HOOK),
+  L(24,'How Bad Loans Got a Gold Star',45,[
+    hookOpener('How Bad Loans Got a Gold Star','In 2006, thousands of shaky home loans got mixed into one big pot. Experts gave most of that pot their top grade. How?','Learn how loans get sliced up and sold, and who gets hurt first.','Securitization flow: Individual Mortgages → Pool → Tranches (AAA/AA/BBB/Equity) → Investors',CF24_HOOK),
     stakesCard(
       { label: 'Financial engineering misused', detail: 'Collateralized Debt Obligations (CDOs) packaged subprime mortgages into securities rated AAA by rating agencies. When housing prices fell 30%, the "safe" senior tranches suffered massive losses. CDOs amplified the housing bust into a global financial crisis, the most destructive example of financial engineering in history.' },
       { label: 'Financial engineering used well', detail: 'Mortgage-backed securities (MBS), when properly structured, allow banks to originate loans, sell them to investors, and recycle capital for more lending. This securitization model funded the expansion of homeownership from 40% to 65% of American families over 50 years. The tool works, the abuse doesn\'t.' },
       { withoutVisual: CF24_STAKES_WITHOUT, withVisual: CF24_STAKES_WITH }
     ),
-    teachingSlide('SECURITIZATION','Turning Illiquid Assets into Tradeable Securities',
-      ['Securitization pools loans, such as mortgages, and issues bonds backed by them. The bank sells the loans to a special purpose vehicle (SPV), a shell company that issues the bonds. The bank gets cash; investors get the loan payments.',
-      'Tranching splits the pool by risk: senior (AAA) loses last and pays least, mezzanine (A to BBB) next, equity first. Banks that sell loans stop checking borrowers. 2005-2007 NINJA loans, no income, no job, no assets, caused the 2008 crisis.'],
-      [{ term: 'Securitization', definition: 'Pooling financial assets (loans) and issuing securities backed by the pool\'s cash flows, allowing banks to transfer risk and recycle capital.', example: 'A bank pools 10,000 mortgages ($3B) into a mortgage-backed security and sells bonds to investors, receiving $3B in cash to make new loans.' },
-       { term: 'Tranching', definition: 'Dividing a securitized pool into layers with different risk/return profiles. Senior tranches are safest (lowest yield); equity tranches absorb first losses (highest yield).', example: 'A $1B MBS: $700M AAA-rated senior (3% yield), $200M BBB mezzanine (6% yield), $100M equity tranche (15% yield, absorbs first 10% of losses).' },
-       { term: 'SPV (Special Purpose Vehicle)', definition: 'A legally separate entity created to hold securitized assets, isolating them from the originator\'s bankruptcy risk.', example: 'JPMorgan creates "JPM Mortgage Trust 2024-1" to hold pooled mortgages, if JPMorgan fails, the trust\'s assets are protected.' },
-       { term: 'Moral Hazard', definition: 'When one party takes excessive risk because another party bears the consequences. In securitization, originators who sell loans don\'t bear default risk.', example: 'Countrywide approved NINJA loans because it sold them immediately, the default risk was transferred to MBS investors, not Countrywide.' }],
+    teachingSlide('SECURITIZATION','Slice the Pot',
+      [
+        'Securitization means putting loans in a pot, called an SPV (special purpose vehicle), and selling slices.',
+        'Tranching makes some slices safer. The risky slice loses first and earns the most. The safe slice loses last. But once a bank sells its loans, it stops being picky. That’s moral hazard.',
+      ],
+      [{ term: 'Securitization', definition: 'Putting lots of loans in one pot and selling slices of it.', example: '1,000 people pay their home loans, and you own a tiny piece of all of it.' },
+       { term: 'Tranching', definition: 'Cutting the pot into slices, where some lose money before others.', example: 'It’s a flood. The bottom floor gets wet first, and the top floor stays dry the longest.' },
+       { term: 'SPV (Special Purpose Vehicle)', definition: 'A separate company that just holds the pot of loans.', example: 'If the bank goes broke, the pot is still safe, because it’s a different company.' },
+       { term: 'Moral Hazard', definition: 'Taking bigger risks because someone else will pay if it goes wrong.', example: 'You’d drive a rental car over bumps you’d never take in your own.' }],
       'Securitization chain: Borrowers → Originator (bank) → SPV → Tranches (Senior AAA / Mezzanine BBB / Equity) → Investors', undefined, CF24_DIAGRAM),
-    microCheck('A $1B mortgage pool is structured into three tranches: $700M senior (AAA), $200M mezzanine (BBB), $100M equity. If 8% of mortgages default ($80M in losses), who absorbs it?',
-      ['Everyone loses proportionally','The equity tranche absorbs all $80M, senior and mezzanine are protected','Only the senior tranche is affected','The bank that originated the mortgages'],1,
-      'Correct! The equity tranche absorbs the first $100M of losses. At $80M in defaults, the equity tranche loses 80% of its value ($80M/$100M), but senior ($700M) and mezzanine ($200M) are completely unscathed. This is why senior tranches earn AAA ratings.',
-      'Loss waterfall: Equity absorbs first $100M → Mezzanine absorbs next $200M → Senior absorbs last. At $80M total losses, only equity is hit (80% loss). If losses reached $150M, equity is wiped out and mezzanine loses $50M.'),
+    microCheck('The pot loses $80 million. The risky slice is $100 million, the middle is $200 million, and the safe one is $700 million. Who loses?',
+      ['Everyone loses a little','Only the risky slice','Only the safe slice','The bank that made the loans'],1,
+      'The risky slice covers the first $100 million of losses. So $80 million wipes out most of it, and nobody else is touched.',
+      'The risky slice covers the first $100 million of losses. So $80 million wipes out most of it, and nobody else is touched.'),
     interactiveGraph('The CDO crisis','How Structured Products Amplified the Housing Bust','comparison',
       'Adjust the default rate and recovery rate to see how different tranche holders are affected, and how quickly "safe" senior tranches can suffer losses.',
       ['CDOs (Collateralized Debt Obligations) took securitization to the next level, and over the cliff. CDOs pooled tranches from MULTIPLE mortgage-backed securities, creating "CDOs of MBS." Then CDO-squared products pooled CDO tranches. This layering multiplied the leverage and correlation risk: when housing prices fell broadly, the "diversification" assumed in the models evaporated.',
@@ -3385,48 +3354,49 @@ const lessons: PathwayLesson[] = [
        'The Big Short: Michael Burry earned $800M by buying CDS against subprime mortgages, betting that financial engineering had created a house of cards.'],
       [{ label: 'Mortgage Default Rate (%)', min: 1, max: 40, default: 5, unit: '%' },
        { label: 'Recovery Rate (¢/$1)', min: 20, max: 80, default: 50, unit: '¢' }]),
-    teachingSlide('Modern financial engineering','Tools That Shape Finance Today',
-      ['Post-crisis structures are simpler and better regulated. CLOs, collateralized loan obligations, are the corporate loan version of mortgage backed securities (MBS) and now top $1T+, the largest structured market. They held up during COVID thanks to stricter underwriting.',
-      'Companies hedge with derivatives: interest rate swaps trade fixed for floating rates ($400T+ notional), currency forwards lock exchange rates, commodity futures fix input costs. Next: tokenization, parametric insurance that pays out automatically when a measured event happens, and AI-driven products.'],
-      [{ term: 'CLO', definition: 'Collateralized Loan Obligation, a structured product that pools corporate loans and issues tranches, similar to MBS but with corporate rather than mortgage loans.', example: 'A CLO pools 200 leveraged loans from PE-backed companies, issues AAA-rated senior tranches yielding 5% and equity tranches yielding 15-20%.' },
-       { term: 'Interest Rate Swap', definition: 'A derivative where two parties exchange interest rate cash flows, typically fixed for floating, to manage rate risk.', example: 'A company with floating-rate debt swaps to fixed rate: it pays 4% fixed and receives SOFR floating, locking in its interest cost.' }],
+    teachingSlide('Modern financial engineering','The Tool Isn’t the Problem',
+      [
+        'A CLO is a pot of loans to companies. Most held up fine in 2020.',
+        'Another tool is an interest rate swap: you trade a payment that jumps around for one that stays put.',
+      ],
+      [{ term: 'CLO', definition: 'A pot of loans to companies, cut into slices.', example: 'Hundreds of company loans in one pot. If one goes bad, the others keep paying.' },
+       { term: 'Interest Rate Swap', definition: 'Two sides trade payments: one that changes for one that doesn’t.', example: 'Your loan’s rate keeps changing. You pay someone to take that risk, and you pay a steady 5%.' }],
       'Evolution: Simple Bonds → MBS/ABS (1980s) → CDOs (1990s) → Crisis (2008) → Simpler CLOs, Better Regulation (2010s) → Tokenization/AI (2020s)', undefined, CF24_DIAGRAM2,
       {
-        hint: 'Press each stage of the timeline. Every step adds one more layer between you and the person actually making the mortgage payment, and the number of layers is the whole story.',
-        recap: 'Every step on this timeline moved risk, none of it deleted any. The $1B pool lost the same money however it was sliced; tranching only decided who ate it first. That is the exact capital structure ladder from lesson 4, senior debt on top and equity at the bottom, wrapped around a pile of loans instead of a company. So when someone hands you a AAA stamp, ask what sits underneath it and how thick that cushion really is.',
+        recap: 'Slicing a pot doesn’t make bad loans good. It only decides who loses first.',
       }),
-    fb('The process of pooling loans and issuing securities backed by those loan payments is called ___.',['securitization','consolidation','aggregation','syndication'],0),
-    q('AIG sold $440B in Credit Default Swaps without adequate capital reserves. When mortgage defaults spiked, what happened?',
-      ['AIG earned record profits','AIG couldn\'t pay CDS claims and required a $182B government bailout, the largest corporate rescue in US history, because AIG\'s failure would have cascaded through the entire financial system','AIG restructured its debt','Nothing, CDS are risk-free'],
-      1,'AIG treated CDS premiums as free income, never expecting to pay claims. When the housing market collapsed, AIG owed far more than it could pay. The government stepped in because AIG\'s counterparties (every major bank) would have faced catastrophic losses if AIG defaulted.'),
+    fb('Putting loans in one pot and selling slices of it is called ___.',['securitization','consolidation','aggregation','syndication'],0),
+    q('AIG sold $440 billion of insurance on bonds, and kept almost no cash to pay for it. Then the loans went bad. What happened?',
+      ['It made record profits','It couldn’t pay and needed a rescue','It quietly paid everyone back','Nothing, since the insurance was all fake'],
+      1,'The government stepped in with about $182 billion. If AIG had failed, the banks it owed could have gone down with it.'),
     tr('Financial Engineering Essentials',[
       ['What is securitization?','Pooling financial assets and issuing securities backed by the pool\'s cash flows. Banks transfer risk and recycle capital; investors access diversified asset-backed securities.', { stat: '10,000 loans, 1 bond', sprite: 'bank' }],
       ['How does tranching work?','A pool is divided into layers: senior (safest, lowest yield, last to absorb losses), mezzanine (moderate), and equity (riskiest, highest yield, first to absorb losses).', { stat: '70 / 20 / 10', sprite: 'pie-slice' }],
       ['What caused the 2008 CDO crisis?','CDOs of subprime MBS were rated AAA by agencies using flawed models. When housing prices fell broadly, "safe" tranches suffered massive losses, $300B+ in AAA securities.', { stat: '83% stamped AAA', sprite: 'chart-down' }],
       ['What is a Credit Default Swap?','Insurance on bonds, one party pays premiums, the other pays if the bond defaults. AIG sold $440B in CDS without reserves, requiring a $182B bailout.', { stat: '$440B sold, $0 reserved', sprite: 'umbrella' }]
     ]),
-    sc('A bank proposes creating a CDO from your company\'s corporate loans. They\'ll package 500 loans, tranche them, and sell the tranches to investors. This frees up $2B in capital. But you\'d lose the ongoing relationship with borrowers. What do you recommend?',
-      [{ label: 'Securitize everything, $2B in freed capital is too valuable to pass up', outcome: 'The 2008 crisis started with exactly this reasoning. When originators sell all loans, they lose incentive to maintain underwriting standards (moral hazard). Freed capital is only valuable if the originate-to-distribute model maintains credit quality. Full securitization without retention is dangerous.', correct: false },
-       { label: 'Securitize 60-70% but retain the equity tranche (first-loss position), this aligns incentives by keeping the bank exposed to credit quality while still freeing significant capital', outcome: 'This is the post-crisis best practice, now mandated by Dodd-Frank "risk retention" rules. By keeping the equity tranche, the bank retains skin in the game, ensuring it only securitizes loans it believes in. You free $1.2-1.4B while maintaining credit discipline.', correct: true },
-       { label: 'Don\'t securitize, keep all loans on the balance sheet', outcome: 'Overly conservative. Securitization is a valuable tool when done responsibly. Retaining 100% of loans ties up capital that could fund new lending. The answer isn\'t avoidance, it\'s disciplined use with proper risk retention.', correct: false }]),
+    sc('Your bank wants to put 500 loans in a pot and sell it. That frees up $2 billion to lend again. How much should you sell?',
+      [{ label: 'Sell every slice and walk away', outcome: 'Then nobody at the bank cares if the loans are bad. That’s how 2008 began.', correct: false },
+       { label: 'Sell most, keep the risky slice', outcome: 'Right. You get cash to lend, and you still lose if you were careless.', correct: true },
+       { label: 'Sell nothing, keep all 500 loans', outcome: 'It’s safe, but you can’t help as many new people borrow.', correct: false }]),
     tf([{ s: 'Senior tranches absorb losses first in a securitized structure', a: false },
         { s: 'CDOs were a major contributor to the 2008 financial crisis', a: true },
         { s: 'Moral hazard occurs when loan originators bear no default risk', a: true },
         { s: 'Credit Default Swaps are always speculative instruments', a: false },
         { s: 'The CLO market has grown to over $1 trillion post-crisis', a: true }]),
-    m('Match the Structured Product',[
-      ['MBS','Securities backed by pools of mortgages'],
-      ['CDO','Securities backed by other securities, layered risk'],
-      ['CLO','Securities backed by pools of corporate loans'],
-      ['CDS','Insurance-like contracts against bond defaults'],
-      ['SPV','Legal entity created to isolate securitized assets']
+    m('Match Each One to What It Means',[
+      ['MBS','A pot of home loans'],
+      ['CDO','A pot made from slices of other pots'],
+      ['CLO','A pot of loans to companies'],
+      ['CDS','Insurance if a bond goes bad'],
+      ['SPV','The company that holds the pot']
     ]),
-    summaryCards('Financial Engineering & Structured Products',[
+    summaryCards('How Bad Loans Got a Gold Star',[
       { takeaway: 'Securitization is powerful but requires aligned incentives', detail: 'When originators retain skin in the game (equity tranche), securitization efficiently distributes risk. When they don\'t (originate-to-distribute), moral hazard leads to deteriorating quality, as the 2008 crisis proved.' },
       { takeaway: 'Tranching creates different risk/return profiles from the same pool', detail: 'Senior tranches are protected by subordination. Equity tranches absorb first losses for higher yield. The structure works until losses exceed models, which happened catastrophically with subprime CDOs.' },
       { takeaway: 'Financial engineering is a tool, its impact depends on how it\'s used', detail: 'MBS funded American homeownership. Interest rate swaps manage $400T+ in risk. But CDOs and unregulated CDS amplified a housing downturn into a global crisis. Understanding the tools and their limitations is essential.' }
     ]),
-    whatsNext('Financial Engineering & Structured Products','Corporate Finance Advanced Capstone','You\'ll synthesize everything you\'ve learned across all 24 lessons into a comprehensive capstone that tests your ability to analyze, value, and make strategic corporate finance decisions.',40)
+    whatsNext('How Bad Loans Got a Gold Star','Corporate Finance Advanced Capstone','You\'ll synthesize everything you\'ve learned across all 24 lessons into a comprehensive capstone that tests your ability to analyze, value, and make strategic corporate finance decisions.',40)
   ],[
     cq('What is securitization and why is it useful?',['A type of stock offering','Pooling financial assets (loans) and issuing securities backed by those pools, it allows banks to transfer risk, recycle capital for new lending, and gives investors access to diversified credit exposure','A way to hide bad loans','Government-mandated loan restructuring'],1,'Securitization efficiently connects borrowers (who need loans) with investors (who want yield). Banks originate, package, and distribute, recycling capital to originate more. The model works when incentives are aligned.'),
     cq('In a $1B MBS with 70% senior, 20% mezzanine, and 10% equity tranches, what happens if defaults cause $120M in losses?',['Everyone loses 12%','Equity tranche is wiped out ($100M loss), mezzanine loses $20M (10% of its $200M value), senior tranche is untouched','Only senior is affected','The bank absorbs all losses'],1,'Loss waterfall: Equity absorbs first $100M (wiped out at 100% loss). Remaining $20M hits mezzanine ($20M/$200M = 10% loss). Senior ($700M) is untouched because total losses haven\'t breached the $300M subordination buffer.'),
@@ -3438,23 +3408,25 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 25, Corporate Finance Advanced Capstone
   // ═══════════════════════════════════════════════════════════════
-  L(25,'Corporate Finance Advanced Capstone',50,[
-    hookOpener('Corporate Finance Advanced Capstone','You\'ve now studied every major domain of corporate finance, from financial statements and time value of money to securitization and international tax strategy. In this capstone, you\'ll synthesize all 24 previous lessons into an integrated framework. Real corporate finance decisions don\'t come neatly labeled "capital structure" or "valuation", they require pulling from every tool simultaneously. This lesson tests whether you can think like a CFO.','By the end of this capstone, you\'ll demonstrate mastery of integrated corporate finance analysis, combining valuation, capital structure, risk management, governance, tax, and strategic decision-making into cohesive recommendations.','Integrated framework diagram: All 24 lesson topics flowing into the CFO\'s decision-making nexus',CF25_HOOK),
+  L(25,'You’re in Charge of the Money',50,[
+    hookOpener('You’re in Charge of the Money','Microsoft had billions in cash and a big question. Build something, buy someone, pay back loans, or give it to the owners? Your turn.','Use everything you learned to run a company’s money.','Integrated framework diagram: All 24 lesson topics flowing into the CFO\'s decision-making nexus',CF25_HOOK),
     stakesCard(
       { label: 'Siloed corporate finance thinking', detail: 'GE under Jack Welch became a case study in fragmented finance: aggressive M&A without integration planning, financial engineering that masked operational weakness, tax strategies that created complexity, and compensation that rewarded quarterly EPS above all else. By 2018, GE had lost $200B+ in market value as decades of disconnected financial decisions unraveled.' },
       { label: 'Integrated corporate finance mastery', detail: 'Satya Nadella\'s Microsoft combined every corporate finance lever: strategic M&A ($69B Activision, $26B LinkedIn), optimal capital structure ($77B debt at record-low rates), massive shareholder returns ($100B+ in buybacks), tax-efficient international operations, and compensation aligned with cloud transformation. Market cap grew from $300B to $3T, a 10x return in 10 years.' },
       { withoutVisual: CF25_STAKES_WITHOUT, withVisual: CF25_STAKES_WITH }
     ),
-    teachingSlide('The integrated framework','Connecting All the Pieces',
-      ['A CFO decides all of this at once: how much to invest, how to fund it, how much cash to return to shareholders, and how to manage risk. These decisions are one system, not separate topics.',
-      'Rank every dollar: fund projects that earn above WACC, the average cost of your funding, keep a sound debt and equity mix, hedge risk, then return what is left. Company value is future cash flows discounted at WACC.'],
-      [{ term: 'Capital Allocation', definition: 'The strategic process of deciding how to deploy a company\'s financial resources across investment, financing, risk management, and shareholder returns.', example: 'Microsoft allocates: 30% to R&D/CapEx, 25% to M&A, 15% to debt service, 30% to buybacks and dividends, optimized for growth and shareholder returns.' },
-       { term: 'Integrated Financial Strategy', definition: 'Coordinating all financial decisions (investment, financing, risk, return) as an interconnected system rather than isolated choices.', example: 'Apple\'s strategy: invest in R&D (iPhone, chips), finance with cheap debt (AA+ rated, 2.4% after-tax), hedge international revenue, return $600B+ to shareholders through buybacks and dividends.' }],
+    teachingSlide('The integrated framework','Every Dollar Needs a Job',
+      [
+        'Choosing where the money goes is capital allocation. The first test is easy: will it earn more than the money costs?',
+        'But choices bump into each other. Borrow to build, and you can’t borrow in a crash. Seeing it all at once is an integrated financial strategy.',
+      ],
+      [{ term: 'Capital Allocation', definition: 'Deciding where each dollar should go.', example: 'You have $100. New shoes, pay back your brother, or save it?' },
+       { term: 'Integrated Financial Strategy', definition: 'Making all the money choices together, since each one changes the others.', example: 'You buy a car. Now you need gas money, so the vacation has to wait.' }],
       'The CFO Nexus: Capital Budgeting + Capital Structure + Working Capital + Risk Management + Tax Strategy + Governance + Shareholder Returns = Enterprise Value', undefined, CF25_DIAGRAM),
-    microCheck('Microsoft acquired Activision for $69B. Which corporate finance concepts are directly relevant to this decision?',
-      ['Only valuation','Only capital structure','Valuation (DCF, comps, precedent transactions), capital structure (how to finance $69B), tax strategy (deal structuring), risk management (integration risk), governance (board approval, regulatory clearance), and working capital (cash flow impact)','Only M&A'],2,
-      'Correct! A single major decision touches every domain: valuation (was $69B fair?), financing (cash vs. debt vs. equity), tax (asset vs. stock purchase, international implications), risk (regulatory approval, integration), governance (board fiduciary duty), and ongoing operations (working capital, treasury impact). Corporate finance is integrated.',
-      'A $69B acquisition is not just a "valuation" question or "capital structure" question, it requires simultaneous analysis across every corporate finance domain.'),
+    microCheck('Microsoft bought the game company Activision for $69 billion. What did it have to think about?',
+      ['Only the price','Only how to pay for it','Price, cash, taxes, rules and risk','Only what people who play games would say'],2,
+      'A big choice touches everything. Get the price right and the rules wrong, and the deal still dies.',
+      'A big choice touches everything. Get the price right and the rules wrong, and the deal still dies.'),
     interactiveGraph('CFO decision simulator','Integrating Multiple Finance Disciplines','comparison',
       'Adjust multiple variables simultaneously to see how interconnected corporate finance decisions affect enterprise value.',
       ['The best CFOs think in systems, not silos. When Apple decided to issue $17B in bonds despite having $145B in cash, it was simultaneously a capital structure decision (adding debt), a tax decision (avoiding 35% repatriation tax), a shareholder return decision (using proceeds for buybacks), and a market timing decision (locking in historically low rates). Each dimension reinforced the others.',
@@ -3466,14 +3438,15 @@ const lessons: PathwayLesson[] = [
        'GE\'s siloed approach: Aggressive M&A + financial engineering + earnings management + short-term compensation = $500B to $80B in 20 years.'],
       [{ label: 'WACC (%)', min: 5, max: 15, default: 9, unit: '%' },
        { label: 'Revenue Growth (%)', min: 0, max: 30, default: 10, unit: '%' }]),
-    teachingSlide('The CFO mindset','Thinking Like a Corporate Finance Leader',
-      ['The CFO links operations and financial markets. Building a factory changes CapEx, spending on assets, plus depreciation and free cash flow. Borrowing limits flexibility through covenants, the rules lenders attach to loans.',
-      'Value dies when you chase one metric like EPS, earnings per share, ignore risk until a crisis, or let short-term pay drive strategy. The test: judge a downturn acquisition funded by junk bonds in a foreign currency.'],
-      [{ term: 'Financial Flexibility', definition: 'Maintaining unused debt capacity, cash reserves, and credit facilities to capitalize on opportunities (discounted acquisitions, investment in downturns) when competitors are constrained.', example: 'JPMorgan\'s $50B+ excess capital allowed it to acquire First Republic during the 2023 banking crisis, an opportunity available only to the financially prepared.' }],
+    teachingSlide('The CFO mindset','Leave Yourself Room',
+      [
+        'Bad things happen fast, and so do great deals. Financial flexibility means having cash and room to borrow when others don’t.',
+        'And don’t chase just one number. GE made its profits look great for years while its debts got heavier.',
+      ],
+      [{ term: 'Financial Flexibility', definition: 'Having spare cash and room to borrow, so you can move fast.', example: 'The store has a one-day sale, and you still have money in your pocket.' }],
       'The Integrated CFO: Strategist (what to invest in) + Architect (how to finance it) + Guardian (how to protect it) + Communicator (how to explain it to markets)', undefined, CF25_DIAGRAM2,
       {
-        hint: 'Press each of the four roles. Most people think the CFO job is only the first two, and the fourth one is where GE lost the bulk of that 420 billion.',
-        recap: 'Every lesson in this course was one of these four roles wearing a different name. Lesson 11 taught you to rank projects, lesson 12 gave you the WACC those projects must beat, and here is the piece it took 25 lessons to earn: the WACC you choose as Architect is the same number you screen with as Strategist. Move one and you have silently moved the other.',
+        recap: 'Pick what earns more than it costs. Keep some room. Give back what you can’t use. That’s the whole job.',
       }),
     simulationFinale('Chief Financial Officer','You\'re the newly appointed CFO of a $5B revenue technology company. The company has $1B in cash, $2B in debt (at 5%), growing revenue at 15%/year, and a stock price of $100. The board presents three strategic priorities requiring your integrated analysis.',
       [{ prompt: 'Priority 1: A competitor is available for acquisition at $3B (8x EBITDA). Your DCF says fair value is $2.5B. Comparable transactions average 9x. The deal would add $500M in revenue with $80M in synergies. How do you evaluate this?',
@@ -3498,10 +3471,10 @@ const lessons: PathwayLesson[] = [
       'Integrating valuation (DCF-anchored negotiation), capital structure (balanced convertible + equity), and capital allocation (buyback of undervalued stock + strategic reserve), scoring 9/9.',
       'The capstone demonstrates that corporate finance mastery means integrating all disciplines simultaneously: valuation informs acquisition pricing, capital structure informs financing choices, tax strategy informs deal structuring, and capital allocation informs shareholder return decisions. No dimension operates in isolation, and the best CFOs see the full picture.'
     ),
-    fb('The process of deciding how to deploy a company\'s financial resources across investment, financing, risk, and shareholder returns is called capital ___.',['budgeting','allocation','structuring','raising'],1),
-    q('GE destroyed $200B+ in value through siloed financial decisions. Microsoft created $2.7T under Nadella through integrated strategy. What is the key lesson?',
-      ['Microsoft was in a better industry','Integrated corporate finance strategy, where investment, financing, risk management, tax, governance, and compensation decisions reinforce each other, creates exponentially more value than optimizing any single dimension in isolation','Microsoft had better products','Nadella was a better CEO'],
-      1,'GE optimized individual metrics (quarterly EPS through financial engineering) while ignoring system-level effects (balance sheet fragility, operational decline). Microsoft coordinated all financial dimensions toward a coherent strategic vision. The integration is the edge.'),
+    fb('Deciding where each of a company’s dollars should go is called capital ___.',['budgeting','allocation','structuring','raising'],1),
+    q('GE lost over $200 billion of value. Its profits had looked great for years. What went wrong?',
+      ['It had bad luck, and that’s all','It chased one number, not the whole picture','It never borrowed any money','It made too many kinds of things'],
+      1,'Every profit report looked good. Meanwhile, the debts grew and the real business got weaker.'),
     m('Match the Corporate Finance Domain to Its Core Question',[
       ['Capital Budgeting','Which projects create value above the cost of capital?'],
       ['Capital Structure','What is the optimal mix of debt and equity?'],
@@ -3509,28 +3482,28 @@ const lessons: PathwayLesson[] = [
       ['Risk Management','How do we protect against financial uncertainty?'],
       ['Shareholder Returns','How much cash should be returned to owners?']
     ]),
-    ds('Order the capital allocation hierarchy:',[
-      'Invest in all positive-NPV projects (earn above WACC)',
-      'Maintain optimal capital structure (minimize WACC)',
-      'Manage risk (hedge material exposures, maintain liquidity)',
-      'Build strategic reserves for opportunistic investments',
-      'Return excess cash to shareholders (buybacks if undervalued, dividends if not)'
+    ds('You have extra cash. What comes first?',[
+      'Keep enough to stay alive',
+      'Build what earns more than it costs',
+      'Keep your loans at a safe size',
+      'Save some for a great deal',
+      'Give the rest to the owners'
     ]),
-    sc('Economic conditions are deteriorating. Your company has $2B in cash, a strong balance sheet, and competitors are struggling. What is the integrated corporate finance response?',
-      [{ label: 'Cut costs aggressively, halt all investments, hoard cash', outcome: 'This preserves cash but forfeits the opportunity downturn provides. Competitors are weakened, acquisition targets are cheap, and financial strength is a competitive advantage. Pure defense is a waste of a strong balance sheet.', correct: false },
-       { label: 'Maintain investments in core R&D, pursue discounted acquisitions of distressed competitors, continue moderate buybacks (stock is likely undervalued in a downturn), and keep 6 months of cash reserves for worst-case scenarios', outcome: 'This is integrated CFO thinking at its finest. You play offense (cheap acquisitions, undervalued buybacks) and defense (cash reserves, continued investment) simultaneously. Financial strength in a downturn is the ultimate competitive advantage.', correct: true },
-       { label: 'Increase leverage aggressively to fund acquisitions, rates are dropping', outcome: 'Adding significant debt during a downturn is reckless. Revenue may decline, making debt service harder. The right approach uses existing financial strength (cash, credit lines) rather than creating new risk through aggressive leverage during uncertain times.', correct: false }]),
+    sc('Hard times are coming. You have $2 billion in cash and little debt. Your rivals are struggling. What’s your move?',
+      [{ label: 'Freeze everything and hold the cash', outcome: 'You’ll survive. But the best deals in years will go to someone else.', correct: false },
+       { label: 'Keep 6 months of cash, buy what’s cheap', outcome: 'Right. You stay safe, and you grow while your rivals can’t.', correct: true },
+       { label: 'Borrow a lot, and buy as many rivals as you can', outcome: 'If sales drop, those loans can sink you. Now you’re the one in trouble.', correct: false }]),
     tf([{ s: 'The best CFOs think about financial decisions as an integrated system', a: true },
         { s: 'Optimizing a single financial metric always maximizes shareholder value', a: false },
         { s: 'Financial flexibility, unused debt capacity and cash reserves, is a strategic asset', a: true },
         { s: 'Every corporate finance topic in this course directly connects to enterprise valuation', a: true },
         { s: 'M&A decisions only require valuation analysis', a: false }]),
-    summaryCards('Corporate Finance Advanced Capstone',[
+    summaryCards('You’re in Charge of the Money',[
       { takeaway: 'Corporate finance is an integrated system, not separate topics', detail: 'Investment, financing, risk management, tax, governance, and shareholder return decisions are deeply interconnected. A decision in any one area affects all others. The best CFOs see and manage these connections.' },
       { takeaway: 'Capital allocation is the CFO\'s highest-value function', detail: 'Every dollar must flow through the hierarchy: positive-NPV investments first, then optimal capital structure, then risk management, then shareholder returns. Disciplined capital allocation is the difference between Microsoft\'s $3T and GE\'s decline.' },
       { takeaway: 'Financial strength in a downturn is the ultimate competitive advantage', detail: 'Companies with cash reserves, low leverage, and strong credit can acquire distressed competitors, invest when others cut, and buy back undervalued stock. Preparation during good times funds opportunity during bad times.' }
     ]),
-    whatsNext('Corporate Finance Advanced Capstone','Business Strategy','You\'ve mastered corporate finance, the quantitative engine of business decisions. Next, you\'ll learn Business Strategy: how companies build sustainable competitive advantages, choose which markets to enter, and create the value that corporate finance manages and allocates.',50)
+    whatsNext('You’re in Charge of the Money','Business Strategy','You\'ve mastered corporate finance, the quantitative engine of business decisions. Next, you\'ll learn Business Strategy: how companies build sustainable competitive advantages, choose which markets to enter, and create the value that corporate finance manages and allocates.',50)
   ],[
     cq('What is the capital allocation hierarchy for a well-managed company?',['Return cash first, then invest whatever is left','Invest in all positive-NPV projects first, maintain optimal capital structure, manage risk, build strategic reserves, then return excess cash to shareholders','Invest in whatever the CEO prefers','Minimize all spending and maximize cash hoarding'],1,'This hierarchy ensures every dollar is deployed to its highest-value use. Positive-NPV projects earn above cost of capital (value-creating). Optimal capital structure minimizes WACC. Risk management protects value. Only truly excess cash should be returned.'),
     cq('Why did Microsoft\'s integrated strategy create $2.7T in value while GE\'s siloed approach destroyed $200B+?',['Microsoft was lucky','Microsoft coordinated all financial decisions, M&A, capital structure, tax, compensation, and shareholder returns, toward a coherent cloud transformation strategy. GE optimized individual metrics (EPS) while ignoring system-level effects (balance sheet fragility, operational decline).','Microsoft had more revenue','GE was in the wrong industry'],1,'Integration is the key. Microsoft\'s $69B Activision deal, debt issuance at record-low rates, $100B+ buybacks, and cloud-aligned compensation all reinforced each other. GE\'s earnings management, aggressive M&A, and short-term bonuses worked against each other.'),

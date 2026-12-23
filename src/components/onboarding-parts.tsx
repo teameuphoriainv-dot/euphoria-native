@@ -1254,7 +1254,7 @@ export function PlanRevealStep({
                     borderColor: lead ? `${accent}59` : theme.border,
                   },
                 ]}>
-                <LessonArt courseId={c.id} title={c.title} index={0} size={lead ? 58 : 40} />
+                <LessonArt courseId={c.id} size={lead ? 58 : 40} />
                 <View style={{ flex: 1 }}>
                   <ThemedText type="label" style={{ color: accent, marginBottom: 2 }}>
                     {lead ? 'START HERE' : `${c.totalLessons} LESSONS`}

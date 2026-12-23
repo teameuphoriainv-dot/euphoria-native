@@ -8,7 +8,7 @@ import {
 
 const context = {
   courseId: 'investing-fundamentals',
-  lessonTitle: 'Introduction to Investing',
+  lessonTitle: 'Why $100 Shrinks in a Drawer',
   lessonNumber: 1,
   step: { index: 4, total: 17, type: 'microCheck', visible: { prompt: 'Question' } },
   attempt: { attempted: false },

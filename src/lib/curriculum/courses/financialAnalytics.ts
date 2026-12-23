@@ -23,75 +23,75 @@ const FA1_STAKES_WITH: AnimatedVisual = { type: 'flow' as const, title: 'Data-Dr
 
 const FA1_DIAGRAM: AnimatedVisual = { type: 'flow' as const, title: 'The Financial Analytics Pipeline', nodes: [{ label: 'Collect Data', value: 'Prices, financials, economic indicators', color: '#3b82f6', sprite: 'stock-ticker', explain: 'This box is far bigger than it looks. One day of US trading throws off billions of price ticks, and every one of them is meaningless until the next box has touched it.' }, { label: 'Clean & Process', value: 'Remove outliers, normalize, transform', color: '#f59e0b', sprite: 'funnel', explain: 'Analysts spend most of their working hours right here, not on the clever modeling. One stock split logged as a 50 percent crash will poison every number in the three boxes that follow.' }, { label: 'Analyze', value: 'Statistics, models, machine learning', color: '#ae66ed', sprite: 'bar-chart', explain: 'This box only asks what already happened: the average, the spread, what moves alongside what. It sounds modest, and it is the entire subject of Lesson 2.' }, { label: 'Build Models', value: 'DCF, regression, Monte Carlo', color: '#10b981', sprite: 'target', explain: 'A model is the previous box aimed forward. DCF, regression and Monte Carlo all take a pattern you measured in the past and push it into a future nobody has seen, which is why they come with error bars.' }, { label: 'Make Decisions', value: 'Buy/sell, allocate, hedge, optimize', color: '#f59e0b', sprite: 'arrow-split', explain: 'If the pipeline stops before this box, all four earlier boxes were a hobby. The only proof that any of it worked is that you bought, sold or hedged something differently than you otherwise would have.' }], footer: 'JPMorgan spends $12B/year on technology', sentiment: 'positive' as const, sprite: 'network' };
 
-const FA2_HOOK_CHART: AnimatedVisual = { type: 'line' as const, title: 'S&P 500 Annual Return Distribution (1926-2024)', points: [{ label: 'Tail Risk', value: '5', explain: '5 units tall next to a peak of 95. Out of the 155 units in this whole curve, crash years are about 3 of every 100, which is small enough to feel like it will not be your year and often enough that it will be.' }, { label: '-1 SD', value: '25', explain: 'A quarter the height of the middle. Years landing here return roughly negative 5 percent, which is the ordinary bad year, not a disaster. Most of what people call a crash is really just this bar.' }, { label: 'Mean: ~10%', value: '95', explain: 'The peak is 19 times taller than either tail. Almost everything piles up near average, which is exactly why a model trained on calm years feels correct right up until the week it is not.' }, { label: '+1 SD', value: '25', explain: 'Same height, 25, as the negative 1 SD bar. Through the middle the curve is close to symmetric, so ordinary good years and ordinary bad years show up about equally often.' }, { label: 'Tail Gains', value: '5', explain: 'Also 5, identical to the crash tail. Enormous up years are exactly as rare as crashes, so anyone promising you a plus 40 percent year is selling you a 5 out of 155 slice.' }], trend: 'up' as const, footer: 'LTCM Blind Spot: Ignored events beyond 3 SD', sentiment: 'negative' as const };
+const FA2_HOOK_CHART: AnimatedVisual = { type: 'comparison', title: 'Who’s in the Café?', rows: [{ label: 'The average', value: '$91 million', explain: 'Add up everyone’s pay, and split it evenly. One huge number drags it way up.' }, { label: 'The one in the middle', value: '$50,000', explain: 'Line everybody up by pay, and look at the middle person.' }], sentiment: 'negative' };
 
 const FA2_STAKES_WITHOUT: AnimatedVisual = { type: 'flow' as const, title: 'LTCM: Models Without Limits', nodes: [{ label: '2 Nobel Prize winners', color: '#bb83f1', sprite: 'certificate', explain: 'Scholes and Merton won the 1997 Nobel for the options formula, and one year later the fund was gone. Credentials tell you the maths was right. They say nothing about whether the assumption underneath it was.' }, { label: '$126B in leveraged positions', color: '#fbbf24', sprite: 'stack-cash', explain: 'Around 25 dollars borrowed for every 1 dollar of their own. At that ratio a 4 percent move against you wipes out the entire fund, so their edge had to be tiny mispricings repeated thousands of times.' }, { label: 'Ignored tail risk (3 SD events)', color: '#ef4444', sprite: 'bolt', explain: 'Their model priced everything beyond 3 standard deviations at roughly zero. August 1998 was several of those in one week, and the piece they had valued at zero was the only piece that ended up mattering.' }], footer: 'Lost $4.6B in weeks', sentiment: 'negative' as const, sprite: 'crack' };
 
 const FA2_STAKES_WITH: AnimatedVisual = { type: 'flow' as const, title: 'Renaissance: Stats Done Right', nodes: [{ label: 'Jim Simons, mathematician', color: '#10b981', sprite: 'calculator', explain: 'Simons came from code breaking and geometry, not from a trading desk. He hired physicists and linguists over MBAs, which is why the fund treated its own model as a guess to be tested rather than a law.' }, { label: 'Accounted for fat tails & outliers', color: '#10b981', sprite: 'safety-net', explain: 'This is the one line that separates the two columns. Same statistics, same maths, but Renaissance sized every position assuming the rare week arrives, so the rare week cost them a bad month instead of everything.' }, { label: 'Medallion Fund: 66% avg/yr', color: '#10b981', sprite: 'chart-up', explain: '66 percent a year for 30 years, before fees, is the best run anyone has recorded. Notice it came from the fund that respected the tails, not the fund that argued them away.' }], footer: '$100B+ in profits', sentiment: 'positive' as const, sprite: 'magnifier' };
 
-const FA2_DIAGRAM: AnimatedVisual = { type: 'comparison' as const, title: 'Descriptive Statistics in Finance', rows: [{ label: 'Mean (Average)', value: 'S&P 500: ~10% annual', explain: 'That 10 percent is a sum divided by roughly 99 years, so 2008 at negative 38 and 1954 at plus 52 each get exactly one vote. One monster year can move this number on its own, which is its weakness and the reason the next row exists.' }, { label: 'Median (Middle Value)', value: 'S&P 500: ~13% (skewed right)', explain: 'The median sits 3 points ABOVE the mean, which is backwards from what most people expect. Line up all 99 years and the one in the middle returned about 13 percent: the typical year beats the average year, because a small number of crashes drag the average down and cannot touch the middle.' }, { label: 'Standard Deviation', value: 'S&P 500: ~15% annual', explain: '15 is larger than the 10 percent mean. Read that again, because it is the whole character of stocks: the year to year wobble is bigger than the reward you are waiting for, so a single year of performance is close to zero evidence about anything.' }, { label: 'Variance', value: 'SD squared = 225', explain: 'Square 15 and you get 225, in units of percent squared, which nothing in real life is measured in. Analysts keep it anyway for one reason: variances of separate assets can be added together and standard deviations cannot, and that addition is what makes diversification calculable.' }], footer: '68% of returns within 1 SD of the Mean', sentiment: 'positive' as const };
+const FA2_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Same Average, Different Ride', rows: [{ label: 'Fund A', value: 'Up 9%, up 10%, up 11%', explain: 'A calm ride. The average is 10%.' }, { label: 'Fund B', value: 'Up 50%, down 30%, up 10%', explain: 'A wild ride. The average is 10% too.' }], sentiment: 'positive' };
 
 // ─── TEACHING SLIDE VISUALS (Lessons 11-25) ───
 
-const FA11_DIAGRAM: AnimatedVisual = { type: 'flow' as const, title: 'Decomposing a Time Series', nodes: [{ label: 'Raw Series', value: 'Sequential observations', color: '#3B82F6', sprite: 'stock-ticker', explain: 'One number per trading day, kept in order. Shuffle these days and the mean and standard deviation from lesson 2 come out identical, while everything below this row is destroyed.' }, { label: 'Trend', value: 'Long-term direction (~10%/yr)', color: '#A451E6', sprite: 'chart-up', explain: 'About 10% a year is the slow drift underneath everything. It is also free: nobody pays you for the part of the move that the whole index was going to make anyway.' }, { label: 'Seasonality', value: 'Repeating Q4 patterns', color: '#F59E0B', sprite: 'calendar', explain: 'Retail earnings land in the holiday quarter every single year. So a chunk of what looks like a discovery is really just the calendar arriving on schedule, and the market has priced that in already.' }, { label: 'Residual Noise', value: 'What quants analyze', color: '#10B981', sprite: 'magnifier', explain: 'Two easy pieces are gone, and this leftover is where the work happens. It is called noise, but if any of it is predictable from yesterday, that scrap is the entire edge.' }], footer: 'Order of observations matters', sentiment: 'positive' as const, sprite: 'arrow-split' };
+const FA11_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Three Things Hiding in One Line', rows: [{ label: 'The trend', value: 'Where it’s going', explain: 'US stocks have gone up over many years.' }, { label: 'The season', value: 'What repeats each year', explain: 'Toy stores are busiest in December.' }, { label: 'The noise', value: 'Random wiggles', explain: 'You can’t guess these, so don’t try.' }], sentiment: 'positive' };
 
-const FA12_DIAGRAM: AnimatedVisual = { type: 'grid' as const, title: 'Alternative Data Sources', items: [{ label: 'Satellite', value: 'Parking lot car counts', color: '#3B82F6', sprite: 'cart', explain: 'Nobody is reading a license plate. A camera in orbit just counts how many cars sit in the lot each week across a few hundred stores, and that headcount tracks sales closely enough to estimate the quarter while the company is still closing its own books.' }, { label: 'Credit Cards', value: 'Real-time spending', color: '#10B981', sprite: 'receipt', explain: 'Card processors sell the totals stripped of names, so a fund can watch a chain\'s sales climbing on a Tuesday in April. The rest of the market hears that same number in July, eleven weeks later, in the earnings release.' }, { label: 'Web Traffic', value: 'Product adoption signals', color: '#F59E0B', sprite: 'globe', explain: 'Downloads and searches move before revenue does, because someone installs the app in March and only starts paying in June. You are watching the front of the funnel, which is why this source warns you earliest and is also the noisiest.' }, { label: 'Sentiment', value: 'News & social media', color: '#A451E6', sprite: 'newspaper', explain: 'Software scores the tone of language as a number between roughly minus one and plus one. That is the trick: 10,000 messy tweets collapse into one numeric column you can feed into a regression exactly like the ones in lesson 4.' }], footer: '$7B+ market growing 40% annually', sentiment: 'positive' as const, sprite: 'magnifier' };
+const FA12_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'From a Photo to a Decision', nodes: [{ label: 'Take photos', value: 'Lots of stores, each week', sprite: 'magnifier', explain: 'A satellite does this part.' }, { label: 'Count the cars', value: 'A computer does it', sprite: 'car', explain: 'Nobody wants to count a million cars.' }, { label: 'Compare with last year', value: 'Are there more?', sprite: 'bar-chart', explain: 'Use the same week, so holidays don’t trick you.' }, { label: 'Decide', value: 'Before the report comes out', sprite: 'target', explain: 'That’s the only time it helps.' }] };
 
-const FA13_DIAGRAM: AnimatedVisual = { type: 'stack' as const, title: 'FICO Score Components', segments: [{ label: 'Payment History', value: '35%', percent: 35, color: '#10B981', explain: 'This one slice matches length of history, new credit and credit mix combined, because those three also add to 35. One payment you forget by 30 days can cost 60 to 110 points.' }, { label: 'Amounts Owed', value: '30%', percent: 30, color: '#3B82F6', explain: 'Stack this on payment history and two factors control 65 of the 100. It is also the only large one that moves fast, because your balances refresh with every billing cycle.' }, { label: 'Length of History', value: '15%', percent: 15, color: '#A451E6', explain: 'The one factor you cannot buy or rush. Worse, opening a card to fix your utilization drags your average account age down, so repairing one slice quietly damages this one.' }, { label: 'New Credit', value: '10%', percent: 10, color: '#F59E0B', explain: 'Only a tenth of the weight, but the sting arrives at once. Each hard pull takes 5 to 10 points and stays on your report for two years, so three applications in one month can cost you 30 points right when you are applying.' }, { label: 'Credit Mix', value: '10%', percent: 10, color: '#EF4444' }], footer: 'Used in 90% of US lending decisions', sentiment: 'positive' as const };
+const FA13_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'What’s in Your Score', items: [{ label: 'Paying on time', value: 35, displayValue: '35%', sprite: 'check-badge', explain: 'One late bill can drop your score a lot.' }, { label: 'How much you owe', value: 30, displayValue: '30%', sprite: 'credit-card', explain: 'Try to stay under 30% of your limit.' }, { label: 'How long you’ve had credit', value: 15, displayValue: '15%', sprite: 'hourglass', explain: 'Older is better, so keep your first card open.' }, { label: 'New cards', value: 10, displayValue: '10%', sprite: 'receipt', explain: 'Opening a bunch at once looks risky.' }, { label: 'A mix of loans', value: 10, displayValue: '10%', sprite: 'briefcase', explain: 'Like a card and a car loan. It’s a small part.' }], sentiment: 'positive' };
 
-const FA14_DIAGRAM: AnimatedVisual = { type: 'stack' as const, title: 'Where Returns Actually Come From', total: '20% total return', segments: [{ label: 'Beta (Market Exposure)', value: '16%', percent: 80, color: '#3B82F6', explain: 'Of the 20 points this portfolio earned, 16 came from being invested at all. Switch the market off and four fifths of the return leaves with it.' }, { label: 'Factor Tilts', value: '2%', percent: 10, color: '#F59E0B', explain: 'Two points came from leaning toward small or cheap stocks, a tilt anyone can buy in a factor fund. On a statement it reads as judgement, in practice it was a purchase.' }, { label: 'True Alpha (Skill)', value: '2%', percent: 10, color: '#10B981', explain: 'The manager actually earned 2 points out of 20, one tenth of the bar. That sliver is what the fee is buying, and it is the hardest 2 points in finance to repeat next year.' }], footer: 'Most "alpha" is disguised beta', sentiment: 'positive' as const };
+const FA14_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Two Funds, Both Made 12%', rows: [{ label: 'Fund A swings by 10%', value: 'Its Sharpe is 0.8', explain: 'It beat a safe 4% by 8 points. 8 divided by 10 is 0.8.' }, { label: 'Fund B swings by 20%', value: 'Its Sharpe is 0.4', explain: 'It took twice the risk to make the same money.' }], sentiment: 'positive' };
 
-const FA14_DIAGRAM2: AnimatedVisual = { type: 'comparison' as const, title: 'Benchmark Choice Changes the Story', rows: [{ label: 'Fund vs S&P 500', value: '−3% (looks like underperformance)', explain: 'Same fund, same twelve months, and here it is down 3 percent. Nothing about the manager changed between this row and the next one, only the ruler you held up beside them.' }, { label: 'Fund vs Risk-Free Rate', value: '+5% pure alpha (market-neutral)', explain: 'A market neutral fund is built to carry no market exposure, so cash is the honest comparison. Measured that way the same fund is up 5, and the minus 3 above was never a loss, it was a mismatch.' }, { label: 'Survivorship Bias', value: 'Inflates averages 1-2%/yr', explain: 'Funds that closed are missing from the average, and they closed because they lost money. Deleting the losers quietly adds 1 to 2 points a year to what the survivors appear to have earned.' }], footer: 'Match the benchmark to the strategy', sentiment: 'positive' as const };
+const FA14_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'The Funds That Vanished (Example)', rows: [{ label: '10 funds start out', value: 'They average 6% a year', explain: 'Some are good, and some are bad.' }, { label: '3 bad ones shut down', value: 'They’re gone from the list', explain: 'They were losing about 1% a year.' }, { label: '7 funds are left', value: 'They average 9% a year', explain: 'Nobody got better. The losers just disappeared.' }], sentiment: 'negative' };
 
-const FA15_DIAGRAM: AnimatedVisual = { type: 'flow' as const, title: 'The A/B Test Method', nodes: [{ label: 'Randomize', value: 'Split customers into A & B', color: '#3B82F6', sprite: 'arrow-split', explain: 'Random is doing all the work in this step. If customers picked their own group, the people choosing the bonus would already be the bonus chasing type, so you would be measuring the customer instead of the offer.' }, { label: 'Control (A)', value: 'Existing experience', color: '#94A3B8', sprite: 'credit-card', explain: 'The control is not the boring group, it is the measuring stick. Without 3.2 percent sitting beside it, 4.7 percent is just a number with nothing to be bigger than.' }, { label: 'Treatment (B)', value: 'New variation', color: '#A451E6', sprite: 'lightbulb', explain: 'Change exactly one thing. If B also had a new website and a new email, a win would leave you guessing which of the three caused it.' }, { label: 'Measure', value: 'p < 0.05 = real effect', color: '#10B981', sprite: 'calculator', explain: 'p under 0.05 means that if the two offers were truly identical, a gap this large would turn up by luck fewer than 1 time in 20. Here it came out at 0.001, so fewer than 1 time in 1,000.' }], footer: 'The scientific method for finance', sentiment: 'positive' as const, sprite: 'scales' };
+const FA15_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'A Fair Test', nodes: [{ label: 'Change one thing', value: 'Just one', sprite: 'target', explain: 'Change two, and you won’t know which one worked.' }, { label: 'Flip a coin for each person', value: 'Heads sees the new one', sprite: 'dice', explain: 'That way, both groups are alike.' }, { label: 'Decide when to stop', value: 'Before you start', sprite: 'calendar', explain: 'If you stop as soon as you’re winning, you’ll fool yourself.' }, { label: 'Count', value: 'Is the gap bigger than luck?', sprite: 'calculator', explain: 'If it isn’t, keep going.' }] };
 
-const FA15_DIAGRAM2: AnimatedVisual = { type: 'grid' as const, title: 'Experimentation Maturity Model', items: [{ label: 'Level 1', value: 'No testing (HiPPO decisions)', color: '#EF4444', sprite: 'question', explain: 'HiPPO is short for the highest paid person and their opinion. At this level, the pay grade of whoever is speaking counts as the evidence.' }, { label: 'Level 2', value: 'Ad hoc testing', color: '#F59E0B', sprite: 'bolt', explain: 'Ad hoc means a test happens when somebody remembers to run one. The tests are real, but nothing forces the losing idea to actually get dropped afterwards.' }, { label: 'Level 3', value: 'Systematic testing platform', color: '#3B82F6', sprite: 'network', explain: 'A platform is the jump from one team testing to everyone testing. Randomly splitting 100 million accounts is not something you rebuild by hand for each new idea.' }, { label: 'Level 4', value: 'Experimentation culture', color: '#10B981', sprite: 'tree', explain: 'At level 4 nobody asks permission to run a test. 80,000 a year works out to about 220 running on any given day, which only happens when testing is the default rather than a project.' }], footer: 'Level 4 firms compound small wins', sentiment: 'positive' as const, sprite: 'ladder' };
+const FA15_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Two Ways to Test 1,000 People (Example)', rows: [{ label: 'Half and half', value: '500 get the worse one', explain: 'It’s simple, and it’s easy to trust.' }, { label: 'Move them to the winner', value: 'About 200 get the worse one', explain: 'Fewer people get stuck with the bad page.' }], sentiment: 'positive' };
 
-const FA16_DIAGRAM: AnimatedVisual = { type: 'flow' as const, title: 'Anatomy of a SQL Query', nodes: [{ label: 'SELECT', value: 'Which columns', color: '#A451E6', sprite: 'target', explain: 'SELECT is the only line that decides what actually comes back. Asking for t.symbol and SUM(quantity * price) returns two columns instead of every column the trades table stores, and on a billion rows that choice alone is the difference between a query that finishes and one that does not.' }, { label: 'FROM / JOIN', value: 'Which tables', color: '#3B82F6', sprite: 'network', explain: 'The trades table knows how many AAPL shares you hold and nothing about what they are worth. The prices table knows the opposite. JOIN ON t.symbol = p.symbol is the single line that puts both facts on one row, and a Basel III report stacks ten of these on top of each other.' }, { label: 'WHERE', value: 'Which rows', color: '#F59E0B', sprite: 'funnel', explain: 'WHERE t.trade_date = CURRENT_DATE throws away every prior day of history before any arithmetic happens. Filtering first is why the same report reads a few thousand rows instead of a billion, and it is the cheapest speed-up in the whole query.' }, { label: 'Group by', value: 'Aggregation', color: '#10B981', sprite: 'bar-chart', explain: 'You might own AAPL from six separate buys on six different days. GROUP BY t.symbol folds those six rows into the one $24,500,000 line you saw at the start, which is why the output has three tickers and not hundreds of trades.' }], footer: 'The language every analyst must know', sentiment: 'positive' as const, sprite: 'book' };
+const FA16_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'You Ask: What Did Each Snack Make?', rows: [{ label: 'Chips', value: '$12', explain: 'There were 4 rows, at $3 each.' }, { label: 'Cookies', value: '$10', explain: 'There were 5 rows, at $2 each.' }, { label: 'Juice', value: '$6', explain: 'There were 3 rows, at $2 each.' }], sentiment: 'positive' };
 
-const FA16_DIAGRAM2: AnimatedVisual = { type: 'grid' as const, title: 'Real-World Financial SQL', items: [{ label: 'P&L Query', value: 'Positions joined to prices', color: '#10B981', sprite: 'calculator', explain: 'Market value minus cost basis, one subtraction per position. It is the exact join from the opening screen with avg_cost carried along, and a hedge fund runs it before every market open because it is the number the manager asks for first.' }, { label: 'Regulatory', value: '200+ lines, 10+ joins', color: '#F59E0B', sprite: 'tax-form', explain: 'Those 200 lines are not showing off, they are roughly one join per rule: a government bond weighted at 0 to 20%, a corporate loan at 100%, a derivative on its own formula. One wrong weight repeated across the firm turns into a fine in the hundreds of millions.' }, { label: 'Fraud Detection', value: 'Flag unusual patterns', color: '#EF4444', sprite: 'magnifier', explain: 'HAVING COUNT(*) > 50 is one line that means show me every customer with more than 50 transactions today. That single filter, run continuously instead of nightly, sits inside a system JPMorgan credits with saving over $150 million a year.' }], footer: 'Run on every trading desk daily', sentiment: 'positive' as const, sprite: 'briefcase' };
+const FA16_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Find One Swipe in a Billion', rows: [{ label: 'Check every row', value: 'Up to 1 billion looks', explain: 'You could be waiting a while.' }, { label: 'Use an index', value: 'About 30 looks', explain: 'Each look cuts the pile in half.' }], sentiment: 'positive' };
 
-const FA17_DIAGRAM: AnimatedVisual = { type: 'grid' as const, title: 'Python Quant Finance Stack', items: [{ label: 'pandas', value: 'DataFrames for tabular data', color: '#3B82F6', sprite: 'book', explain: 'A DataFrame is a spreadsheet you talk to in code instead of clicking. The 30 minutes to 30 seconds gap below is not the computer being faster, it is you writing one line instead of dragging a formula down 5,000 rows.' }, { label: 'NumPy', value: 'Vectorized math, 100x faster', color: '#F59E0B', sprite: 'calculator', explain: '100x is not a rounding error. A risk calculation that grinds for 3 hours in a plain Python loop finishes in under 2 minutes once NumPy hands the same math to compiled C.' }, { label: 'scikit-learn', value: 'Production ML models', color: '#10B981', sprite: 'lightbulb', explain: 'The word production is doing the work here. This is the library that scores real credit applications, not a teaching toy, and it fits a model in three lines.' }], footer: '30 min in Excel = 30 sec in pandas', sentiment: 'positive' as const, sprite: 'briefcase' };
+const FA17_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'What Does df.rolling(20).mean() Do?', nodes: [{ label: 'df', value: 'Here’s my table of prices', sprite: 'book', explain: 'It’s short for “data frame.”' }, { label: '.rolling(20)', value: 'Grab 20 days at a time', sprite: 'calendar', explain: 'Then slide over one day, and do it again.' }, { label: '.mean()', value: 'Average those 20 days', sprite: 'calculator', explain: '“Mean” is just another word for average.' }] };
 
-const FA17_DIAGRAM2: AnimatedVisual = { type: 'flow' as const, title: 'Python Portfolio Workflow', nodes: [{ label: 'Load Data', value: 'pandas read_csv / APIs', color: '#3B82F6', sprite: 'funnel', explain: 'read_csv is one line, and it is the same one line whether the file holds 300 rows or 30 million. The reading of the file is the only part of this pipeline that touches the disk.' }, { label: 'Calculate Returns', value: 'df.pct_change()', color: '#A451E6', sprite: 'stock-ticker', explain: 'pct_change turns a column of prices into a column of returns with no loop written by you. Ten million prices go in, ten million returns come out, in roughly a tenth of a second.' }, { label: 'Compute Risk', value: 'VaR, Sharpe via NumPy', color: '#F59E0B', sprite: 'shield', explain: 'Both numbers come out of the single returns column you just built, so VaR and Sharpe cost almost nothing extra. The expensive step was step two, not this one.' }, { label: 'Optimize & Visualize', value: 'scipy + matplotlib', color: '#10B981', sprite: 'target', explain: 'scipy searches thousands of weight combinations for the one with the least risk at your target return. The chart is the cheap part, the search is the actual work.' }], footer: 'Full analysis in under 50 lines', sentiment: 'positive' as const, sprite: 'compass' };
+const FA17_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'A Fair Test of Your Idea', nodes: [{ label: 'Take 20 years of prices', value: 'Hide the last 5', sprite: 'calendar', explain: 'No peeking.' }, { label: 'Try it on the first 15', value: 'Fix it, then try again', sprite: 'calculator', explain: 'Do this as much as you want.' }, { label: 'Now use the last 5', value: 'One time only', sprite: 'check-badge', explain: 'If it still works, it might be real.' }] };
 
-const FA18_DIAGRAM: AnimatedVisual = { type: 'flow' as const, title: 'The Inverted Pyramid Dashboard', nodes: [{ label: 'Top: KPI Cards', value: 'Portfolio value, P&L, risk limits', color: '#A451E6', sprite: 'target', explain: 'Three seconds is the real design spec for this row. If a manager has to scroll or squint to answer is everything okay, the layout failed, no matter how good the charts sitting under it are.' }, { label: 'Middle: Charts', value: 'Sector breakdowns, trends', color: '#3B82F6', sprite: 'bar-chart', explain: 'This row answers the second question, not the first: where did the number above come from. You are only meant to reach it after a KPI card told you something is off.' }, { label: 'Bottom: Tables', value: 'Granular position detail', color: '#10B981', sprite: 'magnifier', explain: 'Every individual position lives down here, so this is the most data on the page and the least visited space. That is deliberate: detail you open once a week should never compete with numbers you read every three seconds.' }], footer: 'Assess health in 3 seconds', sentiment: 'positive' as const, sprite: 'funnel' };
+const FA18_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'A Report That Builds Itself', nodes: [{ label: 'Grab it', value: 'Prices, trades and cash', sprite: 'magnet', explain: 'It does this every few minutes.' }, { label: 'Clean it', value: 'Fix the mistakes', sprite: 'funnel', explain: 'Bad data makes bad charts.' }, { label: 'Show it', value: 'Big number on top', sprite: 'bar-chart', explain: 'The details go below.' }, { label: 'Warn someone', value: 'Only if it’s bad', sprite: 'phone', explain: 'Send too many alerts, and people stop looking.' }] };
 
-const FA18_DIAGRAM2: AnimatedVisual = { type: 'comparison' as const, title: 'Dashboard Architecture Trade-offs', rows: [{ label: 'Live Queries', value: 'Always current, can be slow', explain: 'Always current is the easy half to sell. The cost is that the join behind one sector view can take 30 seconds, and a page nobody waits for is a page nobody opens.' }, { label: 'Pre-computed Aggregates', value: 'Fast, slightly stale', explain: 'A view refreshed every 15 minutes reads back in about 0.1 seconds, roughly 300 times faster than running the query live. You bought that speed with a number that can be a quarter of an hour old.' }, { label: 'Hybrid Approach', value: 'KPIs cached, drill-downs live', explain: 'Look at which half got cached. The KPIs everyone loads all day are pre-computed, and the drill-down one person clicks twice a day runs live, so the slow query only ever runs when somebody actually asked for it.' }], footer: 'Match freshness to the use case', sentiment: 'positive' as const };
+const FA18_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Which One Do You Need?', rows: [{ label: 'You need it today', value: 'Tableau or Power BI', explain: 'You don’t have to write any code.' }, { label: 'You need something special', value: 'Python', explain: 'You can build anything, but it takes longer.' }, { label: 'You only need it once', value: 'A spreadsheet', explain: 'Don’t build a robot to pour one glass of water.' }], sentiment: 'positive' };
 
-const FA19_DIAGRAM: AnimatedVisual = { type: 'comparison' as const, title: 'The Precision-Recall Trade-off', rows: [{ label: 'High Precision', value: 'Fewer false positives, miss fraud', explain: 'Turn the dial here and nearly every alert you send is genuine fraud, because you only speak up when you are certain. The fraud you were unsure about goes straight through and gets paid.' }, { label: 'High Recall', value: 'Catch more fraud, annoy customers', explain: 'Now you catch almost all of it, and the price is that your alert queue fills with real customers. At 10 million payments a day, a 5 percent false alarm rate is 500,000 people declined at the register before lunch.' }, { label: 'Optimal Threshold', value: 'Balance cost of each error', explain: 'There is no single correct setting. Missing a $10,000 wire transfer costs $10,000; wrongly holding one costs an annoyed phone call. So banks push wires toward recall and card swipes toward precision, with the same model underneath.' }], footer: 'Visa: 500+ features in 100ms', sentiment: 'negative' as const };
+const FA19_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Two Kinds of Mistakes', rows: [{ label: 'You miss a thief', value: 'Somebody’s out $900', explain: 'And the thief will be back.' }, { label: 'You block a good customer', value: 'They’re stuck at the register', explain: 'Do it twice, and they’ll get a new card.' }], sentiment: 'negative' };
 
-const FA19_DIAGRAM2: AnimatedVisual = { type: 'grid' as const, title: 'Anomaly Detection in Surveillance', items: [{ label: 'Insider Trading', value: 'Unusual pre-announcement volume', color: '#EF4444', sprite: 'newspaper', explain: 'Volume is the tell. A stock that normally trades 200,000 shares a day suddenly trades 2 million the week before a merger, mostly in call options. Nobody has proven a secret leaked yet, the trading simply stopped looking random.' }, { label: 'AML Compliance', value: 'Structuring & layering patterns', color: '#F59E0B', sprite: 'stack-cash', explain: 'Structuring is ten deposits of $9,500 instead of one of $95,000, because $10,000 is the reporting line. Layering is that money hopping through six accounts until the trail goes cold. Both are shapes across many transactions, which is exactly what a single threshold cannot see.' }, { label: 'Model Risk', value: 'Validate, test bias, human oversight', color: '#3B82F6', sprite: 'scales', explain: 'This panel is about the detector itself being wrong. One bank found its fraud model declined customers under 25 at a 40 percent higher rate, so being young was being scored like being a criminal. The model did find a pattern, just not the one anyone asked for.' }], footer: 'AML fines exceed $50B since 2008', sentiment: 'positive' as const, sprite: 'magnifier' };
+const FA19_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'From an Alarm to an Answer', nodes: [{ label: 'The computer spots it', value: 'Something looks odd', sprite: 'magnifier', explain: 'It can check every trade.' }, { label: 'A person looks at it', value: 'Is there a good reason?', sprite: 'question', explain: 'Lots of odd things are fine.' }, { label: 'They ask around', value: 'Who, when and why?', sprite: 'chat', explain: 'People can explain what a computer can’t.' }, { label: 'They decide', value: 'Act, or let it go', sprite: 'scales', explain: 'Nobody gets in trouble because of a computer alone.' }] };
 
-const FA20_DIAGRAM: AnimatedVisual = { type: 'flow' as const, title: 'Event-Driven Streaming Architecture', nodes: [{ label: 'Producers', value: 'Market feeds, trading systems', color: '#3B82F6', sprite: 'stock-ticker', explain: 'The important word is that a producer publishes without knowing who is listening. Bolt on a new risk system next year and not one line of the market data feed has to change.' }, { label: 'Kafka Broker', value: '10M+ messages/sec', color: '#A451E6', sprite: 'funnel', explain: 'Wire 200 sources straight to 200 consumers and you are maintaining 40,000 separate connections. Route them all through this one box and every system maintains exactly one.' }, { label: 'Stream Processing', value: 'Flink/Spark transform live', color: '#F59E0B', sprite: 'calculator', explain: 'This is the box that does arithmetic on data that has not stopped moving. Batch waits for the day to end before it computes an average; this recomputes it on every tick that arrives.' }, { label: 'Consumers', value: 'Risk, dashboards, analytics', color: '#10B981', sprite: 'bar-chart', explain: 'All three read the same trade event and each one takes it at its own speed. Nothing here slows the others down, so a dashboard that freezes cannot stall the trading engine upstream.' }], footer: 'Sub-millisecond latency', sentiment: 'positive' as const, sprite: 'arrow-split' };
+const FA20_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'From a Trade to a Warning', nodes: [{ label: 'A trade happens', value: 'Right now', sprite: 'handshake', explain: 'It could be one of millions today.' }, { label: 'It goes on the belt', value: 'All in order', sprite: 'factory', explain: 'Nothing gets skipped.' }, { label: 'Programs grab it', value: 'Risk, fraud and records', sprite: 'magnet', explain: 'They all work at the same time.' }, { label: 'Someone gets warned', value: 'In about a second', sprite: 'phone', explain: 'Now they can do something about it.' }] };
 
-const FA20_DIAGRAM2: AnimatedVisual = { type: 'comparison' as const, title: 'Latency Requirements by Application', rows: [{ label: 'High-Frequency Trading', value: 'Microseconds (Citadel: 30μs)', explain: '30 microseconds is 0.00003 of a second, roughly a thousand times quicker than a blink. Citadel is not being fast for sport: a quote left stale for one millisecond is a quote a competitor has already picked off.' }, { label: 'Real-Time Risk', value: 'Seconds (15-sec refresh)', explain: '15 seconds looks sloppy next to the row above, and it is the right answer here. This number has to add up 300 million positions across every desk in the bank, and that sum cannot finish in a microsecond.' }, { label: 'Dashboards', value: 'Seconds to minutes', explain: 'A person glances at a screen a few times a minute at most, so refreshing faster than that buys nothing anyone can use. This row is where you stop spending money so the top row can have it.' }, { label: 'Regulatory Reporting', value: 'Minutes to hours', explain: 'Hours here is a requirement, not a failure. The report has to contain late corrections and cancelled trades that arrive after the fact, and an answer delivered in one second would have been written before those showed up.' }], footer: 'Match architecture to the need', sentiment: 'positive' as const };
+const FA20_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Does It Need to Be Fast?', rows: [{ label: 'Stopping a stolen card', value: 'Under a second', explain: 'Any slower, and the thief walks out with a TV.' }, { label: 'Watching a bank’s risk', value: 'A few seconds', explain: 'That’s plenty of time to react.' }, { label: 'Paying everybody at work', value: 'Every two weeks', explain: 'Nobody needs this in a split second.' }], sentiment: 'positive' };
 
-const FA21_DIAGRAM: AnimatedVisual = { type: 'flow' as const, title: 'How Machines Read Financial Text', nodes: [{ label: 'Tokenization', value: 'Break text into words', color: '#3B82F6', sprite: 'chain-break', explain: 'Nothing clever happens in this box. It cuts a 50,000 word filing into 50,000 countable pieces, and every step to the right is arithmetic on those pieces, so a bad split quietly ruins all three.' }, { label: 'Sentiment Analysis', value: 'Score tone −1 to +1', color: '#A451E6', sprite: 'scale-tip', explain: 'The whole scale is only 2 units wide, so the −0.32 from the opening pipeline sits about a third of the way toward as bad as it gets. That is not a crash warning, it is a filing that reads slightly more worried than neutral.' }, { label: 'Entity Recognition', value: 'Find companies, amounts', color: '#F59E0B', sprite: 'magnifier', explain: 'This box turns a sentence into a database row: Apple, Tim Cook, 89.5 billion dollars, Q4. Sentiment told you the mood, this is what tells you who the mood is about and how large the number attached to it was.' }, { label: 'Structured Features', value: 'Quantified signals', color: '#10B981', sprite: 'bar-chart', explain: 'A 100 page filing leaves here as about five numbers. That shrinkage is the entire point: no model can trade on prose, and it can absolutely trade on one column of scores stacked across 10,000 companies.' }], footer: 'FinBERT: 90%+ accuracy', sentiment: 'positive' as const, sprite: 'calculator' };
+const FA21_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'From Words to a Number', nodes: [{ label: 'Grab the words', value: 'News, reports and calls', sprite: 'newspaper', explain: 'It reads them the second they come out.' }, { label: 'Find the names', value: 'Who is this about?', sprite: 'magnifier', explain: 'Is it Apple the company, or apple the fruit?' }, { label: 'Score the mood', value: 'From bad to good', sprite: 'scales', explain: 'It should look at the whole sentence.' }, { label: 'A person checks it', value: 'Does that make sense?', sprite: 'check-badge', explain: 'Computers still miss jokes.' }] };
 
-const FA21_DIAGRAM2: AnimatedVisual = { type: 'comparison' as const, title: 'Dictionary vs Transformer NLP', rows: [{ label: 'Dictionary (Loughran-McDonald)', value: 'Counts words, misses context', explain: 'The word list has no memory of the word that came before. It sees declining in "despite declining margins, revenue surged" and marks the sentence down, when any reader hears that sentence as good news.' }, { label: 'FinBERT', value: '90%+ accuracy, context-aware', explain: '90 percent sounds ordinary until you line it up: that is 15 to 20 percent better than the word list on the same sentences. It buys that gain by reading the full sentence at once, so despite and surged land in the same thought.' }, { label: 'LLMs (GPT-4, BloombergGPT)', value: 'Summarize, extract, generate', explain: 'This is the only row that writes instead of scoring. It can compress a 100 page 10-K into two pages in seconds, and it can also hand you a revenue figure that appears nowhere in the filing, written just as confidently.' }], footer: 'But LLMs can hallucinate, verify', sentiment: 'positive' as const };
+const FA21_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Can You Trust It?', rows: [{ label: '“Sum up this report”', value: 'Mostly', explain: 'It’s good at this. Still, skim the report yourself.' }, { label: '“Is this good or bad news?”', value: 'Mostly', explain: 'Jokes and sarcasm still trick it.' }, { label: '“What was the profit?”', value: 'Go check', explain: 'It might make up a number. Look at the real report.' }], sentiment: 'positive' };
 
-const FA22_DIAGRAM: AnimatedVisual = { type: 'flow' as const, title: 'From Features to Predictions', nodes: [{ label: 'Feature Engineering', value: 'Momentum, volatility, ratios', color: '#3B82F6', sprite: 'calculator', explain: 'This first box settles roughly 80 percent of how good the model ends up being, before any model has been picked. The algorithm downstream can only work with the clues you hand it here, and Renaissance reportedly hands over thousands.' }, { label: 'Model Selection', value: 'XGBoost, regularized linear', color: '#A451E6', sprite: 'arrow-split', explain: 'The fancier option does not automatically win. Boosted trees catch curved relationships, but a regularized linear model is one you can walk a regulator through line by line, and when the signal is this thin the simple model loses less of itself to noise.' }, { label: 'Walk-Forward Validation', value: 'Respect time, no look-ahead', color: '#F59E0B', sprite: 'hourglass', explain: 'Train on 2015 to 2019, test on 2020, then slide the window forward and do it again. Shuffle those years at random instead and the model gets to read 2023 before it predicts 2020, which is not prediction, it is copying.' }, { label: 'Prediction', value: 'Live performance matches backtest', color: '#10B981', sprite: 'target', explain: 'This is the only box with a pass or fail on it. A model whose live number lands near its walk-forward number has genuinely learned something; one that falls from 8 percent to 0 was describing the past, not forecasting anything.' }], footer: 'Features drive 80% of performance', sentiment: 'positive' as const, sprite: 'network' };
+const FA22_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'No Peeking', nodes: [{ label: 'Learn from the past', value: 'Say, the first 5 years', sprite: 'book', explain: 'Pretend the rest hasn’t happened yet.' }, { label: 'Guess year 6', value: 'Write it down first', sprite: 'target', explain: 'Then see how you did.' }, { label: 'Now add year 6', value: 'And guess year 7', sprite: 'calendar', explain: 'It’s just like real life.' }, { label: 'Do it over and over', value: 'Did it keep working?', sprite: 'check-badge', explain: 'One good year could be luck. Ten is harder to fake.' }] };
 
-const FA22_DIAGRAM2: AnimatedVisual = { type: 'bars' as const, title: 'Net Alpha After Transaction Costs', items: [{ label: 'Gross Alpha', value: 100, displayValue: '0.50%', sprite: 'coin', explain: 'Half a percent per trade is what the model claims before anyone actually places the order. Every bar to the right of this one comes out of it, and not one of them is optional.' }, { label: 'Bid-Ask Spread', value: 30, displayValue: '−0.05%', sprite: 'price-tag', explain: 'You buy at the ask and sell at the bid, so you are slightly down the instant you are in, before the price has moved at all. That is a tenth of the whole edge paid just for the door.' }, { label: 'Market Impact', value: 60, displayValue: '−0.10%', sprite: 'cart', explain: 'Your own order moves the price. Buying size lifts the ask you are buying into, so the bigger the position the worse the fill, and that is why a signal that prints money on 5 million dollars can be worthless on 500 million.' }, { label: 'Net Alpha', value: 60, displayValue: '0.30%', sprite: 'piggy-bank', explain: '0.30 out of 0.50, so costs took 40 percent of the edge and never appeared anywhere in the backtest. Run those same two subtractions on a model earning 3 percent a year gross and it comes out negative.' }], footer: 'Costs are the silent killer of models', sentiment: 'positive' as const, sprite: 'receipt' };
+const FA22_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Where Did the 3% Go? (Example)', rows: [{ label: 'What the idea makes', value: '3% a year', explain: 'It looks great on paper.' }, { label: 'What 50 trades cost', value: '2.5% a year', explain: 'Each one costs 0.05%, and that adds up.' }, { label: 'What you keep', value: '0.5% a year', explain: 'A savings account could beat that.' }], sentiment: 'negative' };
 
-const FA23_DIAGRAM: AnimatedVisual = { type: 'comparison' as const, title: 'VaR vs Expected Shortfall', rows: [{ label: '95% VaR', value: '$10M, threshold of loss', explain: 'The $10M is a door, not a ceiling. On 95 days out of 100 you stay inside it, and on the other 5 you walk through it and the number stops describing anything.' }, { label: 'VaR Blind Spot', value: 'Says nothing about worst 5%', explain: 'Five percent of trading days is roughly 13 days a year, and VaR files a $12M day and a $500M day under the same word: breach.' }, { label: '95% Expected Shortfall', value: '$25M, average tail loss', explain: 'Average those 13 bad days and you get $25M, two and a half times the VaR figure. The $15M gap is the part a threshold can never show you.' }], footer: 'Basel III moved from VaR to ES', sentiment: 'negative' as const };
+const FA23_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'Run a Fire Drill', nodes: [{ label: 'Pick a disaster', value: 'Like 2008', sprite: 'bolt', explain: 'US stocks fell by more than half.' }, { label: 'Pretend it’s today', value: 'What would you lose?', sprite: 'calculator', explain: 'Use what you own right now.' }, { label: 'Would you make it?', value: 'Could you pay everybody?', sprite: 'shield', explain: 'If you couldn’t, that’s a problem.' }, { label: 'Fix it now', value: 'Not in the middle of it', sprite: 'first-aid', explain: 'You can’t buy an umbrella once you’re soaked.' }] };
 
-const FA23_DIAGRAM2: AnimatedVisual = { type: 'grid' as const, title: 'Beyond VaR: Modern Risk Frameworks', items: [{ label: 'Copula Models', value: 'Capture tail dependence', color: '#A451E6', sprite: 'magnet', explain: 'A copula asks a different question than correlation does: not how two assets drift on a quiet Tuesday, but whether they crash in the same week. US and European bank stocks sit near 0.5 day to day and near 0.85 in the tail.' }, { label: 'Liquidity-Adjusted VaR', value: 'Cost of selling under stress', color: '#F59E0B', sprite: 'hourglass', explain: 'A $20M portfolio can carry $45M of real risk if it takes five days to unwind and you give up 3 to 5 percent a day getting out. The position is not the risk, the exit is.' }, { label: 'Model Risk (SR 11-7)', value: 'Independent validation', color: '#EF4444', sprite: 'check-badge', explain: 'The London Whale desk rewrote its own VaR model, reported half the risk, and kept building the position. One outside reviewer checking that change was worth $6.2 billion.' }], footer: 'Banks maintain 2,000+ validated models', sentiment: 'positive' as const, sprite: 'compass' };
+const FA23_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Will 3 Loans All Go Bad? (Example)', rows: [{ label: 'If they’re separate', value: '1 in 1,000', explain: 'Each one has a 1 in 10 chance, so you multiply.' }, { label: 'If they’re tied together', value: 'Up to 1 in 10', explain: 'When one goes, they all go.' }], sentiment: 'negative' };
 
-const FA24_DIAGRAM: AnimatedVisual = { type: 'grid' as const, title: 'The Modern Financial Data Stack', items: [{ label: 'Apache Kafka', value: 'Streaming, billions of msgs/day', color: '#A451E6', sprite: 'bolt', explain: 'Billions of messages a day is the easy part. The hard part is order: if a buy and a sell land out of sequence your position is wrong, so Kafka guarantees the sequence, not just the speed.' }, { label: 'Apache Spark', value: 'In-memory, 100x faster batch', color: '#F59E0B', sprite: 'factory', explain: 'That 100x is the gap between a JPMorgan risk run that took 12 hours and one that finishes in 20 minutes. Overnight becomes before lunch, which means you can run the model twice and argue with the first answer.' }, { label: 'Data Lakes (S3)', value: 'Raw data, 95% cheaper storage', color: '#10B981', sprite: 'vault', explain: '23,000 dollars a month per petabyte against 500,000 plus. At the old price you had to guess which data mattered before you stored it. At the new price you keep everything and decide later.' }], footer: '1 PB on S3: $23K/mo vs $500K+', sentiment: 'positive' as const, sprite: 'funnel' };
+const FA24_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'How 100 Computers Do One Job', nodes: [{ label: 'Cut it into pieces', value: 'Like 100 stacks of paper', sprite: 'arrow-split', explain: 'Each computer gets one.' }, { label: 'Do them all at once', value: 'Nobody waits in line', sprite: 'network', explain: 'That’s where the speed comes from.' }, { label: 'Add up the answers', value: '100 answers become one', sprite: 'calculator', explain: 'This part takes a little time too.' }, { label: 'Give them back', value: 'Stop paying rent', sprite: 'coin', explain: 'You can rent computers by the hour.' }] };
 
-const FA24_DIAGRAM2: AnimatedVisual = { type: 'flow' as const, title: 'The Alternative Data Alpha Lifecycle', nodes: [{ label: 'Novel Dataset', value: '2-3% alpha, few users', color: '#10B981', sprite: 'seedling', explain: 'Two to three percent sounds tiny until you put it on a 10 billion dollar fund: that is 200 to 300 million a year. And it is paid for owning the photos before anyone else, not for reading them better.' }, { label: 'Adoption Rises', value: 'More funds use the signal', color: '#F59E0B', sprite: 'crowd', explain: 'Nothing about the data changed at this stage. The same cars are in the same parking lot. What changed is that thirty other funds are now counting them on the same Tuesday morning.' }, { label: 'Crowding', value: 'Alpha decays to 0.5-1%', color: '#EF4444', sprite: 'chart-down', explain: 'Going from 2 to 3 percent down to 0.5 to 1 percent is roughly a 70 percent pay cut on the exact same dataset. The signal is still true, it just reaches the price in hours instead of weeks, so there is nothing left to trade against.' }, { label: 'Find New Data', value: 'Continuous arms race', color: '#3B82F6', sprite: 'magnifier', explain: 'Point72 screens over 200 datasets a year and keeps 10 to 15, so about 93 percent get thrown out. The screening machine is the product, because any single dataset a rival can simply buy too.' }], footer: 'A $7B+ industry edge race', sentiment: 'positive' as const, sprite: 'clock' };
+const FA24_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Before You Buy the Data', rows: [{ label: 'Is it legal?', value: 'Check first', explain: 'Some data gets taken without asking.' }, { label: 'Can it find one person?', value: 'It shouldn’t', explain: 'Names and home addresses should be gone.' }, { label: 'Does everybody have it?', value: 'Then skip it', explain: 'It won’t help you if they all know.' }], sentiment: 'positive' };
 
-const FA25_DIAGRAM: AnimatedVisual = { type: 'flow' as const, title: 'Five-Layer Analytics Platform', nodes: [{ label: 'Ingestion', value: 'Kafka + API connectors', color: '#3B82F6', sprite: 'funnel', explain: 'This layer does no thinking at all, it only catches. Kafka is the same broker from lesson 20 moving over 10 million messages a second, and every tick it drops is a hole the four layers below will quietly analyse as if it were real.' }, { label: 'Storage', value: 'Data lake + warehouse', color: '#A451E6', sprite: 'vault', explain: 'Two stores, not one, and the split is the point. The lake keeps every raw file exactly as it landed, messy and cheap, while the warehouse keeps the cleaned tables queries actually run on. Delete the lake to save money and you can never go back and prove why a number was wrong.' }, { label: 'Processing', value: 'Spark + streaming', color: '#F59E0B', sprite: 'bolt', explain: 'Spark grinds through last night in a batch, streaming handles the ticks arriving right now. A real desk runs both, because the risk number needed at 9:31 and the report needed at midnight are not the same job and cannot share one engine.' }, { label: 'Analytics', value: 'Statistical + ML + NLP models', color: '#EF4444', sprite: 'lightbulb', explain: 'Everything from lesson 2 through lesson 22 fits inside this single box. That is the humbling read of the diagram: regression, Monte Carlo and sentiment scoring together are one layer out of five, and the other four decide whether any of it ever touches real data.' }, { label: 'Presentation', value: 'Dashboards, alerts, APIs', color: '#10B981', sprite: 'bar-chart', explain: 'A model nobody reads has changed nothing. Notice the three outputs run at three speeds: a dashboard someone chooses to open, an alert that goes and finds them, and an API another machine reads with no human in the loop at all.' }], footer: 'Goldman SecDB: $1T+ in assets', sentiment: 'positive' as const, sprite: 'ladder' };
+const FA25_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Do They Agree?', rows: [{ label: 'All 3 tools say yes', value: 'Good sign', explain: 'It’s still not a sure thing.' }, { label: '2 say yes, 1 says no', value: 'Find out why', explain: 'The one that disagrees might see something.' }, { label: 'They’re all over the place', value: 'Skip it', explain: 'There’s always another stock.' }], sentiment: 'positive' };
 
-const FA25_DIAGRAM2: AnimatedVisual = { type: 'grid' as const, title: 'The Arc of Financial Analytics', items: [{ label: 'Lessons 1-10', value: 'Foundations: stats, regression, ML', color: '#3B82F6', sprite: 'book', explain: 'Ten lessons to reach a mean, a regression line and a first model. It feels slow until the analytics layer needs an input, and then you notice that almost everything you feed it is one of these ten ideas wearing a heavier name.' }, { label: 'Lessons 11-22', value: 'Specialized domains & tools', color: '#A451E6', sprite: 'briefcase', explain: 'This is the stretch where the data stopped being a tidy price column. NLP alone opened the roughly 80 percent of financial information that arrives as text, and none of that text becomes a usable number without the statistics from the block on the left.' }, { label: 'Lessons 23-25', value: 'Risk, big data & integration', color: '#10B981', sprite: 'shield', explain: 'Three lessons, and not one of them makes a prediction. They ask what happens when the prediction is wrong, and whether the machinery can even carry the data. That is exactly why they sit at the end rather than the start.' }], footer: 'Disciplined integration wins', sentiment: 'positive' as const, sprite: 'graduation-cap' };
+const FA25_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Who Should Do It?', rows: [{ label: 'Read 5,000 reports', value: 'The computer', explain: 'It never gets bored.' }, { label: 'Spot what’s odd', value: 'Both of you', explain: 'It points it out, and you find out why.' }, { label: 'Decide what to do', value: 'You', explain: 'A computer can’t take the blame. You can.' }], sentiment: 'positive' };
 
 const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 1, What Is Financial Analytics?
   // ═══════════════════════════════════════════════════════════════
-  L(1,'What Is Financial Analytics?',30,[
+  L(1,'Which Shirt Really Sells Best?',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -371,16 +371,16 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 2, Descriptive Statistics for Finance
   // ═══════════════════════════════════════════════════════════════
-  L(2,'Descriptive Statistics for Finance',30,[
+  L(2,'The Average Lied',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Descriptive Statistics for Finance',
-      'In 1998, Long-Term Capital Management, run by two Nobel Prize winners, nearly crashed the global financial system because they underestimated a simple statistical concept: tail risk. Their models said the events of August 1998 should occur once every 10 billion years. They happened in a single week.',
-      'By the end of this lesson, you\'ll master the essential statistics, mean, median, mode, standard deviation, variance, and normal distribution, and understand why getting them wrong can cost billions.',
+      'The Average Lied',
+      'Ten people sit in a café. Each one makes $50,000 a year. Then someone who makes $1 billion walks in. Now the average is $91 million!',
+      'Learn which number to trust when somebody says “on average.”',
       'Bell curve showing S&P 500 annual return distribution with tail risk zones highlighted',
       FA2_HOOK_CHART
     ),
@@ -399,33 +399,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The fundamentals',
-      'Central Tendency: Mean, Median, and Mode',
+      'Three Kinds of Normal',
       [
-        'Central tendency means the centre of a dataset. The mean, or average, adds all values and divides by the count. The S&P 500\'s mean annual return since 1926 is about 10.3%, but one year at +50% or -40% drags it.',
-      'The median, the middle value once sorted, is about 13%, higher because crash years pull the mean down. The mode, the most common value, clusters around +15% to +20%. So the mean can hide how often stocks do well.'
+        'The mean is the average: add it all up, split it evenly. The median is the one in the middle. The mode shows up most. One wild number only wrecks the mean.',
+        'How far things usually land from the average is the standard deviation. Small is calm. Big is a roller coaster.',
       ],
       [
-        { term: 'Mean', definition: 'The arithmetic average of a dataset: sum of all values divided by the number of values. Sensitive to extreme outliers.', example: 'S&P 500 mean annual return: ~10.3% (1926-2024). This includes years of +40% and years of -40%, which pull the mean away from the typical experience.' },
-        { term: 'Median', definition: 'The middle value when data is arranged in order. More robust than the mean because outliers don\'t affect it.', example: 'S&P 500 median annual return: ~13%. Higher than the mean because extreme down years (2008: -38%) pull the mean lower but don\'t affect the median.' },
-        { term: 'Mode', definition: 'The most frequently occurring value in a dataset. Shows the most "typical" outcome.', example: 'The mode of S&P 500 annual returns clusters around +15% to +20%, strong positive years are actually the most common outcome.' },
+        { term: 'Mean', definition: 'The average. Add everything up, then split it evenly.', example: 'You score 80, 90 and 100. Your average is 90.' },
+        { term: 'Median', definition: 'The one in the middle, after you line them up from small to big.', example: 'Five friends line up by height. The third one is the median.' },
+        { term: 'Mode', definition: 'The one that shows up most often.', example: 'Most kids on your team wear a size 8 shoe. The mode is 8.' },
         { term: 'Skewness', definition: 'A measure of asymmetry in a distribution. Negative skewness means a longer left tail (more extreme losses than gains).', example: 'Stock returns have slight negative skewness, crashes tend to be sharper and faster than rallies. The 2020 COVID crash lost 34% in 23 trading days.' }
       ],
       'Two-panel diagram comparing measures of central tendency (mean, median, mode) with measures of dispersion (standard deviation, variance, range), with S&P 500 data examples',
       undefined,
       FA2_DIAGRAM,
       {
-        hint: 'Press each of the four rows. Open the median one second, because 13 percent sitting above a 10 percent mean is the number that trips almost everyone.',
-        recap: 'Four numbers that disagree with each other on purpose: mean 10, median 13, standard deviation 15. The spread is wider than the return, so one good year proves nothing and one bad year proves nothing. Lesson 1 defined financial analytics as turning data into decisions, and this is the first honest version of it: state how wide the outcomes are before you state what you expect. LTCM had the mean about right and the tails badly wrong, and the tails were the only part that mattered.',
+        recap: 'When someone says “on average,” ask two things. What’s the one in the middle? And how wild does it get?',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A stock has the following annual returns over 5 years: +20%, +15%, +25%, -40%, +30%. The mean return is 10%. However, if you invested $10,000, you\'d actually have $13,230 after 5 years (a compound annual return of ~5.7%). Why is the mean misleading here?',
-      ['The mean is always wrong, so analysts should never use it to describe a set of returns','The arithmetic mean doesn\'t account for compounding, a 40% loss requires a 67% gain to recover, so the sequence of returns matters','The calculation is incorrect, since adding the five yearly returns and dividing by five gives a different number','Standard deviation is the only statistic that matters, and the mean tells you nothing about real growth'],
+      'Nine workers make $40,000 each. Their boss makes $1 million. The company says its average pay is $136,000. Is that true?',
+      ['No, somebody did the math wrong','Yes, but nobody there makes close to that','Yes, so most of them must be rich','No, the average is always the middle one'],
       1,
-      'Correct! The arithmetic mean (10%) overstates actual investment performance because it ignores compounding effects. A -40% loss wipes out $4,000, and you need a 67% gain on the remaining $6,000 just to get back to even. The geometric mean (compound annual return) of ~5.7% is the true measure of investment growth. This is why financial analysts use geometric mean for multi-year return analysis.',
-      'The arithmetic mean of 10% ignores the impact of compounding. After losing 40%, you need to gain 67% just to break even, not 40%. The geometric mean (~5.7%) captures this asymmetry and is the correct measure for investment returns over multiple periods.'
+      'The math is right. But the worker in the middle makes $40,000, and that’s the number you’d want to know.',
+      'The math is right. But the worker in the middle makes $40,000, and that’s the number you’d want to know.'
     ),
 
     // Step 5, Interactive Graph
@@ -523,24 +522,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order these investments from LOWEST to HIGHEST standard deviation (volatility):',[
-      'U.S. Treasury Bills (SD: ~1%)',
-      'Investment-grade corporate bonds (SD: ~5%)',
-      'S&P 500 index fund (SD: ~15%)',
-      'Individual tech stock like Tesla (SD: ~50%)',
-      'Bitcoin (SD: ~80%)',
-      'Leveraged 3x ETFs (SD: ~45-90%)'
+    ds('Put these in order, from the calmest to the wildest.',[
+      'Cash in a savings account',
+      'Bonds from big, safe companies',
+      'A fund with 500 big companies',
+      'One hot tech stock',
+      'Bitcoin',
+      'A bet that triples every Bitcoin move'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('LTCM\'s models said the August 1998 losses were a 1-in-10-billion-year event. Black Monday in 1987 was a 20+ sigma event. Yet both happened within 11 years of each other. What does this tell you?',[
-      {label:'The models were perfectly fine, these were just incredibly unlucky events',outcome:'If two supposedly "impossible" events happen within 11 years, the models are wrong. Real financial returns have fat tails, extreme events occur far more often than the normal distribution predicts.',correct:false},
-      {label:'Financial returns do NOT follow a perfect normal distribution, they have fat tails, meaning extreme events are much more common than standard models predict',outcome:'Correct! This is the most important statistical insight in finance. The normal distribution is useful for typical conditions but systematically underestimates tail risk. Every robust financial model must account for fat tails.',correct:true},
-      {label:'Statistics are useless in finance because they can\'t predict anything',outcome:'Statistics are incredibly useful, but only if you understand their limitations. The problem wasn\'t statistics; it was blind faith in one statistical model (the normal distribution) without accounting for fat tails.',correct:false}
+    sc('Two Nobel Prize winners helped run a giant fund. Their math said a crash this bad would almost never happen. In 1998, it happened. What went wrong?',[
+      {label:'Nothing, they just had some really bad luck',outcome:'A day that “never” happens had already happened in 1987. If it keeps happening, the math is wrong.',correct:false},
+      {label:'Markets get wilder than their math said',outcome:'Right. There are a lot more crazy days than a neat formula shows, so you have to plan for them.',correct:true},
+      {label:'Math just doesn’t work for money',outcome:'Math still helps a lot. You just have to know what it leaves out.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('The S&P 500\'s arithmetic mean annual return since 1926 is about 10.3%. Due to volatility drag, the geometric mean (compound annual return) is approximately:',3,12,7,'%'),
+    sl('You have $100. It goes up 50% one year, and down 50% the next. The average is 0%. How much do you have now?', 40, 130, 75, '$', '$100 goes up to $150. Then half of that is gone, so you have $75. The average hid it.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -564,15 +563,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A colleague presents two investment options: Fund A has a mean return of 12% with a standard deviation of 30%. Fund B has a mean return of 9% with a standard deviation of 10%. Both are held for 20 years. Using what you\'ve learned about volatility drag and geometric mean, which fund likely produces more actual wealth?',
+    q('You’ll keep your money in one fund for 20 years. Fund A averages 12%, but swings by 30%. Fund B averages 9%, and only swings by 10%. Which one probably leaves you with more?',
       [
-        'Fund A, the higher mean return always wins over a long horizon no matter how volatile the path is',
-        'Fund B, its lower volatility means the geometric mean is closer to its arithmetic mean, so despite a lower average, the compound growth rate is competitive and the outcomes are far more predictable',
-        'They will produce identical results, since both funds are held for the same twenty-year period',
-        'You cannot compare them at all without first knowing the median return of each fund'
+        'Fund A, because 12% a year is more than 9%',
+        'Fund B, since big drops are hard to undo',
+        'They’ll end up exactly the same',
+        'There’s no way to compare them'
       ],
       1,
-      'Fund A: Geometric mean ≈ 12% - (30²/200) = 12% - 4.5% = ~7.5%. Fund B: Geometric mean ≈ 9% - (10²/200) = 9% - 0.5% = ~8.5%. Fund B actually has a higher compound growth rate despite a lower arithmetic mean! Over 20 years: Fund B turns $10,000 into ~$51,000 while Fund A turns it into ~$42,000. This is why volatility management is as important as return maximization.'
+      'Lose 50%, and you need to gain 100% to get back. With those swings, Fund A really grows about 7.5% a year, and Fund B about 8.5%.'
     ),
 
     // Step 18, Simulation Finale
@@ -614,7 +613,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Descriptive Statistics for Finance', [
+    summaryCards('The Average Lied', [
       { takeaway: 'Mean, median, and mode tell different stories', detail: 'S&P 500 mean: 10.3%, median: 13%, mode: ~17%. The mean is pulled down by extreme losses. Using only the mean can mislead, financial professionals use all three measures plus the geometric mean for compound growth.' },
       { takeaway: 'Standard deviation is the language of risk', detail: 'S&P 500 SD: ~15%. This means typical years range from -5% to +25%. But real returns have fat tails, extreme events occur 5-10x more often than the normal distribution predicts. LTCM learned this lesson at a cost of $4.6 billion.' },
       { takeaway: 'Volatility drag is real and matters', detail: 'The arithmetic mean (10.3%) overstates actual compound growth (geometric mean: ~7%) because losses hurt more than equal gains help. A -50% loss requires +100% to recover. Managing volatility is as important as maximizing returns.' }
@@ -622,7 +621,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Descriptive Statistics for Finance',
+      'The Average Lied',
       'Probability & Risk Assessment',
       'You\'ll learn how to quantify uncertainty using probability distributions, expected value, and risk metrics, the foundation of every financial decision from insurance to portfolio management.',
       25
@@ -652,18 +651,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 3, Probability & Risk Assessment
   // ═══════════════════════════════════════════════════════════════
-  L(3,'Probability & Risk Assessment',30,[
+  L(3,'You Win 9 Times Out of 10',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Probability & Risk Assessment',
-      'Nassim Taleb made $500M on Black Monday 1987 by betting on events his peers said had a 1-in-10,000 chance. His insight: financial markets have \'fat tails\', extreme events happen 10x more often than models predict.',
-      'By the end of this lesson, you\'ll understand probability distributions, expected value, Bayes\' theorem, and risk metrics like VaR and Sharpe ratio, the mathematical foundation of every financial decision from insurance pricing to portfolio management.',
+      'You Win 9 Times Out of 10',
+      'Here’s a game. Nine times out of ten, you win $10. The other time, you lose $100. Do you want to play?',
+      'Learn how to tell a good bet from a bad one, before you make it.',
       'Fat-tailed distribution overlaid on a normal distribution showing how extreme market events occur far more frequently than standard models predict',
-      { type: 'comparison' as const, title: 'Normal vs Fat-Tailed Distribution', rows: [{ label: 'Normal', value: 'Standard bell curve', explain: 'This curve puts 68 percent of outcomes inside one standard deviation and treats anything past three as a once in 350 years shock. Every risk number LTCM trusted came out of a curve shaped like this one.' }, { label: 'Fat-Tailed', value: '10x more extreme events', explain: 'The 10x is measured, not rhetorical. Since 1950 the S&P 500 has posted more than 20 moves of three standard deviations, and the bell curve rations those to about one every 350 years.' }], footer: 'Taleb: $500M from fat tails', sentiment: 'negative' as const }
+      { type: 'comparison', title: 'Play It 10 Times', rows: [{ label: 'You win 9 times', value: '+$90', explain: 'It feels great. You keep winning!' }, { label: 'You lose once', value: '-$100', explain: 'One bad turn takes all of it back, and more.' }, { label: 'You end up with', value: '-$10', explain: 'You won almost every time, and you still lost money.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -695,33 +694,32 @@ const lessons: PathwayLesson[] = [
     // Step 4, Core Teaching Slide
     teachingSlide(
       'Probability foundations',
-      'Probability Distributions in Finance',
+      'What’s a Bet Really Worth?',
       [
-        'Fat tails mean extremes beat the normal bell curve, where 68% sits within one standard deviation. Stocks rise 200%, fall 100% maximum. Since 1950 the S&P 500 had 20+ 3 standard deviation days; the curve predicts 1 per 350 years.',
-      'Expected value weights each outcome by its odds. A bet paying $10 with 90% chance, losing $100 with 10% chance, is worth -$1: 0.9 x $10 minus 0.1 x $100. You win often, but lose on average.'
+        'Multiply each result by its chance, then add them up. That’s the expected value. It tells you if a bet is worth it.',
+        'Most things bunch up in the middle, like people’s heights. That’s a normal distribution. But stocks have more crazy days than that. That’s a fat-tailed distribution.',
       ],
       [
-        { term: 'Normal Distribution', definition: 'A symmetric bell curve where 68% of outcomes fall within 1 SD, 95% within 2 SD, and 99.7% within 3 SD of the mean.', example: 'Models assuming normal returns calculate that a daily S&P 500 drop of 7%+ should happen once every 300,000 years. It has happened 8 times since 1950.' },
-        { term: 'Fat-Tailed Distribution', definition: 'A probability distribution with more extreme outcomes than a normal distribution predicts. Financial returns exhibit fat tails in both directions.', example: 'Black Monday 1987: -22.6% in one day was a 20+ sigma event under normal assumptions, so improbable it should never happen in the universe\'s lifetime.' },
-        { term: 'Expected Value', definition: 'The probability-weighted average of all possible outcomes. Calculated as the sum of each outcome multiplied by its probability.', example: 'A trade with 60% chance of +$500 and 40% chance of -$300 has EV = (0.6 x 500) + (0.4 x -300) = $300 - $120 = +$180.' },
+        { term: 'Normal Distribution', definition: 'A bell shape. Most things land near the middle, and very few land far away.', example: 'Most people are close to average height. Almost nobody is 8 feet tall.' },
+        { term: 'Fat-Tailed Distribution', definition: 'Like a bell shape, but crazy things happen a lot more often.', example: 'In 1987, stocks fell more than 20% in one day. The bell shape said that would never happen.' },
+        { term: 'Expected Value', definition: 'What you’d make on each try, on average, if you played over and over.', example: 'A $2 scratch ticket pays back about $1. So every ticket costs you a dollar.' },
         { term: 'Log-Normal Distribution', definition: 'An asymmetric distribution where the log of the variable is normally distributed. Stock prices follow this because they can\'t go below zero.', example: 'Amazon stock can rise from $100 to $1,000 (+900%) but can only fall to $0 (-100%). This asymmetry makes returns log-normally distributed.' }
       ],
       'Comparison chart showing normal distribution overlaid with actual S&P 500 return distribution, highlighting fat tails where extreme events cluster',
       undefined,
-      { type: 'comparison' as const, title: 'Probability Distributions Compared', rows: [{ label: 'Normal', value: 'Standard bell curve', explain: 'Read the width, not the peak. Under this curve a 7 percent one day drop in the S&P 500 arrives once every 300,000 years. It has arrived 8 times since 1950.' }, { label: 'Fat-Tailed', value: 'More extreme outcomes than predicted', explain: 'Black Monday fell 22.6 percent in one session, roughly 20 standard deviations out. The bell curve says that should not happen once in the lifetime of the universe, and it happened on a Monday in October 1987.' }], footer: 'EV = Sum(P x O)', sentiment: 'positive' as const },
+      { type: 'comparison', title: 'Two Bets', rows: [{ label: 'Win $10 most of the time', value: 'Worth -$1 a try', explain: 'You lose $100 the other 10% of the time. $9 minus $10 is -$1.' }, { label: 'Win $100 once in a while', value: 'Worth +$12 a try', explain: 'You win 20% of the time, and lose $10 the rest. $20 minus $8 is $12.' }], sentiment: 'positive' },
       {
-        hint: 'Press either row of the distributions comparison. I will show you how often the real S&P 500 has landed in the zone the bell curve calls impossible.',
-        recap: 'Lesson 2 handed you the standard deviation as a clean way to describe spread. Lesson 3 is the warning label on it: real returns are fat tailed, so a three standard deviation day that the bell curve rations to one per 350 years has hit the S&P 500 more than 20 times since 1950. Size a decision by expected value, the payoff weighted by its probability, not by how often you win.',
+        recap: 'Don’t ask how often you’ll win. Ask how much you’ll win, how much you’ll lose, and how likely each one is.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A trade has a 95% chance of making $1,000 and a 5% chance of losing $25,000. Most people would take this bet because they win 95% of the time. What is the expected value?',
-      ['Positive, because a 95% win rate means the trade has to make money over a long run of bets', 'Negative: (0.95 x $1,000) + (0.05 x -$25,000) = $950 - $1,250 = -$300 per trade', 'Zero, because the frequent small wins and the rare large loss cancel each other out exactly', 'Cannot be calculated, since the size of the loss makes the expected value impossible to estimate'],
+      'A bet makes you $1,000 95% of the time. The other 5%, you lose $25,000. Should you keep playing it?',
+      ['Yes, because you win almost every time', 'No, because you lose about $300 a try', 'Yes, it all evens out in the end', 'There’s no way to know until you try'],
       1,
-      'Correct! Despite winning 95% of the time, the expected value is -$300 per trade. This is exactly how LTCM operated, they won on most trades but the rare catastrophic losses wiped out all gains and more. Expected value, not win rate, determines long-term profitability. Casinos use this same math: they lose on individual bets all the time but maintain a positive expected value across millions of bets.',
-      'The expected value is (0.95 x $1,000) + (0.05 x -$25,000) = $950 - $1,250 = -$300. Despite a 95% win rate, the magnitude of the 5% loss makes this a losing proposition. This is why expected value, not probability of winning, is the correct decision metric.'
+      '95% of $1,000 is $950. 5% of $25,000 is $1,250. So each try costs you about $300.',
+      '95% of $1,000 is $950. 5% of $25,000 is $1,250. So each try costs you about $300.'
     ),
 
     // Step 5, Interactive Graph
@@ -811,23 +809,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order these steps for conducting a Bayesian risk assessment:',[
-      'Establish prior probability (e.g., 10% chance of recession based on historical frequency)',
-      'Identify new evidence (e.g., yield curve inverts, unemployment rises)',
-      'Calculate likelihood ratio, how often this evidence appears before recessions vs. normal times',
-      'Apply Bayes\' theorem to compute updated (posterior) probability',
-      'Make investment decision based on the updated probability estimate'
+    ds('You smell smoke. Put your thinking in order.',[
+      'Think about how often fires really happen',
+      'Notice something new, like the smoke',
+      'Ask how often smoke means a fire',
+      'Change your mind by that much',
+      'Decide what to do'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You manage a $10 million portfolio with a 95% daily VaR of $200,000. Your boss says "We can\'t lose more than $200K in a day, the VaR proves it." How do you respond?',[
-      {label:'Agree, VaR guarantees we can\'t lose more than $200K',outcome:'VaR does NOT guarantee a maximum loss. It says 5% of trading days (~12 per year) will see losses EXCEEDING $200K. Those losses could be $500K, $2M, or more. This misunderstanding of VaR contributed to the 2008 crisis.',correct:false},
-      {label:'Explain that VaR only shows the threshold, on 5% of days (~12/year) losses will exceed $200K, potentially by multiples. Recommend also monitoring CVaR (Expected Shortfall) to understand worst-case severity',outcome:'Exactly right. VaR is a floor for bad days, not a ceiling. CVaR measures the average loss during those worst 5% days. If CVaR is $800K, you know the worst days average 4x the VaR threshold. Both metrics together give a complete risk picture.',correct:true},
-      {label:'Suggest eliminating all risk by moving to 100% cash',outcome:'Eliminating risk also eliminates return. The goal is to understand and manage risk, not eliminate it. VaR and CVaR together help you take appropriate risks with full awareness of potential downsides.',correct:false}
+    sc('You run a $10 million fund. A report says that 95% of the time, you won’t lose more than $200,000 in a day. Your boss says, “Great, so that’s the most we can lose.” What do you say?',[
+      {label:'“Yep, so we can relax, that’s the worst it gets”',outcome:'It isn’t. About 12 days a year will be worse, and some could be a lot worse.',correct:false},
+      {label:'“No, the other days could be much worse”',outcome:'Right. The report tells you where the bad days start. It doesn’t tell you where they stop.',correct:true},
+      {label:'“Let’s sell it all and hold cash”',outcome:'Then you can’t lose, but you can’t grow either. Just know what you’re risking.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('The S&P 500 has a historical Sharpe ratio of approximately 0.4. Renaissance Technologies\' Medallion Fund is widely considered the best-performing hedge fund ever. What is the Medallion Fund\'s estimated Sharpe ratio?',0,5,2,''),
+    sl('You pay $5 to roll a die. If it lands on 6, you get $24. On average, how much do you get back each time you play?', 0, 12, 4, '$', 'You win one roll out of 6, and $24 split 6 ways is $4. You’d pay $5 to get $4 back, so don’t play.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -852,15 +850,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A client wants to invest in a hedge fund that advertises a Sharpe ratio of 3.5 and has never had a losing month in 10 years. Using your knowledge of probability and risk metrics, what should concern you most?',
+    q('A fund says it’s gone up almost every month for 10 years. It hardly ever has a bad one. What should you think?',
       [
-        'Nothing, a high Sharpe ratio and a decade with no losing months simply proves the fund is well managed',
-        'A sustained Sharpe of 3.5 with zero losing months is statistically near-impossible in legitimate markets, this pattern matches Madoff\'s Ponzi scheme, which reported a Sharpe ~2.5 with almost no losing months before being exposed as a $65B fraud',
-        'The Sharpe ratio is too low, since a genuinely safe fund should report a Sharpe ratio above 5.0',
-        'The fund needs more losing months to be properly diversified, and you should ask it to add some'
+        'It’s the safest place for your money',
+        'It could be a scam, so stay away',
+        'It needs a few more bad months',
+        'It must have the fastest computers'
       ],
       1,
-      'Bernie Madoff\'s fund reported an impossibly consistent Sharpe ratio (~2.5) with almost no losing months over decades. Legitimate funds, even the best, have losing months. Renaissance\'s Medallion Fund, the greatest ever, still had occasional losses. A Sharpe above 3.0 sustained over 10 years with zero losing months violates probability: even a fund with true 20% annual returns and 5% volatility would statistically have several losing months per year. This is a major red flag for fraud.'
+      'Real funds have bad months. Bernie Madoff’s almost never did, and it turned out to be a $65 billion lie.'
     ),
 
     // Step 18, Simulation Finale
@@ -910,7 +908,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Probability & Risk Assessment', [
+    summaryCards('You Win 9 Times Out of 10', [
       { takeaway: 'Expected value trumps win rate', detail: 'A strategy that wins 95% of the time can still lose money if the 5% losses are large enough. LTCM won consistently for 4 years before catastrophic tail losses destroyed the fund. Always calculate expected value: sum of (probability x outcome) for all scenarios.' },
       { takeaway: 'Fat tails make "impossible" events common', detail: 'Normal distributions say daily S&P drops of 7%+ should happen once in 300,000 years. It has happened 8+ times since 1950. Taleb made $500M by recognizing that extreme events are 10x more common than models predict. Build risk frameworks for the real world, not the theoretical one.' },
       { takeaway: 'VaR is a floor, not a ceiling', detail: 'Value at Risk tells you the threshold of losses but not how bad they can get. A 95% VaR of $1M means losses exceed $1M on 5% of days (~12/year). CVaR and stress testing reveal what happens beyond that threshold, which is where financial crises live.' }
@@ -918,7 +916,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Probability & Risk Assessment',
+      'You Win 9 Times Out of 10',
       'Regression Analysis & Forecasting',
       'You\'ll learn how regression analysis quantifies relationships between variables, from calculating a stock\'s beta to building factor models. Plus a case study on how CAPM and the beta coefficient revolutionized portfolio management.',
       25
@@ -947,18 +945,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 4, Regression Analysis & Forecasting
   // ═══════════════════════════════════════════════════════════════
-  L(4,'Regression Analysis & Forecasting',30,[
+  L(4,'Does Ice Cream Cause Shark Attacks?',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Regression Analysis & Forecasting',
-      'A stock\'s beta, calculated through regression, tells you its sensitivity to market moves. Tesla\'s beta of 2.0 means it moves roughly 2x the market. When the S&P drops 10%, Tesla typically falls 20%.',
-      'By the end of this lesson, you\'ll understand linear regression, R-squared, correlation vs. causation, time series analysis, and the beta coefficient, the tools that power billions of dollars in portfolio management decisions.',
+      'Does Ice Cream Cause Shark Attacks?',
+      'When people buy more ice cream, there are more shark attacks too. So does ice cream make sharks angry? Nope. It’s just summer.',
+      'Learn how to spot a real pattern, and how to spot a fake one.',
       'Scatter plot with regression line showing Tesla returns vs S&P 500 returns, illustrating a beta of 2.0 with steeper slope',
-      { type: 'line' as const, title: 'Tesla Returns vs S&P 500 (Beta = 2.0)', points: [{ label: 'S&P -10%', value: '10', explain: 'The market drops 10 percent and Tesla drops about 20. A 1,000 dollar position is worth 800, not 900. Beta does not pick sides: it doubles the down days exactly as hard as the up days.' }, { label: 'S&P -5%', value: '30', explain: 'Halve the market move and you halve the Tesla move: 5 percent down for the S&P is about 10 percent down here. The multiple stays the same at every point, which is what makes it a straight line.' }, { label: 'S&P 0%', value: '50', explain: 'Market flat, and beta predicts Tesla flat too. That is the entire claim this line makes: it only speaks to the part of the move that comes from the market. Whatever Tesla does on a flat market day is alpha and company news, and the slope says nothing about it.' }, { label: 'S&P +5%', value: '70', explain: 'Up 5 for the market, up about 10 here. You get the same 2x going up as coming down, so a high beta is not a promise of profit, it is a measure of how loud the ride is.' }, { label: 'S&P +10%', value: '90', explain: 'Market up 10, Tesla up about 20. Draw one line through five points like these and its steepness is beta. That single slope is the number the rest of this lesson is built on.' }], trend: 'up' as const, footer: 'Tesla: 2x market sensitivity', sentiment: 'positive' as const }
+      { type: 'flow', title: 'What’s Really Going On', nodes: [{ label: 'It gets hot', value: 'School’s out', sprite: 'umbrella', explain: 'This is the real cause of both.' }, { label: 'People buy ice cream', value: 'Because it’s hot', sprite: 'receipt', explain: 'More heat means more cones.' }, { label: 'People go swimming', value: 'Also because it’s hot', sprite: 'anchor', explain: 'More people in the water means more shark bites.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -1001,33 +999,32 @@ const lessons: PathwayLesson[] = [
     // Step 4, Core Teaching Slide
     teachingSlide(
       'Regression fundamentals',
-      'Linear Regression: The Engine of Financial Analysis',
+      'Find the Line',
       [
-        'Linear regression fits a best fit line: Y = a + bX. The slope, beta, measures sensitivity to the market. Beta 1.5 means the stock moves 1.5% per 1% market move. Tesla\'s 2.0 amplifies market moves by 2x.',
-      'R-squared shows how much of a stock\'s move the market explains: 0.70 means 70%, 30% is company risk. S&P 500: 1.0. Apple: 0.3-0.5. Biotechs: under 0.1. Correlation is not causation: the market matched Bangladeshi butter 0.99 in 1983-1993.'
+        'Put dots on a graph, then draw the line that fits best. That’s linear regression. For a stock, its steepness is the beta coefficient. A beta of 2 moves twice as much as the market.',
+        'How well the line fits is R-squared. And a pattern isn’t a cause. Just ask the sharks.',
       ],
       [
-        { term: 'Linear Regression', definition: 'A statistical method that finds the best-fit line through data points, expressing Y = a + bX. In finance, it quantifies the relationship between a stock\'s returns and market returns.', example: 'Regressing Tesla\'s monthly returns against the S&P 500 yields: Tesla Return = 0.5% + 2.0 x Market Return. The slope (2.0) is Tesla\'s beta.' },
-        { term: 'R-Squared', definition: 'The proportion of variance in the dependent variable explained by the independent variable(s). Ranges from 0 to 1. Higher means the model explains more of the data.', example: 'Apple\'s R-squared vs. S&P 500: ~0.35. This means 35% of Apple\'s price movements are explained by the broad market; 65% is Apple-specific.' },
-        { term: 'Beta Coefficient', definition: 'The slope of the regression line between a stock\'s returns and market returns. Measures systematic (market) risk. Beta > 1 means more volatile than the market.', example: 'Tesla beta: ~2.0 (moves 2x the market). Utilities beta: ~0.5 (moves half the market). Gold: ~0 (nearly independent of stocks).' },
+        { term: 'Linear Regression', definition: 'Finding the straight line that fits a bunch of dots the best.', example: 'You plot hours you studied and your test scores. The line shows how much each hour helps.' },
+        { term: 'R-Squared', definition: 'How well the line fits the dots. 1 is perfect, and 0 is useless.', example: 'If the dots look like a string of beads, it’s high. If they look like spilled rice, it’s low.' },
+        { term: 'Beta Coefficient', definition: 'How much a stock moves when the whole market moves.', example: 'The market drops 10%. A stock with a beta of 2 drops about 20%.' },
         { term: 'Correlation vs. Causation', definition: 'Correlation measures the strength of a linear relationship between two variables (-1 to +1). Causation means one variable directly influences the other. Correlation does NOT imply causation.', example: 'From 1999-2009, the S&P 500 correlated 0.99 with butter production in Bangladesh. No causal link exists, this is a spurious correlation.' }
       ],
       'Scatter plot with regression line showing stock returns (Y) vs market returns (X), with slope labeled as beta and annotations for R-squared',
       undefined,
-      { type: 'comparison' as const, title: 'Regression: Finding Beta', rows: [{ label: 'Market Return (X)', value: 'Independent variable', explain: 'X is what you explain WITH, so market return goes on the bottom axis. The order is not cosmetic: regress the market on Tesla instead and the slope you get back answers a completely different question.' }, { label: 'Stock Return (Y)', value: 'Dependent variable', explain: 'Y is what you are trying to explain. Line up 60 monthly Tesla returns against the same 60 market months, and every dot on the chart is one month of that pair. Five years of history collapses into one line.' }, { label: 'Slope', value: 'Beta coefficient', explain: 'The slope is beta, and it is the only piece of this picture most investors ever quote. A steepness of 2.0 means every 1 percent the market moves is worth 2 percent to you, in whichever direction it goes.' }, { label: 'R-squared', value: '% explained', explain: 'Beta says how hard the stock reacts, R-squared says how much of the story the market covers at all. Apple sits near 0.35, so 65 percent of what Apple does has nothing to do with the market and beta is silent about it.' }], footer: 'Slope = Beta', sentiment: 'positive' as const },
+      { type: 'comparison', title: 'The Market Drops 10%. Now What?', rows: [{ label: 'Beta of 0.5', value: 'Drops about 5%', explain: 'Think of a company that sells toothpaste. People buy it no matter what.' }, { label: 'Beta of 1', value: 'Drops about 10%', explain: 'It moves with everybody else.' }, { label: 'Beta of 2', value: 'Drops about 20%', explain: 'Think of a hot tech stock. It swings hard both ways.' }], sentiment: 'negative' },
       {
-        hint: 'Press any row of this regression setup. X, Y, the slope and R-squared each hide a different piece of what beta is really telling you.',
-        recap: 'Regression splits a stock into two parts: the part the market drags around, and the part that is purely its own. The slope, beta, sizes the first part, and R-squared tells you how large that part is. Lesson 2 gave you standard deviation, one number for all the wobble in a stock. Beta is sharper, because it says where the wobble comes from, and that is the number 30 trillion dollars gets priced off.',
+        recap: 'A line can show you a pattern, but it can’t tell you why. Always ask what’s really causing it.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A stock has a beta of 0.5 and the market drops 20%. Based on regression analysis, approximately how much would you expect this stock to decline?',
-      ['20%, because every stock ultimately moves one-for-one with the broad market during a downturn','10%, beta of 0.5 means it moves half as much as the market','40%, because a beta below 1.0 actually amplifies losses while dampening gains','0%, because a low beta means the stock is fully protected from any market decline'],
+      'A stock has a beta of 0.5. The whole market drops 20%. About how much does the stock drop?',
+      ['20%','10%','40%','0%'],
       1,
-      'Correct! A beta of 0.5 means the stock has half the market sensitivity. When the market drops 20%, a 0.5-beta stock is expected to drop approximately 10% (0.5 x 20%). This is why utility stocks (typical beta: 0.4-0.6) are considered "defensive", they decline less during market downturns. Beta is the key output of regressing a stock\'s returns against market returns.',
-      'Beta measures market sensitivity via regression. A beta of 0.5 means the stock moves approximately half as much as the market. A 20% market decline implies roughly a 10% decline for this stock (0.5 x 20%). This is why beta is the most important single number from a regression analysis.'
+      'Half of 20 is 10. A low beta means a smaller drop, but it’s not zero.',
+      'Half of 20 is 10. A low beta means a smaller drop, but it’s not zero.'
     ),
 
     // Step 5, Interactive Graph
@@ -1106,23 +1103,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order these steps for calculating a stock\'s beta using regression:',[
-      'Gather 60 months of monthly returns for the stock and the market index (e.g., S&P 500)',
-      'Plot the stock\'s monthly returns (Y-axis) against the market\'s monthly returns (X-axis)',
-      'Run a linear regression to find the line of best fit: Stock Return = Alpha + Beta x Market Return',
-      'Extract the slope coefficient, this is the stock\'s beta (sensitivity to market movements)',
-      'Check R-squared to determine how much of the stock\'s movement is explained by the market'
+    ds('How wild is this stock? Put the steps in order.',[
+      'Look up how the stock moved each month',
+      'Look up how the whole market moved too',
+      'Make each month a dot on a graph',
+      'Draw the line that fits the dots best',
+      'See how steep the line is'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('Your colleague recommends buying a stock because "it has a correlation of 0.95 with GDP growth, and GDP is expected to grow 3% next year." What is the critical flaw in this reasoning?',[
-      {label:'There is no flaw, high correlation with GDP growth is a valid buy signal',outcome:'Correlation does not imply causation, and past correlations can break down. Many variables correlate with GDP growth simply because both trend upward over time. Without a causal mechanism, the relationship may be spurious and unreliable for prediction.',correct:false},
-      {label:'Correlation is not causation. The 0.95 correlation may be spurious (both trend upward over time). Even if the relationship is genuine, correlation measures the historical relationship, which may not hold in the future. You need to test for causation and check out-of-sample prediction before making investment decisions',outcome:'Exactly right. Spurious correlations abound in finance. Even genuine correlations can break down. The proper approach: establish a causal mechanism (economic theory), test out-of-sample, and consider confounding variables before using any regression output for investment decisions.',correct:true},
-      {label:'The correlation should be exactly 1.0 to be useful',outcome:'No correlation in finance is exactly 1.0. The issue isn\'t the magnitude but the interpretation: correlation describes a statistical relationship, not a causal one. A spurious correlation of 0.95 is just as useless for prediction as one of 0.30.',correct:false}
+    sc('Your friend says, “Stocks go up in years when my team wins the Super Bowl. We won, so let’s buy!” What do you say?',[
+      {label:'“Great, let’s buy some”',outcome:'A football game can’t move the stock market. Those years were just luck.',correct:false},
+      {label:'“Why would a game change stocks?”',outcome:'Good question. If nobody can explain why it works, it probably doesn’t.',correct:true},
+      {label:'“Only if it works every single time”',outcome:'Even a perfect pattern can be luck. Check enough things, and some will always match.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('Tesla has a beta of approximately 2.0. If the S&P 500 drops 15% during a market correction, approximately how much would you expect Tesla to decline (in percentage)?',5,50,30,'%'),
+    sl('Your lemonade stand sells 20 cups on a cool day. For each degree it gets hotter, you sell 2 more. It’s 10 degrees hotter today. How many cups will you sell?', 0, 80, 40, ' cups', 'Start at 20, then add 2 for each of the 10 degrees. That’s all a line is: a start, plus steps.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -1147,15 +1144,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A hedge fund backtested a strategy using 50 variables and found it would have returned 40% annually over the past 10 years with an R-squared of 0.97. In live trading, the strategy lost 15% in its first year. What most likely happened?',
+    q('A fund mixed 50 clues together until they “explained” the past 10 years almost perfectly. Then it used them for real, and lost 15%. What happened?',
       [
-        'The market simply changed, and no regression model can ever keep working once conditions shift',
-        'The fund experienced classic overfitting, 50 variables fit the noise in historical data perfectly (R-squared 0.97) but the "patterns" were random coincidences with no predictive power. The backtested returns were an illusion created by data mining',
-        'The strategy just needed more leverage, which would have amplified the backtested 40% into a real gain',
-        'An R-squared of 0.97 is too low, and the strategy would only work with an R-squared of exactly 1.0'
+        'The whole market changed overnight',
+        'Its patterns were mostly just luck',
+        'It should have bet a lot more money',
+        'It needed 100 clues, not only 50'
       ],
       1,
-      'This is textbook overfitting. With 50 variables and 10 years of data, you can always find combinations that explain past returns. But most of these "patterns" are noise, random correlations that won\'t repeat. The R-squared of 0.97 was a warning sign, not a strength: legitimate financial models rarely achieve R-squared above 0.5. The solution: simpler models, out-of-sample testing, and healthy skepticism of too-good-to-be-true backtests.'
+      'Try enough clues, and some will match by accident. It’s like seeing faces in the clouds.'
     ),
 
     // Step 18, Simulation Finale
@@ -1205,7 +1202,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Regression Analysis & Forecasting', [
+    summaryCards('Does Ice Cream Cause Shark Attacks?', [
       { takeaway: 'Beta measures systematic risk through regression', detail: 'A stock\'s beta is the slope of regressing its returns against the market. Beta 2.0 (Tesla) means 2x market sensitivity. CAPM, E(R) = Rf + Beta(Rm - Rf), uses beta to calculate expected returns and manages $30+ trillion in assets. But beta changes over time and must be regularly recalculated.' },
       { takeaway: 'Correlation is not causation, ever', detail: 'The S&P 500 correlated 0.99 with Bangladeshi butter production for a decade. Spurious correlations are everywhere in finance. Regression quantifies relationships but cannot prove causation. Only economic theory and out-of-sample testing can validate whether a statistical relationship is genuine and predictive.' },
       { takeaway: 'Overfitting is the silent killer of financial models', detail: 'More variables always increase R-squared in-sample but destroy out-of-sample prediction. Hedge funds have lost billions on overfitted backtests. The gold standard: simple models with theoretically justified variables, tested on data they\'ve never seen. If it looks too good to be true, it\'s overfitting.' }
@@ -1213,7 +1210,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Regression Analysis & Forecasting',
+      'Does Ice Cream Cause Shark Attacks?',
       'Financial Modeling Fundamentals',
       'You\'ll learn how to build three-statement financial models (income statement, balance sheet, cash flow), perform sensitivity analysis, and avoid common modeling errors. Plus a case study on how Enron used manipulated models to hide $74 billion in debt.',
       25
@@ -1242,18 +1239,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 5, Financial Modeling Fundamentals
   // ═══════════════════════════════════════════════════════════════
-  L(5,'Financial Modeling Fundamentals',30,[
+  L(5,'The $6 Billion Spreadsheet',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Financial Modeling Fundamentals',
-      'JPMorgan\'s \'London Whale\' lost $6.2 billion partly because a risk model had a copy-paste error in an Excel formula. Financial models are only as good as their assumptions and construction.',
-      'By the end of this lesson, you\'ll understand three-statement models, sensitivity analysis, scenario modeling, and the critical assumptions that make or break financial models, skills used daily by every investment banker, analyst, and CFO on Wall Street.',
+      'The $6 Billion Spreadsheet',
+      'In 2012, JPMorgan lost $6.2 billion on one bad bet. Part of the problem was a spreadsheet mistake. It made the risk look half as big.',
+      'Learn how to guess what a company will do, and how to test your guess.',
       'Three interconnected financial statements flowing into each other with assumption drivers highlighted and error indicators',
-      { type: 'flow' as const, title: 'Three-Statement Financial Model', nodes: [{ label: 'Income Statement', value: 'Revenue - Expenses = Net Income', color: '#B862ED', sprite: 'receipt', explain: 'This one covers a window of time, a quarter or a year, and then resets to zero. Sell something for $100 that cost you $70 and it reports $30 of profit, even if the customer has not actually paid you yet. That gap between profit reported and money received is the reason the other two boxes exist.' }, { label: 'Balance Sheet', value: 'Assets = Liabilities + Equity', color: '#F59E0B', sprite: 'scales', explain: 'This is a photograph taken on one single day, not a window. The two sides are forced to match, so borrowing $500 million adds $500 million of assets and $500 million of liabilities on the same day and nothing about the business got better. Balancing proves the arithmetic, it does not prove the company is healthy.' }, { label: 'Cash Flow', value: 'Operating + Investing + Financing', color: '#10B981', sprite: 'stack-cash', explain: 'Three separate buckets, and which bucket the money came from matters more than the total. Cash can climb all year while the operating bucket stays negative, because the financing bucket brought in borrowed money. Cash from lenders has to be paid back, cash from customers can happen again next quarter.' }], footer: 'London Whale: $6.2B Loss', sentiment: 'negative' as const, sprite: 'network' }
+      { type: 'comparison', title: 'One Wrong Cell', rows: [{ label: 'What the sheet said', value: 'Half the risk', explain: 'It divided by the wrong number.' }, { label: 'What was true', value: 'Twice as risky', explain: 'So the traders felt safe, and kept betting.' }, { label: 'The bill', value: '$6.2 billion', explain: 'People had been copying and pasting numbers by hand.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -1302,33 +1299,32 @@ const lessons: PathwayLesson[] = [
     // Step 4, Core Teaching Slide
     teachingSlide(
       'Three-statement models',
-      'The Architecture of Financial Models',
+      'It’s Only as Good as Your Guesses',
       [
-        'A three-statement model links the income statement, balance sheet, and cash flow statement, so one change flows through all three. Roughly 7-10 assumptions drive 90% of the output. JPMorgan\'s London Whale formula error helped cause $6.2 billion in losses.',
-      'Sensitivity analysis changes one assumption: revenue growth from 15% to 10%. Scenario modeling changes several at once: revenue down 20%, margins down 5%, debt costs up 2%. Enron showed only best cases, a $74 billion illusion.'
+        'Three reports show what a company earned, what it owns, and its cash. Hook them together, and you have a three-statement model. Change one number, and they all move.',
+        'Now test your guesses. Changing one is sensitivity analysis. Changing a few at once is scenario analysis.',
       ],
       [
-        { term: 'Three-Statement Model', definition: 'An integrated financial model linking the income statement, balance sheet, and cash flow statement. Changes in one statement automatically flow through to the others.', example: 'If you increase revenue by 10% in the income statement, net income rises, retained earnings on the balance sheet increase, and operating cash flow on the cash flow statement improves, all automatically.' },
+        { term: 'Three-Statement Model', definition: 'A spreadsheet that connects what a company earns, owns and has in cash.', example: 'Your lemonade stand sells more. So you earn more, you own more, and your cash jar fills up.' },
         { term: 'Assumptions & Drivers', definition: 'The key inputs that determine a model\'s output: revenue growth, margins, capex, working capital, tax rate, etc. Typically 7-10 assumptions drive 90% of the model\'s valuation.', example: 'Changing Tesla\'s revenue growth assumption from 30% to 20% in a model might reduce the DCF valuation by 40%, a single assumption change with enormous impact.' },
-        { term: 'Sensitivity Analysis', definition: 'Systematically varying one assumption at a time to measure its impact on the model\'s output. Often displayed as a sensitivity table showing how valuation changes across assumption ranges.', example: 'A sensitivity table showing Apple\'s valuation at growth rates of 5%, 10%, 15%, 20% and discount rates of 8%, 10%, 12%, 12 scenarios from a single table.' },
-        { term: 'Scenario Analysis', definition: 'Modeling multiple assumptions changing simultaneously to represent different futures: base case (most likely), bull case (optimistic), and bear case (pessimistic).', example: 'Bear scenario for a bank: GDP -3%, defaults +5%, interest rates -2%, loan losses double. All assumptions change together to model a realistic recession impact.' }
+        { term: 'Sensitivity Analysis', definition: 'Change one guess, and see how much the answer moves.', example: 'What if lemons cost double, and nothing else changes?' },
+        { term: 'Scenario Analysis', definition: 'Change a few guesses at once, like you’re telling a story about a good or bad year.', example: 'What if it rains all week, lemons cost double, and your helper quits?' }
       ],
       'Three financial statements connected by arrows showing how net income flows from the income statement to the balance sheet, and how balance sheet changes feed the cash flow statement',
       undefined,
-      { type: 'flow' as const, title: 'Three-Statement Model Architecture', nodes: [{ label: 'Income Stmt', value: 'Net Income flows down', color: '#B862ED', sprite: 'funnel', explain: 'Exactly one number leaves this box: net income. Push the revenue growth assumption from 15 percent to 20 percent and every later line in the model moves because of that single figure, not because you edited any of them by hand.' }, { label: 'Balance Sheet', value: 'A = L + E', color: '#F59E0B', sprite: 'bank', explain: 'Net income arrives here as retained earnings, so equity rises by the same dollars the company earned. If the two sides miss each other by even one dollar, an assumption upstream is wrong, and that is the one error check the model gives you for free.' }, { label: 'Cash Flow', value: 'O + I + F', color: '#10B981', sprite: 'coin', explain: 'This box rebuilds cash out of the other two, then hands the ending cash figure back to the balance sheet. That handback is what closes the loop, and it is how a startup can post $10 million of net income while operating cash flow reads negative $30 million.' }], footer: 'Circular linkage: all three connected', sentiment: 'positive' as const, sprite: 'calculator' },
+      { type: 'flow', title: 'How the Three Reports Connect', nodes: [{ label: 'What it earned', value: 'It made $10', sprite: 'receipt', explain: 'That’s sales, minus everything it spent.' }, { label: 'What it owns', value: 'It’s worth $10 more', sprite: 'vault', explain: 'It kept the money, so it owns more now.' }, { label: 'Its cash', value: 'Did the $10 show up?', sprite: 'wallet', explain: 'If customers haven’t paid yet, there’s no cash.' }] },
       {
-        hint: 'Press each of the three boxes to see which single number leaves it and where that number is forced to land next.',
-        recap: 'The three statements are one loop, not three separate reports. Net income moves into equity, balance sheet changes move into cash, and ending cash moves back to the balance sheet, which is why 7 to 10 assumptions decide roughly 90 percent of the answer. In lesson 4 you fit a regression and got one forecast line. Here that forecast is only an input, so the honest output is a range: $40 per share at 8 percent growth up to $100 at 15 percent. One wrong divisor was all it took to show JPMorgan half of its real risk.',
+        recap: 'A spreadsheet looks sure of itself, but it’s just doing math on your guesses. Change a guess, and see what breaks.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'JPMorgan\'s London Whale model contained a formula error that divided by a sum instead of an average. What was the practical consequence of this single error?',
-      ['It made no real difference, since a small formula slip rarely changes a model\'s output by much','It made the positions appear approximately half as risky as they actually were, contributing to $6.2 billion in losses','It only affected the spreadsheet\'s formatting and left every underlying risk calculation untouched','It actually improved the model\'s accuracy by smoothing out volatility in the two input numbers'],
+      'JPMorgan’s spreadsheet made a bet look half as risky as it really was. What did the traders do?',
+      ['They sold all of it right away','They kept making the bet bigger','They printed it, and put it in a drawer','They checked every single cell again'],
       1,
-      'Correct! Dividing by the sum of two numbers instead of their average effectively doubles the denominator, halving the result. In a risk model, this meant positions appeared half as risky as they truly were, giving traders false confidence to maintain enormous positions. When the market moved against them, losses were roughly double what the model had predicted. This illustrates a core principle: in financial models, small errors compound into catastrophic outcomes.',
-      'The formula error (dividing by sum instead of average) halved the apparent risk of JPMorgan\'s positions. This gave traders and risk managers false confidence, allowing positions to grow far larger than appropriate. A single cell error in an Excel model contributed to the largest trading loss in banking history: $6.2 billion.'
+      'It looked safe, so they bet more. One bad cell can fool a whole room of smart people.',
+      'It looked safe, so they bet more. One bad cell can fool a whole room of smart people.'
     ),
 
     // Step 6, Case Study
@@ -1401,23 +1397,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order the steps for building a three-statement financial model:',[
-      'Gather historical financial statements (3-5 years) and identify key assumptions and drivers',
-      'Build the income statement projections using revenue growth, margin, and expense assumptions',
-      'Project the balance sheet by linking to income statement outputs and modeling working capital and capex',
-      'Construct the cash flow statement from income statement and balance sheet changes',
-      'Run sensitivity and scenario analysis to test the model across different assumption ranges'
+    ds('You’re guessing how a company will do. Put the steps in order.',[
+      'Look at how its last few years went',
+      'Guess next year’s sales and costs',
+      'Guess what it’ll own and what it’ll owe',
+      'Work out how much cash comes in',
+      'Change your guesses, and see what breaks'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'re reviewing a colleague\'s financial model. The model shows Company X is worth $80 per share (currently trading at $50), but you notice the revenue growth assumption is 25% annually for 10 years. The industry average is 8%. What do you do?',[
-      {label:'Accept the model, the analyst knows the company better than you',outcome:'Blindly trusting aggressive assumptions is how investment disasters happen. A 25% growth rate for 10 years means the company would grow revenue 9.3x, far exceeding industry norms. Assumptions must be challenged and justified with evidence.',correct:false},
-      {label:'Run a sensitivity analysis replacing the 25% growth assumption with a range of 5-25%, showing the committee that the valuation ranges from $25 to $80 per share. At the industry-average 8%, the stock is overvalued at $50. Require the analyst to justify the 25% assumption with specific evidence',outcome:'Exactly right. The sensitivity analysis reveals that the bullish valuation depends entirely on an extreme assumption. At realistic growth rates, the stock is overvalued. By requiring justification, you ensure assumptions are evidence-based, not wishful thinking. This is how disciplined modeling prevents costly errors.',correct:true},
-      {label:'Delete the model and start over from scratch',outcome:'The model itself may be well-built, the issue is the assumptions. Adjusting assumptions and running sensitivities is more efficient than rebuilding. Good models with bad assumptions just need better inputs, not a complete rebuild.',correct:false}
+    sc('Your friend’s spreadsheet says a $50 stock is really worth $80. But it guesses the company will grow 25% a year for 10 years. Companies like it grow 8%. What do you do?',[
+      {label:'Buy it, because $80 beats $50',outcome:'It’s only worth $80 if the guess comes true. Almost nobody grows 25% for 10 years.',correct:false},
+      {label:'Try the spreadsheet again with 8%',outcome:'Right. If it’s only worth $25 that way, it was never a bargain. It was one big guess.',correct:true},
+      {label:'Delete the whole thing, and start all over',outcome:'The spreadsheet could be fine. It’s the guess that needs fixing.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('According to the European Spreadsheet Risks Interest Group, what percentage of spreadsheets contain at least one error?',20,100,88,'%'),
+    sl('Experts checked real spreadsheets that companies were using. Out of every 100, about how many had a mistake?', 10, 100, 88, '', 'About 88! So before you trust a number, look at how it got there.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -1442,15 +1438,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A startup reports $100 million in revenue (growing 50% annually) and net income of $10 million. However, the cash flow statement shows operating cash flow of negative $30 million. What should a model builder investigate?',
+    q('A company says it made $10 million this year. But its cash went down by $30 million. What should you check first?',
       [
-        'Nothing needs investigating, because positive net income on its own proves the company is healthy',
-        'The company may be using aggressive accounting to inflate revenue and profits while actually burning cash. Key investigation: compare accounts receivable growth to revenue growth (if AR grows faster, revenue may be uncollectible), check stock-based compensation (which inflates earnings), and examine working capital changes. This is the same pattern Bethany McLean identified at Enron',
-        'The cash flow statement must contain an error, since it cannot be negative when net income is positive',
-        'Negative operating cash flow always means a company is failing and the investment should be rejected'
+        'Nothing, since it made a profit',
+        'If its customers have really paid',
+        'If its logo has changed this year',
+        'How many years it’s been around'
       ],
       1,
-      'A $40 million gap between net income (+$10M) and operating cash flow (-$30M) is a major red flag. Possible explanations: (1) accounts receivable are growing faster than revenue, suggesting sales are booked but cash isn\'t collected, (2) stock-based compensation inflates earnings but isn\'t cash, (3) working capital is consuming cash. This exact pattern, rising profits, falling cash, was the signature of Enron\'s fraud. The cash flow statement is the ultimate reality check on the income statement because cash is harder to manipulate than accounting profits.'
+      'It could be counting sales before anyone pays. Enron’s profits looked great too, until people asked where the cash was.'
     ),
 
     // Step 18, Simulation Finale
@@ -1500,7 +1496,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Financial Modeling Fundamentals', [
+    summaryCards('The $6 Billion Spreadsheet', [
       { takeaway: 'Three statements are one system', detail: 'The income statement, balance sheet, and cash flow statement are interconnected. Net income flows to retained earnings on the balance sheet. Balance sheet changes drive the cash flow statement. Any assumption change cascades through all three. This linkage is why integrated models are the standard at every investment bank.' },
       { takeaway: 'Assumptions are everything', detail: 'A model\'s output is only as good as its inputs. Revenue growth, margins, capex, and discount rate, 7-10 key assumptions drive 90% of valuation. Sensitivity analysis showing valuations across assumption ranges is more honest and useful than a single point estimate. Enron proved that bad assumptions can hide $74 billion in debt.' },
       { takeaway: 'Model integrity is an ethical obligation', detail: 'The London Whale\'s formula error cost $6.2 billion. Enron\'s model opacity hid fraud for years. Bethany McLean caught it with simple three-statement comparison. The lesson: transparent architecture, no hard-coded numbers, independent verification, and the discipline to stress-test assumptions. "Cash is fact; profit is opinion."' }
@@ -1508,7 +1504,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Financial Modeling Fundamentals',
+      'The $6 Billion Spreadsheet',
       'DCF Analysis & Valuation',
       'You\'ll learn the discounted cash flow method, what Warren Buffett called "the only correct way to value a business", including time value of money, discount rates, terminal value, and how Buffett used DCF to value Coca-Cola in the most famous valuation in history.',
       25
@@ -1537,18 +1533,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 6, DCF Analysis & Valuation
   // ═══════════════════════════════════════════════════════════════
-  L(6,'DCF Analysis & Valuation',35,[
+  L(6,'What’s Next Year’s Dollar Worth?',35,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'DCF Analysis & Valuation',
-      'Warren Buffett called DCF \'the only correct way to value a business.\' When he bought See\'s Candies for $25M in 1972, his DCF showed it would generate $2 billion in cumulative free cash flow over 50 years.',
-      'By the end of this lesson, you\'ll master the time value of money, discount rates, free cash flow projections, terminal value, and the complete DCF framework, the same tool that the world\'s greatest investor uses for every single investment decision.',
+      'What’s Next Year’s Dollar Worth?',
+      'In 1972, Warren Buffett bought See’s Candies for $25 million. It’s made over $2 billion since. How did he know that was a bargain?',
+      'Learn how to work out what a business is worth today.',
       'DCF waterfall chart showing how future cash flows are discounted back to present value, converging to an intrinsic value estimate',
-      { type: 'bars' as const, title: 'DCF: Discounting Future Cash Flows', items: [{ label: 'Year 1', value: 100, displayValue: 'Yr 1', sprite: 'stack-cash', explain: 'This is the yardstick bar. Every bar to its right is the same kind of cash flow, and the only reason those bars are shorter is that the money shows up later.' }, { label: 'Year 2', value: 85, displayValue: 'Yr 2', sprite: 'coin', explain: 'One extra year of waiting costs 15 of the 100. Nothing about the business changed between these two bars, only the calendar did.' }, { label: 'Year 3', value: 72, displayValue: 'Yr 3', sprite: 'clock', explain: '72 is not 100 minus 15 twice. Discounting takes a percentage, so the second year\'s cut comes off 85 rather than off 100, which is why each new cut is smaller than the last.' }, { label: 'Year 4', value: 60, displayValue: 'Yr 4', sprite: 'stopwatch', explain: 'By year 4 the dollar has lost 40 percent of its weight. That is why a company promising huge profits far out is worth much less than the headline number sounds.' }, { label: 'Year 5', value: 50, displayValue: 'Yr 5', sprite: 'chart-down', explain: 'Halved. Year 5 cash counts for exactly half of year 1 cash, so the last year of your forecast moves the final answer far less than the first year does.' }, { label: 'Terminal', value: 95, displayValue: '60-80% of total', sprite: 'hourglass', explain: 'This bar covers no single year. It is every year after year 5 squashed into one figure, and on its own it nearly matches year 1, which is how one assumption ends up carrying 60 to 80 percent of the valuation.' }], footer: 'Buffett: Sees Candies $25M to $2B+ FCF', sentiment: 'positive' as const, sprite: 'magnet' }
+      { type: 'comparison', title: 'You’ll Get $100. When?', rows: [{ label: 'Today', value: 'Worth $100', explain: 'You can spend it or grow it right now.' }, { label: 'In 1 year', value: 'Worth $91 today', explain: 'If you can earn 10%, $91 grows into $100 by then.' }, { label: 'In 10 years', value: 'Worth $39 today', explain: 'The longer you wait, the less it’s worth now.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -1567,33 +1563,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, Core Teaching Slide
     teachingSlide(
       'DCF foundations',
-      'Discounted Cash Flow: The Gold Standard of Valuation',
+      'Shrink It Back to Today',
       [
-        'Discounting means pulling future money back to today\'s value. If you earn 10% yearly, $1 today becomes $1.10 in a year, so $1 due in a year is worth $0.91 now ($1 / 1.10).',
-      'Discount at WACC, the blended cost of equity and debt: (E/V) x Re + (D/V) x Rd x (1-Tax). Project 5-10 years, then add terminal value growing 2-3%. That is 60-80% of value, so small changes swing results 30-50%.'
+        'A dollar today beats a dollar later, because you can grow it. That’s the time value of money.',
+        'To price a business, guess its yearly cash, and shrink it back to today. The shrink rate is its WACC (weighted average cost of capital). The years after your guesses are the terminal value.',
       ],
       [
-        { term: 'Time Value of Money', definition: 'The principle that money today is worth more than the same amount in the future because it can be invested to earn returns. The foundation of all discounting and DCF analysis.', example: '$100 today invested at 10% = $110 in 1 year. Conversely, $110 to be received in 1 year is worth only $100 today at a 10% discount rate.' },
-        { term: 'WACC (Weighted Average Cost of Capital)', definition: 'The blended cost of all capital sources (equity and debt), weighted by their proportion. Used as the discount rate in DCF. WACC = (E/V)Re + (D/V)Rd(1-T).', example: 'Apple\'s WACC: ~9%. A $1 of Apple free cash flow 10 years from now is worth about $0.42 today ($1 / 1.09^10). Higher WACC = lower present value of future cash flows.' },
-        { term: 'Terminal Value', definition: 'The value of all cash flows beyond the explicit projection period, calculated using the perpetuity growth model: TV = FCF(1+g)/(WACC-g). Typically represents 60-80% of total DCF value.', example: 'If Year 10 FCF = $10B, growth = 2.5%, WACC = 10%: TV = $10B x 1.025 / (0.10 - 0.025) = $136.7B. This single number often drives the entire valuation.' },
+        { term: 'Time Value of Money', definition: 'Money you have now is worth more than the same money later.', example: 'Would you take $100 today, or $100 in five years? Easy.' },
+        { term: 'WACC (Weighted Average Cost of Capital)', definition: 'What a company’s money costs each year, from both lenders and owners.', example: 'Half your money costs 4%, and half costs 12%. Your WACC is 8%.' },
+        { term: 'Terminal Value', definition: 'What the business is worth after the last year you guessed.', example: 'You guess the next 10 years. This is one number for year 11 to forever.' },
         { term: 'Free Cash Flow (FCF)', definition: 'Operating cash flow minus capital expenditures. The cash available to all capital providers (debt and equity) after maintaining and investing in the business. The input to DCF.', example: 'Microsoft: $60B operating cash flow - $25B capex = $35B FCF. This is the cash Microsoft can use to pay dividends, buy back stock, reduce debt, or make acquisitions.' }
       ],
       'Waterfall chart showing present value of each year\'s projected free cash flow declining over time, with terminal value as the largest single component',
       undefined,
-      { type: 'grid' as const, title: 'DCF Formula Components', items: [{ label: 'Present Value', value: 'PV = FCF / (1+WACC)^n', color: '#10B981', sprite: 'scales', explain: 'The whole of DCF is this one line. The exponent n does the damage: at a 10 percent rate, year 10 cash gets divided by 1.1 to the tenth, which is 2.59, so a promised dollar counts as 39 cents.' }, { label: 'Discount Rate', value: 'WACC = (E/V)Re+(D/V)Rd(1-T)', color: '#B862ED', sprite: 'bank', explain: 'WACC is a weighted average of what your lenders and your shareholders each demand, mixed in proportion to how much of the company each one funded. Debt looks cheaper only because that (1-T) hands back a slice of the interest as a tax saving.' }, { label: 'Terminal Value (60-80%)', value: 'TV = FCF(1+g) / (WACC - g)', color: '#F59E0B', sprite: 'tree', explain: 'Look at the denominator: it is WACC minus g, not WACC. At 10 percent and 2.5 percent you divide by 0.075, multiplying that last cash flow by 13. Nudge g to 3.5 percent and the multiplier becomes 15, so one keystroke moves the valuation 15 percent.' }], footer: 'The only correct way to value a business', sentiment: 'positive' as const, sprite: 'calculator' },
+      { type: 'flow', title: 'A Lemonade Stand That Makes $100 a Year', nodes: [{ label: 'Year 1', value: 'Worth $91 today', sprite: 'coin', explain: 'You wait one year, so shrink it once.' }, { label: 'Year 2', value: 'Worth $83 today', sprite: 'coin', explain: 'You wait two years, so shrink it twice.' }, { label: 'Year 3', value: 'Worth $75 today', sprite: 'coin', explain: 'You wait three years, so shrink it three times.' }, { label: 'Add them up', value: 'All three are worth $249', sprite: 'calculator', explain: 'So don’t pay $300 for three years of it.' }] },
       {
-        hint: 'Press each of the three formulas. The exponent, the weights and that very small denominator are three separate places a valuation can quietly go wrong.',
-        recap: 'The free cash flow you discount here is the output of the three statement model you built in lesson 5, so a DCF is only ever as honest as the model feeding it. After that it is one division: future cash divided by (1+WACC) raised to how long you wait, plus a terminal value that carries most of the answer on its own.',
+        recap: 'A business is worth the cash it’ll make, shrunk back to today. Most of that is a guess, so guess carefully.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A company generates $10 million in free cash flow today and is expected to grow cash flow at 5% annually. Using a 10% discount rate, the terminal value formula gives TV = $10M x 1.05 / (0.10 - 0.05) = $210 million. What happens if you change the growth rate from 5% to 7%?',
-      ['Terminal value decreases because faster growth implies more risk, so the higher discount applied to a riskier stream pulls the present value down','Terminal value increases dramatically to $357 million: $10M x 1.07 / (0.10 - 0.07) = $357M. A 2% growth increase nearly doubles the terminal value because the denominator (WACC - g) shrinks','Terminal value stays the same because WACC has not changed, and the growth rate only affects the explicit projection years rather than the perpetuity calculation','Terminal value becomes negative because subtracting a larger growth number from WACC eventually flips the formula below zero once g exceeds about 6%'],
+      'Someone will pay you $110 one year from now. You could earn 10% a year with your own money. What’s that $110 worth today?',
+      ['$110','$100','$99','$121'],
       1,
-      'Correct! TV = $10M x 1.07 / (0.10 - 0.07) = $10.7M / 0.03 = $356.7M. A 2% increase in the growth rate from 5% to 7% increased terminal value by 70% (from $210M to $357M). This extreme sensitivity to the growth rate is why terminal value is both the most important and most dangerous component of DCF. Small, seemingly reasonable changes in the perpetuity growth rate can swing valuations by hundreds of millions or billions of dollars.',
-      'Terminal value is extremely sensitive to the growth rate assumption. The formula TV = FCF(1+g)/(WACC-g) has the growth rate in both the numerator and denominator. When g approaches WACC, the denominator approaches zero and terminal value approaches infinity. A 2% growth change from 5% to 7% nearly doubles the terminal value, demonstrating why this is the most scrutinized assumption in any DCF.'
+      '$100 grows into $110 in a year. So for you, $100 now and $110 later are the same.',
+      '$100 grows into $110 in a year. So for you, $100 now and $110 later are the same.'
     ),
 
     // Step 5, Interactive Graph
@@ -1696,23 +1691,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order the steps of a complete DCF valuation:',[
-      'Project free cash flow for 5-10 years using a three-statement financial model',
-      'Calculate terminal value using the perpetuity growth model: TV = FCF(1+g) / (WACC - g)',
-      'Calculate WACC as the discount rate using cost of equity (CAPM) and cost of debt',
-      'Discount all projected cash flows and terminal value back to present value using WACC',
-      'Sum all present values to get enterprise value, subtract net debt to get equity value, divide by shares for per-share intrinsic value'
+    ds('What’s a business worth? Put the steps in order.',[
+      'Guess its cash for the next 10 years',
+      'Guess what it’s worth after that',
+      'Pick how fast to shrink later money',
+      'Shrink it all back to today',
+      'Add it up, then take away its debt'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('Your DCF values a tech company at $50 per share, but the stock trades at $120. Your boss says "The market knows something we don\'t, our model must be wrong." How do you respond?',[
-      {label:'Agree and increase growth assumptions until the model matches the market price',outcome:'Reverse-engineering assumptions to match the market price defeats the entire purpose of DCF. If you adjust inputs until the output matches the market, you\'re not valuing, you\'re rationalizing. This is exactly what dotcom analysts did before the bubble burst.',correct:false},
-      {label:'Present the DCF showing $50/share and run a reverse DCF to show what growth assumptions the $120 price implies. If those implied assumptions are unrealistic (e.g., 40% growth for 20 years), the stock is overvalued regardless of what the market "knows." The market can be irrational, Pets.com and dotcom stocks proved that conclusively',outcome:'Excellent. The reverse DCF reveals the market\'s implied expectations. If $120 requires 40% growth for 20 years, making the company larger than the entire industry, the price is detached from fundamentals. Buffett says: "In the short run, the market is a voting machine. In the long run, it is a weighing machine." DCF is the scale.',correct:true},
-      {label:'Abandon DCF and use only market sentiment for valuation',outcome:'Market sentiment is what creates bubbles. The Nasdaq fell 78% from 2000-2002 precisely because investors abandoned fundamental analysis for sentiment. DCF exists to anchor valuation in reality when markets become irrational.',correct:false}
+    sc('Your math says a stock is worth $50, but it sells for $120. Your boss says, “The market must know something. Fix your numbers.” What do you do?',[
+      {label:'Change them until they say $120',outcome:'Then it isn’t math anymore. You’re just copying the price.',correct:false},
+      {label:'Work out what would make $120 true',outcome:'Right. If it has to grow 40% a year for 20 years, you have your answer.',correct:true},
+      {label:'Forget the math, and follow the crowd',outcome:'The crowd loved Pets.com too. Nine months after its stock came out, it shut down.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('Terminal value typically represents what percentage of total DCF value for a mature company?',20,95,70,'%'),
+    sl('A friend will give you $100 in one year. If you had money today, you could grow it by 25%. What’s that $100 worth to you today?', 50, 120, 80, '$', '$80 grows by 25% into $100. So $80 now and $100 next year are the same to you.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -1737,15 +1732,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('In 2021, a tech company with $500 million in revenue (growing 30% annually) and zero free cash flow traded at $50 billion. An analyst argues "DCF can\'t value this company because it has no cash flow." Using your knowledge of DCF, how do you respond?',
+    q('A new company is growing fast, but it hasn’t made any cash yet. Your friend says you can’t work out what it’s worth. Is that true?',
       [
-        'Agree, DCF only works for companies with positive cash flow today, since you cannot discount cash flows that do not yet exist and a zero input gives a zero output no matter what you assume',
-        'DCF works by projecting FUTURE cash flow, not just current cash flow. Model when the company will reach profitability (e.g., year 3-4), project FCF growth thereafter, calculate terminal value, and discount everything back. The $50B valuation implies the market expects enormous future cash flow, reverse DCF can tell you exactly how much',
-        'Use the price-to-sales ratio instead, since it is the only multiple that works for unprofitable companies and it removes the need to make any assumptions about when cash flow eventually arrives',
-        'The company is worthless because it has no cash flow, and a business that has never produced cash for its owners cannot have any intrinsic value regardless of how fast its revenue is growing'
+        'Yes, no cash means it’s worth nothing',
+        'No, you guess the cash it’ll make later',
+        'Yes, you have to wait until it’s older',
+        'No, you can just look at its logo'
       ],
       1,
-      'DCF absolutely works for companies without current cash flow, you simply project forward to when cash flow begins. Amazon had negative cash flow for years but was valued by modeling its path to $30B+ in annual FCF. For this company: if it reaches 20% FCF margins at $5B revenue in Year 5, that is $1B in FCF. A reverse DCF of the $50B valuation tells you exactly what the market expects. If those expectations are unrealistic, the stock is overvalued, if reasonable, it may be fairly priced. DCF\'s power is forcing explicit assumptions about the future rather than vague optimism.'
+      'That’s the whole idea: it’s for money that hasn’t come yet. But the further out you guess, the easier it is to be wrong.'
     ),
 
     // Step 18, Simulation Finale
@@ -1795,7 +1790,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('DCF Analysis & Valuation', [
+    summaryCards('What’s Next Year’s Dollar Worth?', [
       { takeaway: 'DCF grounds valuation in cash flow reality', detail: 'Warren Buffett called DCF "the only correct way to value a business" because it anchors valuation to actual cash generation, not market sentiment, momentum, or accounting profits. His Coca-Cola DCF (1988) identified 50% undervaluation and the stock rose 1,000%+ over the next decade. See\'s Candies ($25M purchase) generated $2B+ in cumulative free cash flow.' },
       { takeaway: 'Terminal value dominates, and demands scrutiny', detail: 'Terminal value typically represents 60-80% of total DCF value, meaning most of a company\'s intrinsic value comes from cash flows more than 10 years in the future. A 1% change in the perpetuity growth rate can swing valuations by 30-50%. This is both DCF\'s greatest insight and greatest vulnerability, always present terminal value sensitivity ranges.' },
       { takeaway: 'Triangulate with multiple methods', detail: 'The best valuations combine DCF (intrinsic value), comparables analysis (market pricing), and precedent transactions (M&A pricing). When all three converge on a similar range, confidence is high. When they diverge, investigation is needed. Buffett triangulates between DCF, competitive analysis, and management quality before every investment.' }
@@ -1803,7 +1798,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'DCF Analysis & Valuation',
+      'What’s Next Year’s Dollar Worth?',
       'Monte Carlo Simulation',
       'You\'ll learn how to run thousands of simulations to model uncertainty, from retirement planning to options pricing to stress testing portfolios. Monte Carlo takes the single-point DCF estimate and transforms it into a full probability distribution of outcomes.',
       25
@@ -1832,18 +1827,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 7, Monte Carlo Simulation
   // ═══════════════════════════════════════════════════════════════
-  L(7,'Monte Carlo Simulation',30,[
+  L(7,'Play It 10,000 Times',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Monte Carlo Simulation',
-      'The Monte Carlo method was invented during the Manhattan Project to simulate nuclear chain reactions. Today, Wall Street runs millions of Monte Carlo simulations daily to price derivatives and stress-test portfolios.',
-      'By the end of this lesson, you\'ll understand how Monte Carlo simulations use random sampling to model uncertainty, stress-test portfolios, and answer the most important retirement question: "Will my money last?"',
+      'Play It 10,000 Times',
+      'In 1946, a sick scientist was playing cards in bed. He wondered how often he’d win. Why not just play 100 games and count?',
+      'Learn how to see lots of possible futures, not just one.',
       'Scatter plot showing thousands of simulated portfolio outcomes fanning out over 30 years, with percentile bands highlighted',
-      { type: 'line' as const, title: '10,000 Simulated Retirement Futures', points: [{ label: 'Start', value: '50', explain: 'Every one of the 10,000 futures begins on this exact dot. The whole spread you are about to see comes from nothing except the order of the random returns drawn after this point.' }, { label: 'Year 10', value: '60', explain: 'Ten years in, the paths have only drifted apart a little. Early on a single bad year still gets outvoted by the nine around it, so the fan is narrow.' }, { label: 'Year 20', value: '70', explain: 'By year 20 the gap between the luckiest and unluckiest path is wider than the whole climb the middle has made. Uncertainty is growing faster than the average is.' }, { label: 'Year 30', value: '80', explain: 'This dot is the middle path only. Half of the 10,000 futures finish above it and half below, and roughly 500 of them hit zero somewhere along the way before ever reaching year 30.' }], trend: 'up' as const, footer: 'Each line = one possible outcome', sentiment: 'positive' as const }
+      { type: 'flow', title: 'From Cards to Your Money', nodes: [{ label: 'A card game', value: 'Play 100, count the wins', sprite: 'dice', explain: 'You don’t need fancy math. You just try it a lot.' }, { label: 'A computer', value: 'Play it 10,000 times', sprite: 'calculator', explain: 'Computers don’t get bored.' }, { label: 'Your money', value: 'Try 10,000 futures', sprite: 'chart-up', explain: 'Some go great. Some go badly. Count them up.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -1860,33 +1855,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The method',
-      'What Is Monte Carlo Simulation?',
+      'Try Every Future',
       [
-        'Monte Carlo simulation runs thousands of random trials to map possible outcomes. Ulam and von Neumann invented it in the 1940s. If the S&P 500 averages 10% returns with 15% standard deviation, typical swing size, you get 10,000 possible futures.',
-      'Order matters. A portfolio averaging 7% over 30 years looks safe, but a -30% loss in year 1 of retirement, when you are withdrawing money, hurts far more than -30% in year 28.'
+        'Nobody knows what the market will do. So a computer makes up 10,000 futures, and counts how many turn out okay. That’s a Monte Carlo simulation.',
+        'It also shows that order matters. A crash right after you stop working hurts far more than one later. That’s sequence risk.',
       ],
       [
-        { term: 'Monte Carlo Simulation', definition: 'A computational method that uses repeated random sampling to model the probability of different outcomes in uncertain processes.', example: 'Running 10,000 simulated 30-year retirement portfolios to determine there\'s a 92% chance your savings last through age 95.' },
+        { term: 'Play It 10,000 Times', definition: 'A computer tries thousands of made-up futures, and counts how each one ends.', example: 'Want to know how often two dice add up to 7? Roll them 10,000 times and count.' },
         { term: 'Random Sampling', definition: 'The process of drawing values from a probability distribution to generate simulated scenarios, with each draw independent of previous ones.', example: 'Drawing a random annual return of -12% from a normal distribution with mean 10% and standard deviation 15% for year 3 of a simulation.' },
         { term: 'Probability Distribution', definition: 'A mathematical function describing the likelihood of different outcomes. In finance, return distributions are often approximately normal but with fat tails.', example: 'The S&P 500\'s return distribution has mean ~10%, SD ~15%, but fatter tails than a perfect normal curve, crashes like 2008 (-38%) occur more often than predicted.' },
-        { term: 'Sequence Risk', definition: 'The danger that the order of investment returns, not just the average, can dramatically affect portfolio outcomes, especially during withdrawals.', example: 'Two retirees both average 7% over 30 years, but one who gets -30% in year 1 runs out of money 8 years earlier than one who gets -30% in year 28.' }
+        { term: 'Sequence Risk', definition: 'The bad years might come first, right when you start taking money out.', example: 'If your snack bag spills on day one of a hike, you’re hungry the whole way.' }
       ],
       'Flow diagram showing Monte Carlo process: Define Distribution → Generate Random Samples → Run Simulation → Aggregate Results → Calculate Confidence Intervals',
       undefined,
-      { type: 'flow' as const, title: 'Monte Carlo Simulation Process', nodes: [{ label: 'Define', value: 'Distribution (Mean, SD, shape)', color: '#B862ED', sprite: 'bar-chart', explain: 'Everything downstream inherits this box. Type in a 10% mean and a 15% standard deviation and you have already decided that a 2008 style year of -38% is rare, before a single trial has run.' }, { label: 'Sample', value: 'Random draws (10,000+ trials)', color: '#F59E0B', sprite: 'arrow-split', explain: 'Each trial pulls 30 independent returns, so 10,000 trials is 300,000 random draws. Going from 10,000 trials to a million barely moves the percentiles, because the answer was already set in the Define box.' }, { label: 'Simulate', value: 'Run each path (30-year journeys)', color: '#10B981', sprite: 'hourglass', explain: 'The same 30 returns in a different order give a different ending balance once you are withdrawing money each year. That is the only reason paths built from one distribution can finish anywhere from zero to over 4 million dollars.' }, { label: 'Analyze', value: 'Confidence % and percentile bands', color: '#60a5fa', sprite: 'magnifier', explain: 'This box is just counting. If 9,200 of the 10,000 paths still had money at year 30 the plan is 92%, and the 800 that failed are the specific futures you get to prepare for.' }], footer: '95% success = 9,500 of 10,000 paths sustain retirement', sentiment: 'positive' as const, sprite: 'dice' },
+      { type: 'comparison', title: 'You Have $100, and Take Out $10 a Year', rows: [{ label: 'The crash comes first', value: '$64 left in 3 years', explain: 'Down 30%, then up 20% twice.' }, { label: 'The crash comes last', value: '$75 left in 3 years', explain: 'Up 20% twice, then down 30%. It’s the same three years, in a new order.' }], sentiment: 'negative' },
       {
-        hint: 'Press any of the four boxes and I will tell you what that one step decides about all 10,000 futures.',
-        recap: 'In lesson 6 your DCF handed you one value, and it felt certain mostly because it was the only number on the page. Monte Carlo runs that same kind of model 10,000 times with different random draws and hands you a spread instead. The number worth staring at is not the median, it is the 5% of futures that fail, because those are the only ones you can still do something about.',
+        recap: 'Don’t plan for one future. Try thousands, and see how many work out. Then get ready for the bad ones.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A financial planner tells a couple: "Based on Monte Carlo analysis, your retirement plan has a 92% success rate." What does this mean?',
-      ['Their portfolio is guaranteed to grow by exactly 92% over the full length of their planned retirement period', 'In 92 out of 100 simulated scenarios, their money lasted through their target retirement age', 'There is a 92% chance the overall stock market will finish higher than it started during next calendar year', 'The plan earns a 92% quality grade from the planning software based on how well it is diversified'],
+      'A computer tries your plan in lots of made-up futures. It says, “92% success.” What does that mean?',
+      ['Your money is going to grow by 92%', 'It lasted in 92 out of 100 futures', 'Stocks will go up 92% of the time', 'Your plan gets a grade of A minus'],
       1,
-      'Correct! A 92% success rate means that in 9,200 of 10,000 simulated futures, each with different randomly generated return sequences, the couple\'s portfolio survived through their target retirement age. The remaining 800 scenarios represent paths where poor market conditions (especially early losses) caused the money to run out.',
-      'Not quite. Monte Carlo success rates represent the percentage of simulated scenarios where the portfolio lasts through the target period. A 92% rate means 9,200 out of 10,000 random simulations showed the money lasting, while 800 showed it running out, usually due to poor early returns (sequence risk).'
+      'And in the other 8, you ran out of money. That’s good to know before you stop working.',
+      'And in the other 8, you ran out of money. That’s good to know before you stop working.'
     ),
 
     // Step 5, Interactive Graph
@@ -1955,7 +1949,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 8, Key Terms Reference Cards
     keyTermsCards([
-      { term: 'Monte Carlo Simulation', definition: 'A computational technique that uses repeated random sampling from probability distributions to model the range of possible outcomes in uncertain systems.', example: 'A financial planner running 10,000 simulated 30-year retirement paths to determine there\'s a 93% chance a client\'s $1.2 million portfolio lasts through age 95.', sentence: 'The firm used Monte Carlo simulation to stress-test the portfolio under 10,000 different market scenarios before recommending the investment strategy to the client.' },
+      { term: 'Play It 10,000 Times', definition: 'A computational technique that uses repeated random sampling from probability distributions to model the range of possible outcomes in uncertain systems.', example: 'A financial planner running 10,000 simulated 30-year retirement paths to determine there\'s a 93% chance a client\'s $1.2 million portfolio lasts through age 95.', sentence: 'The firm used Monte Carlo simulation to stress-test the portfolio under 10,000 different market scenarios before recommending the investment strategy to the client.' },
       { term: 'Sequence Risk', definition: 'The risk that the order of investment returns, not just the average, significantly affects portfolio outcomes, especially dangerous during the withdrawal phase of retirement.', example: 'Two retirees both average 7% over 30 years, but the one who gets -30% in year 1 runs out of money by year 22, while the other (who gets -30% in year 28) finishes with $800K.', sentence: 'Monte Carlo analysis revealed that sequence risk was the primary threat to their retirement plan, prompting them to hold two years of expenses in cash as a buffer.' },
       { term: 'Confidence Interval', definition: 'A range derived from simulation results that captures the likely outcome with a specified probability level (e.g., 90% CI means the outcome falls within the range 90% of the time).', example: 'The 90% confidence interval for the portfolio\'s 30-year value was $420K to $3.1M, meaning 9,000 of 10,000 simulated outcomes fell within that range.', sentence: 'The confidence interval showed that while the median outcome was strong at $1.8M, the lower bound at $420K warranted a more conservative withdrawal strategy.' },
       { term: 'Random Sampling', definition: 'The process of drawing values from a specified probability distribution to generate independent simulated scenarios, with each draw being random and independent.', example: 'Each Monte Carlo trial draws 30 random annual returns from a distribution with mean 10% and SD 15%, producing a unique 30-year portfolio path.', sentence: 'By using random sampling from fat-tailed distributions rather than normal distributions, the model produced more realistic tail-risk scenarios.' },
@@ -1988,23 +1982,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order the Monte Carlo simulation process from start to finish:',[
-      'Define the probability distribution for returns (mean, standard deviation, shape)',
-      'Generate thousands of random return sequences by sampling from the distribution',
-      'Simulate each portfolio path over the target time period (e.g., 30 years)',
-      'Aggregate results and calculate percentile outcomes (5th, 50th, 95th)',
-      'Determine success rate and confidence intervals for decision-making'
+    ds('How does a computer try 10,000 futures? Put it in order.',[
+      'Decide how wild the market can get',
+      'Roll the dice for each year',
+      'Follow your money for 30 years',
+      'Do that 10,000 times',
+      'Count how many times it lasted'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'re a financial planner and a 60-year-old client wants to retire immediately with $800,000 saved. They want to withdraw $60,000/year (7.5% rate). Your Monte Carlo analysis shows a 55% success rate over 30 years. What do you advise?',[
-      {label:'Tell them to go ahead, 55% is "more likely than not" to work',outcome:'A 55% success rate means nearly half of simulated futures show the client running out of money. No responsible financial planner would recommend this. The industry standard minimum is 80-90%. At 55%, the client is essentially flipping a coin on their financial future.',correct:false},
-      {label:'Show them the Monte Carlo results and discuss options: delaying retirement 2 years, reducing withdrawals to $48,000 (6%), working part-time, or downsizing, then re-run the simulation to find a plan with 90%+ success',outcome:'Excellent. By presenting the probabilistic reality, not just the average, you empower the client to make informed adjustments. Reducing withdrawals from 7.5% to 5% might raise the success rate from 55% to 88%. Delaying 2 years adds savings and shortens the withdrawal period, potentially pushing success above 95%.',correct:true},
-      {label:'Tell them Monte Carlo is unreliable and they should just assume 7% returns',outcome:'Dismissing Monte Carlo in favor of a single-point estimate is the opposite of good planning. The whole point of simulation is to reveal the risks hidden by simple averages. Assuming 7% every year ignores sequence risk, volatility, and the possibility of prolonged bear markets.',correct:false}
+    sc('Someone wants to stop working at 60. They have $800,000, and want to spend $60,000 a year. The computer says it lasts in 55 out of 100 futures. What do you tell them?',[
+      {label:'“Go for it, that’s more than half”',outcome:'That’s close to a coin flip. Nobody wants to run out of money at 80.',correct:false},
+      {label:'“Spend less or work longer, then test again”',outcome:'Right. Two more years of work, or a smaller budget, can change the odds a lot.',correct:true},
+      {label:'“Computers are wrong, just guess 7% a year”',outcome:'You never get 7% every single year. The bad years are the whole point.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('According to the "4% rule" research, what initial annual withdrawal rate from a diversified portfolio has historically survived every 30-year retirement period in U.S. market history?',1,10,4,'%'),
+    sl('You stop working, and your money has to last 30 years. Based on US history, about how much can you take out in the first year?', 1, 10, 4, '%', 'About 4%. With $1 million, that’s $40,000. It’s a good place to start, not a promise.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -2029,15 +2023,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A bank uses Monte Carlo simulation to stress-test its loan portfolio. The model shows a 99% chance of staying solvent. A risk manager objects: "The model assumes loan defaults are independent, but in a recession, defaults become correlated. That 99% is dangerously optimistic." Is the risk manager correct?',
+    q('Before 2008, banks’ computers said home loans were safe. They figured people would miss payments one at a time. Then a whole lot of people missed them at once. What went wrong?',
       [
-        'No, a 99% solvency figure is extremely safe no matter what assumptions feed the model, since the remaining 1% tail is far too small to ever threaten the bank',
-        'Yes, if defaults become correlated during crises (as they did in 2008), the model dramatically underestimates the probability of large simultaneous losses, making the 99% confidence misleading',
-        'No, Monte Carlo simulation always detects correlation on its own, so the model would have already adjusted the 99% figure to account for recession-driven defaults',
-        'It does not matter, because government deposit insurance fully covers any bank losses, so the accuracy of the solvency model has no real consequence'
+        'The computers were just too slow',
+        'Bad things can all happen together',
+        'They tried way too many futures',
+        'Nothing, since nobody could have known'
       ],
       1,
-      'The risk manager is absolutely correct. This is exactly what caused the 2008 financial crisis. Mortgage-backed security models assumed individual defaults were largely independent, producing "99.9% safe" AAA ratings. When the housing market crashed nationally, defaults became highly correlated, everyone defaulted at once. Monte Carlo is only as good as its assumptions about correlation, distribution shape, and regime changes.'
+      'When jobs disappear, a lot of people lose them together. A computer only knows what you tell it.'
     ),
 
     // Step 18, Simulation Finale
@@ -2087,7 +2081,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Monte Carlo Simulation', [
+    summaryCards('Play It 10,000 Times', [
       { takeaway: 'Monte Carlo maps uncertainty instead of hiding it', detail: 'Instead of a single "expect 7% returns" forecast, Monte Carlo runs 10,000 simulated futures with random sampling. The result is a probability distribution: "93% chance your money lasts 30 years, with a 5th percentile portfolio value of $420K." This is how every major financial planning firm, Vanguard, Fidelity, Schwab, now approaches retirement planning.' },
       { takeaway: 'Sequence risk is the hidden killer of retirement portfolios', detail: 'Two portfolios with identical average returns can have dramatically different outcomes depending on when the bad years occur. A -30% loss in year 1 of retirement (while withdrawing funds) is catastrophically different from -30% in year 28. Monte Carlo reveals this by simulating every possible order of returns.' },
       { takeaway: 'Simulations are only as good as their assumptions', detail: 'LTCM had sophisticated Monte Carlo models but assumed returns followed a normal distribution and correlations stayed stable. When the Russian debt crisis hit, their "impossible" losses happened in days. Always use fat-tailed distributions, account for correlation changes, and treat results as probabilities, not guarantees.' }
@@ -2095,7 +2089,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Monte Carlo Simulation',
+      'Play It 10,000 Times',
       'Data Visualization & Financial Dashboards',
       'You\'ll learn how to present financial data effectively, from candlestick charts to heatmaps to interactive dashboards. Plus a case study on how Bloomberg Terminal\'s data visualization generates $12 billion per year in revenue.',
       25
@@ -2124,18 +2118,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 8, Data Visualization & Financial Dashboards
   // ═══════════════════════════════════════════════════════════════
-  L(8,'Data Visualization & Financial Dashboards',30,[
+  L(8,'The Chart Nobody Understood',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Data Visualization & Financial Dashboards',
-      'Edward Tufte\'s analysis of the Challenger disaster showed NASA engineers had data proving the O-rings would fail in cold weather, but their chart was so poorly designed that managers couldn\'t see the pattern. Data visualization can literally be life-or-death.',
-      'By the end of this lesson, you\'ll master financial chart types, dashboard design principles, and the art of visual storytelling, plus learn to spot misleading charts that distort the truth.',
+      'The Chart Nobody Understood',
+      'In 1986, engineers knew cold weather could break part of the Challenger shuttle. Their charts didn’t make it clear. It launched anyway, and seven people died.',
+      'Learn how to read a chart, and how to catch one that’s tricking you.',
       'Dashboard mockup showing candlestick chart, heatmap, treemap, and KPI cards for a financial analytics platform',
-      { type: 'grid' as const, title: 'Financial Dashboard', items: [{ label: 'Portfolio Value', value: '$2.4M', color: '#10B981' }, { label: 'Daily P&L', value: '+$12.3K', color: '#F59E0B' }, { label: 'VaR (95%)', value: '-$48K', color: '#EF4444' }, { label: 'Sharpe Ratio', value: '1.82', color: '#B862ED' }], footer: 'Bloomberg Terminal: 325,000+ users, $12B annual revenue', sentiment: 'positive' as const, sprite: 'bar-chart' }
+      { type: 'comparison', title: 'Same Numbers, Two Charts', rows: [{ label: 'Starts at $0', value: 'A tiny bump', explain: 'The price went from $99 to $101. That’s only 2%.' }, { label: 'Starts at $98', value: 'A giant jump', explain: 'It’s the same 2%. Somebody cut off the bottom.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -2152,33 +2146,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The essentials',
-      'Financial Chart Types and When to Use Them',
+      'Pick the Right Picture',
       [
-        'Candlesticks, invented by rice trader Munehisa Homma in the 1700s, show four prices: open, high, low, close. Green closed above the open, red below. Heatmaps shade a 20-asset correlation grid red where assets move together, green where they diverge.',
-      'Treemaps size holdings: technology 42%, energy 8%. Scatter plots test if cheap stocks win, plotting P/E, price over earnings, against 5-year returns. A chopped Y-axis makes 2% look like 50%. Edward Tufte\'s lie factor measures distortion, often above 5x.'
+        'A candlestick chart shows where a price opened and closed each day. A heatmap uses color. A treemap uses size: bigger box, bigger number.',
+        'But charts can trick you. Cut off the bottom, and 2% looks huge. The lie factor is how much bigger it looks than it really is.',
       ],
       [
-        { term: 'Candlestick Chart', definition: 'A chart where each period is represented by a "candle" showing open, high, low, and close prices, with color indicating direction. Invented in 1700s Japan.', example: 'A daily AAPL candlestick shows: open $185, high $190, low $183, close $188 as a green candle with the body from 185-188 and wicks extending to 183 and 190.' },
-        { term: 'Heatmap', definition: 'A matrix visualization using color intensity to represent magnitude, commonly used for correlation matrices, sector performance, and risk exposure in finance.', example: 'A correlation heatmap showing that tech and growth stocks have 0.85 correlation (deep red) while tech and utilities have 0.15 correlation (light green), revealing diversification opportunities.' },
-        { term: 'Treemap', definition: 'A visualization using nested rectangles sized proportionally to values, ideal for showing portfolio composition, market capitalization, or budget allocation at a glance.', example: 'S&P 500 treemap where Apple\'s rectangle is the largest (7% weight), and the technology sector visually dominates with 30% of total area.' },
-        { term: 'Lie Factor', definition: 'Edward Tufte\'s measure of chart distortion: the ratio of the visual effect size to the actual data effect size. A lie factor of 1.0 means no distortion; above 1.05 indicates misleading visualization.', example: 'A chart showing a Y-axis from 98 to 102 for data ranging from 99 to 101, making a 2% change appear as a dramatic 50% visual swing, has a lie factor of approximately 25.' }
+        { term: 'Candlestick Chart', definition: 'Each candle is one day. It shows where the price started, where it ended, and how far it went.', example: 'A green candle means the price ended the day higher than it started.' },
+        { term: 'Heatmap', definition: 'A grid where the color tells you what’s high and what’s low.', example: 'It’s like a weather map. Red is hot, and blue is cold.' },
+        { term: 'Treemap', definition: 'A big box cut into smaller ones. The bigger the box, the bigger the number.', example: 'Your phone’s storage. Photos are the giant box.' },
+        { term: 'Lie Factor', definition: 'How much bigger a chart makes something look.', example: 'Sales grew 2%, but the bar looks twice as tall.' }
       ],
       'Grid showing 6 financial chart types: candlestick, heatmap, treemap, scatter plot, line chart, and area chart with use cases labeled for each',
       undefined,
-      { type: 'grid' as const, title: 'Financial Chart Types', items: [{ label: 'Candlestick', value: 'Price action (OHLC)', color: '#10B981', sprite: 'stock-ticker', explain: 'One candle is four numbers folded into one shape: open, high, low, close. A day where Apple opened at 185 and closed at 188 is a green body three dollars tall with a thin wick down to 183, and a year of that is 252 candles you can scan instead of 1,008 numbers in a table.' }, { label: 'Heatmap', value: 'Correlations & exposure', color: '#F59E0B', sprite: 'network', explain: 'Tech against growth reads 0.85 and tech against utilities reads 0.15, so the deep red block is warning you that two of your holdings are close to the same bet wearing two names. A 20 asset grid holds 190 pairs, and color is the only way anyone reads 190 numbers in one second.' }, { label: 'Treemap', value: 'Portfolio allocation', color: '#B862ED', sprite: 'pie-slice', explain: 'Technology at 42 percent next to energy at 8 percent means the tech rectangle covers more than five times the area of the energy one, so the concentration reaches your eye before you read a single label. The same two numbers in a table let you skim straight past them.' }], footer: 'Maximize data-ink ratio, minimize chart junk', sentiment: 'positive' as const, sprite: 'magnifier' },
+      { type: 'comparison', title: 'Which One Should You Use?', rows: [{ label: 'How did it change?', value: 'A line', explain: 'It’s great for a price over time.' }, { label: 'Which one’s bigger?', value: 'Bars', explain: 'Always start them at zero.' }, { label: 'What’s it made of?', value: 'Boxes or a pie', explain: 'It’s good for showing what you own.' }, { label: 'Do these two go together?', value: 'Dots', explain: 'Each dot is one thing, like one stock.' }], sentiment: 'positive' },
       {
-        hint: 'Press each of the three chart types. Each one is built to answer a different question, and picking the wrong one is exactly how a real pattern goes missing.',
-        recap: 'The point of this lesson is that the chart is a decision, not decoration. The same 2 percent move is a flat line when the axis starts at zero and a cliff when it starts at 98, and that second chart carries a lie factor near 50. Lesson 7 handed you 10,000 Monte Carlo outcomes, and nobody reads 10,000 numbers, so the chart you pick is the only part of that work your reader ever receives.',
+        recap: 'Before you believe a chart, look at the bottom and the sides. Where does it start? What’s it leaving out?',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A financial news website shows a chart of Stock X with the Y-axis starting at $98 instead of $0. The stock moved from $99 to $101, a 2% change. On the chart, this looks like the price doubled. What is this an example of?',
-      ['Normal chart design, since every chart should zoom in on the active price range so the day\'s movement is easy for a reader to see', 'A truncated Y-axis creating a misleading visualization, Tufte\'s "lie factor" makes a 2% move look like a 100% move', 'Good data visualization practice, because filling the full chart height with the data makes small but real price changes more visible', 'A candlestick pattern, where the tall body of the bar signals that strong buying pressure pushed the stock sharply higher'],
+      'A stock goes from $99 to $101. The website’s chart starts at $98, so the line shoots up like a rocket. What’s going on?',
+      ['The stock had an amazing day', 'The chart cut off the bottom', 'That’s how all charts should look', 'Lots of people must be buying it'],
       1,
-      'Correct! Truncating the Y-axis is one of the most common techniques for creating misleading charts. By starting at $98 instead of $0, the visual space between $99 and $101 fills the entire chart height, making a 2% change appear as a massive move. Tufte\'s lie factor here is approximately 50, the visual effect is 50 times larger than the data effect.',
-      'Not quite. Starting the Y-axis at $98 instead of $0 means the 2% actual change ($99 to $101) visually occupies the entire chart height, creating the illusion of a dramatic move. This is called a truncated Y-axis and is one of the most common ways charts mislead viewers. Tufte\'s lie factor for this chart would be approximately 50.'
+      'It only went up 2%. Start that chart at zero, and you’d barely see it move.',
+      'It only went up 2%. Start that chart at zero, and you’d barely see it move.'
     ),
 
     // Step 5, Interactive Graph
@@ -2280,23 +2273,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order these dashboard design steps from first to last:',[
-      'Identify the 4-6 most critical KPIs your audience needs to monitor',
-      'Establish visual hierarchy, place the most important metrics at the top-left in large, color-coded displays',
-      'Choose appropriate chart types for each metric (candlestick for price action, heatmap for correlations, treemap for allocation)',
-      'Maximize the data-ink ratio by removing chart junk, unnecessary gridlines, and decorative elements',
-      'Add interactivity and drill-down capability so users can explore details without cluttering the main view'
+    ds('You’re making a one-page report. Put the steps in order.',[
+      'Pick the few numbers that matter most',
+      'Put the biggest one at the top',
+      'Pick the right chart for each one',
+      'Take out anything that’s just decoration',
+      'Let people tap to see more'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'re designing a dashboard for a portfolio manager who monitors 200 stocks across 11 sectors. She says: "I need to see everything at once, show me all 200 stocks with full candlestick charts on one screen." What do you recommend?',[
-      {label:'Build exactly what she asked, 200 candlestick charts on one screen',outcome:'200 candlestick charts on one screen would be unreadable, each chart would be tiny and no patterns could be discerned. Good dashboard design requires filtering and hierarchy, not dumping all data into one view. This violates Tufte\'s principle of clarity.',correct:false},
-      {label:'Design a hierarchical dashboard: top level shows a sector heatmap (11 sectors, color-coded by performance), mid level shows a treemap of stocks within the selected sector, and detail level shows a full candlestick chart when a specific stock is selected',outcome:'Excellent. This follows the "overview first, zoom and filter, details on demand" principle from information visualization pioneer Ben Shneiderman. The sector heatmap lets her instantly spot which sectors need attention, the treemap reveals individual stock performance, and the candlestick provides detailed analysis, all without overwhelming the screen.',correct:true},
-      {label:'Tell her she only needs a single line chart of total portfolio value',outcome:'While total portfolio value is an important KPI, a portfolio manager monitoring 200 stocks needs granularity to make decisions. The issue isn\'t showing less data, it\'s organizing data hierarchically so she can quickly drill from sector overview to individual stock detail.',correct:false}
+    sc('Your boss watches 200 stocks, and wants to see every single chart on one screen. What do you build?',[
+      {label:'All 200 charts, squeezed onto one big screen',outcome:'Each one is as small as a stamp. Nobody can read that.',correct:false},
+      {label:'One color map, and you tap to see more',outcome:'Right. The red boxes jump out at you. Then you tap one to see its full chart.',correct:true},
+      {label:'One line that shows the total',outcome:'It’s easy to read, but it hides which stock is in trouble.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('Bloomberg Terminal costs approximately how many thousands of dollars per year per user?',5,50,24,'$K'),
+    sl('A chart’s bars start at $90, not zero. One bar goes up to $92, and the other goes up to $96. How many times taller does the second one look?', 1, 6, 3, 'x', 'It’s 6 above the bottom, and the first is only 2 above it. So it looks 3 times taller, but it’s really just 4% more.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -2321,15 +2314,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A mutual fund company publishes a marketing chart showing their fund\'s 5-year return of 45% as a steep upward line, while the S&P 500\'s 52% return over the same period is shown as a barely visible dotted line on a separate (compressed) Y-axis. The visual impression is that the fund dramatically outperformed. What is the primary visualization problem?',
+    q('A fund grew 45%, and the whole market grew 52%. But on the fund’s chart, its own line looks way steeper. How did they do that?',
       [
-        'The chart colors clash and look unappealing, which is the real flaw here, because a cleaner color palette would let an investor read the two return lines side by side without any confusion',
-        'Using dual Y-axes with different scales creates a false visual comparison, the fund\'s 45% appears as a dramatic rise while the S&P 500\'s superior 52% return appears flat, misleading investors into thinking the fund outperformed when it actually underperformed the benchmark',
-        'The chart should be a pie chart instead, since a pie would split the total return between the fund and the index and show at a glance which one captured the larger slice',
-        'A five-year window is simply too long to display on one chart, and the fix is to shorten it to a single year so both return lines fit clearly on the same scale'
+        'The market must have crashed later',
+        'They gave each line its own scale',
+        'The fund did better in every year',
+        'They made its line a brighter color'
       ],
       1,
-      'Dual Y-axes with different scales are one of the most powerful misleading chart techniques. By compressing the S&P 500\'s axis and expanding the fund\'s axis, the visualization inverts reality: the fund\'s 45% looks impressive while the benchmark\'s 52% looks flat. A honest comparison uses a single Y-axis or shows both as bars side by side. This fund actually underperformed by 7 percentage points, but the chart makes it look like it outperformed dramatically.'
+      'It’s like using two different rulers. Put both lines on the same one, and the market wins.'
     ),
 
     // Step 18, Simulation Finale
@@ -2379,7 +2372,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Data Visualization & Financial Dashboards', [
+    summaryCards('The Chart Nobody Understood', [
       { takeaway: 'Chart choice determines understanding', detail: 'Candlesticks for price action, heatmaps for correlations, treemaps for allocation, scatter plots for relationships. Each chart type is optimized for specific financial questions. Using the wrong chart, like a pie chart for precise comparisons, actively degrades comprehension. Bloomberg Terminal\'s $12B revenue proves that superior visualization creates enormous economic value.' },
       { takeaway: 'Misleading charts are everywhere, and dangerous', detail: 'Truncated Y-axes, dual scales, cherry-picked time periods, and 3D distortion are common in financial media and marketing. Edward Tufte\'s lie factor measures the distortion: a chart where 2% growth fills the entire visual space has a lie factor of 50. The Challenger disaster showed that poor visualization can be literally fatal.' },
       { takeaway: 'Good design maximizes data-ink ratio', detail: 'Tufte\'s core principle: maximize the proportion of visual elements that convey actual data. Remove chart junk, unnecessary gridlines, and decorative elements. Bloomberg succeeds because nearly every pixel shows information. Dashboard design follows "overview first, zoom and filter, details on demand", not "show everything at once."' }
@@ -2387,7 +2380,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Data Visualization & Financial Dashboards',
+      'The Chart Nobody Understood',
       'Machine Learning in Finance',
       'You\'ll explore how machine learning algorithms are transforming finance, from credit scoring and fraud detection to algorithmic trading and robo-advisors. Plus a case study on Renaissance Technologies\' Medallion Fund, which used ML to generate 66% annual returns.',
       25
@@ -2416,18 +2409,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 9, Machine Learning in Finance
   // ═══════════════════════════════════════════════════════════════
-  L(9,'Machine Learning in Finance',30,[
+  L(9,'The Computer That Looked for Rulers',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Machine Learning in Finance',
-      'Renaissance Technologies\' Medallion Fund used machine learning to generate 66% average annual returns from 1988-2018, making Jim Simons the richest hedge fund manager ever with $28 billion net worth.',
-      'By the end of this lesson, you\'ll understand how machine learning algorithms are revolutionizing finance, from credit scoring and fraud detection to algorithmic trading and robo-advisors, and why even the most powerful ML models have critical limitations.',
+      'The Computer That Looked for Rulers',
+      'Scientists taught a computer to spot skin cancer in photos. But it was looking for rulers! Doctors put a ruler next to spots that worry them.',
+      'Learn how computers learn from examples, and how they get fooled.',
       'Neural network diagram connected to financial applications: credit scoring, fraud detection, sentiment analysis, and algorithmic trading',
-      { type: 'flow' as const, title: 'Machine Learning in Finance', nodes: [{ label: 'Credit Scoring', value: 'Classification: approve/deny', color: '#10B981', sprite: 'scales', explain: 'Approve or deny is a two way choice, so the model only has to sort applicants into two piles. That is the simplest job on this diagram, which is why banks automated lending decisions decades before anything else here.' }, { label: 'Fraud Detection', value: 'Anomaly detection', color: '#F59E0B', sprite: 'magnifier', explain: 'Nobody hands the model a list of frauds to copy. It learns the shape of your normal spending and flags the charge that does not fit, which is exactly why a legitimate purchase on holiday abroad sometimes gets declined.' }, { label: 'Algo Trading', value: 'Pattern recognition', color: '#EF4444', sprite: 'stock-ticker', explain: 'Pattern recognition here means winning maybe 52 trades out of 100, not knowing the future. Run that thin edge thousands of times a day and it compounds into the Medallion number at the bottom of this card.' }, { label: 'NLP Sentiment', value: 'News & earnings analysis', color: '#60a5fa', sprite: 'newspaper', explain: 'The model is not reading for meaning the way you do. It scores word choice, so hedging phrases in an earnings call become a number a trading system can act on seconds after the executive stops talking.' }], footer: 'Medallion Fund: 66% avg annual return (1988-2018)', sentiment: 'positive' as const, sprite: 'network' }
+      { type: 'comparison', title: 'What Did It Learn?', rows: [{ label: 'What we wanted', value: '“This spot looks bad”', explain: 'It should look at the skin.' }, { label: 'What it learned', value: '“I see a ruler”', explain: 'That worked on those photos. It’s useless on somebody new.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -2444,33 +2437,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The fundamentals',
-      'How Machine Learning Works in Finance',
+      'Learning or Memorizing?',
       [
-        'Machine learning means algorithms learn patterns from data instead of being programmed. Supervised learning trains on labeled history: thousands of loans marked defaulted or repaid. That powers credit scoring at FICO and fraud detection, where Visa blocks $25 billion yearly.',
-      'Unsupervised learning finds hidden patterns in unlabeled data: clustering similar stocks, spotting odd trades. Natural language processing reads text: JPMorgan\'s COiN scans 12,000 loan agreements in seconds, once 360,000 hours yearly. Renaissance Technologies, Two Sigma and Citadel use both.'
+        'Show a computer thousands of old loans, marked “paid” or “didn’t pay.” It learns the signs. That’s supervised learning. With no labels, it just groups things that look alike. That’s unsupervised learning.',
+        'If it memorizes and doesn’t learn, that’s overfitting. It aces the practice, and fails the real thing.',
       ],
       [
-        { term: 'Supervised Learning', definition: 'ML where the algorithm trains on labeled data (inputs paired with known outcomes) to learn a mapping function that can predict outcomes for new, unseen inputs.', example: 'Training a credit scoring model on 1 million historical loans labeled "default" or "repaid", the algorithm learns which borrower characteristics predict default and applies this to new applicants.' },
-        { term: 'Unsupervised Learning', definition: 'ML where the algorithm finds hidden patterns in unlabeled data without being told what to look for, discovering structure that humans might miss.', example: 'Clustering 500 stocks by their return patterns reveals that a tech company and a retailer move together (hidden correlation), suggesting shared exposure to consumer spending trends.' },
-        { term: 'Overfitting', definition: 'When a model learns the noise in training data rather than the true underlying patterns, performing excellently on historical data but poorly on new data. The most dangerous pitfall in financial ML.', example: 'A trading algorithm that achieves 200% returns on 2015-2020 data but loses money in 2021 because it memorized specific patterns (noise) rather than learning generalizable market dynamics.' },
+        { term: 'Supervised Learning', definition: 'Learning from examples that already have the right answer on them.', example: 'You show a little kid 100 photos, and say “dog” or “cat” each time.' },
+        { term: 'Unsupervised Learning', definition: 'Finding groups on its own, without being told any answers.', example: 'You dump out a box of buttons, and sort them however makes sense.' },
+        { term: 'Overfitting', definition: 'It memorized the examples, so it gets new ones wrong.', example: 'You memorize last year’s test. Then the teacher changes the questions.' },
         { term: 'NLP (Natural Language Processing)', definition: 'ML algorithms that understand and analyze human language, enabling automated reading of financial documents, news, earnings calls, and social media for investment signals.', example: 'JPMorgan\'s COiN platform uses NLP to analyze 12,000 commercial loan agreements in seconds, extracting key terms and risk factors, work that previously required 360,000 human hours annually.' }
       ],
       'Diagram showing supervised learning (labeled data → model → prediction) versus unsupervised learning (unlabeled data → model → patterns/clusters), with financial applications labeled for each',
       undefined,
-      { type: 'comparison' as const, title: 'Supervised vs. Unsupervised Learning', rows: [{ label: 'Supervised Learning', value: 'Labeled data to Predictions (credit scoring, fraud, price prediction)', explain: 'Labeled means every past loan already carries a tag reading defaulted or repaid. The model copies that tagging rule onto new applicants, so it can only ever answer the one question somebody already labelled.' }, { label: 'Unsupervised Learning', value: 'Unlabeled data to Patterns (clustering, anomaly detection, NLP)', explain: 'There are no tags on this row, so the model cannot tell you right or wrong. It can only report that these 40 stocks move together, and working out why that group exists is still your job.' }], footer: 'Visa: blocks $25B fraud/year | JPMorgan COiN: 12K docs/sec', sentiment: 'positive' as const },
+      { type: 'flow', title: 'Teach It, Then Test It', nodes: [{ label: 'Show it old loans', value: 'With the answers', sprite: 'book', explain: 'It needs lots of them. Thousands is good.' }, { label: 'It finds the signs', value: 'Like missed payments', sprite: 'magnifier', explain: 'Nobody tells it what to look for.' }, { label: 'Give it new loans', value: 'With no answers', sprite: 'question', explain: 'This is the only test that counts.' }, { label: 'Check its score', value: 'Did it really learn?', sprite: 'check-badge', explain: 'If it only does well on old loans, it memorized them.' }] },
       {
-        hint: 'Press each row. One is handed the answers before it starts, the other is never told what it is looking for, and that single difference decides which finance jobs each one can do.',
-        recap: 'The supervised row is the regression you fitted in lesson 4, scaled up: you still hand the machine a column of known answers, it just reads thousands of inputs instead of two. The unsupervised row has no answer column at all, so it can group things and flag oddities but can never tell you it is right.',
+        recap: 'A computer learns whatever you show it, even the wrong thing. So always test it on something it’s never seen.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A bank wants to build an ML model to predict which loan applicants will default. They have 10 years of historical loan data with outcomes (defaulted or repaid). What type of machine learning should they use?',
-      ['Unsupervised learning, since the algorithm should group the loans into clusters on its own without being told which past loans defaulted', 'Supervised learning, train on labeled data (loans with known outcomes) to predict defaults for new applicants', 'Neither, because machine learning cannot legally be applied to lending decisions and a human underwriter must judge every single application', 'Reinforcement learning, letting the model approve real loans and learn by trial and error from each default it accidentally causes'],
+      'A bank has 10 years of old loans. Each one says “paid” or “didn’t pay.” How should it teach a computer to judge new ones?',
+      ['Hide the answers, and let it guess on its own', 'Show it the old loans with the answers', 'Let it hand out money, and see', 'Computers aren’t allowed to do that'],
       1,
-      'Correct! This is a textbook supervised learning classification problem. The historical data provides labeled examples (default/repaid) that the algorithm uses to learn which borrower characteristics predict default. The trained model then classifies new applicants as likely-to-default or likely-to-repay. This is exactly how modern FICO scores and bank lending models work.',
-      'Not quite. When you have labeled historical data (loans with known outcomes), supervised learning is the appropriate approach. The algorithm trains on thousands of labeled examples to learn the relationship between borrower features (income, debt, credit history) and outcomes (default/repaid), then applies that learned mapping to new applicants.'
+      'The bank already has the answers, so it should use them. That’s supervised learning.',
+      'The bank already has the answers, so it should use them. That’s supervised learning.'
     ),
 
     // Step 5, Interactive Graph
@@ -2572,23 +2564,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order these steps for building a financial ML model correctly:',[
-      'Collect and clean historical data (prices, fundamentals, alternative data)',
-      'Split data into training set (70%), validation set (15%), and test set (15%)',
-      'Train the model on the training set and tune hyperparameters using the validation set',
-      'Evaluate final performance on the held-out test set (data the model has never seen)',
-      'Deploy carefully with position limits and monitor for performance degradation'
+    ds('Teach a computer to judge loans. Put the steps in order.',[
+      'Collect lots of old loans',
+      'Hide some of them for later',
+      'Teach it with the rest',
+      'Test it on the ones you hid',
+      'Use it carefully, and keep checking it'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'re evaluating a startup\'s AI trading platform that claims "Our ML model predicts stock prices with 95% accuracy." What is the most likely explanation?',[
-      {label:'They\'ve built a genuinely revolutionary AI that has solved stock prediction',outcome:'A 95% prediction accuracy for stock prices would represent one of the greatest achievements in the history of finance and computer science. Every hedge fund, bank, and tech company has tried and none have achieved anything close. This claim is almost certainly the result of overfitting, data leakage, or misleading metrics, not a breakthrough.',correct:false},
-      {label:'The 95% accuracy is almost certainly due to overfitting (testing on training data), data leakage (future information accidentally included in training), or a misleading definition of "accuracy", legitimate ML trading strategies achieve 51-55% accuracy and profit from volume',outcome:'Correct. In reality, even the most successful quantitative funds achieve prediction accuracy only slightly above 50%. Renaissance Technologies profits from a tiny statistical edge applied across thousands of trades per day. Any claim of 95% accuracy in stock prediction is a red flag for one of the common ML mistakes: overfitting, data leakage, or defining "accuracy" in a meaningless way (like predicting tomorrow\'s price will be close to today\'s).',correct:true},
-      {label:'95% accuracy seems reasonable for modern AI',outcome:'Financial markets are among the hardest prediction problems in existence because they are adaptive, when participants discover a pattern, they trade on it until it disappears. Even the world\'s most sophisticated ML systems (Renaissance, Two Sigma, Citadel) achieve only marginal edges above random. A 95% claim signals a fundamental error in methodology.',correct:false}
+    sc('A new app says its AI guesses stock prices right 95% of the time. What do you think?',[
+      {label:'“Wow, they finally figured it out!”',outcome:'If that were true, they’d be the richest people on Earth. They wouldn’t need your $10 a month.',correct:false},
+      {label:'“It probably saw the answers first”',outcome:'Right. It was likely tested on the same days it learned from. Good ones do a bit better than half.',correct:true},
+      {label:'“That sounds about right for AI”',outcome:'AI is great with photos. But stock prices change as soon as people act on a good guess.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('What percentage of U.S. equity trading volume is now executed by algorithms (algorithmic trading)?',10,100,60,'%'),
+    sl('In 2000, Goldman Sachs had 600 people trading stocks in New York. Then computers took over. How many of those traders were left by 2017?', 0, 300, 2, ' traders', 'Just 2! But about 200 computer engineers helped run it. The jobs didn’t all go away. They changed.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -2613,15 +2605,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Goldman Sachs had 600 equity traders in 2000 but only 2 by 2017, replaced by 200 engineers running ML algorithms. A friend says: "See, ML is replacing all humans in finance." Based on what you\'ve learned, what is the most accurate response?',
+    q('A loan computer gets 99% right on the old loans it learned from. On new loans, it only gets 60% right. What happened?',
       [
-        'Your friend is completely right, humans no longer have any role in finance, and the Goldman example proves that algorithms have already taken over every job a person used to do on a trading floor',
-        'ML replaced execution and pattern recognition (600 traders → 2), but Goldman added 200 engineers for model building, monitoring, and adaptation. The total headcount shifted from trading to engineering because ML excels at processing data and executing trades, while humans remain essential for strategy, risk oversight, and adapting to unprecedented events',
-        'Goldman Sachs made a clear mistake and should have kept all 600 traders, because human traders always read the market better than algorithms and the bank gave up an edge it can never recover',
-        'Machine learning only works for giant banks like Goldman and is useless for regular investors, since the technology requires resources and data that no individual or small firm could ever realistically obtain'
+        'Somebody typed the new loans in wrong',
+        'It just memorized the old loans',
+        'It needs to see the old loans again',
+        'Nothing, 60% is as good as 99%'
       ],
       1,
-      'The Goldman example illustrates a replacement AND a transformation. ML automated the repetitive task of trade execution (600 traders to 2), but created new roles for the 200 engineers who build, monitor, and improve the algorithms. Human judgment remains essential for setting risk limits, adapting to regime changes (COVID, wars), and making strategic decisions that require understanding novel situations with no training data. The best approach combines ML efficiency with human oversight.'
+      'It learned the answers, not the signs. The score on new loans is the only one that counts.'
     ),
 
     // Step 18, Simulation Finale
@@ -2671,7 +2663,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Machine Learning in Finance', [
+    summaryCards('The Computer That Looked for Rulers', [
       { takeaway: 'ML finds patterns humans can\'t see, but not with certainty', detail: 'Renaissance Technologies\' Medallion Fund used ML to generate 66% annual returns by finding tiny statistical patterns across millions of data points. But even the best ML achieves only 51-55% prediction accuracy per trade, profit comes from volume and consistency, not from predicting individual outcomes. Claims of 90%+ accuracy are almost always overfitting.' },
       { takeaway: 'Overfitting is the biggest risk in financial ML', detail: 'Over 90% of ML trading strategies that look profitable in backtesting fail with real money. Memorizing noise is easy; finding real patterns is hard. Proper validation requires training/validation/test splits, out-of-sample testing, and paper trading before deployment. Renaissance spends more time preventing overfitting than building models.' },
       { takeaway: 'ML transforms roles, not eliminates them', detail: 'Goldman Sachs went from 600 traders to 2, but added 200 engineers. JPMorgan\'s COiN replaces 360,000 lawyer-hours but requires engineers to build and maintain it. ML automates execution and pattern recognition while creating demand for humans who build, monitor, and adapt the systems. The future is human + ML collaboration, not replacement.' }
@@ -2679,7 +2671,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Machine Learning in Finance',
+      'The Computer That Looked for Rulers',
       'Financial Analytics Capstone',
       'You\'ll integrate everything you\'ve learned, statistics, modeling, visualization, and machine learning, into a complete financial analysis workflow. Plus a case study on how a junior analyst at Morgan Stanley combined these tools to identify an undervalued company that returned 400%.',
       30
@@ -2708,18 +2700,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 10, Financial Analytics Capstone
   // ═══════════════════════════════════════════════════════════════
-  L(10,'Financial Analytics Capstone',50,[
+  L(10,'Don’t Trust Just One Number',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Financial Analytics Capstone',
-      'Goldman Sachs had 600 equity traders in 2000. By 2017, it had just 2, replaced by 200 engineers running automated trading algorithms. Financial analytics isn\'t just a skill; it\'s the future of finance.',
-      'In this capstone, you\'ll integrate everything, statistics, regression, Monte Carlo simulation, data visualization, and machine learning, into a complete financial analysis workflow, just like real analysts at Morgan Stanley, Goldman Sachs, and Renaissance Technologies.',
+      'Don’t Trust Just One Number',
+      'Your math says a stock is worth $85. It sells for $60. Would you bet all your savings on one number?',
+      'Learn how to use everything so far to judge one stock.',
       'Integrated workflow diagram showing all financial analytics tools connecting into a unified analysis pipeline',
-      { type: 'flow' as const, title: 'Integrated Financial Analysis', nodes: [{ label: 'Statistics', value: 'Mean, SD, regression, probability', color: '#F59E0B', sprite: 'calculator', explain: 'This is the cheapest box on the diagram and the one the other three stand on. The mean and standard deviation from lesson 2 feed the growth rate and the discount rate the model runs on later, so a sloppy average here does not announce itself, it just shifts every number downstream in the same direction and nobody checks.' }, { label: 'Monte Carlo', value: '10,000 simulated scenarios', color: '#10B981', sprite: 'dice', explain: 'Ten thousand runs is not ten thousand answers. It is one answer with its uncertainty attached. Lesson 7 reran the same valuation with slightly different growth and discount inputs each time, and what came back was not $85 but a 75 percent chance of landing between $65 and $120.' }, { label: 'Visualization', value: 'Dashboards, charts, storytelling', color: '#60a5fa', sprite: 'bar-chart', explain: 'Nothing new is calculated in this box. It is where the 50 page spreadsheet becomes the one page from lesson 8 that a portfolio manager will actually read, which is the difference between analysis that gets acted on and analysis that sits in a folder.' }, { label: 'Machine Learning', value: 'Pattern recognition, NLP, prediction', color: '#EF4444', sprite: 'bolt', explain: 'This is the newest box and the one that touches no accounting at all. Scoring the tone of an earnings call and clustering real peers do not tell you what the stock is worth, they tell you whether the story behind your number is holding up outside the model.' }], footer: 'Goldman: 600 traders to 2 + 200 engineers', sentiment: 'positive' as const, sprite: 'network' }
+      { type: 'flow', title: 'Check It Four Ways', nodes: [{ label: 'Look at its past', value: 'How wild does it get?', sprite: 'chart-up', explain: 'That’s the average, the middle and the swings.' }, { label: 'Work out its worth', value: 'Shrink its cash to today', sprite: 'calculator', explain: 'This gives you one number, like $85.' }, { label: 'Try 10,000 futures', value: 'How often are you wrong?', sprite: 'dice', explain: 'Now you know how bad it could get.' }, { label: 'Put it in one chart', value: 'Would a friend get it?', sprite: 'bar-chart', explain: 'If you can’t explain it, you don’t get it yet.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -2736,33 +2728,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The complete workflow',
-      'Building an End-to-End Financial Analysis',
+      'Leave Room to Be Wrong',
       [
-        'Gather financials, then apply statistics from lessons 1-3 and a DCF model, a discounted cash flow estimate of value. Monte Carlo simulation reruns it 10,000 times: not one value of $85, but a 75% chance of $65-$120, median $85.',
-      'Then add machine learning: sentiment analysis scores the tone of earnings calls, and clustering groups comparable companies. Analysts at Morgan Stanley, Goldman Sachs and JPMorgan turn a 50-page spreadsheet into a one-page dashboard with a clear story.'
+        'Your math says $85. But try 10,000 futures, and it’s worth anywhere from $65 to $120. That’s more honest. Using lots of tools together is integrated analysis.',
+        'If you only pay $60, you can be wrong and still be okay. That room is your margin of safety.',
       ],
       [
-        { term: 'Integrated Analysis', definition: 'A financial analysis approach that combines multiple analytical tools (statistics, modeling, simulation, ML, visualization) into a unified workflow where each tool\'s output feeds into the next.', example: 'A Morgan Stanley analyst combining DCF valuation ($85 fair value), Monte Carlo simulation (75% probability of $65-$120 range), regression (growth driven by cloud revenue), and NLP (positive earnings call sentiment) into a single investment recommendation.' },
-        { term: 'Margin of Safety', definition: 'The difference between a security\'s estimated intrinsic value and its market price, buying below intrinsic value provides a cushion against analytical errors. Concept from Benjamin Graham, mentor to Warren Buffett.', example: 'If your integrated analysis estimates a stock\'s intrinsic value at $85 and it trades at $55, the 35% margin of safety means your analysis can be wrong by up to 35% and you still won\'t lose money.' },
+        { term: 'Integrated Analysis', definition: 'Checking the same thing a few different ways, to see if they agree.', example: 'Your phone says no rain, but the sky is dark. Take the umbrella.' },
+        { term: 'Margin of Safety', definition: 'The gap between what it’s worth and what you pay. It protects you if you’re wrong.', example: 'A bridge can hold 10 tons, but the sign says 5.' },
         { term: 'Alpha Generation', definition: 'The process of generating investment returns above what would be expected given the level of risk taken, the fundamental goal of active financial analytics.', example: 'Renaissance Technologies\' Medallion Fund generates alpha of ~56% annually (66% return minus ~10% market return), demonstrating that integrated quantitative analysis can consistently beat the market.' },
         { term: 'Risk-Adjusted Return', definition: 'Investment return measured relative to the risk taken, commonly expressed as the Sharpe ratio (excess return divided by standard deviation). Higher risk-adjusted returns indicate more efficient use of risk.', example: 'A portfolio returning 12% with 8% standard deviation (Sharpe: 1.5) is superior to one returning 15% with 20% standard deviation (Sharpe: 0.75), the first generates more return per unit of risk.' }
       ],
       'Three-stage workflow diagram: Stage 1 (Data + Statistics) → Stage 2 (Modeling + Monte Carlo) → Stage 3 (ML + Visualization), with real company examples at each stage',
       undefined,
-      { type: 'flow' as const, title: 'Complete Financial Analytics Workflow', nodes: [{ label: 'Stage 1: Foundation', value: 'Collect data, descriptive statistics, regression', color: '#F59E0B', sprite: 'magnifier', explain: 'Nothing is valued yet. This stage only measures what already happened: 35 percent revenue growth, margins moving from 62 to 78 percent. But every one of those numbers becomes an input later, so a sloppy average here quietly breaks the $85 answer in Stage 2.' }, { label: 'Stage 2: Model', value: 'DCF valuation, Monte Carlo, sensitivity analysis', color: '#10B981', sprite: 'scales', explain: 'This is where one number becomes a range. The DCF on its own returns $85 and stops. Rerun it 10,000 times with different growth and discount inputs and you get a 75 percent chance of $65 to $120, which tells you how wrong you can afford to be.' }, { label: 'Stage 3: Insight', value: 'ML/NLP signals, dashboard visualization', color: '#B862ED', sprite: 'lightbulb', explain: 'Stage 3 does not change the valuation, it changes how much you trust it. Sentiment across four earnings calls and a peer cluster are two checks that come from outside the model, and the one page dashboard is what gets someone to actually buy at $55.' }], footer: 'Point estimate to probability range to actionable recommendation', sentiment: 'positive' as const, sprite: 'funnel' },
+      { type: 'comparison', title: 'One Stock, 10,000 Futures (Example)', rows: [{ label: 'The bad ones', value: 'Worth $65 or less', explain: 'Some are even below the $60 you’d pay. That’s when you lose.' }, { label: 'The one in the middle', value: 'Worth $85', explain: 'This is the number you started with.' }, { label: 'The great ones', value: 'Worth $120 or more', explain: 'It’d be nice, but don’t count on it.' }], sentiment: 'positive' },
       {
-        hint: 'Press each of the three stages. Stage 1 makes the raw numbers, Stage 2 turns them into a range, Stage 3 decides whether the range is worth acting on.',
-        recap: 'This is not five separate skills, it is one pipeline: the statistics of lesson 2, the DCF of lesson 6, the 10,000 runs of lesson 7, the dashboard of lesson 8. Run alone, the DCF hands you $85 and calls it an answer. Chained, they hand you a 75 percent chance of $65 to $120 against a $55 price, and that is the only honest shape an answer about the future can take.',
+        recap: 'No tool is always right. But when a few of them agree, and the price is low, you’ve found a good bet.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'An analyst builds a DCF model showing a stock is worth $85 while it trades at $60. She wants to recommend buying. What critical step is missing from her analysis?',
-      ['She should rebuild the model with more optimistic growth inputs, since a wider gap between the $85 estimate and the $60 price would make the buy recommendation even stronger', 'She should stress-test the DCF assumptions using Monte Carlo simulation, generating 10,000 valuation scenarios to understand the probability distribution of outcomes and the margin of safety', 'She should wait until the stock price climbs to $85, because buying only once the market agrees with her valuation removes the risk that her model is wrong', 'She should set the DCF aside and base the decision on the stock\'s recent price chart, since the trend on the chart shows what the market actually thinks the company is worth'],
+      'Your math says a stock is worth $85, and it sells for $60. What should you do before you buy it?',
+      ['Make your guesses even bigger', 'Test it in lots of different futures', 'Wait until the price is $85', 'Forget the math, and watch the news'],
       1,
-      'Correct! A single DCF estimate of $85 gives false precision. Monte Carlo simulation reveals the full picture: maybe there\'s a 75% chance the stock is worth $65-$120 (strong buy) but also a 10% chance it\'s worth less than $60 (potential loss). The integrated approach, DCF for the point estimate, Monte Carlo for the probability range, transforms a guess into a risk-informed decision.',
-      'Not quite. A single DCF valuation is a point estimate that depends heavily on assumptions (growth rate, discount rate, terminal value). Monte Carlo simulation stress-tests those assumptions by running 10,000 scenarios with different inputs, producing a probability distribution: instead of "the stock is worth $85," you get "there\'s a 75% chance it\'s worth $65-$120." This probabilistic view is far more useful for decision-making.'
+      '$85 is only your best guess. You want to know how bad it gets if you’re wrong.',
+      '$85 is only your best guess. You want to know how bad it gets if you’re wrong.'
     ),
 
     // Step 5, Interactive Graph
@@ -2864,23 +2855,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order the complete financial analytics workflow from start to finish:',[
-      'Collect historical data and calculate descriptive statistics (mean, SD, correlations)',
-      'Build regression models to identify key value drivers and relationships',
-      'Construct DCF and valuation models using regression-identified inputs',
-      'Layer Monte Carlo simulation to stress-test assumptions and produce probability ranges',
-      'Synthesize with ML/NLP signals and present findings in a clear visualization dashboard'
+    ds('Check out a stock from start to finish. What’s the order?',[
+      'Look at how wild its past was',
+      'Find out what makes it move',
+      'Work out what it’s worth today',
+      'Try 10,000 futures',
+      'Show what you found in one chart'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'ve completed an integrated analysis showing a stock is 40% undervalued with a 78% Monte Carlo probability of positive returns. Your senior colleague says: "The market is always right, if it\'s priced at $55, it\'s worth $55. Your models are wrong." How do you respond?',[
-      {label:'Accept that the market is always right and abandon your analysis',outcome:'The Efficient Market Hypothesis in its strong form claims prices always reflect all information, but if this were true, no investor could ever consistently outperform. Renaissance Technologies\' 66% annual returns and Warren Buffett\'s 50+ year track record prove that mispricings exist. Your integrated analysis found one.',correct:false},
-      {label:'Present your integrated evidence: the DCF shows 40% upside, Monte Carlo gives 78% confidence, regression confirms the key growth driver is underappreciated, and NLP shows increasing management confidence, acknowledge uncertainty but explain that the weight of evidence supports the thesis',outcome:'Perfect. You\'re not claiming certainty, you\'re presenting probability-weighted evidence from multiple independent analytical tools. If DCF, Monte Carlo, regression, and NLP all point the same direction, the convergence of evidence is much stronger than any single signal. Acknowledging the 22% probability of being wrong is intellectually honest and distinguishes analysis from speculation.',correct:true},
-      {label:'Tell your colleague they\'re outdated and don\'t understand data',outcome:'Dismissing a senior colleague without addressing their valid concern (market efficiency) undermines your credibility. The correct approach is to respectfully present your evidence while acknowledging uncertainty, showing that your analysis is rigorous, not arrogant.',correct:false}
+    sc('Your tools say a $55 stock is worth more, and it does well in 78 out of 100 futures. Your boss says, “If it sells for $55, it’s worth $55.” What do you say?',[
+      {label:'“You’re right, the price is always right, so forget it”',outcome:'Prices are right a lot, but not always. If they were, nobody would ever find a bargain.',correct:false},
+      {label:'“Here’s my work, and how I could be wrong”',outcome:'Right. You’re not saying you’re sure. You’re showing them the 22 futures that go badly, too.',correct:true},
+      {label:'“You just don’t understand computers”',outcome:'Your boss has a point: the market is hard to beat. Answer the point, not the person.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('According to the Bureau of Labor Statistics, what is the projected growth rate for data scientist roles through 2032?',5,50,35,'%'),
+    sl('You think a stock is worth $100. You want a 30% margin of safety. What’s the most you should pay?', 40, 120, 70, '$', '30% off $100 is $70. So if you’re a little wrong about the $100, you’re still okay.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -2905,15 +2896,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('You\'re interviewing for a financial analyst position. The interviewer asks: "Walk me through how you would analyze whether to invest in a company." Using everything you\'ve learned in this course, what is the best response?',
+    q('Somebody asks you, “How do you know if a stock is worth buying?” What’s the best answer?',
       [
-        'I would check whether the stock price has been rising recently and buy it if the trend is up. A stock that has gone up is clearly one the market likes, and momentum tends to continue, so following the recent price direction is the simplest and most reliable way to pick a winning investment without spending time on financial models, statistics, or earnings calls that mostly just confirm what the price chart is already telling you.',
-        'I would start with data collection and descriptive statistics to understand the company\'s historical performance. Then build a DCF model to estimate intrinsic value, using regression to identify key growth drivers. I would layer Monte Carlo simulation to stress-test assumptions across 10,000 scenarios, producing a probability distribution rather than a point estimate. I would use NLP to analyze earnings calls for qualitative signals, and present everything in a clear dashboard showing the margin of safety, risk/reward asymmetry, and confidence level.',
-        'I would ask friends and colleagues what they think about the stock and go with the view most people share. Investing is largely about reading sentiment, and if the people around me are excited about a company that is a strong signal it will do well. Crowd opinion captures information faster than any spreadsheet, so a quick poll of trusted contacts is a better starting point than building DCF models or running simulations that only produce numbers anyway.',
-        'I would rely only on machine learning and skip human analysis entirely, because models process far more data than any person can. A well-trained algorithm sees patterns humans miss, so the right approach is to feed it the data and trust whatever it outputs. Building a DCF, reading the filings, or stress-testing assumptions by hand is outdated work that the model already does better, so a modern analyst should simply let the algorithm decide.'
+        'If it went up this month, I’d buy it',
+        'I’d check it a few ways, and see if they agree',
+        'I’d ask my smartest friend what to do',
+        'I’d pick a company with a cool product'
       ],
       1,
-      'This response demonstrates mastery of the integrated financial analytics workflow. It shows the interviewer you understand: (1) starting with data and statistics, (2) building models informed by regression, (3) stress-testing with Monte Carlo for probability ranges, (4) enhancing with ML/NLP, and (5) communicating through visualization. This is exactly the workflow used at Morgan Stanley, Goldman Sachs, and JPMorgan, and it\'s the complete skillset from this course.'
+      'Its past, its cash, and lots of futures. If they all point the same way, you might have something.'
     ),
 
     // Step 18, Simulation Finale
@@ -2963,7 +2954,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Financial Analytics Capstone', [
+    summaryCards('Don’t Trust Just One Number', [
       { takeaway: 'Integration multiplies analytical power', detail: 'Each tool alone provides partial insight: DCF gives a point estimate, Monte Carlo maps probability, regression identifies drivers, NLP adds qualitative signals, and visualization communicates the story. The Morgan Stanley analyst\'s 400% return came not from any single tool but from their disciplined integration. A DCF without Monte Carlo is a guess; Monte Carlo without regression has unreliable inputs; analysis without visualization never gets acted upon.' },
       { takeaway: 'Analytics quantifies uncertainty, it doesn\'t eliminate it', detail: 'The goal is never certainty, it\'s making better decisions under uncertainty. Transforming "I think the stock is worth $85" into "there\'s a 75% probability it\'s worth $65-$120 with a 35% margin of safety" is the difference between speculation and professional analysis. LTCM\'s failure (mistaking models for reality) and Renaissance\'s success (respecting model limitations) both prove this point.' },
       { takeaway: 'Financial analytics is the future of finance careers', detail: 'Goldman Sachs: 600 traders → 200 engineers. JPMorgan: $12B/year on technology, 50,000+ technologists. Citadel: $16B profit in 2022. The transformation is clear: every financial institution is becoming a technology company. Careers in quant analysis, data science, ML engineering, and fintech are growing at 2-3x the rate of traditional finance roles. The skills in this course, statistics, modeling, simulation, ML, visualization, are the foundation of every path.' }
@@ -2971,7 +2962,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Financial Analytics Capstone',
+      'Don’t Trust Just One Number',
       'Time Series Analysis for Finance',
       'You\'ll learn how to analyze sequential financial data over time, autocorrelation, stationarity, ARIMA models, and seasonality, the backbone of every forecasting system on Wall Street. Understanding how past prices relate to future prices is the foundation of algorithmic trading.',
       25
@@ -3000,13 +2991,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 11, Time Series Analysis for Finance
   // ═══════════════════════════════════════════════════════════════
-  L(11,'Time Series Analysis for Finance',35,[
+  L(11,'Wild Days Come in Bunches',35,[
     hookOpener(
-      'Time Series Analysis for Finance',
-      'Renaissance Technologies processes over 10 terabytes of time-series data daily, stock prices, weather patterns, satellite imagery, and their algorithms detect patterns in sequential data that human eyes cannot see. Time series analysis is the mathematical backbone of every algorithmic trading system.',
-      'By the end of this lesson, you\'ll understand autocorrelation, stationarity, ARIMA models, and seasonality, the core techniques that power Wall Street\'s forecasting engines and enable quant funds to extract signals from noisy sequential data.',
+      'Wild Days Come in Bunches',
+      'On most days, stocks move less than 1%. In March 2020, they moved more than 4% a day, eight days in a row.',
+      'Learn when yesterday can help you guess today, and when it can’t.',
       'Time series chart showing stock price data with trend, seasonality, and noise components decomposed',
-      { type: 'line' as const, title: 'Decomposing Financial Time Series', points: [{ label: 'Day 1', value: '40', explain: 'This 40 is the only point on the chart that does not carry anything before it. Every number after it inherits this one, which is exactly what separates a time series from a plain list of prices.' }, { label: 'Day 30', value: '50' }, { label: 'Day 60', value: '55' }, { label: 'Day 90', value: '65', explain: 'The price reached 65 in uneven jumps, plus 10, then plus 5, then plus 10 across the three intervals before it. A single straight trend line reports one average slope and quietly erases that stop and start rhythm.' }, { label: 'Day 120', value: '70' }, { label: 'Day 150', value: '80', explain: '80 is double the starting 40 in 150 days. That drift is the problem: the average of this series keeps moving, so nothing you measure at day 1 describes day 150, and any model that assumes a fixed average is already wrong.' }], trend: 'up' as const, footer: 'Time (Sequential Trading Days)', sentiment: 'positive' as const }
+      { type: 'comparison', title: 'A Day in the Market', rows: [{ label: 'Most days', value: 'Less than 1%', explain: 'Boring is good.' }, { label: 'March 2020', value: 'More than 4%', explain: 'It happened eight days in a row. Each wild day led to another one.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -3019,32 +3010,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'FOUNDATIONS',
-      'What Makes Time Series Data Special?',
+      'Yesterday Leaves Clues',
       [
-        'Order matters in time series data. Today\'s stock price depends on yesterday\'s, a link called autocorrelation. Stationarity means the average and spread stay steady over time. Prices trend, so they are not stationary, but daily percentage returns roughly are.',
-      'Quants model returns, not raw prices, because using stationary models on trending data gives false results. Decomposition splits a series into trend, seasonality and noise. The S&P 500 trends up about 10% per year. Retail stocks peak in Q4.'
+        'When today depends on yesterday, that’s autocorrelation. Weather does it too. Patterns that repeat each year, like toy sales in December, are seasonality.',
+        'Prices climb for years, so old ones can fool you. Look at the change each day. Its range stays about the same. That’s stationarity.',
       ],
       [
-        { term: 'Autocorrelation', definition: 'The correlation of a time series with a lagged version of itself. Measures how today\'s value relates to yesterday\'s, last week\'s, or last month\'s value.', example: 'Stock volatility has strong autocorrelation: a volatile day is likely followed by another volatile day. This is called volatility clustering and is modeled by GARCH models used at every major bank.' },
-        { term: 'Stationarity', definition: 'A time series is stationary if its statistical properties (mean, variance, autocorrelation) do not change over time. Most statistical models require stationary input data.', example: 'Apple\'s stock price is non-stationary (it trends upward). Apple\'s daily returns are approximately stationary (they fluctuate around zero with roughly constant variance). Analysts use returns, not prices.' },
+        { term: 'Autocorrelation', definition: 'When what just happened helps you guess what’s next.', example: 'If it’s raining now, it’ll probably be raining in ten minutes.' },
+        { term: 'Stationarity', definition: 'The ups and downs stay in about the same range the whole time.', example: 'You get taller every year. But your heartbeat stays in the same range.' },
         { term: 'ARIMA', definition: 'AutoRegressive Integrated Moving Average, a model that combines autoregression (using past values), differencing (achieving stationarity), and moving average (using past forecast errors) to forecast time series.', example: 'An ARIMA(1,1,1) model for GDP forecasting uses one lag of GDP, one round of differencing, and one lag of forecast errors to predict next quarter\'s economic growth.' },
-        { term: 'Seasonality', definition: 'Regular, predictable patterns that repeat at fixed time intervals, daily, weekly, monthly, quarterly, or annually.', example: 'Retail stocks consistently outperform in November-December (holiday shopping). This "Santa Claus rally" is so well-documented that it\'s partially priced in, but seasonal strategies still generate small alpha.' }
+        { term: 'Seasonality', definition: 'A pattern that comes back at the same time each year.', example: 'Ice cream sells in July, and coats sell in November.' }
       ],
       'Decomposition diagram showing a raw time series being split into trend, seasonal, and residual components',
       undefined,
       FA11_DIAGRAM,
       {
-        hint: 'Press each layer to peel the series apart: the raw daily line first, then the trend, then the calendar, and see how little is left at the bottom.',
-        recap: 'Order is the whole lesson: today\'s price already has yesterday\'s inside it. The regression you built in lesson 4 assumes rows you could shuffle without losing anything, and trading days are not like that, which is why a line fitted to raw prices returns an R squared of 0.99 that predicts nothing. Model returns instead, because they hold a steady average, and treat what survives after trend and seasonality as the only part worth hunting in.',
+        recap: 'A big day often brings more big days. That tells you how wild it’ll be, but not which way it’ll go.',
       }
     ),
 
     microCheck(
-      'A junior analyst applies a linear regression model to raw stock prices (not returns) and finds that Apple\'s price today is highly correlated with its price yesterday (R-squared = 0.99). They conclude they\'ve found a powerful predictive model. What is the critical error?',
-      ['The R-squared is too high to be real','Raw stock prices are non-stationary, the high R-squared is spurious because both variables share an upward trend, not because today\'s price meaningfully predicts tomorrow\'s. The analyst should use returns (which are stationary) instead of prices.','Apple stock is unpredictable','They should use more data points'],
+      'You notice that Apple’s price today is always close to its price yesterday. Did you just find a way to get rich?',
+      ['Yes, you can guess tomorrow’s price','No, that’s true of almost any stock','Yes, as long as you’re really quick','No, because Apple is too expensive'],
       1,
-      'Correct! This is the classic spurious regression problem. Non-stationary data (trending prices) produces artificially high correlations. Two variables that both trend upward will show high R-squared even if they have no causal relationship. The solution: use returns (percentage changes), which are approximately stationary. This single mistake has led to billions in losses from models that appeared predictive but were actually capturing shared trends rather than genuine predictive signals.',
-      'The high R-squared is spurious, it reflects shared trends in non-stationary data, not genuine prediction. Raw stock prices trend over time, so any two trending series will appear highly correlated. The analyst must convert to returns (stationary data) before modeling. This is one of the most common and costly errors in quantitative finance.'
+      'Of course it’s close. You need to know if it’ll go up or down, and yesterday’s price won’t tell you.',
+      'Of course it’s close. You need to know if it’ll go up or down, and yesterday’s price won’t tell you.'
     ),
 
     interactiveGraph(
@@ -3116,10 +3106,10 @@ const lessons: PathwayLesson[] = [
 
     fb('In time series analysis, ___ means that a series has constant statistical properties over time, which is required by most forecasting models.',['stationarity','volatility','momentum','regression'],0),
 
-    q('An analyst builds an ARIMA model using raw Apple stock prices (not returns) and finds excellent in-sample fit with R-squared of 0.99. Why should they be suspicious?',
-      ['R-squared above 0.95 is always suspicious','Raw stock prices are non-stationary, the high R-squared likely reflects shared trends rather than genuine predictive power. The analyst should use differenced data (returns) and evaluate out-of-sample performance.','ARIMA models cannot fit stock data','The model needs more parameters'],
+    q('Your computer studied last year’s prices, and now it “guesses” them almost perfectly. Should you trust it with your money?',
+      ['Yes, because it’s almost never wrong about them','No, test it on days it hasn’t seen','Yes, but only for Apple’s stock','No, since computers can’t do math'],
       1,
-      'Non-stationary data produces spuriously high R-squared values. The model is fitting the trend, not predicting future deviations. Using returns (differenced, stationary data) and testing on out-of-sample data would reveal whether the model has genuine predictive power or is simply capturing the upward trend that any naive forecast would match.'
+      'It already saw those days, so that’s not guessing. The real test is tomorrow.'
     ),
 
     tr('Time Series Analysis Key Facts',[
@@ -3129,19 +3119,19 @@ const lessons: PathwayLesson[] = [
       ['What is mean reversion in financial time series?','Extreme values tend to revert to the long-term average. The VIX mean-reverts from spikes, stock valuations mean-revert over decades, and price spreads between correlated stocks mean-revert over days to weeks.', { stat: 'VIX sits near 20, has touched 80', sprite: 'magnet' }]
     ]),
 
-    ds('Order the time series analysis workflow from start to finish:',[
-      'Collect sequential financial data (prices, volumes, indicators)',
-      'Test for stationarity using Augmented Dickey-Fuller test',
-      'Transform non-stationary data (differencing to get returns)',
-      'Analyze autocorrelation function (ACF) and partial autocorrelation (PACF)',
-      'Select and fit appropriate model (ARIMA, GARCH, or VAR)',
-      'Validate model on out-of-sample data and evaluate forecast accuracy'
+    ds('Can the past help you guess? Put the steps in order.',[
+      'Get the price for every day',
+      'Check if it keeps climbing over time',
+      'If it does, use the daily change',
+      'Look for days that follow each other',
+      'Make your best guess',
+      'Test it on days you haven’t used'
     ]),
 
-    sc('You\'re building a volatility forecasting model for a hedge fund\'s risk management system. The VIX just spiked from 15 to 45 after a geopolitical shock. How should your time-series model respond?',[
-      {label:'Keep risk estimates unchanged, the spike is an outlier and will pass',outcome:'Dangerous. Volatility clustering means a spike to 45 predicts continued high volatility in the near term. Keeping risk estimates at normal levels exposes the fund to potentially catastrophic losses. LTCM made exactly this mistake.',correct:false},
-      {label:'Automatically increase risk estimates using GARCH dynamics: the spike predicts continued elevated volatility, but also model the mean-reversion tendency that will gradually bring estimates back toward the long-term average',outcome:'Exactly right. A GARCH model captures both effects: immediate volatility persistence (high vol today predicts high vol tomorrow) and gradual mean reversion (extreme readings decay back toward the long-term mean of ~20). This dual dynamic gives accurate risk estimates in both the immediate aftermath and the recovery period.',correct:true},
-      {label:'Set risk to maximum and freeze all trading until the VIX returns to normal',outcome:'Overly conservative. While increasing risk estimates is correct, freezing all trading means missing opportunities. Mean-reversion traders profited enormously during the March 2020 spike by buying when volatility was extremely elevated. The correct approach is to increase risk estimates (reduce position sizes) while remaining active.',correct:false}
+    sc('You watch the risk for a big fund. The market just had its wildest day in years. What do you tell your team about tomorrow?',[
+      {label:'“That was a one-time thing, so everybody can relax”',outcome:'Wild days come in bunches. The day after one is often wild too.',correct:false},
+      {label:'“Expect more wild days, then a slow calm”',outcome:'Right. Be extra careful now, and ease up a bit at a time.',correct:true},
+      {label:'“Sell it all, and come back next year”',outcome:'You’d miss the good days too. Some of the best ones come right after the worst.',correct:false}
     ]),
 
     sl('What is the approximate long-term average of the VIX (CBOE Volatility Index)?',5,50,20,'VIX'),
@@ -3161,11 +3151,11 @@ const lessons: PathwayLesson[] = [
       ['Mean Reversion','Trading when VIX spikes far above its long-term average']
     ]),
 
-    pc('Time Series Model Selection',[
-      {prompt:'Your data is a raw stock price series. What is the first step before fitting any model?',options:['Fit ARIMA immediately','Test for stationarity using ADF test','Calculate the mean','Plot a pie chart'],correct:1},
-      {prompt:'The ADF test shows the price series is non-stationary (p > 0.05). What do you do?',options:['Use the data as-is','Difference the series (compute returns) and re-test','Double the sample size','Switch to a different stock'],correct:1},
-      {prompt:'The differenced series is stationary. The ACF shows a significant spike at lag 1 that cuts off, while PACF decays gradually. This suggests which model?',options:['AR(1)','MA(1)','ARIMA(0,1,1)','GARCH(1,1)'],correct:2},
-      {prompt:'Your ARIMA model forecasts well for returns, but you notice the residuals show volatility clustering. What additional model should you add?',options:['Another ARIMA layer','A GARCH model for the conditional variance','A linear regression','No additional model needed'],correct:1}
+    pc('Read Some Real Days',[
+      { prompt: 'A stock goes from $50 to $52. How much did it go up?', options: ['2%', '4%', '5%', '52%'], correct: 1, explanation: '$2 is 4% of $50.' },
+      { prompt: 'The next day, it drops from $52 back to $50. How much did it go down?', options: ['Exactly 4%', 'More than 4%', 'A little less than 4%', '2%'], correct: 2, explanation: 'It’s still $2, but now it’s out of $52. That’s 3.8%.' },
+      { prompt: 'A toy store sold $300 last December, and $100 in most other months. This December, it sold $330. How much did it really grow?', options: ['10%', '30%', '230%', '300%'], correct: 0, explanation: 'Compare December with December. $330 is 10% more than $300.' },
+      { prompt: 'A stock goes up 5%, then down 6%, then up 4%. What’s the best guess about tomorrow?', options: ['It’ll go up', 'It’ll go down', 'It won’t move at all', 'It’ll be a big move, up or down'], correct: 3, explanation: 'You can guess how big the move will be. You can’t guess which way.' },
     ]),
 
     simulationFinale(
@@ -3201,14 +3191,14 @@ const lessons: PathwayLesson[] = [
       'Time series analysis is the backbone of quantitative risk management. The key insight from this lesson is that financial data is sequential and path-dependent, today\'s volatility predicts tomorrow\'s, but today\'s return barely predicts tomorrow\'s. This asymmetry is why the best quant funds focus more on forecasting risk (volatility) than forecasting returns (direction). GARCH models, which capture volatility clustering, are the industry standard, used by every major bank and hedge fund for daily risk calculations. The disciplined workflow, stationarity testing, autocorrelation analysis, model selection, and rigorous out-of-sample validation, is what separates a reliable production system from a dangerous overfit.'
     ),
 
-    summaryCards('Time Series Analysis for Finance', [
+    summaryCards('Wild Days Come in Bunches', [
       { takeaway: 'Financial data is sequential, order matters', detail: 'Time series data violates the independence assumption of standard statistics. Autocorrelation, volatility clustering, and mean reversion are well-documented patterns that require specialized models (ARIMA, GARCH) rather than standard regression. Using the wrong model on time series data produces spurious and potentially costly results.' },
       { takeaway: 'Volatility is more predictable than returns', detail: 'Stock return autocorrelation is near zero (hard to predict direction), but volatility autocorrelation is 0.85+ (highly persistent). This is why the most successful applications of time series in finance focus on risk forecasting, not return prediction. GARCH models capture this dynamic and are the industry standard at every major bank.' },
       { takeaway: 'Stationarity is the prerequisite for everything', detail: 'Raw prices are non-stationary and produce spurious results. Returns are approximately stationary and suitable for modeling. Always test for stationarity (ADF test) and transform data (differencing) before fitting any model. This simple check prevents the most common and costly error in quantitative finance.' }
     ]),
 
     whatsNext(
-      'Time Series Analysis for Finance',
+      'Wild Days Come in Bunches',
       'Sentiment Analysis & Alternative Data',
       'You\'ll discover how hedge funds use Twitter sentiment, satellite imagery, credit card data, and natural language processing to gain information advantages. Alternative data is the fastest-growing frontier in quantitative finance, worth $7 billion and growing 40% annually.',
       25
@@ -3234,13 +3224,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 12, Sentiment Analysis & Alternative Data
   // ═══════════════════════════════════════════════════════════════
-  L(12,'Sentiment Analysis & Alternative Data',35,[
+  L(12,'Counting Cars from Space',35,[
     hookOpener(
-      'Sentiment Analysis & Alternative Data',
-      'In 2020, a hedge fund used satellite imagery of Walmart parking lots to predict quarterly earnings 2 weeks before the official announcement, and was right within 3%. The alternative data industry is now worth $7 billion and growing 40% per year because traditional financial data alone is no longer enough to gain an edge.',
-      'By the end of this lesson, you\'ll understand how sentiment analysis, satellite data, web scraping, and NLP are transforming investment research, and why firms that master alternative data consistently outperform those that rely solely on financial statements.',
+      'Counting Cars from Space',
+      'Want to know how a store is doing before it tells anybody? Some investors count the cars in its parking lot, from space.',
+      'Learn what clues investors use before the news comes out.',
       'Dashboard showing multiple alternative data streams: satellite imagery, social media sentiment, credit card data, and web traffic converging into investment signals',
-      { type: 'flow' as const, title: 'Alternative Data Streams in Finance', nodes: [{ label: 'Satellite', value: 'Parking lots, shipping', color: '#10B981', sprite: 'car', explain: 'This is the source from the opening story. A commercial satellite passes the same Walmart lots every week, and the car count put a fund within 3% of the quarterly figure two weeks early. It counts as research rather than inside information because the lots are in plain view and the imagery is bought on the open market.' }, { label: 'Social Media', value: 'Twitter, Reddit, news', color: '#60A5FA', sprite: 'chat', explain: 'The other three streams record what people did: parked, spent, downloaded. This one records what people said, which makes it the cheapest and fastest to collect and by far the easiest to fake. Bots and coordinated posting can manufacture a mood, so sentiment usually gets weighted less than a card panel of the same size.' }, { label: 'Credit Cards', value: 'Spending trends', color: '#F59E0B', sprite: 'credit-card', explain: 'Count the observations. A card panel prints a number every day, so you get roughly 90 readings of a company\'s sales per quarter against the single number the income statement gives you at the end of it. That ratio, not any one clever insight, is where most of the edge in alternative data lives.' }, { label: 'Web Traffic', value: 'App downloads, searches', color: '#EF4444', sprite: 'phone', explain: 'App store ranks, search trends and clickstream panels are the entry point to alternative data, because most of it is scrapeable or cheap while satellites and card panels cost real money. That also makes it the most crowded source: if you can pull it for free, so can everyone else, and the edge thins accordingly.' }], footer: 'Alt Data Market: $7B+ (growing 40%/yr)', sentiment: 'positive' as const, sprite: 'network' }
+      { type: 'comparison', title: 'Who Finds Out First?', rows: [{ label: 'Cars in the lot', value: 'That same week', explain: 'A satellite takes the photo.' }, { label: 'Card payments', value: 'A few days later', explain: 'Some companies sell this, with the names taken out.' }, { label: 'The store’s own report', value: 'Every 3 months', explain: 'By then, everybody knows.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -3253,32 +3243,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Alternative data',
-      'Beyond Financial Statements: The New Data Frontier',
+      'Clues Are Everywhere',
       [
-        'Alternative data means non-traditional data used to pick stocks: satellite photos of store parking lots predict retail earnings early. The market grew from under $1 billion in 2016 to over $7 billion today, rising 40% annually.',
-      'Hedge funds buy most of it: Point72 spends $100M/year, Citadel employs 200+ data scientists, Two Sigma processes vast daily volumes. Sentiment analysis uses language software to score text tone, positive or negative; earnings call tone can predict profit surprises.'
+        'Clues that don’t come from the company are alternative data: photos from space, card payments, even reviews. When a computer reads posts and scores the mood, that’s sentiment analysis.',
+        'But a good clue doesn’t stay good. Once everyone has it, the price moves before you can. That’s alpha decay.',
       ],
       [
-        { term: 'Alternative Data', definition: 'Non-traditional data sources, satellite imagery, credit card transactions, web traffic, social media, GPS data, used to gain investment insights before they appear in financial statements.', example: 'A hedge fund analyzed satellite images of Tesla factory parking lots to estimate production volumes 3 weeks before Tesla\'s quarterly delivery report, accurately predicting a 15% beat versus analyst estimates.' },
-        { term: 'Sentiment Analysis', definition: 'Using NLP to quantify the emotional tone (positive/negative/neutral) of text data at scale. Applied to news, social media, earnings transcripts, and regulatory filings.', example: 'Analyzing 10,000 tweets about Apple before an iPhone launch reveals rising positive sentiment, which correlates with higher-than-expected pre-order numbers and a stock price bump.' },
+        { term: 'Alternative Data', definition: 'Clues about a company that don’t come from its own reports.', example: 'There’s a long line outside the new taco place every night. That’s a clue.' },
+        { term: 'Sentiment Analysis', definition: 'A computer reads lots of posts, and scores them from happy to angry.', example: '“Best phone ever!” gets a plus. “It broke in a week” gets a minus.' },
         { term: 'NLP (Natural Language Processing)', definition: 'The branch of AI that enables computers to understand, interpret, and generate human language. In finance, NLP processes text data to extract structured signals from unstructured information.', example: 'JPMorgan\'s NLP system reads 10,000+ analyst reports per day, extracting sentiment, key topics, and revision trends faster and more consistently than any human analyst could.' },
-        { term: 'Alpha Decay', definition: 'The gradual loss of an investment strategy\'s excess return (alpha) as more market participants discover and exploit the same signal, making it less profitable over time.', example: 'The January Effect (small stocks outperforming in January) generated 5%+ alpha in the 1980s but has largely disappeared as funds began front-running the pattern in December.' }
+        { term: 'Alpha Decay', definition: 'A good trick makes less money as more people copy it.', example: 'You find a shortcut to school. Then everybody takes it, and now there’s traffic.' }
       ],
       'Dashboard showing multiple alternative data streams, satellite, social media, credit card, web traffic, converging into a unified investment signal',
       undefined,
       FA12_DIAGRAM,
       {
-        hint: 'Press each of the four sources. Every one is measuring something a company will report anyway, so what you want to see is how many weeks early it shows up.',
-        recap: 'Alternative data is not smarter data, it is earlier data. A parking lot count and a credit card total end up saying exactly what the earnings report says, they just say it two to four weeks sooner, and lesson 4 already taught you what to do with a number once you hold it. That is also why the edge dies: the moment enough funds buy the same feed, the advantage is priced in and you are back to a 3-month lag with a bigger data bill.',
+        recap: 'A clue is only worth something if it’s true, and if most people don’t have it yet.',
       }
     ),
 
     microCheck(
-      'A hedge fund discovers that satellite imagery of Walmart parking lots can predict quarterly revenue within 3% accuracy, 2 weeks before the official announcement. This data costs $500,000 per year. For a $5 billion fund, why is this likely a profitable investment?',
-      ['It sounds cool and impresses clients','A 2-week information advantage on a $380B market-cap company can generate millions in trading profits from even small position adjustments, far exceeding the $500K data cost. The edge compounds across multiple companies and quarters.','Satellite data is always accurate','Walmart would share this data for free'],
+      'A fund pays $500,000 a year for parking lot photos. It manages $5 billion. Why could that be a good deal?',
+      ['The photos look great in the office','It only has to help them a tiny bit','Photos from space are never wrong','The stores will give them a discount'],
       1,
-      'Correct! If the fund takes even a modest $50M position in Walmart stock 2 weeks before an earnings beat, and the stock moves 3-5% on the surprise, that\'s $1.5-2.5M in profit from a single trade, far exceeding the $500K annual data cost. Applied across 50+ companies, satellite data can generate tens of millions in alpha. This is why Point72 spends $100M/year on alternative data.',
-      'The economics are straightforward: a 2-week information advantage on a major stock, replicated across many companies and quarters, generates trading profits that far exceed data costs. This is why the alternative data industry is growing 40% annually, the ROI for funds that use it effectively is enormous.'
+      'If the photos help the fund earn just 0.01% more, that’s $500,000. They’ve already paid for themselves.',
+      'If the photos help the fund earn just 0.01% more, that’s $500,000. They’ve already paid for themselves.'
     ),
 
     interactiveGraph(
@@ -3350,10 +3339,10 @@ const lessons: PathwayLesson[] = [
 
     fb('The alternative data market is worth over $7 billion and growing ___% per year as hedge funds seek information advantages beyond traditional financial statements.',['5','15','40','90'],2),
 
-    q('A hedge fund is considering two alternative data sources: (1) Raw Twitter mentions of stocks (cheap, high volume, low SNR) and (2) Anonymized credit card transaction data for specific retailers (expensive, lower volume, high SNR). Which approach is more likely to generate alpha?',
-      ['Raw Twitter, more data is always better','Credit card data, higher signal-to-noise ratio produces more reliable predictions, and transaction data directly measures consumer spending rather than sentiment about spending','Both are equally valuable','Neither has any value'],
+    q('You can only buy one clue about a store. One is millions of random posts about it. The other is what people really spent there. Which is better?',
+      ['The posts, because there are more of them','The spending, because it’s what people did','They’re both going to be just as good','Neither one can tell you anything'],
       1,
-      'Credit card transaction data directly measures actual consumer behavior, what people are buying, where, and how much. This has a much higher signal-to-noise ratio than Twitter mentions, which are dominated by uninformed speculation. Point72 and Citadel prioritize high-SNR data sources precisely because quality beats quantity. One excellent data source outperforms ten noisy ones.'
+      'People say a lot of things. What they pay for is a lot harder to fake.'
     ),
 
     tr('Alternative Data Key Facts',[
@@ -3363,22 +3352,22 @@ const lessons: PathwayLesson[] = [
       ['Is using alternative data legal?','Yes, as long as it doesn\'t involve material non-public information (MNPI) from insiders. Satellite imagery, credit card aggregates, and web scraping of public data are all legal.', { stat: 'Legal until it is MNPI', sprite: 'scales' }]
     ]),
 
-    ds('Order the alternative data analysis pipeline from start to finish:',[
-      'Identify relevant alternative data sources for the investment thesis',
-      'Acquire data (purchase, scrape, or process from APIs)',
-      'Clean and structure raw data into analyzable format',
-      'Apply NLP/ML to extract signals (sentiment scores, trends)',
-      'Backtest signals against historical stock performance',
-      'Integrate validated signals into the investment decision framework'
+    ds('Turn a clue into a decision. Put the steps in order.',[
+      'Think of a clue that might help',
+      'Get the data',
+      'Clean out the mistakes',
+      'Have a computer look for patterns',
+      'Test it on the past',
+      'Use it with everything else you know'
     ]),
 
-    sc('You\'re monitoring social media sentiment for a major tech stock. Over 3 weeks, mention volume has tripled and sentiment has shifted from +0.3 to -0.2, while the stock price hasn\'t moved. How do you interpret this divergence?',[
-      {label:'Social media sentiment is noise, ignore it and focus on financial fundamentals',outcome:'Dismissing a 3-week persistent sentiment shift with tripling volume is risky. While any single day\'s sentiment can be noise, a sustained multi-week shift often precedes stock price movement. The GameStop episode showed that social media can be a leading indicator.',correct:false},
-      {label:'The divergence between deteriorating sentiment and stable price suggests a potential upcoming negative catalyst, investigate the root cause of the sentiment shift, check if informed accounts are driving the change, and consider reducing position size as a precaution',outcome:'Excellent analysis. A sustained sentiment deterioration that hasn\'t yet been reflected in the stock price creates an information asymmetry. If the sentiment shift is driven by informed accounts (industry insiders, expert users), it\'s even more significant. Reducing exposure while investigating is prudent risk management, you can always rebuild the position if the signal proves false.',correct:true},
-      {label:'Immediately sell the entire position based on sentiment alone',outcome:'While the sentiment signal is concerning, acting on a single data source without investigation is impulsive. The sentiment shift could be driven by uninformed noise traders, a coordinated short campaign, or genuine early information. The correct approach is to investigate, contextualize, and adjust, not to make binary decisions based on one signal.',correct:false}
+    sc('You own a phone company’s stock. For three weeks, people online have been getting angrier about its new phone. The price hasn’t moved. What do you do?',[
+      {label:'Ignore it, it’s just people online',outcome:'Three weeks is a long time. Maybe the phones are breaking, and the news hasn’t caught up yet.',correct:false},
+      {label:'Find out what they’re so mad about',outcome:'Right. It could be nothing, or it could be the first sign of trouble. Look before you act.',correct:true},
+      {label:'Sell all of it right now',outcome:'One clue isn’t enough. It could be a few loud people, or even robots.',correct:false}
     ]),
 
-    sl('Approximately what percentage of hedge funds now use some form of alternative data in their investment process?',10,100,78,'%'),
+    sl('A photo shows 300 cars at a store. On the same day last year, there were 240. How much did it go up?', 5, 60, 25, '%', 'That’s 60 more cars, and 60 is 25% of 240. You just did what a hedge fund does!'),
 
     tf([
       {s:'Alternative data provides an unfair, insider-trading-like advantage that is illegal',a:false},
@@ -3428,14 +3417,14 @@ const lessons: PathwayLesson[] = [
       'Alternative data is transforming investment management from an art to a science, but it requires the same analytical discipline as any other quantitative approach. The key lessons: quality beats quantity (high-SNR sources outperform many noisy ones), signals should adjust conviction rather than trigger binary decisions, and ongoing evaluation with willingness to reallocate is essential. Point72\'s $100M annual investment in alternative data works because they rigorously test every source, integrate signals proportionally, and cut what doesn\'t perform. The fund that treats alternative data as a disciplined, evolving analytical capability, rather than a magic bullet or a fad, will consistently extract value that traditional-only funds cannot match.'
     ),
 
-    summaryCards('Sentiment Analysis & Alternative Data', [
+    summaryCards('Counting Cars from Space', [
       { takeaway: 'Alternative data provides genuine information advantages', detail: 'Satellite imagery, credit card data, NLP sentiment, and web scraping reveal real-world economic activity 2-4 weeks before it appears in financial statements. The $7 billion alternative data industry is growing 40% annually because the ROI for funds that use it effectively is enormous, Point72 spends $100M/year because the alpha generated exceeds the cost.' },
       { takeaway: 'Quality beats quantity in alternative data', detail: 'Signal-to-noise ratio is the critical metric. A single high-quality data source (credit card transactions for retail stocks) outperforms 10 low-quality sources. The best alternative data strategies are selective: 3-5 rigorously backtested sources outperform dozens of unvalidated ones. Point72 evaluates hundreds of vendors but uses only a few dozen.' },
       { takeaway: 'Sentiment signals should adjust conviction, not trigger binary decisions', detail: 'NLP sentiment from earnings calls, social media, and news is a real but small signal. The correct approach is proportional: use sentiment to adjust position sizes and risk estimates rather than making all-or-nothing decisions. The GameStop episode proved social media is a material market force, but funds that overreacted to every sentiment blip destroyed returns through overtrading.' }
     ]),
 
     whatsNext(
-      'Sentiment Analysis & Alternative Data',
+      'Counting Cars from Space',
       'Credit Scoring Models',
       'You\'ll learn how FICO scores and credit models work, the $200 billion credit scoring industry that determines who gets loans, at what rates, and how banks manage the $4.8 trillion consumer credit market. Credit scoring is the most impactful application of financial analytics in everyday life.',
       25
@@ -3461,13 +3450,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 13, Credit Scoring Models
   // ═══════════════════════════════════════════════════════════════
-  L(13,'Credit Scoring Models',35,[
+  L(13,'Three Digits That Follow You',35,[
     hookOpener(
-      'Credit Scoring Models',
-      'Your FICO score, a single three-digit number, determines whether you get a mortgage, what interest rate you pay on credit cards, and even whether a landlord rents to you. This number, generated by a model using just 5 input categories, controls access to $4.8 trillion in U.S. consumer credit and affects 200 million Americans every year.',
-      'By the end of this lesson, you\'ll understand exactly how credit scoring models work, what the 5 FICO factors are and how they\'re weighted, why credit scoring is the most impactful application of financial analytics in everyday life, and how AI is transforming the $200 billion credit industry.',
+      'Three Digits That Follow You',
+      'One day, you’ll get a score from 300 to 850. It decides if you get a loan, and what it costs. Some landlords check it too.',
+      'Learn what goes into your score, and how to keep it high.',
       'FICO score gauge showing score ranges with the five component factors weighted by importance',
-      { type: 'stack' as const, title: 'FICO Score Components', segments: [{ label: 'Payment History', value: '35%', percent: 35, color: '#B862ED' }, { label: 'Credit Utilization', value: '30%', percent: 30, color: '#60A5FA' }, { label: 'Credit History Length', value: '15%', percent: 15, color: '#10B981' }, { label: 'New Credit', value: '10%', percent: 10, color: '#F59E0B' }, { label: 'Credit Mix', value: '10%', percent: 10, color: '#EF4444' }], footer: 'Score Range: 300-850', sentiment: 'positive' as const }
+      { type: 'comparison', title: 'Same $400,000 House Loan (Example)', rows: [{ label: 'A score of 760', value: '$2,528 a month', explain: 'You get a loan at 6.5%.' }, { label: 'A score of 620', value: '$3,076 a month', explain: 'You get a loan at 8.5%. It’s the same house.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -3480,33 +3469,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The FICO model',
-      'How Credit Scores Actually Work',
+      'What the Score Is Guessing',
       [
-        'The FICO score model uses 5 input categories with fixed weights to generate a score from 300 to 850. Payment History (35%) is the most important factor, whether you\'ve paid bills on time. A single 30-day late payment can drop a score by 60-110 points. Amounts Owed / Credit Utilization (30%) measures how much of your available credit you\'re using. Using more than 30% of your credit limit signals financial stress and lowers your score. These two factors alone account for 65% of your score.',
-        'Length of Credit History (15%) rewards longer track records, the average age of your accounts matters. New Credit / Inquiries (10%) penalizes opening many new accounts in a short period, which statistically correlates with higher default risk. Credit Mix (10%) gives a small bonus for having diverse account types (credit cards, auto loans, mortgage). The model was built using logistic regression on millions of loan outcomes, optimized to predict the probability of a borrower becoming 90+ days delinquent within 24 months.',
-        'The credit scoring industry generates $200 billion in annual revenue and the three major bureaus, Equifax, Experian, TransUnion, hold data on 200+ million Americans. FICO scores are used in 90% of U.S. lending decisions. The difference between a 620 score and a 760 score on a 30-year mortgage can mean $100,000+ in additional interest payments. This makes credit scoring arguably the most impactful application of financial analytics in everyday life, a single model output affects housing, employment, insurance, and credit access for hundreds of millions of people.'
+        'Your FICO score guesses how likely you are to pay people back. Paying on time counts most. Next is credit utilization: how much of your limit you use. Under 30% is good.',
+        'It came from millions of old loans, using logistic regression. The share who don’t pay is the default rate.',
       ],
       [
-        { term: 'FICO Score', definition: 'A three-digit number (300-850) that predicts the likelihood of a borrower becoming 90+ days delinquent on any credit obligation within 24 months. Used in 90% of U.S. lending decisions.', example: 'A score of 760+ qualifies for the best mortgage rates (~6.5%), while a 620 score might pay 8.5%, a difference of $200,000+ in total interest on a $400,000 30-year mortgage.' },
-        { term: 'Credit Utilization', definition: 'The percentage of available credit currently being used. Calculated as total balances divided by total credit limits. Lower utilization (under 30%) indicates financial stability.', example: 'A person with $10,000 in credit limits and $2,000 in balances has 20% utilization (good). If they max out at $10,000, their utilization is 100% and their score could drop 100+ points.' },
-        { term: 'Logistic Regression', definition: 'The statistical model underlying FICO scores. Predicts the probability of a binary outcome (default/no default) based on weighted input variables. The workhorse of credit scoring since the 1950s.', example: 'FICO\'s logistic regression takes the 5 weighted factors as inputs and outputs a probability of default, which is then mapped to the 300-850 score range. A 700 score corresponds to approximately a 5% probability of becoming 90+ days late within 2 years.' },
-        { term: 'Default Rate', definition: 'The percentage of borrowers who fail to make required payments (typically 90+ days delinquent). The primary outcome variable that credit scoring models predict.', example: 'Borrowers with FICO scores below 580 have a ~28% default rate. Scores of 740+ have a ~2% default rate. This 14x difference in risk justifies the interest rate differences between score ranges.' }
+        { term: 'FICO Score', definition: 'A number from 300 to 850 that guesses if you’ll pay money back.', example: '760 gets you a cheap loan. 580 gets you an expensive one, or none at all.' },
+        { term: 'Credit Utilization', definition: 'How much of your card limit you’re using right now.', example: 'Your card’s limit is $1,000, and you owe $300. That’s 30%.' },
+        { term: 'Logistic Regression', definition: 'Math that turns clues into a chance, like “90% likely to pay.”', example: 'It’s like guessing if a shot will go in, from how far away you are.' },
+        { term: 'Default Rate', definition: 'Out of everybody who borrows, how many don’t pay it back.', example: 'A bank makes 100 loans, and 3 people stop paying. That’s 3%.' }
       ],
       'FICO score gauge with the five component factors shown as weighted segments, with score ranges color-coded from poor (red) to exceptional (green)',
       undefined,
       FA13_DIAGRAM,
       {
-        hint: 'Press each slice to see what its weight actually buys you. The top two are worth 65 of the 100, so start there and ignore the bottom of the stack for now.',
-        recap: 'Payment history and amounts owed carry 65 of the 100 points between them, so almost two thirds of your score comes from two habits you can change this month. It is the weighted regression from lesson 4 pointed straight at you: five inputs in, one number out, and that number sets your mortgage rate for the next thirty years.',
+        recap: 'Pay on time, every time, and use less than 30% of your limit. Those two things are most of your score.',
       }
     ),
 
     microCheck(
-      'A consumer has two credit cards with a total limit of $20,000. They currently have $14,000 in balances. What is their credit utilization, and how does this likely affect their FICO score?',
-      ['70% utilization, no impact on their score','70% utilization, this is significantly above the recommended 30% threshold and is likely reducing their FICO score by 50-100+ points. Utilization is 30% of the FICO score, the second-largest factor.','14% utilization, positive impact','70% utilization, but utilization doesn\'t affect credit scores'],
+      'You have two cards, with a $20,000 limit in all. You owe $14,000 on them. What’s that doing to your score?',
+      ['Nothing, if you always pay on time','Hurting it, since you’re using 70%','Helping it, since you use your cards','Nothing, since only late bills count'],
       1,
-      'Correct! $14,000 / $20,000 = 70% utilization. This is well above the 30% threshold that credit models consider healthy. Credit utilization is 30% of the FICO score (the second-largest factor after payment history). Reducing utilization from 70% to under 30% (paying down to $6,000) could improve the score by 50-100+ points, potentially saving thousands in interest costs.',
-      'The calculation: $14,000 / $20,000 = 70% utilization. This is far above the 30% recommended threshold. Since utilization accounts for 30% of the FICO score, high utilization significantly depresses the score. Paying down to under 30% utilization would likely produce an immediate and substantial score improvement.'
+      '$14,000 is 70% of $20,000. That’s way over 30%, and it’s the second biggest part of your score.',
+      '$14,000 is 70% of $20,000. That’s way over 30%, and it’s the second biggest part of your score.'
     ),
 
     interactiveGraph(
@@ -3578,10 +3565,10 @@ const lessons: PathwayLesson[] = [
 
     fb('The FICO score model uses ___ major input categories, with Payment History (35%) and Credit Utilization (30%) being the two most heavily weighted factors.',['3','5','10','15'],1),
 
-    q('A borrower has a FICO score of 620. A bank is considering giving them a $400,000 30-year mortgage at 8.5%, while a 760-score borrower would get 6.5%. Over the life of the loan, approximately how much more would the 620-score borrower pay?',
-      ['About $10,000 more','About $50,000 more','About $150,000 more','About $500,000 more'],
+    q('Two people each borrow $400,000 for 30 years. One pays 6.5%, and the other pays 8.5%. About how much more does the second one pay in all?',
+      ['About $10,000 more','About $50,000 more','About $200,000 more','About $1 million more'],
       2,
-      'The 2% interest rate difference on a $400,000 30-year mortgage results in approximately $150,000+ in additional total interest. Monthly payments differ by about $430 ($2,530 vs. $2,100). Over 360 months, that $430/month difference compounds to roughly $155,000. This is why a single credit score improvement from 620 to 760 has a greater financial impact than many other financial decisions.'
+      'It’s about $550 more every month, for 360 months. That adds up to almost $200,000.'
     ),
 
     tr('Credit Scoring Key Facts',[
@@ -3591,21 +3578,21 @@ const lessons: PathwayLesson[] = [
       ['What was the real credit model failure in 2008?','Individual FICO scores correctly identified risk. The failure was in CDO models that assumed mortgage defaults were uncorrelated, and in lenders who ignored score signals to maximize volume.', { stat: 'The scores were right', sprite: 'network' }]
     ]),
 
-    ds('Order the credit scoring factors from most to least weight in the FICO model:',[
-      'Payment History (35%), Have you paid on time?',
-      'Credit Utilization (30%), How much of your credit are you using?',
-      'Length of Credit History (15%), How old are your accounts?',
-      'New Credit / Inquiries (10%), Have you opened many accounts recently?',
-      'Credit Mix (10%), Do you have diverse account types?'
+    ds('Put these in order, from the best to the worst for your score.',[
+      'Use 5% of your limit, always pay on time',
+      'Use 25% of your limit, always pay on time',
+      'Use 80% of your limit, always pay on time',
+      'Use 80% of your limit, pay one bill late',
+      'Stop paying your bills'
     ]),
 
-    sc('You have a FICO score of 680 and want to buy a house in 12 months. Your credit report shows: 95% on-time payments, 65% credit utilization, 4-year average account age, and 2 hard inquiries. Which action would most improve your score?',[
-      {label:'Open 3 new credit cards to increase your total credit limit',outcome:'Opening new cards would generate hard inquiries (lowering your score short-term) and reduce your average account age (15% factor). While it would eventually help utilization, the immediate negative impact would hurt your timeline for buying a house in 12 months.',correct:false},
-      {label:'Focus on paying down credit card balances to reduce utilization from 65% to under 30%, this targets the second-largest factor (30% weight) and can produce a 50-80 point improvement within 1-2 billing cycles',outcome:'Exactly right! Credit utilization updates every billing cycle, so reducing it from 65% to under 30% can improve your score by 50-80 points within 30-60 days, the fastest high-impact improvement available. This single action could move you from 680 to 730-760, qualifying you for significantly better mortgage rates.',correct:true},
-      {label:'Wait 10 years to build a longer credit history',outcome:'Length of credit history (15% weight) matters, but you can\'t wait 10 years when you want to buy in 12 months. The fastest improvement comes from reducing utilization (30% weight), which updates every billing cycle. Time is not on your side for the history factor, but utilization can be fixed immediately.',correct:false}
+    sc('You want to buy a house next year. You almost always pay on time, but you’re using 65% of your card limit. What will help your score the most?',[
+      {label:'Open 3 new cards for a bigger limit',outcome:'Each new card can drop your score a bit. And lenders will wonder why you need three.',correct:false},
+      {label:'Pay your cards down to under 30%',outcome:'Right. It’s the second biggest part of your score, and it can change in a month or two.',correct:true},
+      {label:'Wait 10 years, so your credit is older',outcome:'That would help a little. But you want the house next year.',correct:false}
     ]),
 
-    sl('What percentage of U.S. lending decisions use FICO scores?',10,100,90,'%'),
+    sl('Your card has a $2,000 limit. You want to use less than 30% of it. What’s the most you should owe?', 100, 1500, 600, '$', '30% of $2,000 is $600. Owe less than that, and your score will thank you.'),
 
     tf([
       {s:'Checking your own credit score lowers your FICO score',a:false},
@@ -3655,14 +3642,14 @@ const lessons: PathwayLesson[] = [
       'Credit scoring is the most personally impactful application of financial analytics. A single model, logistic regression with 5 weighted inputs, determines access to $4.8 trillion in credit and can mean a $150,000+ lifetime difference in borrowing costs. The key insight: credit scores are not fixed characteristics; they are model outputs that respond to inputs you can control. Reducing utilization from 72% to 30% can improve a score by 60-90 points in 30-60 days. Understanding how the model works, and which inputs have the most weight, gives you the power to optimize the single financial metric that affects your life most directly.'
     ),
 
-    summaryCards('Credit Scoring Models', [
+    summaryCards('Three Digits That Follow You', [
       { takeaway: 'FICO uses 5 factors, and 2 dominate', detail: 'Payment History (35%) and Credit Utilization (30%) account for 65% of the FICO score. These are also the most controllable factors: always pay on time, and keep utilization under 30%. A single late payment can drop a score by 60-110 points; reducing utilization from 70% to 30% can raise it by 60-90 points. Focus on what matters most.' },
       { takeaway: 'Credit scores have enormous financial impact', detail: 'The 620 vs. 760 FICO difference on a $400,000 mortgage = $150,000+ in total interest. Credit scores also affect auto loans, credit card rates, insurance premiums, and rental applications. Understanding and optimizing your credit score is one of the highest-ROI financial skills, a single model output affects decades of financial decisions.' },
       { takeaway: 'Models are powerful but imperfect', detail: 'FICO correctly ranks individual default risk, but the 2008 crisis showed that credit models can be misused: lenders ignored risk signals, CDO models assumed independent defaults, and rating agencies failed to stress-test. The model worked; the humans who overrode and misapplied it caused the catastrophe. Models must be used with integrity and their limitations respected.' }
     ]),
 
     whatsNext(
-      'Credit Scoring Models',
+      'Three Digits That Follow You',
       'Portfolio Analytics & Performance Attribution',
       'You\'ll learn how professional investors measure portfolio performance, decompose returns into their sources (alpha, beta, factor exposures), and use analytics to optimize asset allocation. Understanding attribution is the difference between knowing your returns and knowing why you earned them.',
       25
@@ -3688,13 +3675,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 14, Portfolio Analytics & Performance Attribution
   // ═══════════════════════════════════════════════════════════════
-  L(14,'Portfolio Analytics & Performance Attribution',35,[
+  L(14,'Skill, or Just a Good Year?',35,[
     hookOpener(
-      'Portfolio Analytics & Performance Attribution',
-      'In 2023, BlackRock managed $9.4 trillion in assets, more than the GDP of every country except the U.S. and China, yet their portfolio managers are judged not by total returns, but by whether those returns came from skill (alpha) or simply riding the market (beta). Performance attribution is how the world\'s largest firms separate luck from talent.',
-      'By the end of this lesson, you\'ll understand how professional investors decompose portfolio returns into alpha, beta, and factor exposures, how attribution analysis reveals the true sources of performance, and why benchmarking is the foundation of modern portfolio management.',
+      'Skill, or Just a Good Year?',
+      'A fund made 14% last year, and the market only made 10%. The boss says that’s skill. Is it? Not so fast.',
+      'Learn how to tell a great investor from a lucky one.',
       'Dashboard decomposing a portfolio\'s total return into alpha, beta, sector allocation, and security selection components',
-      { type: 'stack' as const, title: 'Portfolio Return Attribution', segments: [{ label: 'Beta (Market)', value: '71%', percent: 71, color: '#60A5FA', explain: 'Seventy one cents of every dollar this fund made came from simply being in the market. An index fund charging almost nothing would have handed you that same slice with no manager involved.' }, { label: 'Sector Allocation', value: '16%', percent: 16, color: '#F59E0B', explain: 'This is the payoff for choosing which sectors to overweight, decided before a single stock was named. At 16 percent it is worth almost double the stock picking underneath it.' }, { label: 'Security Selection', value: '9%', percent: 9, color: '#EF4444', explain: 'Picking the individual names, the part every fund letter brags about, is 9 percent of the return. It is the smallest real contributor in the whole bar.' }, { label: 'Interaction', value: '4%', percent: 4, color: '#94A3B8', explain: 'The last 4 percent is overlap: being heavy in tech and also owning the best tech names. Neither decision can claim it alone, so attribution parks it in its own bucket.' }], footer: 'Outperformance: +4.1% (Alpha)', sentiment: 'positive' as const }
+      { type: 'comparison', title: 'Where Did the 14% Come From?', rows: [{ label: 'The market', value: '10%', explain: 'Anybody could get this by buying the whole market.' }, { label: 'Taking more risk', value: '4%', explain: 'It owned riskier stocks. In a good year, you’d expect those to make 14%.' }, { label: 'Skill', value: '0%', explain: 'There’s nothing left over.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -3707,16 +3694,16 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Return decomposition',
-      'Where Do Your Returns Actually Come From?',
+      'What’s Left After the Luck?',
       [
-        'Attribution splits return into sources. Alpha is return from skill, beta is return from market exposure. Earning 14% when the market returns 10% looks like 4% alpha, but at 1.4x market risk (beta 1.4), 14% was expected: zero alpha.',
-      'Brinson-Fachler attribution asks three things: allocation (right sectors?), selection (right stocks?), and interaction. Overweighting technology in 2023, then picking NVIDIA over Intel, scored on both. Fama and French showed most alpha is really pay for factor tilts.'
+        'What you make just by riding the market is beta. What you make on top of that, from skill, is alpha. Lots of funds brag about alpha when it’s really beta.',
+        'To compare two funds, look at what each one made for the risk it took. That’s the Sharpe ratio.',
       ],
       [
-        { term: 'Alpha', definition: 'The excess return of a portfolio above what would be expected given its risk exposure (beta and factor loadings). Represents genuine investment skill.', example: 'If a fund returns 15% with a beta of 1.0 when the market returns 10%, the alpha is 5%. But if the beta is 1.5, the expected return was 15% (1.5 x 10%), so alpha is actually 0%.' },
-        { term: 'Beta', definition: 'A measure of a portfolio\'s sensitivity to market movements. A beta of 1.2 means the portfolio moves 1.2% for every 1% market move.', example: 'An aggressive growth fund with beta 1.5 returned 18% when the market returned 12%. Expected return: 1.5 x 12% = 18%. Despite high absolute returns, the manager added no alpha, just took more market risk.' },
+        { term: 'Alpha', definition: 'What a fund makes beyond what its risk would explain.', example: 'The wind pushes every sailboat 10 miles. You went 13. Those last 3 miles are you.' },
+        { term: 'Beta', definition: 'How much you move with the market. It’s not skill. You’re just along for the ride.', example: 'The wind pushes every sailboat 10 miles.' },
         { term: 'Brinson Attribution', definition: 'The standard framework for decomposing active portfolio returns into allocation effect (sector weighting decisions) and selection effect (stock-picking within sectors).', example: 'A fund overweighted tech (35% vs. benchmark 28%) when tech returned 45%. The allocation effect for tech = (35%-28%) x (45%-market return), quantifying exactly how much value the sector bet added.' },
-        { term: 'Sharpe Ratio', definition: 'Risk-adjusted return measure: (Portfolio Return - Risk-Free Rate) / Portfolio Standard Deviation. Higher is better, it measures return per unit of risk.', example: 'Fund A returns 15% with 20% volatility: Sharpe = (15-5)/20 = 0.50. Fund B returns 10% with 8% volatility: Sharpe = (10-5)/8 = 0.63. Fund B is better on a risk-adjusted basis despite lower absolute returns.' }
+        { term: 'Sharpe Ratio', definition: 'How much extra you made for each bit of risk you took.', example: 'Two drivers get there at the same time. One drove safely, and one ran red lights.' }
       ],
       'Attribution chart decomposing total return into market beta, sector allocation, security selection, and factor exposures',
       undefined,
@@ -3724,11 +3711,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'A fund returned 20% last year with a beta of 1.5. The market returned 12% and the risk-free rate was 4%. What is the fund\'s alpha using the CAPM framework?',
-      ['20%, the full return is alpha','8%, the return above the market','16%, the return CAPM predicted for that beta','4%, expected return was 4% + 1.5 x (12%-4%) = 16%, so alpha = 20% - 16% = 4%'],
+      'A fund made 20%, and the market made 12%. For the risk it took, you’d expect 16%. How much of it was skill?',
+      ['20%, because it made all of it','8%, because it beat the market by 8','16%, because that’s what you’d expect','4%, because that’s what’s left over'],
       3,
-      'Correct! Using CAPM: Expected Return = Risk-Free Rate + Beta x (Market Return - Risk-Free Rate) = 4% + 1.5 x 8% = 16%. The fund returned 20%, so alpha = 20% - 16% = 4%. Without attribution, you might think the manager generated 8% above the market, but 4% of that was simply compensation for taking 1.5x market risk.',
-      'Using CAPM: Expected Return = 4% + 1.5 x (12% - 4%) = 4% + 12% = 16%. The fund returned 20%, so alpha = 20% - 16% = 4%. The other 16% was expected given the fund\'s beta. Attribution separates the 4% of genuine skill from the 16% of risk compensation.'
+      '20% minus the 16% you’d expect leaves 4%. The rest came from the market, and from taking risk.',
+      '20% minus the 16% you’d expect leaves 4%. The rest came from the market, and from taking risk.'
     ),
 
     interactiveGraph(
@@ -3759,14 +3746,14 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'BENCHMARKING',
-      'Choosing the Right Yardstick for Performance',
+      'Compare It to the Right Thing',
       [
-        'A benchmark is the reference portfolio you measure against. It must match the fund\'s universe and risk: S&P 500 for U.S. large-cap, Russell 2000 for small-cap, MSCI EAFE for international developed. Emerging markets would be a meaningless yardstick.',
-      'Complex funds need custom benchmarks: a blend of 60% equity and 40% bonds, or Fama-French factor benchmarks, since a long-short fund holds well below 100% net exposure. Survivorship bias, ignoring closed funds, inflates average returns by 1-2% per year.'
+        'To judge a fund, compare it with a benchmark that’s like it. Small companies go with small companies.',
+        'And watch for missing funds. The bad ones shut down, so you only see the winners. That’s survivorship bias.',
       ],
       [
-        { term: 'Benchmark', definition: 'A reference portfolio or index used to evaluate a fund\'s performance. Must match the fund\'s investable universe and risk characteristics.', example: 'Comparing a small-cap value fund to the S&P 500 (large-cap blend) would make the fund look brilliant in value rallies and terrible in growth rallies, neither reflecting the manager\'s skill.' },
-        { term: 'Survivorship Bias', definition: 'The distortion that occurs when only surviving funds are analyzed, ignoring those that closed due to poor performance. Inflates average returns by 1-2% annually.', example: 'A study of "all mutual funds since 2000" that only includes funds still operating in 2024 misses the thousands that closed, making the average survivor look better than the true average fund.' },
+        { term: 'Benchmark', definition: 'What you compare a fund to, like a list of similar stocks.', example: 'You don’t race a bike against a car.' },
+        { term: 'Survivorship Bias', definition: 'Only looking at the ones that made it, and forgetting the ones that didn’t.', example: 'Every rock star says “follow your dreams.” You never hear from the bands that quit.' },
         { term: 'Jensen\'s Alpha', definition: 'The intercept from regressing portfolio excess returns on market excess returns, the return not explained by market beta exposure.', example: 'A regression of a fund\'s monthly returns vs. the market shows an intercept of +0.3% per month (3.6% annualized). This is Jensen\'s alpha, the return the manager generated beyond their market risk exposure.' },
         { term: 'Tracking Error', definition: 'Standard deviation of the difference between portfolio and benchmark returns, measuring how much active risk the manager takes.', example: 'An index fund has 0.1% tracking error. A concentrated stock-picker has 8% tracking error. Higher tracking error means more deviation from the benchmark, more active bets for better or worse.' }
       ],
@@ -3774,8 +3761,7 @@ const lessons: PathwayLesson[] = [
       undefined,
       FA14_DIAGRAM2,
       {
-        hint: 'Press each row. The first two are the same fund and the same year held up against two different yardsticks, and only one of those yardsticks fits the strategy.',
-        recap: 'The fund did not change between the first row and the second, the yardstick did, and that flipped minus 3 into plus 5. Alpha is only ever the leftover after you subtract what the market, the factor tilts and the right benchmark already explain, which is R-squared from lesson 4 on regression pointed at a manager: whatever the model can account for is not skill, and the small piece it cannot account for is the only part worth paying a fee for.',
+        recap: 'When someone brags about what they made, ask how much risk they took. Then ask what the market made.',
       }
     ),
 
@@ -3812,14 +3798,14 @@ const lessons: PathwayLesson[] = [
       'Performance attribution is the analytical discipline that separates genuine investment skill from disguised risk-taking, benchmark mismatches, and statistical artifacts. The key insight: most "alpha" disappears under rigorous attribution. Less than 2% of funds generate statistically significant alpha after factor adjustment. But the rare managers who do, like Bridgewater\'s Pure Alpha or Renaissance\'s Medallion, are extraordinarily valuable. Attribution analysis is how you find them amid the noise.'
     ),
 
-    summaryCards('Portfolio Analytics & Performance Attribution', [
+    summaryCards('Skill, or Just a Good Year?', [
       { takeaway: 'Most "alpha" is disguised beta or factor exposure', detail: 'Fama-French research shows less than 2% of funds generate statistically significant alpha after adjusting for market, size, value, momentum, and quality factors. A fund returning 20% with beta of 1.5 in a 14% market year has near-zero alpha, just amplified market exposure. Rigorous attribution separates skill from risk.' },
       { takeaway: 'Benchmark choice determines the attribution story', detail: 'The same fund can look brilliant or terrible depending on the benchmark. A market-neutral fund returning 10% "underperforms" the S&P 500 but generates 5% pure alpha vs. the risk-free rate. Always match the benchmark to the strategy\'s investable universe and risk profile.' },
       { takeaway: 'The Sharpe ratio is the universal skill measure', detail: 'Risk-adjusted returns (Sharpe ratio) reveal true skill better than absolute returns. A 10% return with 8% volatility (Sharpe 0.63) shows more skill than 20% return with 30% volatility (Sharpe 0.50). The Medallion Fund\'s Sharpe of 3.0+ confirms it as the greatest investment vehicle ever created.' }
     ]),
 
     whatsNext(
-      'Portfolio Analytics & Performance Attribution',
+      'Skill, or Just a Good Year?',
       'A/B Testing & Experimentation in Finance',
       'You\'ll learn how financial firms use controlled experiments, A/B tests, to optimize everything from trading algorithms to customer interfaces, and why experimentation culture is replacing intuition-based decision-making at companies like Capital One and Wealthfront.',
       25
@@ -3845,13 +3831,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 15, A/B Testing & Experimentation in Finance
   // ═══════════════════════════════════════════════════════════════
-  L(15,'A/B Testing & Experimentation in Finance',35,[
+  L(15,'The Bank That Tests Everything',35,[
     hookOpener(
-      'A/B Testing & Experimentation in Finance',
-      'Capital One runs over 80,000 experiments per year, testing everything from credit card designs to interest rate offers to fraud detection algorithms. This experimentation-first culture, borrowed from tech companies like Google and Netflix, has made Capital One one of the most profitable banks in America with $35 billion in annual revenue.',
-      'By the end of this lesson, you\'ll understand how A/B testing works in finance, why randomized controlled experiments produce more reliable insights than observational analysis, and how experimentation is transforming banking, fintech, and investment management.',
+      'The Bank That Tests Everything',
+      'Capital One is a bank that runs tens of thousands of tests a year. It tries out card offers the way a scientist tries out medicine.',
+      'Learn how to run a fair test, so you know what really worked.',
       'Split-screen showing two financial product variants being tested with real-time statistical significance metrics',
-      { type: 'comparison' as const, title: 'A/B Test: Credit Card Offer Optimization', rows: [{ label: 'Variant A (Control)', value: '3.2% conversion, Standard 2% cash back (n=50,000)', explain: '3.2 percent of 50,000 people is 1,600 sign ups. That is the number every other version of the offer has to beat, and nobody knew it was beatable until a second version ran next to it.' }, { label: 'Variant B (Test)', value: '4.7% conversion, 1.5% back + $200 bonus (n=50,000)', explain: '4.7 percent of 50,000 is 2,350 sign ups, so B pulled 750 more people out of the same size crowd. That gap of 1.5 percentage points is where the $47 million comes from.' }], footer: 'p-value: 0.001 | Lift: +46.9% | Projected: +$47M annual revenue', sentiment: 'positive' as const }
+      { type: 'comparison', title: 'Did the New Page Work?', rows: [{ label: 'No test', value: '“Sign-ups went up!”', explain: 'It was also payday. You can’t tell which one did it.' }, { label: 'A fair test', value: 'Half see old, half see new', explain: 'Payday helps both groups, so the only difference is the page.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -3864,15 +3850,15 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'EXPERIMENTATION',
-      'A/B Testing: The Scientific Method for Financial Decisions',
+      'Flip a Coin for Each Person',
       [
-        'An A/B test splits customers at random: group A sees the current product, group B sees a change. Random assignment proves cause, not just correlation. Wealthfront tests things like tax-loss harvesting thresholds and 401k savings projections.',
-      'Statistical significance separates real results from luck: a p-value under 0.05 means under a 5% chance the difference was random. Testing on 100 customers is unreliable; 50,000 works. Capital One\'s 100 million+ accounts reach significance fast.'
+        'Split people into two groups by luck. One sees something new. For the control group, nothing changes. That’s an A/B test.',
+        'If the new one wins by a lot, with a lot of people, it’s probably not luck. That’s statistical significance.',
       ],
       [
-        { term: 'A/B Test', definition: 'A randomized controlled experiment comparing two variants (A = control, B = treatment) to measure the causal effect of a change. The gold standard for establishing causation in business decisions.', example: 'Capital One randomly shows 50,000 customers a 2% cash back offer (A) and 50,000 customers a $200 sign-up bonus (B). After 30 days, the sign-up bonus variant shows 47% higher conversion, a statistically significant result with p < 0.001.' },
-        { term: 'Statistical Significance', definition: 'The probability that an observed difference is not due to random chance. Typically requires p < 0.05 (less than 5% probability the result is noise).', example: 'An A/B test shows Variant B has 4.7% conversion vs. Variant A\'s 3.2%. With 50,000 customers per group, the p-value is 0.001, meaning there\'s only a 0.1% chance this difference is random noise.' },
-        { term: 'Control Group', definition: 'The group in an experiment that receives no treatment or the existing treatment, serving as the baseline for comparison.', example: 'In testing a new loan pricing strategy, the control group receives the current interest rates while the treatment group receives dynamically personalized rates based on credit profile.' },
+        { term: 'A/B Test', definition: 'Two groups see two versions, and you count which one works better.', example: 'Half your class studies with flash cards. The other half does what it always does.' },
+        { term: 'Statistical Significance', definition: 'The result is big enough that luck probably didn’t do it.', example: 'Winning 6 out of 10 could be luck. Winning 600 out of 1,000 isn’t.' },
+        { term: 'Control Group', definition: 'The group where nothing changes, so you have something to compare to.', example: 'One plant gets the new plant food. The other one just gets water.' },
         { term: 'Power Analysis', definition: 'A statistical calculation performed before an experiment to determine the minimum sample size needed to detect a meaningful effect with confidence.', example: 'To detect a 0.5% improvement in mortgage application completion rate with 95% confidence, power analysis shows you need 15,000 customers per group, meaning the test needs 30,000 total participants.' }
       ],
       'Split-screen A/B test diagram showing random assignment to control and treatment groups with statistical significance calculation',
@@ -3881,11 +3867,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'A bank runs an A/B test on a new loan application page. After 2 weeks, Variant B shows 5.1% conversion vs. Variant A\'s 4.8%. The p-value is 0.23. Should the bank deploy Variant B?',
-      ['Yes, 5.1% is higher than 4.8%, so Variant B wins','No, the p-value of 0.23 means there\'s a 23% chance the difference is random noise, far above the 0.05 threshold. The result is not statistically significant. The bank should either continue the test longer (to increase sample size) or conclude that the difference is not meaningful.','Deploy Variant B to half the customers as a compromise','The p-value doesn\'t matter, only the conversion rate matters'],
+      '4.8% of people sign up on the old page, and 5.1% sign up on the new one. But luck could easily make a gap that small. Should you switch?',
+      ['Yes, because 5.1 is more than 4.8','Not yet, so keep the test going','Yes, but only for half the people','Yes, because new things are better'],
       1,
-      'Correct! A p-value of 0.23 means there\'s a 23% probability the observed difference is random variation, far above the 5% significance threshold. Deploying based on this result would be acting on noise, not signal. The bank should either increase the sample size (run the test longer) or accept that the variants perform similarly. Disciplined experimentation means accepting null results.',
-      'A p-value of 0.23 indicates the result is not statistically significant, there\'s a 23% chance the difference is just random noise. The standard threshold is p < 0.05 (5%). Deploying Variant B based on this evidence would be making a decision based on noise. Either continue the test to gather more data or conclude the variants are not meaningfully different.'
+      'It might be better, or it might be luck. More people will tell you which one it is.',
+      'It might be better, or it might be luck. More people will tell you which one it is.'
     ),
 
     interactiveGraph(
@@ -3916,23 +3902,22 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Beyond A/B',
-      'Advanced Experimentation in Financial Services',
+      'Let the Winner Win',
       [
-        'Multi-armed bandit (MAB) algorithms send more traffic to the better variant while the test runs, instead of holding each at 50%. Fewer customers see the worse option. Stitch Fix uses MAB to adjust prices in real time.',
-      'When randomizing is impossible, methods like regression discontinuity estimate causal effects from data. Four maturity levels: (1) no testing, decisions by HiPPO, the highest paid person\'s opinion, (2) ad hoc tests, (3) systematic testing, (4) experimentation culture, like Capital One.'
+        'A multi-armed bandit sends more people to whichever one is winning.',
+        'Can’t run a test? Look for what caused what in old data. That’s causal inference. One way is regression discontinuity: compare people just above and just below a cutoff.',
       ],
       [
-        { term: 'Multi-Armed Bandit', definition: 'An experimentation algorithm that dynamically allocates more traffic to better-performing variants, balancing exploration (testing) with exploitation (using what works).', example: 'Instead of a fixed 50/50 A/B split, a MAB algorithm testing 3 credit card offers starts at 33% each and gradually shifts to 60% for the best performer as evidence accumulates, reducing lost revenue from inferior variants.' },
-        { term: 'Causal Inference', definition: 'Statistical methods for determining cause-and-effect relationships from observational (non-randomized) data, using techniques like regression discontinuity and difference-in-differences.', example: 'A bank can\'t randomly assign credit scores, but can compare default rates for customers just above vs. just below the 620 cutoff to measure the causal effect of credit access on financial outcomes.' },
-        { term: 'Regression Discontinuity', definition: 'A causal inference technique that compares outcomes for units just above and just below a threshold, exploiting the near-random assignment around the cutoff.', example: 'Comparing loan performance for borrowers with 619 vs. 621 credit scores, since the difference is essentially random, any outcome difference can be attributed to the lending decision rather than borrower quality.' },
+        { term: 'Multi-Armed Bandit', definition: 'A test that keeps moving people toward the winner while it runs.', example: 'You try both lunch lines. Once one looks faster, you use it more.' },
+        { term: 'Causal Inference', definition: 'Working out what caused what, when you can’t run a test.', example: 'One town raised its speed limit, and the next town didn’t. Now compare their crashes.' },
+        { term: 'Regression Discontinuity', definition: 'Comparing people who just made a cutoff with people who just missed it.', example: 'You need a 700 to get the loan. So compare the 699s with the 701s.' },
         { term: 'Experimentation Platform', definition: 'The infrastructure (software, statistical tools, randomization engine) that enables systematic A/B testing at scale. Required for Level 3+ experimentation maturity.', example: 'Capital One\'s experimentation platform manages 80,000+ concurrent tests, handles randomization across 100M+ accounts, and automatically calculates significance, enabling any team to launch experiments without custom statistical analysis.' }
       ],
       'Maturity model diagram showing progression from HiPPO-driven decisions to full experimentation culture',
       undefined,
       FA15_DIAGRAM2,
       {
-        hint: 'Press any level to see what actually changes between it and the level below it.',
-        recap: 'The whole ladder rests on one idea: you only learn what a change caused if you decided at random who got it. Lesson 4 fitted regressions to data that already existed, so the strongest claim it could make was which numbers moved together. An A/B test builds the comparison on purpose, which is why 4.7 percent beating 3.2 percent counts as proof, while a historical chart of those same two numbers would not.',
+        recap: 'Change one thing, split people by luck, and wait for enough of them. Then you’ll know what worked.',
       }
     ),
 
@@ -3969,14 +3954,14 @@ const lessons: PathwayLesson[] = [
       'A/B testing brings scientific rigor to financial decision-making. The key principles: randomize to establish causation, pre-register to prevent cherry-picking, wait for significance to avoid acting on noise, and iterate to converge on optimal solutions. Capital One\'s 80,000 experiments per year work because each test is rigorous and each result, positive, negative, or null, informs the next decision. Experimentation culture compounds: thousands of small validated improvements add up to massive competitive advantages over time.'
     ),
 
-    summaryCards('A/B Testing & Experimentation in Finance', [
+    summaryCards('The Bank That Tests Everything', [
       { takeaway: 'Randomized experiments establish causation, not just correlation', detail: 'A/B tests randomly assign customers to variants, ensuring that any difference in outcomes is caused by the treatment, not confounding factors. This is why Capital One\'s 80,000 experiments per year produce more reliable decisions than observational analysis, and why experimentation culture is spreading from tech to finance.' },
       { takeaway: 'Statistical significance prevents acting on noise', detail: 'A p-value threshold of 0.05 means less than 5% chance the result is random. With p = 0.12, there\'s a 12% chance of noise, too high to commit $50M. Common pitfalls: peeking at results early (inflates false positives to 30%+), insufficient sample size, and cherry-picking favorable metrics.' },
       { takeaway: 'Experimentation is iterative, not binary', detail: 'The goal isn\'t to find the "winner" in one test, it\'s to iteratively converge on the optimal solution. Each experiment generates insights that inform the next. A test showing higher acquisition but lower retention isn\'t a failure, it\'s information that enables a better third variant. Compounding small improvements over time is how experimentation creates lasting competitive advantage.' }
     ]),
 
     whatsNext(
-      'A/B Testing & Experimentation in Finance',
+      'The Bank That Tests Everything',
       'SQL & Database Queries for Finance',
       'You\'ll learn the language that powers every financial database, SQL, and how analysts at Goldman Sachs, JPMorgan, and hedge funds use database queries to extract insights from millions of transactions, build real-time risk dashboards, and automate regulatory reporting.',
       25
@@ -4002,13 +3987,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 16, SQL & Database Queries for Finance
   // ═══════════════════════════════════════════════════════════════
-  L(16,'SQL & Database Queries for Finance',40,[
+  L(16,'How to Ask a Billion Rows',40,[
     hookOpener(
-      'SQL & Database Queries for Finance',
-      'Every single financial transaction in the world, every stock trade, credit card swipe, and wire transfer, is stored in a database queried with SQL. Goldman Sachs processes 1 billion data points per day across their trading systems, and every analyst, trader, and risk manager uses SQL to access this data. SQL is the universal language of financial data, and no analytics career in finance starts without it.',
-      'By the end of this lesson, you\'ll understand how SQL works, the key query patterns used in financial analytics (aggregation, joins, window functions), and how institutions like JPMorgan use database queries to power everything from real-time risk dashboards to regulatory reporting.',
+      'How to Ask a Billion Rows',
+      'Every card swipe gets saved in a table. A big bank’s table has billions of rows. How do you find one answer in there?',
+      'Learn the few words that get answers out of a giant table.',
       'SQL query editor showing a financial database query joining trade data with market prices to calculate portfolio P&L',
-      { type: 'flow' as const, title: 'SQL in Financial Analytics', nodes: [{ label: 'SELECT', sprite: 'cart', explain: 'Read the query as an order placed at a counter: this word opens the order, and everything until FROM is the list of what you are asking for. Nothing has been fetched yet, this is only the request.' }, { label: 't.symbol, SUM(t.quantity * p.price)', sprite: 'coin', explain: 'Multiply first, then add. Each trade row becomes quantity times price, 100,000 shares at $245 giving $24.5 million, and only once every row has been multiplied does SUM add them up. That is the same arithmetic you did by hand in lesson 2, run across 300 million rows.' }, { label: 'AS', sprite: 'price-tag', explain: 'Two letters that do nothing but rename the output column. Skip them and the report header literally reads SUM(t.quantity * p.price), which is fine for you and unreadable for the manager you are sending it to.' }, { label: 'market_value,', sprite: 'wallet', explain: 'Worth noticing what this is not. It is what the shares are worth right now, with nothing taken off for what you paid, so it can look perfectly healthy on a position that is losing money.' }, { label: 'FROM', sprite: 'vault', explain: 'This names where the rows are physically read from, and that read is the expensive part of the whole thing. Pointing it at a billion row table with no filter behind it is how a query ends up running for 30 minutes.' }, { label: 'trades t JOIN prices p ON t.symbol = p.symbol', sprite: 'handshake', explain: 'The single letters t and p are nicknames, and they earn their place: with two tables open at once, a bare column name like price is ambiguous, so every column has to say which table it came from. The ON condition is the rule for which rows pair up, symbol against symbol.' }, { label: 'WHERE', sprite: 'check-badge', explain: 'This cuts rows, never columns, because the column choice already happened at the top. It is also the cheapest line here, since every row it throws out is a row the multiplication never has to touch.' }, { label: 't.trade_date = CURRENT_DATE', sprite: 'calendar', explain: 'This is why the report is today rather than history. Run the exact same text tomorrow and every number changes with no edit, which is what makes it safe to schedule at 6am and forget about.' }, { label: 'Group by', sprite: 'crowd', explain: 'Without this line you get one row per trade, so 40 separate AAPL purchases print as 40 rows. It is the step that turns a list of trades into a list of positions.' }, { label: 't.symbol ORDER BY market_value DESC;', sprite: 'ladder', explain: 'DESC is doing quiet risk work. Largest first means the biggest concentration is always the top line, so nobody has to scroll to find the position that can hurt the fund most.' }, { label: 'SYMBOL', sprite: 'key', explain: 'This is the column both tables share, and the only reason the join works at all. If trades stored AAPL while prices stored AAPL.US, nothing would match and the report would come back empty rather than wrong, which is the lucky version of that mistake.' }, { label: 'MARKET_VALUE', sprite: 'stack-cash', explain: 'Add the three numbers under this header and you get $64.5 million. The percent column says that is about a third of the book, so the fund holds roughly $200 million in total, a figure the query never actually prints.' }, { label: '% PORTFOLIO', sprite: 'pie-slice', explain: 'A risk officer reads this column before the dollars, because dollars alone do not say whether you are over-exposed. Most funds write a hard single-name limit into the mandate for exactly this column, and the top row here is already past 12.' }, { label: 'AAPL', sprite: 'phone', explain: 'One line of output standing for real shares sitting at a custodian. If a single fill never made it into the trades table this row still prints, just quietly too small, which is why it gets reconciled against the broker position file rather than trusted on its own.' }, { label: '$24,500,000', sprite: 'bank', explain: 'Nothing in the database stores this number. It is built the moment you run the query, from a share count in one table and a price in another, so it is only as current as the price row it multiplied against.' }, { label: '12.3%', sprite: 'scale-tip', explain: 'Divide $24.5 million by the roughly $199 million total and you land here. It means one company drives about an eighth of what the whole fund does each day, so a 10% fall in this name alone takes 1.2% off the entire portfolio.' }, { label: 'MSFT', sprite: 'globe', explain: 'Second place by $3.3 million, which is close enough that one strong day for either name reorders the report. That is the argument for sorting inside the query rather than by hand once a week.' }, { label: '$21,200,000', sprite: 'bill', explain: 'Same arithmetic as the row above with a different share count and a different price. That is the whole point of the join: one line of SQL covers every symbol in the book, whether the fund holds three names or three thousand.' }, { label: '10.6%', sprite: 'scales', explain: 'Add this to the line above and two companies carry 22.9% of everything the fund owns. Concentration is invisible one row at a time, which is why limits also get written on pairs and baskets, not only on single names.' }, { label: 'NVDA', sprite: 'factory', explain: 'Third on the list, and all three names are technology. The query sorted by size and accidentally exposed a sector bet: if chips sell off, these three rows fall together rather than one at a time.' }, { label: '$18,800,000', sprite: 'gem', explain: 'Dollars are what makes these three rows comparable at all. NVDA may well be a larger share count than AAPL and still sit third, because a share of one company and a share of another are not the same unit of anything.' }, { label: '9.4%', sprite: 'anchor', explain: 'Nobody had to buy a thing for this figure to grow. A holding takes up more of the fund whenever its price outruns everything else, which is how a book drifts past its own limits between rebalances.' }], footer: 'Goldman Sachs: 1 billion data points per day queried via SQL', sentiment: 'positive' as const, sprite: 'stock-ticker' }
+      { type: 'flow', title: 'How to Talk to a Table', nodes: [{ label: 'SELECT', value: 'What do you want to see?', sprite: 'magnifier', explain: 'Like the name, or the price.' }, { label: 'FROM', value: 'Which table is it in?', sprite: 'book', explain: 'A bank has lots of tables.' }, { label: 'WHERE', value: 'Which rows count?', sprite: 'funnel', explain: 'Like only today, or only big ones.' }, { label: 'GROUP BY', value: 'Add it up for each one', sprite: 'calculator', explain: 'Like one total for each store.' }] }
     ),
 
     stakesCard(
@@ -4021,16 +4006,16 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'SQL fundamentals',
-      'The Language Every Financial Analyst Must Know',
+      'It Almost Reads Like English',
       [
-        'SQL, Structured Query Language, pulls data from databases. SELECT chooses columns, FROM the table, WHERE the rows, GROUP BY categories, ORDER BY sorting. Daily totals per stock: SELECT symbol, SUM(quantity) FROM trades WHERE trade_date = \'2024-01-15\' GROUP BY symbol.',
-      'JOIN links tables, like trades to company sectors, and big queries join 5-10 tables. Window functions do maths across rows without collapsing them, giving running totals or a 20-day moving average. Goldman Sachs and Morgan Stanley use them daily.'
+        'SQL (structured query language) is how you ask a table a question. You say what you want, where it is, and which rows count.',
+        'Two tables? Stick them together with a JOIN. Want one total for each store? That’s aggregation (GROUP BY). A window function keeps a running total.',
       ],
       [
-        { term: 'SQL (Structured Query Language)', definition: 'The standard language for querying relational databases. Used by virtually every financial institution to store, retrieve, and analyze structured data including trades, positions, prices, and customer information.', example: '"SELECT symbol, AVG(close_price) FROM daily_prices WHERE date BETWEEN \'2024-01-01\' AND \'2024-12-31\' GROUP BY symbol HAVING AVG(close_price) > 100" returns all stocks with average price above $100 in 2024.' },
-        { term: 'JOIN', definition: 'A SQL operation that combines rows from two or more tables based on a related column. Essential for connecting trade data with market data, customer data with account data, etc.', example: 'Joining trades with prices: "SELECT t.symbol, t.quantity * p.close AS market_value FROM trades t JOIN prices p ON t.symbol = p.symbol AND t.date = p.date" calculates the market value of each trade.' },
-        { term: 'Window Function', definition: 'A SQL function that performs calculations across a set of rows related to the current row, without collapsing the result. Enables running totals, moving averages, and rankings.', example: '"SELECT date, revenue, SUM(revenue) OVER (ORDER BY date) AS cumulative_revenue" calculates a running total of revenue, essential for tracking year-to-date performance.' },
-        { term: 'Aggregation (GROUP BY)', definition: 'SQL operation that groups rows with matching values and applies aggregate functions (SUM, AVG, COUNT, MAX, MIN) to each group.', example: '"SELECT sector, COUNT(*) as num_trades, SUM(volume) as total_volume FROM trades GROUP BY sector" shows trade count and total volume by sector, a standard daily report for trading desk managers.' }
+        { term: 'SQL (Structured Query Language)', definition: 'A simple language for asking a table of data a question.', example: 'SELECT name FROM players WHERE goals > 10. You can almost guess what that does.' },
+        { term: 'JOIN', definition: 'It sticks two tables together, using something they both have.', example: 'One list has names and lockers. Another has lockers and codes. Match up the lockers.' },
+        { term: 'Window Function', definition: 'It does math across nearby rows, like a running total, and keeps every row.', example: 'Your bank app shows what you had left after every single purchase.' },
+        { term: 'Aggregation (GROUP BY)', definition: 'It puts rows into groups, and gives you one total for each group.', example: 'You have every receipt from this month. You want one total for each store.' }
       ],
       'SQL query architecture showing how SELECT, FROM, JOIN, WHERE, GROUP BY, and window functions work together in financial data analysis',
       undefined,
@@ -4038,11 +4023,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'You need to find the total market value of each stock in a portfolio by joining a trades table (with columns: symbol, quantity) with a prices table (with columns: symbol, current_price). Which SQL pattern accomplishes this?',
-      ['SELECT * FROM trades','SELECT t.symbol, SUM(t.quantity * p.current_price) AS market_value FROM trades t JOIN prices p ON t.symbol = p.symbol GROUP BY t.symbol','DELETE FROM trades WHERE quantity > 0','UPDATE prices SET current_price = 0'],
+      'One table says how many shares you own. Another table has today’s prices. You want to know what each stock is worth. What do you do?',
+      ['Only look at the first table','Join the tables, then multiply','Delete the rows you don’t need','Change all the prices to zero'],
       1,
-      'Correct! This query JOINs trades with prices on the matching symbol, multiplies quantity by current price for each position, and uses GROUP BY to aggregate by stock symbol. This is the most fundamental SQL pattern in portfolio analytics, calculating the market value of holdings by combining position data with market prices.',
-      'The key SQL pattern: JOIN connects the two tables on their shared column (symbol), the multiplication calculates each position\'s value, SUM aggregates multiple trades in the same stock, and GROUP BY ensures you get one total per symbol. This is the building block of every portfolio management system.'
+      'You need both numbers side by side. Join the tables by the stock’s name, then multiply shares by price.',
+      'You need both numbers side by side. Join the tables by the stock’s name, then multiply shares by price.'
     ),
 
     interactiveGraph(
@@ -4073,23 +4058,22 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Financial SQL',
-      'Real-World Query Patterns for Financial Analysts',
+      'Find It Fast',
       [
-        'Portfolio P&L means profit and loss: join positions to prices, then subtract cost from market value. Regulatory reports are harder. Basel III risk queries can span 200+ lines and 10+ table joins. Errors cost hundreds of millions in fines.',
-      'Fraud queries flag odd patterns, like customers with over 50 transactions in one day: HAVING COUNT(*) > 50. JPMorgan\'s fraud system, built on SQL and machine learning, saves $150 million+ a year in real time.'
+        'Checking a billion rows one at a time is slow. An index jumps right to the ones you need, like the back of a book.',
+        'Banks use this to catch thieves. Which card got used 50 times today?',
       ],
       [
         { term: 'P&L Query', definition: 'A SQL query that calculates profit and loss by joining position data with market prices and cost basis information. The most fundamental financial SQL pattern.', example: '"SELECT symbol, SUM(quantity * current_price) - SUM(quantity * avg_cost) AS unrealized_pnl FROM positions JOIN prices USING (symbol) GROUP BY symbol" calculates unrealized P&L for each holding.' },
         { term: 'Risk-Weighted Assets (RWA)', definition: 'A regulatory calculation requiring complex SQL queries that apply different risk weights to different asset types, used to determine bank capital requirements under Basel III.', example: 'A corporate loan gets 100% risk weight, a government bond gets 0-20%, and a derivative gets a complex formula. SQL queries classify and weight every position across the entire bank.' },
-        { term: 'Index', definition: 'A database structure that speeds up SQL queries by creating sorted shortcuts for frequently searched columns. Essential for performance on large financial tables.', example: 'Creating an index on (symbol, date) in a prices table with 10 billion rows reduces query time for price lookups from 30 seconds to 0.1 seconds, a 300x improvement.' },
+        { term: 'Index', definition: 'A shortcut that helps the computer find a row without checking all of them.', example: 'You don’t read the whole book to find “sharks.” You look it up in the back.' },
         { term: 'ETL (Extract, Transform, Load)', definition: 'The process of extracting data from source systems, transforming it (cleaning, aggregating, joining), and loading it into analytical databases. SQL is the primary language for the Transform step.', example: 'A bank\'s ETL pipeline extracts raw trade data from 50 systems nightly, uses SQL to clean, deduplicate, and aggregate it, then loads the results into a data warehouse for morning analytics.' }
       ],
       'Three-panel view showing SQL queries for portfolio P&L, regulatory reporting, and fraud detection with sample results',
       undefined,
       FA16_DIAGRAM2,
       {
-        hint: 'Press each of the three panels. They look like three different jobs, and underneath they are the same join, filter and GROUP BY you just took apart.',
-        recap: 'Notice what does not change across the three: join the tables, cut the rows, then group by the thing you care about. The 200 line regulatory query is that shape repeated, not a different skill. This is also where lesson 2 actually starts: the averages and standard deviations you learned to read have to be pulled out of a table before anyone can interpret them, and GROUP BY is the step that does it across 300 million positions instead of one spreadsheet column.',
+        recap: 'Say what you want, where it is, and which rows count. That’s all it takes to ask a billion rows a question.',
       }
     ),
 
@@ -4126,14 +4110,14 @@ const lessons: PathwayLesson[] = [
       'SQL is the foundation of financial analytics because it sits at the data layer, where all analysis begins. The patterns you\'ve learned, JOINs for combining data sources, GROUP BY for aggregation, and window functions for time-series analysis, power every financial institution\'s daily operations. Goldman\'s 1 billion data points per day, JPMorgan\'s real-time risk dashboards, and Two Sigma\'s quantitative strategies all depend on analysts who can write efficient, correct SQL queries. Mastering SQL transforms you from someone who waits for reports into someone who creates insights on demand.'
     ),
 
-    summaryCards('SQL & Database Queries for Finance', [
+    summaryCards('How to Ask a Billion Rows', [
       { takeaway: 'SQL is the universal language of financial data', detail: 'Every financial institution stores trade data, positions, prices, and customer information in relational databases queried with SQL. Goldman processes 1 billion data points per day; JPMorgan queries 300 million positions every 15 minutes. SQL proficiency is tested in every financial analyst interview because it\'s the most-used technical skill in the industry.' },
       { takeaway: 'JOINs and aggregations power portfolio analytics', detail: 'The fundamental SQL pattern, joining position data with market prices and aggregating by category (sector, strategy, manager), produces the reports that drive investment decisions. A single well-crafted JOIN query replaces hours of manual data extraction and eliminates the 15-20% error rate of copy-paste workflows.' },
       { takeaway: 'Window functions unlock time-series financial analysis', detail: 'Moving averages, running totals, period-over-period comparisons, and rankings are all single-query operations with window functions. These enable sophisticated analytics (20-day rolling P&L, cumulative returns, position concentration tracking) that would otherwise require complex multi-step procedures.' }
     ]),
 
     whatsNext(
-      'SQL & Database Queries for Finance',
+      'How to Ask a Billion Rows',
       'Python for Financial Analysis',
       'You\'ll learn why Python has become the #1 programming language in quantitative finance, used by JPMorgan, Goldman Sachs, and every major hedge fund, and how libraries like pandas, NumPy, and scikit-learn enable analytics that go far beyond what SQL and Excel can do.',
       25
@@ -4159,13 +4143,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 17, Python for Financial Analysis
   // ═══════════════════════════════════════════════════════════════
-  L(17,'Python for Financial Analysis',40,[
+  L(17,'One Line of Code',40,[
     hookOpener(
-      'Python for Financial Analysis',
-      'In 2023, JPMorgan made Python its official programming language for all new analytics projects, joining Goldman Sachs, Citadel, and Two Sigma. Python has become the #1 language in quantitative finance, not because it\'s the fastest, but because its ecosystem of libraries (pandas, NumPy, scikit-learn) makes complex financial analysis accessible to analysts who aren\'t software engineers. Over 80% of hedge funds now use Python as their primary analytics language.',
-      'By the end of this lesson, you\'ll understand why Python dominates financial analytics, how pandas and NumPy enable portfolio analysis and risk modeling, and how libraries like scikit-learn bring machine learning to every analyst\'s toolkit.',
+      'One Line of Code',
+      'You have 20 years of prices, and you need the average of every 20 days. By hand, that takes weeks. In Python, it’s one line.',
+      'Learn why so many people who work with money learn to code.',
       'Python code editor showing a financial analysis script using pandas to calculate portfolio returns and risk metrics',
-      { type: 'flow' as const, title: 'Python Financial Analytics Stack', nodes: [{ label: 'Python', sprite: 'key', explain: 'Python is slower than C++ at raw arithmetic and finance picked it anyway. What a bank is buying is the analyst\'s time, not the processor\'s, because the code reads close to plain English.' }, { label: '#1 in Finance', sprite: 'trophy', explain: 'First place here is recent. Java ran the trading systems through the 2000s and R ran the statistics, and Python took the top spot by being good enough at both, so you stop rewriting your research in a second language before it goes live.' }, { label: 'pandas', sprite: 'receipt', explain: 'pandas is downloaded from PyPI over 150 million times a month. It is free, so none of that count is a sales figure, it is people picking it up with nobody selling to them.' }, { label: 'DataFrames', sprite: 'tax-form', explain: 'A DataFrame is a table with names on the columns, so you write df[\'close\'] instead of pointing at column H. Re-export the data with the columns in a different order and the code still runs, while a sheet keyed to column H quietly reads the wrong numbers.' }, { label: 'NumPy', sprite: 'anchor', explain: 'NumPy is the layer the other three stand on: pandas stores its columns as NumPy arrays and scikit-learn takes those arrays as input. Pull it out and the rest of this stack stops working.' }, { label: 'Math Engine', sprite: 'calculator', explain: 'Math engine means the arithmetic never really runs as Python. A whole column is handed to compiled code in one call, so the per-row overhead that makes a hand-written loop crawl gets paid once instead of ten million times.' }, { label: 'scikit-learn', sprite: 'lightbulb', explain: 'Every model in the library answers the same three commands: fit, predict, score. Swapping a random forest for a logistic regression changes one word, so trying five models is an afternoon of work rather than five rewrites.' }, { label: 'ML Models', sprite: 'dice', explain: 'These are the regression from lesson 4 and the methods from lesson 9, already written and tested for you. The hard part moves off the maths and onto choosing what you feed in.' }, { label: 'matplotlib', sprite: 'bar-chart', explain: 'matplotlib dates from 2003 and looks it, which is why seaborn wraps it in nicer defaults rather than replacing it. It survives because the chart is code, so a regulator can rerun the script and get the same chart back.' }, { label: 'Visualization', sprite: 'magnifier', explain: 'Plot the data before you trust the summary. Anscombe\'s quartet is four datasets with the same mean, variance and correlation that look nothing alike once drawn, and the chart is the only step that catches that.' }, { label: '80% of hedge funds', sprite: 'crowd', explain: 'Four in five is past the point where this counts as a preference. Even at the firms that have not standardised on it, Python on a resume now reads as the baseline rather than a bonus.' }, { label: 'JPMorgan: Official analytics language', sprite: 'bank', explain: 'Official means new analytics projects start in Python by policy from 2023, not by whoever argues hardest in the meeting. A bank with roughly 300,000 staff does not set that rule for one team.' }], footer: '$12B tech investment', sentiment: 'positive' as const, sprite: 'network' }
+      { type: 'comparison', title: 'Average 5,000 Days of Prices', rows: [{ label: 'By hand', value: 'Weeks', explain: 'And you’d make lots of mistakes.' }, { label: 'In a spreadsheet', value: 'About 30 minutes', explain: 'It’s fine if you only do it once.' }, { label: 'In Python', value: 'One line', explain: 'You can run it again tomorrow for free.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -4178,16 +4162,16 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Python ecosystem',
-      'The Libraries That Power Quantitative Finance',
+      'Do It All at Once',
       [
-        'pandas is a Python library that holds data in tables called DataFrames. One line loads prices, computes returns, or takes a 20 day average: df.rolling(20).mean(). Work that takes 30 minutes in Excel takes 30 seconds.',
-      'NumPy runs calculations on whole arrays at once, 100x faster than loops: portfolio_var = weights.T @ cov_matrix @ weights. scikit-learn adds machine learning for credit scoring and price prediction, used at Citadel and Goldman.'
+        'Pandas is a free Python tool that keeps your data in a table. NumPy does the heavy math, and scikit-learn teaches a computer from examples.',
+        'They work on the whole table at once, not row by row. That’s vectorized operations, and it can be 100 times faster.',
       ],
       [
-        { term: 'pandas', definition: 'Python library providing the DataFrame data structure for tabular data manipulation. The most-used library in financial analytics, enabling data loading, cleaning, transformation, and analysis in concise, readable code.', example: 'df[\'returns\'] = df[\'close\'].pct_change() calculates daily returns for an entire stock price history in one line. df.rolling(252).std() * np.sqrt(252) calculates annualized rolling volatility.' },
-        { term: 'NumPy', definition: 'Python library for numerical computing. Provides fast array operations, linear algebra, and random number generation, the mathematical foundation of all scientific Python.', example: 'portfolio_return = np.dot(weights, returns) and portfolio_risk = np.sqrt(weights.T @ cov_matrix @ weights) calculate portfolio return and risk in single expressions.' },
-        { term: 'scikit-learn', definition: 'Python machine learning library providing classification, regression, clustering, and model evaluation tools with a consistent API. Used for credit scoring, fraud detection, and predictive modeling in finance.', example: 'from sklearn.ensemble import RandomForestClassifier; model = RandomForestClassifier(); model.fit(X_train, y_train); predictions = model.predict(X_test), three lines to train and deploy a fraud detection model.' },
-        { term: 'Vectorized Operations', definition: 'Performing calculations on entire arrays/columns simultaneously rather than looping through elements. NumPy vectorization is typically 100x faster than Python for-loops.', example: 'Instead of looping through 10 million price records to calculate returns, returns = prices[1:] / prices[:-1] - 1 computes all 10 million returns in 0.1 seconds.' }
+        { term: 'pandas', definition: 'A free Python tool for tables. It’s like a spreadsheet you can talk to.', example: 'You type one line, and 5,000 prices turn into 5,000 daily changes.' },
+        { term: 'NumPy', definition: 'A free Python tool that does math on huge lists, really fast.', example: 'Want to add 5 to a million numbers? That’s one line.' },
+        { term: 'scikit-learn', definition: 'A free Python tool that learns from examples.', example: 'You show it old loans, and it learns to judge new ones.' },
+        { term: 'Vectorized Operations', definition: 'Doing the same thing to every number at once.', example: 'You can stamp cards one by one, or stamp the whole stack.' }
       ],
       'Python ecosystem diagram showing pandas, NumPy, scikit-learn, and matplotlib working together in a financial analytics pipeline',
       undefined,
@@ -4195,11 +4179,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'You need to calculate the 20-day moving average of a stock\'s closing price from a pandas DataFrame called "df" with a column "close". Which single line of code accomplishes this?',
-      ['df.close.mean(20)','df[\'close\'].rolling(20).mean()','moving_average(df, 20)','for i in range(len(df)): avg = sum(df.close[i-19:i+1])/20'],
+      'You have a table of prices called df. For every day, you want the average of the last 20 days. Which line does that?',
+      ['df.max()','df.rolling(20).mean()','df.rolling(200).mean()','df.delete(20)'],
       1,
-      'Correct! pandas\' .rolling(20).mean() creates a 20-period rolling window and calculates the mean for each window position. This single line replaces a complex loop and works on millions of rows in milliseconds. The equivalent in Excel requires a helper column with AVERAGE formulas referencing 20 cells each.',
-      'The pandas pattern is: select the column (.close or [\'close\']), create a rolling window (.rolling(20)), and apply the aggregation (.mean()). This chainable syntax is why pandas dominates financial analysis, complex time-series operations become readable one-liners.'
+      'Read it out loud: take my table, grab 20 days at a time, and get the mean.',
+      'Read it out loud: take my table, grab 20 days at a time, and get the mean.'
     ),
 
     interactiveGraph(
@@ -4230,23 +4214,22 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Practical Python',
-      'Building Financial Models in Python',
+      'Test It on the Past',
       [
-        'A portfolio analysis in Python follows five steps: load data with pandas, compute returns, measure risk, optimize weights with scipy.optimize, then plot results. That fits in under 50 lines of code.',
-      'Backtesting, testing a strategy on past data, covers 20 years of daily prices for 500 stocks in minutes. A JPMorgan risk manager runs 100,000 scenarios on a 10,000 position portfolio in seconds, giving value at risk.'
+        'Backtesting asks: if I’d used this idea for the last 20 years, would it have worked?',
+        'It’s easy to fool yourself. Try 100 ideas, and a few look great by luck. Scipy.optimize can try thousands. So hide some years for a final test.',
       ],
       [
-        { term: 'Backtesting', definition: 'Testing a trading strategy on historical data to evaluate how it would have performed. Python libraries like backtrader simulate trade execution, account for transaction costs, and calculate comprehensive performance metrics.', example: 'A mean reversion strategy backtested in Python across 10 years of S&P 500 data shows a 12% annual return, 0.8 Sharpe ratio, and 15% maximum drawdown, providing confidence (or not) before deploying real capital.' },
+        { term: 'Backtesting', definition: 'Trying an idea on old prices, to see how it would have done.', example: 'It’s like replaying last season’s games with a new game plan.' },
         { term: 'Value-at-Risk (VaR)', definition: 'A risk metric estimating the maximum expected loss over a given time period at a given confidence level. Python enables VaR calculation via multiple methods.', example: 'A 95% daily VaR of $1.2 million means: on 95% of trading days, the portfolio will lose less than $1.2M. Python calculates this in one line: np.percentile(portfolio_returns, 5) * portfolio_value.' },
-        { term: 'scipy.optimize', definition: 'Python\'s optimization library, used in finance for portfolio optimization (minimizing risk for a target return), curve fitting, and parameter estimation.', example: 'scipy.optimize.minimize(portfolio_variance, initial_weights, constraints=[sum_to_1, min_return]) finds the portfolio allocation that minimizes risk for a given return target, Markowitz optimization in 3 lines.' },
+        { term: 'scipy.optimize', definition: 'A Python tool that hunts for the best mix or setting.', example: 'How much should go in each of your 10 stocks? It finds the mix with the least risk.' },
         { term: 'DataFrame', definition: 'pandas\' core data structure, a two-dimensional labeled data table similar to a spreadsheet or SQL table, but with powerful built-in methods for financial analysis.', example: 'df = pd.read_csv(\'spy_prices.csv\'); df[\'return\'] = df[\'close\'].pct_change(); df[\'vol_20d\'] = df[\'return\'].rolling(20).std() * np.sqrt(252), three lines to load data, calculate returns, and compute rolling volatility.' }
       ],
       'Python workflow diagram showing data loading, return calculation, risk metrics, portfolio optimization, and visualization steps',
       undefined,
       FA17_DIAGRAM2,
       {
-        hint: 'Press each of the four steps to see what the code is really doing and where the time actually goes.',
-        recap: 'The whole pipeline is four pieces of real work: load, pct_change, a percentile, and a search for weights. Step three is where the Monte Carlo from lesson 7 lives, and 100,000 scenarios finish in seconds here because NumPy hands the matrix math to compiled code instead of walking a Python loop.',
+        recap: 'A little code lets you ask big questions fast. Just don’t let a fast answer fool you.',
       }
     ),
 
@@ -4283,14 +4266,14 @@ const lessons: PathwayLesson[] = [
       'Python has become the language of modern finance because it hits the optimal trade-off between power and accessibility. pandas makes data manipulation intuitive, NumPy makes complex math fast, and scikit-learn brings machine learning to every analyst. The transition from Excel to Python isn\'t just about technology, it\'s about enabling institutional-grade analytics (Monte Carlo VaR, factor models, backtesting) that were previously limited to dedicated quant teams. When JPMorgan mandates Python for all new analysts, they\'re recognizing that the language has become as fundamental to finance as spreadsheets were 30 years ago.'
     ),
 
-    summaryCards('Python for Financial Analysis', [
+    summaryCards('One Line of Code', [
       { takeaway: 'Python is now the #1 language in quantitative finance', detail: 'Over 80% of hedge funds use Python as their primary analytics language. JPMorgan, Goldman Sachs, Citadel, and Two Sigma all require Python proficiency. The language won because it optimizes for analyst productivity: readable syntax, massive ecosystem, and the ability to go from exploration to production in one language.' },
       { takeaway: 'pandas + NumPy replace Excel for institutional analytics', detail: 'pandas enables one-line operations for tasks that take hours in Excel: return calculations, rolling statistics, data merging. NumPy provides vectorized math that\'s 100x faster than loops and enables matrix-based portfolio optimization and Monte Carlo simulation. Together, they make institutional-grade analytics accessible to any analyst.' },
       { takeaway: 'Production Python requires engineering discipline', detail: 'Moving from Jupyter notebook exploration to production pipeline requires unit tests, data quality checks, monitoring, logging, and version control. The analytics code that drives investment decisions must be as reliable as the trading systems it informs. Goldman and Two Sigma treat their Python analytics infrastructure with the same rigor as any software product.' }
     ]),
 
     whatsNext(
-      'Python for Financial Analysis',
+      'One Line of Code',
       'Automated Reporting & Dashboards',
       'You\'ll learn how financial institutions build automated reporting systems and real-time dashboards, replacing manual Excel reports with live, interactive visualizations that update automatically. From Bloomberg terminals to Tableau dashboards, automated reporting saves thousands of analyst-hours and reduces errors.',
       25
@@ -4316,13 +4299,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 18, Automated Reporting & Dashboards
   // ═══════════════════════════════════════════════════════════════
-  L(18,'Automated Reporting & Dashboards',40,[
+  L(18,'The Report That’s Always Late',40,[
     hookOpener(
-      'Automated Reporting & Dashboards',
-      'Bloomberg Terminal users pay $24,000 per year for access to real-time financial dashboards, and 325,000 professionals consider it worth every penny. Automated reporting has eliminated the "report factory" culture where junior analysts spent 80% of their time formatting Excel spreadsheets instead of analyzing data. Today, real-time dashboards at firms like BlackRock update every 15 seconds, monitoring $9.4 trillion in assets without a single manual step.',
-      'By the end of this lesson, you\'ll understand how financial institutions build automated reporting systems, the principles of effective dashboard design for finance, and how tools like Tableau, Power BI, and Python visualization libraries are replacing manual Excel reports.',
+      'The Report That’s Always Late',
+      'Every day at 6 a.m., someone starts building a report by hand. They finish at 10. The market opened at 9:30, so it’s already old.',
+      'Learn how to make a report that builds itself, and that people get fast.',
       'Real-time financial dashboard showing portfolio performance, risk metrics, and market data with auto-updating charts',
-      { type: 'grid' as const, title: 'Financial Dashboard', items: [{ label: 'Portfolio Value', value: '$2.4M', color: '#10B981', sprite: 'briefcase', explain: '$2.4M is the whole account in one number, and it is the only tile here that is not a rate or a ratio. Every other number on this screen exists to explain why that one moved today.' }, { label: 'Daily P&L', value: '+$12.3K', color: '#F59E0B', sprite: 'chart-up', explain: 'Divide it by the tile on its left: $12.3K on $2.4M is about half a percent. It sounds like a lot of money and it is an ordinary Tuesday for this portfolio, which is exactly why the two tiles sit side by side.' }, { label: 'VaR (95%)', value: '-$48K', color: '#EF4444', sprite: 'shield', explain: 'Negative $48K is the loss this portfolio should stay inside on 19 days out of 20. Turn that around and roughly one trading day a month is expected to be worse, so a $48K red day is not the alarm, a $200K one is.' }, { label: 'Sharpe Ratio', value: '1.82', color: '#B862ED', sprite: 'scales', explain: '1.82 is the only tile with risk already divided out of it, so it is the one number here you can hold against a completely different portfolio. The other three are meaningless outside this account.' }], footer: 'Bloomberg Terminal: 325,000+ users, $12B annual revenue', sentiment: 'positive' as const, sprite: 'stock-ticker' }
+      { type: 'comparison', title: 'Same Report, Two Ways', rows: [{ label: 'By hand', value: 'Up to 4 hours old', explain: 'Someone copies and pastes all morning.' }, { label: 'By computer', value: 'A few minutes old', explain: 'It runs by itself, and nobody has to get up at 6.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -4335,16 +4318,16 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Dashboard design',
-      'Principles of Effective Financial Dashboards',
+      'Big Number on Top',
       [
-        'Put the biggest facts on top: portfolio value, daily profit and loss, risk limits. Charts sit below, position tables last. Health should be clear in 3 seconds. Edward Tufte\'s data-ink ratio: every pixel must inform, so cut decoration.',
-      'Click a sector to see its positions, or switch 1-day, 1-month and YTD views. Tableau, Power BI, Plotly and Dash allow this; Bloomberg Terminal serves 325,000 professionals. Automated pipelines refresh data every 15 minutes using cron, Airflow or Prefect.'
+        'Put the biggest number on top. That’s a KPI card. You should spot trouble in 3 seconds.',
+        'A computer grabs the data, cleans it and loads it. That’s an ETL pipeline. Tableau turns it into charts. Traders pay a lot for a ready-made one, the Bloomberg terminal.',
       ],
       [
-        { term: 'KPI Card', definition: 'A prominent dashboard element displaying a single key performance indicator (portfolio value, daily P&L, VaR) as a large number, often with color-coding and trend indicators.', example: 'A green KPI card showing "+$3.2M Daily P&L" with an up arrow and "vs. -$1.1M yesterday" gives a portfolio manager immediate performance context in under 1 second.' },
-        { term: 'ETL Pipeline', definition: 'The automated process of Extracting data from source systems, Transforming it through calculations and aggregations, and Loading it into analytical tools or dashboards.', example: 'Every morning at 6 AM, a pipeline extracts overnight trade data from the OMS, calculates P&L and risk metrics in Python, and loads the results into Tableau dashboards, all before traders arrive at 7 AM.' },
-        { term: 'Tableau', definition: 'A leading business intelligence platform for creating interactive dashboards and visualizations. Widely used in finance for portfolio analytics, client reporting, and risk monitoring.', example: 'A Tableau dashboard showing real-time portfolio allocation, performance vs. benchmark, and risk concentration by sector, all filterable by portfolio manager, time range, and asset class.' },
-        { term: 'Bloomberg Terminal', definition: 'The gold standard financial dashboard, a $24,000/year platform providing real-time market data, analytics, news, and communication to 325,000 financial professionals worldwide. Generates $12 billion in annual revenue.', example: 'A trader types "SPX <Index> HP" to see S&P 500 historical prices, "PORT" to view their portfolio analytics, or "FLDS" to search from 40,000+ data fields, all updated in real-time.' }
+        { term: 'KPI Card', definition: 'One big number that tells you how things are going.', example: 'It’s the speed on a car’s dashboard. You never have to hunt for it.' },
+        { term: 'ETL Pipeline', definition: 'It grabs the data, cleans it, and puts it where you need it, all by itself.', example: 'It’s like a dishwasher. Dirty plates go in, clean ones come out, and you go do something else.' },
+        { term: 'Tableau', definition: 'A program that turns tables into charts you can click on.', example: 'You drag in your sales, and you get a map of where they came from.' },
+        { term: 'Bloomberg Terminal', definition: 'A special screen for traders, with live prices and news. It costs over $20,000 a year.', example: 'It’s the black screen with orange letters in movies about Wall Street.' }
       ],
       'Inverted pyramid dashboard layout showing KPI cards at top, charts in middle, and detail tables at bottom',
       undefined,
@@ -4352,11 +4335,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'A portfolio manager currently receives a daily risk report at 10 AM via email, compiled manually by an analyst from 6 AM to 10 AM. What is the primary problem with this approach?',
-      ['The report arrives on time, which is fine','The report is already 4 hours stale when it arrives, markets have been trading for 30 minutes and positions may have changed significantly. An automated dashboard updating every 15 minutes would provide real-time risk visibility, and the analyst\'s 4 hours could be spent on actual analysis instead of data compilation.','Manual reports are always more accurate','10 AM is the optimal time for risk reports'],
+      'Someone builds a report by hand from 6 to 10 every morning. The market opens at 9:30. What’s the biggest problem?',
+      ['It really needs some more colors','It’s old before anyone sees it','10 o’clock is too early for reports','It should be printed on paper'],
       1,
-      'Correct! A 4-hour-old risk report is dangerous in fast-moving markets. During the March 2020 crash, markets moved 10%+ in a single morning, a stale report would have shown yesterday\'s risk while positions were hemorrhaging. Automated dashboards eliminate this lag entirely, and free the analyst to do what humans do best: interpret the data and make decisions.',
-      'The dual problem: timeliness (4-hour lag means stale data in fast markets) and opportunity cost (4 hours of analyst time spent on data formatting instead of analysis). Automation solves both: real-time dashboards replace the lag, and the analyst can focus on interpreting anomalies and advising portfolio managers.'
+      'A lot can change in four hours. And that person could be thinking about the numbers, not copying them.',
+      'A lot can change in four hours. And that person could be thinking about the numbers, not copying them.'
     ),
 
     interactiveGraph(
@@ -4387,23 +4370,22 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Building dashboards',
-      'Tools and Architecture for Financial Reporting',
+      'Pick the Simplest Tool',
       [
-        'Tableau and Power BI are the two dominant platforms. Tableau suits flexible analytics at hedge funds. Power BI fits firms using Microsoft Excel, Azure and SQL Server. Both connect to SQL databases, files and APIs, and refresh automatically.',
-      'Python tools, Plotly Dash, Streamlit and Panel, embed custom calculations in the chart itself; Two Sigma and Citadel build their own. Most dashboards mix pre-computed numbers for speed with live queries for freshness, helped by Redis or Apache Druid.'
+        'Tableau and Power BI are easy: drag, drop, done. If you need something special, build your own in Python with Plotly Dash.',
+        'Is it slow? Do the hard math ahead of time, and save the answer.',
       ],
       [
-        { term: 'Tableau', definition: 'A leading business intelligence and visualization platform. Connects to databases, creates interactive dashboards, and supports scheduled data refresh. Used by 80% of Fortune 500 companies.', example: 'A Tableau dashboard at Fidelity shows portfolio performance, sector allocation, and risk metrics for each client portfolio, with drill-down to individual positions and time-range filtering, all updated hourly via automated data refresh.' },
-        { term: 'Power BI', definition: 'Microsoft\'s business intelligence platform. Integrates with Excel, Azure, and SQL Server. Popular at banks and corporates using Microsoft infrastructure.', example: 'A Power BI dashboard at a regional bank shows branch-level loan performance, delinquency rates, and regulatory metrics, pulling data from the bank\'s SQL Server databases and refreshing every 30 minutes.' },
-        { term: 'Plotly Dash', definition: 'A Python framework for building custom interactive web dashboards. Enables embedding Python calculations and ML models directly in the visualization layer.', example: 'A Dash application at a hedge fund displays real-time portfolio risk, runs Monte Carlo simulations on demand, and generates trade recommendations, all from a single Python application running on their internal servers.' },
+        { term: 'Tableau', definition: 'A program that turns tables into charts you can click on.', example: 'You drag in your sales, and you get a map of where they came from.' },
+        { term: 'Power BI', definition: 'Microsoft’s tool for making charts. It works well with Excel.', example: 'If your work already uses Excel, start here.' },
+        { term: 'Plotly Dash', definition: 'A Python tool for putting your own charts on a web page.', example: 'You want a slider that shows what happens if prices drop 20%. You can build it.' },
         { term: 'Materialized View', definition: 'A pre-computed database table that stores the results of a complex query, refreshed on a schedule. Enables fast dashboard loading by avoiding expensive real-time calculations.', example: 'A materialized view pre-calculates daily portfolio P&L by sector every 15 minutes. The dashboard reads from this view in 0.1 seconds, rather than running the complex join-and-aggregate query (which takes 30 seconds) on each page load.' }
       ],
       'Architecture diagram showing data flow from source systems through ETL to dashboard platforms with caching layers',
       undefined,
       FA18_DIAGRAM2,
       {
-        hint: 'Press each of the three rows. All three answer the same question, how old is this number allowed to be, and only one of them refuses to pick a single answer for the whole page.',
-        recap: 'Speed and freshness are one dial, and every dashboard picks a setting whether the person who built it noticed or not. The hybrid row is the honest choice: cache what everyone stares at, run live what one person drills into. And nothing under it is exotic, it is the SQL from Lesson 16 and the Python from Lesson 17 put on a schedule, which is why the failure that matters is the quiet one, a stale number that still looks alive.',
+        recap: 'Let the computer do the copying. Put the big number on top. Then spend your time on what it means.',
       }
     ),
 
@@ -4440,14 +4422,14 @@ const lessons: PathwayLesson[] = [
       'Automated reporting transforms financial operations by eliminating the "report factory" that wastes analyst talent on data formatting. The key principles: use established BI platforms for rapid development, maintain a single data pipeline feeding all outputs for consistency, and implement production-grade monitoring because automated systems require automated oversight. BlackRock\'s Aladdin demonstrates the end-state: $9.4 trillion monitored in real-time with zero manual intervention. Every firm can move toward this standard by systematically automating their reporting pipeline, starting with the highest-value, most-repeated reports.'
     ),
 
-    summaryCards('Automated Reporting & Dashboards', [
+    summaryCards('The Report That’s Always Late', [
       { takeaway: 'Automation replaces the "report factory" with real-time insights', detail: 'Junior analysts at banks spent 60-80% of their time formatting Excel reports. Automated dashboards eliminate this entirely, reports update in real-time (15-second intervals at BlackRock) instead of being hours or days stale. The $35 billion annual cost of manual reporting in finance is being reclaimed through automation.' },
       { takeaway: 'Dashboard design follows the inverted pyramid', detail: 'Critical KPIs (portfolio value, P&L, risk) appear as large cards at the top for 3-second assessment. Supporting charts and breakdowns occupy the middle. Granular data tables live at the bottom. Every pixel should convey information (Tufte\'s data-ink ratio). Interactivity enables drill-down without cluttering the overview.' },
       { takeaway: 'Automated alerts are the highest-value dashboard feature', detail: 'Exception-based monitoring (alerts when thresholds are breached) is more valuable than continuous dashboard watching. JPMorgan\'s 10,000+ daily risk alerts catch issues that human monitoring would miss. A properly configured alert system for the London Whale\'s position could have prevented the $6.2 billion loss.' }
     ]),
 
     whatsNext(
-      'Automated Reporting & Dashboards',
+      'The Report That’s Always Late',
       'Anomaly Detection & Fraud Analytics',
       'You\'ll learn how financial institutions detect fraud, insider trading, and market manipulation using statistical anomaly detection and machine learning, the systems that save banks $20+ billion annually and protect the integrity of financial markets.',
       25
@@ -4473,13 +4455,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 19, Anomaly Detection & Fraud Analytics
   // ═══════════════════════════════════════════════════════════════
-  L(19,'Anomaly Detection & Fraud Analytics',40,[
+  L(19,'That Doesn’t Look Like You',40,[
     hookOpener(
-      'Anomaly Detection & Fraud Analytics',
-      'Credit card fraud costs the global economy $32 billion annually, yet banks catch 99.7% of fraudulent transactions in real-time, analyzing each swipe in under 100 milliseconds using machine learning anomaly detection. JPMorgan\'s fraud detection system saves $150 million per year, and Visa\'s AI processes 65,000 transactions per second, flagging suspicious patterns that human reviewers could never spot at that speed.',
-      'By the end of this lesson, you\'ll understand how anomaly detection algorithms work, how financial institutions use ML to catch fraud and market manipulation, and why the balance between catching fraud and avoiding false positives is one of the hardest optimization problems in finance.',
+      'That Doesn’t Look Like You',
+      'You buy lunch in Ohio. Two hours later, your card buys a TV in Spain. Your bank has a split second to say yes or no.',
+      'Learn how computers catch thieves without bugging everybody else.',
       'Real-time fraud detection system showing transaction analysis with anomaly scores and alert triggers',
-      { type: 'flow' as const, title: 'Real-Time Fraud Detection', nodes: [{ label: 'Incoming Transactions (65,000/sec)', sprite: 'funnel', explain: '65,000 a second is about a full baseball stadium tapping a card in the same second, and every one of them gets scored before the terminal beeps.' }, { label: 'OK' }, { label: 'OK' }, { label: '!' }, { label: 'OK' }, { label: 'OK' }, { label: '?' }, { label: 'OK' }, { label: 'OK' }, { label: 'Anomaly detected', sprite: 'flame', explain: 'Notice that nothing here broke a rule. The purchase sits under any limit you could write down. It got pulled because the combination of place, time and amount had almost never appeared in the history of this cardholder.' }, { label: '$4,200 purchase in Lagos', sprite: 'globe', explain: '$4,200 on its own proves nothing, plenty of people buy a laptop. It only turns strange sitting next to the line below it.' }, { label: 'Card used in NYC 30 min ago', sprite: 'clock', explain: 'This is the line that convicts. New York to Lagos is roughly 11 hours in the air, so 30 minutes apart means the card is in two places at once, and one of them is a copy.' }, { label: 'Anomaly Score: 0.97', sprite: 'scale-tip', explain: 'On a scale of 0 to 1, a 0.97 is the model about as close to certain as it gets that this is not the real cardholder. Ordinary payments usually score under 0.05, so this one is not near the edge, it is far past it.' }, { label: 'ML Model Features', sprite: 'network', explain: 'A feature is one clue turned into a number. Visa builds around 500 of them per payment, and no single one decides anything: the 0.97 comes from all of them voting together.' }, { label: 'Geographic velocity: FAIL', sprite: 'plane', explain: 'This feature asks a physics question: could a human body cover that distance in the time available? About 5,300 miles in 30 minutes, so no. Fraudsters can study your rules, but they cannot engineer their way around physics.' }, { label: 'Amount pattern: UNUSUAL', sprite: 'price-tag', explain: 'The model is not comparing $4,200 to a fixed limit, it is comparing it to the past record of this one person. If their largest purchase ever was $600, then $4,200 is seven times anything they have done.' }, { label: 'Merchant category: HIGH RISK', sprite: 'cart', explain: 'Every merchant carries a category code, and some codes (gift cards, prepaid cards, electronics resale) get charged back far more often. The code alone moves the score before anyone looks at the dollar amount.' }, { label: '99.7% caught', sprite: 'check-badge', explain: 'Read it as a count: out of every 1,000 fraudulent swipes, 3 slip through. The rule systems that came before let roughly 400 through.' }, { label: '$32B fraud/year', sprite: 'chart-down', explain: 'This $32 billion is what leaks past the 99.7 percent. It is the leftover, not the attack, which tells you how enormous the attack behind it must be.' }], footer: 'Visa AI: 65,000 transactions per second analyzed', sentiment: 'positive' as const, sprite: 'credit-card' }
+      { type: 'comparison', title: 'Is This You?', rows: [{ label: 'Lunch in Ohio', value: '$12, at noon', explain: 'You do this all the time.' }, { label: 'A TV in Spain', value: '$900, two hours later', explain: 'You can’t get to Spain that fast.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -4492,16 +4474,16 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Anomaly detection',
-      'How Machines Spot What Humans Can\'t See',
+      'Spot the Odd One Out',
       [
-        'Anomaly detection finds data that breaks the normal pattern. Z-scores flag values over 3 standard deviations from average. Isolation forests and autoencoders learn normal behavior. Visa\'s AI checks 500+ clues, called features, per transaction in under 100 milliseconds.',
-      'Recall is the share of fraud caught; precision is the share of alerts that are real. Catching more fraud flags more good payments. Missing a $10,000 fraud costs $10,000; blocking a $10,000 real purchase costs the merchant sales.'
+        'Spotting what doesn’t fit is anomaly detection. The computer learns what’s normal for you. One kind, an isolation forest, looks for whatever’s easiest to single out.',
+        'There are two ways to mess up. Miss a thief, and your recall drops. Block a good customer, and your precision drops.',
       ],
       [
-        { term: 'Anomaly Detection', definition: 'Statistical and ML techniques for identifying data points that deviate significantly from expected patterns. In finance, used for fraud detection, insider trading surveillance, and market manipulation monitoring.', example: 'A credit card transaction for $4,200 in Lagos when the cardholder made a purchase in New York 30 minutes ago has a geographic velocity anomaly score of 0.97 (out of 1.0), almost certainly fraudulent.' },
-        { term: 'Precision', definition: 'The fraction of flagged items that are true positives. High precision = few false alarms. Precision = True Positives / (True Positives + False Positives).', example: 'A fraud system with 90% precision correctly identifies fraud in 9 out of every 10 flagged transactions, only 1 in 10 alerts is a false alarm.' },
-        { term: 'Recall', definition: 'The fraction of actual positives that are correctly detected. High recall = few missed cases. Recall = True Positives / (True Positives + False Negatives).', example: 'A fraud system with 99% recall catches 99 out of 100 fraudulent transactions, only 1% of fraud slips through undetected.' },
-        { term: 'Isolation Forest', definition: 'An anomaly detection algorithm that isolates outliers by randomly partitioning data. Anomalies are easier to isolate (require fewer splits) because they are rare and different from normal points.', example: 'Applied to trading data, Isolation Forest identifies trades with unusual combinations of size, timing, and price impact, flagging potential insider trading that simple threshold rules would miss.' }
+        { term: 'Anomaly Detection', definition: 'Finding the one thing that doesn’t look like the rest.', example: 'Everybody’s in shorts, and one person’s in a snowsuit.' },
+        { term: 'Precision', definition: 'Out of everything you flagged, how much was really bad?', example: 'The alarm rang 10 times, and 8 were real. That’s 80%.' },
+        { term: 'Recall', definition: 'Out of everything bad, how much did you catch?', example: 'There were 100 thieves, and you caught 95. That’s 95%.' },
+        { term: 'Isolation Forest', definition: 'It keeps splitting things into groups. The odd ones end up alone fast.', example: '“Is it bigger than a car?” One question, and only the elephant is left.' }
       ],
       'Fraud detection pipeline showing feature extraction, ML scoring, threshold decision, and alert generation in under 100ms',
       undefined,
@@ -4509,11 +4491,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'A fraud detection system has 95% recall and 80% precision. Out of 1,000 truly fraudulent transactions, approximately how many are caught, and out of every 100 alerts, how many are false positives?',
-      ['950 caught, 20 false alarms per 100 alerts','500 caught, 50 false alarms per 100 alerts','All 1,000 caught, zero false alarms','100 caught, 80 false alarms per 100 alerts'],
+      '1,000 charges are fake, and your computer catches 95% of them. When its alarm rings, it’s right 80% of the time. How’s it doing?',
+      ['It catches 950, and 20 of every 100 alarms are wrong','It catches 800, and 5 of every 100 alarms are wrong','It catches all of them, and no alarms are wrong','It catches 95, and 80 of every 100 alarms are wrong'],
       0,
-      'Correct! 95% recall means 950 out of 1,000 fraudulent transactions are caught (50 slip through). 80% precision means 80 out of every 100 alerts are true fraud (20 are false positives, legitimate transactions incorrectly flagged). The trade-off: catching 95% of fraud requires accepting that 20% of alerts are false alarms.',
-      '95% recall = 950 of 1,000 frauds caught. 80% precision = 80% of alerts are correct, meaning 20 out of every 100 alerts are false positives. This trade-off is fundamental: increasing recall to 99% (catching more fraud) would likely drop precision to 60-70% (more false alarms), frustrating more legitimate customers.'
+      '95% of 1,000 is 950. And if 80 of every 100 alarms are right, the other 20 bugged a good customer.',
+      '95% of 1,000 is 950. And if 80 of every 100 alarms are right, the other 20 bugged a good customer.'
     ),
 
     interactiveGraph(
@@ -4544,23 +4526,22 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Beyond fraud',
-      'Anomaly Detection for Market Surveillance & Compliance',
+      'Catching Cheaters in the Market',
       [
-        'The SEC hunts market abuse: heavy trading just before news (insider trading), spoofing, which means placing orders you plan to cancel to move prices, and wash trades, buying from yourself to fake volume. Models learn from past cases.',
-      'Anti-money laundering, spotting dirty money moving through banks, is costly: banks spend $25+ billion a year on compliance, and fines top $50 billion since 2008. Machine learning cuts false alarms 50-70%. Regulators (OCC SR 11-7) still require human review.'
+        'The same trick catches cheaters. Spoofing is placing big fake orders to fool people, then canceling them.',
+        'Anti-money laundering (AML) looks for dirty money moving through banks. A person still checks before anybody gets in trouble.',
       ],
       [
         { term: 'Insider Trading Detection', definition: 'Using anomaly detection to identify suspicious trading patterns before corporate announcements, unusual volume, timing, or profits that suggest access to material non-public information.', example: 'The SEC\'s system detected unusual options buying in Target stock 3 days before an acquisition announcement. The trading pattern had a 0.01% probability of occurring randomly, leading to an investigation and enforcement action.' },
-        { term: 'Anti-Money Laundering (AML)', definition: 'Regulatory requirement for banks to monitor transactions for patterns that may indicate money laundering, terrorist financing, or other financial crimes. Banks spend $25B+ annually on AML compliance.', example: 'A customer depositing $9,500 cash (just below the $10,000 reporting threshold) on 10 consecutive days triggers a "structuring" alert, a classic money laundering pattern designed to avoid Currency Transaction Reports.' },
-        { term: 'Spoofing', definition: 'A form of market manipulation where a trader places large orders they intend to cancel, creating a false impression of supply or demand to move prices. Detected by anomaly detection in order-to-cancel ratios.', example: 'In 2015, trader Navinder Sarao was convicted of spoofing in the S&P 500 futures market, contributing to the 2010 Flash Crash. His pattern of placing and quickly canceling large orders was detectable by anomaly detection but wasn\'t flagged until years later.' },
+        { term: 'Anti-Money Laundering (AML)', definition: 'Rules that make banks look for money that came from crime.', example: 'A tiny candy store puts $50,000 in cash in the bank every single day. Hmm.' },
+        { term: 'Spoofing', definition: 'Placing big orders you plan to cancel, just to fool other people.', example: 'You yell “free pizza outside!” to empty the lunch line. There’s no pizza.' },
         { term: 'Model Risk Management', definition: 'The discipline of validating, monitoring, and governing ML models to ensure they perform as expected and don\'t create unintended risks. Required by banking regulators under OCC SR 11-7.', example: 'A bank\'s model risk team discovers that their fraud detection model has a 40% higher false positive rate for customers under 25, flagging young customers\' legitimate transactions disproportionately. The model is retrained with age-debiased features.' }
       ],
       'Three-panel view showing anomaly detection applied to fraud, insider trading, and AML surveillance with different ML approaches',
       undefined,
       FA19_DIAGRAM2,
       {
-        hint: 'Press each of the three panels. Same outlier hunt you just ran on a stolen card, pointed at three very different crimes, and the third one turns the detector back on itself.',
-        recap: 'The math never changed across all three panels: something is suspicious when it sits far from the normal pattern, which is the distance-from-average idea you met as standard deviation back in lesson 2. What changes is whose normal you measure against: the spending history of one cardholder for fraud, the usual daily volume of one stock for insider trading, the usual deposit size of one customer for laundering. And do not skip the third panel. A model that flags under-25 customers 40 percent more often has found a real pattern, just the wrong one, which is why a human still has to sign every serious alert.',
+        recap: 'If you want to catch every thief, you’ll bug some good people too. Find the balance, and let a person check.',
       }
     ),
 
@@ -4597,14 +4578,14 @@ const lessons: PathwayLesson[] = [
       'Anomaly detection in finance is a continuous arms race between detection systems and adversaries. The key principles: ML ensembles outperform rule-based systems by capturing complex patterns across hundreds of features; tiered responses balance detection accuracy with customer experience; and continuous model updating is essential because fraud patterns evolve. The banks that invest most heavily in anomaly detection, JPMorgan ($150M saved/year), Visa ($25B in fraud prevented), treat it as an ongoing capability investment, not a one-time deployment. The $32 billion annual cost of global fraud would be far higher without ML-powered detection.'
     ),
 
-    summaryCards('Anomaly Detection & Fraud Analytics', [
+    summaryCards('That Doesn’t Look Like You', [
       { takeaway: 'ML ensembles catch 99%+ of fraud where rules caught 60%', detail: 'Rule-based systems are too blunt: they can\'t evaluate 500+ features per transaction or adapt to evolving fraud patterns. ML ensembles combining supervised models (known patterns), unsupervised detection (novel fraud), and network analysis (fraud rings) achieve 99%+ detection rates with <5% false positive rates. This dual improvement, more fraud caught, fewer legitimate transactions blocked, is why every major bank has adopted ML for fraud detection.' },
       { takeaway: 'The precision-recall trade-off is the central challenge', detail: 'Catching more fraud (higher recall) inevitably means more false positives (lower precision). The optimal threshold depends on the cost of each error type: missing a $10,000 fraud vs. blocking a $10,000 legitimate purchase. Tiered response systems (auto-approve, step-up authentication, block) soften this trade-off by giving medium-risk transactions a second chance.' },
       { takeaway: 'Anomaly detection extends far beyond credit card fraud', detail: 'The SEC uses ML to detect insider trading and market manipulation. Banks use anomaly detection for AML compliance ($25B+ annual spend). Insurance companies detect fraudulent claims. The same statistical principles, identifying deviations from expected patterns, apply across all financial crime prevention, with domain-specific features and thresholds for each application.' }
     ]),
 
     whatsNext(
-      'Anomaly Detection & Fraud Analytics',
+      'That Doesn’t Look Like You',
       'Real-Time Data Processing & Streaming',
       'You\'ll learn how financial firms process millions of events per second in real-time, from high-frequency trading systems that execute in microseconds to streaming analytics platforms that monitor market conditions continuously. Real-time processing is the infrastructure that makes modern financial analytics possible.',
       25
@@ -4630,13 +4611,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 20, Real-Time Data Processing & Streaming
   // ═══════════════════════════════════════════════════════════════
-  L(20,'Real-Time Data Processing & Streaming',40,[
+  L(20,'The $440 Million Glitch',40,[
     hookOpener(
-      'Real-Time Data Processing & Streaming',
-      'Citadel Securities processes 28% of all U.S. equities volume, executing trades in 30 microseconds (0.00003 seconds). Their real-time data infrastructure handles 10+ billion messages per day, making split-second decisions on every trade. Meanwhile, the NYSE processes 3 billion messages daily through its matching engine. In modern finance, the ability to process data in real-time isn\'t just an advantage, it\'s the infrastructure that makes every other analytics capability possible.',
-      'By the end of this lesson, you\'ll understand how real-time streaming systems work, why latency matters in financial markets, and how technologies like Apache Kafka and event-driven architectures power everything from high-frequency trading to real-time risk monitoring.',
+      'The $440 Million Glitch',
+      'In 2012, a trading company turned on some broken code. It lost $440 million in 45 minutes. Once a day is too slow to check.',
+      'Learn why some computers need to react in less than a second.',
       'Streaming data pipeline showing real-time market data flowing through processing stages to trading and risk systems',
-      { type: 'flow' as const, title: 'Real-Time Financial Data Pipeline', nodes: [{ label: 'Market', sprite: 'bull', explain: 'This is the one box in the picture that nobody downstream owns or configures. The exchange sets the rate, the format and the schedule, and every design decision to the right of here is really a decision about how to cope with a source you cannot negotiate with.' }, { label: '3B msgs/day', sprite: 'crowd', explain: 'Spread across a 6.5 hour session, 3 billion works out to about 128,000 messages every second, and that is the calm average. The open and the close run far above it.' }, { label: 'Orders', sprite: 'receipt', explain: 'Prices tell you what happened. Orders tell you what people are trying to do, which is why this is a separate feed: an order can be placed, changed and cancelled without a single trade ever printing.' }, { label: '500K/sec', sprite: 'flame', explain: 'Half a million per second means your budget for handling one message is 2 microseconds and not a fraction more. That division, not the headline daily total, is the number that decides what hardware you have to buy.' }, { label: 'News/Alt', sprite: 'newspaper', explain: 'Headlines and the alternative data from lesson 12, satellite counts and card spend, ride the same pipe as prices. That is the whole trick: once text carries a timestamp it is just another event, and the plumbing stops caring that it is not a number.' }, { label: 'Real-time', sprite: 'globe', explain: 'News keeps no schedule. Prices arrive during market hours, but a leaked earnings line or a central bank statement lands at whatever hour it lands, so this branch has to be always on rather than always busy.' }, { label: 'STREAM', sprite: 'magnet', explain: 'A stream is data with no end. Every dataset earlier in this course had a last row you could count, and this one does not, so anything you compute from it is an answer as of right now, never a final answer.' }, { label: 'PROCESSOR', sprite: 'factory', explain: 'The processor is the only box here that has to remember anything. It cannot hold 3 billion messages, so it keeps a small summary instead, a count, a running total, a last price, and that handful of numbers is all it will ever know about the history that went past.' }, { label: 'Apache Kafka', sprite: 'handshake', explain: 'Kafka can carry 10 million messages a second, roughly 20 times the 500K arriving here. The headroom is deliberate: everything downstream queues behind this one box, so it must never be the thing that stalls.' }, { label: 'Trading', sprite: 'coin', explain: 'Every other branch out of the processor can be retried. Trading cannot: the order either reached the book while the price was still there or it did not, and there is no second attempt at the same moment.' }, { label: '30 microsec', sprite: 'rocket', explain: 'Light covers about 9 kilometers in 30 microseconds, and a real signal travels slower still, so the distance between your machine and the matching engine is not a detail, it is a line item in the budget. That is why firms rent rack space inside the exchange building instead of only writing faster code.' }, { label: 'Risk', sprite: 'safety-net', explain: 'Risk drinks from the same firehose as trading but asks the opposite question. Trading wants the next fill; risk wants to know what the last thousand fills did to the portfolio you built in lesson 14.' }, { label: '15 sec updates', sprite: 'clock', explain: 'Sitting next to 30 microseconds in one picture, 15 seconds is a 500,000 fold gap. Risk cannot answer per event: it has to freeze the whole book at one instant and value every position against that same instant, and the answer is ruined if half the numbers come from a different moment.' }, { label: 'Analytics', sprite: 'magnifier', explain: 'Analytics is the only consumer here that accumulates rather than reacts. Trading and risk each answer a question about the event in front of them, while this branch keeps stacking events into the averages and fitted lines from lessons 2 and 4, which only sharpen as more of them go past.' }, { label: 'Dashboards', sprite: 'pie-slice', explain: 'Lesson 8 built these screens over tables that sat still. Nothing about the layout changes here, and the only real difference is that the rows underneath now rewrite themselves while somebody is reading.' }, { label: 'Alerts', sprite: 'phone', explain: 'An alert is the pipeline noticing something on its own instead of waiting for you to check. It is the lesson 19 anomaly rules lifted out of a nightly job and dropped into the pipe, so the test runs on every event as it passes.' }, { label: 'Real-time', sprite: 'stopwatch', explain: 'Real-time on this branch is set by the thing being warned about, not by the hardware. A margin breach needs to reach you within seconds because that is how long the position stays fixable, while a slow drift in data quality can arrive at lunch and still be early enough.' }], footer: 'Citadel Securities: 28% of U.S. equity volume | 10B+ messages/day', sentiment: 'positive' as const, sprite: 'network' }
+      { type: 'comparison', title: 'When Do You Find Out?', rows: [{ label: 'Check once a day', value: 'Tonight', explain: 'By then, all your money could be gone.' }, { label: 'Check every second', value: 'Right away', explain: 'You can hit the stop button.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -4649,17 +4630,16 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Streaming architecture',
-      'How Financial Data Flows in Real-Time',
+      'React the Moment It Happens',
       [
-        'Event-driven architecture treats every piece of financial data as an event: a trade execution, a price update, a news headline, an order placement. These events flow through a message broker (like Apache Kafka) that acts as a central highway, distributing events to all systems that need them. Kafka handles 10+ million messages per second with sub-millisecond latency, making it the backbone of real-time finance at LinkedIn (which created it), Goldman Sachs, Morgan Stanley, and virtually every major financial firm. The key innovation: producers (market data feeds, trading systems) publish events without knowing who consumes them, and consumers (risk systems, dashboards, analytics) subscribe to the events they need.',
-        'Stream processing engines (Apache Flink, Spark Streaming, KSQL) transform data as it flows, calculating rolling averages, detecting patterns, joining streams, and aggregating metrics in real-time. Unlike batch processing that waits for all data to arrive, stream processing produces results continuously as each new event arrives. For financial risk monitoring, this means VaR can be recalculated every time a position changes rather than once per day. JPMorgan\'s real-time risk system processes every trade, market move, and position change as they happen, 300 million positions monitored with 15-second refresh.',
-        'Latency, the time between an event occurring and a system reacting, varies enormously across financial applications. High-frequency trading requires microsecond latency (Citadel: 30μs) and uses specialized hardware (FPGAs, colocated servers). Real-time risk monitoring requires second-level latency and uses stream processing on commodity hardware. Dashboards and analytics operate at second-to-minute latency. Regulatory reporting operates at minute-to-hour latency using batch processing. The architecture should match the latency requirement: over-engineering creates unnecessary complexity, while under-engineering creates dangerous delays.'
+        'Old systems save up the day’s work, then run it all at night. Stream processing handles each thing as it happens. The delay is called latency.',
+        'Apache Kafka is like a conveyor belt for messages. When one lands, other programs react. That’s event-driven architecture.',
       ],
       [
-        { term: 'Apache Kafka', definition: 'A distributed event streaming platform that acts as a central message broker for real-time data. Handles 10+ million messages/second with sub-millisecond latency. The backbone of real-time finance at most major institutions.', example: 'Every trade at Goldman Sachs publishes an event to Kafka. The risk system, P&L system, compliance system, and dashboard all consume that trade event independently, each processing it for their specific purpose without slowing down the others.' },
-        { term: 'Event-Driven Architecture', definition: 'A system design where all data flows as discrete events through a central message broker. Producers publish events; consumers subscribe to events they need. Enables loose coupling and real-time processing.', example: 'A price update event from the NYSE flows through Kafka to the trading engine (needs it in microseconds), risk system (needs it in seconds), and daily report generator (needs it by morning), each consuming the same event at their required speed.' },
-        { term: 'Latency', definition: 'The time delay between an event occurring and a system processing/reacting to it. Measured in microseconds for HFT, milliseconds for fraud detection, seconds for risk monitoring.', example: 'Citadel Securities\' trading latency is 30 microseconds. Visa\'s fraud detection latency is 100 milliseconds. JPMorgan\'s risk dashboard refreshes every 15 seconds. Each matches the latency to the business need.' },
-        { term: 'Stream Processing', definition: 'Continuous computation on data as it flows through the system, producing results in real-time rather than waiting for batch collection. Engines include Apache Flink, Spark Streaming, and KSQL.', example: 'A stream processor calculates 1-minute VWAP (volume-weighted average price) for every stock continuously as trades arrive, providing real-time benchmarks for execution quality analysis.' }
+        { term: 'Apache Kafka', definition: 'A free program that carries huge numbers of messages, in order.', example: 'It’s like the belt at a sushi place. Everybody grabs what they need.' },
+        { term: 'Event-Driven Architecture', definition: 'Programs that wait for something to happen, then react to it.', example: 'It’s like a doorbell. Nobody stands there checking. It rings when someone comes.' },
+        { term: 'Latency', definition: 'The wait between something happening and you finding out.', example: 'You press the button, and the game reacts half a second later. That’s lag.' },
+        { term: 'Stream Processing', definition: 'Handling each thing the moment it shows up, not all at once later.', example: 'A cashier rings you up right away. They don’t save everybody’s carts for midnight.' }
       ],
       'Architecture diagram showing event producers, Kafka message broker, stream processors, and consuming systems with latency labels',
       undefined,
@@ -4667,11 +4647,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'During a major market crash, a firm\'s risk system uses overnight batch processing and shows the risk report from 6 PM yesterday. It\'s now 10 AM and markets have dropped 8%. What\'s the primary danger?',
-      ['No danger, the report is close enough','The firm is making decisions based on 16-hour-old data that doesn\'t reflect the 8% market decline. Their actual risk exposure could be dramatically higher than the stale report shows. Without real-time risk updates, the portfolio manager might think their positions are within risk limits when they\'ve actually breached them, potentially leading to catastrophic losses.','Batch processing is always accurate','8% drops are normal'],
+      'A bank adds up its risk once a night. At 10 a.m., the market crashes. When will the boss see how bad it is?',
+      ['Right away','Tonight','At 10:01 a.m.','Next month'],
       1,
-      'Correct! A 16-hour-old risk report during a crash is dangerously misleading. If the firm had $1 billion in equity exposure, an 8% drop means $80 million in losses that the stale report doesn\'t show. The portfolio manager might add to positions (thinking they\'re within risk limits) when they should be reducing exposure. Real-time risk systems would have flagged the breach within seconds of market open.',
-      'Stale data during volatile markets is a primary risk management failure. The March 2020 COVID crash saw multiple days with 5-12% moves. Firms with overnight batch processing discovered losses the next morning, too late to act. Firms with real-time systems could see positions breaching limits in real-time and reduce exposure before losses compounded.'
+      'It only adds things up at night. So the boss is guessing all day, right when it matters most.',
+      'It only adds things up at night. So the boss is guessing all day, right when it matters most.'
     ),
 
     interactiveGraph(
@@ -4702,24 +4682,22 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Real-time applications',
-      'Streaming Analytics in Practice',
+      'How Fast Is Fast Enough?',
       [
-        'Real-time risk aggregation is the most critical streaming application in institutional finance. After the 2008 crisis, regulators demanded that banks calculate risk in near-real-time rather than overnight. JPMorgan\'s Chief Investment Office (the "London Whale" unit) accumulated $100 billion in positions that weren\'t visible to firm-wide risk until days later, the lag enabled the $6.2 billion loss. Today, JPMorgan\'s streaming risk system aggregates exposure from every trading desk every 15 seconds, ensuring no position can grow unchecked. The system processes every trade, market move, and risk factor change as a stream event.',
-        'Algorithmic trading depends entirely on real-time data processing. A quantitative trading strategy might monitor 5,000 stocks simultaneously, calculating real-time signals (momentum, mean reversion, volatility) and executing trades when conditions are met. Two Sigma\'s systems process market data from 100+ exchanges worldwide through streaming pipelines that calculate signals, manage risk, and execute orders, all within the time it takes to blink. The competitive advantage isn\'t the algorithm alone; it\'s the infrastructure that feeds data to the algorithm fast enough to act before the signal disappears.',
-        'Real-time compliance monitoring uses streaming to detect regulatory violations as they occur rather than in post-trade review. A trader who exceeds a position limit, a trade that violates best-execution requirements, or an order pattern that resembles market manipulation, all are detected in real-time through streaming analytics. The SEC\'s MIDAS system and FINRA\'s surveillance platform process billions of events daily through streaming architectures. This real-time surveillance is why market manipulation is harder to execute today than a decade ago: the probability of detection increases with every improvement in streaming infrastructure.'
+        'In algorithmic trading, computers trade by rules. Some firms put theirs right next to the stock exchange. That’s colocation.',
+        'But not everything needs to be fast. Real-time risk aggregation does. Your yearly report doesn’t.',
       ],
       [
-        { term: 'Real-Time Risk Aggregation', definition: 'Continuous calculation of firm-wide risk exposure by processing every trade, market move, and position change as stream events. Required by post-2008 regulations.', example: 'JPMorgan\'s risk system calculates VaR across 300 million positions every 15 seconds. If a trader\'s desk exceeds its risk limit, the system alerts the risk officer and can automatically prevent new trades until exposure is reduced.' },
-        { term: 'Algorithmic Trading', definition: 'Automated trading systems that execute orders based on mathematical models and real-time market data. Dependent on streaming infrastructure for data ingestion, signal calculation, and order execution.', example: 'A momentum strategy monitors 5,000 stocks in real-time, detects when a stock breaks above its 20-day high on above-average volume, and automatically places a buy order, all within milliseconds of the breakout signal.' },
-        { term: 'Colocation', definition: 'Placing trading servers physically adjacent to exchange matching engines to minimize network latency. A few meters of cable distance can mean microseconds of advantage.', example: 'Citadel Securities rents server space inside NYSE\'s data center in Mahwah, NJ, placing their servers within feet of the exchange matching engine. This physical proximity reduces network latency from milliseconds to microseconds.' },
+        { term: 'Real-Time Risk Aggregation', definition: 'Adding up everything you could lose, all day long.', example: 'It’s like the gas gauge in a car. You don’t wait until tonight to look.' },
+        { term: 'Algorithmic Trading', definition: 'Computers that buy and sell by following rules, with no one clicking.', example: 'The rule says: if it drops 2%, buy 100 shares. The computer does it in a blink.' },
+        { term: 'Colocation', definition: 'Putting your computer next to the exchange, so its messages get there first.', example: 'You get to the front of the lunch line because your class is next door.' },
         { term: 'Complex Event Processing (CEP)', definition: 'A stream processing technique that detects patterns across multiple events in real-time. Used for surveillance, risk monitoring, and trading signal generation.', example: 'A CEP rule detects when a trader places a large order, cancels it within 100ms, and then trades in the opposite direction, a potential spoofing pattern. The system generates a compliance alert within seconds.' }
       ],
       'Three-panel diagram showing real-time risk aggregation, algorithmic trading signal generation, and compliance monitoring as streaming applications',
       undefined,
       FA20_DIAGRAM2,
       {
-        hint: 'Press any of the four rows. Each one is slower than the row above it on purpose, and the reason is different every time.',
-        recap: 'The point is not that faster is better. Every step up this list roughly doubles what the infrastructure costs, so the job is to pick the slowest speed that still lets you act before the answer goes stale. Lesson 1 ended the analytics pipeline at the decide step, and latency is simply how long that step is allowed to wait.',
+        recap: 'Fast costs a lot of money. So only pay for it when waiting would cost you even more.',
       }
     ),
 
@@ -4756,14 +4734,14 @@ const lessons: PathwayLesson[] = [
       'Real-time data processing is the infrastructure foundation of modern finance. Every other capability, risk monitoring, fraud detection, algorithmic trading, dashboards, depends on data flowing at the right speed. The key architectural principles: use proven streaming platforms (Kafka, Flink) rather than building custom, scale for peak volume plus headroom (not average volume), and combine streaming with batch through Lambda architecture for both speed and completeness. The firms that invested earliest in streaming infrastructure, Citadel, Two Sigma, Goldman, gained advantages that are now nearly impossible for batch-processing competitors to close.'
     ),
 
-    summaryCards('Real-Time Data Processing & Streaming', [
+    summaryCards('The $440 Million Glitch', [
       { takeaway: 'Batch processing is rearview-mirror analytics; streaming is a live windshield', detail: 'Overnight batch processing shows yesterday\'s risk, dangerously inadequate during crashes when markets move 10%+ in hours. Real-time streaming provides continuous risk visibility: JPMorgan monitors 300 million positions with 15-second refresh. The London Whale\'s $6.2 billion loss was enabled by multi-day lag in risk aggregation.' },
       { takeaway: 'Apache Kafka is the backbone of real-time finance', detail: 'Kafka\'s event-driven architecture solves the many-to-many data distribution problem, hundreds of sources publish, hundreds of consumers subscribe, all through one central platform handling 10+ million messages per second. Adopted by Goldman Sachs, JPMorgan, Morgan Stanley, and virtually every major financial firm.' },
       { takeaway: 'Lambda architecture combines speed and completeness', detail: 'Streaming provides real-time views (fast, approximate); batch provides official records (complete, reconciled). Automated reconciliation between them catches discrepancies. This is the industry standard because streaming alone can\'t guarantee the completeness required for regulatory books-and-records, while batch alone can\'t provide the speed required for risk management.' }
     ]),
 
     whatsNext(
-      'Real-Time Data Processing & Streaming',
+      'The $440 Million Glitch',
       'Natural Language Processing in Finance',
       'You\'ll learn how NLP transforms unstructured text, earnings calls, SEC filings, news articles, analyst reports, into quantitative trading signals. From sentiment analysis to named entity recognition, NLP is the bridge between human language and machine-actionable financial intelligence.',
       25
@@ -4789,13 +4767,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 21, Natural Language Processing in Finance
   // ═══════════════════════════════════════════════════════════════
-  L(21,'Natural Language Processing in Finance',45,[
+  L(21,'The Computer That Reads the News',45,[
     hookOpener(
-      'Natural Language Processing in Finance',
-      'JPMorgan\'s COIN (Contract Intelligence) platform uses NLP to review legal documents in seconds that previously took lawyers 360,000 hours per year. Citadel\'s NLP systems read every SEC filing, earnings call transcript, and major news article within milliseconds of publication, extracting sentiment and trading signals faster than any human analyst. NLP is transforming finance by converting the 80% of financial data that exists as unstructured text into machine-readable, tradeable intelligence.',
-      'By the end of this lesson, you\'ll understand how NLP extracts financial signals from text, how transformer models like BERT and GPT have revolutionized financial text analysis, and how firms like Two Sigma use NLP to gain information advantages that generate billions in profits.',
+      'The Computer That Reads the News',
+      'A person can read maybe 10 company reports a day. A computer can read thousands before lunch. But does it get what they mean?',
+      'Learn how computers read, and where they still mess up.',
       'NLP pipeline showing text flowing through tokenization, sentiment analysis, entity extraction, and signal generation',
-      { type: 'flow' as const, title: 'NLP Pipeline for Financial Text', nodes: [{ label: '10-K', sprite: 'tax-form', explain: 'Nobody wrote this to be traded on: it exists because the SEC demands one a year, and executives sign it under legal liability. That is exactly why the wording is worth measuring, because in a document where a careless sentence becomes a lawsuit, no phrase in it got there by accident.' }, { label: 'Filing', sprite: 'calendar', explain: 'These arrive on a schedule, not at random: one 10-K a year plus three 10-Q reports. Four dates per company across more than 10,000 listed companies is roughly 40,000 documents a year that a machine can sit and wait for.' }, { label: '50,000+ words', sprite: 'clock', explain: '50,000 words is about a 200 page paperback, and this is one company for one year. At normal reading speed that is close to three hours, which is the entire reason the next box is a machine and not a person.' }, { label: 'NLP Engine', sprite: 'factory', explain: 'Text goes in and numbers come out, and this is the only place in the pipeline where that swap happens. Notice it is three separate jobs stacked in one box rather than a single clever model, which is why a fund can upgrade the sentiment part without rebuilding the rest.' }, { label: 'Tokenization', sprite: 'arrow-split', explain: 'Splitting text sounds boring, and it is also where the money quietly leaks. Cut Q4 2023 into three separate pieces and the entity step never sees a date, so the sentence still gets scored but nobody knows which quarter it was about.' }, { label: 'Sentiment Analysis', sprite: 'scales', explain: 'This step is the reason a finance-specific word list had to be built at all. A general scorer reads liability, tax and obligation as bad news, so almost every filing ever written comes out negative, and a score that is negative for everyone tells you nothing about anyone.' }, { label: 'Entity Recognition', sprite: 'magnet', explain: 'The hard part is not spotting a capitalised word, it is deciding that Apple in this sentence is a company and not a fruit. Get it wrong and a negative score gets filed against the wrong ticker, which is worse than having no score at all.' }, { label: 'Topic Modeling', sprite: 'crowd', explain: 'This step groups thousands of documents by what they are about with nobody labelling them first. It is how supply chain surfaced as a theme across thousands of filings in a single quarter of 2021, a shift no individual document would ever show you.' }, { label: 'Output Signals', sprite: 'stock-ticker', explain: 'This is a schema, not a summary. Every filing that goes through the pipeline comes out with these same four fields filled in, including the dull ones, and that sameness is the only reason 10,000 companies can be sorted against each other at all.' }, { label: 'Sentiment: -0.32', sprite: 'chart-down', explain: 'The number on its own is close to meaningless. Minus 0.32 only matters against what this same company scored last quarter, because some firms simply write cautiously every year. The level tells you the house style, the change tells you the news.' }, { label: 'Risk words: +47%', sprite: 'flame', explain: 'Plus 47 percent is a count, not a rate, so the first question is whether the filing got 47 percent longer as well. A risk section that grew because the whole document grew says nothing; one that grew while everything else held still says the company found something new to worry about.' }, { label: 'Guidance: Negative', sprite: 'compass', explain: 'Guidance is the only line here that points forward. The other three measure how the document was written, while this one is management stating what they expect next quarter, which is why a downgrade here moves a price harder than any tone score does.' }, { label: 'Signal: BEARISH', sprite: 'bear', explain: 'One word at the end of 50,000. Everything above it was measurement and this is the only line that costs money when it is wrong, which is why funds keep the four inputs on screen beside it: when the trade fails you need to know which one lied.' }, { label: 'Earnings Calls', sprite: 'phone', explain: 'The richest of the three sources, because half of a call is unscripted. Prepared remarks are lawyer-checked and say almost nothing, while an answer given live under analyst questioning is where hedging language actually shows up.' }, { label: 'CEO tone analysis', sprite: 'chat', explain: 'One call produces one number, and there are only four calls a year, so by the standards of anything else on this screen that is very thin data. It is why tone is used to tilt a position that already had a reason to exist rather than to open one from nothing.' }, { label: 'SEC Filings', sprite: 'shield', explain: 'Every issuer files against the same numbered items, so Item 1A this year sits directly beside Item 1A last year with no matching work in between. News coverage never lines up like that, which is why the tedium of these documents is the advantage.' }, { label: 'Risk factor changes', sprite: 'umbrella', explain: 'This is the one section where the incentive runs toward bad news, because disclosing a risk is what protects the company from being sued over it later. Everywhere else management is selling, and here it is covering itself, which makes it the most candid part of the document.' }, { label: 'News & Social', sprite: 'newspaper', explain: 'Easily the dirtiest of the three sources. One event gets rewritten by a dozen outlets and arrives as a dozen documents, so counting mentions without stripping duplicates measures how many wires carried the story, not how much actually happened.' }, { label: 'Breaking events', sprite: 'globe', explain: 'This is the one input where arriving second is worth nothing. A filing can be read an hour late and still pay, but an event is priced in within seconds, so the entire value of this branch is the gap between publication and the first trade.' }, { label: '80% of financial data is unstructured text', sprite: 'pie-slice', explain: 'Turn the number around: the regression from Lesson 4 and every model built on top of it ran on the other 20 percent. Numbers were never the bulk of the evidence, they were just the part that already fitted into a column.' }], footer: 'JPMorgan COIN: 360,000 lawyer-hours replaced by NLP', sentiment: 'positive' as const, sprite: 'funnel' }
+      { type: 'comparison', title: 'Good News or Bad News?', rows: [{ label: '“We beat our goal”', value: 'Good', explain: 'That one’s easy.' }, { label: '“Sales were weak”', value: 'Bad', explain: 'That one’s easy, too.' }, { label: '“We paid off a liability”', value: 'Good!', explain: 'It sounds bad, but it means they owe less now. Lots of computers get this wrong.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -4808,16 +4786,16 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'NLP fundamentals',
-      'How Machines Read Financial Text',
+      'Reading for the Mood',
       [
-        'NLP turns text into numbers. It splits text into words, scores emotional tone from -1 to +1, spots names of companies, people, amounts and dates, and finds themes. A 100-page 10-K filing becomes a few numbers: sentiment, risk count, topics.',
-      'The Loughran-McDonald dictionary is a finance word list. Words like liability, tax and capital sound negative in daily life but are neutral in finance. Newer models like FinBERT read full sentences and hit 90%+ accuracy on financial sentiment.'
+        'A computer can read a page and score its mood. That’s sentiment analysis. It also picks out names of companies and people. That’s named entity recognition (NER).',
+        'In finance, words change. “Liability” sounds bad, but it just means money you owe. So the Loughran-McDonald dictionary and FinBERT were made for finance.',
       ],
       [
-        { term: 'Sentiment Analysis', definition: 'NLP technique quantifying the emotional tone of text on a numerical scale. In finance, applied to earnings calls, SEC filings, news, and social media to generate trading signals.', example: 'FinBERT analyzes a CEO\'s earnings call statement: "We are cautiously optimistic about growth despite macroeconomic headwinds" and assigns a sentiment score of +0.15 (slightly positive), capturing the nuance of mixed language.' },
-        { term: 'Named Entity Recognition (NER)', definition: 'NLP technique that identifies and classifies entities in text: company names, people, monetary amounts, dates, and locations. Essential for automated information extraction from financial documents.', example: 'NER applied to a news article extracts: Company=Apple, Person=Tim Cook, Amount=$89.5B, Date=Q4 2023, Event=revenue report, converting unstructured text into a structured database entry.' },
-        { term: 'FinBERT', definition: 'A BERT transformer model fine-tuned on financial text for sentiment classification. Achieves 90%+ accuracy on financial sentiment by understanding financial language context.', example: 'FinBERT correctly classifies "the company increased its loss provisions" as negative (anticipating losses) while a general sentiment model might miss the financial implication.' },
-        { term: 'Loughran-McDonald Dictionary', definition: 'A finance-specific sentiment word list that correctly classifies financial terms (e.g., "liability" is neutral in finance, not negative). The standard lexicon for academic and industry financial sentiment analysis.', example: 'Using a general dictionary, an SEC filing full of terms like "tax," "liability," and "obligations" would score as very negative. The Loughran-McDonald dictionary correctly treats these as neutral financial terminology, improving signal quality.' }
+        { term: 'Sentiment Analysis', definition: 'A computer reads something, and scores it from bad to good.', example: '“Best quarter ever” gets a plus. “We’re closing stores” gets a minus.' },
+        { term: 'Named Entity Recognition (NER)', definition: 'Finding the names in a page, like people, places and companies.', example: 'It knows when “Apple” is the company, and not a snack.' },
+        { term: 'FinBERT', definition: 'An AI that learned to read by studying finance news and reports.', example: 'It reads the whole sentence, not one word at a time.' },
+        { term: 'Loughran-McDonald Dictionary', definition: 'A list of words and how they really feel in finance.', example: 'It says “liability” is just a normal word here.' }
       ],
       'NLP processing pipeline showing tokenization, sentiment scoring, entity extraction, and signal generation from financial text',
       undefined,
@@ -4825,11 +4803,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'A general-purpose sentiment tool analyzes a 10-K filing and assigns a score of -0.6 (very negative) because the filing contains words like "liability," "loss," "risk," "tax," and "obligation." Is this score reliable for financial analysis?',
-      ['Yes, those words are always negative','No, words like "liability," "tax," and "obligation" are standard neutral financial terminology. A general sentiment tool misclassifies them as negative because they are negative in everyday language. The Loughran-McDonald financial dictionary correctly treats these as neutral, producing more accurate sentiment scores for financial documents.','The score is too high','Sentiment analysis doesn\'t work on financial text'],
+      'A computer reads, “The company paid off its biggest liability.” It says that’s bad news. What went wrong?',
+      ['Nothing, because it is bad news','It thinks “liability” is always bad','It can’t read words that long','The company was probably lying about the whole thing'],
       1,
-      'Correct! This is exactly why the Loughran-McDonald dictionary was created. General NLP tools assign negative sentiment to standard financial terms, making virtually every 10-K appear extremely negative. The Loughran-McDonald lexicon removes false negatives by reclassifying domain-specific terms, producing sentiment scores that actually correlate with future stock returns and earnings surprises.',
-      'General-purpose sentiment tools fail on financial text because financial language uses "negative" words in neutral contexts. "Tax liability" isn\'t bad news, it\'s an accounting fact. The Loughran-McDonald dictionary was specifically built to handle this domain mismatch, and it became the industry standard because research showed its sentiment scores actually predict stock returns, while general tool scores do not.'
+      'Paying off what you owe is good news! It saw one scary word, and missed what the sentence said.',
+      'Paying off what you owe is good news! It saw one scary word, and missed what the sentence said.'
     ),
 
     interactiveGraph(
@@ -4860,23 +4838,22 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Advanced NLP',
-      'Transformer Models and the Future of Financial Text Analysis',
+      'It Can Make Things Up',
       [
-        'FinBERT is a language model trained on 50,000+ financial sentences. It reaches 90%+ accuracy on financial sentiment, 15-20% better than word lists, because it reads context: "despite rising costs, revenue growth accelerated" is positive, not negative.',
-      'Large language models like GPT-4 summarise 100-page 10-K filings into 2-page briefings. Bloomberg\'s BloombergGPT, trained on 40+ years of data, beats general models by 20-30%. But models miss deliberate lies and can invent facts, so check outputs.'
+        'BERT learned to read from tons of text. Then you teach it finance with a few examples. That’s transfer learning. BloombergGPT learned from lots of finance text.',
+        'But AI can make up a number that sounds right. That’s a hallucination. Always check.',
       ],
       [
-        { term: 'BERT', definition: 'Bidirectional Encoder Representations from Transformers, a neural network architecture that understands text context by processing words in relation to all other words in the sentence simultaneously.', example: 'BERT understands that "Apple" refers to a company in "Apple reported record revenue" but a fruit in "She ate an apple", context-dependent understanding that dictionary approaches can\'t achieve.' },
-        { term: 'BloombergGPT', definition: 'A large language model trained on 40+ years of Bloomberg financial data, optimized for financial text understanding and generation. Outperforms general LLMs on financial tasks by 20-30%.', example: 'BloombergGPT can answer "What was Tesla\'s operating margin trend over the last 8 quarters?" by extracting and synthesizing information from multiple financial documents, a task that would take a human analyst 30+ minutes.' },
-        { term: 'Hallucination', definition: 'When an AI model generates plausible-sounding but factually incorrect information. A critical risk when using LLMs for financial analysis, all outputs must be verified against source data.', example: 'An LLM asked to summarize Apple\'s latest 10-K might fabricate a specific revenue figure that sounds correct but doesn\'t match the actual filing. Without verification, this hallucinated number could lead to incorrect investment decisions.' },
-        { term: 'Transfer Learning', definition: 'Fine-tuning a pre-trained model on domain-specific data. FinBERT starts with general language understanding from BERT and refines it on financial text, achieving domain expertise without training from scratch.', example: 'Training a sentiment model from scratch on financial text requires millions of labeled examples. Fine-tuning BERT into FinBERT requires only 50,000 examples because the model already understands language structure, only the financial domain knowledge needs to be added.' }
+        { term: 'BERT', definition: 'An AI that works out what a word means from the words around it.', example: 'It knows a “bank” by a river isn’t the “bank” with your money.' },
+        { term: 'BloombergGPT', definition: 'An AI that Bloomberg trained on years of finance news and reports.', example: 'It has read more company reports than any person ever could.' },
+        { term: 'Hallucination', definition: 'When AI makes something up, and says it like it’s true.', example: 'You ask for a company’s profit. It says $4.2 billion, but it never looked.' },
+        { term: 'Transfer Learning', definition: 'Using what you learned on one job to get good at another one faster.', example: 'If you can ride a bike, a scooter is easy.' }
       ],
       'Progression from dictionary-based to BERT-based to LLM-based financial NLP, showing accuracy improvements at each stage',
       undefined,
       FA21_DIAGRAM2,
       {
-        hint: 'Press each of the three rows. They are three ways of reading the same sentence, and each one takes in more of it than the row above.',
-        recap: 'Going down these rows you buy context and you sell certainty. The word list is crude but it never invents a number, while the bottom row can produce a revenue figure that is not in the filing at all, which is why the most capable model is the only one that needs a human checking it against the source. That is the warning from Lesson 1 in new clothing: whatever the reading step gets wrong, every model downstream inherits without noticing.',
+        recap: 'Let the computer do the reading. But if a number matters, go look it up yourself.',
       }
     ),
 
@@ -4913,14 +4890,14 @@ const lessons: PathwayLesson[] = [
       'NLP is transforming finance by converting the 80% of financial information locked in text into machine-readable signals. The key principles: prioritize text sources by signal-to-noise ratio (earnings calls > SEC filings > news >> social media), use transformer models like FinBERT for context-aware sentiment analysis, and treat tone-number divergence as the highest-value signal. The speed advantage alone justifies NLP investment: when Citadel processes an earnings call in 100 milliseconds while human analysts take 30 minutes, the NLP-informed trading system has a decisive information advantage in the most critical minutes after an announcement.'
     ),
 
-    summaryCards('Natural Language Processing in Finance', [
+    summaryCards('The Computer That Reads the News', [
       { takeaway: 'NLP converts the 80% of financial data in text into tradeable signals', detail: 'Earnings calls, SEC filings, news, and analyst reports contain information that numbers alone miss. NLP extracts sentiment, detects language changes, and generates quantitative signals at speeds impossible for humans. Citadel processes every SEC filing within milliseconds; JPMorgan\'s COIN replaced 360,000 hours of legal review.' },
       { takeaway: 'FinBERT and transformer models dramatically outperform dictionary approaches', detail: 'Context matters in financial language. "Despite rising costs, revenue surged" is positive, transformers understand this; dictionaries don\'t. FinBERT achieves 90%+ accuracy on financial sentiment, 15-20% better than Loughran-McDonald dictionary alone. For funds managing billions, this accuracy difference translates to millions in additional alpha.' },
       { takeaway: 'Tone-number divergence is the highest-value NLP signal', detail: 'When CEO language is significantly more negative than the financial results, it often predicts future deterioration, guidance cuts, margin compression, or strategic challenges the CEO knows about but hasn\'t yet quantified. This divergence signal outperforms both the text signal and the numerical signal alone, making it the most valuable output of financial NLP.' }
     ]),
 
     whatsNext(
-      'Natural Language Processing in Finance',
+      'The Computer That Reads the News',
       'Predictive Modeling for Market Trends',
       'You\'ll learn how financial institutions build predictive models for market trends, from regression-based forecasting to machine learning ensembles that combine dozens of signals. Understanding how to build, validate, and deploy predictive models is the bridge between financial analytics and investment decision-making.',
       25
@@ -4946,13 +4923,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 22, Predictive Modeling for Market Trends
   // ═══════════════════════════════════════════════════════════════
-  L(22,'Predictive Modeling for Market Trends',45,[
+  L(22,'The Strategy That Was Just Luck',45,[
     hookOpener(
-      'Predictive Modeling for Market Trends',
-      'Renaissance Technologies\' Medallion Fund uses predictive models to generate 66% average annual returns, the greatest track record in investment history. Their models combine thousands of weak signals (each barely better than random) into an ensemble prediction that consistently beats the market. The fund\'s $28 billion in cumulative profits prove that predictive modeling, done right, creates extraordinary value, but the emphasis is on "done right," because 95% of predictive models in finance fail due to overfitting, data snooping, and survivorship bias.',
-      'By the end of this lesson, you\'ll understand how predictive models for financial markets are built, validated, and deployed, from feature engineering through cross-validation to ensemble methods, and why most prediction attempts fail while a rare few succeed spectacularly.',
+      'The Strategy That Was Just Luck',
+      'Flip 1,000 coins ten times each, and one will probably land on heads every time. It isn’t a magic coin. It’s just luck.',
+      'Learn how to tell a real trading idea from a lucky one.',
       'Predictive model architecture showing feature engineering, model training, cross-validation, and ensemble combination',
-      { type: 'flow' as const, title: 'Predictive Model Pipeline', nodes: [{ label: 'Features', sprite: 'magnifier', explain: 'The model\'s entire view of the world. Five buckets feed this box and nothing outside them exists as far as the maths is concerned, which is why the five are deliberately different in kind rather than five versions of the price.' }, { label: 'Price momentum', sprite: 'rocket', explain: 'The past 12 month return with the most recent month cut out. Jegadeesh and Titman published it in 1993 and the gap between top and bottom scorers has stayed open in the decades since, which is rare: most documented signals fade once enough people trade them.' }, { label: 'Volume signals', sprite: 'crowd', explain: 'Shares traded, not price. A 2 percent rise on a quiet Tuesday and a 2 percent rise on the heaviest volume of the year look identical to a price only model, and volume is the feature that tells those two apart.' }, { label: 'Fundamentals', sprite: 'calculator', explain: 'P/E, P/B and debt levels, the accounting inputs you valued companies with in lesson 6. They refresh four times a year while price refreshes every second, so this is the slow feature in the stack: it speaks to what a company is worth, not to what it does next week.' }, { label: 'NLP sentiment', sprite: 'newspaper', explain: 'Earnings calls and filings run through the machinery from lesson 21. A model cannot add a cautious sentence to a momentum figure, so this box scores the tone first and passes on a number the maths can actually use.' }, { label: 'Alt data', sprite: 'globe', explain: 'Satellite car counts, card spending and app downloads, the sources from lesson 12. It is the most expensive bucket on this row and the only one that can tell you how a quarter went before the company reports it.' }, { label: 'ML Models', sprite: 'factory', explain: 'This is where most people assume the money is made. It is not: swapping one algorithm for another usually moves accuracy by a fraction of a percent, while changing what goes into the box to its left moves it by whole points.' }, { label: 'Random Forest', sprite: 'tree', explain: 'Hundreds of shallow decision trees, each grown on a random slice of the rows and a random subset of the features, all trained independently and at the same time. The randomness is the whole design: it stops every tree from latching onto the same one or two dominant inputs.' }, { label: 'Gradient Boosting', sprite: 'ladder', explain: 'Trees built one after another, each trained on what the previous ones got wrong. It is the strongest of these four on market tables and also the easiest to overfit, because fitting the leftover errors is exactly how you end up fitting noise.' }, { label: 'Neural Networks', sprite: 'network', explain: 'Millions of parameters hunting for curved relationships nothing else catches. In markets where most price movement is random, that capacity mostly gets spent memorising, which is why the deepest model on this list is rarely the one that wins.' }, { label: 'Linear Models', sprite: 'scales', explain: 'The regression from lesson 4 with a penalty bolted on to keep the coefficients small. It is the only box here you can walk a regulator through line by line, and it is the benchmark the other three have to beat before their complexity is worth paying for.' }, { label: 'Validation', sprite: 'shield', explain: 'Four separate checks, none of which makes your model any better. This whole column exists to answer one question: do you have a model at all, or a very well fitted memory of the past.' }, { label: 'Cross-validation', sprite: 'pie-slice', explain: 'Split the data into folds so every row gets tested by a model that never trained on it. Standard practice everywhere else, dangerous here: shuffle the years at random and the model reads 2023 before it predicts 2020.' }, { label: 'Walk-forward', sprite: 'calendar', explain: 'Train 2015 to 2019, test 2020, slide the window forward a year, repeat. Every fold is scored on a market the model has not lived through yet, and the ordering rule it obeys is the one lesson 11 built its whole method on.' }, { label: 'Out-of-sample', sprite: 'lock', explain: 'Data you lock away and spend once. The moment you look at the result, adjust the model and test on it again, it has stopped being out of sample and has quietly become training data like everything else.' }, { label: 'Live testing', sprite: 'stopwatch', explain: 'Small real money, real fills, real delay. It is the first stage where the market is allowed to react to you: orders queue, fill only partly and arrive late, none of which a frozen historical file can reproduce.' }, { label: 'Ensemble', sprite: 'handshake', explain: 'Thousands of individually mediocre models voting, instead of one brilliant one. Their tiny edges all lean the same way while their errors point in every direction, so averaging keeps the edge and loses most of the noise.' }, { label: 'Signal', sprite: 'compass', explain: 'A number saying which direction and how strongly, not a yes or no. The strength half is what sets the size of the position, so a weak reading becomes a small trade rather than no trade at all.' }, { label: 'Trade', sprite: 'stock-ticker', explain: 'The only box that costs money. Everything upstream is free to be wrong on paper, and here the spread, the market impact and the fees come out of whatever edge actually survived validation.' }, { label: 'Renaissance Medallion', sprite: 'trophy', explain: 'One fund, closed to outside investors since 2005, staffed mostly by physicists and codebreakers rather than finance people. It is the proof this pipeline can work and also a bad thing to copy: almost nobody has repeated it in 30 years of trying.' }, { label: '66% avg annual return', sprite: 'gem', explain: 'Per year, before fees, held up for three decades against a market that hands out roughly 10 percent. Notice the fund caps its own size near 10 billion dollars: the trades stop working once the orders get big enough to move prices.' }, { label: '95% of Models Fail', sprite: 'chart-down', explain: 'Nineteen out of every twenty backtested strategies die on real money. Against a base rate that ugly, a beautiful backtest is weak evidence on its own, because most beautiful backtests belong to the failing 95.' }, { label: 'Overfitting, data snooping', sprite: 'dice', explain: 'Two flavours of the same mistake: letting the model see the answers, and testing so many ideas that chance eventually hands you a winner. Run 1000 strategies at p below 0.05 and about 50 look significant on pure noise, the multiple testing trap from lesson 15.' }], footer: 'The difference: rigorous validation separates the 5% that work from the 95% that don\'t', sentiment: 'positive' as const, sprite: 'funnel' }
+      { type: 'comparison', title: 'Try 1,000 Useless Ideas', rows: [{ label: 'They really work', value: '0', explain: 'Say every single one is useless.' }, { label: 'They look great anyway', value: 'About 50', explain: 'Luck can make about 5 out of 100 look good.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -4965,16 +4942,16 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Model building',
-      'From Features to Predictions in Financial Markets',
+      'Test It Like Real Life',
       [
-        'Features are clues built from raw data: past returns, distance from averages, volatility, P/E and P/B ratios. Feature quality drives 80% of model performance. Renaissance Technologies reportedly uses thousands of features.',
-      'Gradient-boosted trees (XGBoost, LightGBM) handle non-linear data; regularized linear models (LASSO, Ridge) are simpler to explain to regulators. Validate walk-forward, training only on past data: train 2015-2019, test 2020; train 2015-2020, test 2021, like Renaissance, Two Sigma and AQR.'
+        'Pick the clues you feed it. That’s feature engineering. If it learns those years by heart, that’s overfitting.',
+        'So test it like real life: learn from the past, guess the next year, then move up a year. That’s walk-forward validation. A group of models often beats one. That’s an ensemble method.',
       ],
       [
-        { term: 'Feature Engineering', definition: 'The process of creating predictive input variables from raw data. In finance: calculating momentum, volatility, fundamental ratios, and cross-sectional rankings that serve as model inputs.', example: '12-month momentum (past 12-month return, skipping the most recent month) is one of the strongest and most persistent financial features. Stocks with high 12-month momentum outperform by 5-7% annually, a signal discovered by Jegadeesh and Titman in 1993 that still works today.' },
-        { term: 'Overfitting', definition: 'When a model learns noise in the training data rather than genuine patterns, producing excellent backtest results but poor live performance. The #1 cause of failed quantitative strategies.', example: 'A model trained to predict S&P 500 returns using the winner of the Super Bowl achieves 80%+ historical accuracy but has zero predictive power, it found a coincidence in the data, not a causal relationship.' },
-        { term: 'Walk-Forward Validation', definition: 'A time-series validation method that trains on past data and tests on future data, sliding forward through time. Prevents look-ahead bias that invalidates standard cross-validation in finance.', example: 'Train: 2015-2018, Test: 2019. Train: 2015-2019, Test: 2020. Train: 2015-2020, Test: 2021. Each test uses only information available at that time, mimicking real trading conditions.' },
-        { term: 'Ensemble Method', definition: 'Combining predictions from multiple models to produce a more accurate and robust final prediction. Reduces the risk of any single model\'s weaknesses dominating the prediction.', example: 'Renaissance combines predictions from thousands of individual signal models, each barely better than random (51-52%), into an ensemble that achieves extraordinary consistency. The diversity of signals is key: errors from individual models cancel out when combined.' }
+        { term: 'Feature Engineering', definition: 'Choosing and shaping the clues a computer gets to use.', example: 'To guess if it’ll rain, use the clouds. Don’t use what you had for lunch.' },
+        { term: 'Overfitting', definition: 'It memorized the past, so it fails on anything new.', example: 'It’s like a suit made to fit one person perfectly. It looks bad on everybody else.' },
+        { term: 'Walk-Forward Validation', definition: 'Testing on the next year, then the next, and never peeking ahead.', example: 'Learn from 2010 to 2019, then guess 2020. Learn up to 2020, then guess 2021.' },
+        { term: 'Ensemble Method', definition: 'Letting a few different models vote.', example: 'One friend’s guess at the jelly beans in a jar could be way off. So average 50 guesses.' }
       ],
       'Walk-forward validation diagram showing training and testing windows sliding through time, with out-of-sample performance tracking',
       undefined,
@@ -4982,11 +4959,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'A researcher backtests 1,000 different trading strategies on 20 years of stock market data. 50 strategies show statistically significant returns (p < 0.05). Is this strong evidence that these 50 strategies will work in the future?',
-      ['Yes, 50 significant strategies is very promising','No, with 1,000 tests at p < 0.05, you expect approximately 50 false positives by pure chance (1,000 x 0.05 = 50). This is the multiple testing problem: testing many hypotheses on the same data guarantees some will appear significant by random noise. The 50 "significant" strategies likely include many that would fail in live trading.','50 out of 1,000 is a 5% success rate, which is excellent','More strategies means better results'],
+      'Somebody tries 1,000 trading ideas on old prices, and shows you the best one. It made 40% a year! What should you ask?',
+      ['“Can I put my money in today?”','“How did it do on years it hadn’t seen?”','“Can you find one that made 50%?”','“Can you try a thousand more, and beat that one?”'],
       1,
-      'Correct! This is the multiple testing problem, one of the most common traps in financial prediction. When you test 1,000 strategies, even pure noise produces 50 "significant" results at p < 0.05. The correction: apply Bonferroni adjustment (divide significance threshold by number of tests: 0.05/1000 = 0.00005) or use false discovery rate control. After correction, perhaps 2-5 of the 50 strategies show genuine significance, and even those need out-of-sample validation.',
-      'With 1,000 tests at the 0.05 significance level, you expect 50 false positives by pure chance. This is data mining at its worst: test enough strategies on historical data and you\'ll always find some that "worked." Corrections like Bonferroni or Benjamini-Hochberg false discovery rate adjustment are essential to distinguish genuine signals from noise. This is why 95% of backtested strategies fail live.'
+      'With 1,000 tries, something will look amazing by luck. Only years it hasn’t seen can tell you.',
+      'With 1,000 tries, something will look amazing by luck. Only years it hasn’t seen can tell you.'
     ),
 
     interactiveGraph(
@@ -5017,23 +4994,22 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Model deployment',
-      'From Prediction to Profit: Making Models Work in Practice',
+      'Real Life Costs Money',
       [
-        'Trading costs can kill a model. A strategy earning 3% a year before costs can return -1% after them. The bid-ask spread, the gap between buy and sell prices, runs 0.01-0.5% per trade.',
-      'Renaissance skips a signal unless profit beats cost. Position size matters too: the Kelly Criterion, a formula for how much to bet, maximizes growth, but most use half-Kelly for safety. Two Sigma monitors models live and retires decaying ones.'
+        'Every trade has transaction costs. They can eat a small win. Good ideas also fade as others copy them. That’s alpha decay.',
+        'So how much do you bet? The Kelly criterion says the better your odds, the bigger the bet. Never all of it.',
       ],
       [
-        { term: 'Transaction Costs', definition: 'The total cost of implementing a trade: bid-ask spread, market impact, brokerage fees, and slippage. Models must generate alpha that exceeds these costs to be profitable.', example: 'A model predicting 0.5% daily stock movement generates 0.5% gross alpha per trade. But bid-ask spread (0.05%) + market impact (0.1%) + slippage (0.05%) = 0.2% cost, leaving only 0.3% net alpha. High-frequency models are even more cost-sensitive.' },
-        { term: 'Kelly Criterion', definition: 'A formula for optimal bet sizing: invest a fraction of capital equal to your edge divided by the odds. Maximizes long-term wealth growth but can be aggressive.', example: 'If a model has a 55% win rate on trades with 1:1 payoff, Kelly suggests betting 10% of capital per trade (0.55 - 0.45 = 0.10). Most practitioners use half-Kelly (5%) to reduce volatility while maintaining most of the growth advantage.' },
-        { term: 'Alpha Decay', definition: 'The gradual reduction in a predictive signal\'s profitability as more capital exploits it. Successful strategies attract competition, reducing the inefficiency they exploit.', example: 'The momentum factor generated 8%+ annual alpha in the 1990s. As more quant funds adopted momentum strategies, the alpha declined to 3-4%. The signal still works but is less profitable due to crowding.' },
+        { term: 'Transaction Costs', definition: 'What you pay every time you buy or sell.', example: 'You sell a $10 shirt online, but shipping costs you $4.' },
+        { term: 'Kelly Criterion', definition: 'A formula for how much to bet, based on how good your odds are.', example: 'You win 60% of the time, and double your bet. Kelly says to bet 20% of your money.' },
+        { term: 'Alpha Decay', definition: 'A good trick makes less money as more people copy it.', example: 'You find a shortcut to school. Then everybody takes it, and now there’s traffic.' },
         { term: 'Model Lifecycle Management', definition: 'The operational process of developing, validating, deploying, monitoring, and retiring predictive models. Essential for sustaining quantitative performance over time.', example: 'Two Sigma has hundreds of models in production. Each is monitored daily for performance degradation. When a model\'s rolling Sharpe ratio drops below 0.3 for 6 months, it\'s flagged for investigation. Retired models are replaced by newly validated models from the development pipeline.' }
       ],
       'Model lifecycle diagram showing development, validation, deployment, monitoring, and retirement stages',
       undefined,
       FA22_DIAGRAM2,
       {
-        hint: 'Press each of the four bars. The first one is what the model promises and the last one is what you actually keep, and the two in the middle are the market taking its cut before the trade has even settled.',
-        recap: 'Every number in this lesson shrinks on the way to real money. Half a percent gross becomes 0.30 percent net on these bars, and 8 percent backtest alpha became 3 percent once the model met years it had never seen. Neither shrinkage is a failure, both are just the honest size. Lesson 9 taught you to hold back a test set; in markets that test set has to be the future, because time and costs are the two things a backtest is always tempted to leave out.',
+        recap: 'Try enough ideas, and one will look brilliant. Test it on new years, take out the costs, and bet small.',
       }
     ),
 
@@ -5070,14 +5046,14 @@ const lessons: PathwayLesson[] = [
       'Predictive modeling for financial markets is both the most lucrative and most treacherous application of analytics. The 66% annual returns of Renaissance\'s Medallion Fund prove extraordinary value creation is possible. But the 95% failure rate of backtested strategies proves that most attempts end in loss. The difference is validation discipline: walk-forward testing, multiple testing correction, economic rationale requirements, gradual deployment, and continuous monitoring. The firms that sustain predictive modeling over decades treat it as an engineering discipline with rigorous quality control, not as a treasure hunt for patterns in historical data.'
     ),
 
-    summaryCards('Predictive Modeling for Market Trends', [
+    summaryCards('The Strategy That Was Just Luck', [
       { takeaway: '95% of backtested strategies fail live due to overfitting', detail: 'Testing many strategies on historical data guarantees finding patterns that appear significant but are random noise. With 1,000 strategies at p < 0.05, you expect 50 false positives. Walk-forward validation, multiple testing correction, and economic rationale requirements are essential filters. The 5% of strategies that survive rigorous validation can generate real alpha.' },
       { takeaway: 'Weak signals combined into ensembles create extraordinary returns', detail: 'Renaissance\'s approach: thousands of individually modest signals (51-52% accuracy each), rigorously validated, combined into an ensemble that consistently generates 66% annual returns. No single signal is profitable enough to trade alone, but the ensemble, where individual model errors partially cancel out, produces robust, consistent performance.' },
       { takeaway: 'Model lifecycle management sustains quantitative performance', detail: 'Predictive models decay as markets adapt. Two Sigma monitors hundreds of live models daily, retiring those that degrade and replacing them with newly validated models. The operational infrastructure, development, validation, deployment, monitoring, retirement, is as important as the models themselves. Sustained quant performance requires continuous reinvestment in the model pipeline.' }
     ]),
 
     whatsNext(
-      'Predictive Modeling for Market Trends',
+      'The Strategy That Was Just Luck',
       'Risk Analytics & Stress Testing Models',
       'You\'ll learn how financial institutions model extreme scenarios, financial crises, pandemics, geopolitical shocks, through stress testing and risk analytics. These models, required by regulators after 2008, determine how much capital banks must hold and whether they can survive the next crisis.',
       25
@@ -5103,13 +5079,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 23, Risk Analytics & Stress Testing Models
   // ═══════════════════════════════════════════════════════════════
-  L(23,'Risk Analytics & Stress Testing Models',45,[
+  L(23,'When Everything Falls at Once',45,[
     hookOpener(
-      'Risk Analytics & Stress Testing Models',
-      'When Lehman Brothers collapsed in September 2008, its internal risk models said the firm was adequately capitalized. The models were catastrophically wrong, they failed to account for correlated losses across mortgage-backed securities, counterparty contagion, and liquidity evaporation. The $639 billion bankruptcy triggered a global financial crisis that destroyed $17 trillion in household wealth. In response, the Federal Reserve now requires every major bank to pass annual stress tests simulating severe economic scenarios, and banks that fail are prohibited from paying dividends or buying back stock. Risk analytics and stress testing have become the most consequential models in finance: they determine whether the financial system can survive the next crisis.',
-      'By the end of this lesson, you\'ll understand how Value at Risk (VaR), Expected Shortfall, and regulatory stress testing models work, and why the difference between a good and bad risk model can be the difference between a bank surviving a crisis and triggering a systemic collapse.',
+      'When Everything Falls at Once',
+      'In August 2007, Goldman Sachs had losses its math said should never happen. Then it happened again, several days in a row.',
+      'Learn why “99% safe” can still wipe you out.',
       'Risk analytics dashboard showing VaR distributions, stress test scenarios, and tail risk visualization',
-      { type: 'flow' as const, title: 'Risk Analytics: From Normal to Crisis', nodes: [{ label: 'VaR 95%', sprite: 'scales', explain: 'The number every trading desk reports at the close. It marks where the worst 5 percent of days begins, and then it goes quiet.' }, { label: 'Tail Risk', sprite: 'crack', explain: 'That worst 5 percent is about 13 trading days a year. Not rare, just unmeasured by the headline number.' }, { label: 'ES (CVaR)', sprite: 'calculator', explain: 'Instead of naming the edge, it averages everything past the edge. Basel III made banks report this one after 2008.' }, { label: 'Portfolio Returns Distribution', sprite: 'bar-chart', explain: 'Most days pile up near zero. The losses that end a bank sit far out on the left, too few of them to appear in a three year sample.' }, { label: 'Lehman: Models Failed', sprite: 'bank-run', explain: 'The models said the firm was adequately capitalized. The $639 billion bankruptcy said otherwise, and $17 trillion of household wealth went with it.' }, { label: 'JPM: Survived 2008', sprite: 'safety-net', explain: 'Dimon made the desk test a 40 percent housing decline that everyone called impossible. When it happened, JPMorgan was buying Bear Stearns instead of failing.' }], footer: 'Fed: Annual CCAR Tests', sentiment: 'positive' as const, sprite: 'magnifier' }
+      { type: 'comparison', title: '“We’re 99% Safe!”', rows: [{ label: '99 days out of 100', value: 'You lose under $1 million', explain: 'That’s all the number promises.' }, { label: 'The other day', value: 'It doesn’t say', explain: 'It could be $2 million. It could be $50 million.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -5122,16 +5098,16 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Risk measurement',
-      'Value at Risk and Its Dangerous Limitations',
+      'What About the Other Day?',
       [
-        'Value at Risk, or VaR, is the worst loss expected at a set confidence. A 1-day 95% VaR of $10 million ignores the worst 5%, or 1%: the real loss could be $11 million or $500 million.',
-      'Expected Shortfall averages the losses in that tail: a $10M VaR might pair with a $25M ES. Basel III switched to it. In crises correlations jump toward 1.0, so everything falls together, costing LTCM $4.6 billion in 1998.'
+        'Value at risk (VaR) says how much you could lose on a bad day. But it stops there. Expected shortfall (CVaR) asks: when it’s worse than that, how bad is it?',
+        'In a crash, everything drops at once. That’s correlation breakdown. So pretend it happened: that’s stress testing.',
       ],
       [
-        { term: 'Value at Risk (VaR)', definition: 'The maximum expected loss over a specific time period at a given confidence level. A 1-day 99% VaR of $5M means there is a 99% probability the portfolio will not lose more than $5M in one day.', example: 'JPMorgan\'s RiskMetrics system, launched in 1994, popularized VaR as the standard risk metric. However, JPMorgan\'s own "London Whale" incident in 2012 showed VaR\'s limitations: the trading desk changed its VaR model to reduce reported risk while actual risk increased.' },
-        { term: 'Expected Shortfall (CVaR)', definition: 'The average loss in the tail beyond the VaR threshold. Unlike VaR, ES captures the severity of extreme losses, not just their probability.', example: 'If a fund\'s 95% VaR is $10M and its 95% ES is $30M, the fund expects to lose an average of $30M on the 5% of days when VaR is breached. The $20M gap between VaR and ES reveals significant tail risk that VaR alone would hide.' },
-        { term: 'Correlation Breakdown', definition: 'The phenomenon where asset correlations spike toward 1.0 during market stress, eliminating the diversification benefits that risk models assume will persist.', example: 'In 2008, stocks, corporate bonds, real estate, and commodities all declined simultaneously, assets that normally had correlations of 0.2-0.4 spiked to 0.8-0.95. Portfolios "diversified" across these assets suffered losses 3-5x worse than VaR predicted.' },
-        { term: 'Stress Testing', definition: 'Evaluating portfolio performance under hypothetical extreme scenarios (severe recession, market crash, liquidity crisis) rather than relying only on historical statistical distributions.', example: 'The Fed\'s annual CCAR stress test simulates a severe recession: GDP falls 8%, unemployment hits 10%, stocks drop 55%, housing declines 30%. Banks must prove they remain solvent and can continue lending under these conditions.' }
+        { term: 'Value at Risk (VaR)', definition: 'On most days, you’ll lose less than this. It says nothing about the worst days.', example: '“99 days out of 100, we’ll lose less than $1 million.”' },
+        { term: 'Expected Shortfall (CVaR)', definition: 'The average loss on the really bad days.', example: 'VaR tells you how often the river floods. This tells you how deep it gets.' },
+        { term: 'Correlation Breakdown', definition: 'In a panic, things that used to move separately all move together.', example: 'People leave a movie one by one. Yell “fire,” and they all run for the same door.' },
+        { term: 'Stress Testing', definition: 'Making up a disaster, and checking if you’d survive it.', example: 'It’s a fire drill for your money.' }
       ],
       'VaR distribution diagram showing the tail beyond the confidence level and expected shortfall region',
       undefined,
@@ -5139,11 +5115,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'A bank\'s 1-day 99% VaR is $50 million. A risk manager says: "This means the worst we can lose in a day is $50 million." Is this statement correct?',
-      ['Yes, that is exactly what VaR means','No, VaR says there is a 99% probability of not losing more than $50 million. In the worst 1% of days, losses can be far greater than $50 million, potentially hundreds of millions. VaR is silent about the severity of tail losses. Expected Shortfall addresses this by measuring the average loss when VaR is breached.','VaR guarantees no loss above the threshold','The 99% level means losses are almost impossible'],
+      'A fund says, “99 days out of 100, we’ll lose less than $1 million.” What could it lose on the other day?',
+      ['Exactly $1 million','It doesn’t say, so maybe way more','Nothing, since that’s a good day','A little less than $1 million'],
       1,
-      'Correct! This is the most common and most dangerous VaR misinterpretation. VaR tells you the threshold, not the maximum. A 99% VaR of $50M means you will exceed $50M in losses about 2-3 trading days per year (1% of ~250 trading days). On those days, the loss could be $60M, $200M, or $1 billion, VaR provides no information about how bad the tail gets. This is exactly why Basel III shifted to Expected Shortfall: it forces banks to measure and report the average tail loss, not just the threshold.',
-      'VaR\'s blindness to tail severity is its critical flaw. Saying "our worst loss is $50M" when VaR is $50M is like saying "the worst hurricane is Category 1" because 99% of storms are below Category 1. The 1% that exceeds the threshold includes everything from Category 2 to Category 5, and that difference matters enormously for survival.'
+      'It only tells you about the 99 days. The bad day could cost $2 million, or $50 million.',
+      'It only tells you about the 99 days. The bad day could cost $2 million, or $50 million.'
     ),
 
     interactiveGraph(
@@ -5174,23 +5150,22 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Advanced risk modeling',
-      'Beyond VaR: Modern Risk Analytics Frameworks',
+      'The Math That Fooled the Banks',
       [
-        'Copulas model how assets move together. The Gaussian copula priced CDOs, bundles of mortgage debt, but missed that mortgages default at once, so AAA tranches lost $500+ billion. In 2008, safe-looking assets also became impossible to sell.',
-      'Liquidity-adjusted VaR adds the cost of selling fast: a $10M position needing 3 days to sell is riskier than $10M suggests. The OCC\'s SR 11-7 rules demand independent model checks, as JPMorgan\'s London Whale showed. Banks track 2,000+ models.'
+        'Before 2008, banks used a formula called the Gaussian copula. It said home loans would almost never go bad together. They did. That’s tail dependence.',
+        'A wrong model is a danger too, called model risk (SR 11-7).',
       ],
       [
-        { term: 'Gaussian Copula', definition: 'A mathematical model for describing the dependence structure between random variables using a multivariate normal distribution. Infamously used to price CDOs with underestimated tail dependence.', example: 'David Li\'s 2000 paper introducing the Gaussian copula for credit derivatives was called "the formula that killed Wall Street." It allowed easy pricing of CDO tranches but dramatically underestimated the probability of widespread simultaneous defaults, exactly what happened in 2008.' },
+        { term: 'Gaussian Copula', definition: 'A formula that guesses how likely things are to go wrong together.', example: 'It’s like saying, “If one house floods, the one next door is probably fine.”' },
         { term: 'Liquidity-Adjusted VaR (LVaR)', definition: 'A risk measure that incorporates the cost and time required to liquidate positions under market stress, producing more realistic loss estimates than standard VaR for illiquid portfolios.', example: 'A hedge fund\'s standard VaR is $20M, but its LVaR is $45M because the portfolio holds illiquid corporate bonds that would require 5 days to sell under stress, with price impact of 3-5% per day of liquidation.' },
-        { term: 'Model Risk (SR 11-7)', definition: 'The risk of adverse consequences from decisions based on incorrect or misused model outputs. The OCC\'s SR 11-7 guidance establishes standards for model validation, monitoring, and governance at banks.', example: 'JPMorgan\'s London Whale: a VaR model change cut reported risk by 50% while actual risk was increasing. Independent model validation, required by SR 11-7, would have flagged the change and prevented $6.2B in losses.' },
-        { term: 'Tail Dependence', definition: 'The tendency for extreme events to occur simultaneously across assets. High tail dependence means that when one asset crashes, others are likely to crash too, critical for crisis risk estimation.', example: 'U.S. and European bank stocks have moderate normal-period correlation (0.5) but very high tail dependence (0.85+). In a crisis, they crash together far more than their average correlation suggests, a property the Gaussian copula fails to capture.' }
+        { term: 'Model Risk (SR 11-7)', definition: 'The danger that your math is wrong, and you trust it anyway.', example: 'Your map says there’s a bridge. There isn’t.' },
+        { term: 'Tail Dependence', definition: 'Things that seem separate most days, but crash together on the worst ones.', example: 'Every shop on the street has its own good days. But when the power goes out, they all close.' }
       ],
       'Model risk governance diagram showing independent validation, ongoing monitoring, and model inventory management',
       undefined,
       FA23_DIAGRAM2,
       {
-        hint: 'Press each of the three frameworks. Every one of them patches a different hole VaR leaves open: who crashes alongside you, what it costs to get out, and who checks your math.',
-        recap: 'One number was doing far too much work. VaR handed banks a threshold and they read it as a ceiling, so the $10M line got reported and the $25M average sitting behind it did not. Lesson 3 built the probability distribution. This lesson is about the worst 5 percent of that distribution, the part VaR refuses to describe, which is exactly where Lehman lived.',
+        recap: 'Don’t just ask what a normal bad day looks like. Ask about the worst day, and get ready for it.',
       }
     ),
 
@@ -5248,14 +5223,14 @@ const lessons: PathwayLesson[] = [
       'Risk analytics and stress testing are the financial system\'s immune system, they identify vulnerabilities before they become fatal. The 2008 crisis demonstrated what happens when risk models fail: $17 trillion in destroyed wealth, millions of lost jobs, and a decade of economic damage. The post-crisis stress testing regime, imperfect but effective, has made the financial system significantly more resilient. Banks hold $800+ billion more capital, liquidity coverage ratios ensure survival during funding crises, and annual stress tests force institutions to confront severe scenarios they would rather ignore. The lesson is clear: the cost of robust risk analytics is measured in millions; the cost of inadequate risk analytics is measured in trillions.'
     ),
 
-    summaryCards('Risk Analytics & Stress Testing Models', [
+    summaryCards('When Everything Falls at Once', [
       { takeaway: 'VaR measures risk thresholds but is blind to tail severity', detail: 'Value at Risk tells you the loss level you won\'t exceed with a given probability, but says nothing about how bad losses can be when VaR is breached. Expected Shortfall (CVaR) addresses this by measuring the average tail loss. The Basel III shift from VaR to ES reflects the lesson that knowing the 99th percentile threshold is useless if the 99.5th percentile loss is 10x larger.' },
       { takeaway: 'Correlation breakdown during crises is the most dangerous model failure', detail: 'In normal markets, diversification works because assets are imperfectly correlated. During crises, correlations spike toward 1.0 and diversification fails precisely when it is needed most. LTCM, Lehman, and AIG all suffered catastrophic losses because their models assumed normal-period correlations would persist under stress.' },
       { takeaway: 'Regulatory stress testing has made the financial system significantly more resilient', detail: 'Since the Fed\'s CCAR stress tests began in 2009, U.S. banks hold $800+ billion more capital, no major bank has failed, and the system weathered COVID-19 without systemic stress. The cost of compliance is real but orders of magnitude less than the cost of another 2008-style crisis.' }
     ]),
 
     whatsNext(
-      'Risk Analytics & Stress Testing Models',
+      'When Everything Falls at Once',
       'Big Data & Cloud Computing in Finance',
       'You\'ll explore how the explosion of data volume, velocity, and variety, combined with cloud computing infrastructure, is transforming every aspect of financial analytics. From processing petabytes of market data in real-time to leveraging satellite imagery and social media feeds, big data and cloud technologies are creating new analytical capabilities that were impossible just a decade ago.',
       25
@@ -5281,13 +5256,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 24, Big Data & Cloud Computing in Finance
   // ═══════════════════════════════════════════════════════════════
-  L(24,'Big Data & Cloud Computing in Finance',45,[
+  L(24,'Too Big for One Computer',45,[
     hookOpener(
-      'Big Data & Cloud Computing in Finance',
-      'Every single day, the global financial system generates 2.5 quintillion bytes of data, from 7 billion market data points per second on U.S. exchanges alone, to satellite images of every parking lot on Earth, to the 500 million tweets that might contain market-moving sentiment. Traditional on-premise infrastructure cannot process this deluge. That is why the world\'s largest financial institutions are migrating to the cloud: Goldman Sachs partnered with AWS, the NASDAQ runs on AWS, and the CME Group processes 150 billion messages per day on cloud-hybrid infrastructure. Cloud computing combined with big data technologies has created analytical capabilities that were pure science fiction a decade ago, processing petabytes in minutes, training machine learning models on thousands of GPUs simultaneously, and analyzing satellite imagery to predict crop yields before official USDA reports.',
-      'By the end of this lesson, you\'ll understand how big data technologies (Hadoop, Spark, Kafka) and cloud computing platforms (AWS, Azure, GCP) are transforming financial analytics, enabling capabilities from real-time fraud detection across billions of transactions to alternative data analysis that provides investment edges measured in hours rather than quarters.',
+      'Too Big for One Computer',
+      'On a busy day, the US stock market sends out billions of messages. Your laptop would choke. So how does anybody keep up?',
+      'Learn how a hundred computers can work on one giant job.',
       'Cloud computing architecture for finance showing data ingestion, processing, storage, and analytics layers',
-      { type: 'flow' as const, title: 'Big Data + Cloud in Finance', nodes: [{ label: 'Data Sources', sprite: 'globe', explain: 'Four boxes feed this pipeline and only one of them is a market feed. Three quarters of what it eats never came from an exchange at all, which is the shift lesson 12 opened with.' }, { label: 'Market feeds', explain: 'This is the only source here that arrives already clean and already numbered. Everything else in the column shows up as photos, text or raw sensor pings that somebody has to turn into a number first.' }, { label: 'Satellite imgs', explain: 'One photo of a Walmart parking lot is worth nothing. The signal is the same lot shot every week, so what gets traded is the change in the car count, never the picture.' }, { label: 'Social media', explain: 'About 500 million posts a day come through this box and nearly all of it is noise. Lesson 21 is the filter that has to run before any of it becomes a number a model can read.' }, { label: 'IoT sensors', explain: 'Ship transponders, factory meters, oil tank level gauges. None of these were built to inform traders, which is exactly why the readings are cheap and the interpreting is where the work sits.' }, { label: 'Ingest', sprite: 'funnel', explain: 'Nothing in this column analyses anything. It is plumbing whose only job is to move what arrives into somewhere the next column can reach, and it is the stage that quietly breaks first when volume jumps.' }, { label: 'Kafka streams', explain: 'Kafka does not just carry messages, it keeps them. A consumer that falls over for an hour can rewind the log and replay exactly what it missed, so a crashed model costs you time rather than data.' }, { label: 'API gateways', explain: 'This is the pull door rather than the push door. You ask a vendor for data on your schedule, which means their rate limit and their outages get baked into your pipeline alongside their data.' }, { label: 'Event hubs', explain: 'A hub means risk, trading and compliance all read the same copy of the same stream. Before this existed each desk pulled its own file and quietly ended up defending different numbers in the same meeting.' }, { label: 'Batch loads', explain: 'The unglamorous box, and still most of the volume. Overnight files do not need to land in milliseconds, so paying streaming prices here means spending real money to be early on data nobody opens until 9am.' }, { label: 'Process', sprite: 'calculator', explain: 'This is the column the cloud invoice is actually made of. Moving data costs cents and holding it costs cents, but running it through a model costs dollars an hour, so almost the whole bill is decided inside this box.' }, { label: 'Spark clusters', explain: 'Nothing in this box is a faster computer. Spark splits one job across hundreds of ordinary machines and keeps the half finished results in memory instead of writing them back to disk between steps, so you buy speed with machine count.' }, { label: 'GPU compute', explain: 'Renting 100 GPUs for 10 hours costs about 10,000 dollars on AWS. Buying those same 100 costs over a million, which is a year of budget committed before you know whether the model was any good.' }, { label: 'ML training', explain: 'The models from lesson 9 are trained in this box, and training is bursty by nature: thousands of cores for a few hours, then nothing for weeks. That shape is the strongest single argument for renting.' }, { label: 'Real-time ETL', explain: 'Cleaning is not a one time job once data keeps arriving, so the transform has to run forever. A broken one does not crash, it quietly poisons every number downstream while nothing anywhere reports an error.' }, { label: 'Analytics', sprite: 'bar-chart', explain: 'Notice there is no new data in this column. It is the same bytes from column one, three stages of work later, which is the whole point: the value is manufactured in the pipeline, not bought from the vendor.' }, { label: 'Dashboards', explain: 'The cheapest output on the row and the one most people actually look at. It is also the only one that hands a number to a human rather than to another machine, which is why the lesson 8 rules about honest charts bite hardest here.' }, { label: 'Predictions', explain: 'A prediction is only worth the head start it buys. Chipotle foot traffic fell 30 percent a full two weeks before the company reported the sales hit, and those two weeks were the entire product.' }, { label: 'Risk models', explain: 'This is the output a regulator asks for by name rather than one a firm chooses to build. A lesson 23 stress test has to be reproducible on demand, so this box exists even at firms that never trade a signal in their lives.' }, { label: 'Alpha signals', explain: 'This is the thinnest box in the diagram. Most of what leaves the pipeline is a number somebody has to read and interpret, and only a sliver is a number a machine can act on with no human in the loop at all.' }, { label: 'Cloud Infrastructure (AWS / Azure / GCP)', explain: 'This bar runs under all four columns on purpose. You do not buy the pipeline stage by stage, you rent the whole floor, and the three providers put over 80 billion dollars a year into building that floor.' }, { label: '2.5 quintillion', sprite: 'vault', explain: 'A quintillion is a 1 with 18 zeros, so this is 2.5 billion billions of bytes every day, roughly 2,500 petabytes. The diagram above it exists because no single machine can be built to hold one day of that.' }, { label: 'bytes/day generated', explain: 'Generated, not collected. It counts what the world throws off, while a fund only ever sees the sliver some vendor decided was worth packaging and selling.' }, { label: '7 billion', sprite: 'stopwatch', explain: 'Seven billion a second puts the messages well under a nanosecond apart. No database accepts writes at that rate, which is the plain reason the streaming tools in lesson 20 had to be invented.' }, { label: 'market msgs/sec', explain: 'Per second, and that is U.S. exchanges alone. CME by itself pushes 150 billion messages a day, and every one has to be kept in case a regulator later asks about a single trade.' }, { label: '$50B+/yr', sprite: 'bill', explain: 'Fifty billion a year is finance renting computers from three companies. It is the size of the industry conceding that owning the hardware lost, and it is spent by firms that used to build their own data centres.' }, { label: 'finance cloud spend', explain: 'Spend, not savings, and both are true at once: Capital One\'s bill moved to AWS rather than disappearing, and compute still came out about 40 percent cheaper than the buildings it replaced.' }], footer: 'Processing capabilities that were impossible a decade ago', sentiment: 'positive' as const, sprite: 'network' }
+      { type: 'comparison', title: 'Count a Million Jelly Beans', rows: [{ label: 'Just you', value: '11 days, with no sleep', explain: 'That’s if you count one every second.' }, { label: 'You and 99 friends', value: 'Under 3 hours', explain: 'Split up the pile, then add up your answers.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -5300,16 +5275,16 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Big data technologies',
-      'The Data Stack Powering Modern Finance',
+      'Split It Up',
       [
-        'Apache Kafka, software that streams live data, moves billions of messages daily at Goldman Sachs; LinkedIn built it for 7 trillion. Apache Spark, which crunches data in memory, is 100x faster than Hadoop MapReduce.',
-      'JPMorgan runs Spark simulations overnight; credit models train on 500 million loan records. Citadel stores raw, unsorted files in cloud data lakes: 1 petabyte in S3 costs about $23,000 monthly versus $500,000+, a 95% saving.'
+        'One computer can’t hold it all. So Apache Spark splits the job across lots of them, then adds up the answers.',
+        'All the raw data sits in one giant pool, a data lake. Apache Kafka brings in new data live. Using both old and live data together is lambda architecture.',
       ],
       [
-        { term: 'Apache Kafka', definition: 'A distributed event streaming platform for high-throughput, fault-tolerant, real-time data pipelines. The backbone of modern financial data infrastructure, processing billions of events per day at major banks.', example: 'Goldman Sachs uses Kafka as its central data backbone, streaming market data, trade executions, and risk calculations across the firm. Kafka\'s guarantee of message ordering ensures trades are processed in sequence, a critical requirement for financial accuracy.' },
-        { term: 'Apache Spark', definition: 'A distributed computing engine for large-scale data processing, 100x faster than Hadoop MapReduce for in-memory workloads. Supports batch processing, streaming, SQL queries, and machine learning.', example: 'JPMorgan runs overnight Monte Carlo simulations across millions of derivative contracts using Spark clusters with thousands of cores. A computation that took 12 hours on legacy systems completes in 20 minutes on Spark.' },
-        { term: 'Data Lake', definition: 'A centralized repository that stores raw data in its native format without requiring upfront schema design. Enables analytics on structured, semi-structured, and unstructured data at massive scale.', example: 'Citadel\'s data lake stores petabytes of alternative data, satellite images, credit card transactions, social media posts, in raw format on S3. Data scientists query the lake directly with Spark and Python, discovering investment signals from data that would be impossible to store in a traditional database.' },
-        { term: 'Lambda Architecture', definition: 'A data processing architecture combining batch processing (Spark) for comprehensive historical analytics and stream processing (Kafka + Flink) for real-time analytics, providing both speed and completeness.', example: 'A fraud detection system uses Kafka streaming to flag suspicious transactions in real-time (milliseconds) while Spark batch processing runs comprehensive pattern analysis overnight to improve the real-time model\'s accuracy.' }
+        { term: 'Apache Kafka', definition: 'A free program that carries huge numbers of messages, in order.', example: 'It’s like a mail truck that never stops driving.' },
+        { term: 'Apache Spark', definition: 'A free program that splits one huge job across many computers.', example: 'One person would take a week to clean a stadium. A hundred people take under an hour.' },
+        { term: 'Data Lake', definition: 'One giant place to keep all your raw data, even the messy stuff.', example: 'It’s the closet where you throw everything, and sort it when you need it.' },
+        { term: 'Lambda Architecture', definition: 'One path handles live data fast. Another one handles old data carefully.', example: 'You see the score live. The full stats come out after the game.' }
       ],
       'Big data technology stack showing Kafka ingestion, Spark processing, and data lake storage layers',
       undefined,
@@ -5317,11 +5292,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'A hedge fund stores 5 petabytes of alternative data (satellite imagery, social media feeds, credit card transaction data) for investment analysis. Why is a data lake architecture on cloud storage preferred over a traditional relational database?',
-      ['Relational databases are always faster','A data lake stores data in raw format without requiring upfront schema definition, which is critical for alternative data that comes in varied and unpredictable formats (images, JSON, text, CSV). Cloud object storage (S3) costs $23K/month per petabyte vs. $500K+ for enterprise storage. The "schema-on-read" approach lets data scientists explore and transform data as needed rather than forcing all data into rigid tables upfront.','There is no advantage to data lakes','Traditional databases handle unstructured data better'],
+      'You need to search 10 years of stock trades. On your laptop, it would take 3 weeks. What should you do?',
+      ['Leave it on, and wait 3 weeks','Split it across 100 rented computers','Only look at the first year','Buy a nicer laptop, and start the job over again'],
       1,
-      'Correct! Alternative data is inherently heterogeneous: satellite images are binary files, social media is semi-structured JSON, credit card data is tabular CSV. A relational database requires predefined schemas for each data type, making it impractical for the constantly evolving landscape of alternative data sources. A data lake accepts data as-is and lets analysts apply structure at query time. The 95% cost reduction of cloud storage makes it economically feasible to store years of granular data that would be prohibitively expensive in traditional systems.',
-      'Data lakes on cloud storage solve the "store everything, decide later" problem that is fundamental to alternative data analysis. When you don\'t know which data will prove valuable, you need an architecture that makes it cheap to store everything and fast to analyze anything. Traditional databases require you to decide the structure before loading data, the opposite of what alternative data exploration requires.'
+      'With 100 computers, it takes about 5 hours. Then you give them back, and stop paying.',
+      'With 100 computers, it takes about 5 hours. Then you give them back, and stop paying.'
     ),
 
     interactiveGraph(
@@ -5352,23 +5327,22 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Alternative data & big data analytics',
-      'Turning Non-Traditional Data into Investment Alpha',
+      'Strange New Clues',
       [
-        'Alternative data means information outside financial reports: satellite photos of Walmart parking lots, card spending from Second Measure and Earnest Research, plus Twitter, Reddit and StockTwits chatter. Point72, Citadel and Two Sigma spend heavily on this $7+ billion market.',
-      'Renting 100 GPUs for 10 hours costs $10,000 on AWS; buying costs $1 million+. Parking lot data returned 2-3% extra in 2015, 0.5-1% by 2023, so Point72\'s 100+ scientists screen 200+ datasets yearly, adopting 10-15.'
+        'All that power lets you use strange clues. Geolocation (foot traffic) data shows how busy a store is. Computer vision for finance counts things in photos. They’re both alternative data.',
+        'But clues wear out as others buy them. That’s alternative data alpha decay.',
       ],
       [
-        { term: 'Alternative Data', definition: 'Non-traditional data sources used for investment analysis, including satellite imagery, geolocation data, credit card transactions, web scraping, social media, and IoT sensor data. A $7+ billion industry.', example: 'A hedge fund uses satellite imagery to count cars in Walmart parking lots weekly. When counts decline before earnings, the fund shorts Walmart stock, gaining information advantage weeks before the quarterly earnings report reveals declining foot traffic.' },
-        { term: 'Geolocation (Foot Traffic) Data', definition: 'Anonymized mobile phone GPS data showing consumer visits to specific stores, restaurants, and locations. Provides real-time revenue proxies for brick-and-mortar retailers.', example: 'Foursquare\'s foot traffic data showed Chipotle restaurant visits declining 30% during the 2015 E. coli outbreak, two weeks before Chipotle reported the sales impact. Funds using this data were positioned for the stock decline while traditional analysts waited for the earnings report.' },
-        { term: 'Alternative Data Alpha Decay', definition: 'The predictable decline in investment returns from alternative data as more market participants adopt the same data sources and analytical approaches, reducing the information advantage.', example: 'Satellite parking lot analysis provided 2-3% alpha in 2015 but less than 1% by 2023 as dozens of funds adopted it. The signal didn\'t disappear, it got priced in faster as more participants acted on it.' },
-        { term: 'Computer Vision for Finance', definition: 'Applying deep learning image recognition to extract financial signals from visual data like satellite imagery, security camera feeds, and aerial photographs.', example: 'Orbital Insight uses computer vision to analyze satellite imagery of oil storage tanks worldwide, estimating global crude oil inventory changes before official EIA reports, providing a 2-3 day information advantage to energy trading firms.' }
+        { term: 'Alternative Data', definition: 'Clues about a company that don’t come from its own reports.', example: 'How long is the line outside? That’s a clue.' },
+        { term: 'Geolocation (Foot Traffic) Data', definition: 'Phone locations that show how many people went somewhere, without names.', example: 'Phones show that 20% more people went to the mall this week.' },
+        { term: 'Alternative Data Alpha Decay', definition: 'A clue is worth less as more people get it.', example: 'You know about a secret sale. Then somebody posts it.' },
+        { term: 'Computer Vision for Finance', definition: 'Teaching a computer to understand pictures that say something about a business.', example: 'It counts the trucks outside a warehouse, every single day.' }
       ],
       'Alternative data pipeline showing satellite imagery, computer vision processing, signal extraction, and trading integration',
       undefined,
       FA24_DIAGRAM2,
       {
-        hint: 'Press each of the four stages. The satellite photos behind them never change, only the number beside them does.',
-        recap: 'Lesson 12 introduced alternative data as a live edge. This is the rest of that story: the same parking lot images paid 2 to 3 percent in 2015 and under 1 percent by 2023, because you are paid for being early, not for owning the data. So the durable edge is the treadmill, 200 datasets screened a year to keep 10 to 15, and cheap cloud storage and compute are what make running that treadmill affordable at all.',
+        recap: 'Got a job that’s too big? Split it up, do the pieces at the same time, and add up the answers.',
       }
     ),
 
@@ -5405,14 +5379,14 @@ const lessons: PathwayLesson[] = [
       'Big data and cloud computing have fundamentally changed the competitive landscape of finance. The ability to process petabytes of alternative data, satellite imagery, credit card transactions, social media, geolocation, creates investment insights that were impossible a decade ago. But the technology alone is not the edge: the edge is the disciplined process of evaluating data quality, validating signals through walk-forward testing, monitoring alpha decay, and continuously replacing decaying signals with newly validated ones. Firms like Point72, Citadel, and Two Sigma spend hundreds of millions on this infrastructure not because any single dataset is a magic bullet, but because the cumulative advantage of processing thousands of signals across millions of data points compounds into a durable informational edge. Cloud computing makes this economically feasible; big data technologies make it technically possible; but disciplined analytics makes it profitable.'
     ),
 
-    summaryCards('Big Data & Cloud Computing in Finance', [
+    summaryCards('Too Big for One Computer', [
       { takeaway: 'Cloud computing transforms financial IT from CapEx to OpEx, reducing costs 30-60%', detail: 'On-premise infrastructure requires massive upfront investment provisioned for peak loads at 15-25% average utilization. Cloud elasticity charges only for resources consumed: 50,000 servers for 4 hours of risk calculations costs a fraction of permanent ownership. Capital One\'s full AWS migration cut compute costs 40% and deployment time from 6 months to 2 weeks.' },
       { takeaway: 'Alternative data provides investment alpha that decays as adoption increases', detail: 'Satellite imagery, credit card transactions, and geolocation data reveal economic reality before official reports. But the alternative data alpha lifecycle is predictable: novel datasets provide 2-3% alpha initially, declining to 0.5-1% as dozens of funds adopt them. Sustainable alpha requires continuous discovery and integration of new data sources.' },
       { takeaway: 'The competitive advantage is the data evaluation process, not any single dataset', detail: 'Point72 evaluates 200+ alternative datasets per year but integrates only 10-15. The disciplined evaluation pipeline, data quality assessment, signal validation, alpha decay estimation, cost-benefit analysis, is the sustainable competitive advantage. Any single dataset can be copied; the infrastructure and talent to continuously discover and validate new signals cannot.' }
     ]),
 
     whatsNext(
-      'Big Data & Cloud Computing in Finance',
+      'Too Big for One Computer',
       'Financial Analytics Advanced Capstone',
       'You\'ll synthesize everything you\'ve learned across the Financial Analytics course, from descriptive statistics and regression analysis to machine learning, NLP, risk analytics, and big data, in a comprehensive capstone project. You\'ll design, validate, and deploy a complete analytics solution for a real-world financial challenge, demonstrating mastery across the full financial analytics stack.',
       25
@@ -5438,13 +5412,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 25, Financial Analytics Advanced Capstone
   // ═══════════════════════════════════════════════════════════════
-  L(25,'Financial Analytics Advanced Capstone',50,[
+  L(25,'Your Friend Has a Hot Tip',50,[
     hookOpener(
-      'Financial Analytics Advanced Capstone',
-      'You have journeyed from the fundamentals of descriptive statistics and probability through regression analysis, Monte Carlo simulation, and machine learning, to the cutting edge of NLP, predictive modeling, risk analytics, and big data. Along the way, you\'ve seen how Renaissance Technologies generates 66% annual returns through ensemble prediction, how JPMorgan\'s COIN system replaced 360,000 hours of lawyer review with NLP, how the Fed\'s stress testing regime prevented another 2008-style crisis, and how Capital One transformed its technology infrastructure through cloud migration. Now it is time to synthesize these capabilities. In this capstone, you will design and deploy a complete financial analytics solution that integrates multiple techniques, the same kind of integrated system that powers the world\'s most sophisticated financial institutions.',
-      'By the end of this capstone, you\'ll demonstrate mastery across the full financial analytics stack by designing an end-to-end analytics system that combines data engineering, statistical modeling, machine learning, NLP, risk management, and big data infrastructure to solve a complex real-world financial challenge.',
+      'Your Friend Has a Hot Tip',
+      'You can read charts, test ideas and catch bad math. Now a friend says, “This stock can’t lose.” What do you do?',
+      'Use everything you’ve learned to check one big claim.',
       'Capstone integration diagram showing all financial analytics disciplines converging into a unified system',
-      { type: 'flow' as const, title: 'Financial Analytics Capstone: Full Stack Integration', nodes: [{ label: 'Integrated' }, { label: 'Analytics' }, { label: 'Statistics' }, { label: 'Regression, TS' }, { label: 'ML/AI' }, { label: 'Predict, Classify' }, { label: 'Risk' }, { label: 'VaR, Stress' }, { label: 'NLP' }, { label: 'Sentiment, Text' }, { label: 'Big Data' }, { label: 'Cloud, Spark' }, { label: 'Capstone' }], footer: '50 XP', sentiment: 'positive' as const, sprite: 'network' }
+      { type: 'flow', title: 'Four Questions to Ask', nodes: [{ label: 'Is the chart honest?', value: 'Where does it start?', sprite: 'bar-chart', explain: 'Some charts make 2% look huge.' }, { label: 'Was it skill or luck?', value: 'What did the market do?', sprite: 'dice', explain: 'Everybody looks smart in a good year.' }, { label: 'Was it tested right?', value: 'On years it hadn’t seen?', sprite: 'check-badge', explain: 'If not, it might’ve just memorized the past.' }, { label: 'How bad could it get?', value: 'What’s the worst day?', sprite: 'shield', explain: 'If they can’t tell you, be careful.' }] }
     ),
 
     stakesCard(
@@ -5457,16 +5431,16 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'System design',
-      'Architecting an End-to-End Financial Analytics Platform',
+      'Get a Second Opinion',
       [
-        'Five layers: ingestion (Kafka, APIs), storage (a data lake on S3/Azure Blob plus a warehouse on Snowflake/Redshift), processing (Spark for batch, Flink/Kafka Streams for live), analytics (statistics, machine learning, and NLP, which reads text), and presentation (dashboards, alerts, APIs).',
-      'Weak signals stack: a stock below its 50-day moving average (its average price over 50 days), hedging on the earnings call, covenants near breach. Goldman\'s SecDB does this. Version models in Git and MLflow, like Renaissance, Two Sigma, Goldman Sachs.'
+        'Don’t trust one tool. Check if a few of them agree. That’s cross-model integration.',
+        'And tools get old. When the world changes, your data stops matching it. That’s data drift. Keeping your models checked and fixed is MLOps (machine learning operations). How it all connects is analytics platform architecture.',
       ],
       [
-        { term: 'Analytics Platform Architecture', definition: 'A five-layer system design: ingestion (Kafka), storage (data lake + warehouse), processing (Spark + streaming), analytics (ML/NLP/statistical models), and presentation (dashboards + APIs). The standard architecture for modern financial analytics.', example: 'Goldman Sachs\'s SecDB platform integrates all five layers across every trading desk, providing firm-wide pricing, risk, and P&L analytics on a unified platform that covers $1 trillion+ in assets.' },
-        { term: 'Cross-Model Integration', definition: 'Combining outputs from multiple analytical models (statistical, ML, NLP, risk) to produce insights stronger than any individual model. The key differentiator of sophisticated analytics platforms.', example: 'A bearish time series signal + negative NLP sentiment + deteriorating credit metrics + declining foot traffic data = high-conviction short signal. No single model provides this conviction; the integrated view reveals a pattern invisible to siloed analysis.' },
-        { term: 'MLOps (Machine Learning Operations)', definition: 'The operational practices for deploying, monitoring, retraining, and governing ML models in production. Includes version control, automated pipelines, A/B testing, drift monitoring, and audit trails.', example: 'Two Sigma\'s production ML infrastructure automatically monitors hundreds of models for performance degradation, triggers retraining when data drift is detected, and A/B tests new model versions against incumbents before production deployment.' },
-        { term: 'Data Drift', definition: 'The phenomenon where the statistical properties of the data a model receives in production differ from the data it was trained on, causing model accuracy to degrade over time.', example: 'A credit scoring model trained on 2015-2019 data experienced severe data drift during COVID-19: unemployment spiked, forbearance programs distorted payment patterns, and government stimulus altered spending behavior. Models not retrained on 2020+ data produced increasingly inaccurate credit scores.' }
+        { term: 'Analytics Platform Architecture', definition: 'The plan for how your data, models and charts all fit together.', example: 'It’s like the plan for a kitchen. The fridge, stove and sink all need to be close.' },
+        { term: 'Cross-Model Integration', definition: 'Using a few different tools, and seeing if they agree.', example: 'One doctor says you need surgery. You ask a second one.' },
+        { term: 'MLOps (Machine Learning Operations)', definition: 'Watching your models after they’re built, and fixing them when they slip.', example: 'You don’t just buy a car. You change the oil, too.' },
+        { term: 'Data Drift', definition: 'The world changes, so what your computer learned stops being true.', example: 'You learned your way around your old school. Then you moved.' }
       ],
       'End-to-end analytics platform architecture showing data flow from ingestion through processing, analytics, and presentation layers',
       undefined,
@@ -5474,11 +5448,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'A financial analytics team builds excellent individual models: a credit scoring model (85% accuracy), an NLP sentiment model (78% accuracy), and a market risk model (VaR with 95% confidence). The CTO asks: "Why should we spend millions integrating these into a single platform instead of running them separately?" What is the strongest argument for integration?',
-      ['Integration makes each individual model more accurate','Integration reveals cross-model patterns invisible to siloed analysis. When credit scores deteriorate, NLP sentiment turns negative, and market risk increases simultaneously for the same company, the integrated view provides high-conviction insight that any single model misses. Siloed systems would show three separate moderate concerns; the integrated platform reveals a company in systemic distress, exactly the pattern that preceded Lehman Brothers\' collapse.','Integration is only needed for regulatory compliance','Separate models are always better than integrated systems'],
+      'Your model judged loans well for 5 years. Then lots of people changed how they work, and it got worse every month. What happened?',
+      ['The computer is just getting old and tired','The world changed, and it didn’t','It was bad the whole time','Somebody broke it on purpose'],
       1,
-      'Correct! The value of integration is not improving individual model accuracy, it\'s revealing emergent patterns that exist only in the connections between models. A credit score decline alone might be noise. Negative NLP sentiment alone might be temporary. Rising market risk alone might be sector-wide. But all three occurring simultaneously for the same entity is a powerful signal that is invisible to siloed systems. Goldman\'s SecDB captured this integration value; Lehman\'s siloed systems missed it.',
-      'The whole is greater than the sum of its parts in analytics integration. Each individual signal has a moderate signal-to-noise ratio, but correlated signals across models dramatically increase conviction. The probability that credit, sentiment, AND market risk all deteriorate simultaneously by coincidence is far lower than the probability that any single indicator moves by coincidence. This is the statistical foundation for why integrated analytics platforms are worth the significant investment required to build them.'
+      'It learned how things used to be. Teach it again with new data.',
+      'It learned how things used to be. Teach it again with new data.'
     ),
 
     interactiveGraph(
@@ -5509,23 +5483,22 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Capstone synthesis',
-      'Bringing It All Together: Lessons from 25 Lessons',
+      'You’re Still in Charge',
       [
-        'Lessons 1-10 built the basics: statistics, probability, regression, financial modeling, DCF valuation, Monte Carlo simulation, visualization and machine learning. Lessons 11-22 added specialist tools, including NLP, which pulls signal from the 80% of financial data that is unstructured text.',
-      'Lessons 23-25 covered risk analytics, stress testing, big data, cloud computing and this capstone. The lesson: results come from integrating techniques, validating them, monitoring them on infrastructure that scales. Renaissance, Goldman Sachs, Two Sigma and Bridgewater do exactly that.'
+        'Computers are fast, and people ask good questions. You need both. That’s a human-machine partnership.',
+        'Being honest about what you don’t know is analytical rigor. If you can go from data to a decision, you’re a full-stack financial analyst.',
       ],
       [
-        { term: 'Full-Stack Financial Analyst', definition: 'A professional who understands the complete analytics pipeline: data engineering (collection, storage, processing), statistical modeling (regression, time series), machine learning (prediction, classification), NLP (text analysis), risk management (VaR, stress testing), and infrastructure (cloud, big data).', example: 'A full-stack analyst at Two Sigma can design a Kafka data pipeline, build a predictive model in Python, validate it with walk-forward testing, deploy it on cloud infrastructure, monitor its performance, and explain the results to portfolio managers, covering every stage from raw data to investment decision.' },
+        { term: 'Full-Stack Financial Analyst', definition: 'Someone who can get the data, do the math and explain it.', example: 'It’s like a chef who shops, cooks and brings you the plate.' },
         { term: 'Continuous Analytics Improvement', definition: 'The practice of continuously developing, validating, deploying, monitoring, and retiring analytical models to maintain performance as markets evolve. The operational backbone of sustained quantitative success.', example: 'Renaissance Technologies employs 200+ PhDs in continuous model development. As existing signals decay due to market adaptation, new signals are developed, validated, and deployed. The firm\'s 30+ year track record of exceptional returns is sustained not by any permanent model but by this continuous improvement process.' },
-        { term: 'Human-Machine Partnership', definition: 'The optimal analytical framework combining algorithmic speed and pattern recognition with human contextual understanding and judgment. Neither pure algorithm nor pure intuition achieves the best outcomes.', example: 'A portfolio manager receives an integrated signal: ML predicts decline, NLP detects negative sentiment, and credit metrics are deteriorating. The manager adds context: "The new CEO has a strong turnaround track record and the board just approved a restructuring plan." The machine provides data; the human provides judgment.' },
-        { term: 'Analytical Rigor', definition: 'The discipline of validating every model, testing every assumption, monitoring every deployment, and questioning every result. The single most important habit that separates successful from failed analytics.', example: 'Renaissance validates every signal through walk-forward testing, multiple testing correction, economic rationale review, paper trading, and continuous live monitoring. 95% of backtested strategies fail this gauntlet. The 5% that pass generate billions in profits, because rigorous validation ensures only genuine signals survive.' }
+        { term: 'Human-Machine Partnership', definition: 'The computer does the heavy work, and you decide what it means.', example: 'The GPS picks the road. But you don’t drive into a lake because it said so.' },
+        { term: 'Analytical Rigor', definition: 'Checking your work, and saying how you could be wrong.', example: '“I think it’s worth $85. But if sales slow down, it’s closer to $60.”' }
       ],
       'Course progression diagram showing the journey from descriptive statistics through advanced analytics to integrated capstone mastery',
       undefined,
       FA25_DIAGRAM2,
       {
-        hint: 'Those three blocks are the whole course, and every one of them opens. Press them left to right and see what each stretch was actually handing you.',
-        recap: 'The capstone point is the plus sign. A downward trend from lesson 11, a negative tone score from the text lessons and a slipping credit metric are three shrugs on their own, and one high conviction call the moment they land on the same row. Notice that lessons 23 to 25 taught you no new prediction at all. They taught you how to stress, carry and combine the predictions you already had, which is the part that decides whether any of it survives a bad week.',
+        recap: 'You don’t need to be a math genius. Ask good questions, check the answers, and say when you’re not sure.',
       }
     ),
 
@@ -5583,14 +5556,14 @@ const lessons: PathwayLesson[] = [
       'This capstone has challenged you to think like the builders of the world\'s most successful financial analytics platforms. The thread connecting every lesson in this course, from descriptive statistics to big data infrastructure, is that analytical rigor, disciplined validation, and systematic integration create extraordinary value. Renaissance\'s $28 billion in cumulative profits, Goldman\'s ability to navigate the 2008 crisis, Two Sigma\'s growth from $100 million to $60+ billion, all were built on the principles you have learned. Financial analytics is not about finding a magic formula; it is about building a disciplined process that continuously discovers, validates, and deploys analytical insights. The firms that master this process don\'t just participate in financial markets, they define the frontier of what is possible. Welcome to that frontier.'
     ),
 
-    summaryCards('Financial Analytics Advanced Capstone', [
+    summaryCards('Your Friend Has a Hot Tip', [
       { takeaway: 'Integrated analytics are exponentially more valuable than siloed models', detail: 'Cross-model patterns, declining credit scores, negative NLP sentiment, rising market risk, and falling foot traffic occurring simultaneously, provide high-conviction insights invisible to any single model. Goldman\'s SecDB enabled the firm to see the 2008 crisis developing while Lehman\'s siloed systems missed it. The capstone lesson: integration is the multiplier that makes the whole greater than the sum of its parts.' },
       { takeaway: 'Sustainable analytical advantage requires continuous improvement, not one-time construction', detail: 'Financial models decay as markets adapt: alpha signals weaken, data distributions shift, and competitive advantages erode. Renaissance employs 200+ PhDs in continuous model development because maintaining edge requires perpetual improvement. Two Sigma\'s growth from $100M to $60B+ was built on a continuously improved platform, not a static set of models.' },
       { takeaway: 'The optimal system is a human-machine partnership, not pure algorithm or pure intuition', detail: 'Algorithms provide speed, pattern recognition, and objectivity. Humans provide contextual understanding, judgment in unprecedented situations, and domain expertise that models lack. The best analytics platforms augment human decision-making with data-driven insights, providing the data while respecting human judgment on how to act on it.' }
     ]),
 
     whatsNext(
-      'Financial Analytics Advanced Capstone',
+      'Your Friend Has a Hot Tip',
       'Behavioral Finance',
       'You\'ll explore the fascinating intersection of psychology and finance, how cognitive biases, emotional decision-making, and social dynamics systematically distort financial decisions. From loss aversion and overconfidence to herding behavior and mental accounting, behavioral finance explains why markets are not always rational and how understanding human psychology can create investment opportunities that purely quantitative approaches miss.',
       25

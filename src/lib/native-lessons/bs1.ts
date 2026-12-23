@@ -496,7 +496,7 @@ const s6: MobileDeck = {
         // Buffett's castle, 2007 letter (above). "Hard to cross", never "cannot cross": the same letter
         // warns of moats that "proved illusory and were soon crossed". "The investor": a 13 year old may
         // not know the name. The still is Sriyan's sketch on the planning board.
-        explain: 'Named after the water around a castle. The investor Warren Buffett uses it for edges rivals find hard to cross.',
+        explain: 'Named after the water around a castle. The investor Warren Buffett used it for edges rivals find hard to cross.',
         story: { artKey: ART, still: 'moat' },
       },
     },
@@ -777,9 +777,9 @@ export const lesson: NativeLesson = {
   key: 'business-strategy:1',
   // The raw courseIndex lesson this replaces. If the web lesson changes, the fingerprint stops matching, the
   // app falls back to the synced lesson and native-lesson-pin fails printing the new value.
-  source: { fingerprint: '8bc6c118', title: 'What Is Business Strategy?', reviewedAt: '2026-10-28' },
+  source: { fingerprint: 'f97c509b', title: 'The $7 T-Shirt Next Door', reviewedAt: '2026-12-23' },
   num: 1,
-  title: 'What Is Business Strategy?',
+  title: 'The $7 T-Shirt Next Door',
   // The source lesson's xp, so the part shares and "Collect +30 XP" do not move.
   xp: 30,
   steps: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13],

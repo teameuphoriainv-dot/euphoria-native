@@ -38,6 +38,7 @@ const STORIES = await imported('src/lib/pixel/stories/index.ts');
 const { storyRestAt, copyAt } = await imported('src/lib/mobile-lesson/parts/story.ts');
 const { toggleRestAt } = await imported('src/lib/mobile-lesson/parts/toggle.ts');
 const N = await imported('src/lib/native-lessons/index.ts');
+const LAB = await imported('src/lib/lab-lessons/index.ts');
 const { fitSceneScale } = await imported('src/lib/mobile-lesson/parts/question-scene.ts');
 
 const W = 80;
@@ -66,12 +67,12 @@ const kOutline = (where, sprite) => [sprite.rows, ...(sprite.frames ?? [])].flat
   kEdgeShare(rows ?? []) > K_EDGE_MAX ? [`${where}${i ? ` frame ${String(i)}` : ''}: K is ${String(Math.round(kEdgeShare(rows) * 100))}% of its edge, a K outline on the dark canvas (use the deep steps O, E, D, I)`] : []);
 
 /** One frame or still: the scene contract lesson-scenes-pin holds for the lesson art slots. */
-function checkScene(where, sc, { needsMotion }) {
+function checkScene(where, sc, { needsMotion, readAloud = true }) {
   const P = [];
   let base;
   try { base = compileSprite(sc.base); } catch (e) { return [`${where}: base does not compile: ${String(e?.message ?? e)}`]; }
   if (sc.width !== W || sc.height !== H || base.width !== W || base.height !== H) P.push(`${where}: base ${String(base.width)}x${String(base.height)}, scene ${String(sc.width)}x${String(sc.height)}; story art is ${String(W)}x${String(H)}`);
-  if (typeof sc.label !== 'string' || sc.label.trim().length < 12) P.push(`${where}: no VoiceOver label`);
+  if (readAloud && (typeof sc.label !== 'string' || sc.label.trim().length < 12)) P.push(`${where}: no VoiceOver label`);
   if (/[–—]/.test(sc.label ?? '')) P.push(`${where}: label has an em or en dash`);
   let rects = base.rects.length;
   let moving = 0;
@@ -94,8 +95,16 @@ function checkScene(where, sc, { needsMotion }) {
 /** A whole story art module. Pure: the selftest feeds it broken copies. */
 function checkArt(art) {
   const P = [];
+  /*
+   * Five stories are borrowed from the website for the hands-on Personal Finance lessons (2026-12-23).
+   * Their frames carry no description, and need none: a frame is only ever a stage, and the stage reads
+   * out the beat's own line (checkSpecRests holds that line). A still IS read out by its description, so
+   * a borrowed story may bring none.
+   */
+  const readAloud = !STORIES.BORROWED_STORIES.has(art.id);
+  if (!readAloud && Object.keys(art.stills).length) P.push(`${art.id}: a borrowed story brought a still, which VoiceOver cannot name`);
   if (art.width !== W || art.height !== H) P.push(`${art.id}: art is ${String(art.width)}x${String(art.height)}`);
-  for (const [id, sc] of Object.entries(art.frames)) P.push(...checkScene(`${art.id} frame ${id}`, sc, { needsMotion: true }));
+  for (const [id, sc] of Object.entries(art.frames)) P.push(...checkScene(`${art.id} frame ${id}`, sc, { needsMotion: true, readAloud }));
   for (const [id, sc] of Object.entries(art.stills)) P.push(...checkScene(`${art.id} still ${id}`, sc, { needsMotion: false }));
   for (const [id, sprite] of Object.entries(art.actors)) {
     let still;
@@ -136,12 +145,16 @@ function checkRest(where, rest, cast, caption, art) {
   return P;
 }
 
+const spoken = (where, line) => (typeof line === 'string' && line.trim().length >= 12 ? [] : [`${where}: no line for VoiceOver to read over the picture`]);
 function checkSpecRests(spec, art) {
-  if (spec.kind === 'story') return spec.beats.flatMap((b, i) => checkRest(`story "${spec.title}" beat ${String(i + 1)}`, storyRestAt(b), b.cast, b.caption, art));
+  if (spec.kind === 'story') return spec.beats.flatMap((b, i) => {
+    const where = `story "${spec.title}" beat ${String(i + 1)}`;
+    return [...spoken(where, b.a11y), ...checkRest(where, storyRestAt(b), b.cast, b.caption, art)];
+  });
   if (spec.kind === 'toggle') return spec.states.flatMap((s, i) => {
     const where = `toggle "${spec.title}" state "${s.chip}"`;
     const rest = toggleRestAt(spec, i);
-    const P = checkRest(where, rest.actors, s.cast, s.caption, art);
+    const P = [...spoken(where, s.a11y), ...checkRest(where, rest.actors, s.cast, s.caption, art)];
     if (!art.frames[rest.frame]) P.push(`${where}: the still's frame "${rest.frame}" is not in the art`);
     if (spec.strip && rest.strip) {
       const { at, count, tileW, gap } = spec.strip;
@@ -158,8 +171,8 @@ function checkSpecRests(spec, art) {
 const PARTS = 'src/components/mobile-lesson/parts/';
 const stripComments = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
 const CARDS = {
-  'story-card.tsx': [[/useClipTimeline\(/, 'never runs the clip clock (useClipTimeline), so autoplay, VoiceOver pause and focus rules are lost'], [/<ClipControls\b/, 'has no ClipControls (the 48pt Back / Play / Next)']],
-  'toggle-scene-card.tsx': [[/const animate = change\.animate && !reduced\b/, 'no longer gates its motion on Reduce Motion (const animate = change.animate && !reduced)'], [/minHeight: (4[89]|[5-9]\d)\b/, 'has no 48pt chip'], [/styles\.chipText[^>]*numberOfLines=\{2\}/, 'sets chip labels on one line, which cut "Every 6 months" to "Every 6 mo..." (they wrap to two)']],
+  'story-card.tsx': [[/useClipTimeline\(/, 'never runs the clip clock (useClipTimeline), so autoplay, VoiceOver pause and focus rules are lost'], [/<ClipControls\b/, 'has no ClipControls (the 48pt Back / Play / Next)'], [/tight && styles\.tight/, 'keeps its empty gaps on a phone too short for it, where the footer cuts its buttons in half']],
+  'toggle-scene-card.tsx': [[/const animate = change\.animate && !reduced\b/, 'no longer gates its motion on Reduce Motion (const animate = change.animate && !reduced)'], [/minHeight: (4[89]|[5-9]\d)\b/, 'has no 48pt chip'], [/styles\.chipText[^>]*numberOfLines=\{2\}/, 'sets chip labels on one line, which cut "Every 6 months" to "Every 6 mo..." (they wrap to two)'], [/tight && styles\.tight/, 'keeps its empty gaps on a phone too short for it, where the footer cuts its buttons in half']],
   'growth-ledger-card.tsx': [[/const live = play && !reduced\b/, 'no longer gates row motion on Reduce Motion (const live = play && !reduced)'], [/const jumpLive = [^;\n]*!reduced/, 'no longer gates the year 30 rescale on Reduce Motion'], [/minHeight: (4[89]|[5-9]\d)\b/, 'has no 48pt control']],
 };
 const STAGE = {
@@ -247,6 +260,10 @@ async function realInputs() {
     const lesson = await N.loadNativeLesson(key);
     for (const d of lesson.steps.filter((s) => s.type === 'mobileDeck')) for (const c of d.cards) if (c.kind === 'interactive') specs.push(c.spec);
   }
+  // The hands-on lessons play story films too, on the borrowed art.
+  for (const course of new Set(Object.keys(LAB.LAB_LOADERS).map((k) => k.split(':')[0]))) {
+    for (const steps of (await LAB.resolveLabLessons(course)).values()) for (const d of steps) for (const c of d.cards ?? []) if (c.kind === 'interactive' && ['story', 'toggle'].includes(c.spec.kind)) specs.push(c.spec);
+  }
   const sources = Object.fromEntries([...Object.keys(CARDS), ...Object.keys(STAGE)].map((f) => [f, read(PARTS + f)]));
   return { arts, specs, sources, pixelScene: read(PIXEL_SCENE), fit: fitSceneScale, lessonSrc: read('src/app/lesson.tsx') };
 }
@@ -301,10 +318,14 @@ async function selftest() {
     ['a toggle chip under 48pt', /48pt/, (x) => { x.sources['toggle-scene-card.tsx'] = x.sources['toggle-scene-card.tsx'].replace(/minHeight: (4[89]|[5-9]\d)\b/g, 'minHeight: 40'); }],
     ['PixelScene without story stills', /story art/, (x) => { x.pixelScene = x.pixelScene.replace('useStoryArt(scene.story?.artKey', 'useStoryArt(null'); }],
     ['PixelScene without its archetype fallback', /archetype path/, (x) => { x.pixelScene = x.pixelScene.replace('composeScene({ archetype, accent, overlay })', 'null'); }],
+    ['a card that keeps its gaps on a short phone', /empty gaps/, (x) => { x.sources['toggle-scene-card.tsx'] = x.sources['toggle-scene-card.tsx'].replace('tight && styles.tight', 'null'); }],
     ['chip labels cut to one line', /one line/, (x) => { x.sources['toggle-scene-card.tsx'] = x.sources['toggle-scene-card.tsx'].replace('numberOfLines={2}', 'numberOfLines={1}'); }],
     ['a chip too long for two lines', /fit two lines/, (x) => { x.specs.find((sp) => sp.kind === 'toggle' && sp.states.length >= 3).states[0].chip = 'Every single six months'; }],
     ['a scene fit that never shrinks', /scene fit:/, (x) => { x.fit = (m) => m.sceneScale; }],
     ['a scene fit that hides the still', /never hidden/, (x) => { x.fit = (m, c) => (m.content > m.view ? 0 : m.sceneScale); }],
+    ['a story beat with nothing to read aloud', /no line for VoiceOver/, (x) => { x.specs.find((sp) => sp.kind === 'story').beats[0].a11y = ''; }],
+    ['a toggle state with nothing to read aloud', /no line for VoiceOver/, (x) => { x.specs.find((sp) => sp.kind === 'toggle').states[0].a11y = undefined; }],
+    ['a borrowed story that brings a still', /VoiceOver cannot name/, (x) => { const [id] = STORIES.BORROWED_STORIES; x.arts.get(id).stills.extra = Object.values(x.arts.get(id).frames)[0]; }],
     ['a question still drawn without scene-fit', /without scene-fit/, (x) => { x.lessonSrc = x.lessonSrc.replace('maxScale={sceneFit.scale}', ''); }],
   ];
   let quiet = 0;

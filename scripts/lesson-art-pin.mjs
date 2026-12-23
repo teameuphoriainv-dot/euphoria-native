@@ -1,79 +1,67 @@
 /**
- * Every metaphor artKeyFor can return must have a sprite, and no two may share one.
+ * Every lesson has its own picture, chosen by hand, and no two pictures are the same drawing.
  *
- * artKeyFor matches lesson TITLES against a regex table and falls back to a hash over NEUTRAL, so
- * the set of keys it can emit is decided by data, not by a type. A key with no entry in ART
- * renders the fallback coin — meaning a whole class of lessons silently wears the wrong mark, and
- * it looks deliberate. Nothing throws and nothing logs.
+ * lesson-marks.ts names one mark a lesson and lesson-art.tsx draws them. A name that is missing, or a
+ * course that grew a lesson, renders the fallback coin: a lesson silently wears the wrong mark and it
+ * looks deliberate. Nothing throws and nothing logs.
  *
- * The distinctness check is the point of the rewrite, not a nicety. The system this replaced drew
- * three courses' "What is a stock?" with the SAME scene in three tints, because keys are matched
- * on title and titles repeat across courses. Forty metaphors sharing thirty sprites would quietly
- * recreate exactly that.
+ * Marks were guessed from title words until 2026-12-23, when 300 new titles would have sent 280 lessons
+ * to the wrong picture and this pin, which only checked the drawings, still said OK. So it now checks
+ * the lessons, and that nothing goes back to reading titles.
+ *
+ *   node --import ./scripts/ts-resolve-hooks.mjs scripts/lesson-art-pin.mjs [--selftest]
  */
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
-const src = readFileSync('src/components/lesson-art.tsx', 'utf8');
+import { COURSES } from '../src/lib/curriculum/courseIndex.ts';
+import { COURSE_MARKS, LESSON_MARKS } from '../src/lib/lesson-marks.ts';
 
-const artBlock = /const ART: Record<string, PixelSprite> = \{([\s\S]*?)\n\};/.exec(src);
-assert.ok(artBlock, 'could not find the ART map — the pin cannot see what it guards');
-const entries = [...artBlock[1].matchAll(/^\s{2}(\w+)(?::\s*(\w+))?,/gm)]
-  .map((m) => ({ key: m[1], sprite: m[2] ?? m[1] }));
-assert.ok(entries.length >= 30, `parsed only ${entries.length} ART entries — the regex has drifted`);
+const source = readFileSync('src/components/lesson-art.tsx', 'utf8');
 
-/*
- * Keys the matcher can actually emit: every entry in the METAPHORS table plus the NEUTRAL
- * fallback. Entries are `[/regex/i, 'key'],`, so the key is the quoted string before the closing
- * bracket — the first draft of this pin matched the wrong shape and found TWO keys instead of
- * forty, which made the coverage assertion below pass vacuously. A pin that cannot see what it
- * guards is worse than no pin, because it reports OK.
- */
-const metaBlock = /const METAPHORS[\s\S]*?\n\];/.exec(src);
-assert.ok(metaBlock, 'could not find the METAPHORS table');
-const emitted = new Set([
-  ...[...metaBlock[0].matchAll(/,\s*'(\w+)'\s*\]/g)].map((m) => m[1]),
-  ...[...(/const NEUTRAL = \[([^\]]*)\]/.exec(src)?.[1] ?? '').matchAll(/'(\w+)'/g)].map((m) => m[1]),
-]);
-assert.ok(emitted.size >= 30, `parsed only ${emitted.size} emittable keys — the METAPHORS regex has drifted`);
-
-const have = new Set(entries.map((e) => e.key));
-const missing = [...emitted].filter((k) => !have.has(k));
-assert.deepEqual(
-  missing, [],
-  'artKeyFor can return these, but ART has no sprite for them — those lessons silently render the ' +
-  'fallback coin, which looks deliberate',
-);
-
-const sprites = entries.map((e) => e.sprite);
-const dupes = [...new Set(sprites.filter((v, i) => sprites.indexOf(v) !== i))];
-assert.deepEqual(
-  dupes, [],
-  'two metaphors share a sprite — that is exactly the defect this rewrite removed, where three ' +
-  'courses drew the same scene in three tints',
-);
-
-/*
- * HEADROOM FOR UNIQUENESS. assignLessonArt gives every lesson in a course a DIFFERENT mark, and it
- * can only do that while ART holds at least as many sprites as the longest course holds lessons.
- * Without this the failure is silent and gradual: add a 41st lesson to a course and exactly one
- * row somewhere in the middle of that path starts sharing a picture with another.
- */
-const COURSES = 'src/lib/curriculum/courses';
-let longest = 0;
-let longestFile = '';
-for (const f of readdirSync(COURSES).filter((x) => x.endsWith('.ts'))) {
-  const n = [...readFileSync(`${COURSES}/${f}`, 'utf8').matchAll(/\bL\(\s*\d+\s*,\s*'/g)].length;
-  if (n > longest) { longest = n; longestFile = f; }
+/** The drawings, as name and sprite. */
+function drawings(src) {
+  const block = /const ART = \{([\s\S]*?)\n\} satisfies/.exec(src);
+  assert.ok(block, 'could not find the ART map: the pin cannot see what it guards');
+  return [...block[1].matchAll(/^\s{2}(\w+)(?::\s*(\w+))?,/gm)].map((m) => ({ name: m[1], sprite: m[2] ?? m[1] }));
 }
-assert.ok(longest > 0, 'parsed no lessons — the L( count regex has drifted');
-assert.ok(
-  entries.length >= longest,
-  `ART has ${entries.length} sprites but ${longestFile} has ${longest} lessons — assignLessonArt ` +
-  'cannot give every lesson a distinct mark, so one row will silently share a picture',
-);
 
-console.log(
-  `lesson-art-pin: OK — ${entries.length} metaphors, all distinct, covering ${emitted.size} ` +
-  `emittable keys, with headroom for the longest course (${longest} lessons).`,
-);
+export function problems(src, lessons, courses, list) {
+  const bad = [];
+  const art = drawings(src);
+  assert.ok(art.length >= 30, `read only ${String(art.length)} drawings: the pattern has drifted`);
+  const names = new Set(art.map((a) => a.name));
+  const twice = (all) => [...new Set(all.filter((v, i) => all.indexOf(v) !== i))];
+  for (const s of twice(art.map((a) => a.sprite))) bad.push(`two marks share the ${s} drawing`);
+  for (const { id, totalLessons } of list) {
+    const marks = lessons[id] ?? [];
+    if (marks.length !== totalLessons) bad.push(`${id}: ${String(marks.length)} marks for ${String(totalLessons)} lessons`);
+    for (const m of marks) if (!names.has(m)) bad.push(`${id}: no drawing called "${m}"`);
+    for (const m of twice([...marks])) bad.push(`${id}: "${m}" is on two lessons`);
+    if (!names.has(courses[id])) bad.push(`${id}: the course has no mark of its own`);
+  }
+  if (/\btitle\b\s*[,:?}]/.test(src.slice(src.indexOf('export type MarkName')))) bad.push('LessonArt takes a title again: titles change, and the picture must not');
+  return bad;
+}
+
+const real = [source, LESSON_MARKS, COURSE_MARKS, COURSES];
+if (process.argv.includes('--selftest')) {
+  const one = 'investing-fundamentals';
+  const cases = [
+    ['a course one mark short', [source, { ...LESSON_MARKS, [one]: LESSON_MARKS[one].slice(1) }, COURSE_MARKS, COURSES], /24 marks for 25/],
+    ['a new course nobody drew', [source, LESSON_MARKS, COURSE_MARKS, [...COURSES, { id: 'new', totalLessons: 25 }]], /new: 0 marks/],
+    ['a misspelled mark', [source, { ...LESSON_MARKS, [one]: ['baloon', ...LESSON_MARKS[one].slice(1)] }, COURSE_MARKS, COURSES], /no drawing called "baloon"/],
+    ['a repeat inside a course', [source, { ...LESSON_MARKS, [one]: [LESSON_MARKS[one][1], ...LESSON_MARKS[one].slice(1)] }, COURSE_MARKS, COURSES], /is on two lessons/],
+    ['a course with no mark', [source, LESSON_MARKS, {}, COURSES], /no mark of its own/],
+    ['two marks with one drawing', [source.replace('snowball: chartUp', 'snowball: coin'), LESSON_MARKS, COURSE_MARKS, COURSES], /share the coin/],
+    ['a component that reads titles', [source.replace('num?: number;', 'num?: number; title: string;'), LESSON_MARKS, COURSE_MARKS, COURSES], /takes a title again/],
+  ];
+  const quiet = cases.filter(([, input, want]) => !problems(...input).some((p) => want.test(p)));
+  for (const [name] of quiet) console.error(`  QUIET on ${name}`);
+  if (quiet.length) process.exit(1);
+  console.log(`lesson-art-pin --selftest: OK, all ${String(cases.length)} detectors fire`);
+} else {
+  const bad = problems(...real);
+  if (bad.length) { console.error(`lesson-art-pin: ${String(bad.length)} problem(s)\n  ${bad.join('\n  ')}`); process.exit(1); }
+  console.log(`lesson-art-pin: OK, ${String(Object.values(LESSON_MARKS).flat().length)} lessons each with a mark, none repeated inside a course, ${String(drawings(source).length)} distinct drawings`);
+}

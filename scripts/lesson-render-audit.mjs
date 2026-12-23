@@ -378,7 +378,10 @@ if (rawCalcSteps !== renderedCalcSteps) {
   console.error(`\nCALC STEPS LOST: ${rawCalcSteps} in the data, ${renderedCalcSteps} reaching the internal scene.`);
   process.exit(1);
 }
-if (challengeLessons !== 295 || challengeQuestions !== 1180 || challengeHappyScreens !== 1770 || challengeStates !== 2065) {
+// 295 lessons, 1,180 questions -> none on 2026-12-23: no lesson ends with the four-question round for
+// hearts any more, on the website or here (CHALLENGE_ROUND in pathway/story/closingRun.ts). The questions
+// are still written, and come back as later lessons' warmups.
+if (challengeLessons !== 0 || challengeQuestions !== 0 || challengeHappyScreens !== 0 || challengeStates !== 0) {
   console.error(`\nCHALLENGE RUNTIME ACCOUNTING DRIFTED: ${challengeLessons} lessons, ${challengeQuestions} questions, ${challengeHappyScreens} happy-path screens, ${challengeStates} finite states.`);
   process.exit(1);
 }

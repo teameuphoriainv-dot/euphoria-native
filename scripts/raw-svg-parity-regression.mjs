@@ -25,6 +25,9 @@ import { expandSteps, normalizeStep } from '../src/lib/lesson-steps.ts';
  * loader (courseIndex.ts). Its "with" SVG is folded onto the next teaching slide as `stakesSvg`
  * and reaches the phone as a deck chart card; its "without" SVG is gone by the owner's decision.
  * The two SVG-bearing stakes cards therefore give up one each: 11 -> 9.
+ *
+ * 9 -> 0 on 23 Dec 2026, when all 300 lessons were rewritten on the website: every chart is drawn by the app now. The renderer
+ * stays, and so does this pin, for the day a lesson brings a raw chart back.
  */
 const RAW_FIELDS = ['chartSvg', 'diagramSvg', 'withoutSvg', 'withSvg', 'stakesSvg'];
 let authored = 0;
@@ -84,7 +87,7 @@ for (const course of COURSES) {
   }
 }
 
-assert.equal(authored, 9, 'the canonical raw-SVG census changed; inspect the new authored family before updating');
+assert.equal(authored, 0, 'the canonical raw-SVG census changed; inspect the new authored family before updating');
 assert.deepEqual(missing, [], `raw SVGs disappeared during normalization:\n${missing.join('\n')}`);
 assert.equal(rendered, authored, 'every authored raw SVG must reach a native renderable shape');
 

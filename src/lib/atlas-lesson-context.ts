@@ -1,4 +1,6 @@
 import { choiceFeedback, type Normalized } from './lesson-steps';
+import { cardWords } from './mobile-lesson/card-words';
+import type { MobileDeck } from './mobile-lesson/types';
 
 export type AtlasStepSnapshot = {
   index: number;
@@ -80,6 +82,10 @@ export function buildAtlasLessonContext(args: {
 
   if (kind === 'choice') {
     visible = { prompt: normalized.prompt };
+  } else if (kind === 'deck') {
+    // A deck's data holds its hints, goals and worked answers; Atlas gets only what the cards say.
+    const deck = normalized.spec as MobileDeck;
+    visible = { title: deck.title, cards: deck.cards.map(cardWords) };
   } else if (kind === 'prose' || kind === 'todo') {
     visible = {
       label: normalized.label,

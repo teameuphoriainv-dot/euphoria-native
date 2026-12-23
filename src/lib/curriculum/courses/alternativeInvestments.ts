@@ -39,66 +39,66 @@ const AI9_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Systematic Int
 const AI10_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Surface-Level Knowledge', value: 'Ingredients without a recipe', detail: 'Random alternatives, no correlation analysis', footer: 'Missed diversification and panic selling', sentiment: 'negative' };
 const AI10_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Mastering Integration', value: 'Edge over 99% of investors', detail: 'Every category, correlation, and life stage', footer: 'Discipline to rebalance through volatility', sentiment: 'positive' };
 
-const AI11_TEACH2: AnimatedVisual = { type: 'comparison', title: 'REIT Valuation by Sector (P/FFO)', rows: [{ label: 'Data Centers', value: '25-30x', percent: 100 }, { label: 'Average REIT', value: '15-18x', percent: 60 }, { label: 'Office REITs', value: '8-10x', percent: 33 }], footer: 'Sector spread exceeds 500% over 10 years', sentiment: 'positive' };
+const AI11_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Why Is This One So Cheap? (Example)', rows: [{ label: 'Warehouses', value: '25 times FFO', explain: 'Everybody shops online, so they’re full.' }, { label: 'Old offices', value: '8 times FFO', explain: 'Half of the desks are empty.' }], sentiment: 'negative' };
 
-const AI12_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Recovery Rates by Seniority', rows: [{ label: 'Senior Secured', value: '60-80¢', percent: 100 }, { label: 'Senior Unsecured', value: '40-50¢', percent: 64 }, { label: 'Subordinated', value: '20-30¢', percent: 32 }, { label: 'Equity', value: 'Often $0', percent: 5 }], footer: 'The fulcrum security converts to equity', sentiment: 'positive' };
-const AI12_TEACH2: AnimatedVisual = { type: 'flow', title: 'The Distressed Recovery Framework', nodes: [{ label: 'Buy at 35-40¢', value: 'Forced selling creates the discount' }, { label: 'Analyze assets & cash flow', value: 'Can the business support recovery?' }, { label: 'Restructure in Chapter 11', value: 'Debt converts to new equity' }, { label: 'Recover 60-100¢', value: '71-129% return' }], footer: 'Oaktree earned 15-20% annually for 30+ years', sentiment: 'positive' };
+const AI12_TEACH1: AnimatedVisual = { type: 'flow', title: 'There’s $100 Left to Share (Example)', nodes: [{ label: 'First in line: owed $60', value: 'Gets all $60', sprite: 'house', explain: 'They could take the building.' }, { label: 'Next: owed $80', value: 'Gets $40', sprite: 'arrow-split', explain: 'That’s all that’s left.' }, { label: 'Last: the owners', value: 'Get $0', sprite: 'crack', explain: 'The stock’s usually worth nothing.' }] };
+const AI12_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Both of Them Are Going Broke', rows: [{ label: 'A hospital with huge loans', value: 'It might be okay', explain: 'People still need it.' }, { label: 'A video rental store', value: 'It’s done', explain: 'Nobody wants what it sells.' }], sentiment: 'negative' };
 
-const AI13_TEACH2: AnimatedVisual = { type: 'bars', title: 'Major DeFi Exploits, Smart Contract Risk', items: [{ label: 'Ronin Bridge', value: 100, displayValue: '$620M' }, { label: 'Wormhole', value: 52, displayValue: '$320M' }, { label: 'Cream Finance', value: 21, displayValue: '$130M' }], footer: 'Immutable code means bugs become permanent exploits', sentiment: 'negative' };
+const AI13_TEACH2: AnimatedVisual = { type: 'flow', title: 'Your Coins Were in the Pot (Example)', nodes: [{ label: 'You put in $200', value: '$100 of each coin', sprite: 'coin', explain: 'One of them’s about to jump.' }, { label: 'One coin goes up 4 times', value: 'Traders grab it', sprite: 'chart-up', explain: 'They leave you with more of the cheap one.' }, { label: 'Your share of the pot', value: '$400', sprite: 'funnel', explain: 'You doubled your money! But...' }, { label: 'If you’d just held on', value: '$500', sprite: 'wallet', explain: 'You missed out on $100.' }] };
 
 const AI14_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Ignoring Carbon Markets', value: '$50-100 per ton', detail: 'Rising EU compliance costs, unhedged', footer: 'Miss a market growing 30%+ annually', sentiment: 'negative' };
 const AI14_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Carbon Credits as an Asset Class', value: '$2.4T by 2027', detail: 'EU ETS traded $900B+ in 2023', footer: 'Early participants capture the upside', sentiment: 'positive' };
-const AI14_TEACH2: AnimatedVisual = { type: 'flow', title: 'Three Ways to Invest in Carbon Markets', nodes: [{ label: 'Carbon ETFs (KRBN)', value: 'Retail-accessible, tracked compliance markets' }, { label: 'Direct EUA Futures', value: 'Institutional, ICE exchange' }, { label: 'Voluntary Credits & Removal Equity', value: 'Highest risk and reward' }], footer: 'KRBN returned 100%+ from 2020 to 2022', sentiment: 'positive' };
+const AI14_TEACH2: AnimatedVisual = { type: 'comparison', title: 'What Are You Paying For? (Rough Prices)', rows: [{ label: 'A forest nobody was cutting', value: 'A few dollars a ton', explain: 'It changed nothing.' }, { label: 'New trees', value: 'About $15 a ton', explain: 'They could still burn down.' }, { label: 'A machine that pulls it from the air', value: '$600 a ton', explain: 'It’s gone for good.' }], sentiment: 'negative' };
 
 const AI15_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Ignoring Music & IP', value: 'Miss 8-12% yields', detail: 'Predictable, inflation-resistant cash flows', footer: 'Income that flows whether markets crash or boom', sentiment: 'negative' };
 const AI15_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Understanding IP Investing', value: '$1B+ institutional inflows', detail: 'Blackstone, Apollo, KKR buying catalogs', footer: 'Royalty Exchange opens access from $500', sentiment: 'positive' };
-const AI15_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Intellectual Property as an Asset Class', rows: [{ label: 'Patents', value: '$180B+ market' }, { label: 'Pharma royalties', value: '8-12% yields' }, { label: 'Brand licensing', value: 'Disney $5B+/yr' }, { label: 'Copyright duration', value: '70+ years' }], footer: 'Royalty Pharma manages $20B+ in drug royalties', sentiment: 'positive' };
+const AI15_TEACH2: AnimatedVisual = { type: 'comparison', title: 'How Long Will It Pay You?', rows: [{ label: 'A dance trend', value: 'Maybe a few months', explain: 'Then everybody moves on.' }, { label: 'A new medicine', value: 'Up to 20 years', explain: 'Then anybody can make it.' }, { label: 'A song everybody knows', value: 'Decades', explain: 'It’s protected for 70 years after the writer dies.' }], sentiment: 'positive' };
 
 const AI16_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'SPACs Without Understanding', value: '60%+ fell below $5', detail: '2020-2021 mergers by 2023, from $10 IPO', footer: '20% sponsor promote dilutes you', sentiment: 'negative' };
 const AI16_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Understanding SPAC Mechanics', value: '$10 trust floor', detail: 'Redeemable before the merger', footer: 'Know the conflicts to avoid the traps', sentiment: 'positive' };
-const AI16_TEACH2: AnimatedVisual = { type: 'flow', title: 'Evaluating SPACs, The Decision Tree', nodes: [{ label: 'Pre-merger SPAC near $10', value: 'Trust redemption floor protects downside' }, { label: 'Merger announced?', value: 'Evaluate target fundamentals' }, { label: 'Strong target', value: 'Hold or buy more' }, { label: 'Weak target', value: 'Redeem at ~$10' }], footer: 'Asymmetric risk-reward when bought near trust value', sentiment: 'positive' };
+const AI16_TEACH2: AnimatedVisual = { type: 'comparison', title: 'How Much Could You Lose?', rows: [{ label: 'You paid $10, before the deal', value: 'Almost nothing', explain: 'You can take the refund.' }, { label: 'You paid $25, before the deal', value: '$15', explain: 'The refund’s still only $10.' }, { label: 'Any time after the deal', value: 'All of it', explain: 'There’s no more refund.' }], sentiment: 'negative' };
 
 const AI17_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Developed Markets Only', value: '15%+ → 10-12%', detail: 'US PE returns compressed by competition', footer: 'Too much capital chasing too few deals', sentiment: 'negative' };
 const AI17_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'EM Alternatives Strategically', value: 'India PE grew 35x', detail: '$2B to $70B in 15 years', footer: 'The emerging market premium rewards risk', sentiment: 'positive' };
-const AI17_TEACH2: AnimatedVisual = { type: 'grid', title: 'Navigating EM Alternative Risks', items: [{ label: 'Currency Risk', value: 'Real −50%, lira −80%', color: '#EF4444' }, { label: 'Political Risk', value: 'China tech −$1T in 2021', color: '#F59E0B' }, { label: 'Liquidity Risk', value: 'Exits take 5-7 years', color: '#3B82F6' }], footer: 'EM liquidity premium runs 3-5% above developed markets', sentiment: 'negative' };
+const AI17_TEACH2: AnimatedVisual = { type: 'comparison', title: 'What Could Go Wrong?', rows: [{ label: 'Their money drops', value: 'Get a hedge', explain: 'It costs a few percent a year.' }, { label: 'The rules change', value: 'Use lots of countries', explain: 'One new law won’t sink you.' }, { label: 'Nobody wants to buy', value: 'Only use money you can leave', explain: 'It can take years to sell.' }], sentiment: 'negative' };
 
 const AI18_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Building Manager by Manager', value: '$5-25M minimums', detail: 'Per top-tier hedge or PE fund', footer: 'Out of reach for smaller investors', sentiment: 'negative' };
 const AI18_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Fund of Funds / Multi-Strategy', value: '20-100+ managers', detail: 'Through a single $250K, $1M investment', footer: 'Extra fee layer costs 1-3% annually', sentiment: 'positive' };
-const AI18_TEACH2: AnimatedVisual = { type: 'grid', title: 'When FoF and Multi-Strategy Add Value', items: [{ label: 'Below fund minimums', value: 'FoF unlocks access', color: '#10B981' }, { label: 'Lacks manager expertise', value: 'FoF does the due diligence', color: '#10B981' }, { label: 'Real-time reallocation', value: 'Multi-strategy advantage', color: '#3B82F6' }, { label: 'Sufficient direct capital', value: 'FoF fees destroy value', color: '#EF4444' }], footer: 'Millennium runs 300+ teams with 2-5% drawdowns', sentiment: 'positive' };
+const AI18_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Who Should Use One?', rows: [{ label: 'You, with $5,000', value: 'Nope', explain: 'An index fund costs almost nothing.' }, { label: 'A small college', value: 'Maybe', explain: 'It can’t get into the best funds alone.' }, { label: 'A giant with billions', value: 'Nope', explain: 'It can hire its own pickers.' }], sentiment: 'positive' };
 
 const AI19_STAKES_WITHOUT: AnimatedVisual = { type: 'bars', title: 'Alternatives Without Due Diligence', items: [{ label: 'Madoff', value: 100, displayValue: '$65B' }, { label: 'FTX', value: 49, displayValue: '$32B' }, { label: 'Theranos', value: 15, displayValue: '$10B' }], footer: 'Every scandal: investors who did not verify', sentiment: 'negative' };
 const AI19_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Institutional-Grade Due Diligence', value: 'Catches 95% of problems', detail: '200+ checkpoints across five pillars', footer: 'Markopolos flagged Madoff 10 years early', sentiment: 'positive' };
-const AI19_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Quantitative Due Diligence, Reading the Numbers', rows: [{ label: 'Sharpe above 3.0 sustained', value: 'Suspicious' }, { label: 'Too many winning months', value: 'Red flag' }, { label: 'Near-zero correlation to all factors', value: 'Red flag' }, { label: 'Total fee drag', value: '4%+ per year' }], footer: 'FTX failed every operational DD test', sentiment: 'negative' };
+const AI19_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Which Fund Is Real? (Example)', rows: [{ label: 'Up 25%, down 8%, up 20%', value: 'Looks real', explain: 'Some years are bad. That’s normal.' }, { label: 'Up 1% every single month', value: 'Looks fake', explain: 'Nothing’s that smooth.' }], sentiment: 'negative' };
 
 const AI20_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Ignoring Liquidity Terms', value: '$100B+ trapped', detail: '2008 redemption gates, 1-3 year freezes', footer: 'Invisible in good times, devastating in bad', sentiment: 'negative' };
 const AI20_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Managing Liquidity Strategically', value: '2-4% illiquidity premium', detail: 'Match asset liquidity to liability timing', footer: 'Never sell at fire-sale prices', sentiment: 'positive' };
-const AI20_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Liquidity Stress Test, Normal vs Crisis', rows: [{ label: 'Liquid assets', value: '60% → 36%', percent: 36 }, { label: 'Semi-liquid (gated)', value: '25% frozen', percent: 25 }, { label: 'Illiquid (capital calls)', value: '15% → 40%+', percent: 40 }], footer: 'The denominator effect strikes during crises', sentiment: 'negative' };
+const AI20_TEACH2: AnimatedVisual = { type: 'flow', title: 'The Pie Changes (Example)', nodes: [{ label: 'You have $100', value: '$80 in stocks, $20 locked up', sprite: 'pie-slice', explain: 'One fifth is locked.' }, { label: 'Stocks drop 40%', value: 'Now they’re worth $48', sprite: 'chart-down', explain: 'The locked part’s still $20.' }, { label: 'You have $68 left', value: '29% of it’s locked up', sprite: 'lock', explain: 'And you didn’t do a thing.' }] };
 
 const AI21_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Ignoring Tax Implications', value: '3-7% annual tax drag', detail: 'Often more than management fees', footer: 'K-1 delays, UBTI, and phantom income', sentiment: 'negative' };
 const AI21_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Tax-Aware Alternative Investing', value: '+1-3% annually', detail: 'Holding periods, asset location, harvesting', footer: '2% efficiency compounds to 48% more wealth', sentiment: 'positive' };
-const AI21_TEACH2: AnimatedVisual = { type: 'grid', title: 'Tax Optimization Techniques', items: [{ label: 'Holding Period', value: 'Saves 13.2% per gain', color: '#10B981' }, { label: 'Tax-Loss Harvesting', value: '+0.5-1% after-tax', color: '#3B82F6' }, { label: 'Opportunity Zones', value: 'New gains tax-free at 10 yrs', color: '#A451E6' }], footer: 'OZ funds: one of the few legal tax havens left', sentiment: 'positive' };
+const AI21_TEACH2: AnimatedVisual = { type: 'flow', title: 'A Loss Can Help You', nodes: [{ label: 'You made $100 on one stock', value: 'You’d owe tax on $100', sprite: 'chart-up', explain: 'Nice!' }, { label: 'You lost $80 on another', value: 'Ouch', sprite: 'chart-down', explain: 'But hang on.' }, { label: 'Put them together', value: 'You really made $20', sprite: 'scales', explain: 'That’s how the tax people see it, too.' }, { label: 'You’re taxed on $20', value: 'Not on $100', sprite: 'tax-form', explain: 'That’s the bright side of losing.' }] };
 
 const AI22_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Traditional Data Only', value: 'Backward-looking', detail: 'Earnings and filings available to everyone', footer: 'A structural informational disadvantage', sentiment: 'negative' };
 const AI22_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Alternative Data Edges', value: '$7B+ market', detail: 'Hedge funds spend $3B+ annually', footer: 'Satellite, card panels, web traffic, jobs', sentiment: 'positive' };
-const AI22_TEACH2: AnimatedVisual = { type: 'grid', title: 'Alternative Data Tools by Investor Level', items: [{ label: 'Free', value: 'Google Trends, Glassdoor, EDGAR', color: '#10B981' }, { label: 'Mid-Tier $100-500/mo', value: 'SimilarWeb, data.ai, Quandl', color: '#3B82F6' }, { label: 'Institutional $10K+/mo', value: 'Second Measure, Orbital Insight', color: '#A451E6' }], footer: 'MNPI is illegal, public behavioral data is not', sentiment: 'positive' };
+const AI22_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Can You Trade on This?', rows: [{ label: 'You counted cars in a lot', value: 'Yes', explain: 'Anybody could do that.' }, { label: 'You read reviews online', value: 'Yes', explain: 'They’re public.' }, { label: 'An insider told you a secret', value: 'No!', explain: 'That’s insider trading. People go to jail for it.' }], sentiment: 'negative' };
 
 const AI23_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Investing Without Structure', value: '4-6% fee drag', detail: 'Capital call surprises, no liquidity 7-10 yrs', footer: 'Structure is not a technicality', sentiment: 'negative' };
 const AI23_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Evaluating Fund Structure', value: '+1-3% net returns', detail: 'Negotiate the LPA, side letters, waterfall', footer: 'Prevents catastrophic governance surprises', sentiment: 'positive' };
-const AI23_TEACH2: AnimatedVisual = { type: 'flow', title: 'Master-Feeder Fund Architecture', nodes: [{ label: 'Domestic Feeder', value: 'US taxable LPs, K-1 reporting' }, { label: 'Offshore Feeder', value: 'Non-US LPs, no US filing' }, { label: 'UBTI Blocker', value: 'Tax-exempt LPs, avoids UBTI' }, { label: 'Master Fund', value: 'Identical performance, different tax' }], footer: 'Co-investment now 25%+ of PE deal volume', sentiment: 'positive' };
+const AI23_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Which Door Is Yours?', rows: [{ label: 'You pay US taxes', value: 'The US door', explain: 'You’ll get a K-1 every year.' }, { label: 'You live somewhere else', value: 'The offshore door', explain: 'It’s often in the Cayman Islands.' }, { label: 'You’re a college', value: 'A special door', explain: 'It blocks a surprise tax.' }], sentiment: 'positive' };
 
 const AI24_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Ignoring Regulation', value: 'No recourse when fraud hits', detail: 'Unregistered funds, no Form ADV', footer: 'The most common path to fraud victimization', sentiment: 'negative' };
 const AI24_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Regulation as a DD Framework', value: 'First layer of due diligence', detail: 'Verify Form ADV, exemptions, enforcement', footer: 'Non-compliance is a reliable red flag', sentiment: 'positive' };
-const AI24_TEACH2: AnimatedVisual = { type: 'flow', title: 'Regulatory Due Diligence Checklist', nodes: [{ label: 'Search Form ADV on SEC IAPD', value: 'Free, takes five minutes' }, { label: 'Verify fund registration & exemptions', value: '3(c)(1) or 3(c)(7)' }, { label: 'Check disciplinary history', value: 'Prior enforcement actions' }, { label: 'Confirm independent auditor & custodian', value: 'Would have caught Madoff' }], footer: 'SEC examines only 10-15% of advisers annually', sentiment: 'positive' };
+const AI24_TEACH2: AnimatedVisual = { type: 'flow', title: 'Five Minutes of Homework', nodes: [{ label: 'Type in the name', value: 'It’s free', sprite: 'magnifier', explain: 'You don’t even need an account.' }, { label: 'Look for trouble', value: 'Fines, lawsuits, lies', sprite: 'scales', explain: 'It’s all listed there.' }, { label: 'Find who holds the money', value: 'It should be a real bank', sprite: 'bank', explain: 'Call the bank if you’re not sure.' }, { label: 'Something’s missing?', value: 'Walk away', sprite: 'arrow-split', explain: 'There’ll be other funds.' }] };
 
 const AI25_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Surface-Level Knowledge', value: 'Ingredients without a recipe', detail: 'Random alternatives, no integration', footer: 'Unintended concentration and panic selling', sentiment: 'negative' };
 const AI25_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Integrated Alternative Mastery', value: '+3-6% net returns', detail: 'Asset, structure, regulation, tax together', footer: 'Think like an institutional allocator', sentiment: 'positive' };
-const AI25_TEACH2: AnimatedVisual = { type: 'stack', title: 'A Complete Alternatives Portfolio', segments: [{ label: 'Private Equity', value: '30%', percent: 30, color: '#A451E6' }, { label: 'Real Estate', value: '20%', percent: 20, color: '#10B981' }, { label: 'Hedge Funds', value: '20%', percent: 20, color: '#3B82F6' }, { label: 'Infrastructure', value: '12%', percent: 12, color: '#F59E0B' }, { label: 'Private Credit', value: '10%', percent: 10, color: '#EF4444' }, { label: 'Venture Capital', value: '8%', percent: 8, color: '#ae66ed' }], footer: 'Diversify across 4 vintage years and 6-8 managers', sentiment: 'positive' };
+const AI25_TEACH2: AnimatedVisual = { type: 'comparison', title: 'When Did You Start?', rows: [{ label: 'All of it in 2007', value: 'Bad luck', explain: 'Prices crashed a year later.' }, { label: 'All of it in 2009', value: 'Good luck', explain: 'Everything was on sale.' }, { label: 'A little in each', value: 'No luck needed', explain: 'You didn’t have to guess.' }], sentiment: 'positive' };
 
 const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 1, BEYOND STOCKS & BONDS
   // ===============================================================
-  L(1,'Beyond Stocks & Bonds',30,[
+  L(1,'Is a Rare T-Shirt an Investment?',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -380,18 +380,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 2, REAL ESTATE INVESTING
   // ===============================================================
-  L(2,'Real Estate Investing',30,[
+  L(2,'A House You Don’t Live In',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Real Estate Investing',
-      'Blackstone built the world\'s largest real estate portfolio, over $300 billion, by buying distressed properties during the 2008-2012 crisis at 40-60 cents on the dollar. Today those assets are worth 2-3x what they paid.',
-      'By the end of this lesson, you\'ll understand how real estate generates returns, the difference between REITs and physical property, key metrics like cap rate and NOI, and how Blackstone turned a financial crisis into a real estate empire.',
+      'A House You Don’t Live In',
+      'You buy a $200,000 house with $40,000 of your own money. It goes up 10%. But you didn’t make 10%. You made 50%!',
+      'Learn how houses make you money, and how they can wipe you out.',
       'Bar chart: U.S. real estate returns by decade, 1980s (8.5%), 1990s (7.3%), 2000s (10.1%), 2010s (11.4%), 2020s (12.8% annualized)',
-      { type: 'bars', title: 'U.S. Real Estate Returns by Decade (Leveraged)', items: [{ label: '1980s', value: 66, displayValue: '1980s' }, { label: '1990s', value: 57, displayValue: '1990s' }, { label: '2000s', value: 79, displayValue: '2000s' }, { label: '2010s', value: 89, displayValue: '2010s' }, { label: '2020s', value: 100, displayValue: '2020s' }], footer: 'Source: NCREIF, NAREIT', sentiment: 'positive' }
+      { type: 'comparison', title: 'You Put In $40,000 (Example)', rows: [{ label: 'The house goes up 10%', value: 'You’re up $20,000', explain: 'That’s half of what you put in.' }, { label: 'The house drops 20%', value: 'You’re down $40,000', explain: 'That’s everything you put in.' }, { label: 'Why so much?', value: 'You borrowed $160,000', explain: 'You owe that no matter what the house is worth.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -421,29 +421,30 @@ const lessons: PathwayLesson[] = [
     // Step 4, First Teaching Slide (Core Concept)
     teachingSlide(
       'The fundamentals',
-      'How Real Estate Generates Returns',
+      'Rent In, Bills Out',
       [
-        'Real estate pays two ways: rent, and appreciation, meaning rising prices. Rent yields 6-8%, appreciation 3-5%, and 10-12% total with a mortgage. Four routes: rentals, REITs (listed property companies), Fundrise, CrowdStreet, or funds like Blackstone.',
-      'Leverage is the edge: a $200K property with $40K down (20%) and a $160K mortgage. A 5% price rise adds $10K, a 25% return on your $40K. But a 20% drop wipes out 100% of your equity.'
+        'Take the rent, and subtract the bills. That’s your NOI (net operating income). Divide it by the price, and you get the cap rate.',
+        'With a loan, cash-on-cash return compares what you keep to what you put in. Too much work? A REIT does it for you.',
       ],
       [
-        { term: 'Cap Rate', definition: 'Capitalization rate = Net Operating Income / Property Value. Measures the annual return assuming all-cash purchase (no leverage). Higher cap rates suggest higher risk/return.', example: 'A property generating $50K NOI valued at $500K has a 10% cap rate. Class A apartments in NYC might have 4% cap rates; rural multifamily might have 10%.' },
-        { term: 'NOI (Net Operating Income)', definition: 'Gross rental income minus all operating expenses (taxes, insurance, maintenance, management) but before mortgage payments. The core profitability metric for real estate.', example: 'A 10-unit apartment building generating $120K gross rent with $48K in expenses has $72K NOI.' },
-        { term: 'Cash-on-Cash Return', definition: 'Annual pre-tax cash flow divided by total cash invested. Measures the actual yield on your invested capital, accounting for leverage.', example: 'If you invest $50K down and the property generates $5K annual cash flow after all expenses and mortgage, your cash-on-cash return is 10%.' },
-        { term: 'REIT', definition: 'Real Estate Investment Trust, a company that owns, operates, or finances income-producing real estate. Must distribute 90%+ of taxable income as dividends. Trades on stock exchanges.', example: 'Prologis (PLD) is the largest REIT, owning 1.2 billion sq ft of logistics warehouses globally, with a ~3% dividend yield.' }
+        { term: 'Cap Rate', definition: 'What a house pays you each year, compared to its price.', example: 'A $100,000 house leaves you $6,000 a year. That’s 6%.' },
+        { term: 'NOI (Net Operating Income)', definition: 'The rent, minus the bills. The loan doesn’t count here.', example: 'You get $2,000 of rent. Taxes and repairs eat $800. You’ve got $1,200.' },
+        { term: 'Cash-on-Cash Return', definition: 'What you keep each year, compared to the cash you put in.', example: 'You put in $10,000, and keep $900 a year. That’s 9%.' },
+        { term: 'REIT', definition: 'A company that owns buildings, and shares the rent with you.', example: 'You buy one share, and own a tiny bit of a hundred apartment buildings.' }
       ],
       'Flow diagram: Property Value ($500K) → Gross Rent ($72K) minus Expenses ($24K) = NOI ($48K). Then: NOI ($48K) ÷ Property Value ($500K) = 9.6% Cap Rate. Below: After mortgage payment ($30K), Cash Flow = $18K on $100K investment = 18% cash-on-cash return.',
       undefined,
-      { type: 'flow', title: 'Real Estate Return Breakdown', nodes: [{ label: 'Gross Rent: $72K', value: 'minus Expenses: $24K' }, { label: 'NOI: $48,000', value: 'Cap Rate: 9.6%' }, { label: 'Mortgage: -$30K/yr', value: 'on $400K loan at 6.5%' }, { label: 'Cash Flow: $18K', value: '18% Cash-on-Cash Return' }], footer: 'on $100K invested', sentiment: 'positive' }
+      { type: 'flow', title: 'A Year as a Landlord (Example)', nodes: [{ label: 'Rent comes in', value: '$24,000', sprite: 'house', explain: 'That’s $2,000 a month.' }, { label: 'Bills go out', value: '$12,000', sprite: 'receipt', explain: 'Taxes, insurance, and a new water heater.' }, { label: 'What’s left', value: '$12,000', sprite: 'wallet', explain: 'That’s your NOI.' }, { label: 'The house cost $200,000', value: 'So it pays you 6%', sprite: 'pie-slice', explain: 'That’s your cap rate.' }] },
+      { recap: 'Borrowing makes the good years great, and the bad years awful. Check the bills before you fall in love with the rent.' }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A property generates $60K in annual gross rent with $24K in operating expenses. It\'s valued at $600K. What is the cap rate, and what does it mean?',
-      ['6%, the property earns 6% of its value each year in net operating income before any mortgage payments', '10%, the cap rate uses gross rent divided by value, so expenses are left out of the calculation', '4%, the cap rate subtracts the mortgage payment from net operating income before dividing by value', '36%, the cap rate divides net operating income by the operating expenses rather than by the value'],
+      'A house costs $300,000. You get $30,000 of rent, and pay $12,000 of bills. What’s the cap rate?',
+      ['6%', '10%', '4%', '40%'],
       0,
-      'Correct. Cap rate = NOI / Value. First find NOI: gross rent $60K minus operating expenses $24K = $36K. Then $36K / $600K = 6%. Cap rate measures the return you would earn buying all cash, the real estate version of an earnings yield. Higher cap rates usually signal higher risk or a cheaper price.',
-      'Watch the order of operations. Cap rate = Net Operating Income / Property Value. NOI is gross rent ($60K) minus operating expenses ($24K), which is $36K, not the full $60K. Then $36K / $600K = 6%. The mortgage payment never enters the cap rate, and you never divide by expenses.'
+      'You keep $18,000. Divide that by $300,000, and it’s 6%.',
+      'You keep $18,000. Divide that by $300,000, and it’s 6%.'
     ),
 
     // Step 5, Interactive Graph
@@ -530,24 +531,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Order these steps of evaluating a rental property investment:',[
-      'Identify the property and its asking price',
-      'Calculate gross rental income from comparable rents in the area',
-      'Subtract operating expenses (taxes, insurance, maintenance, management) to find NOI',
-      'Divide NOI by asking price to determine cap rate, compare to market',
-      'Model the mortgage payment to calculate cash-on-cash return after financing',
-      'Stress-test: can you survive 3 months vacancy and a 20% price decline?'
+    ds('You might buy a house to rent out. What’s first?',[
+      'Find one that’s for sale',
+      'Look up what people pay for rent nearby',
+      'Subtract the bills from the rent',
+      'Divide what’s left by the price',
+      'Now add in the loan payment',
+      'Ask, “What if it’s empty for 6 months?”'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You have $100K to invest in real estate. You\'re choosing between three approaches. Which is most appropriate for a first-time real estate investor with a full-time job?',[
-      {label:'Buy a single rental property with $100K down, be a landlord',outcome:'Managing a rental is 4-8 hours/week per property: tenant screening, maintenance, evictions, accounting. You\'re concentrating risk in one property, one location. If the tenant stops paying or a major repair hits, it\'s 100% your problem. Not ideal for a busy professional.',correct:false},
-      {label:'Invest $100K across REIT index funds, truly passive real estate exposure',outcome:'A REIT index fund (VNQ) provides instant diversification across 160+ real estate companies and thousands of properties. You get 3-5% dividend yield, daily liquidity, zero management responsibility, and historical returns of 11.4% annually. The most efficient real estate exposure for most investors.',correct:true},
-      {label:'Put all $100K into a single real estate crowdfunding deal, high returns promised',outcome:'Concentrating in a single crowdfunding deal is high risk: you\'re locked in for 3-5 years, the platform may fail, and you have zero control over the property. Diversification across many deals reduces risk, but a single deal is essentially a leveraged bet on one property.',correct:false}
+    sc('You’ve got a full-time job, and $10,000 to put into real estate. What do you do?',[
+      {label:'Buy a cheap house, and fix it up yourself',outcome:'That’s a second job. And one bad roof could eat all of your cash.',correct:false},
+      {label:'Buy REITs, and own a bit of lots of buildings',outcome:'Right. You can sell them any day, and nobody calls you about a broken toilet.',correct:true},
+      {label:'Put it all in one building you saw online',outcome:'If that one goes bad, so does your money. And you could be stuck for years.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('What percentage annual return have REITs delivered historically over the past 50 years (1972-2023)?',4,18,11,'%'),
+    sl('You put $50,000 down on a $250,000 house. It drops 10%. How much of your money is gone?', 1, 100, 50, '%', '10% of $250,000 is $25,000. That’s half of your $50,000.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -571,15 +572,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Your friend just inherited $150K and says: "I\'m going to buy three rental properties with 5% down each, maximum leverage means maximum returns!" He has a full-time job and no property management experience. Using what you\'ve learned about leverage risk, the 2008 crisis, and management intensity, what is the most accurate response?',
+    q('Your friend wants to buy 3 houses, and put just 5% down on each one. What’s the big problem?',
       [
-        'Great strategy: more leverage always means more money, so 95% down payment financing is simply the smartest way to turn $150K into the largest possible property portfolio with no real downside to worry about',
-        'He should be cautious: 95% LTV is extremely risky (a 5% price decline wipes out all equity), three properties require 12-24 hours/week of management, and inexperienced landlords often underestimate vacancy, maintenance, and tenant risk. A better start: one property with 20%+ down, or REITs for truly passive exposure.',
-        'He should actually buy six or seven properties with even thinner down payments, because spreading the same $150K across more highly leveraged homes multiplies his upside without adding any meaningful risk',
-        'Real estate never falls in value, so the amount of leverage he uses simply does not matter, and he can safely run all three highly mortgaged properties alongside a demanding full-time job with no trouble'
+        'Nobody’s allowed to own 3 houses',
+        'A 5% drop wipes out all their money',
+        'They’d make too much, and pay more tax',
+        'Houses never go up in price'
       ],
       1,
-      'Maximum leverage is the fastest path to both wealth and bankruptcy. At 95% LTV, a 5% price decline (common in any normal correction) wipes out 100% of equity across all three properties. During the 2008 crisis, over-leveraged investors lost everything while conservative investors (50-70% LTV) survived. Three properties also means 12-24 hours/week of management, effectively a second job. A smarter approach: start with one property at 75-80% LTV, build experience, or invest in REITs for passive exposure with zero management burden.'
+      'After 2006, US house prices fell by more than a quarter. Lots of people lost everything they’d put in.'
     ),
 
     // Step 18, Simulation Finale
@@ -629,7 +630,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Real Estate Investing', [
+    summaryCards('A House You Don’t Live In', [
       { takeaway: 'Real estate generates returns through income and appreciation', detail: 'Rental income provides 6-8% cash-on-cash return; appreciation adds 3-5% annually. With leverage, total returns reach 10-12% historically. Key metrics: cap rate (NOI/Value), NOI (rent minus expenses), and cash-on-cash return (cash flow/cash invested).' },
       { takeaway: 'Leverage is the double-edged sword', detail: '20% down on a property that appreciates 5% yields a 25% return on equity. But the same leverage means a 20% price decline wipes out 100% of equity. Blackstone uses 50-65% LTV. The 2008 crisis destroyed over-leveraged investors while conservative ones bought the dip.' },
       { takeaway: 'REITs democratize real estate investing', detail: 'REITs returned 11.4% annually over 50 years, slightly outperforming stocks. They offer daily liquidity, instant diversification across thousands of properties, 3-5% dividend yields, and zero management burden. For most investors, REITs are the optimal real estate exposure.' }
@@ -637,7 +638,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Real Estate Investing',
+      'A House You Don’t Live In',
       'Cryptocurrency & Digital Assets',
       'You\'ll learn how blockchain works, what gives crypto value, the difference between Bitcoin and altcoins, DeFi, NFTs, and how to evaluate digital assets as part of a diversified portfolio.',
       25
@@ -665,18 +666,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 3, CRYPTOCURRENCY & DIGITAL ASSETS
   // ===============================================================
-  L(3,'Cryptocurrency & Digital Assets',40,[
+  L(3,'Two Pizzas for a Billion Dollars',40,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Cryptocurrency & Digital Assets',
-      'Bitcoin went from $0.08 in 2010 to over $73,000 in 2024, a 91,000,000% return. An early $100 investment would be worth over $91 million today. But along the way, it crashed 80%+ four separate times, wiping out millions of unprepared investors.',
-      'By the end of this lesson, you\'ll understand how blockchain technology works, why Bitcoin and Ethereum have value, the difference between coins/tokens/DeFi/NFTs, how to evaluate crypto as a portfolio allocation, and why most people lose money in crypto despite its explosive growth.',
+      'Two Pizzas for a Billion Dollars',
+      'In 2010, somebody paid 10,000 bitcoins for two pizzas. By 2025, those coins were worth more than $1 billion.',
+      'Learn what crypto is, and how people lose money on it.',
       'Line chart showing Bitcoin price history on a log scale: $0.08 (2010), $1K (2013), $20K (2017), $3K (2018 crash), $69K (2021), $16K (2022 crash), $73K (2024). Four 70-80% drawdowns circled in red.',
-      { type: 'line', title: 'Bitcoin Price History, 2010 to 2024', points: [{ label: '2010', value: '$0.08' }, { label: '2013', value: '$1,000' }, { label: '2017', value: '$20,000' }, { label: '2018 crash', value: '$3,200' }, { label: '2021', value: '$69,000' }, { label: '2024', value: '$73,000' }], trend: 'up', footer: 'Four crashes of 70% or more, yet every one set up a new high', sentiment: 'positive' }
+      { type: 'flow', title: 'What Were 10,000 Bitcoins Worth?', nodes: [{ label: 'May 2010', value: 'Two pizzas', sprite: 'food', explain: 'So about $40.' }, { label: 'December 2017', value: 'Almost $200 million', sprite: 'rocket', explain: 'Everybody’s talking about it.' }, { label: 'December 2018', value: 'About $32 million', sprite: 'chart-down', explain: 'It dropped by more than 80%.' }, { label: '2025', value: 'Over $1 billion', sprite: 'coin', explain: 'Could you have held on the whole time?' }] }
     ),
   
     // Step 2, Stakes Card
@@ -693,29 +694,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The technology',
-      'How Blockchain & Cryptocurrency Actually Work',
+      'A Notebook Nobody Can Erase',
       [
-        'A blockchain is a shared record kept by thousands of computers, not a bank. Bitcoin\'s has handled over $10 trillion since 2009, unhacked. Past entries cannot be edited.',
-      'Bitcoin (BTC) caps at 21 million coins. Ethereum (ETH) runs smart contracts, code that executes itself. Together ~65% of crypto. Others: Solana, Aave, Uniswap, Lido, stablecoins USDC, USDT, pegged to $1. Crypto topped $2.5 trillion in 2024, like France\'s GDP.'
+        'A blockchain is a notebook that thousands of computers share. Nobody can erase it.',
+        'A smart contract is code that runs by itself. Build a bank out of it, and that’s DeFi (decentralized finance). To size up a coin, look at its market cap (crypto): price times how many coins.',
       ],
       [
-        { term: 'Blockchain', definition: 'A decentralized, append-only digital ledger where transactions are verified by a network of computers using consensus mechanisms. Once recorded, data cannot be altered or deleted.', example: 'Bitcoin\'s blockchain records every BTC transaction since January 2009 across 15,000+ nodes worldwide, making it nearly impossible to forge or reverse a transaction.' },
-        { term: 'Smart Contract', definition: 'Self-executing code stored on a blockchain that automatically enforces agreement terms when conditions are met. No intermediary needed. Pioneered by Ethereum.', example: 'A DeFi lending protocol uses smart contracts to automatically liquidate a borrower\'s collateral if it drops below 150% of the loan value, no human intervention required.' },
-        { term: 'DeFi (Decentralized Finance)', definition: 'Financial services (lending, borrowing, trading, insurance) built on blockchain without traditional intermediaries like banks. Over $50 billion in total value locked (TVL).', example: 'Aave lets you earn 3-8% interest on stablecoins by lending them to borrowers, all through smart contracts, no bank takes a cut.' },
-        { term: 'Market Cap (Crypto)', definition: 'The total value of a cryptocurrency = current price multiplied by circulating supply. Used to compare the relative size of different crypto assets.', example: 'Bitcoin at $70K with 19.5M coins in circulation has a ~$1.37 trillion market cap, roughly equal to the entire GDP of Australia.' }
+        { term: 'Blockchain', definition: 'A list of who paid who, kept by thousands of computers at once.', example: 'It’s like the scoreboard at a game. Everybody saw it, so nobody can change it later.' },
+        { term: 'Smart Contract', definition: 'A deal written in code. It does what it says, all by itself.', example: 'It’s like a vending machine. Put the money in, and the snack drops.' },
+        { term: 'DeFi (Decentralized Finance)', definition: 'Loans and trading that run on code, with no bank in the middle.', example: 'You lend out your coins, and a program sends you the interest.' },
+        { term: 'Market Cap (Crypto)', definition: 'The price of one coin, times how many there are.', example: 'A million coins at $2 each? That’s $2 million.' }
       ],
       'Layered pyramid diagram: Base layer "Layer 1 Blockchains" (Bitcoin, Ethereum, Solana) in purple. Middle layer "DeFi & Infrastructure" (Aave, Uniswap, Chainlink) in green. Top layer "Applications" (NFTs, Gaming, RWA Tokens) in amber. Side annotation: Total market cap $2.5T+.',
       undefined,
-      { type: 'grid', title: 'The Crypto Ecosystem, Four Layers', items: [{ label: 'Layer 1 Blockchains', value: 'Bitcoin, Ethereum, Solana', color: '#A451E6' }, { label: 'DeFi Protocols', value: 'Aave, Uniswap, $50B+ locked', color: '#10B981' }, { label: 'Stablecoins', value: 'USDC, USDT, pegged to $1', color: '#3B82F6' }, { label: 'Applications', value: 'NFTs, gaming, tokenized assets', color: '#F59E0B' }], footer: 'The whole stack topped $2.5T in 2024, near the GDP of France', sentiment: 'positive' }
+      { type: 'comparison', title: 'Which Coin Is Bigger? (Example)', rows: [{ label: 'Coin A', value: '$500 each, 1 million coins', explain: 'That’s $500 million in all.' }, { label: 'Coin B', value: '1 cent each, 500 billion coins', explain: 'That’s $5 billion in all!' }, { label: 'So a cheap coin', value: 'Isn’t always a small one', explain: 'You have to multiply.' }], sentiment: 'positive' },
+      { recap: 'Crypto can go up like a rocket, and drop by 80%. Only put in what you could lose.' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'Ethereum processes over $1 trillion in annual transaction volume through smart contracts. If Ethereum is a "programmable blockchain," what is its PRIMARY advantage over Bitcoin?',
-      ['Ethereum settles simple payments slightly faster than Bitcoin, and that small speed edge is its main advantage', 'Ethereum can run self-executing code (smart contracts) that powers DeFi, NFTs, and decentralized applications, Bitcoin primarily stores value', 'Ethereum has a lower price per coin than Bitcoin, and a cheaper unit price is what makes it the better asset', 'Ethereum is run by a single company, and that central control is what makes it more reliable than Bitcoin'],
+      'A coin costs 1 cent, and there are 500 billion of them. “It could go to $1!” says your friend. What’s wrong with that?',
+      ['Nothing, because cheap coins go up the most', 'All of those coins would be worth $500 billion', 'You can’t ever buy something for just 1 cent', 'It’s against the law for a coin to hit $1'],
       1,
-      'Correct! While Bitcoin is digital gold (a store of value with a 21M hard cap), Ethereum is a decentralized computer. Smart contracts on Ethereum automatically execute financial agreements, lending, trading, insurance, without intermediaries. This programmability powers the $50B+ DeFi ecosystem, NFTs, DAOs, and tokenized real-world assets. Bitcoin stores value; Ethereum creates an entirely new financial infrastructure.',
-      'Not quite. Ethereum\'s killer feature is programmability through smart contracts, self-executing code that powers DeFi (decentralized lending, trading), NFTs, and decentralized apps. Bitcoin is primarily a store of value (digital gold). Ethereum is a decentralized computer that enables an entire financial ecosystem without banks or intermediaries.'
+      'That’s as much as some of the biggest companies on Earth. A low price doesn’t mean it has room to grow.',
+      'That’s as much as some of the biggest companies on Earth. A low price doesn’t mean it has room to grow.'
     ),
   
     // Step 5, Interactive Graph
@@ -814,24 +816,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order these events in Bitcoin\'s history from earliest to most recent:',[
-      'Satoshi Nakamoto publishes the Bitcoin whitepaper (2008)',
-      'First Bitcoin transaction: 10,000 BTC for two pizzas (2010)',
-      'Bitcoin reaches $1,000 for the first time (2013)',
-      'Bitcoin hits $20,000 during the ICO mania (2017)',
-      'Bitcoin crashes 83% to $3,200 during crypto winter (2018)',
-      'Bitcoin spot ETFs approved by the SEC (January 2024)'
+    ds('You send a friend some bitcoin. What happens first?',[
+      'You type in how much to send',
+      'You sign it with your secret key',
+      'Thousands of computers hear about it',
+      'They check that you really have it',
+      'It gets written in the notebook',
+      'Your friend has it, and nobody can undo it'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You\'ve decided to allocate $5,000 to crypto. Bitcoin is at $60,000 and social media is extremely bullish, everyone says it\'s going to $200K. How do you invest?',[
-      {label:'YOLO the full $5,000 into Bitcoin right now, it\'s going to the moon',outcome:'Buying a lump sum at peak euphoria is the worst timing strategy. If Bitcoin drops 40% (which has happened dozens of times), you\'re down $2,000 immediately. Emotional all-in buying during hype is how 80% of retail crypto investors lose money.',correct:false},
-      {label:'Split into $500/month over 10 months using dollar-cost averaging, and store on a hardware wallet',outcome:'Excellent strategy. DCA removes timing risk, you\'ll buy some at high prices and some at low prices, averaging out to a favorable cost basis. A hardware wallet ensures you control your own keys, protecting against exchange failures like FTX. This disciplined approach has historically outperformed lump-sum investing in volatile assets.',correct:true},
-      {label:'Skip Bitcoin and put it all into a trending meme coin your friend recommended',outcome:'Over 95% of altcoins and meme coins go to zero. Without real users, revenue, or technology, meme coins are pure speculation. Your friend\'s recommendation is a classic sign of a bubble. Stick to assets with proven network effects and institutional adoption.',correct:false}
+    sc('Bitcoin just hit a new high. Everybody online says it’ll triple. You have $5,000 that you won’t need for years. What do you do?',[
+      {label:'Put all $5,000 in today',outcome:'What if it drops by half next month? It’s done that lots of times.',correct:false},
+      {label:'Put in a little each month, or skip it',outcome:'Right. You don’t have to guess the best day, and a crash won’t ruin you.',correct:true},
+      {label:'Buy a brand-new coin your friend likes',outcome:'Most brand-new coins end up worth nothing.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('What percentage of retail crypto traders ultimately lose money, according to research studies?',20,95,80,'%'),
+    sl('You have $100 of a coin. It drops 80%. How much does it have to go up to get you back to $100?', 50, 600, 400, '%', 'You’re down to $20. To get back to $100, it has to go up 5 times. That’s 400%.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -855,15 +857,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('Your friend says: "I just moved my entire $20,000 savings to FTX because they have the best trading interface and highest yield on stablecoins." This was October 2022, one month before FTX collapsed. Using what you\'ve learned about crypto custody, exchange risk, and FTX, what would you advise?',
+    q('It’s October 2022. Your friend keeps $20,000 of crypto with a company called FTX. What’s the smartest thing to say?',
       [
-        'That sounds completely safe: FTX raised money from Sequoia Capital and other famous investors, and a backer that prestigious means customer deposits are fully protected no matter how the exchange runs its books',
-        'Never keep all your crypto on any single exchange. Move long-term holdings to a hardware wallet, diversify across multiple exchanges for trading, and never trust stablecoin yields that seem too high, they often indicate hidden risk. "Not your keys, not your crypto."',
-        'Just move the whole $20,000 to a different exchange that advertises an even higher stablecoin yield, since chasing the best advertised rate is the smartest way to keep crypto savings safe',
-        'Crypto is hopelessly risky, so he should sell every coin immediately, accept the loss, and move the entire amount into a basic bank savings account where it will earn a low fixed rate of interest'
+        '“Famous people love it, so you’re fine.”',
+        '“If it goes broke, your coins could go too.”',
+        '“It’s got a great app, so put in even more.”',
+        '“Crypto companies can’t go out of business.”'
       ],
       1,
-      'One month later, FTX collapsed and customers lost $8 billion. Even Sequoia Capital lost $210M, prestigious backers don\'t guarantee safety. The rules: (1) Self-custody with a hardware wallet for long-term holdings. (2) Never keep more on an exchange than you\'re actively trading. (3) Yields above market rates signal hidden risk, FTX\'s high yields were funded by lending customer deposits to Alameda. (4) Diversify exchange risk, never have 100% on one platform.'
+      'FTX went broke that November. About $8 billion of its customers’ money was missing.'
     ),
   
     // Step 18, Simulation Finale
@@ -905,7 +907,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Cryptocurrency & Digital Assets', [
+    summaryCards('Two Pizzas for a Billion Dollars', [
       { takeaway: 'Bitcoin is digital gold; Ethereum is a decentralized computer', detail: 'Bitcoin\'s 21M hard cap and 15-year track record make it a proven store of value ($1.3T market cap). Ethereum\'s smart contracts power a $50B+ DeFi ecosystem. Together they represent ~65% of all crypto value. Everything else is exponentially riskier.' },
       { takeaway: 'Strategy beats speculation, 80% of traders lose money', detail: 'Dollar-cost averaging a 5% allocation through entire boom-bust cycles has historically outperformed lump-sum buying or active trading. Position sizing ensures you can hold through 70-80% crashes without panic selling. Time in the market beats timing the market.' },
       { takeaway: 'Self-custody is non-negotiable after FTX', detail: 'FTX destroyed $8B in customer funds despite being backed by Sequoia Capital. Hardware wallets (Ledger, Trezor) store your keys offline. "Not your keys, not your crypto" is the most important rule in the entire ecosystem. Never trust an exchange with more than you\'re actively trading.' }
@@ -913,7 +915,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Cryptocurrency & Digital Assets',
+      'Two Pizzas for a Billion Dollars',
       'Commodities & Futures Trading',
       'You\'ll explore the world of physical commodities, gold, oil, wheat, and natural gas. Learn how futures contracts work, why gold is the ultimate safe haven, how oil prices move markets, and how commodity traders like Vitol and Trafigura make billions trading the physical goods that power civilization.',
       35
@@ -942,18 +944,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 4, COMMODITIES & FUTURES TRADING
   // ===============================================================
-  L(4,'Commodities & Futures Trading',45,[
+  L(4,'They Paid People to Take the Oil',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Commodities & Futures Trading',
-      'On April 20, 2020, oil futures prices went negative for the first time in history, traders were literally paying people to take oil off their hands at -$37.63 per barrel. Meanwhile, gold hit an all-time high of $2,075 as investors fled to safety. Two commodities, two opposite extremes, one wild day.',
-      'By the end of this lesson, you\'ll understand how commodities markets work, what futures contracts are and why they exist, how gold acts as a safe haven, how oil prices impact the global economy, and why understanding contango and backwardation can make or break a commodity trade.',
+      'They Paid People to Take the Oil',
+      'On April 20, 2020, a barrel of oil cost minus $37.63. That’s not a typo. People were paying to get rid of it.',
+      'Learn how people trade oil, gold and corn, and what can go wrong.',
       'Split chart: Left side shows WTI oil going negative (-$37.63) on April 20, 2020. Right side shows gold hitting $2,075 the same year. The contrast between the two illustrates commodity market extremes.',
-      { type: 'line', title: 'WTI Crude Oil Price, Early 2020', points: [{ label: 'Jan 2020', value: '$63' }, { label: 'Mar 2020', value: '$20' }, { label: 'Apr 19', value: '$18' }, { label: 'Apr 20', value: '-$37.63' }], trend: 'down', footer: 'Full storage tanks forced traders to pay buyers to take oil', sentiment: 'negative' }
+      { type: 'flow', title: 'How Oil Went Below Zero', nodes: [{ label: 'Everybody stays home', value: 'Nobody’s driving', sprite: 'house', explain: 'It’s spring 2020.' }, { label: 'The oil keeps coming', value: 'You can’t just turn it off', sprite: 'factory', explain: 'Millions of barrels a day.' }, { label: 'The tanks fill up', value: 'There’s nowhere to put it', sprite: 'lock', explain: 'And more’s on the way.' }, { label: '“Please take it!”', value: 'Minus $37.63 a barrel', sprite: 'price-tag', explain: 'They only had one more day to get rid of it.' }] }
     ),
   
     // Step 2, Stakes Card
@@ -970,29 +972,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The foundations',
-      'How Commodity Markets Work',
+      'Buy It Now, or Promise to',
       [
-        'Commodities are raw materials like oil and wheat, priced by supply and demand: when OPEC cuts output, prices spike. Futures, deals to buy later at a set price, cover things like 1,000 barrels of WTI crude for December.',
-      'Easiest access: commodity ETFs, funds that track prices, such as GLD, USO and DBA. Or producer stocks: ExxonMobil, Barrick Gold, Archer-Daniels-Midland. GLD holds gold bars in HSBC\'s vaults. Futures date to 1848 at the Chicago Board of Trade.'
+        'What it costs right now is the spot price. A futures contract is a promise to buy it later, at a price you pick today.',
+        'If later costs more than now, that’s contango. If later costs less than now, that’s backwardation.',
       ],
       [
-        { term: 'Futures Contract', definition: 'A standardized agreement to buy or sell a specific quantity of a commodity at a predetermined price on a specific future date. Traded on regulated exchanges like CME Group.', example: 'One WTI crude oil futures contract = 1,000 barrels. If you buy at $75/barrel and oil rises to $80, you profit $5,000 (1,000 x $5). If it falls to $70, you lose $5,000.' },
-        { term: 'Contango', definition: 'When futures prices are higher than the current spot price, the market expects prices to rise. Causes "roll yield drag" for long-term ETF holders as they repeatedly sell cheap expiring contracts and buy expensive new ones.', example: 'Oil spot price: $70. December futures: $75. March futures: $78. This contango means USO (oil ETF) gradually loses money even if oil stays flat, because it must constantly "roll" into more expensive contracts.' },
-        { term: 'Backwardation', definition: 'When futures prices are lower than the current spot price, the market expects prices to fall, or there\'s a current supply shortage. Beneficial for long-term commodity investors.', example: 'Gold spot: $2,000. December futures: $1,980. March futures: $1,960. Backwardation means gold ETF holders benefit from positive roll yield as they sell expensive expiring contracts and buy cheaper new ones.' },
-        { term: 'Spot Price', definition: 'The current market price for immediate delivery of a commodity. The "right now" price, as opposed to futures prices for delivery at a later date.', example: 'The spot price of gold on March 1, 2024 was $2,050 per troy ounce, this is what you\'d pay for physical gold delivered today.' }
+        { term: 'Futures Contract', definition: 'A promise to buy something later, at a price you agree on today.', example: 'A baker promises to buy wheat in July for $6, no matter what it costs then.' },
+        { term: 'Contango', definition: 'It costs more to get it later than to get it now.', example: 'Oil’s $70 today, and $76 in 6 months. Somebody has to store it until then.' },
+        { term: 'Backwardation', definition: 'It costs less to get it later than to get it now.', example: 'It’s a heat wave, and ice costs double today. Next month, it’ll be cheap.' },
+        { term: 'Spot Price', definition: 'What it costs if you want it right this minute.', example: 'The sign at the gas station is a spot price.' }
       ],
       'Flow diagram: "Commodity Markets" at top splits into four sectors, Energy (oil barrel icon, $2.5T annual), Metals (gold bar icon, $600B), Agriculture (wheat icon, $1.2T), Livestock (cow icon, $300B). Below: "How to Access" with three paths: Futures Contracts (direct, leveraged), Commodity ETFs (GLD, USO), Producer Stocks (XOM, GOLD).',
       undefined,
-      { type: 'grid', title: 'The Four Commodity Sectors', items: [{ label: 'Energy', value: 'Oil, natural gas, uranium', color: '#EF4444' }, { label: 'Metals', value: 'Gold, silver, copper', color: '#F59E0B' }, { label: 'Agriculture', value: 'Wheat, corn, soybeans', color: '#10B981' }, { label: 'Livestock', value: 'Cattle, hogs', color: '#AE66ED' }], footer: 'Reach them through futures, commodity ETFs, or producer stocks', sentiment: 'positive' }
+      { type: 'comparison', title: 'Oil’s $70 Today (Example)', rows: [{ label: 'In 6 months, it’s $76', value: 'Contango', explain: 'Storing it isn’t free.' }, { label: 'In 6 months, it’s $64', value: 'Backwardation', explain: 'People need it right now, so now costs extra.' }], sentiment: 'positive' },
+      { recap: 'Oil, gold and corn are real things. Somebody has to grow them, dig them up, or find a place to put them.' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'On April 20, 2020, WTI oil futures went to -$37.63/barrel. If the commodity has real value, how is a negative price even possible?',
-      ['Oil producers decided to give their oil away for free as a charitable gesture to help struggling consumers during the COVID lockdowns, and a free price simply rounded down into negative territory on screens', 'Futures holders who couldn\'t take physical delivery had to PAY someone to take the contract, because storage capacity was 100% full during COVID lockdowns, there was literally nowhere to put the oil', 'The exchange made a pricing error that day, because a real commodity with genuine value can never actually trade at a price below zero no matter how weak demand becomes for it', 'Oil had become permanently worthless, since the COVID demand collapse destroyed the long-term value of crude entirely and the negative print simply confirmed that the commodity would never be worth anything again'],
+      'You promised to buy 1,000 barrels of oil. It’s coming tomorrow, and every tank in town is full. What do you do?',
+      ['Keep it in your garage until the price goes up', 'Pay somebody else to take it off your hands', 'Just ignore it, because it’s only a piece of paper', 'Sell it to a gas station for a big profit'],
       1,
-      'Correct! Futures contracts require physical delivery at expiration. On April 20, 2020, storage tanks in Cushing, Oklahoma (the delivery point) were 100% full. Traders holding expiring contracts faced a nightmare: take delivery of 1,000 barrels with nowhere to put it. They were so desperate to avoid physical delivery that they paid $37.63/barrel for someone to take it off their hands. This event perfectly illustrates why understanding futures mechanics is essential.',
-      'Not quite. Futures contracts for oil require physical delivery at the delivery point (Cushing, Oklahoma). During COVID lockdowns, oil demand collapsed 30% overnight but production continued. Storage tanks filled to 100% capacity. Traders holding expiring contracts had to pay people to accept delivery because there was literally nowhere to store the oil. This is why futures prices can theoretically go infinitely negative.'
+      'And when everybody has to do that at once, the price goes below zero.',
+      'And when everybody has to do that at once, the price goes below zero.'
     ),
   
     // Step 5, Interactive Graph
@@ -1091,24 +1094,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order these events in the 2020 oil crisis from first to last:',[
-      'Oil trades at $63/barrel in January 2020 with normal demand',
-      'Saudi Arabia launches a price war by flooding the market with extra oil',
-      'COVID lockdowns reduce global oil demand by 30 million barrels/day',
-      'Storage tanks at Cushing, Oklahoma reach 100% capacity',
-      'WTI futures go negative at -$37.63/barrel on April 20, 2020',
-      'Oil recovers to $130/barrel by 2022 as economies reopen'
+    ds('How did oil go below zero? What’s first?',[
+      'A virus spreads around the world',
+      'People stop driving and flying',
+      'Extra oil starts to pile up',
+      'The storage tanks fill up',
+      'Traders can’t find anywhere to put it',
+      'They pay people to take it'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('It\'s early 2022. Inflation has surged to 7.5% and Russia is massing troops on Ukraine\'s border. You hold a 60/40 stock/bond portfolio with zero commodity exposure. How do you respond?',[
-      {label:'Do nothing, my stock/bond portfolio handles all market conditions',outcome:'In 2022, stocks fell 19% AND bonds fell 13%, the worst year for 60/40 in decades. Inflation at 9.1% further eroded purchasing power. Without commodities, you had zero hedge against the very inflation crushing your portfolio. Total real return: approximately -25%.',correct:false},
-      {label:'Add 10% commodities (5% gold via GLD + 5% broad commodities via DJP), reducing stocks to 55% and bonds to 35%',outcome:'Gold held flat as a safe haven while broad commodities surged 25%+ in 2022. Your 10% commodity allocation partially offset losses from stocks and bonds. The portfolio dropped ~12% instead of ~16%. Commodities proved their value as the only asset class with positive inflation correlation.',correct:true},
-      {label:'Go 100% into oil futures, Russia invading Ukraine will send oil to $200',outcome:'Oil did spike from $75 to $130, but then fell back to $70 by year-end. Timing commodity spikes is nearly impossible. 100% concentration in a single leveraged futures position could have destroyed your savings on the reversal. Geopolitical events are notoriously hard to trade profitably.',correct:false}
+    sc('You’re a farmer. Your corn will be ready in 6 months. It’s $5 a bushel now, and you lose money if it’s under $4. What do you do?',[
+      {label:'Wait, because the price might go up',outcome:'It might! Or everybody has a great crop, it drops to $3, and there goes the farm.',correct:false},
+      {label:'Lock in about $5 with a futures contract',outcome:'Right. You give up a bit of luck, and you get to sleep at night.',correct:true},
+      {label:'Stop growing corn forever',outcome:'There’s a much easier way.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('How many consecutive years has gold increased in value during major stock market crashes (2001-02, 2008, 2020)?',1,10,4,'years'),
+    sl('One oil contract is 1,000 barrels. You buy one, and oil goes up $3 a barrel. How much did you make?', 100, 10000, 3000, '$', '1,000 times $3 is $3,000. If oil drops $3, you lose just as much.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -1132,15 +1135,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('Your friend bought USO (oil ETF) in January 2020 at $60. By April 2020, oil hit -$37/barrel and USO dropped to $3. It\'s now 2024, oil is back to $75/barrel (higher than Jan 2020), but USO is only $72 per share after a 1-for-8 reverse split (equivalent to ~$9 pre-split). Why didn\'t USO recover with oil prices?',
+    q('A fund buys next month’s oil, over and over. Next month always costs more than this month. Oil ends the year right where it started. What about the fund?',
       [
-        'The fund\'s managers simply made a long string of bad trading calls, picking the wrong contracts month after month, and replacing the management team would have let USO track the oil price recovery normally',
-        'Contango drag, USO lost massive value from rolling futures contracts in contango during 2020-2021. Each monthly roll cost 5-15% as the futures curve was steeply contango. Even though oil recovered, the cumulative roll losses permanently destroyed USO\'s value.',
-        'Oil prices never genuinely recovered, and the reported climb back to $75 was misleading, so USO correctly stayed near its lows because the underlying commodity was still effectively worthless in real terms',
-        'USO quietly switched its holdings out of oil and into ordinary stocks, so the fund stopped tracking crude entirely and its share price drifted with the equity market rather than with the price of oil'
+        'It’s right where it started, too',
+        'It lost a little money every month',
+        'It made money, since oil costs more',
+        'It can’t lose, because oil is real'
       ],
       1,
-      'This is the most important lesson about commodity ETFs. USO uses futures contracts, not physical oil. During 2020-2021, oil was in extreme contango, each month\'s roll cost 5-15% as USO sold cheap expiring contracts and bought expensive new ones. Over 12+ months of steep contango, USO lost 80%+ of its value from roll costs alone, on top of the price decline. Even after oil recovered to $75+, USO never recovered because that roll loss is permanent. For long-term oil exposure, producer stocks (XOM, CVX) often outperform oil ETFs.'
+      'It keeps selling low and buying high. That’s what contango does to a fund.'
     ),
   
     // Step 18, Simulation Finale
@@ -1182,7 +1185,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Commodities & Futures Trading', [
+    summaryCards('They Paid People to Take the Oil', [
       { takeaway: 'Commodities are the only asset class that profits directly from inflation', detail: 'When inflation surged to 9.1% in 2022, stocks fell 19% and bonds fell 13%. But commodities soared: oil +55%, wheat +40%, gold +8%. Commodities ARE the things whose prices rise during inflation, making them the purest inflation hedge available.' },
       { takeaway: 'Understanding futures mechanics is non-negotiable', detail: 'Oil went to -$37/barrel because traders didn\'t understand physical delivery obligations. Commodity ETFs like USO lost 90% due to contango drag. Contango, backwardation, and roll yield determine whether commodity ETFs make or lose money, independent of the underlying commodity price.' },
       { takeaway: 'Gold is 5,000 years of proven crisis protection', detail: 'Gold rose during the 2001, 2008, and 2020 crises. Its near-zero stock correlation (0.03) makes it the purest portfolio diversifier. A 5-10% allocation reduces portfolio volatility by 10-15%. Central banks hold 36,000 tonnes because they trust gold more than other nations\' currencies.' }
@@ -1190,7 +1193,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Commodities & Futures Trading',
+      'They Paid People to Take the Oil',
       'Private Equity & Venture Capital',
       'You\'ll explore the world of private markets, where Sequoia Capital turned a $60M Airbnb investment into $4.8 billion, and Blackstone manages $1 trillion in assets. Learn how PE buyouts work, what venture capital bets on, J-curve dynamics, and why private markets have outperformed public stocks by 3-5% annually.',
       35
@@ -1219,18 +1222,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 5, PRIVATE EQUITY & VENTURE CAPITAL
   // ===============================================================
-  L(5,'Private Equity & Venture Capital',50,[
+  L(5,'Lots of Flops and One Facebook',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Private Equity & Venture Capital',
-      'Sequoia Capital invested $60 million in Airbnb before it went public. When Airbnb IPO\'d at a $100 billion valuation, Sequoia\'s stake was worth $4.8 billion, an 80x return. Meanwhile, Andreessen Horowitz (a16z) turned a $250,000 seed investment in Instagram into $78 million in 18 months when Facebook acquired it.',
-      'By the end of this lesson, you\'ll understand how private equity buyouts work, how venture capital funds startups, the J-curve of PE returns, why top-quartile PE funds outperform public stocks by 5%+ annually, and how firms like Blackstone, Sequoia, and a16z have built trillion-dollar empires in private markets.',
+      'Lots of Flops and One Facebook',
+      'In 2004, Peter Thiel put $500,000 into a little website for college students. It was Facebook. He made more than $1 billion.',
+      'Learn how people invest in companies that aren’t on the stock market.',
       'Bar chart comparing 20-year returns: Top-quartile PE (18.2%), Median PE (13.5%), S&P 500 (10.3%), Bottom-quartile PE (4.1%). The massive dispersion between top and bottom PE funds highlighted.',
-      { type: 'bars', title: 'Private Equity vs Public Markets, 20-Year Annual Return', items: [{ label: 'Top-Quartile PE', value: 100, displayValue: '18.2%' }, { label: 'Median PE', value: 74, displayValue: '13.5%' }, { label: 'S&P 500', value: 57, displayValue: '10.3%' }, { label: 'Bottom-Quartile PE', value: 23, displayValue: '4.1%' }], footer: 'A 14.1% gap separates the best PE funds from the worst', sentiment: 'positive' }
+      { type: 'comparison', title: 'You Put $10 in Each of 10 Startups (Example)', rows: [{ label: '7 go broke', value: '$0', explain: 'Ouch.' }, { label: '2 do okay', value: '$30 in all', explain: 'Nobody’s cheering.' }, { label: '1 takes off', value: '$500', explain: 'This one pays for everything.' }], sentiment: 'positive' }
     ),
   
     // Step 2, Stakes Card
@@ -1270,29 +1273,30 @@ const lessons: PathwayLesson[] = [
     // Step 4, First Teaching Slide (Core Concept)
     teachingSlide(
       'The private markets',
-      'How Private Equity & Venture Capital Create Value',
+      'Buy It, Fix It, Sell It',
       [
-        'Private equity firms, Blackstone, KKR, Apollo, buy companies with 50-70% debt, improve them, sell 4-7 years later. They manage $4.7 trillion, 13.5% median returns over 20 years. Venture capital firms, Sequoia, a16z (Andreessen Horowitz), Accel, fund startups; 60-70% return nothing.',
-      'Sequoia\'s $60M in Airbnb returned $4.8B; a16z\'s $250K in Instagram, $78M; Peter Thiel\'s $500K in Facebook, $1 billion. Funds dip in years 1-3, break even at 4-5, soar 5-10, so cash locks up 7-10 years, earning a 2-5% premium.'
+        'Buy a company with mostly borrowed money, fix it up, and sell it. That’s a leveraged buyout (LBO). You lose money at first: the j-curve.',
+        'With startups, one big winner pays for the flops: the Power law. The managers keep about 20% of the profit: Carried interest (carry).',
       ],
       [
-        { term: 'Leveraged Buyout (LBO)', definition: 'A PE acquisition strategy using significant debt (50-70% of purchase price) to buy a company. The acquired company\'s cash flows service the debt. Amplifies returns if the company improves, amplifies losses if it doesn\'t.', example: 'KKR\'s $25 billion buyout of RJR Nabisco in 1989 used $20B in debt and $5B in equity. The deal, immortalized in "Barbarians at the Gate", defined modern private equity.' },
-        { term: 'J-Curve', definition: 'The typical return pattern of a PE/VC fund: negative returns in years 1-3 (fees, costs, write-downs), breakeven around year 4-5, and positive returns in years 5-10 as exits occur. Shaped like the letter J.', example: 'A VC fund invested in 2020 might show -15% returns through 2023 (fee drag, early failures), then 0% by 2025, then +300% by 2030 as the winners IPO or get acquired.' },
-        { term: 'Carried Interest (Carry)', definition: 'The share of profits (typically 20%) that PE/VC fund managers earn above a minimum return threshold (hurdle rate, usually 8%). This is how fund managers get rich, aligned incentives with investors.', example: 'A VC fund raises $100M and returns $500M. After returning the $100M principal plus 8% hurdle, the GP takes 20% of the remaining $400M profit = $80M in carry.' },
-        { term: 'Power Law', definition: 'In venture capital, the phenomenon where a tiny percentage of investments generate the vast majority of returns. The top 1% of startups create more value than the other 99% combined.', example: 'In a typical VC fund of 30 investments: 20 will fail, 5 will break even, 4 will return 2-5x, and 1 will return 50-100x, that one investment returns the entire fund.' }
+        { term: 'Leveraged Buyout (LBO)', definition: 'You buy a whole company, and borrow most of the money to do it.', example: 'You buy a $100 bike to fix up. $30 is yours, and $70 is your brother’s.' },
+        { term: 'J-Curve', definition: 'You lose money for the first few years, and make it later.', example: 'You plant an apple tree. For years, it’s just work. Then come the apples.' },
+        { term: 'Carried Interest (Carry)', definition: 'The managers’ share of the profit. It’s often 20%.', example: 'You run the lemonade stand with your friends’ money. They made $10, so you keep $2.' },
+        { term: 'Power Law', definition: 'A few huge winners make almost all of the money.', example: 'You post 50 videos. One gets a million views, and nobody sees the rest.' }
       ],
       'J-curve diagram: X-axis shows years 1-10. Y-axis shows returns from -20% to +200%. Line dips to -15% in year 2 (fees/costs), crosses zero at year 5, then curves sharply upward to +150% by year 10 as exits accelerate. Key events labeled: "Capital calls" (year 1-3), "Breakeven" (year 5), "Exits & distributions" (years 6-10).',
       undefined,
-      { type: 'line', title: 'The Private Equity J-Curve, Fund Return by Year', points: [{ label: 'Year 1', value: '-8%' }, { label: 'Year 3', value: '-15%' }, { label: 'Year 5', value: '0%' }, { label: 'Year 7', value: '+60%' }, { label: 'Year 10', value: '+150%' }], trend: 'up', footer: 'Fees drag returns down early, then exits drive the hockey stick', sentiment: 'positive' }
+      { type: 'flow', title: 'Why It’s Called a J-Curve', nodes: [{ label: 'Years 1 to 3', value: 'You’re losing money', sprite: 'chart-down', explain: 'You’re paying fees, and nothing’s been sold.' }, { label: 'Years 4 and 5', value: 'You’re back to even', sprite: 'scales', explain: 'A few companies start to pay off.' }, { label: 'Years 6 to 10', value: 'Now you make money', sprite: 'chart-up', explain: 'They sell the winners.' }] },
+      { recap: 'You have to wait years, and most startups flop. So only lock up money that you won’t need.' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A VC fund invests in 30 startups. After 10 years: 20 failed completely (0x return), 5 returned the original investment (1x), 4 returned 3x, and 1 returned 50x. The fund started with $100M. Did the fund succeed or fail?',
-      ['Failed, because 20 of the 30 startups returned nothing at all, and a fund that loses two thirds of its individual bets cannot possibly end up ahead no matter how well the small handful of survivors performed', 'Succeeded, the power law kicked in. The one 50x winner alone returned $167M (more than the entire fund), plus the other winners added $65M. Total return: ~$232M on $100M invested, a 2.3x return despite 67% of investments failing.', 'Broke even, because in venture capital the winning investments and the losing investments always cancel each other out exactly, leaving the fund with the same $100M it originally started with', 'It is impossible to say whether the fund succeeded or failed, because the outcome depends entirely on the management fees charged, and those fees were never disclosed anywhere in the question'],
+      'A fund puts $1 million into each of 30 startups. 29 of them go broke. One turns into $90 million. How did it do?',
+      ['Terrible, because 29 out of 30 failed', 'Great, because it tripled its money', 'It broke even, after all those flops', 'Nobody can tell from those numbers'],
       1,
-      'Correct! This is exactly how venture capital works. Each of the 30 investments received ~$3.33M. The 20 failures lost $66.7M. The 5 break-evens returned $16.65M. The 4 at 3x returned $40M. And the one 50x winner returned $166.5M. Total: $223M on $100M invested = 2.23x. That single winner generated 75% of total returns. This is the power law, and why the best VC firms obsess over finding that one outlier.',
-      'Not quite. In venture capital, the failure rate doesn\'t determine success, the magnitude of winners does. With $3.33M per investment, the single 50x winner returned $167M alone, more than the entire $100M fund. The power law means VC math works even with 67% failure rates, as long as you find one massive winner. Peter Thiel\'s $500K in Facebook returned $1B, that\'s the game.'
+      'It put in $30 million, and got back $90 million. One winner paid for all of it.',
+      'It put in $30 million, and got back $90 million. One winner paid for all of it.'
     ),
   
     // Step 5, Interactive Graph
@@ -1368,24 +1372,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order the stages of a typical private equity buyout from first to last:',[
-      'Source the deal, identify an undervalued or underperforming company',
-      'Perform due diligence, analyze financials, operations, management, and market',
-      'Structure the acquisition, typically 50-70% debt, 30-50% equity',
-      'Implement operational improvements, new management, cost cuts, growth initiatives',
-      'Grow the company, add-on acquisitions, expand markets, invest in technology',
-      'Exit the investment, sell to another company, another PE firm, or IPO (4-7 years)'
+    ds('A firm buys a pizza chain. What’s first?',[
+      'Find a chain that isn’t run very well',
+      'Check its books',
+      'Borrow most of the money, and buy it',
+      'Fix the slow kitchens',
+      'Open in more towns',
+      'Sell it for a lot more'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You\'re an accredited investor with $500K to allocate to private markets. A fund-of-funds offers access to a portfolio of PE and VC funds with a 10-year lockup, 2% annual management fee, and 20% carried interest above an 8% hurdle. What\'s the optimal approach?',[
-      {label:'Invest the full $500K into one PE fund for maximum concentration',outcome:'Concentrating in a single PE fund is extremely risky. If that fund\'s vintage year is poor (like 2007 pre-crisis), returns could be below 5%. Diversifying across multiple vintages, strategies (buyout + VC + growth), and managers dramatically reduces the risk of picking a bottom-quartile fund.',correct:false},
-      {label:'Split $500K across a diversified fund-of-funds covering 3-4 vintage years, mixing buyout PE and venture capital',outcome:'Excellent approach. Diversifying across vintage years smooths the J-curve and reduces timing risk. Mixing PE buyout (lower volatility, 12-15% targets) with VC (higher volatility, 15-25% targets) creates a balanced private markets allocation. The fund-of-funds handles manager selection, critical given the 14.1% gap between top and bottom funds.',correct:true},
-      {label:'Skip private markets entirely, the fees are too high',outcome:'While PE fees (2% + 20% carry) are high, top-quartile funds still deliver 15%+ NET returns after fees. The illiquidity premium and operational improvements generate returns that justify the cost, if you access quality managers. Avoiding PE entirely means missing the asset class that has outperformed public equities for 30+ years.',correct:false}
+    sc('A fund wants $10,000 from you. You can’t touch it for 10 years. But you’ll need it for college in 3. What do you do?',[
+      {label:'Put it in, because the winners are huge',outcome:'And in 3 years, you can’t pay for college.',correct:false},
+      {label:'Say no, because you’ll need it soon',outcome:'Right. Only lock up money that you won’t miss.',correct:true},
+      {label:'Put it in, and ask for it back early',outcome:'They’ll say no. Or you’ll have to sell your spot for a lot less.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('What is the approximate annual return gap between top-quartile and bottom-quartile private equity funds?',2,20,14,'%'),
+    sl('You buy a company for $100. $30 is yours, and $70 is a loan. You sell it for $130. How much did you make on your $30?', 10, 300, 100, '%', 'You pay back the $70, and keep $60. You doubled your money! (We skipped the interest.)'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -1409,15 +1413,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('A university endowment invested $10M in a PE fund in 2019 (vintage year 2019). It\'s now 2022 and the fund is showing -8% returns. The investment committee is panicking and wants to sell the position on the secondary market at a 25% discount. What should you advise?',
+    q('It’s year 3 of a 10-year fund, and you’re down 8%. “Sell your spot, even for 25% less!” says your friend. What do you do?',
       [
-        'Sell the position immediately, because a fund showing negative returns three years in is clearly a failed investment, and accepting the 25% secondary-market discount now is the only way to stop the losses from getting worse from here',
-        'The fund is in the J-curve\'s expected negative phase. Years 1-3 of PE funds routinely show negative returns due to management fees, deal costs, and early write-downs. Selling at -8% on the secondary market (at a 25% discount) would lock in a ~33% loss precisely when the fund is designed to be at its lowest point. Hold through to years 5-10 when exits should drive returns positive.',
-        'Commit a large amount of fresh capital to the same fund right now to average down the cost basis, since a temporarily negative return is always a buying signal and doubling the position will speed up the eventual recovery',
-        'Ask the fund manager to sell every portfolio company and move the proceeds into a public stock index, so the endowment swaps its illiquid private holdings for liquid equities and escapes the negative return immediately'
+        'Sell, because it’s clearly a terrible fund',
+        'Wait, because it’s normal to be down early',
+        'Sell half, and cross your fingers',
+        'Ask the fund for all of your fees back'
       ],
       1,
-      'This is a textbook J-curve situation. A 2019 vintage PE fund showing -8% in 2022 is performing exactly as expected. The fund made investments in 2019-2021, paid 2% annual management fees, and some early portfolio companies may have been marked down. The value creation phase (operational improvements, growth) takes 3-5 years. Exits (IPOs, sales) typically occur in years 5-8. Selling a PE fund in the J-curve trough at a 25% secondary discount would crystallize a ~33% loss right before the expected recovery phase.'
+      'You’re at the bottom of the J. You’ve paid the fees, and nobody’s sold the winners yet.'
     ),
   
     // Step 18, Simulation Finale
@@ -1459,7 +1463,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Private Equity & Venture Capital', [
+    summaryCards('Lots of Flops and One Facebook', [
       { takeaway: 'Manager selection is 5x more important than in public markets', detail: 'Top-quartile PE funds return 18.2% annually; bottom-quartile return 4.1%. That 14.1% annual gap dwarfs the 2-3% dispersion in public equities. In private markets, WHO you invest with matters more than HOW MUCH you invest. Access to Sequoia, Blackstone, or a16z is the real competitive advantage.' },
       { takeaway: 'The J-curve is a feature, not a bug', detail: 'PE funds show negative returns in years 1-3, breakeven at year 5, and hockey-stick positive in years 6-10. This pattern is expected and reflects the time needed for operational improvements and exits. Investors who panic during the J-curve trough (selling at discounts on the secondary market) crystallize losses right before the recovery.' },
       { takeaway: 'Venture capital is a power-law game', detail: 'Most VC investments (60-70%) fail completely. But one 50-100x winner can return the entire fund. Sequoia\'s $60M in Airbnb became $4.8B. Thiel\'s $500K in Facebook became $1B. VC math works not because most bets win, but because the winners are so massive that they dwarf all losses combined.' }
@@ -1467,7 +1471,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Private Equity & Venture Capital',
+      'Lots of Flops and One Facebook',
       'Hedge Fund Strategies',
       'You\'ll explore hedge fund strategies, from Ray Dalio\'s "All Weather" approach at Bridgewater ($150B AUM) to Renaissance Technologies\' Medallion Fund (66% annual returns for 30 years). Learn about long/short equity, global macro, event-driven strategies, and why hedge funds charge "2 and 20" for what they claim is uncorrelated alpha.',
       35
@@ -1496,18 +1500,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 6, HEDGE FUND STRATEGIES
   // ===============================================================
-  L(6,'Hedge Fund Strategies',50,[
+  L(6,'The Million-Dollar Bet',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Hedge Fund Strategies',
-      'Renaissance Technologies\' Medallion Fund returned 66% annually before fees (39% after fees) for over 30 years, turning $1 invested in 1988 into over $42,000 by 2020. It is widely considered the greatest investment fund in history. Meanwhile, Bridgewater Associates became the world\'s largest hedge fund ($150B AUM) by pioneering risk parity and the "All Weather" portfolio.',
-      'By the end of this lesson, you\'ll understand what hedge funds actually do, the major strategies (long/short, global macro, quant/systematic, event-driven), how "2 and 20" fees work and whether they\'re justified, and why most hedge funds underperform while a few generate legendary returns.',
+      'The Million-Dollar Bet',
+      'Warren Buffett bet $1 million that a boring index fund would beat the smartest hedge funds for 10 years. It wasn’t even close.',
+      'Learn what hedge funds do, and why their fees matter so much.',
       'Bar chart comparing 30-year annualized returns: Medallion Fund (66% gross / 39% net), Bridgewater Pure Alpha (12%), Top-quartile HF (10.5%), HFRI Index (7.2%), S&P 500 (10.3%). Medallion towering above all others.',
-      { type: 'bars', title: '30-year annualized returns', items: [{ label: 'Medallion (gross)', value: 66, displayValue: '66%' }, { label: 'Medallion (net)', value: 39, displayValue: '39%' }, { label: 'Bridgewater Pure Alpha', value: 12, displayValue: '12%' }, { label: 'Top-quartile hedge fund', value: 10.5, displayValue: '10.5%' }, { label: 'S&P 500', value: 10.3, displayValue: '10.3%' }, { label: 'HFRI index', value: 7.2, displayValue: '7.2%' }], footer: 'One fund towers over the industry. The index does not beat the S&P.', sentiment: 'positive' }
+      { type: 'comparison', title: 'Ten Years Later, at the End of 2017', rows: [{ label: 'The boring index fund', value: 'Up 126%', explain: 'It just owns 500 big companies.' }, { label: 'The hedge funds', value: 'Up 36%', explain: 'That’s the average, after their fees.' }], sentiment: 'positive' }
     ),
   
     // Step 2, Stakes Card
@@ -1524,29 +1528,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The strategies',
-      'How Hedge Funds Actually Make Money',
+      'What Does a Hedge Fund Do?',
       [
-        'Hedge funds pool money, using borrowing and bets on falling prices to profit in any market, managing $4.5 trillion. Strategies: long/short equity (30%), global macro (Soros shorted the British pound, gaining $1B), quant (Renaissance Technologies\' Medallion Fund), event-driven.',
-      'Fees are "2 and 20": 2% of assets plus 20% of profits. A $1B fund up 15% earns $150M, the manager keeps $20M plus $26M, or $46M. Fair for the top 10%, not for funds trailing the S&P 500.'
+        'Hedge funds can bet that a stock will drop. That’s short selling. Many borrow money to bet bigger. That’s leverage.',
+        'They’re all after alpha: beating the market because you’re good, not lucky. Risk parity splits up the risk evenly, not the money.',
       ],
       [
-        { term: 'Short Selling', definition: 'Borrowing shares and selling them, hoping to buy them back at a lower price. Profits when prices fall. Risk is theoretically unlimited since prices can rise infinitely.', example: 'A hedge fund shorts Tesla at $400. If Tesla falls to $200, they profit $200/share. But if Tesla rises to $800, they lose $400/share. This asymmetric risk is why shorting is considered the most dangerous strategy in finance.' },
-        { term: 'Alpha', definition: 'Returns above what would be expected given the fund\'s market exposure (beta). True alpha means the manager generated returns through skill, not just by taking market risk. The holy grail of investing.', example: 'A fund that returns 15% when the market returns 10% has 5% alpha, if the extra return came from stock selection skill, not leverage or hidden risk factors.' },
-        { term: 'Leverage', definition: 'Using borrowed money or derivatives to amplify exposure beyond the capital invested. A fund with 2x leverage has $2 of market exposure for every $1 of investor capital.', example: 'Bridgewater\'s "risk parity" approach uses leverage on bonds to equalize risk contributions across asset classes. A 10% bond allocation levered 3x provides the same risk as a 30% stock allocation.' },
-        { term: 'Risk Parity', definition: 'An allocation strategy that equalizes risk contributions from each asset class rather than dollar amounts. Pioneered by Bridgewater\'s Ray Dalio. Uses leverage on lower-volatility assets (bonds) to balance risk with higher-volatility assets (stocks).', example: 'Instead of 60% stocks / 40% bonds (where stocks provide 90% of the risk), risk parity might be 25% stocks / 55% bonds (levered) / 10% commodities / 10% gold, each contributing ~25% of total portfolio risk.' }
+        { term: 'Short Selling', definition: 'You borrow a share, sell it, and hope to buy it back for less.', example: 'You borrow a friend’s game, sell it for $50, and buy one for $30 to give back.' },
+        { term: 'Alpha', definition: 'What you make on top of the market, because you’re good at it.', example: 'Everybody got 5 points for free. You got 8. Your alpha is 3.' },
+        { term: 'Leverage', definition: 'Using borrowed money, so your wins and losses are bigger.', example: 'You have $10, and borrow $10. Now every win counts twice. So does every loss.' },
+        { term: 'Risk Parity', definition: 'Everything you own causes the same amount of risk.', example: 'Two kids on a seesaw. The heavier one sits closer to the middle.' }
       ],
       'Four-quadrant diagram showing hedge fund strategies: Top-left "Long/Short Equity" (30% of funds, buys longs and shorts), Top-right "Global Macro" (15% of funds, currencies/rates/commodities), Bottom-left "Quantitative" (25% of funds, algorithms/AI/models), Bottom-right "Event-Driven" (15% of funds, mergers/bankruptcies/restructurings). Center: Total HF AUM $4.5T.',
       undefined,
-      { type: 'comparison', title: 'Four Major Hedge Fund Strategies', rows: [{ label: '~30% of all hedge funds', value: '~15% of all hedge funds' }, { label: 'Target: 8-15% with lower vol', value: 'Soros: $1B in one day' }, { label: '~25% of all hedge funds', value: '~15% of all hedge funds' }, { label: 'Medallion: 66% annual', value: 'Target: 10-18% returns' }], footer: 'Global Hedge Fund AUM: ~$4.5 Trillion', sentiment: 'positive' }
+      { type: 'flow', title: 'You Give Them $100 (Example)', nodes: [{ label: 'They make 10%', value: 'You’re up $10', sprite: 'chart-up', explain: 'Not bad!' }, { label: 'They take 2% of it all', value: 'That’s $2', sprite: 'receipt', explain: 'They take this even if they lose money.' }, { label: 'They take 20% of the profit', value: 'That’s $2 more', sprite: 'receipt', explain: 'It’s called “2 and 20.”' }, { label: 'You keep $6', value: 'Out of $10', sprite: 'wallet', explain: 'Most index funds take just a few cents.' }] },
+      { recap: 'A few hedge funds are amazing. But after the fees, most don’t beat a boring index fund.' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'Warren Buffett bet $1 million that a simple S&P 500 index fund would beat a basket of hedge funds over 10 years (2007-2017). The index fund returned 125.8% while the hedge funds returned an average of 36%. What does this tell us about hedge fund investing?',
-      ['Hedge funds are outright scams, so the bet proves the entire industry produces no real value and exists only to enrich managers at the direct expense of every client who is naive enough to hand them money', 'The AVERAGE hedge fund underperforms after fees, but this doesn\'t mean all hedge funds are bad, it means fee structure and manager selection are critical. Most hedge fund returns don\'t justify "2 and 20" fees, but the top decile (Medallion, Citadel, Bridgewater) generates genuine alpha.', 'A passive index fund will always beat every hedge fund, so the bet proves that manager skill is a myth and that no fund anywhere can ever deliver returns that justify charging a performance fee on profits', 'Fees barely matter to the outcome, so the bet really proves the hedge funds simply picked the wrong stocks for a decade and would have won the wager easily if they had just chosen better positions'],
+      'A fund makes 20% on your $100. It takes $2, plus 20% of the $20 it made. How much of that $20 do you keep?',
+      ['$18', '$14', '$16', '$20'],
       1,
-      'Correct! Buffett\'s bet proved that the AVERAGE hedge fund is a bad deal after fees, the "2 and 20" structure eats so much return that most funds can\'t beat a free index fund. BUT: this is an average. Renaissance\'s Medallion returned 66% annually. Citadel made $16B in 2022. Bridgewater\'s All Weather protected investors during multiple crashes. The lesson isn\'t "avoid hedge funds", it\'s "only invest in hedge funds if you can access truly exceptional managers generating genuine alpha, not just expensive beta."',
-      'Not quite. Buffett\'s bet showed that the average hedge fund doesn\'t justify its fees, "2 and 20" on mediocre performance is worse than a free index fund. But the story is nuanced: the top 10% of hedge funds generate genuine alpha that justifies fees. The lesson: most investors should stick to index funds, but institutional investors with access to elite managers can benefit from hedge fund strategies that provide truly uncorrelated returns.'
+      '20% of $20 is $4. Take away the $4 and the $2, and you keep $14.',
+      '20% of $20 is $4. Take away the $4 and the $2, and you keep $14.'
     ),
   
     // Step 5, Interactive Graph
@@ -1645,24 +1650,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order these hedge fund strategies from LOWEST average risk to HIGHEST average risk:',[
-      'Market-Neutral (equal long and short positions, near-zero market exposure)',
-      'Risk Parity (balanced risk across asset classes with moderate leverage)',
-      'Long/Short Equity (net long bias, reduced but present market exposure)',
-      'Event-Driven (concentrated bets on merger outcomes and corporate events)',
-      'Global Macro (large leveraged directional bets on currencies, rates, commodities)',
-      'Distressed Debt (buying bonds of near-bankrupt companies, binary outcomes)'
+    ds('You think a stock will drop, so you short it. What’s first?',[
+      'Borrow a share from somebody',
+      'Sell it for $50',
+      'Wait for the price to drop',
+      'Buy a share for $30',
+      'Give that share back',
+      'Keep the $20'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You\'re an investment advisor. A client with $2M wants to allocate $400K (20%) to hedge funds. They believe all hedge funds protect against market crashes. How do you advise them?',[
-      {label:'Invest the full $400K in a long/short equity fund, it has "long" and "short" in the name, so it must be hedged',outcome:'Long/short equity funds typically have a net long bias of 30-60%. They fell 15-30% in 2008 alongside stocks. The "short" component reduces but doesn\'t eliminate market risk. A client expecting full crash protection from L/S equity will be shocked when their "hedge" fund drops 20% during a crisis.',correct:false},
-      {label:'Split the allocation: $200K in a managed futures/CTA fund (true crisis protection) and $200K in a market-neutral quant fund (genuine alpha), and educate the client that most hedge funds don\'t actually hedge against crashes',outcome:'Excellent approach. Managed futures historically profit during prolonged market crashes (they made money in 2008 and 2022). Market-neutral quant strategies target alpha with near-zero market exposure. Educating the client that "hedge fund" doesn\'t mean "hedged against everything" prevents dangerous misunderstandings. This allocation provides genuine diversification benefits.',correct:true},
-      {label:'Put everything in the hedge fund with the highest recent returns, past performance predicts future results',outcome:'Hedge fund performance has low persistence, last year\'s top fund is often next year\'s laggard. Chasing recent performance in hedge funds is as dangerous as in mutual funds. The best approach is selecting strategies with structural advantages (managed futures for crisis alpha, market-neutral for genuine alpha) rather than chasing hot performance.',correct:false}
+    sc('“Hedge funds can’t lose money. It’s right there in the name!” says a friend. They want to put in half their savings. What do you say?',[
+      {label:'“Great idea! Go for it.”',outcome:'In 2008, the average hedge fund lost about 19%.',correct:false},
+      {label:'“They lose money all the time. Be careful.”',outcome:'Right. A safe name doesn’t make it safe.',correct:true},
+      {label:'“Just pick the one that won last year.”',outcome:'Last year’s winner is often next year’s loser.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('The HFRI Hedge Fund Index returned approximately what percentage annually over the past 20 years, BELOW the S&P 500\'s 10.3%?',3,10,7,'%'),
+    sl('You short a stock at $50. It climbs to $200, and you have to buy it back. How much did you lose?', 10, 300, 150, '$', 'You sold it for $50, and paid $200. And there’s no limit to how high it can go!'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -1686,15 +1691,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('A friend says: "I\'m putting my $50,000 savings into a hedge fund because they always make money, that\'s what \'hedge\' means." They earn $60K/year and this is their entire savings. Based on everything you\'ve learned, what are the THREE biggest problems with this plan?',
+    q('Two funds both make 8% a year. One takes $3 out of every $100, every year. The other takes almost nothing. Who’s ahead in 30 years?',
       [
-        'Nothing is wrong with the plan, because the word "hedge" guarantees the fund cannot lose money, and putting an entire emergency cushion into one fund is fine as long as that fund has posted positive returns in every recent year of its history',
-        '(1) The average hedge fund UNDERPERFORMS the S&P 500 after fees, 7.2% vs 10.3% over 20 years. (2) Most hedge funds require accredited investor status ($200K+ income or $1M+ net worth), they likely don\'t qualify. (3) Hedge funds have lockup periods (1-3 years) with no withdrawals, putting 100% of savings in an illiquid investment with no emergency access is reckless.',
-        'The only real problem is that $50,000 is too little, because hedge funds reward larger accounts with better terms, so the friend should borrow more and invest a six-figure sum to unlock the fund\'s strongest performance tier',
-        'The plan is impossible because hedge funds are illegal for anyone who is not a licensed financial professional, so the friend would be barred from investing and should instead leave the entire $50,000 sitting in a checking account'
+        'The pricey one, since you get what you pay for',
+        'The cheap one, by a whole lot',
+        'It’s a tie, because they both make 8%',
+        'The one with the nicer office'
       ],
       1,
-      'Three critical problems: (1) Performance, the AVERAGE hedge fund returns 7.2% after fees vs 10.3% for a free S&P 500 index fund. Without access to the top 10% of managers, they\'d likely be better off in an index fund. (2) Access, at $60K income and $50K net worth, they almost certainly aren\'t an accredited investor ($200K income or $1M net worth required). Most hedge funds won\'t accept them. (3) Concentration/liquidity, 100% of savings in one illiquid investment violates every rule of personal finance. Hedge funds have lockup periods, and an emergency would leave them unable to access their own money.'
+      'A small fee, every year, for 30 years, isn’t small at all.'
     ),
   
     // Step 18, Simulation Finale
@@ -1736,7 +1741,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Hedge Fund Strategies', [
+    summaryCards('The Million-Dollar Bet', [
       { takeaway: 'The average hedge fund is a bad deal, but the best are extraordinary', detail: 'The HFRI Index returned 7.2% annually (below the S&P 500\'s 10.3%). Warren Buffett proved average hedge funds lose to index funds. But Renaissance\'s Medallion returned 66% annually. Soros made $1B in a day. Citadel earned $16B in 2022. The lesson: hedge fund investing only works with access to exceptional managers.' },
       { takeaway: '"2 and 20" fees destroy most of the value', detail: 'On 10% gross returns, "2 and 20" takes 33% of profits, leaving investors with 6.4% net. Over 20 years, fees consume $1.2M+ of a $1M investment\'s growth. Only funds generating 15%+ gross returns consistently justify the fee structure, that\'s roughly 10-15% of all hedge funds.' },
       { takeaway: 'Strategy selection matters more than manager selection', detail: 'Managed futures profit during crises (positive in 2008 and 2022). Market-neutral quant strategies provide genuine uncorrelated alpha. Long/short equity still has significant market exposure. Global macro offers diversification but is highly dependent on manager conviction. Choose strategies for their structural properties, then find the best managers within those strategies.' }
@@ -1744,7 +1749,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Hedge Fund Strategies',
+      'The Million-Dollar Bet',
       'Collectibles, Art & Alternative Assets',
       'You\'ll discover the fascinating world of tangible alternative investments, fine art (a Basquiat painting sold for $110.5M), classic cars (a Ferrari 250 GTO sold for $70M), wine, rare sneakers, and sports memorabilia. Learn how fractional ownership platforms are making collectibles accessible, the risks of illiquid passion assets, and whether NFTs represent the future of digital collectibles.',
       35
@@ -1772,18 +1777,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 7, COLLECTIBLES, ART & ALTERNATIVE ASSETS
   // ===============================================================
-  L(7,'Collectibles, Art & Alternative Assets',45,[
+  L(7,'From £45 to $450 Million',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Collectibles, Art & Alternative Assets',
-      'In March 2021, digital artist Beeple sold an NFT, "Everydays: The First 5000 Days", for $69.3 million at Christie\'s, making it the third-most-expensive artwork ever sold by a living artist. Meanwhile, a 1952 Mickey Mantle baseball card sold for $12.6 million in 2022, and a single bottle of 1945 Romanee-Conti wine fetched $558,000.',
-      'By the end of this lesson, you\'ll understand how collectibles, fine art, wine, trading cards, and NFTs work as alternative investments, how to evaluate them, the unique risks involved, and why Banksy shredded a painting worth $1.4 million, only to see it resell for $25.4 million.',
+      'From £45 to $450 Million',
+      'In 1958, an old painting sold for £45. In 2017, the same painting sold for $450 million. People had decided it was by Leonardo da Vinci.',
+      'Learn what makes art and cards worth money, and what eats your profit.',
       'Timeline showing record sales: 1994, Picasso $29M, 2017, da Vinci Salvator Mundi $450M, 2021, Beeple NFT $69.3M, 2022, Mickey Mantle card $12.6M',
-      { type: 'comparison', title: 'Record Collectible Sales, A New Asset Class', rows: [{ label: '1994', value: '2017' }, { label: '2021', value: '1994' }, { label: '2022', value: '1994' }, { label: '$29M', value: '$450M' }, { label: '$69.3M', value: '$29M' }, { label: '$12.6M', value: '$29M' }], footer: 'Sources: Christie\'s, Sotheby\'s, PWCC', sentiment: 'positive' }
+      { type: 'flow', title: 'One Painting’s Wild Trip', nodes: [{ label: '1958', value: '£45', sprite: 'price-tag', explain: '“It’s just a copy.”' }, { label: '2005', value: 'Under $10,000', sprite: 'magnifier', explain: '“Hmm. Let’s take a closer look.”' }, { label: '2013', value: '$127.5 million', sprite: 'gem', explain: '“It’s real!”' }, { label: '2017', value: '$450 million', sprite: 'trophy', explain: 'It’s the most anybody’s ever paid at an auction for art.' }] }
     ),
   
     // Step 2, Stakes Card
@@ -1800,29 +1805,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The foundations',
-      'Collectibles & Art as Investments',
+      'Is It Real? Prove It',
       [
-        'Collectibles are rare physical items people invest in. The market tops $400 billion: art ($65B), wine ($5B), cards ($13B), cars ($30B+), watches ($20B+), sneakers ($6B+). Artprice100, an index of 100 top-selling artists, returned about 8.9% yearly over two decades.',
-      'Correlation measures how closely two things move together. Art scores 0.04 versus the S&P 500. In 2008 art fell 19%, stocks fell 57%. Masterworks, Rally, Otis sell $20 Banksy shares. Gen Z drove Beeple\'s $69.3M 2021 NFT, later down 95%+.'
+        'Authentication is checking that it’s real. Provenance is the list of everybody who’s owned it. No list, no big price.',
+        'Blue-chip art is by names that everybody knows. Can’t afford a whole painting? Fractional ownership lets you buy a slice.',
       ],
       [
-        { term: 'Provenance', definition: 'The documented history of ownership for an artwork or collectible, tracing back to its creation. Complete provenance significantly increases value and protects against fraud.', example: 'A Picasso painting with an unbroken chain of ownership from the artist to current owner is worth far more than one with gaps in its provenance.' },
-        { term: 'Fractional Ownership', definition: 'Dividing a high-value asset into shares that multiple investors can buy. Platforms like Masterworks sell shares of paintings for $20-$500, democratizing access to blue-chip art.', example: 'Masterworks bought a Banksy painting for $1.5M and sold shares to 1,200 investors at $20 each. When the painting sold for $2.8M, each share nearly doubled.' },
-        { term: 'Authentication', definition: 'The process of verifying that a collectible is genuine, not counterfeit. Critical for art (forgeries account for 10-20% of the market), trading cards (PSA grading), and wine (corks, labels, fill levels).', example: 'A PSA 10 (gem mint) 1st edition Charizard Pokemon card is worth $420,000. The same card without PSA authentication might be worth $10,000, or be worthless if fake.' },
-        { term: 'Blue-Chip Art', definition: 'Works by established, widely recognized artists whose auction prices are consistently high and relatively stable. The top tier includes Picasso, Warhol, Basquiat, Monet, and Banksy.', example: 'Andy Warhol\'s works have appreciated an average of 9.1% annually over 30 years. His "Shot Sage Blue Marilyn" sold for $195 million in 2022.' }
+        { term: 'Provenance', definition: 'The story of who’s owned it, all the way back.', example: '“My grandpa caught this ball at the game, and here’s his ticket.”' },
+        { term: 'Fractional Ownership', definition: 'Lots of people each own a slice of one thing.', example: 'You and 9 friends buy one $100 card. You each own $10 of it.' },
+        { term: 'Authentication', definition: 'An expert checks if it’s the real thing.', example: 'Somebody looks at your sneakers with a magnifying glass, and checks the stitches.' },
+        { term: 'Blue-Chip Art', definition: 'Art by people so famous that it’s easier to sell.', example: 'Think Picasso, not your neighbor.' }
       ],
       'Pyramid diagram showing collectibles market tiers: Top tier ($1M+), blue-chip art, rare wines, museum-grade collectibles; Mid tier ($10K-$1M), emerging artists, vintage watches, graded sports cards; Entry tier ($20-$10K), fractional shares, trending sneakers, Pokemon cards, prints. Each tier shows estimated market size and typical returns.',
       undefined,
-      { type: 'bars', title: 'Collectibles Market, $400B+ and Growing', items: [{ label: 'Fine Art', value: 100, displayValue: '$65B/yr' }, { label: 'Trading Cards', value: 20, displayValue: '$13B' }, { label: 'Classic Cars', value: 46, displayValue: '$30B+' }], footer: 'Alternative assets with unique return profiles', sentiment: 'positive' }
+      { type: 'flow', title: 'You Buy a $1,000 Card (Example)', nodes: [{ label: 'You buy it', value: '$1,000', sprite: 'cart', explain: 'It’s a beauty.' }, { label: 'It goes up 10%', value: '$1,100', sprite: 'chart-up', explain: 'Nice!' }, { label: 'The website takes 13%', value: 'That’s $143', sprite: 'receipt', explain: 'Wait, what?' }, { label: 'You get $957', value: 'You lost $43', sprite: 'wallet', explain: 'And the price went up!' }] },
+      { recap: 'You hear about the one that sold for millions. You don’t hear about all the ones that didn’t.' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A friend tells you: "I just spent $5,000 on a Banksy print as an investment. It\'s guaranteed to go up because art always appreciates." What is the biggest flaw in their reasoning?',
-      ['They didn\'t spend enough money, $5,000 is too small for art investing','Art does NOT always appreciate, prints are mass-produced, forgeries are rampant, and only blue-chip originals with verified provenance have consistent returns. Individual art pieces are highly illiquid with huge bid-ask spreads.','They should have bought an NFT instead, digital art is the future','Art is actually a guaranteed investment if you buy the right pieces'],
+      '“Art always goes up,” says your friend. What’s wrong with that?',
+      ['Nothing, because nobody’s making old art now','Lots of art ends up worth less than you paid','Art only goes up if the painting is really big','It’s only true if the artist is still alive'],
       1,
-      'Correct! While the Artprice100 index returns ~8.9% annually, that\'s an index of top artists. Individual pieces are extremely risky: prints can lose value quickly, authentication is critical, and selling takes months with 15-25% auction house fees. Only blue-chip originals with perfect provenance have reliable appreciation. Your friend\'s $5K Banksy print faces high forgery risk, uncertain resale value, and massive transaction costs.',
-      'Not quite. The core issue is that art does not always appreciate. Prints are mass-produced in editions of 25-500, making them far less scarce than unique originals. Many prints sell below their purchase price at auction. Add 15-25% auction house fees and potential authentication issues, and individual art pieces are highly speculative. Only blue-chip originals with verified provenance have reliable long-term returns.'
+      'Only a few names go up and up. A lot of art never even finds a buyer.',
+      'Only a few names go up and up. A lot of art never even finds a buyer.'
     ),
   
     // Step 5, Interactive Graph
@@ -1921,23 +1927,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order these collectible investments from LOWEST to HIGHEST transaction costs:',[
-      'Fractional art shares on Masterworks (1.5% annual fee, ~0% buy/sell)',
-      'Trading cards on eBay (13% seller fee + shipping)',
-      'Classic car at auction (10% buyer\'s premium + transport)',
-      'Fine art at Sotheby\'s (25% buyer premium + 10% seller commission)',
-      'Wine at specialist auction (20-25% buyer premium + storage + insurance)'
+    ds('You found an old painting in the attic! What’s first?',[
+      'Don’t clean it!',
+      'Look for papers that say who owned it',
+      'Get an expert to check if it’s real',
+      'Find out what ones like it sold for',
+      'Pick an auction, and sell it'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('Your friend shows you a "rare" NFT collection that has risen 500% in the past month. They say it\'s the "next Beeple" and urge you to invest $2,000. You know that 95% of NFT collections are now worthless. What do you do?',[
-      {label:'Invest the full $2,000-500% returns in one month means it\'s a great investment',outcome:'Classic FOMO investing. The 500% rise likely means you\'re buying at the peak. 95% of NFT collections go to zero. Past short-term performance, especially in speculative assets, is the worst predictor of future returns. You likely lose most or all of your $2,000.',correct:false},
-      {label:'Decline and explain the risks, 95% of NFTs go to zero, 500% gains signal a speculative bubble near its peak, and this looks like it could be a pump-and-dump scheme',outcome:'Smart move. You recognize the hallmarks of speculative mania: explosive short-term gains, social pressure to invest, and lack of fundamental value. You protect your capital and your friendship by sharing what you\'ve learned about NFT market statistics.',correct:true},
-      {label:'Invest $200 as a "fun bet" since it\'s a small amount you can afford to lose',outcome:'This is a reasonable approach IF you truly treat it as entertainment, not investing. The $200 is effectively a lottery ticket. Just be honest with yourself that the expected value is likely negative based on NFT market statistics.',correct:false}
+    sc('A digital picture is up 500% this month. “Get in now!” says your friend. It costs $2,000. What do you do?',[
+      {label:'Buy it, because it’s going up so fast',outcome:'That’s how a bubble works. Somebody has to buy last, and it could be you.',correct:false},
+      {label:'Skip it',outcome:'Right. “It went up a lot” isn’t a reason to buy something.',correct:true},
+      {label:'Borrow $2,000, and buy it',outcome:'Now you could lose money that isn’t even yours.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('What percentage of artworks sold at auction actually APPRECIATE in value after accounting for buyer\'s premiums, storage, insurance, and selling costs?',1,50,20,'%'),
+    sl('You buy a painting for $1,000. When you sell, the auction house keeps 20%. What does it have to sell for, so you break even?', 1000, 2000, 1250, '$', '20% of $1,250 is $250. Take that away, and you’ve got your $1,000 back.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -1961,15 +1967,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('Your aunt inherited a painting she believes is by a minor Impressionist artist. She wants to sell it immediately at a local auction house offering a 5% commission. The painting has no documentation of ownership history. Based on what you\'ve learned about provenance, authentication, and transaction costs, what should you advise?',
+    q('Your aunt finds an old painting. A shop offers her $500 for it, today only. What should she do?',
       [
-        'Sell it immediately at the local auction house, since the low 5% commission beats the higher fees of the big houses, and authentication is unnecessary because any buyer will simply trust the seller\'s description of the artist',
-        'First get the painting authenticated by a recognized expert, research and document the provenance, then consign with a reputable auction house (Christie\'s/Sotheby\'s) that specializes in Impressionist art, even though their fees are higher, their buyer networks and authentication processes will maximize the realized price',
-        'List it on eBay to avoid auction house fees entirely, because an open online listing reaches the most buyers, and provenance does not matter on a public marketplace where bidders compete the price up on their own',
-        'Keep the painting forever and never sell, because all art appreciates over time with certainty, so holding it indefinitely guarantees a profit without ever needing authentication, provenance, or an auction'
+        'Take it, because $500 is a lot of money',
+        'Find out what it is before she sells',
+        'Paint over it, so it looks brand new',
+        'Hang it up, and never ask about it'
       ],
       1,
-      'Authentication and provenance documentation should always come before selling. Without provenance, buyers assume the worst (potential forgery) and bid conservatively. A local auction house may not have buyers willing to pay top prices for Impressionist art. Christie\'s or Sotheby\'s higher fees (25% buyer + 10% seller) are justified by their global buyer network, authentication expertise, and marketing, potentially yielding 2-5x what a local house achieves.'
+      'In 1958, somebody sold a painting for £45. You know how that one turned out!'
     ),
   
     // Step 18, Simulation Finale
@@ -2011,7 +2017,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Collectibles, Art & Alternative Assets', [
+    summaryCards('From £45 to $450 Million', [
       { takeaway: 'Art and collectibles are legitimate portfolio diversifiers', detail: 'The Artprice100 index returned 8.9% annually over 20 years with a 0.04 correlation to the S&P 500. During the 2008 crash, blue-chip art fell only 19% while stocks dropped 57%. A 3-10% allocation provides meaningful diversification benefit.' },
       { takeaway: 'Transaction costs and illiquidity are the biggest risks', detail: 'Auction house fees total 30-40% (buyer + seller premiums). Storage and insurance add 1-2% annually. Selling takes 3-12 months. You need significant appreciation and long holding periods (5-20 years) to overcome these costs.' },
       { takeaway: 'Fractional ownership has democratized access', detail: 'Platforms like Masterworks let you invest in blue-chip Banksy, Basquiat, and Warhol paintings for $20-$500. This eliminates the need for personal expertise in authentication, storage, and insurance while providing institutional-grade art exposure.' }
@@ -2019,7 +2025,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Collectibles, Art & Alternative Assets',
+      'From £45 to $450 Million',
       'Infrastructure & Farmland Investing',
       'Discover how investing in roads, airports, cell towers, and farmland generates steady income streams that outpace inflation. You\'ll learn how Brookfield Asset Management built a $900B infrastructure empire and why Bill Gates is America\'s largest private farmland owner.',
       15
@@ -2048,18 +2054,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 8, INFRASTRUCTURE & FARMLAND INVESTING
   // ===============================================================
-  L(8,'Infrastructure & Farmland Investing',50,[
+  L(8,'Who Owns the Parking Meters?',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Infrastructure & Farmland Investing',
-      'Bill Gates is now the largest private farmland owner in America with 269,000 acres across 19 states. Meanwhile, Brookfield Asset Management manages over $900 billion in infrastructure assets, toll roads, airports, data centers, and power grids. These "boring" assets have quietly delivered 10-12% annual returns with inflation protection built in.',
-      'By the end of this lesson, you\'ll understand how infrastructure and farmland generate returns, why they\'re the ultimate inflation hedges, how to access them as an individual investor, and why some of the world\'s smartest investors are pouring billions into these real assets.',
+      'Who Owns the Parking Meters?',
+      'In 2008, Chicago rented out its parking meters for 75 years. The buyers paid $1.15 billion. They’d made it all back by 2019.',
+      'Learn how people make money on boring things that everybody needs.',
       'Dual bar chart comparing infrastructure returns (10.2% avg) and farmland returns (11.5% avg) vs S&P 500 (10.0%) and CPI inflation (3.2%) over 25 years',
-      { type: 'bars', title: 'Real Assets, Beating Inflation for Decades', items: [{ label: 'Infrastructure', value: 90, displayValue: 'Infrastructure' }, { label: 'Farmland', value: 100, displayValue: 'Farmland' }, { label: 'S&P 500', value: 88, displayValue: 'S&P 500' }, { label: 'Inflation', value: 26, displayValue: 'Inflation' }], footer: 'Sources: Brookfield, NCREIF, BLS', sentiment: 'positive' }
+      { type: 'flow', title: 'The Meter Deal', nodes: [{ label: '2008', value: 'The city gets $1.15 billion', sprite: 'stack-cash', explain: 'It needed the cash.' }, { label: '2019', value: 'The buyers have it all back', sprite: 'calendar', explain: 'That took about 11 years.' }, { label: 'The 2080s', value: 'The deal finally ends', sprite: 'hourglass', explain: 'Until then, the quarters go to the buyers.' }] }
     ),
   
     // Step 2, Stakes Card
@@ -2076,30 +2082,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The foundations',
-      'Infrastructure, The Backbone of the Economy',
+      'You Can’t Skip the Water Bill',
       [
-        'Infrastructure investing means owning the essential physical systems that society depends on: toll roads, airports, railroads, power plants, water treatment facilities, cell towers, data centers, and pipelines. These assets generate revenue through long-term contracts, regulated rates, or usage fees. Brookfield Asset Management, the world\'s largest infrastructure investor, manages over $900 billion in real assets across 30+ countries.',
-        'The magic of infrastructure is "essential service monopoly." If you own the only toll road connecting two cities, or the only cell tower serving a rural area, demand is inelastic, people must use your asset regardless of the economy. Revenue is typically inflation-linked: toll rates, utility prices, and regulated returns adjust upward annually. This creates a built-in inflation hedge that stocks and bonds cannot match.',
-        'Three forces are supercharging infrastructure investing right now: (1) The U.S. Infrastructure Investment and Jobs Act committed $1.2 trillion to roads, bridges, broadband, and clean energy. (2) The global transition to renewable energy requires $130 trillion in infrastructure investment by 2050. (3) The AI revolution demands massive data center buildouts, data center infrastructure investment hit $300+ billion in 2024 alone. Infrastructure is not a sleepy backwater; it is the most in-demand asset class on the planet.'
+        'People need water, roads and power, even in bad times. And there’s often just one company selling it. That’s an essential service monopoly.',
+        'So the government caps what it can make: a regulated return. A concession agreement rents out a road for years. An infrastructure REIT lets you buy a slice.',
       ],
       [
-        { term: 'Essential Service Monopoly', definition: 'When an infrastructure asset is the only provider of a critical service in its area, creating inelastic demand. Users must pay regardless of economic conditions.', example: 'American Tower owns 220,000+ cell towers globally. Wireless carriers must lease space on these towers to provide service, there\'s no alternative. Lease renewal rates exceed 98%.' },
-        { term: 'Regulated Return', definition: 'Government regulators set the allowed rate of return for essential utilities (water, electricity, gas), typically 8-12%. This provides predictable, inflation-adjusted cash flows.', example: 'NextEra Energy earns a regulated 10.5% return on its Florida power grid infrastructure. Regulators approve rate increases tied to inflation and capital investment.' },
-        { term: 'Concession Agreement', definition: 'A long-term contract (20-99 years) granting a private company the right to operate public infrastructure in exchange for maintaining and improving it.', example: 'Transurban operates the CityLink toll road in Melbourne under a 34-year concession. It collects tolls, maintains the road, and eventually returns it to the government.' },
-        { term: 'Infrastructure REIT', definition: 'A publicly traded company that owns and operates infrastructure assets while distributing 90%+ of income as dividends. Combines infrastructure exposure with stock market liquidity.', example: 'American Tower (AMT) is an infrastructure REIT owning 220,000+ cell towers. It yields ~3% with 15%+ annual total returns over the past decade.' }
+        { term: 'Essential Service Monopoly', definition: 'Everybody needs it, and only one company sells it.', example: 'Only one water company has a pipe to your house.' },
+        { term: 'Regulated Return', definition: 'The government decides how much profit the company can make.', example: 'The power company wants to charge more. It has to ask first.' },
+        { term: 'Concession Agreement', definition: 'A deal to run something public, and keep the money, for a set number of years.', example: 'You run the school’s snack bar for 3 years, and keep what you make.' },
+        { term: 'Infrastructure REIT', definition: 'A company that owns things like cell towers, and pays out most of its profit.', example: 'Your phone company pays rent to put its gear on a tower. Some of that goes to you.' }
       ],
       'Flow diagram: Government/Users pay fees/tolls -> Infrastructure Owner (roads, towers, utilities) -> Revenue splits into Maintenance CapEx (20-30%) and Investor Returns (70-80%). Inflation arrows show prices rising, pushing revenue higher automatically.',
       undefined,
-      { type: 'flow', title: 'Infrastructure Revenue Flow, Built-In Inflation Hedge', nodes: [{ label: 'Investor Returns 70-80%', value: 'Investor Returns 70-80%' }, { label: 'Maintenance 20-30%', value: 'Maintenance 20-30%' }], footer: 'Investor Returns 70-80%', sentiment: 'positive' }
+      { type: 'comparison', title: 'Money’s Tight. What Do You Cut First?', rows: [{ label: 'The new sneakers', value: 'Easy', explain: 'You can wait.' }, { label: 'The road trip', value: 'Okay, maybe', explain: 'That hurts a toll road a little.' }, { label: 'The water bill', value: 'No way', explain: 'You pay that one, no matter what.' }], sentiment: 'positive' },
+      { recap: 'Boring things that people need can pay you for years. But check the price, and who makes the rules.' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A toll road operator signed a 30-year concession agreement with inflation-linked pricing. Inflation rises from 3% to 7% over two years. What happens to the toll road\'s revenue?',
-      ['Revenue stays flat, because concession agreements always lock in a fixed toll for the entire 30-year term, so the operator simply absorbs the higher inflation as a loss until the contract ends','Revenue increases automatically because toll rates adjust upward with inflation, generating higher cash flows for investors while maintaining the same real (inflation-adjusted) return','Revenue decreases, because higher inflation drives up the operator\'s maintenance and labor costs faster than tolls can rise, so the road becomes less profitable as inflation accelerates','The government cancels the concession outright, because regulators step in to freeze toll prices whenever inflation rises, leaving the operator with no revenue at all for the rest of the term'],
+      'A toll road’s deal says its prices go up with inflation. Inflation jumps to 7%. What happens to a $5 toll?',
+      ['It stays at $5 until the deal ends','It goes up to about $5.35','It drops, since people have less money','The road has to close'],
       1,
-      'Correct! Infrastructure concessions typically include CPI-linked escalators, meaning toll rates rise automatically with inflation. When inflation jumped from 3% to 7%, toll roads saw revenue increases of 7%+, far outpacing the inflation that was eroding bond and stock returns. This is why infrastructure is called a "natural inflation hedge."',
-      'Not quite. The key feature of infrastructure concessions is inflation-linked pricing. When inflation rises, toll rates, utility prices, and lease rates automatically adjust upward, often annually. This means infrastructure revenues grow faster during high-inflation periods, protecting investors\' purchasing power. During 2021-2023, when CPI hit 9.1%, infrastructure revenues grew 8-12%.'
+      '7% of $5 is 35 cents. That’s why people like owning toll roads when prices are climbing.',
+      '7% of $5 is 35 cents. That’s why people like owning toll roads when prices are climbing.'
     ),
   
     // Step 5, Interactive Graph
@@ -2199,24 +2205,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order these infrastructure investments from MOST stable/essential to MOST cyclical:',[
-      'Water utilities (people always need water, demand never drops)',
-      'Electric power grid (essential but some demand flexibility)',
-      'Cell towers (critical but technology cycles every 10 years)',
-      'Toll roads (traffic varies with economic activity)',
-      'Airports (travel demand drops sharply in recessions)',
-      'Ports and shipping terminals (highly cyclical with global trade volumes)'
+    ds('A company takes over a toll road. What’s first?',[
+      'The city says it needs cash',
+      'Companies offer money for the road',
+      'The best offer wins',
+      'The city signs the deal, and gets paid',
+      'Drivers pay tolls to the new owner',
+      'Years later, the city gets its road back'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('Inflation has risen to 8% and the Federal Reserve is aggressively hiking interest rates. Your portfolio of stocks and bonds is down 15% for the year. An advisor recommends adding infrastructure exposure. Which approach makes the most sense?',[
-      {label:'Sell all stocks and bonds and go 100% infrastructure, it\'s the only thing working',outcome:'Extreme reaction. Infrastructure is outperforming now but that doesn\'t mean stocks and bonds are permanently broken. Selling at a 15% loss locks in that loss. A diversified approach is always better than chasing last year\'s winner.',correct:false},
-      {label:'Add a 10-15% infrastructure allocation through REITs (AMT, BIP) and an infrastructure ETF (PAVE), funded by rebalancing from overweight positions',outcome:'Excellent approach. You\'re adding inflation protection without abandoning your core portfolio. Infrastructure REITs provide inflation-linked income. A 10-15% allocation meaningfully reduces inflation sensitivity without over-concentrating in any one asset class.',correct:true},
-      {label:'Wait until inflation drops back to 2% before investing in infrastructure, it\'s too late to benefit',outcome:'Timing the market rarely works. Infrastructure provides inflation protection in ALL environments, not just during high inflation. And even after inflation normalizes, essential service demand continues growing. Waiting means missing the current protection and future appreciation.',correct:false}
+    sc('Prices are climbing fast. Everything you own is stocks and bonds, and they’re both down. What do you do?',[
+      {label:'Sell it all, and buy toll roads',outcome:'Now you’ve sold low, and you own just one kind of thing.',correct:false},
+      {label:'Keep it, and add a little infrastructure',outcome:'Right. Tolls and power bills often go up with prices, so they can help when stocks don’t.',correct:true},
+      {label:'Wait until prices stop climbing',outcome:'By then, you don’t need the help as much.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('The NCREIF Farmland Index has returned approximately 11.5% annually over 50 years. How many negative return years has it had in that period?',0,20,5,' years'),
+    sl('You own a cell tower. 3 phone companies each pay you $2,000 a month. How much is that in a year?', 2000, 120000, 72000, '$', '3 times $2,000 is $6,000 a month. Do that 12 times, and it’s $72,000.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -2240,15 +2246,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('A retirement fund manager is concerned about inflation eroding her clients\' purchasing power over the next 20 years. She currently holds 60% stocks and 40% bonds. Using what you\'ve learned about infrastructure and farmland, what reallocation would best protect against inflation while maintaining returns?',
+    q('Chicago got $1.15 billion for its meters. The city’s own watchdog said they were worth about $2 billion. What went wrong?',
       [
-        'Move the entire portfolio to cash, because cash holds its purchasing power during inflation, so parking everything in a savings account is the safest way to protect clients over the next 20 years',
-        'Keep the 60/40 portfolio unchanged, because inflation is always temporary and will pass on its own, so no reallocation is needed and stocks and bonds will recover their lost purchasing power',
-        'Reallocate to 50% stocks, 25% bonds, 15% infrastructure (toll roads, utilities, cell towers), and 10% farmland, the real assets provide inflation-linked income streams while maintaining equity growth potential',
-        'Put 100% of the portfolio into farmland, because it has the highest inflation correlation, so concentrating every dollar in one asset class is the most effective way to hedge a 20-year horizon'
+        'The buyers broke the law',
+        'Parking meters never make any money',
+        'The city sold 75 years for too little',
+        'The deal was too short'
       ],
       2,
-      'A 15% infrastructure + 10% farmland allocation provides meaningful inflation protection while maintaining a growth-oriented portfolio. Infrastructure\'s inflation-linked contracts automatically increase revenues with CPI. Farmland benefits from both higher crop prices and land appreciation during inflation. This 25% real asset allocation would have dramatically outperformed a pure 60/40 during 2021-2023 when inflation hit 9.1%, real assets rose 10-18% while the 60/40 lost 16%.'
+      'Money that comes in every day, for years, is worth a lot. Add it all up before you sell it.'
     ),
   
     // Step 18, Simulation Finale
@@ -2290,7 +2296,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Infrastructure & Farmland Investing', [
+    summaryCards('Who Owns the Parking Meters?', [
       { takeaway: 'Infrastructure is the ultimate essential-service investment', detail: 'Toll roads, cell towers, utilities, and data centers generate inflation-linked revenues from services people must use regardless of economic conditions. Brookfield returned 15% annually since 2008. The $1.2T Infrastructure Act and AI data center boom are accelerating demand.' },
       { takeaway: 'Farmland is a quiet wealth machine', detail: 'U.S. farmland returned 11.5% annually for 50 years with only 5 negative years. Dual returns from crop rent (3-5%) and land appreciation (6-8%). Bill Gates owns 269,000 acres because rising population + shrinking farmland supply = sustained appreciation.' },
       { takeaway: 'Real assets provide permanent inflation protection', detail: 'During the 2022 inflation surge (CPI 9.1%), stocks fell 19% and bonds fell 13%, but farmland rose 18.7% and infrastructure revenues grew 8-12%. Inflation-linked contracts make these assets natural hedges that protect purchasing power automatically.' }
@@ -2298,7 +2304,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Infrastructure & Farmland Investing',
+      'Who Owns the Parking Meters?',
       'Portfolio Integration & Alternative Allocation',
       'Now that you know all the alternative asset classes, it\'s time to learn how to combine them into a coherent portfolio. You\'ll master allocation frameworks, rebalancing strategies, and how the Yale Endowment builds a multi-alternative portfolio.',
       15
@@ -2327,18 +2333,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 9, PORTFOLIO INTEGRATION & ALTERNATIVE ALLOCATION
   // ===============================================================
-  L(9,'Portfolio Integration & Alternative Allocation',55,[
+  L(9,'The Year Everything Fell',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Portfolio Integration & Alternative Allocation',
-      'The Harvard Endowment manages $50.7 billion with allocations across 13 different asset classes. Their investment team spent decades optimizing the exact percentages, and still adjusts annually. Getting allocation right is the single biggest driver of long-term portfolio returns, accounting for over 90% of performance variation according to the landmark Brinson study.',
-      'By the end of this lesson, you\'ll master how to determine the right allocation to alternatives, build a multi-asset portfolio, understand rebalancing mechanics, and apply the frameworks used by the world\'s most sophisticated institutional investors.',
+      'The Year Everything Fell',
+      'When stocks fall, bonds usually help you out. Not in 2022. Stocks fell 18%, and bonds fell 13%.',
+      'Learn how to split up your money, and how to keep it split.',
       'Stacked area chart showing optimal portfolio evolution: age 25 (80% stocks, 10% alts, 10% bonds) gradually shifting to age 65 (30% stocks, 25% alts, 45% bonds)',
-      { type: 'comparison', title: 'Portfolio Allocation by Age, The Glide Path', rows: [{ label: 'Age 25', value: '35' }, { label: '45', value: 'Age 25' }, { label: '55', value: 'Age 25' }, { label: '65', value: 'Age 25' }], footer: 'Source: Brinson, Hood, Beebower', sentiment: 'positive' }
+      { type: 'comparison', title: 'You Had $100 in 2022', rows: [{ label: 'All in stocks', value: '$82', explain: 'That’s down 18%.' }, { label: 'All in bonds', value: '$87', explain: 'That’s down 13%.' }, { label: '$60 in stocks, $40 in bonds', value: '$84', explain: 'Mixing them didn’t help much.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -2355,29 +2361,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The foundations',
-      'Asset Allocation, The Most Important Investment Decision',
+      'Split First, Pick Later',
       [
-        'The 1986 Brinson, Hood, and Beebower study found that 91.5% of the variation in portfolio returns comes from asset allocation, meaning how much you put in stocks versus bonds versus alternatives. Which specific stocks you pick matters far less.',
-      'Modern portfolio theory, Harry Markowitz\'s Nobel Prize winning work, shows that mixing assets that move differently raises return per unit of risk. A 70/30 stock/bond portfolio with 20% alternatives has beaten an 80/20 stock/bond portfolio with lower volatility.'
+        'Asset allocation is how you split your money up. It usually matters more than which stock you pick. Things drift, so you fix the split. That’s rebalancing.',
+        'The best mixes sit on the efficient frontier: you can’t get more without risking more. Risk parity splits the risk evenly, not the dollars.',
       ],
       [
-        { term: 'Asset Allocation', definition: 'The strategic division of a portfolio across different asset classes (stocks, bonds, alternatives, cash). The Brinson study proved it drives 91.5% of portfolio performance variation.', example: 'Yale\'s allocation: 23.5% VC, 17.5% PE, 14.5% real estate, 9.5% resources, 7.5% hedge funds, 4.5% foreign equity, 3.5% domestic equity, 7% bonds/cash.' },
-        { term: 'Efficient Frontier', definition: 'The set of portfolios offering the highest expected return for each level of risk. Adding uncorrelated alternatives pushes the frontier upward (higher returns) and leftward (lower risk).', example: 'A portfolio of stocks + bonds sits on one efficient frontier. Adding 20% alternatives (real estate, commodities, farmland) shifts the frontier up and left, the same risk now generates 1-2% higher returns.' },
-        { term: 'Risk Parity', definition: 'An allocation strategy that equalizes the risk contribution from each asset class, rather than allocating based on dollar amounts. Pioneered by Ray Dalio\'s Bridgewater Associates.', example: 'In a traditional 60/40, stocks contribute 90% of portfolio risk. Risk parity might allocate 25% stocks, 40% bonds, 15% commodities, 10% infrastructure, 10% farmland, so each contributes ~20% of total risk.' },
-        { term: 'Rebalancing', definition: 'Periodically adjusting portfolio allocations back to target percentages by selling overweight positions and buying underweight ones. Systematically buys low and sells high.', example: 'Target: 20% alternatives. After crypto surges, alternatives become 28%. You sell crypto to bring it back to 20%, locking in gains and reinvesting in underperforming assets.' }
+        { term: 'Asset Allocation', definition: 'How much of your money goes in each bucket.', example: 'Half in stocks, some in bonds, and the rest in buildings.' },
+        { term: 'Efficient Frontier', definition: 'The mixes that give you the most for the risk you’re taking.', example: 'Two backpacks weigh the same, but one has more snacks. Take that one.' },
+        { term: 'Risk Parity', definition: 'Each thing you own causes the same amount of ups and downs.', example: 'Stocks jump around more, so you own less of them.' },
+        { term: 'Rebalancing', definition: 'You sell a little of what grew, and buy what shrank.', example: 'You wanted 50 red and 50 blue. Now it’s 60 and 40, so you swap 10.' }
       ],
       'Efficient frontier chart: X-axis = Risk (standard deviation), Y-axis = Expected Return. Two curves: (1) Traditional stocks-bonds frontier lower, (2) With alternatives frontier shifted up-left. An arrow labeled "+Alternatives = Higher Return, Lower Risk" connects them. Key portfolios plotted as dots.',
       undefined,
-      { type: 'line', title: 'Efficient Frontier, Adding Alternatives', points: [{ label: '+Alts', value: '60/40' }, { label: 'Risk Parity', value: '50/25/25' }, { label: 'Risk Parity', value: '50/25/25' }], trend: 'up', footer: 'Risk (Standard Deviation) -->', sentiment: 'positive' }
+      { type: 'flow', title: 'Time to Rebalance (Example)', nodes: [{ label: 'You start even', value: '$50 and $50', sprite: 'scales', explain: 'Stocks, and everything else.' }, { label: 'Stocks take off', value: '$75 and $50', sprite: 'chart-up', explain: 'Nice! But now you’re mostly stocks.' }, { label: 'Sell $12.50 of stocks', value: 'And buy the other stuff', sprite: 'arrow-split', explain: 'You’re selling high, and buying low.' }, { label: 'Back to even', value: '$62.50 each', sprite: 'check-badge', explain: 'Do this about once a year.' }] },
+      { recap: 'Pick a split you can live with. Then fix it once a year, even when it feels weird.' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'An investor has a 60/40 stock/bond portfolio and wants to add 20% in alternatives. According to the efficient frontier concept, what should happen to the portfolio\'s risk-return profile?',
-      ['Returns will increase, but risk increases by exactly the same amount, because every extra unit of return in a portfolio must always come with an equal unit of added volatility','Returns should increase while risk decreases, because adding uncorrelated alternatives shifts the efficient frontier upward and to the left','Risk will decrease, but returns will fall too, because lowering volatility always means giving up return, so a calmer portfolio must accept a smaller long-term gain','Nothing changes at all, because the efficient frontier is fixed by stocks and bonds alone, and adding a third asset class cannot move the risk-return tradeoff in either direction'],
+      'You own half stocks and half farmland. Stocks drop 20%, and farmland goes up 5%. How did you do?',
+      ['You’re down 20%','You’re down 7.5%','You’re up 5%','You’re down 12.5%'],
       1,
-      'Correct! This is the magic of adding uncorrelated assets. Alternatives like real estate (0.45 stock correlation), farmland (0.15), gold (0.03), and infrastructure (0.35) move somewhat independently of stocks and bonds. Adding them creates diversification that shifts the efficient frontier up (higher expected returns) and left (lower portfolio volatility). You get more return per unit of risk taken.',
-      'Not quite. The efficient frontier concept shows that adding uncorrelated assets improves the risk-return tradeoff. Because alternatives have low correlation to stocks and bonds, combining them reduces overall portfolio volatility while potentially increasing returns. A 50/25/25 (stocks/bonds/alternatives) portfolio has historically outperformed a 60/40 with LOWER volatility.'
+      'Half of 20 is 10, and half of 5 is 2.5. You lost 10, and made back 2.5.',
+      'Half of 20 is 10, and half of 5 is 2.5. You lost 10, and made back 2.5.'
     ),
   
     // Step 5, Interactive Graph
@@ -2477,24 +2484,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order these portfolio allocation steps from FIRST to LAST:',[
-      'Define investment goals, time horizon, and risk tolerance',
-      'Build a correlation matrix of available asset classes',
-      'Determine target allocation percentages using efficient frontier analysis',
-      'Implement with specific funds/ETFs for each asset class',
-      'Set a rebalancing schedule (quarterly or threshold-based)',
-      'Monitor, rebalance, and adjust allocation as life circumstances change'
+    ds('You’ve got $1,000 to invest. What’s first?',[
+      'Decide what the money’s for',
+      'Decide how much you could stand to lose',
+      'Pick how much goes in each bucket',
+      'Choose a fund for each one',
+      'Check it a year later',
+      'Sell a little of what grew'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('It\'s December 2022. Your portfolio is: 50% stocks (down 19%), 20% bonds (down 13%), 15% infrastructure (up 8%), 10% farmland (up 18%), 5% gold (flat). Your original targets were these exact percentages. What should you do?',[
-      {label:'Sell infrastructure and farmland since they\'ve "peaked" and buy more bonds since they\'re "cheap"',outcome:'This is market timing, exactly what the Brinson study says explains only 1.8% of returns. You\'re making subjective predictions about which asset class will perform next. Disciplined allocation frameworks don\'t try to predict; they rebalance to targets.',correct:false},
-      {label:'Rebalance to targets: sell some infrastructure and farmland (which are now overweight due to outperformance) and buy stocks and bonds (which are underweight due to losses)',outcome:'Textbook disciplined rebalancing. You\'re systematically selling what has risen above target (infrastructure, farmland) and buying what has fallen below target (stocks, bonds). This is a mechanical "buy low, sell high" process. Over time, this discipline adds 0.5-1% annually to returns.',correct:true},
-      {label:'Do nothing, the market will sort itself out',outcome:'Inaction causes your allocation to drift. Infrastructure and farmland are now significantly overweight while stocks are deeply underweight. You\'ve effectively bet heavily on continued real asset outperformance and against stock recovery, which was the opposite of what happened in 2023 when stocks surged 26%.',correct:false}
+    sc('You wanted half stocks, half other stuff. Stocks had a terrible year, so now they’re just 40%. What do you do?',[
+      {label:'Sell the rest of your stocks',outcome:'Now you’ve locked in the loss. If they bounce back, you’ll miss it.',correct:false},
+      {label:'Buy some stocks, and get back to half',outcome:'Right. It feels weird, but you’re buying them while they’re cheaper.',correct:true},
+      {label:'Do nothing, and let it drift',outcome:'Drift long enough, and you’ll own a mix that you never picked.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('According to the Brinson study, what percentage of portfolio return variation is explained by market timing decisions?',0,50,2,'%'),
+    sl('You want to be half stocks. You have $80 in stocks, and $40 in other stuff. How much stock do you sell?', 5, 60, 20, '$', 'You have $120 in all, so half is $60. Sell $20 of stocks, and buy $20 of the rest.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -2518,15 +2525,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('A 55-year-old couple with $1.5 million wants to retire in 10 years. They currently hold 80% stocks, 20% bonds. A friend suggests they copy the Yale Endowment\'s 80% alternative allocation. Using everything you\'ve learned about allocation frameworks, time horizons, and liquidity, what is the best advice?',
+    q('A 55-year-old wants to retire in 10 years. “Copy Yale! It locks most of its money up for years,” says a friend. Good idea?',
       [
-        'Copying Yale exactly is a great idea, because its returns prove the 80% alternative model works for everyone, and a couple ten years from retirement can lock up most of their savings in illiquid funds',
-        'They should shift to a modified allocation: 40% stocks, 30% bonds, 15% liquid infrastructure/farmland REITs, 10% commodities/gold, 5% TIPS, reducing equity risk, adding inflation protection through liquid alternatives, and increasing bond allocation as retirement approaches',
-        'They should move 100% into bonds for total safety, because retirement is only 10 years away, and giving up all growth is worth it since bonds cannot lose value as a stock or alternative fund can',
-        'They should keep the 80/20 stocks-and-bonds split unchanged, because alternatives add no real value, and a portfolio this close to retirement gains nothing from inflation protection or extra diversification'
+        'Yes, because Yale’s really smart',
+        'No, because they’ll need that money soon',
+        'Yes, but only if they buy it all at once',
+        'No, because Yale always loses money'
       ],
       1,
-      'At 55 with a 10-year horizon, they need three things: (1) Reduced equity risk, 80% stocks is too aggressive near retirement. (2) Inflation protection, the biggest threat to retirees is purchasing power erosion. (3) Liquidity, they can\'t lock up capital in 10-year PE funds. The modified allocation provides: equity growth (40% stocks), stability (30% bonds), inflation protection (15% real assets + 10% commodities), and all through liquid, publicly traded vehicles they can access anytime.'
+      'A college can wait forever. Somebody who’s about to retire can’t.'
     ),
   
     // Step 18, Simulation Finale
@@ -2568,7 +2575,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Portfolio Integration & Alternative Allocation', [
+    summaryCards('The Year Everything Fell', [
       { takeaway: 'Allocation is the single most important investment decision', detail: 'The Brinson study proved 91.5% of portfolio return variation comes from allocation, not stock picking (4.6%) or timing (1.8%). How much you put in stocks vs bonds vs alternatives matters 20x more than which specific securities you choose.' },
       { takeaway: 'Adding alternatives shifts the efficient frontier', detail: 'Combining uncorrelated alternatives (real estate, farmland, infrastructure, commodities) with stocks and bonds improves the risk-return tradeoff. A modified endowment allocation (50/15/35 stocks/bonds/alternatives) achieves higher returns with lower volatility than a traditional 60/40.' },
       { takeaway: 'Systematic rebalancing is a free return enhancer', detail: 'Rebalancing back to target allocations mechanically sells high and buys low. This discipline adds an estimated 0.5-1% annually to returns over long periods. It also prevents dangerous drift, like an overweight in crypto after a 150% surge.' }
@@ -2576,7 +2583,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Portfolio Integration & Alternative Allocation',
+      'The Year Everything Fell',
       'Alternative Investments Capstone',
       'Put everything together in a comprehensive capstone covering all alternative asset classes. You\'ll face complex multi-asset scenarios, build complete portfolio strategies, and prove your mastery of alternative investing.',
       15
@@ -2605,18 +2612,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 10, ALTERNATIVE INVESTMENTS CAPSTONE
   // ===============================================================
-  L(10,'Alternative Investments Capstone',60,[
+  L(10,'Why You Shouldn’t Copy Yale',60,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Alternative Investments Capstone',
-      'You\'ve now learned about every major alternative asset class: real estate, private equity, hedge funds, commodities, crypto, collectibles, infrastructure, and farmland. Together, these alternatives represent a $13+ trillion market that the world\'s most sophisticated investors, Yale ($41.4B endowment), Brookfield ($900B), Ray Dalio ($150B), and Bill Gates (269,000 acres), have used to build generational wealth.',
-      'This capstone will test everything you\'ve learned across 9 lessons. You\'ll face complex multi-asset scenarios requiring you to apply knowledge from every alternative category, build complete portfolio strategies from scratch, and prove you can think like an institutional allocator.',
+      'Why You Shouldn’t Copy Yale',
+      'Yale got rich by buying things most people can’t. Then the man behind it wrote us a book. His advice? Buy simple index funds.',
+      'Put it all together, and see when fancy investments are worth it.',
       'Comprehensive dashboard showing all alternative categories with their key metrics: Real Estate (11.4%/yr), PE (14.2%/yr), Hedge Funds (7.8%/yr), Commodities (5.2%/yr), Crypto (70%/yr volatile), Art (8.9%/yr), Infrastructure (10.2%/yr), Farmland (11.5%/yr)',
-      { type: 'flow', title: 'Alternative Investments, Complete Dashboard', nodes: [{ label: '91.5% of returns = allocation', value: '91.5% of returns = allocation' }, { label: 'Rebalancing adds 0.5-1%/yr', value: 'Rebalancing adds 0.5-1%/yr' }], footer: 'Master all 8 categories to think like an institutional allocator', sentiment: 'positive' }
+      { type: 'comparison', title: 'You’re Not Yale', rows: [{ label: 'How long can you wait?', value: 'Yale: forever', explain: 'You: until you need the money.' }, { label: 'Who picks for you?', value: 'Yale: a whole team', explain: 'You: just you.' }, { label: 'What do you pay?', value: 'Yale: a special deal', explain: 'You: full price.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -2633,29 +2640,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'Capstone review',
-      'The Complete Alternative Investment Framework',
+      'Mix It Like You Mean It',
       [
-        'Alternatives are investments outside stocks and bonds. Eight categories, from 9 lessons: real estate $3.8T, private equity $4.7T, hedge funds $3.8T, commodities $0.4T, crypto $1.7T, art $0.2T, infrastructure $2T+, U.S. farmland $3.2T. Art\'s stock correlation is 0.04.',
-      'Five pillars: allocation drives 91.5% of returns (Brinson). Correlation matters: pick assets that move independently of stocks. Match liquidity, how fast you can sell, to your timeline. Rebalance regularly, buying low and selling high. Real assets hedge inflation.'
+        'Lock your money up for years, and you might earn extra. That’s the illiquidity premium. The correlation spectrum shows what moves with stocks, and what doesn’t.',
+        'The five pillars are five rules for mixing it all. The modified endowment model copies Yale, but only with things you can sell quickly.',
       ],
       [
-        { term: 'Illiquidity Premium', definition: 'Extra return (2-4% annually) earned for accepting investments that can\'t be easily sold. Applies to private equity, venture capital, direct real estate, and farmland.', example: 'Private equity\'s 3%+ annual outperformance vs public stocks is largely illiquidity premium, compensation for 7-10 year capital lockups.' },
-        { term: 'Correlation Spectrum', definition: 'The range of correlations across alternatives: gold (0.03), art (0.04), commodities (0.10), farmland (0.15), infrastructure (0.35), crypto (0.40), real estate (0.45), hedge funds (0.50), private equity (0.65).', example: 'Gold and art near-zero correlation provides maximum diversification. PE\'s 0.65 correlation provides less diversification but higher absolute returns.' },
-        { term: 'The Five Pillars', definition: 'The complete framework: (1) Allocation is king, (2) Correlation is the weapon, (3) Liquidity must match timeline, (4) Rebalancing is free alpha, (5) Real assets hedge inflation.', example: 'Yale applies all five pillars: heavy alternative allocation (Pillar 1), across uncorrelated categories (2), with perpetual time horizon accepting illiquidity (3), systematic rebalancing (4), and real assets for inflation protection (5).' },
-        { term: 'Modified Endowment Model', definition: 'An individual investor adaptation of Yale\'s approach using liquid alternatives: 50% stocks, 15% bonds, 35% alternatives (REITs, infrastructure REITs, farmland REITs, commodity ETFs, gold, crypto).', example: 'A 30-year-old can implement this with 6 ETFs: VTI (stocks), BND (bonds), VNQ (REITs), PAVE (infrastructure), GLD (gold), BITO (crypto), institutional-grade diversification for retail costs.' }
+        { term: 'Illiquidity Premium', definition: 'A little extra you might earn, because you can’t sell for years.', example: 'Your friend pays you $5 extra, because you won’t see your $100 for 5 years.' },
+        { term: 'Correlation Spectrum', definition: 'A line that goes from “moves with stocks” to “does its own thing.”', example: 'Private companies move a lot like stocks. Gold mostly doesn’t.' },
+        { term: 'The Five Pillars', definition: 'Split it up. Mix it up. Match your timeline. Rebalance. Plan for rising prices.', example: 'Need the cash in 2 years? Then don’t buy something that’s locked up for 10.' },
+        { term: 'Modified Endowment Model', definition: 'A mix like Yale’s, made only from things you can sell any day.', example: 'Stocks, some bonds, and a few funds that own buildings and gold.' }
       ],
       'Comprehensive framework diagram showing the Five Pillars connected to all 8 alternative categories. Each category shows its key metric (return, correlation, liquidity). Arrows show how the pillars connect to portfolio construction decisions.',
       undefined,
-      { type: 'grid', title: 'The Five Pillars of Alternative Investing', items: [{ label: '1. Allocation', value: '91.5% of returns', color: '#ae66ed' }, { label: '2. Correlation', value: '0.03 to 0.65', color: '#10b981' }, { label: '3. Liquidity', value: 'Match timeline', color: '#3b82f6' }, { label: '4. Rebalance', value: '+0.5-1%/yr', color: '#f59e0b' }, { label: '5. Inflation', value: 'Real assets', color: '#ef4444' }], footer: 'Yale: $1B to $41.4B in 36 years using this framework', sentiment: 'positive' }
+      { type: 'flow', title: 'Does It Move With Stocks?', nodes: [{ label: 'Gold', value: 'Hardly at all', sprite: 'gem', explain: 'It does its own thing.' }, { label: 'Farmland', value: 'Not much', sprite: 'seedling', explain: 'People always have to eat.' }, { label: 'Toll roads', value: 'A little', sprite: 'car', explain: 'There are fewer trips in bad times.' }, { label: 'Private companies', value: 'A lot', sprite: 'briefcase', explain: 'They’re still just companies.' }] },
+      { recap: 'Simple comes first. Add fancy things only if you understand them, you can wait, and the fees are fair.' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'An investor holds: 50% stocks, 20% bonds, 10% REITs, 10% farmland, 5% gold, 5% crypto. Inflation suddenly spikes to 8%. Which components of this portfolio are MOST likely to benefit from the inflation surge?',
-      ['Stocks and bonds will benefit most, because both asset classes always rise over the long run, so an 8% inflation spike simply speeds up the gains they were going to deliver anyway','Only gold will benefit, because it is the single true inflation hedge, so the farmland, REITs, and crypto in this portfolio provide no protection against rising prices at all','Farmland, infrastructure REITs, and gold, all three have inflation-linked revenue streams or serve as inflation hedges, while stocks and bonds typically suffer in high-inflation environments','Crypto will benefit most, because Bitcoin was specifically designed as an inflation hedge, so a fixed-supply digital asset reliably rises whenever consumer prices surge upward'],
+      'Prices are climbing fast. Which of these usually holds up best?',
+      ['Bonds that pay the same every year','Cash under your mattress','Farmland and toll roads','They all do about the same'],
       2,
-      'Correct! During the 2022 inflation surge: farmland rose 18.7% (higher crop prices), infrastructure rose 8-12% (inflation-linked toll/utility rates), and gold held steady as a store of value. Meanwhile, stocks fell 19% and bonds fell 13%. This is exactly why the Five Pillars framework includes "real assets hedge inflation", these alternatives protect purchasing power when traditional assets fail.',
-      'Not quite. During high inflation, farmland benefits from rising crop prices and land values (up 18.7% in 2022). Infrastructure benefits from inflation-linked contracts on toll roads and utilities (up 8-12%). Gold historically preserves purchasing power. Together, these real assets provide inflation protection that stocks and bonds cannot.'
+      'When food and tolls cost more, the people who own farms and roads get paid more.',
+      'When food and tolls cost more, the people who own farms and roads get paid more.'
     ),
   
     // Step 5, Interactive Graph
@@ -2756,24 +2764,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order these alternative investments from LOWEST to HIGHEST stock market correlation:',[
-      'Gold (0.03, moves almost completely independently)',
-      'Blue-chip Art (0.04, Artprice100 independent of stocks)',
-      'Commodities (0.10, driven by supply/demand, not stocks)',
-      'Farmland (0.15, food demand independent of markets)',
-      'Infrastructure (0.35, essential services, some market link)',
-      'Private Equity (0.65, company values track economic cycles)'
+    ds('You’re building your whole plan. What’s first?',[
+      'Save up for emergencies',
+      'Write down when you’ll need the rest',
+      'Buy a cheap index fund',
+      'Find something that moves differently',
+      'Check its fees, then buy a little',
+      'Once a year, fix the split'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You\'re advising three clients: (A) a 22-year-old just starting to invest with $10K, (B) a 45-year-old with $800K targeting retirement at 60, and (C) a university endowment with $500M and a perpetual horizon. Which client should have the HIGHEST allocation to illiquid alternatives like private equity and direct real estate?',[
-      {label:'Client A (22-year-old), they have the longest time horizon so they should accept the most illiquidity',outcome:'While a 22-year-old has time, they have only $10K. Illiquid alternatives typically require $25K-$250K minimums. They also lack emergency reserves. A 22-year-old should use LIQUID alternatives (REITs, ETFs) until their portfolio is large enough for illiquid allocations.',correct:false},
-      {label:'Client B (45-year-old), they have the most money so they can afford illiquid alternatives',outcome:'Client B needs liquidity as retirement approaches in 15 years. PE funds with 10-year lockups would still be locked when they retire. They should prioritize liquid alternatives (infrastructure REITs, farmland REITs, commodity ETFs) that provide similar returns without lockup risk.',correct:false},
-      {label:'Client C (university endowment), a perpetual time horizon means infinite patience for illiquidity, and $500M provides access to top-quartile PE and VC funds unavailable to individuals',outcome:'Correct! Endowments have two massive advantages: (1) Perpetual time horizon, they never need to liquidate, so 10-year PE lockups are irrelevant. (2) Scale, $500M provides access to top-quartile PE/VC funds that return 3-5% above public markets. This is exactly why Yale allocates 80%+ to alternatives.',correct:true}
+    sc('Who can lock money up for 10 years, and not worry about it?',[
+      {label:'A 22-year-old with $1,000 saved',outcome:'They’ve got time. But if their car breaks, they’ll need that money.',correct:false},
+      {label:'A 60-year-old who’s about to retire',outcome:'They’ll want to start spending it soon.',correct:false},
+      {label:'A college that plans to be around forever',outcome:'Right. It only spends a little each year, so the rest can wait.',correct:true}
     ]),
   
     // Step 14, Slider Prediction
-    sl('Over 40 years, how much would $100,000 grow using the Modified Endowment Model (estimated 10% annual return) versus a 60/40 portfolio (8.5%)?',500000,5000000,2700000,'$ (Modified Endowment)'),
+    sl('A fancy fund makes 9% a year, and takes 2% in fees. A plain one makes 8%, and takes almost nothing. What does the fancy one leave you?', 1, 10, 7, '%', '9 minus 2 is 7. The plain one left you with about 8, so it won.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -2797,15 +2805,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('It\'s 2025. A financial advisor tells a 30-year-old client: "Just put everything in an S&P 500 index fund. Alternatives are too complicated and you can\'t beat the stock market." Using the complete Five Pillars framework, what is the most evidence-based rebuttal?',
+    q('Somebody calls. “It’s up 15% every year, it never goes down, and you have to get in today!” What do you do?',
       [
-        'The advisor is right, because the S&P 500 is unbeatable, so a 30-year-old should hold nothing but a single index fund, and studying alternatives is a waste of time since no portfolio can ever improve on pure equities',
-        'The advisor ignores four decades of evidence: (1) Brinson proved allocation drives 91.5% of returns, adding uncorrelated alternatives improves the efficient frontier. (2) The 60/40 failed in 2022 when stocks and bonds fell together. (3) Farmland (11.5%/yr), infrastructure (10.2%/yr), and real estate (11.4%/yr) have matched or beaten stocks with lower volatility. (4) Liquid ETFs make alternatives as simple as buying an index fund. The modified endowment model captures these benefits with 8 ETFs.',
-        'The best rebuttal is to skip both stocks and alternatives and just buy crypto, because Bitcoin has the highest historical return, so the highest-returning asset is always the smartest choice for a young investor',
-        'The advisor is partly right, because alternatives really are only for institutions and the wealthy, so a 30-year-old with a normal income simply cannot access them and should stick with the index fund'
+        'Get in now, before it’s too late',
+        'Hang up',
+        'Ask if your friends can get in, too',
+        'Put in half, just to be safe'
       ],
       1,
-      'Every point is evidence-based: The Brinson study (91.5%), the 2022 60/40 failure (-16%), competitive alternative returns with lower volatility, and ETF-based implementation. The advisor\'s view is outdated, alternatives are no longer complex or inaccessible. A 30-year-old with a 35-year horizon should absolutely hold a modified endowment allocation: 50% stocks, 15% bonds, and 35% in diversified alternatives via low-cost ETFs. The evidence overwhelmingly supports this approach.'
+      'Nothing goes up that much and never drops. Bernie Madoff’s fund hardly ever had a bad month, either. It was all fake.'
     ),
   
     // Step 18, Simulation Finale
@@ -2847,7 +2855,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Alternative Investments Capstone', [
+    summaryCards('Why You Shouldn’t Copy Yale', [
       { takeaway: 'The Five Pillars are your lifelong investment framework', detail: 'Allocation is king (91.5%). Correlation is the weapon. Liquidity must match timeline. Rebalancing is free alpha. Real assets hedge inflation. These five principles, applied consistently across every portfolio decision, will guide smarter investing for the rest of your life.' },
       { takeaway: 'The Modified Endowment Model works for everyone', detail: 'A 50/15/35 stocks/bonds/alternatives allocation using 6-8 liquid ETFs captures ~80% of the institutional endowment model\'s benefits. It improved the Sharpe ratio from 0.45 to 0.58, reduced maximum drawdowns by 10%+, and added inflation protection, all for under 0.3% in annual fees.' },
       { takeaway: 'You now have a knowledge edge over 99% of investors', detail: 'Most retail investors never study alternatives beyond crypto. Most financial advisors recommend simple 60/40 portfolios. You understand 8 alternative categories, their correlations, return profiles, liquidity characteristics, and how to combine them into optimized portfolios. This knowledge, applied consistently over decades, will compound into extraordinary results.' }
@@ -2855,7 +2863,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Alternative Investments Capstone',
+      'Why You Shouldn’t Copy Yale',
       'Wealth Management',
       'Master tax optimization, estate planning, retirement strategies, and preserving wealth across generations.',
       15
@@ -2884,18 +2892,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 11, REAL ESTATE INVESTMENT TRUSTS (REITs)
   // ===============================================================
-  L(11,'Real Estate Investment Trusts (REITs)',45,[
+  L(11,'A Skyscraper, Thanks to Cigars',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Real Estate Investment Trusts (REITs)',
-      'American Tower Corporation, a cell-tower REIT, turned a $10,000 investment in 2003 into over $230,000 by 2023, outperforming Apple, Amazon, and nearly every stock in the S&P 500. Yet most investors have never heard of it.',
-      'By the end of this lesson, you\'ll understand the different REIT sectors, how REITs generate income through mandatory dividend distributions, the tax advantages they offer, and how to evaluate REITs using Funds From Operations (FFO) instead of traditional earnings.',
+      'A Skyscraper, Thanks to Cigars',
+      'Anybody can own a slice of a skyscraper. In 1960, the law that made it possible was tucked inside a bill about cigars.',
+      'Learn how to own buildings without fixing a single toilet.',
       'Bar chart comparing 20-year returns: American Tower REIT 2,200%, Prologis 1,800%, Equinix 1,500%, S&P 500 600%',
-      { type: 'bars', title: 'Top REIT Returns vs S&P 500 (20 Years)', items: [{ label: '2,200%', value: 100, displayValue: '2,200%' }, { label: '1,800%', value: 84, displayValue: '1,800%' }, { label: '1,500%', value: 72, displayValue: '1,500%' }, { label: '600%', value: 38, displayValue: '600%' }], footer: 'Source: Bloomberg, 2003-2023', sentiment: 'positive' }
+      { type: 'flow', title: 'How Your Slice Pays You', nodes: [{ label: 'People pay rent', value: 'Stores, offices, apartments', sprite: 'house', explain: 'It all goes to one company.' }, { label: 'It pays the bills', value: 'Repairs, taxes, loans', sprite: 'receipt', explain: 'There’s always something.' }, { label: 'It has to share', value: 'At least 90% of its profit', sprite: 'pie-slice', explain: 'That’s the rule, if it wants to skip a big tax.' }, { label: 'You get paid', value: 'A little for every share', sprite: 'wallet', explain: 'No toilets to fix!' }] }
     ),
 
     // Step 2, Stakes Card
@@ -2912,29 +2920,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'How REITs Work, The 90% Rule',
+      'Rent Money, No Landlord Job',
       [
-        'A REIT, or real estate investment trust, is a company that owns or finances income-producing property. Congress created REITs in 1960. Today the U.S. market tops $1.3 trillion across 200+ publicly traded REITs.',
-      'The 90% rule: REITs must pay 90% of taxable income as dividends, so no corporate tax. Yields average 3.5-5%, double the S&P 500\'s 1.5%. Equity REITs, 95% of the market, span 13 sectors; mortgage REITs lend, hybrids do both.'
+        'A REIT (real estate investment trust) owns buildings, and pays out most of what it makes. The cap rate is the rent after bills, compared to the price.',
+        'Funds from operations (FFO) is the cash it really makes. Net asset value (NAV) is what it could sell everything for, minus its debt.',
       ],
       [
-        { term: 'REIT (Real Estate Investment Trust)', definition: 'A company owning income-producing real estate that must distribute 90%+ of taxable income as dividends. Trades on stock exchanges like a regular stock, providing liquid access to real estate.', example: 'Vanguard Real Estate ETF (VNQ) holds 160+ REITs across all sectors, yielding ~3.8% annually.' },
-        { term: 'Funds From Operations (FFO)', definition: 'The primary metric for evaluating REITs. Calculated as net income + depreciation/amortization - gains on property sales. More accurate than EPS because real estate depreciation is a non-cash charge that understates actual earnings.', example: 'A REIT reports $2/share net income but $4/share FFO because $2 in depreciation is added back, the property didn\'t actually lose value.' },
-        { term: 'Net Asset Value (NAV)', definition: 'The estimated market value of a REIT\'s properties minus liabilities, divided by shares outstanding. Comparing share price to NAV reveals if a REIT trades at a premium or discount.', example: 'A REIT owns $10B in properties with $4B debt = $6B NAV. With 100M shares, NAV/share = $60. If trading at $50, it\'s at a 17% discount, potentially undervalued.' },
-        { term: 'Cap Rate', definition: 'Net Operating Income (NOI) divided by property value. The real estate equivalent of earnings yield. Higher cap rates mean higher income relative to price, but often signal higher risk.', example: 'A $10M property generating $700K NOI has a 7% cap rate. Premium markets like Manhattan have 3-4% cap rates; secondary markets may offer 7-9%.' }
+        { term: 'REIT (Real Estate Investment Trust)', definition: 'A company that owns buildings, and has to share the rent.', example: 'Somebody buys a donut at the mall. A crumb of that is yours.' },
+        { term: 'Funds From Operations (FFO)', definition: 'Its profit, without counting wear and tear on the buildings.', example: 'On paper, the building “lost” $100 this year. But nobody really paid $100.' },
+        { term: 'Net Asset Value (NAV)', definition: 'What’s left if you sold every building, and paid off the loans.', example: 'Your house would sell for $300,000. You owe $200,000. So it’s $100,000.' },
+        { term: 'Cap Rate', definition: 'What a building pays you in a year, compared to its price.', example: 'A $1 million building leaves you $50,000 a year. That’s 5%.' }
       ],
       'Three-tier diagram: Top: "REIT Structure" showing investors pooling capital. Middle: "REIT Company" managing properties. Bottom: "Properties" generating rental income. Arrows show rent flowing up and dividends flowing back to investors. Side note: "90% of income must be distributed."',
       undefined,
-      { type: 'metric', title: 'REIT Structure, The 90% Distribution Rule', value: 'Must distribute 90%+ of income', detail: 'Investors (You) | Capital | REIT Company (No Corp Tax) | Office REITs | Industrial REITs | Data Cent', footer: '$1.3 Trillion U.S. REIT Market, 200+ Public REITs', sentiment: 'positive' }
+      { type: 'comparison', title: 'Which Number Do You Trust? (Example)', rows: [{ label: 'Profit on paper', value: '$1.50 a share', explain: 'It takes off $1.70 for wear and tear.' }, { label: 'Cash it really made', value: '$3.20 a share', explain: 'That’s FFO. The building’s still standing!' }], sentiment: 'positive' }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A REIT reports net income of $1.50 per share and FFO of $3.20 per share. Why is FFO considered a more accurate measure of REIT profitability than net income?',
-      ['FFO simply ignores all of a REIT\'s expenses to make profitability look larger, so it is a misleading number that overstates earnings rather than measuring them more accurately', 'FFO adds back depreciation because real estate typically appreciates over time, making accounting depreciation a non-cash charge that understates actual economic performance', 'FFO is just net income multiplied by two, a fixed rule of thumb, so the $3.20 figure is really the $1.50 net income doubled rather than a separate cash-flow measure', 'FFO counts only rental income and strips out every other source of revenue, so it shows a narrower slice of the business than net income rather than a fuller picture'],
+      'A REIT’s profit on paper is $1.50 a share. Its FFO is $3.20. Why’s FFO so much bigger?',
+      ['Somebody made up the number', 'The building didn’t really wear out', 'It forgot to count the rent', 'It counts all of the money twice'],
       1,
-      'Correct! Real estate depreciation is an accounting convention that assumes buildings lose value over time. In reality, well-maintained properties often appreciate. FFO adds back this non-cash depreciation charge, giving a truer picture of cash-generating ability. The $1.70 difference ($3.20 FFO vs $1.50 net income) represents depreciation that didn\'t actually reduce the REIT\'s cash flow or property values.',
-      'Not quite. FFO adds back depreciation and amortization to net income because real estate depreciation is a non-cash accounting charge. Buildings don\'t actually lose value the way accounting assumes, most commercial real estate appreciates. FFO reveals the REIT\'s true cash-generating power, which is why it\'s the standard valuation metric for the entire REIT industry.'
+      'The rules make you subtract wear and tear. But nobody paid that money, so FFO adds it back.',
+      'The rules make you subtract wear and tear. But nobody paid that money, so FFO adds it back.'
     ),
 
     // Step 5, Interactive Graph
@@ -2991,18 +2999,19 @@ const lessons: PathwayLesson[] = [
     // Step 7, Second Teaching Slide
     teachingSlide(
       'Advanced concepts',
-      'Evaluating REITs, FFO, NAV, and Sector Selection',
+      'Cheap for a Reason',
       [
-        'Price to FFO, funds from operations, replaces the P/E ratio here. REITs average 15-18x FFO; data centers fetch 25-30x for growth, offices just 8-10x after remote work. Net asset value, NAV, estimates what the properties would sell for.',
-      'In the 2020 COVID crash, hotel and retail REITs traded 40-60% below NAV. Sector picking matters most: the 10-year spread tops 500%. Data centers and cell towers beat office and retail by 5-10x. Favor tailwinds like 5G and e-commerce.'
+        'Is a REIT pricey? Divide its price by its FFO. That’s price-to-ffo (P/FFO). A low number can mean a bargain, or an empty building.',
+        'Same-store NOI growth leaves out new buildings, and asks if the old ones make more than last year.',
       ],
       [
-        { term: 'Price-to-FFO (P/FFO)', definition: 'The REIT equivalent of P/E ratio. Share price divided by FFO per share. Lower P/FFO suggests better value, but high-growth sectors command premium P/FFO ratios.', example: 'Equinix at 30x FFO reflects its data center growth premium. A retail REIT at 8x FFO reflects the structural decline of brick-and-mortar shopping.' },
-        { term: 'Same-Store NOI Growth', definition: 'Growth in Net Operating Income from properties owned for at least a year. Measures organic growth from rent increases and occupancy improvement, excluding acquisitions.', example: 'Prologis reported 10% same-store NOI growth in 2022, existing warehouses generated 10% more income through rent hikes alone.' }
+        { term: 'Price-to-FFO (P/FFO)', definition: 'How many dollars you pay for each $1 of cash it makes.', example: 'It costs $60, and makes $4 a share. You’re paying 15 times.' },
+        { term: 'Same-Store NOI Growth', definition: 'How much more the same old buildings made this year.', example: 'Your lemonade stand made $20 more. Did it do better, or did you open a second one?' }
       ],
       'Quadrant chart: X-axis = Growth (low to high), Y-axis = Yield (low to high). Quadrants: Top-left (High Yield, Low Growth) = mREITs, retail. Top-right (High Yield, High Growth) = Healthcare REITs. Bottom-right (Low Yield, High Growth) = Data centers, cell towers. Bottom-left (Low Yield, Low Growth) = Office REITs.',
       undefined,
-      AI11_TEACH2
+      AI11_TEACH2,
+      { recap: 'You can own a slice of a building for the price of a pizza. Just ask who’s paying the rent, and if they’ll stay.' }
     ),
 
     // Step 8, Key Terms Reference Cards
@@ -3023,10 +3032,10 @@ const lessons: PathwayLesson[] = [
     fb('REITs must distribute at least ___% of their taxable income to shareholders as dividends, which is why they typically yield more than regular stocks.',['90','50','75','25'],0),
 
     // Step 10, Multiple Choice
-    q('An investor is comparing two REITs: REIT A is a data center REIT trading at 28x FFO with 15% FFO growth. REIT B is an office REIT trading at 8x FFO with -3% FFO growth. Which is the better investment and why?',
-      ['REIT B is better, because at 8x FFO it is far cheaper than REIT A, and a lower price-to-FFO multiple always means a better deal regardless of which way the underlying income is trending','REIT A, despite the higher P/FFO, its 15% FFO growth rate means it will quickly grow into its valuation, while REIT B\'s declining FFO means its low multiple reflects structural deterioration from remote work trends','Both REITs are equally good choices, just different styles, because data centers and offices are simply two sectors, and the FFO growth rate has no bearing on which one is the better investment','Neither is worth buying, because REITs as a whole are poor investments, so the sensible move is to avoid both the data center and the office REIT and invest the money elsewhere'],
+    q('A mall REIT costs 5 times its FFO. A warehouse one costs 20 times. Which is better?',
+      ['The mall, because it’s so much cheaper','You can’t tell until you see who pays the rent','The warehouse, because pricey means good','They’re the same, because both are REITs'],
       1,
-      'A low P/FFO ratio isn\'t automatically a bargain. REIT B trades at 8x FFO because the market recognizes that office demand is structurally declining, remote work has permanently reduced office occupancy in most cities. REIT A\'s 28x FFO premium reflects data center demand growing 25%+ annually from cloud computing and AI. In REITs, growth quality matters more than apparent cheapness.'
+      'It might be a bargain. Or the stores might be closing. Look at the renters, not just the price.'
     ),
 
     // Step 11, Tap to Reveal
@@ -3048,18 +3057,17 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You have $50,000 to invest in REITs. A friend recommends a mortgage REIT yielding 11% annually. Your research shows the Fed is about to raise interest rates aggressively. What do you do?',[
-      {label:'Invest the full $50,000 in the mortgage REIT, 11% yield is too good to pass up',outcome:'Dangerous. Mortgage REITs earn the spread between borrowing costs and mortgage yields. When the Fed raises rates, their borrowing costs surge while existing mortgage values decline. Annaly Capital\'s stock fell 40%+ during the 2022 rate hikes, and its dividend was cut. Your 11% yield is meaningless if the stock drops 40%.',correct:false},
-      {label:'Invest in a diversified equity REIT ETF (VNQ) with a 3.8% yield, lower yield but diversified across sectors with real property backing and inflation-linked rent growth',outcome:'Smart choice. Equity REITs own real properties that generate rental income. During rate hikes, strong economies drive higher rents and occupancy, often offsetting borrowing cost increases. VNQ holds 160+ REITs across 13 sectors, eliminating single-sector risk. The 3.8% yield is sustainable and grows with inflation.',correct:true},
-      {label:'Wait until rates stop rising before investing in any REITs',outcome:'Market timing rarely works. By the time rate hikes end, REIT prices will have already recovered in anticipation. Time in the market beats timing the market. REITs have outperformed during 6 of the last 8 rising-rate periods because strong economies boost rents.',correct:false}
+    sc('Some REITs don’t own buildings. They lend money instead. One of them pays 11% a year. You have $5,000. What do you do?',[
+      {label:'Put it all in, because 11% is huge',outcome:'A payout that big usually means big risk. If they cut it, the price drops, too.',correct:false},
+      {label:'Buy a fund that owns lots of buildings',outcome:'Right. It pays less, but one empty building won’t hurt you.',correct:true},
+      {label:'Borrow $5,000 more, and buy double',outcome:'Now you could lose money that isn’t even yours.',correct:false}
     ]),
 
     // Step 14, Progressive Calculation
-    pc('REIT FFO Valuation',[
-      { prompt: 'A REIT has net income of $200M and depreciation/amortization of $150M. What is its FFO?', options: ['$200M','$350M','$50M','$150M'], correct: 1 },
-      { prompt: 'The REIT has 100M shares outstanding. What is FFO per share?', options: ['$2.00','$3.50','$1.50','$5.00'], correct: 1 },
-      { prompt: 'The stock trades at $56/share. What is its P/FFO ratio?', options: ['28x','16x','12x','8x'], correct: 1 },
-      { prompt: 'Industry average P/FFO is 18x. Is this REIT overvalued or undervalued?', options: ['Overvalued, 28x is above the 18x average, suggesting the market expects premium growth','Undervalued, buy immediately','Fairly valued','Cannot determine'], correct: 0 }
+    pc('Your Turn: Price a REIT',[
+      { prompt: 'A REIT made $200 million on paper. That’s after taking off $150 million for wear and tear. What’s its FFO?', options: ['$50 million', '$350 million', '$200 million'], correct: 1, explanation: 'Nobody really paid that $150 million. Add it back, and you get $350 million.' },
+      { prompt: 'It has 100 million shares. How much FFO is that for each one?', options: ['$3.50', '$35', '35 cents'], correct: 0, explanation: '$350 million, split 100 million ways, is $3.50.' },
+      { prompt: 'One share costs $56. How many times its FFO is that?', options: ['56 times', '10 times', '16 times'], correct: 2, explanation: '$56 divided by $3.50 is 16. If others like it cost 18 times, it’s a little cheaper.' },
     ]),
 
     // Step 15, True/False Rapid Set
@@ -3084,11 +3092,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Build It
-    bi('Build an Optimal REIT Portfolio',' Select the right REIT allocation for a 35-year-old growth-oriented investor:',[
-      { label: 'Core holding (40% of REIT allocation)', options: ['Diversified REIT ETF (VNQ)','Single office REIT','Mortgage REIT'], correct: 0 },
-      { label: 'Growth tilt (25%)', options: ['Data center REITs (EQIX)','Retail mall REITs','Office REITs'], correct: 0 },
-      { label: 'Infrastructure (20%)', options: ['Cell tower REITs (AMT/CCI)','Mortgage REITs','Hotel REITs'], correct: 0 },
-      { label: 'Income anchor (15%)', options: ['Healthcare REITs (aging demographics)','Speculative mREITs','Single-tenant retail'], correct: 0 }
+    bi('Build Your Own Mix of Buildings','You have $1,000 for real estate, and you won’t need it for years.',[
+      { label: 'What do you put most of it in?', options: ['A fund that owns lots of REITs', 'One office REIT', 'A REIT that only lends money'], correct: 0, why: 'One fund, hundreds of buildings. If one goes empty, you’ll hardly notice.' },
+      { label: 'You want some of it to grow. Which one?', options: ['Warehouses and data centers', 'Old shopping malls', 'Empty office towers'], correct: 0, why: 'People keep shopping online, and all of that stuff has to sit somewhere.' },
+      { label: 'You want steady rent, even in bad times. Which one?', options: ['Apartments', 'Fancy hotels', 'Ski resorts'], correct: 0, why: 'People can skip a vacation. They still need a place to live.' },
     ]),
 
     // Step 18, Simulation Finale
@@ -3130,7 +3137,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Real Estate Investment Trusts (REITs)', [
+    summaryCards('A Skyscraper, Thanks to Cigars', [
       { takeaway: 'REITs democratize real estate investing through the 90% distribution rule', detail: 'Congress created REITs in 1960 so everyday investors could access large-scale real estate. The 90% income distribution requirement creates 3.5-5% dividend yields, double the S&P 500. Over $1.3 trillion in equity market cap across 200+ public REITs covers every property type imaginable.' },
       { takeaway: 'FFO and NAV are the essential REIT valuation metrics', detail: 'Traditional earnings understate REIT profitability because depreciation is a non-cash charge on appreciating assets. FFO adds back depreciation for a true picture. NAV compares stock price to property value, discounts signal potential buying opportunities. Together, these metrics separate informed REIT investors from the crowd.' },
       { takeaway: 'Sector selection drives 80% of REIT investment outcomes', detail: 'Data center REITs returned 1,500%+ while office REITs lost 50%+ post-COVID. The key is identifying structural tailwinds: cloud/AI (data centers), 5G (cell towers), e-commerce (industrial), aging (healthcare). A diversified REIT portfolio across growth sectors provides income, growth, and inflation protection simultaneously.' }
@@ -3138,7 +3145,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Real Estate Investment Trusts (REITs)',
+      'A Skyscraper, Thanks to Cigars',
       'Distressed Debt Investing',
       'Discover how investors profit from companies in financial trouble by buying their debt at deep discounts. You\'ll learn about bankruptcy processes, recovery rates, and how distressed debt funds turn corporate crises into outsized returns.',
       15
@@ -3167,18 +3174,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 12, DISTRESSED DEBT INVESTING
   // ===============================================================
-  L(12,'Distressed Debt Investing',45,[
+  L(12,'The 10-Cent Bonds That Paid $1',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Distressed Debt Investing',
-      'When Hertz filed for bankruptcy in May 2020, its bonds crashed to 40 cents on the dollar. Investors who bought at those distressed prices saw the bonds recover to 100 cents, a 150% return in under two years, as the rental car giant restructured and emerged stronger than ever.',
-      'By the end of this lesson, you\'ll understand how distressed debt investing works, the bankruptcy process that creates opportunities, how to analyze recovery rates, and why the world\'s most successful hedge funds like Oaktree Capital have built empires buying the debt of companies in crisis.',
+      'The 10-Cent Bonds That Paid $1',
+      'In May 2020, Hertz was going broke. Its bonds cost under 10 cents on the dollar. A year later, it paid back every cent.',
+      'Learn how people make money on companies that are going broke.',
       'Timeline chart showing Hertz bond price: $100 (pre-bankruptcy) → $40 (bankruptcy filing May 2020) → $100 (emergence 2022)',
-      { type: 'line', title: 'Hertz bonds: crisis to recovery', points: [{ label: 'Pre-crisis 2019', value: '$100' }, { label: 'Bankruptcy 2020', value: '$40' }, { label: 'Recovery 2021', value: '$100' }], trend: 'up', footer: 'Bonds bought at 40 cents on the dollar were repaid in full', sentiment: 'positive' }
+      { type: 'flow', title: 'You Buy $100 of Hertz’s Debt', nodes: [{ label: 'March 2020', value: 'Nobody’s renting cars', sprite: 'car', explain: 'Everybody’s stuck at home.' }, { label: 'May 2020', value: 'You pay under $10 for it', sprite: 'price-tag', explain: 'Everybody else wants out.' }, { label: '2021', value: 'People travel again', sprite: 'plane', explain: 'And used cars cost a fortune.' }, { label: 'June 2021', value: 'You get all $100', sprite: 'stack-cash', explain: 'Most of these don’t end this well.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -3195,16 +3202,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'What Is Distressed Debt and Why Does It Exist?',
+      'Who Gets Paid First?',
       [
-        'Distressed debt means bonds and loans of troubled companies trading far below face value, often under 70 cents on the dollar. Forced selling causes it: many funds must sell once ratings fall below investment grade, the safe tier.',
-      'The U.S. market ranges from $50 billion in calm years to $500+ billion in recessions. Chapter 11 bankruptcy, a court restructuring, lets firms swap debt for equity: pay 40 cents, receive 80 cents, a 100% return.'
+        'Distressed debt is a loan to a company in trouble, so it’s cheap. In chapter 11 bankruptcy, it stays open while it works out a deal.',
+        'The part you get back is the recovery rate. The fulcrum Security is where the money runs out. Its owners often end up owning the company.',
       ],
       [
-        { term: 'Distressed Debt', definition: 'Bonds or loans trading below 70 cents on the dollar (or yielding 1,000+ basis points above Treasuries) due to the issuer\'s financial distress.', example: 'Hertz bonds fell to 40 cents on the dollar when the company filed for Chapter 11 in May 2020.' },
-        { term: 'Chapter 11 Bankruptcy', definition: 'U.S. bankruptcy reorganization that allows companies to restructure debt while continuing operations. Debtors propose a plan to repay creditors over time, often converting debt to equity.', example: 'Hertz used Chapter 11 to shed $5B in debt, renegotiate fleet contracts, and emerge as a profitable company, bondholders received full recovery.' },
-        { term: 'Recovery Rate', definition: 'The percentage of face value that creditors ultimately receive through bankruptcy or restructuring. Varies by seniority: secured debt recovers 60-80%, unsecured 40-50%, subordinated 20-30%.', example: 'Hertz senior bondholders recovered 100 cents on the dollar. Junior creditors recovered less but still earned significant returns from distressed purchase prices.' },
-        { term: 'Fulcrum Security', definition: 'The most senior class of debt that will NOT be fully repaid in a restructuring. This security typically converts to equity ownership in the reorganized company, making it the most influential position.', example: 'If a company has $500M in assets, $300M in senior debt, and $400M in junior debt, the junior debt is the fulcrum. Senior gets paid in full; junior receives equity for the remaining $200M value.' }
+        { term: 'Distressed Debt', definition: 'A loan to a struggling company, on sale for way less than it’s owed.', example: 'Your cousin owes Sam $20, and never pays. Sam sells you the IOU for $5.' },
+        { term: 'Chapter 11 Bankruptcy', definition: 'A court holds the lenders back, so the company can make a plan.', example: 'American Airlines went bankrupt in 2011. Its planes kept flying.' },
+        { term: 'Recovery Rate', definition: 'How much of your money you get back.', example: 'You lent $100, and got $40 back. That’s 40%.' },
+        { term: 'Fulcrum Security', definition: 'The first group in line that doesn’t get paid in full.', example: 'There’s a line for pizza. The first kid who only gets half a slice? That’s it.' }
       ],
       'Waterfall diagram showing capital structure: Senior Secured (highest priority, 60-80% recovery), Senior Unsecured (middle, 40-50% recovery), Subordinated (lower, 20-30% recovery), Equity (last, often wiped out). Arrow showing where value "breaks", the fulcrum security.',
       undefined,
@@ -3213,11 +3220,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A company files for Chapter 11 bankruptcy. Its bonds trade at 35 cents on the dollar. The company has strong brands, valuable real estate, and good cash flow, it just has too much debt from a leveraged buyout. What is the most likely outcome for distressed debt investors who buy at 35 cents?',
-      ['Total loss, bankruptcy always means zero recovery','The company will likely restructure its debt in Chapter 11, emerge with a cleaned-up balance sheet, and bondholders will receive recovery (often as equity in the reorganized company) worth significantly more than the 35-cent purchase price, potentially 60-100 cents','The bonds will stay at 35 cents forever','The government will bail out the company'],
+      'A company has lots of customers, but way too much debt. It files for Chapter 11. What usually happens?',
+      ['It closes its doors that same day','It stays open, and works on its debt','The government pays all of its bills','Its stock doubles in price'],
       1,
-      'Correct! Chapter 11 is about reorganization, not liquidation. Companies with strong assets and cash flow but too much debt are ideal candidates. The restructuring reduces debt to a sustainable level, often converting bondholders to equity owners of the reorganized company. Buying at 35 cents with 60-80 cent recovery means a 71-129% return. This is exactly how Oaktree Capital has earned 15-20% annually for 30+ years.',
-      'Not quite. Chapter 11 bankruptcy is specifically designed to save viable companies by restructuring their debt. When a company has strong brands, real estate, and cash flow, the problem is too much debt, not a broken business. The bankruptcy process reduces debt to manageable levels. Creditors typically receive new equity or restructured debt worth significantly more than distressed purchase prices.'
+      'Chapter 11 gives it time to make a deal. The owners often get wiped out, and the lenders take over.',
+      'Chapter 11 gives it time to make a deal. The owners often get wiped out, and the lenders take over.'
     ),
 
     // Step 5, Interactive Graph
@@ -3264,18 +3271,19 @@ const lessons: PathwayLesson[] = [
     // Step 7, Second Teaching Slide
     teachingSlide(
       'Advanced concepts',
-      'Analyzing Distressed Opportunities, The Recovery Framework',
+      'Good Company, Too Much Debt',
       [
-        'Two questions first. Is the business viable? Hertz was, people still rent cars. Blockbuster was not, streaming replaced rentals. Then, where do you rank? Senior secured debt at 40 cents beats subordinated debt at 40 cents.',
-      'Third, what recovery? A waterfall pays senior claims first: with $1B of value, $600M senior debt gets 100 cents, and $800M junior debt shares $400M, 50 cents. Howard Marks: buy at maximum pessimism, 18-36 months to resolution.'
+        'Ask if anybody still wants what it sells. Then do a waterfall analysis: pour the money down the line, and see if it gets to you.',
+        'The people who win kept cash ready for bad times. That’s dry powder.',
       ],
       [
-        { term: 'Waterfall Analysis', definition: 'A model that distributes a company\'s estimated value through the capital structure in order of priority: secured debt first, then unsecured, then subordinated, then equity. Reveals expected recovery for each class.', example: 'Company valued at $800M. $500M secured debt (100% recovery). $600M unsecured debt (receives remaining $300M = 50% recovery). Equity: $0.' },
-        { term: 'Dry Powder', definition: 'Uninvested capital held in reserve specifically for deployment during market dislocations or distressed opportunities. The ability to buy when others must sell.', example: 'Oaktree raised $6B in "dry powder" before the 2008 crisis, allowing them to deploy aggressively when bonds crashed to 20-40 cents.' }
+        { term: 'Waterfall Analysis', definition: 'You work out who gets paid, in order, until the money’s gone.', example: 'Fill the first cup to the top. Whatever spills goes in the next one.' },
+        { term: 'Dry Powder', definition: 'Cash you keep ready, so you can buy when everybody’s selling.', example: 'The yard sale’s almost over, everything’s half off, and you still have $20.' }
       ],
       'Flowchart: "Company in Distress" → Decision tree: "Viable Business?" (Yes → Chapter 11 Restructure → Recovery; No → Chapter 7 Liquidation → Low Recovery). Side panel showing seniority waterfall.',
       undefined,
-      AI12_TEACH2
+      AI12_TEACH2,
+      { recap: 'Cheap isn’t enough. Ask if people still want what it sells, and how close you are to the front of the line.' }
     ),
 
     // Step 8, Key Terms Reference Cards
@@ -3311,24 +3319,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Order these creditors from HIGHEST priority (paid first) to LOWEST in bankruptcy:',[
-      'DIP (Debtor-in-Possession) lenders, super-priority status',
-      'Senior secured creditors, backed by specific collateral',
-      'Senior unsecured creditors, general claims against the company',
-      'Subordinated debt holders, contractually junior to senior debt',
-      'Preferred equity holders, hybrid between debt and common equity',
-      'Common equity holders, last in line, often receive nothing'
+    ds('A company goes broke. Who gets paid first?',[
+      'People who lent it money during the bankruptcy',
+      'Lenders who could take the building',
+      'Lenders who only have a promise',
+      'Lenders who agreed to go after them',
+      'Owners of special “preferred” stock',
+      'Everybody else who owns stock'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('An airline files for Chapter 11 bankruptcy during a recession. Its bonds trade at 30 cents. The airline owns 200 aircraft worth $8 billion (secured by the planes), has $6 billion in total debt, and carries a valuable route network. What is your distressed investment thesis?',[
-      {label:'Avoid airlines, they always go bankrupt and never recover',outcome:'Historically incorrect. American Airlines, Delta, United, and US Airways all went through Chapter 11 and emerged as profitable companies. Airlines with valuable assets (planes, route networks, loyalty programs) are classic distressed opportunities, viable businesses with too much debt.',correct:false},
-      {label:'Buy senior secured bonds at 30 cents, the aircraft alone ($8B) exceed total debt ($6B), providing 133% asset coverage. The airline will likely restructure in Chapter 11, emerge with reduced debt, and secured bondholders should receive near-full recovery',outcome:'Excellent analysis. With $8B in aircraft securing $6B in debt, senior creditors have substantial asset coverage. Airlines are essential services with high barriers to entry. The route network and loyalty program add additional value. Buying at 30 cents with a likely 80-100 cent recovery generates 167-233% returns.',correct:true},
-      {label:'Buy common equity at $0.50/share, if the airline recovers, the stock will surge',outcome:'Dangerous. In Chapter 11, existing equity is almost always wiped out as debt is converted to new equity. Distressed investors buy DEBT, not equity, because debt has legal priority and claims on assets. The old equity shareholders typically receive nothing in a restructuring.',correct:false}
+    sc('An airline goes bankrupt. Its planes are worth $8 billion, and it owes $6 billion. You can buy a $1 loan, backed by the planes, for 30 cents. What do you buy?',[
+      {label:'Nothing, because bankrupt means zero',outcome:'Not always. The planes alone are worth more than everything it owes.',correct:false},
+      {label:'The loan, because the planes back it up',outcome:'Right. If it can’t pay, the planes get sold, and that money goes to you.',correct:true},
+      {label:'The stock, because it’s only 50 cents',outcome:'Owners are last in line. They usually get nothing.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('If you buy distressed bonds at 35 cents on the dollar and the recovery rate is 70 cents, what is your return on investment?',50,200,100,'%'),
+    sl('You buy a $100 loan for $35. You get $70 back. How much did you make on your money?', 20, 250, 100, '%', 'You put in $35, and made $35 more. So you doubled it.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -3352,10 +3360,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Two companies both have bonds trading at 45 cents. Company A is a hospital chain with $2B in owned real estate, stable revenue, and debt from an overleveraged buyout. Company B is a social media startup with no physical assets, declining users, and cash burn. Which is the better distressed investment?',
-      ['Company B, tech companies have higher upside potential','Company A, it has tangible assets ($2B real estate) exceeding its debt, a viable business (healthcare is essential), and its distress is financial (too much debt from a buyout) rather than operational. Company B has no collateral, a declining business, and structural problems. Asset coverage is the key to distressed debt recovery.','Both are equal at 45 cents','Neither, you should never invest in distressed companies'],
+    q('Two loans both cost 45 cents on the dollar. One’s to a hospital chain. The other’s to an app that nobody uses anymore. Which one?',
+      ['The app, because apps can grow so fast','The hospitals, because people still need them','Both, because they cost the same','Neither, because cheap loans never pay'],
       1,
-      'The critical distinction in distressed investing is financial distress (too much debt) vs operational distress (broken business). Company A has a viable business burdened by acquisition debt, classic Chapter 11 restructuring candidate with $2B in hard assets supporting recovery. Company B has no assets to recover, in liquidation, unsecured creditors might receive 5-10 cents. The same price (45 cents) reflects vastly different risk-reward profiles.'
+      'Too much debt can be fixed. “Nobody wants this” can’t.'
     ),
 
     // Step 18, Simulation Finale
@@ -3397,7 +3405,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Distressed Debt Investing', [
+    summaryCards('The 10-Cent Bonds That Paid $1', [
       { takeaway: 'Distressed debt offers equity-like returns with debt-level protection', detail: 'Buying bonds at 30-50 cents on the dollar from forced sellers, then collecting 60-100 cent recoveries through restructuring, generates 100-200%+ returns. Debt seniority means you get paid before equity holders, providing meaningful downside protection that pure equity investments lack.' },
       { takeaway: 'Business viability is the single most important factor', detail: 'The key question is not "How cheap is the debt?" but "Is the business viable?" Hertz at 40 cents recovered to 100 because rental cars are essential. Blockbuster at any price was a zero because streaming killed the business. Financial distress (too much debt) is fixable; operational distress (broken business model) often isn\'t.' },
       { takeaway: 'Forced selling creates systematic mispricing that patient investors exploit', detail: 'When institutional mandates force pension funds and insurance companies to sell fallen angels regardless of price, bonds drop far below fundamental value. Oaktree Capital built a $170B empire by being the prepared buyer when others must sell. Keeping dry powder for these moments is the highest-return capital allocation strategy in distressed investing.' }
@@ -3405,7 +3413,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Distressed Debt Investing',
+      'The 10-Cent Bonds That Paid $1',
       'DeFi & Tokenized Assets',
       'Explore the frontier of finance where blockchain technology is creating entirely new asset classes, from decentralized lending protocols to tokenized real estate and fractional ownership of everything from art to intellectual property.',
       15
@@ -3434,18 +3442,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 13, DeFi & TOKENIZED ASSETS
   // ===============================================================
-  L(13,'DeFi & Tokenized Assets',45,[
+  L(13,'The $600 Million Job Offer',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'DeFi & Tokenized Assets',
-      'In 2021, a $60 million tokenized real estate offering on the Ethereum blockchain sold out in 45 minutes, giving investors worldwide fractional ownership of a Miami luxury condo tower starting at just $500. Traditional real estate investing required $100K+ minimums. Tokenization changed that overnight.',
-      'By the end of this lesson, you\'ll understand how DeFi (decentralized finance) protocols work, how tokenization is creating fractional ownership of everything from real estate to fine art, the risks of smart contract vulnerabilities, and how institutional adoption is transforming this space from experimental to mainstream.',
+      'The $600 Million Job Offer',
+      'In 2022, hackers stole about $600 million in crypto from a video game. Reporters say it all started with a fake job offer.',
+      'Learn how money apps work without a bank, and how they break.',
       'Diagram showing DeFi ecosystem: lending protocols ($50B+ TVL), DEXs, tokenized assets, stablecoins, yield farming',
-      { type: 'metric', title: 'DeFi & Tokenized Assets Ecosystem', value: '$100B+ TVL', detail: 'DeFi | Lending $50B+ | DEXs $30B+ | Tokenized RE | Yield Farming', footer: 'Stablecoins $130B+', sentiment: 'positive' }
+      { type: 'flow', title: 'How They Got In', nodes: [{ label: '“We want to hire you!”', value: 'A worker gets a message', sprite: 'chat', explain: 'The company wasn’t real.' }, { label: 'They open the offer', value: 'There’s spyware inside', sprite: 'lock', explain: 'Uh-oh.' }, { label: 'The hackers want the keys', value: 'They need 5 out of 9', sprite: 'key', explain: 'And they get them.' }, { label: 'The money’s gone', value: 'Nobody noticed for days', sprite: 'vault', explain: 'Then a player tried to cash out, and couldn’t.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -3462,29 +3470,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'DeFi, Finance Without Intermediaries',
+      'A Bank Made of Code',
       [
-        'DeFi, decentralized finance, replaces banks with blockchain code. Lending apps Aave and Compound pay interest; Aave has lent $100B+. Exchanges Uniswap and Curve swap tokens, Uniswap doing $1B+/day. Yearn Finance chases better rates. Deposits topped $100 billion by 2024.',
-      'Tokenization turns assets, property, bonds, art, into blockchain tokens, so you can own a slice and trade 24/7. BlackRock launched tokenized Treasury fund BUIDL in 2024. JPMorgan\'s Onyx moves $1B+/day. The World Economic Forum expects $16 trillion by 2030.'
+        'A smart contract is code that moves money by itself. People put coins in a shared pot, called a liquidity pool, so others can trade.',
+        'Add up all the pots, and that’s total value locked (TVL). Tokenization turns real things, like a building, into coins you can trade.',
       ],
       [
-        { term: 'Smart Contract', definition: 'Self-executing code on a blockchain that automatically enforces agreement terms without intermediaries. Once deployed, it runs exactly as programmed, no human can alter it.', example: 'A lending smart contract automatically liquidates collateral if its value drops below the required ratio, no bank officer needed to make the decision.' },
-        { term: 'Total Value Locked (TVL)', definition: 'The total amount of crypto assets deposited in DeFi protocols. A key metric for measuring DeFi adoption and protocol health. Higher TVL = more trust and usage.', example: 'Aave\'s TVL of $10B+ means users have deposited $10B in crypto that is being lent to borrowers, earning interest for depositors.' },
-        { term: 'Tokenization', definition: 'Converting ownership rights of a real-world asset into a digital token on a blockchain. Enables fractional ownership, instant settlement, and global accessibility.', example: 'A $50M office building tokenized into 50,000 tokens at $1,000 each, anyone worldwide can buy one token and own 0.002% of the building.' },
-        { term: 'Liquidity Pool', definition: 'A smart contract holding paired tokens that enables decentralized trading. Liquidity providers deposit tokens and earn trading fees. Replaces traditional order books.', example: 'A Uniswap ETH/USDC pool holds $500M in assets. Traders swap between ETH and USDC, paying 0.3% fees that go to liquidity providers.' }
+        { term: 'Smart Contract', definition: 'A deal written in code. It runs by itself.', example: 'Put in a dollar, and out comes a soda. No cashier.' },
+        { term: 'Total Value Locked (TVL)', definition: 'All the money that people have put into these apps.', example: 'It’s like counting the money in every piggy bank on the street.' },
+        { term: 'Tokenization', definition: 'You split a real thing into coins, and each one’s a slice.', example: 'A $1 million house becomes 1 million coins. You buy 50 of them.' },
+        { term: 'Liquidity Pool', definition: 'A pot of two coins. Traders swap one for the other, and pay a small fee.', example: 'It’s a bowl of red and blue candy. Take a red, and leave a blue.' }
       ],
       'Three-layer architecture diagram: Layer 1 = Blockchain (Ethereum, Solana). Layer 2 = DeFi Protocols (Aave, Uniswap, Compound). Layer 3 = User Applications (wallets, aggregators). Arrows showing asset flows between layers.',
       undefined,
-      { type: 'flow', title: 'DeFi Architecture, Three Layers', nodes: [{ label: 'Layer 3: Applications', value: 'Aave (Lending), Uniswap (DEX), RWA Tokens' }, { label: 'Layer 2: Protocols', value: 'Smart contracts, AMMs, Oracles' }, { label: 'Layer 1: Blockchain', value: 'Ethereum, Solana, Base' }], footer: '$100B+ TVL | $16T projected tokenized assets by 2030', sentiment: 'positive' }
+      { type: 'comparison', title: 'Something Went Wrong. Who Do You Call?', rows: [{ label: 'At a bank', value: 'A person', explain: 'They can look into it, and maybe undo it.' }, { label: 'In a crypto app', value: 'Nobody', explain: 'The code did what the code says.' }], sentiment: 'negative' }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'BlackRock launched a tokenized U.S. Treasury fund (BUIDL) on the Ethereum blockchain in 2024. Why is this significant for the future of tokenized assets?',
-      ['It proves crypto is better than stocks','When the world\'s largest asset manager ($10T AUM) builds on blockchain infrastructure, it validates tokenization as legitimate institutional technology, signaling that the future of asset management will increasingly involve tokenized securities with benefits like 24/7 trading, instant settlement, and programmable compliance','It means Ethereum will replace the U.S. dollar','It\'s only significant for cryptocurrency traders'],
+      'You put $500 in a crypto app. A hacker empties it. Who gives you your money back?',
+      ['Your bank, like always','Probably nobody','The app store','The police, by the end of the day'],
       1,
-      'Correct! BlackRock\'s entry is a watershed moment. The world\'s most influential asset manager doesn\'t experiment with fringe technology, they build on what they believe will be the future of finance. BUIDL demonstrates that tokenization offers real benefits (instant settlement, 24/7 access, programmable compliance) that justify rebuilding financial infrastructure on blockchain. When BlackRock moves, the rest of Wall Street follows.',
-      'Not quite. BlackRock\'s significance isn\'t about crypto versus stocks, it\'s about the infrastructure of finance. Tokenization allows any asset to be represented, traded, and settled on a blockchain with benefits traditional systems can\'t match: instant settlement (vs 2-day), 24/7 operation (vs banking hours), and programmable compliance (vs manual checking). BlackRock\'s adoption signals this infrastructure shift is inevitable.'
+      'Most US bank accounts are insured, up to $250,000. A crypto app isn’t.',
+      'Most US bank accounts are insured, up to $250,000. A crypto app isn’t.'
     ),
 
     // Step 5, Interactive Graph
@@ -3531,18 +3539,19 @@ const lessons: PathwayLesson[] = [
     // Step 7, Second Teaching Slide
     teachingSlide(
       'Risk management',
-      'DeFi Risks, Smart Contract Vulnerabilities and Protocol Failures',
+      'When the Code Has a Hole',
       [
-        'Smart contract code cannot be changed once live, so bugs get exploited. Hacks hit Ronin Bridge ($620M), Wormhole ($320M) and Cream Finance ($130M). Check that a protocol was audited by firms like Trail of Bits or OpenZeppelin.',
-      'Impermanent loss: put two tokens in a Uniswap pool, one price jumps, and you end up with less than holding. Stablecoin pairs like USDC/USDT stay near $1, limiting it. Rules can shift: the SEC has taken action against protocols.'
+        'Once it’s running, a mistake is hard to fix. A smart contract audit is when experts hunt for holes first.',
+        'And if one coin in your pot shoots up, you can end up with less than if you’d just held on. That’s impermanent loss.',
       ],
       [
-        { term: 'Smart Contract Audit', definition: 'A security review of smart contract code by specialized firms to identify vulnerabilities before deployment. Top auditors include Trail of Bits, OpenZeppelin, and Consensys Diligence.', example: 'Aave has been audited 10+ times by multiple firms, which is why it\'s processed $100B+ in loans without a major exploit.' },
-        { term: 'Impermanent Loss', definition: 'The loss experienced by liquidity providers when the price ratio of deposited tokens changes. Called "impermanent" because it reverses if prices return to original levels.', example: 'Depositing ETH/USDC when ETH is $2,000. If ETH rises to $4,000, you have less ETH than if you\'d held, the pool automatically rebalanced, selling your appreciating ETH.' }
+        { term: 'Smart Contract Audit', definition: 'Experts read the code, and look for a way to break in.', example: 'You ask a friend to try to sneak into your fort.' },
+        { term: 'Impermanent Loss', definition: 'What you miss out on, because your coins were in the pot.', example: 'Red candy’s suddenly worth a lot. So everybody took the reds, and left you the blues.' }
       ],
       'Risk pyramid: Top (highest risk) = unaudited protocols, yield farming on new tokens. Middle = audited DeFi protocols, liquidity provision. Bottom (lowest risk) = tokenized Treasuries, stablecoin lending on battle-tested protocols.',
       undefined,
-      AI13_TEACH2
+      AI13_TEACH2,
+      { recap: 'No bank means nobody to call. If a hacker or a bug gets your coins, they’re usually gone for good.' }
     ),
 
     // Step 8, Key Terms Reference Cards
@@ -3578,24 +3587,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Rank these DeFi activities from LOWEST risk to HIGHEST risk:',[
-      'Lending stablecoins on Aave (audited, $10B+ TVL, 4+ year track record)',
-      'Buying tokenized U.S. Treasuries from BlackRock BUIDL',
-      'Providing liquidity on Uniswap for major token pairs (ETH/USDC)',
-      'Yield farming on a 6-month-old protocol with one audit',
-      'Depositing into an unaudited protocol offering 500% APY',
-      'Using a new cross-chain bridge to move assets between blockchains'
+    ds('You lend your coins with a crypto app. What’s first?',[
+      'Check that experts tested the code',
+      'Connect your wallet',
+      'Send your coins to the app',
+      'Somebody borrows them',
+      'They pay interest',
+      'You take your coins out, plus a bit more'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You have $10,000 to allocate across DeFi and tokenized assets. A friend suggests putting it all into a yield farming strategy offering 80% APY on a protocol that launched 3 months ago. What is your approach?',[
-      {label:'Follow the friend\'s advice and deposit the full $10,000 for 80% APY',outcome:'Extremely risky. 80% APY typically comes from unsustainable token emissions. Three-month-old protocols have minimal track records. If the smart contract has a vulnerability or the token rewards devalue, you could lose everything. Many "high APY" protocols have ended in rug pulls or exploits.',correct:false},
-      {label:'Diversify: 40% in stablecoin lending on Aave (3-5% APY), 30% in tokenized Treasuries (5%+ yield), 20% in Uniswap major-pair liquidity (10-15% APY), 10% in higher-risk yield farming, prioritizing battle-tested protocols for the majority while keeping speculative exposure small',outcome:'Excellent risk management. 70% sits in the safest DeFi opportunities: Aave (4+ year track record, $10B+ TVL) and tokenized Treasuries (BlackRock-backed). 20% earns moderate yields on Uniswap\'s most liquid pairs. Only 10% ($1,000) is exposed to higher-risk farming, an amount you can afford to lose entirely.',correct:true},
-      {label:'Keep all $10,000 in a savings account, DeFi is too risky',outcome:'While DeFi carries risks, avoiding it entirely means earning 0.5% at a bank while battle-tested protocols offer 3-5% on stablecoins with 4+ year track records. Thoughtful allocation to established protocols provides superior yields with manageable risk.',correct:false}
+    sc('A new app pays 200% a year. Nobody’s checked its code, and nobody knows who runs it. You have $1,000. What do you do?',[
+      {label:'Put it all in, because 200% is amazing',outcome:'When it pays that much, ask where the money comes from. It’s often the next person in.',correct:false},
+      {label:'Skip it',outcome:'Right. No checkup, no names, and a huge promise. Those are big warning signs.',correct:true},
+      {label:'Put it in, and tell all your friends',outcome:'Now you’re the one bringing in the next people.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('What is the projected total value of tokenized real-world assets by 2030 according to the World Economic Forum?',1,30,16,'$ trillion'),
+    sl('You and a friend each put $500 in a pot. It earns $40 in fees. How much is yours?', 5, 40, 20, '$', 'You own half of the pot, so you get half of the fees.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -3619,10 +3628,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A real estate developer wants to raise $50M by tokenizing a new luxury apartment building on blockchain. Compared to a traditional REIT IPO or private placement, what are the three biggest advantages of tokenization?',
-      ['Tokenization has no advantages over traditional methods','(1) Fractional ownership, $500 minimums vs $100K+ traditional minimums opens the investor pool from thousands to millions. (2) Global access, investors in 100+ countries can participate 24/7 vs geographic restrictions of traditional offerings. (3) Instant settlement and liquidity, tokens trade on secondary markets immediately vs years of lockup in private placements.','The only advantage is avoiding regulations','Tokenization is faster but has no other benefits'],
+    q('A house gets split into 1,000 coins. You want to buy 10. What do you really need to check?',
+      ['If the coin has a cool logo','If the law says those coins own the house','If the coins cost a nice, round number','If the house has a pool'],
       1,
-      'Tokenization transforms real estate fundraising by solving the three biggest problems: access (fractional ownership from $500), geography (global investor base vs local markets), and liquidity (secondary market trading vs years of lockup). The developer reaches a vastly larger investor pool, raises capital faster, and offers investors liquidity that traditional private real estate cannot. This is why the WEF projects $16T in tokenized assets by 2030.'
+      'A coin is only as good as the deal behind it. If a court doesn’t agree that you own it, you don’t.'
     ),
 
     // Step 18, Simulation Finale
@@ -3664,7 +3673,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('DeFi & Tokenized Assets', [
+    summaryCards('The $600 Million Job Offer', [
       { takeaway: 'DeFi recreates finance without intermediaries, and it works at scale', detail: 'With $100B+ TVL, $100B+ in loans facilitated (Aave), and $1B+/day trading volume (Uniswap), DeFi has proven it can operate financial services at institutional scale. Smart contracts replace bank officers, algorithms replace credit committees, and liquidity pools replace order books, running 24/7 with instant settlement.' },
       { takeaway: 'Tokenization will transform how we own and trade everything', detail: 'The World Economic Forum projects $16 trillion in tokenized assets by 2030. BlackRock, JPMorgan, and Goldman Sachs are building tokenization infrastructure. Fractional ownership of real estate, bonds, art, and commodities via blockchain tokens will democratize access to asset classes previously reserved for wealthy institutions.' },
       { takeaway: 'Security is the critical risk, only battle-tested protocols deserve capital', detail: 'Over $3 billion lost to smart contract exploits since 2020. The rule: only deploy significant capital to protocols with multiple security audits, $1B+ TVL, and multi-year track records. Check audits, verify TVL, and understand that no DeFi yield justifies ignoring security fundamentals. When in doubt, stick with Aave, Uniswap, and tokenized Treasuries.' }
@@ -3672,7 +3681,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'DeFi & Tokenized Assets',
+      'The $600 Million Job Offer',
       'Carbon Credits & Environmental Markets',
       'Explore the rapidly growing world of carbon credits and environmental markets, where companies pay billions to offset emissions and investors can profit from the global transition to sustainability.',
       15
@@ -3701,18 +3710,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 14, CARBON CREDITS & ENVIRONMENTAL MARKETS
   // ===============================================================
-  L(14,'Carbon Credits & Environmental Markets',45,[
+  L(14,'The Thing Tesla Sells That Isn’t a Car',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Carbon Credits & Environmental Markets',
-      'The global carbon credit market surpassed $900 billion in 2023, and Microsoft alone spent $200 million purchasing carbon removal credits to meet its pledge to be carbon-negative by 2030. Environmental markets are no longer a niche, they\'re a multi-trillion-dollar investment frontier.',
-      'By the end of this lesson, you\'ll understand how carbon credits work, the difference between compliance and voluntary markets, how companies and investors trade environmental assets, and why carbon markets could become one of the largest alternative asset classes of the next decade.',
+      'The Thing Tesla Sells That Isn’t a Car',
+      'In 2020, Tesla made money for a whole year. It was the first time ever! But it wasn’t the cars that did it.',
+      'Learn why companies pay for the right to pollute, and what those tickets are worth.',
       'Bar chart showing carbon market growth: 2017 ($50B), 2019 ($215B), 2021 ($760B), 2023 ($900B+)',
-      { type: 'bars', title: 'Global Carbon Market Value ($B)', items: [{ label: '2017', value: 22, displayValue: '2017' }, { label: '2019', value: 46, displayValue: '2019' }, { label: '2021', value: 85, displayValue: '2021' }, { label: '2023', value: 100, displayValue: '2023' }], footer: '2017', sentiment: 'positive' }
+      { type: 'comparison', title: 'Tesla in 2020', rows: [{ label: 'Clean car credits it sold', value: '$1.58 billion', explain: 'Other car companies had to buy them.' }, { label: 'Profit for the year', value: '$721 million', explain: 'It had never made money for a full year before.' }, { label: 'Profit without the credits', value: 'Less than zero', explain: 'It would’ve lost money.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -3729,29 +3738,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'How Carbon Credits Work',
+      'A Ticket to Pollute',
       [
-        'A carbon credit equals one metric ton of CO2 equivalent either prevented or removed from the air. Compliance markets are government-mandated, like the EU ETS. Voluntary markets are optional. Compliance is $900B+, voluntary $2B+, both growing fast.',
-      'Policy sets prices. EU ETS credits hit near $100/ton in 2023, up from $5/ton in 2017, a 20x rise as the EU cut supply. Nature-based offsets run $5-$50/ton, engineered removal $200-$600/ton. Net-zero targets by 2050 mean rising demand, constrained supply.'
+        'A carbon credit is a ticket for one ton of pollution. In Europe, power plants hand one in for every ton they make. That’s the EU emissions trading system (ETS).',
+        'Other companies buy them just to look good. That’s the voluntary carbon market. Ask about additionality: did anything really change?',
       ],
       [
-        { term: 'Carbon Credit', definition: 'A tradable certificate representing one metric ton of CO2 equivalent either avoided or removed from the atmosphere. Creates financial incentive to reduce emissions.', example: 'A wind farm generates carbon credits because its clean energy displaces fossil fuel electricity, preventing CO2 emissions. Each credit can be sold to a polluting company.' },
-        { term: 'EU Emissions Trading System (ETS)', definition: 'The world\'s largest compliance carbon market, covering 40% of EU greenhouse gas emissions. Companies must surrender credits equal to their emissions or pay hefty fines.', example: 'A steel manufacturer emitting 100,000 tons of CO2 must hold 100,000 EU Allowance (EUA) credits at ~$100 each, a $10M annual compliance cost.' },
-        { term: 'Voluntary Carbon Market', definition: 'A market where companies and individuals voluntarily purchase carbon credits to offset emissions. Not government-mandated but driven by corporate ESG commitments and consumer pressure.', example: 'Microsoft pledged to be carbon-negative by 2030 and spent $200M on carbon removal credits from direct air capture and reforestation projects.' },
-        { term: 'Additionality', definition: 'The principle that a carbon offset project must create emission reductions that would not have occurred without the carbon credit funding. The gold standard for credit quality.', example: 'A reforestation project on land that would have remained barren demonstrates additionality. A forest that was already protected does not, those trees would have existed anyway.' }
+        { term: 'Carbon Credit', definition: 'A ticket that stands for one ton of carbon pollution.', example: 'A normal car makes 4 or 5 tons in a year.' },
+        { term: 'EU Emissions Trading System (ETS)', definition: 'Europe sets a limit on pollution. Companies trade tickets to stay under it.', example: 'Your class gets 100 bathroom passes a month. Use fewer, and you can sell yours.' },
+        { term: 'Voluntary Carbon Market', definition: 'Companies buy credits because they want to, not because they have to.', example: 'You buy a plane ticket, and the airline asks for $3 more to plant trees.' },
+        { term: 'Additionality', definition: 'The good thing only happened because somebody paid for it.', example: 'You pay somebody not to cut down a forest. But they were never going to.' }
       ],
       'Flowchart: Government sets emissions cap → Companies receive/buy allowances → Polluters who exceed cap must buy credits → Clean companies sell surplus credits → Market price reflects supply/demand → Price rises as cap tightens',
       undefined,
-      { type: 'flow', title: 'Carbon Markets, Compliance vs Voluntary', nodes: [{ label: '1 Credit = 1 Metric Ton CO2 Avoided or Removed', value: 'Price range: $5/ton (forestry) → $600/ton (direct air capture)' }, { label: 'Projected market: $2.4T by 2027 | Net-zero policies driving demand', value: 'Projected market: $2.4T by 2027 | Net-zero policies driving demand' }], footer: 'Projected market: $2.4T by 2027 | Net-zero policies driving demand', sentiment: 'positive' }
+      { type: 'flow', title: 'Two Factories, One Limit (Example)', nodes: [{ label: 'They each get 100 tickets', value: 'One ticket, one ton', sprite: 'receipt', explain: 'That’s the limit.' }, { label: 'The first one cleans up', value: 'It only needs 60', sprite: 'seedling', explain: 'So it has 40 left over.' }, { label: 'The second one doesn’t', value: 'It needs 140', sprite: 'factory', explain: 'It’s short by 40.' }, { label: 'They make a deal', value: 'The clean one gets paid', sprite: 'handshake', explain: 'And the total’s still 200 tons.' }] }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'EU carbon credit prices rose from $5/ton in 2017 to nearly $100/ton in 2023. What is the PRIMARY driver of this 20x price increase?',
-      ['Speculators bidding up the price artificially','The EU government deliberately tightened the emissions cap, reducing the supply of carbon allowances while industrial demand remained constant, basic supply/demand economics','Carbon credits became fashionable investments','Inflation caused all commodity prices to rise 20x'],
+      'Europe hands out fewer tickets each year. Factories still need them. What happens to the price?',
+      ['It drops, because there are fewer of them','It goes up, because they’re harder to get','It stays the same, because it’s the law','It goes to zero'],
       1,
-      'Correct! The EU\'s Market Stability Reserve mechanism systematically reduced the supply of carbon allowances. With fewer credits available but the same industrial demand, prices rose from $5 to $100/ton. This is the key insight for carbon investors: governments are deliberately engineering supply scarcity. Unlike most commodities where supply can increase freely, carbon credit supply is controlled by policy, making price increases structural rather than cyclical.',
-      'Not quite. While speculation plays a role, the fundamental driver is government policy. The EU tightened its emissions cap, reducing supply while demand stayed constant. This supply squeeze, not speculation, drove the 20x price increase. Carbon is unique among investments because supply is deliberately constrained by policy to incentivize decarbonization.'
+      'It’s like a concert that’s almost sold out. The last few tickets cost the most.',
+      'It’s like a concert that’s almost sold out. The last few tickets cost the most.'
     ),
 
     // Step 5, Interactive Graph
@@ -3785,27 +3794,28 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Investment strategies',
-      'How to Invest in Carbon Markets',
+      'Did It Really Help?',
       [
-        'You can buy carbon allowances directly, mostly EU Allowances (EUAs) via ICE futures. ETFs like KraneShares Global Carbon Strategy (KRBN) offer easier access, and KRBN returned over 100% from 2020 to 2022. Compliance credits carry government-guaranteed demand.',
-      'Voluntary credits from registries like Verra or Gold Standard vary in quality: forests can burn, while direct air capture is permanent but costly. For indirect exposure, look at NextEra Energy, Vestas, Climeworks, Carbon Engineering, Xpansiv and CBL Markets.'
+        'You can bet on the price. An EU allowance (EUA) is one of Europe’s tickets. A carbon ETF is a fund that follows prices like that.',
+        'But governments made up the tickets. So one new law can sink the price.',
       ],
       [
-        { term: 'EU Allowance (EUA)', definition: 'The tradable unit in the EU Emissions Trading System. One EUA permits emission of one metric ton of CO2. Trades on the ICE exchange like a commodity future.', example: 'EUA prices rose from $5 in 2017 to ~$100 in 2023, making them one of the best-performing alternative assets of the decade.' },
-        { term: 'Carbon ETF', definition: 'Exchange-traded fund tracking carbon credit prices in compliance markets. Provides retail investor access to carbon markets without trading futures directly.', example: 'KRBN (KraneShares Global Carbon Strategy) tracks EU, California, and RGGI carbon markets, returning over 100% from its 2020 launch to the 2022 peak.' }
+        { term: 'EU Allowance (EUA)', definition: 'One ticket. It lets a company put out one ton.', example: 'A power plant makes 1,000 tons, so it hands in 1,000 tickets.' },
+        { term: 'Carbon ETF', definition: 'A fund you buy like a stock. It goes up and down with the price of tickets.', example: 'You buy one share. You never see a ticket.' }
       ],
       'Three-tier investment pyramid: Base = Carbon ETFs (KRBN, retail-accessible). Middle = Direct EUA futures (institutional, ICE exchange). Top = Voluntary credits and carbon removal equity (highest risk/reward).',
       undefined,
-      AI14_TEACH2
+      AI14_TEACH2,
+      { recap: 'A limit is what makes tickets worth money. Before you buy one, ask if anything really changed.' }
     ),
 
     // Step 7, Embedded Micro-Check
     microCheck(
-      'A voluntary carbon credit from a reforestation project costs $15/ton, while a credit from a direct air capture facility costs $600/ton. Why is there such a massive price difference?',
-      ['The reforestation credit is always a better deal because it\'s cheaper','Direct air capture permanently removes CO2 from the atmosphere with scientific certainty, while reforestation faces permanence risks (fires, disease, deforestation reversal). The price reflects the quality and permanence of the carbon removal, engineered removal is more expensive but more reliable.','There is no real difference, both remove exactly one ton of CO2','The direct air capture company is overcharging'],
+      'One credit costs $15, and pays for new trees. Another costs $600, and pays for a machine that pulls carbon out of the air. Why such a big gap?',
+      ['Machines are more fun to look at','Trees can burn, but the machine’s work lasts','The $15 one is always a better deal','Somebody typed the price wrong'],
       1,
-      'Correct! Carbon credit quality varies enormously. Reforestation is cheaper but faces risks: trees can burn (as Australian and Californian wildfires demonstrated), be cut down, or die from disease, releasing stored carbon back into the atmosphere. Direct air capture physically extracts CO2 and stores it underground permanently. Microsoft, Stripe, and other sophisticated buyers pay the premium for permanence because they need credits that will still be valid in 50 years.',
-      'Not quite. The price difference reflects a fundamental quality gap. Reforestation credits are cheaper because the carbon storage is impermanent, trees can burn, die, or be cut down. Direct air capture costs $600/ton because it guarantees permanent CO2 removal. In carbon markets, permanence commands a massive premium.'
+      'If the forest burns, the carbon goes right back up. You’re paying for “gone for good.”',
+      'If the forest burns, the carbon goes right back up. You’re paying for “gone for good.”'
     ),
 
     // Step 8, Key Terms Reference Cards
@@ -3841,24 +3851,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Order these carbon credit types from CHEAPEST to MOST EXPENSIVE per ton of CO2:',[
-      'Avoided deforestation credits from unverified sources ($2-5/ton)',
-      'Verified reforestation credits (Gold Standard) ($10-25/ton)',
-      'Renewable energy certificates ($15-30/ton)',
-      'EU Emissions Trading System allowances ($80-100/ton)',
-      'Biochar and enhanced weathering removal ($100-250/ton)',
-      'Direct air capture with permanent geological storage ($400-600/ton)'
+    ds('How does a limit on pollution work? What’s first?',[
+      'Europe sets a limit',
+      'It hands out that many tickets',
+      'Factories run, and make pollution',
+      'They count up how much they made',
+      'They hand in a ticket per ton',
+      'Next year, the limit gets smaller'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You manage a corporate sustainability fund with $10 million to invest in carbon markets. Your goal is both financial returns and genuine environmental impact. How do you allocate?',[
-      {label:'Buy the cheapest available credits ($5/ton unverified forestry) to maximize the number of tons offset on paper',outcome:'Cheap credits may look good on paper but investigations show most lack additionality. A 2023 study found 90% of certain forestry credits were worthless. You\'ve spent $10M on paper certificates with minimal real environmental impact. If the credits are later invalidated, both your financial and environmental returns are zero.',correct:false},
-      {label:'Allocate 50% to EU carbon allowances (compliance market price appreciation), 30% to Gold Standard-verified voluntary credits (genuine impact), and 20% to carbon removal technology investments (long-term)',outcome:'Balanced approach maximizing both returns and impact. EU allowances provide financial upside from structural price appreciation. Verified voluntary credits ensure genuine environmental benefit. Carbon removal investments position the fund for the next wave of innovation. Total portfolio has both near-term returns and long-term impact.',correct:true},
-      {label:'Invest 100% in carbon removal companies, they\'re the future',outcome:'Carbon removal technology is promising but early-stage and risky. Pure technology bets could lose value if specific approaches fail. A diversified approach across compliance credits, voluntary markets, and technology provides both proven returns and innovation exposure.',correct:false}
+    sc('A website sells credits for $2 a ton. “You’re saving a forest!” it says. What do you check first?',[
+      {label:'If the website looks nice',outcome:'Anybody can make a nice website.',correct:false},
+      {label:'If anybody was going to cut it down',outcome:'Right. If nobody was, your $2 didn’t change a thing.',correct:true},
+      {label:'If your friends bought some, too',outcome:'They might’ve been fooled, too.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('What price per ton do analysts project for EU carbon credits by 2030 as the EU tightens its -55% emission reduction target?',50,300,150,'$/ton'),
+    sl('A factory puts out 500 tons. It has 440 tickets, and more cost $80 each. How much does it have to spend?', 1000, 10000, 4800, '$', 'It’s short by 60 tickets. 60 times $80 is $4,800.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -3882,10 +3892,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Your company emits 50,000 tons of CO2 annually and wants to achieve "carbon neutrality" by 2030. EU carbon prices are $100/ton and rising. An advisor offers two strategies: (A) Buy 50,000 cheap unverified forestry credits at $8/ton ($400K/year), or (B) Invest $3M/year in actual emission reductions (energy efficiency, renewables) to cut emissions 60%, then buy 20,000 Gold Standard credits at $30/ton ($600K/year) for the remainder. Which is better?',
-      ['Strategy A, it costs much less at only $400K/year','Strategy B, investing in actual emission reductions cuts your long-term carbon liability by 60% (protecting against rising carbon prices), creates genuine environmental impact, and the remaining 20,000 tons are offset with verified credits. Strategy A\'s unverified credits may be worthless, and if carbon prices hit $200/ton by 2030, your 50,000-ton liability becomes $10M/year without reductions.','Both strategies are equally effective','Neither, carbon neutrality is impossible'],
+    q('Your company makes 1,000 tons a year. It could buy cheap forest credits, or fix its leaky old machines. Which one really helps?',
+      ['The credits, because they’re so cheap','The machines, because the pollution stops','Neither one, because nothing works','The credits, because everybody loves trees'],
       1,
-      'Strategy B is superior on every dimension. Financially: reducing 30,000 tons of emissions at today\'s $100/ton carbon price saves $3M/year in future carbon costs, and that savings grows as carbon prices rise. Environmentally: actual emission reductions are permanent and verifiable, while cheap unverified credits are often worthless. Strategically: a company that reduces real emissions is better positioned for tightening regulations than one that relies on questionable offsets.'
+      'Fix what you can first. Then buy good credits for whatever’s left.'
     ),
 
     // Step 18, Simulation Finale
@@ -3927,7 +3937,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Carbon Credits & Environmental Markets', [
+    summaryCards('The Thing Tesla Sells That Isn’t a Car', [
       { takeaway: 'Carbon markets are a $900B+ asset class driven by government policy', detail: 'The EU ETS alone traded $900B+ in 2023 with carbon prices rising 20x from $5 to $100/ton since 2017. Unlike most commodities, carbon supply is deliberately constrained by government policy through tightening emissions caps. With 90+ countries committed to net-zero targets, structural demand growth is essentially guaranteed by law.' },
       { takeaway: 'Credit quality separates real impact from greenwashing', detail: 'Investigations found up to 90% of certain forestry credits were worthless. Only verified credits with proven additionality (Gold Standard, Verra VCS with strong criteria) represent genuine emission reductions. Price is a quality signal: $5/ton unverified credits vs $600/ton direct air capture reflects an enormous quality spectrum.' },
       { takeaway: 'Carbon is becoming a core portfolio allocation for sophisticated investors', detail: 'Carbon ETFs like KRBN returned 100%+ from 2020-2022. Low correlation to traditional assets provides diversification. Policy-driven supply constraints create unique return dynamics. A 5-10% carbon allocation gives exposure to the multi-decade decarbonization megatrend while improving portfolio diversification.' }
@@ -3935,7 +3945,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Carbon Credits & Environmental Markets',
+      'The Thing Tesla Sells That Isn’t a Car',
       'Music Royalties & Intellectual Property',
       'Discover how investors are buying rights to music catalogs, patents, and other intellectual property, where Bob Dylan sold his entire catalog for $300 million and investors earn steady income from every Spotify stream.',
       15
@@ -3964,18 +3974,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 15, MUSIC ROYALTIES & INTELLECTUAL PROPERTY
   // ===============================================================
-  L(15,'Music Royalties & Intellectual Property',45,[
+  L(15,'Who Owns Your Favorite Song?',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Music Royalties & Intellectual Property',
-      'In 2020, Bob Dylan sold his entire music catalog, over 600 songs spanning 60 years, to Universal Music for $300 million. Bruce Springsteen sold his for $500 million. Hipgnosis Songs Fund spent $2 billion acquiring music royalty rights. Welcome to the booming world of intellectual property investing.',
-      'By the end of this lesson, you\'ll understand how music royalties generate income, why institutional investors pay billions for IP assets, the mechanics of royalty investing platforms, and how intellectual property has become a $200+ billion alternative asset class.',
+      'Who Owns Your Favorite Song?',
+      'In 2019, Taylor Swift’s first six albums got sold without her. So she started recording them again. In 2025, she bought the old ones back.',
+      'Learn how a song can pay somebody for years, and how people buy that money.',
       'Diagram showing major music catalog sales: Dylan ($300M), Springsteen ($500M), Tina Turner ($50M), Justin Timberlake ($100M)',
-      { type: 'comparison', title: 'Billion-Dollar Music Catalog Sales', rows: [{ label: '$500M', value: '$300M' }, { label: '$100M', value: '$500M' }, { label: '$50M', value: '$500M' }, { label: 'Sony Music 2021', value: 'Universal 2020' }, { label: 'Hipgnosis 2022', value: 'Sony Music 2021' }, { label: 'BMG 2021', value: 'Sony Music 2021' }], footer: 'Streaming revenue grows 10-15% annually → predictable cash flows → institutional appeal', sentiment: 'positive' }
+      { type: 'flow', title: 'The Fight for Six Albums', nodes: [{ label: '2019', value: 'Somebody else buys them', sprite: 'handshake', explain: 'Her old record company got sold, and her albums went with it.' }, { label: '2021', value: 'She starts recording them again', sprite: 'star', explain: 'Lots of fans play “Taylor’s Version” instead.' }, { label: '2025', value: 'She buys the old ones back', sprite: 'trophy', explain: 'Now they’re all hers.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -3992,29 +4002,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'How Music Royalties Generate Income',
+      'A Song Is a Tiny Machine',
       [
-        'A song earns four royalties: mechanical (copies, streams on Spotify, Apple Music), performance (radio, TV, live), sync (film, ads) and print (sheet music). Streaming was 67% of $28.6 billion recorded music revenue in 2023, up from 9% in 2014.',
-      'Spotify has 220+ million paid subscribers at $0.003-$0.005 per stream, and 1 billion are projected by 2030. Universal paid $300M for Bob Dylan\'s catalog earning ~$15-20M yearly, 15-20x; catalogs fetch 15-25x. Bohemian Rhapsody still pays 50 years on.'
+        'When a song plays, somebody gets paid. A stream pays a mechanical royalty. The radio pays a performance royalty. A movie needs a sync license.',
+        'Each one’s tiny. But a music catalog is a whole pile of songs, and people play the good ones for decades. So investors buy them.',
       ],
       [
-        { term: 'Mechanical Royalty', definition: 'Payment to songwriters/publishers for reproducing their music, triggered every time a song is streamed, downloaded, or pressed to physical media. The largest royalty category in the streaming era.', example: 'Each Spotify stream generates $0.003-$0.005 in mechanical royalties split between the master recording owner and the songwriter/publisher.' },
-        { term: 'Performance Royalty', definition: 'Payment for public performance of a song, radio play, TV broadcast, live venue performance, or public background music. Collected by PROs (ASCAP, BMI, SESAC).', example: 'When a restaurant plays Adele\'s "Hello" on the radio, ASCAP collects a performance royalty and distributes it to the songwriters and publishers.' },
-        { term: 'Sync License', definition: 'A negotiated fee for using a song in visual media, films, TV shows, commercials, and video games. Can be extremely lucrative for well-known songs.', example: 'Kate Bush\'s "Running Up That Hill" earned millions in sync fees from Netflix\'s Stranger Things, and streaming plays jumped 8,700% after the show aired.' },
-        { term: 'Music Catalog', definition: 'The collection of rights to a body of songs, including both master recordings and publishing rights. Catalogs are valued as multiples of annual royalty income.', example: 'Hipgnosis Songs Fund owns catalogs of 65,000+ songs and paid $2B+ for rights to music by Shakira, Journey, Blondie, and Red Hot Chili Peppers.' }
+        { term: 'Mechanical Royalty', definition: 'Money for the songwriter, every time a song gets copied or streamed.', example: 'You stream a song on the bus. The songwriter gets part of a cent.' },
+        { term: 'Performance Royalty', definition: 'Money for the songwriter, every time a song plays in public.', example: 'The pizza place plays music all day. It has to pay for that.' },
+        { term: 'Sync License', definition: 'What a movie, a show or an ad pays to use a song.', example: 'You hear an old song in a car ad. The car company paid for it.' },
+        { term: 'Music Catalog', definition: 'All the songs somebody owns, bundled up together.', example: 'Bob Dylan sold over 600 songs, all at once.' }
       ],
       'Revenue flow diagram: Song Created → Four royalty streams (Mechanical, Performance, Sync, Print) → Multiple collection sources (Streaming, Radio, TV, Live, Film) → Rights Holder receives income',
       undefined,
-      { type: 'flow', title: 'Music Royalty Revenue Streams', nodes: [{ label: 'Song Created', value: '' }, { label: 'Global Music Revenue: $28.6B (2023) | Streaming: 67% and growing', value: 'Global Music Revenue: $28.6B (2023) | Streaming: 67% and growing' }, { label: 'Catalog Multiples: 15-25x annual royalties | Yields: 8-12% annually', value: 'Catalog Multiples: 15-25x annual royalties | Yields: 8-12% annually' }], footer: 'Catalog Multiples: 15-25x annual royalties | Yields: 8-12% annually', sentiment: 'positive' }
+      { type: 'comparison', title: 'Who’s Paying for the Song?', rows: [{ label: 'You stream it', value: 'Part of a cent', explain: 'But a hit gets a billion streams.' }, { label: 'The radio plays it', value: 'A little each time', explain: 'It adds up over the years.' }, { label: 'It’s in a movie', value: 'One big check', explain: 'That can be worth more than all the streams.' }], sentiment: 'positive' }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'Bob Dylan sold his catalog of 600+ songs to Universal Music for $300 million. His catalog generated approximately $15-20 million in annual royalties. What multiple of annual earnings did Universal pay?',
-      ['5x annual earnings, a bargain price','15-20x annual earnings, reflecting the predictable, growing, perpetual nature of music royalty cash flows from streaming','50x annual earnings, an extreme premium','100x annual earnings, Universal vastly overpaid'],
+      'A band’s songs make $15 million a year. Somebody buys them all for $300 million. How many years until they get their money back?',
+      ['About 5 years','About 20 years','About 50 years','About 100 years'],
       1,
-      'Correct! The 15-20x multiple reflects music royalties\' unique characteristics: predictable cash flows (people will always stream classic Bob Dylan songs), growing revenue (streaming subscribers increasing toward 1 billion), perpetual income (copyright lasts 70+ years after death), and low correlation to economic cycles. Unlike stocks trading at 15-20x earnings with uncertain growth, music catalog earnings grow steadily with streaming adoption. Universal expects to earn back $300M and much more over the copyright\'s lifetime.',
-      'Not quite. Universal paid approximately 15-20x annual royalties ($300M / $15-20M per year). This multiple is standard for premium catalogs because music royalties are perpetual, growing (streaming adds 10-15% annually), and highly predictable. The math: $300M investment generating $15-20M/year = 5-7% initial yield, growing with streaming adoption.'
+      '$300 million divided by $15 million is 20. So those songs had better last.',
+      '$300 million divided by $15 million is 20. So those songs had better last.'
     ),
 
     // Step 5, Interactive Graph
@@ -4048,27 +4058,28 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Beyond music',
-      'Intellectual Property as a Broad Asset Class',
+      'It’s Not Just Songs',
       [
-        'Intellectual property, or IP, investing means buying rights to cash from ideas. Patents are a $180B+ market: Qualcomm earns $6B+ a year licensing them. Royalty Pharma holds $20B+ in drug royalties. Disney earns $5B+ licensing characters.',
-      'Royalty Pharma (RPRX) buys royalties on FDA-approved drugs, yielding 8-12% because prescriptions are steady. The risk: patents expire after 20 years, letting cheap generic copies compete. Copyrights last 70+ years after the creator dies.'
+        'A royalty stream is a small cut of something, every time it sells. It could be a song, a book or a medicine.',
+        'Patent licensing: others pay to use your invention. But a patent runs out after 20 years. Then anybody can copy it.',
       ],
       [
-        { term: 'Royalty Stream', definition: 'A contractual right to receive a percentage of revenue generated by an asset, music, drug, patent, or trademark. Provides passive income without operational involvement.', example: 'Royalty Pharma holds a 2.5% royalty on Imbruvica (cancer drug), receiving $400M+ annually from Johnson & Johnson\'s sales without any operational costs.' },
-        { term: 'Patent Licensing', definition: 'The practice of charging fees for others to use a patented technology. Can generate billions for companies with essential patents in widely-used technologies.', example: 'Qualcomm earns $6B+ annually by licensing its wireless communication patents to every smartphone manufacturer worldwide.' }
+        { term: 'Royalty Stream', definition: 'A small cut of the money, every time something sells.', example: 'A stand sells 1,000 cups of your lemonade recipe. You get 5 cents for each one.' },
+        { term: 'Patent Licensing', definition: 'You invented it. Other companies pay you to use it.', example: 'Phone makers pay a company called Qualcomm to use its ideas.' }
       ],
       'Pyramid of IP assets: Base (most accessible) = Music royalties via platforms ($500+ min). Middle = Pharmaceutical royalties via RPRX ($50+/share). Top = Direct patent portfolios (institutional only).',
       undefined,
-      AI15_TEACH2
+      AI15_TEACH2,
+      { recap: 'You can get paid every time a song plays. Just don’t pay a classic’s price for a quick hit.' }
     ),
 
     // Step 7, Embedded Micro-Check
     microCheck(
-      'An investor can buy a 10% royalty interest in a song that generates $50,000/year in streaming royalties for $300,000. The song has been a consistent earner for 15 years. What is the initial annual yield, and why might this be attractive?',
-      ['The yield is 1.7%, terrible compared to stocks','The yield is 16.7% ($50K x 10% = $5K / $300K), wait, that math is wrong. The 10% interest means receiving $5,000/year on a $300,000 investment, which is only 1.7%.','The initial yield is $5,000/$300,000 = 1.67%, but the real question is whether $300K is the right price for $5K/year in perpetual, growing income from an established song','The 10% royalty interest pays $50,000/year, a 16.7% yield, attractive because music royalties are uncorrelated with stocks and grow with streaming adoption'],
+      'A song makes $50,000 a year. You can buy 10% of that for $300,000. How much would you get each year?',
+      ['$50,000','$30,000','$10,000','$5,000'],
       3,
-      'Correct! A 10% royalty interest means you receive 10% of the song\'s $50,000 annual royalties = $5,000/year. On a $300,000 investment, that\'s a 1.67% initial yield, which alone seems low. But the question is whether the royalty income will grow (streaming adds 10-15% annually) and how long it lasts (copyright extends 70+ years after death). At 10% annual growth, that $5,000 becomes $13,000 in 10 years. The $300K price reflects a 60x multiple, very expensive for this particular song. A more typical 15x multiple would price this at $75,000.',
-      'Let\'s work through the math: 10% of $50,000 annual royalties = $5,000 per year received by the investor. $5,000 / $300,000 investment = 1.67% initial yield. At $300,000, this is priced at 60x annual income, very expensive. Typical song royalties trade at 10-20x. The investment only makes sense if you expect dramatic streaming growth or if the song has unusually long cultural relevance.'
+      '10% of $50,000 is $5,000. It’d take 60 years to get your $300,000 back. No thanks!',
+      '10% of $50,000 is $5,000. It’d take 60 years to get your $300,000 back. No thanks!'
     ),
 
     // Step 8, Key Terms Reference Cards
@@ -4104,23 +4115,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Order these music royalty income sources from LARGEST to SMALLEST revenue contribution:',[
-      'Streaming mechanical royalties (Spotify, Apple Music, etc.), ~45% of revenue',
-      'Performance royalties (radio, TV, live), ~30% of revenue',
-      'Synchronization licenses (film, TV, ads), ~20% of revenue',
-      'Physical sales and downloads, ~4% of revenue',
-      'Print/sheet music royalties, ~1% of revenue'
+    ds('How does a stream turn into money? What’s first?',[
+      'You press play',
+      'The app counts it',
+      'It adds up the whole month',
+      'It pays the record company',
+      'The singer gets a share'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You have $50,000 to invest in intellectual property assets. You want income-generating investments with low stock market correlation. Which approach do you choose?',[
-      {label:'Put all $50,000 into one song royalty on Royalty Exchange, find the highest-yield single song',outcome:'Extreme concentration risk. A single song\'s royalties depend on its continued cultural relevance, playlist inclusion, and sync opportunities. One song falling out of favor could eliminate your entire income stream. Never concentrate IP investments in a single asset.',correct:false},
-      {label:'Diversify: $20K in Royalty Pharma (RPRX) for pharmaceutical royalties, $15K across 10+ song royalties on Royalty Exchange, $10K in Hipgnosis Songs Fund (SONG.L) for broad catalog exposure, $5K in a patent royalty fund',outcome:'Excellent diversification across IP types. Pharmaceutical royalties provide stable drug-based income. Individual song royalties offer higher yields with more variance. Hipgnosis gives broad catalog diversification. Patent royalties add technology IP exposure. You\'re protected against any single song, drug, or patent losing value.',correct:true},
-      {label:'Invest entirely in Royalty Pharma stock, it\'s the safest option',outcome:'RPRX is a strong holding, but concentrating entirely in pharmaceutical royalties means you miss music, patent, and other IP income streams. Diversification across IP types reduces sector-specific risks (patent expiration, drug pricing reforms, streaming disruption).',correct:false}
+    sc('You have $500 to spend on royalties. What do you buy?',[
+      {label:'This summer’s biggest song',outcome:'Big songs fade. By next summer, it might pay you almost nothing.',correct:false},
+      {label:'A little of lots of older songs',outcome:'Right. They’ve already lasted, and one flop won’t hurt you.',correct:true},
+      {label:'A song your friend’s about to write',outcome:'It might be great! But nobody’s heard it yet.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('At what multiple of annual royalty income do premium music catalogs (iconic, culturally permanent artists) typically trade?',5,35,20,'x annual income'),
+    sl('You own a song that makes $2,000 a year. People pay 15 times a year’s money for songs like it. What’s yours worth?', 5000, 60000, 30000, '$', '15 times $2,000 is $30,000.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -4144,10 +4155,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A friend says: "I\'m going to buy the royalty rights to a trending TikTok song for $100,000. It got 500 million views last month and generates $30,000/month in royalties. At 3.3x annual income, it\'s a steal compared to the 15-20x multiples for classic catalogs." What is the flaw in this reasoning?',
-      ['There is no flaw, it sounds like a great investment','The song\'s current popularity is likely a temporary viral moment, not sustained cultural relevance. TikTok viral songs often see 80-90% streaming declines within 6-12 months. At $30K/month today, the annual run rate is $360K, but if streams drop 85%, future income is $54K/year. The 3.3x multiple reflects the market\'s assessment that the income is not sustainable, it\'s correctly priced for the risk.','He should wait for the price to drop','The problem is he should buy the whole catalog instead'],
+    q('A dance song made $30,000 last month. You can buy it for $100,000. “You’ll have it all back in 4 months!” says a friend. What’s the catch?',
+      ['There isn’t one, so buy it fast','Next month, everybody could be over it','You’re not allowed to buy a song','It’ll take 5 months, not 4'],
       1,
-      'The critical distinction in music IP is cultural permanence vs viral moment. Classic catalogs trade at 15-20x because their income is proven sustainable over decades, "Bohemian Rhapsody" earns more today than in 1985. Viral TikTok songs typically experience 80-90% streaming declines within a year as trends shift. The low 3.3x multiple correctly reflects this risk, the market is efficient. Always ask: "Will people still stream this song in 10 years?" If not, no multiple is cheap enough.'
+      'It only works if the song stays hot. Old favorites already proved they can last.'
     ),
 
     // Step 18, Simulation Finale
@@ -4189,7 +4200,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Music Royalties & Intellectual Property', [
+    summaryCards('Who Owns Your Favorite Song?', [
       { takeaway: 'Music royalties are perpetual, growing income streams with unique investment properties', detail: 'Streaming transformed music from a declining to a growing industry, $28.6B in 2023 revenue with 10-15% annual growth. Songs like "Don\'t Stop Believin\'" earn $500K+/year on Spotify alone, 42 years after release. Premium catalogs trade at 15-25x annual royalties because the income is perpetual (70+ year copyrights), growing (streaming expansion), and uncorrelated with stock markets.' },
       { takeaway: 'IP investing extends beyond music to pharma, patents, and digital assets', detail: 'Royalty Pharma manages $20B+ in drug royalties (RPRX publicly traded). Qualcomm earns $6B+ annually in patent licensing. Disney makes $5B+ from character licensing. The common thread: buying rights to cash flows from human creativity and innovation. These flows are recession-resistant, inflation-adjusting, and long-duration, ideal for income-seeking investors.' },
       { takeaway: 'Cultural permanence is the ultimate due diligence for music IP', detail: 'A song that has been streamed consistently for 20+ years is far more likely to continue than a current viral hit. Classic catalogs at 15-18x multiples outperform trendy catalogs at 25x because time has already proven their durability. The market prices viral songs cheaply (3-5x) for a reason, most fade quickly. Buy proven, not promising.' }
@@ -4197,7 +4208,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Music Royalties & Intellectual Property',
+      'Who Owns Your Favorite Song?',
       'SPACs & Blank Check Companies',
       'Explore the world of SPACs, Special Purpose Acquisition Companies that raised $160 billion in 2021 alone. Learn how blank check companies work, why celebrities promoted them, and the lessons from the SPAC boom and bust.',
       15
@@ -4226,18 +4237,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 16, SPACs & BLANK CHECK COMPANIES
   // ===============================================================
-  L(16,'SPACs & Blank Check Companies',50,[
+  L(16,'The Truck That Rolled Downhill',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'SPACs & Blank Check Companies',
-      'In 2021, SPACs raised $160 billion, more than traditional IPOs. Celebrities from Shaquille O\'Neal to Jay-Z launched SPACs. Two years later, over 60% of SPACs that completed mergers were trading below $5 (from a $10 starting price), destroying billions in investor wealth. The SPAC story is the ultimate lesson in market euphoria and its consequences.',
-      'By the end of this lesson, you\'ll understand how SPACs work, why they became a Wall Street craze, the structural conflicts that hurt investors, and how to evaluate whether a SPAC represents opportunity or a trap.',
+      'The Truck That Rolled Downhill',
+      'In 2020, a truck company called Nikola joined the stock market. Its video showed a truck zooming along. It was really just rolling down a hill.',
+      'Learn about a shortcut onto the stock market, and how to not get burned.',
       'Timeline: SPAC boom and bust, 2019 ($13B raised), 2020 ($83B), 2021 ($160B peak), 2022 ($13B crash), 2023 ($4B)',
-      { type: 'bars', title: 'SPAC IPO Volume, The Boom & Bust', items: [{ label: '2019', value: 16, displayValue: '2019' }, { label: '2020', value: 54, displayValue: '2020' }, { label: '2021', value: 100, displayValue: '2021' }, { label: '2022', value: 16, displayValue: '2022' }, { label: '2023', value: 9, displayValue: '2023' }], footer: '2019', sentiment: 'positive' }
+      { type: 'flow', title: 'What Happened to Nikola?', nodes: [{ label: 'June 2020', value: 'It joins the stock market', sprite: 'rocket', explain: 'It took a shortcut, called a SPAC.' }, { label: 'September 2020', value: 'People find out about the hill', sprite: 'magnifier', explain: 'The truck couldn’t drive on its own.' }, { label: 'October 2022', value: 'A jury says its founder lied', sprite: 'scales', explain: 'The founder was pardoned in 2025.' }, { label: 'February 2025', value: 'It goes bankrupt', sprite: 'crack', explain: 'The stock was worth almost nothing.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -4254,29 +4265,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'How SPACs Work, The Blank Check Structure',
+      'An Empty Box With $10 in It',
       [
-        'A SPAC, special purpose acquisition company, sells shares at $10 and hunts a private company to buy within 18-24 months. If no deal happens, you get $10 back. It is a blank check: the target is unknown.',
-      'Sponsors buy 20% of shares for about $25,000: on a $500M SPAC that is $100M, so they push any deal. After the 2020-2021 boom, 2022 left over 60% of merged companies below $5 and $100 billion lost.'
+        'A SPAC (special purpose acquisition company) sells shares for $10, then goes shopping for a company. Buying one is a de-spac. Don’t like it? Trust redemption gets your $10 back.',
+        'Its bosses get a sponsor promote: about 20% of the shares, almost free. But only if they buy something.',
       ],
       [
-        { term: 'SPAC (Special Purpose Acquisition Company)', definition: 'A shell company that raises money through an IPO solely to acquire a private company. Also called a "blank check company" because the target is unknown at IPO time.', example: 'Churchill Capital Corp IV (CCIV) was a SPAC that merged with Lucid Motors, briefly reaching $65/share before falling below $3, a 95% decline.' },
-        { term: 'Sponsor Promote', definition: 'The 20% of SPAC shares given to sponsors for a nominal investment. This "promote" dilutes public investors and creates incentive to complete any deal.', example: 'A SPAC raises $500M. Sponsors receive $100M in shares for a $25K investment, a 4,000x return. Public investors effectively start with 20% dilution before any deal is even announced.' },
-        { term: 'De-SPAC', definition: 'The process of a SPAC completing its acquisition of a target company. The merged entity trades as a regular public company after the "de-SPAC" transaction.', example: 'DraftKings went public via a SPAC merger (de-SPAC) with Diamond Eagle Acquisition Corp in 2020, one of the few successful SPAC transactions.' },
-        { term: 'Trust Redemption', definition: 'The right of SPAC investors to redeem their shares at the ~$10 trust value before a merger closes, regardless of the current market price. This provides downside protection pre-merger.', example: 'When a SPAC announces a merger with a questionable target, shareholders can redeem at $10.10/share (trust value + interest) rather than participate in the merger.' }
+        { term: 'SPAC (Special Purpose Acquisition Company)', definition: 'A company that does nothing yet. It has cash, and it’s looking for something to buy.', example: 'Your friend collects $10 from everybody, and says, “I’ll find us something cool.”' },
+        { term: 'Sponsor Promote', definition: 'The nearly free shares its bosses get, if there’s a deal.', example: 'Your friend gets a fifth of whatever they buy, for free.' },
+        { term: 'De-SPAC', definition: 'The day the empty company becomes a real one.', example: 'Your friend buys a food truck. Now you all own a food truck.' },
+        { term: 'Trust Redemption', definition: 'You don’t like the deal, so you take your $10 back.', example: 'You hate food trucks, so you ask for your $10.' }
       ],
       'SPAC lifecycle diagram: 1) SPAC IPO at $10/share → 2) Money held in trust → 3) Sponsor searches for target → 4) Target announced → 5) Shareholder vote & redemption → 6) De-SPAC merger → 7) Trades as public company',
       undefined,
-      { type: 'flow', title: 'SPAC Lifecycle, Follow the Money', nodes: [{ label: 'Sponsor: 20% free shares ($25K in)', value: 'Incentive: complete ANY deal' }, { label: 'Public Investor: $10/share trust', value: 'Redeemable at $10 before merger' }], footer: '2021 peak: $160B raised → 2023: 60%+ de-SPACs below $5', sentiment: 'positive' }
+      { type: 'flow', title: 'How a SPAC Works', nodes: [{ label: 'You pay $10', value: 'It doesn’t own anything yet', sprite: 'bill', explain: 'The cash gets locked up safely.' }, { label: 'The bosses go shopping', value: 'They have about 2 years', sprite: 'cart', explain: 'If time runs out, you get your money back.' }, { label: 'They pick a company', value: 'You stay in, or take your $10', sprite: 'arrow-split', explain: 'This is your last chance.' }, { label: 'It’s on the stock market', value: 'The price can go anywhere', sprite: 'chart-down', explain: 'After 2021, most of them dropped a lot.' }] }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A SPAC sponsor raises $500 million from public investors and receives a 20% "promote", meaning the sponsor gets 20% of the shares for a $25,000 investment. Why does this create a conflict of interest?',
-      ['It doesn\'t create any conflict, sponsors deserve compensation for finding deals','The promote incentivizes sponsors to complete ANY acquisition, even a bad one, because their shares become worthless if no deal happens within the deadline. A sponsor\'s $25K turns into $100M if any deal closes, but $0 if no deal closes, creating massive pressure to do a deal regardless of quality.','The promote is too small to matter','Sponsors always find great companies'],
+      'A SPAC’s bosses get millions in shares, but only if they buy a company. Their time’s almost up. What might they do?',
+      ['Give everybody their money back early','Buy a bad company, just to buy something','Quit, and go on vacation','Ask the government for more time off'],
       1,
-      'Correct! The promote creates a binary outcome for sponsors: $100M if any deal closes vs $0 if no deal closes. This asymmetric payoff incentivizes completing deals regardless of quality. A sponsor with $100M at stake isn\'t going to let a deadline pass, they\'ll find a target, any target. Meanwhile, public investors bear the risk if the target company underperforms. This structural misalignment is why 60%+ of de-SPACs traded below $5.',
-      'Not quite. The promote creates the most critical conflict in SPACs. Sponsors invest $25K and receive shares worth $100M if ANY deal closes. If no deal closes by the deadline, their shares are worth $0. This binary payoff, $100M vs $0, creates enormous pressure to complete a deal regardless of whether the target company is a good investment for public shareholders.'
+      'No deal, no shares. A bad deal still pays them, even if it hurts you.',
+      'No deal, no shares. A bad deal still pays them, even if it hurts you.'
     ),
 
     // Step 5, Interactive Graph
@@ -4310,27 +4321,28 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Investor strategy',
-      'How to Evaluate SPACs and Avoid the Traps',
+      'When the Refund Runs Out',
       [
-        'Before a merger, a SPAC trades near $10 because the cash sits in trust. A good deal sends shares above $10. A bad one lets you redeem, meaning hand shares back, for $10.10+. So downside stays near $10.',
-      'After a merger, judge it like any stock: real revenue, believable forecasts, fair valuation, sponsor record, insider selling. Ask why the company avoided a normal listing. The 2021 SPAC bubble shows what hype, conflicts and celebrity endorsements cost.'
+        'Before the deal, you can always get about $10 back. That’s the trust floor. After it, the floor’s gone.',
+        'You might get a warrant, too. It lets you buy a share for $11.50 later, even if the price is higher by then.',
       ],
       [
-        { term: 'Trust Floor', definition: 'The minimum value at which pre-merger SPAC shares can be redeemed, approximately $10 plus accrued interest. This creates downside protection for investors who buy near trust value.', example: 'Buying a pre-merger SPAC at $10.05 with a $10.15 trust value means your maximum loss is $0.10/share, while upside is theoretically unlimited if a popular merger is announced.' },
-        { term: 'Warrant', definition: 'An attached right to buy additional SPAC shares at $11.50 after the merger. Warrants trade separately and can be highly volatile, they become worthless if the SPAC liquidates.', example: 'CCIV warrants surged from $2 to $25 on the Lucid Motors merger announcement, then fell to $0.50 as Lucid\'s stock declined from $55 to $3.' }
+        { term: 'Trust Floor', definition: 'About $10 a share. You can get that back until the deal’s done.', example: 'The store takes returns, but only until you open the box.' },
+        { term: 'Warrant', definition: 'A ticket to buy a share later, at a price that’s already set.', example: 'The stock’s at $15. Your ticket lets you pay $11.50.' }
       ],
       'Decision tree: Pre-merger SPAC near $10 → Is merger announced? → Yes: Evaluate target company fundamentals → Good target: Hold/buy more → Bad target: Redeem at $10. No merger: Wait or redeem.',
       undefined,
-      AI16_TEACH2
+      AI16_TEACH2,
+      { recap: 'A SPAC is an empty box with a refund. Find out what’s going in the box before the refund runs out.' }
     ),
 
     // Step 7, Embedded Micro-Check
     microCheck(
-      'Over 60% of companies that went public via SPACs in 2020-2021 were trading below $5 by 2023 (from a $10 IPO price). What is the most likely reason for this widespread underperformance?',
-      ['Bad luck, the market was against them','Companies that chose SPACs over traditional IPOs often couldn\'t withstand the due diligence of a conventional IPO process. The SPAC structure allowed companies with no revenue, unrealistic projections, and unproven business models to go public. Once exposed to public market scrutiny, these companies predictably underperformed.','Sponsors intentionally chose bad companies','All SPACs are scams by design'],
+      'You paid $10 for a SPAC. It wants to buy a company you don’t like. What can you do?',
+      ['Nothing, because you’re stuck with it','Take your $10 back before the deal','Call the company, and yell at them','Wait for the price to drop, then sell'],
       1,
-      'Correct! The SPAC structure attracted adverse selection, companies that couldn\'t pass traditional IPO underwriter scrutiny. Traditional IPOs require detailed financial audits, conservative projections, and investment bank reputation risk. SPACs bypassed these safeguards, allowing pre-revenue companies with PowerPoint projections to go public at billion-dollar valuations. The 60% below $5 statistic reflects the reality that most of these companies weren\'t ready for public markets.',
-      'Not quite. The 60% below $5 rate isn\'t bad luck, it\'s structural. Companies choose SPACs precisely because they can\'t pass traditional IPO scrutiny. Traditional IPOs require audited financials, conservative projections, and investment bank due diligence. SPACs allow companies to present aggressive forward projections without the same scrutiny. When these projections inevitably miss, share prices collapse.'
+      'You can take the refund, even if everybody else stays in.',
+      'You can take the refund, even if everybody else stays in.'
     ),
 
     // Step 8, Key Terms Reference Cards
@@ -4366,24 +4378,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Order these SPAC events in chronological sequence:',[
-      'SPAC IPO at $10/share, trust formed with investor capital',
-      'Sponsor team searches for private company acquisition target',
-      'Target announced, SPAC shares may spike on speculation',
-      'Shareholder vote and redemption period, redeem at $10 or stay',
-      'De-SPAC merger closes, shell becomes operating company',
-      'Post-merger reality, 60%+ trade below $5 within 2 years'
+    ds('How does a SPAC work? What’s first?',[
+      'People buy shares for $10',
+      'The cash gets locked up',
+      'The bosses hunt for a company',
+      'They pick one, and tell everybody',
+      'You stay, or take your $10',
+      'The company’s on the stock market'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('It\'s January 2021. A celebrity-backed SPAC has announced it will merge with a pre-revenue electric vehicle company that projects $5 billion in revenue by 2025. The SPAC is trading at $25 (150% above trust value). Your friend says "Get in before it goes to $100!" What do you do?',[
-      {label:'Buy at $25, the EV revolution is here and this will be the next Tesla',outcome:'Classic bubble behavior. At $25, you\'ve lost the $10 trust floor protection. The company has ZERO revenue and projects $5B, but 80% of SPAC projections miss by more than 50%. Historical data shows 60%+ of de-SPACed companies end up below $5. You\'re buying hype, not fundamentals. In this scenario, the stock likely drops to $3-5 within 18 months.',correct:false},
-      {label:'Pass entirely, a pre-revenue company at a multi-billion valuation promoted by a celebrity is the textbook definition of SPAC excess. No revenue, aggressive projections, celebrity hype, and a $25 price that eliminates trust floor protection. This has every red flag from the SPAC playbook.',outcome:'Wise decision. This profile matches dozens of 2021 SPACs that lost 80-95% of value post-merger. Pre-revenue companies with celebrity endorsements and aggressive projections were the most common and most damaging SPAC failures. Preserving capital by avoiding obvious traps is itself an investment return.',correct:true},
-      {label:'Buy at $25 but set a stop-loss at $15 to limit downside',outcome:'Stop-losses don\'t protect against gap-downs and post-merger collapses. Many SPAC stocks opened 30-50% lower on bad news with no opportunity to exit at your stop price. More fundamentally, buying a pre-revenue celebrity SPAC at 150% premium is speculation regardless of risk management techniques.',correct:false}
+    sc('A famous athlete’s SPAC costs $25. It’s buying an electric car company that’s never sold a car. Your friend’s already in. What do you do?',[
+      {label:'Buy in, because famous people know best',outcome:'Being famous doesn’t build a car. And the refund’s only $10, not $25.',correct:false},
+      {label:'Skip it, because there’s nothing there yet',outcome:'Right. No cars, a famous face, and a price way over $10. That’s three warnings.',correct:true},
+      {label:'Buy one share, to see what happens',outcome:'It’s still a bad deal, just a smaller one.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('What percentage of SPACs that completed mergers in 2020-2021 were trading below $5 (50%+ loss) by 2023?',20,90,60,'%'),
+    sl('You buy 20 shares of a SPAC for $9.80 each. Then you take the refund, and it’s $10.10 each. How much did you make?', 1, 20, 6, '$', 'That’s 30 cents a share, and you had 20 shares.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -4407,10 +4419,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Your colleague says: "I found a great SPAC trading at $9.80. The trust value is $10.10. If they find a good target, I could make 50%+. If they don\'t, I redeem at $10.10 for a 3% gain. It\'s risk-free!" Is this analysis correct?',
-      ['Yes, it\'s a perfect risk-free trade','The analysis is mostly sound, the pre-merger SPAC arbitrage with trust floor protection does offer asymmetric risk-reward. However, it\'s not truly risk-free: you face opportunity cost (money tied up earning ~3% while the market may rise), the trust might not cover full $10.10 after expenses, and if you hold through a bad merger without redeeming, the trust floor disappears. The strategy works only with discipline to ALWAYS redeem before bad mergers.','No, SPACs are always bad investments','The $9.80 price means the SPAC is failing'],
+    q('A SPAC costs $9.80, and the refund’s $10.10. “I can’t lose!” says a friend. Is that right?',
+      ['Yes, it’s free money forever','Almost, if they take the refund in time','No, because refunds are never real','Yes, and it’ll double by Friday'],
       1,
-      'The pre-merger SPAC arbitrage is one of the more rational SPAC strategies. At $9.80 with a $10.10 trust, your maximum downside is ~$0.30/share (if trust doesn\'t fully cover), while upside on a popular merger announcement can be substantial. However: it requires discipline to redeem before every bad merger, it ties up capital earning low returns, and it doesn\'t work if you hold through the de-SPAC. The 2020-2021 arbitrage community earned consistent 8-15% returns using this method, modest but reliable.'
+      'They’d make about 30 cents a share. Miss the refund date, though, and they’re stuck with whatever it bought.'
     ),
 
     // Step 18, Simulation Finale
@@ -4452,7 +4464,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('SPACs & Blank Check Companies', [
+    summaryCards('The Truck That Rolled Downhill', [
       { takeaway: 'The SPAC boom and bust is a masterclass in structural conflicts', detail: 'The 20% sponsor promote created a $100M incentive to complete ANY deal, good or bad. Forward projection loopholes let pre-revenue companies present $5B revenue targets. Celebrity endorsements replaced fundamental analysis. Result: 60%+ of de-SPACed companies below $5 and $100B+ in investor losses. Always analyze who profits and whether incentives align with investor interests.' },
       { takeaway: 'Pre-merger SPAC arbitrage offered genuine asymmetric risk-reward', detail: 'Buying pre-merger SPACs near $10 trust value provided a downside floor with unlimited upside potential on popular merger announcements. Sophisticated investors earned consistent 8-15% returns using this strategy during the boom. The key: always redeem before bad mergers, never hold through a de-SPAC without rigorous fundamental analysis.' },
       { takeaway: 'SPACs are a structure, not an asset class, evaluate each deal on fundamentals', detail: 'DraftKings succeeded via SPAC because it was a real company with real revenue. Nikola failed because it was a pre-revenue fantasy. The SPAC structure didn\'t determine the outcome, the quality of the underlying company did. After the bust, surviving SPACs tend to have better targets because bubble-era excess has been washed out.' }
@@ -4460,7 +4472,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'SPACs & Blank Check Companies',
+      'The Truck That Rolled Downhill',
       'Emerging Market Alternatives',
       'Explore alternative investments in emerging markets, from Brazilian farmland to Indian private equity to African mobile banking. Where $1 trillion in institutional capital is chasing the next decade\'s growth.',
       15
@@ -4489,18 +4501,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 17, EMERGING MARKET ALTERNATIVES
   // ===============================================================
-  L(17,'Emerging Market Alternatives',50,[
+  L(17,'They Skipped the Bank',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Emerging Market Alternatives',
-      'Brazil\'s farmland values tripled in a decade as the country became the world\'s largest agricultural exporter. India\'s private equity market grew from $2 billion to $70+ billion in annual deal value in 15 years. Africa\'s mobile money platform M-Pesa processes more transactions than PayPal. Emerging market alternatives are the last great frontier for outsized returns.',
-      'By the end of this lesson, you\'ll understand why emerging markets offer unique alternative investment opportunities, the specific risks (currency, political, liquidity), how institutional capital is flowing into EM alternatives, and how to evaluate opportunities in regions like Southeast Asia, Latin America, and Sub-Saharan Africa.',
+      'They Skipped the Bank',
+      'In 2007, most people in Kenya didn’t have a bank account. Then they started sending money by text. Now most of them do it.',
+      'Learn why investors like fast-growing countries, and what can go wrong there.',
       'World map highlighting emerging market AUM growth: India ($70B PE), Brazil ($200B farmland), Africa ($5B VC), Southeast Asia ($30B PE)',
-      { type: 'flow', title: 'Emerging Market Alternative Investment Hotspots', nodes: [{ label: '$1T+ institutional capital targeting EM alternatives by 2030', value: 'Demographics + digitalization + infrastructure = structural growth' }, { label: 'SE Asia PE: $30B+ | China VC: $130B+ | MENA PE: $15B+', value: 'SE Asia PE: $30B+ | China VC: $130B+ | MENA PE: $15B+' }], footer: 'EM = 85% of world population, 60% of GDP growth, 40% of GDP', sentiment: 'positive' }
+      { type: 'comparison', title: 'Sending Money Home in Kenya', rows: [{ label: 'Before 2007', value: 'Give cash to a bus driver', explain: 'And hope it gets there.' }, { label: 'After', value: 'Send a text', explain: 'It gets there in seconds.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -4517,29 +4529,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'Why Emerging Markets Offer Unique Alternative Opportunities',
+      'Fast Growth, Bumpy Road',
       [
-        'Emerging markets hold 85% of people, 60% of global GDP growth, roughly 40% of GDP, but under 20% of alternative capital. U.S. private equity deals cost 10-12x EBITDA, a profit measure, versus 5-8x in India or Brazil: a 30-50% discount.',
-      'Drivers: median ages 28 in India, 19 in Africa, versus 38 in the U.S.; M-Pesa, phone money, moves $300B+ a year; Asia needs $26 trillion of infrastructure by 2030. Risks: Brazil\'s real fell 50% in 2014-2020, exits take 2-3x longer.'
+        'Going straight to phones, and skipping banks, is digital leapfrogging. Growing countries need more money than they can get. That’s the capital gap.',
+        'It’s riskier, so investors want extra. That’s the emerging market premium. The big danger is currency risk: their money can drop against yours.',
       ],
       [
-        { term: 'Emerging Market Premium', definition: 'The additional return investors earn for bearing EM-specific risks (currency, political, liquidity). Typically 3-5% above comparable developed market investments.', example: 'Indian PE returns averaged 18-22% vs 12-15% for U.S. PE, the premium compensates for currency, regulatory, and liquidity risk.' },
-        { term: 'Currency Risk', definition: 'The risk that local currency depreciation against the investor\'s home currency erodes returns. Can be significant, EM currencies can depreciate 20-50% during crises.', example: 'A Brazilian farmland investment returning 15% in reais delivers only -5% in USD if the real depreciates 20% against the dollar in the same period.' },
-        { term: 'Digital Leapfrogging', definition: 'When emerging markets skip legacy technology and adopt next-generation solutions directly. Creates investment opportunities in fintech, e-commerce, and digital infrastructure.', example: 'Africa skipped landline phones and went directly to mobile, M-Pesa now processes more transactions than PayPal, creating a $300B+ mobile money ecosystem.' },
-        { term: 'Capital Gap', definition: 'The difference between capital needed for development and capital available. In emerging markets, this gap creates opportunities for alternative investors who can fill the void that local financial systems cannot.', example: 'Asia needs $26T in infrastructure by 2030. Government budgets cover roughly half, the remaining $13T represents an opportunity for private infrastructure investors.' }
+        { term: 'Emerging Market Premium', definition: 'The extra you want for investing somewhere riskier.', example: 'A safe loan pays you 5%. A riskier one had better pay you 10%.' },
+        { term: 'Currency Risk', definition: 'Their money drops, so yours is worth less when you trade it back.', example: 'Your farm in Brazil had a great year. But Brazil’s money dropped, so you got fewer dollars.' },
+        { term: 'Digital Leapfrogging', definition: 'A country skips the old way, and jumps right to the new one.', example: 'You never owned a DVD player. You went straight to streaming.' },
+        { term: 'Capital Gap', definition: 'The money a country needs, minus the money it can get.', example: 'A town needs 10 buses, and can only pay for 3.' }
       ],
       'Comparison chart: Developed markets (crowded, 10-12x entry multiples, 10-12% PE returns) vs Emerging markets (less competition, 5-8x entry multiples, 15-22% PE returns, but with currency/political risk)',
       undefined,
-      { type: 'flow', title: 'Emerging vs Developed Market PE Valuations', nodes: [{ label: 'EM Premium: 3-5% additional return for currency, political, and liquidity risk', value: 'EM Premium: 3-5% additional return for currency, political, and liquidity risk' }, { label: '85% world population | 60% GDP growth | 40% global GDP | <20% alt capital', value: '85% world population | 60% GDP growth | 40% global GDP | <20% alt capital' }], footer: '85% world population | 60% GDP growth | 40% global GDP | <20% alt capital', sentiment: 'positive' }
+      { type: 'flow', title: 'Up 15%, and You Still Lost (Example)', nodes: [{ label: 'You trade in $100', value: 'You get 500 reais', sprite: 'coin', explain: 'That’s Brazil’s money.' }, { label: 'It grows 15%', value: 'Now it’s 575 reais', sprite: 'chart-up', explain: 'Great year!' }, { label: 'The real drops', value: 'A dollar costs 6.25 of them', sprite: 'chart-down', explain: 'It used to cost 5.' }, { label: 'You trade it back', value: 'You get $92', sprite: 'bill', explain: 'You made 15%, and lost $8.' }] }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'India\'s PE market grew from $2 billion to $70+ billion in annual deal value over 15 years. What combination of factors drove this explosive growth?',
-      ['Low interest rates in the U.S. forced capital into India','India\'s massive population (1.4B) with rising middle-class income created consumer demand, a world-class tech workforce generated innovation (100+ unicorns), and lower entry valuations (5-8x EBITDA vs 10-12x in the U.S.) offered better economics for PE investors seeking higher returns in a growing market','India\'s government gave tax breaks to PE firms','Currency appreciation made India artificially attractive'],
+      'Your farm in Brazil made 15% this year. But Brazil’s money dropped 20% against the dollar. How did you do?',
+      ['You made 35%','You lost 8%','You made 15%','You broke even'],
       1,
-      'Correct! India\'s PE growth is driven by three structural advantages: (1) Demographics, 1.4B people with rapidly growing disposable income create massive consumer markets. (2) Innovation, a world-class tech workforce has produced 100+ unicorns, creating investable growth companies. (3) Valuation gap, comparable companies trade at 5-8x EBITDA in India vs 10-12x in the U.S., giving PE firms better entry economics. The combination of growth + value attracts global capital, KKR, Blackstone, and Warburg Pincus all have major Indian operations.',
-      'Not quite. India\'s PE boom is fundamentally driven by demographics (1.4B growing population), innovation (100+ tech unicorns), and value (5-8x entry multiples vs 10-12x in the U.S.). These structural advantages create a massive opportunity for PE firms willing to navigate currency, regulatory, and liquidity risks. The growth was not primarily caused by U.S. interest rates or government incentives.'
+      '$100 grew to $115. Then it lost 20% on the way home, and you got $92.',
+      '$100 grew to $115. Then it lost 20% on the way home, and you got $92.'
     ),
 
     // Step 5, Interactive Graph
@@ -4573,27 +4585,28 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Risk management',
-      'Navigating EM Alternative Risks, Currency, Political, and Liquidity',
+      'Getting Your Money Home',
       [
-        'Currency risk: Brazil\'s real lost 50% against the dollar in 2014-2020, the Turkish lira 80% in 2018-2023. Hedging, insuring against currency moves, costs 2-5% a year. Alternatives: earn dollars from exports, or hold for 10+ years.',
-      'Politics bites: India\'s 2016 cash ban, China\'s 2021 tech crackdown wiping $1 trillion, Egypt\'s 2022 currency cut. Exits in India take 5-7 years versus 3-5 in the U.S., so invest only 10+ year money. The reward: 3-5% extra return.'
+        'A currency hedge is insurance for that. You pay a few percent a year, and the drop doesn’t hurt you.',
+        'Rules can change, too. Capital controls are when a country won’t let money leave. So only send what you won’t need for years.',
       ],
       [
-        { term: 'Currency Hedge', definition: 'A financial instrument (forward contract or option) that protects against currency depreciation. Costs 2-5% annually in most emerging markets, reducing but not eliminating currency risk.', example: 'An investor earning 18% in Indian rupees hedges at 3% cost, netting 15% in USD terms. Without the hedge, a 10% rupee depreciation would reduce the return to 8%.' },
-        { term: 'Capital Controls', definition: 'Government restrictions on moving money in or out of a country. Can trap investment capital or prevent profit repatriation. A critical risk factor in some EMs.', example: 'China\'s capital controls limit foreign investors\' ability to move profits out of the country, requiring specific channels (QDII, Stock Connect) for cross-border capital flows.' }
+        { term: 'Currency Hedge', definition: 'You pay a little now, to lock in the price of trading your money back.', example: 'You lock in today’s price for your trip money. If it jumps, you don’t care.' },
+        { term: 'Capital Controls', definition: 'A government’s rules that stop money from leaving the country.', example: 'Your money’s at a party, and somebody just locked the door.' }
       ],
       'Risk matrix: Countries rated on two axes, Political Stability (high to low) and Market Accessibility (easy to difficult). Quadrants: India (moderate stability, moderate access), Brazil (moderate, moderate), Vietnam (moderate, improving), Nigeria (low stability, difficult access)',
       undefined,
-      AI17_TEACH2
+      AI17_TEACH2,
+      { recap: 'Fast-growing countries can pay you more. But what counts is how many dollars make it back home.' }
     ),
 
     // Step 7, Embedded Micro-Check
     microCheck(
-      'Brazilian farmland returned 15-20% annually in reais but only 5-10% in USD because the real depreciated ~50% against the dollar. How should an investor manage this currency risk?',
-      ['Avoid all emerging market investments, currency risk makes them worthless','Strategies include: investing in export-oriented agriculture (revenues in USD naturally hedge currency risk), using financial hedges (costing 2-5% annually), diversifying across multiple EM currencies, or extending time horizons beyond 10 years where currency moves tend to mean-revert. The right approach depends on the investor\'s base currency and risk tolerance.','Currency risk doesn\'t matter for long-term investors','Only invest in countries with currencies pegged to the dollar'],
+      'You’re worried that Brazil’s money will drop. Which one of these could protect you?',
+      ['A store that sells to people in Brazil','A farm that sells its beans for dollars','A savings account in Brazil','A house you rent out in Brazil'],
       1,
-      'Correct! Currency management is the critical skill in EM alternative investing. Export-oriented agriculture provides a natural hedge because soybeans and beef are priced in USD, the farmer earns dollars regardless of the real\'s value. Financial hedges work but cost 2-5% annually, reducing returns. Diversification across EM currencies reduces single-country exposure. And very long horizons (15+ years) allow currency mean-reversion to work. Most institutional EM investors use a combination of all four strategies.',
-      'Not quite. While currency risk is significant, it doesn\'t make EM investments worthless, it makes currency management essential. The key strategies are: natural hedges (export-oriented businesses earn USD), financial hedges (costing 2-5%/year), multi-country diversification, and extended time horizons. Sophisticated EM investors earn the EM premium precisely because they manage this risk while less experienced investors avoid the market entirely.'
+      'The farm gets paid in dollars. So if Brazil’s money drops, it’s fine.',
+      'The farm gets paid in dollars. So if Brazil’s money drops, it’s fine.'
     ),
 
     // Step 8, Key Terms Reference Cards
@@ -4629,24 +4642,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Order these emerging markets from LARGEST PE/VC market to SMALLEST:',[
-      'China, $130B+ annual VC/PE deal value at peak',
-      'India, $70B+ annual PE/VC deal value',
-      'Southeast Asia, $30B+ annual deal value',
-      'Latin America, $25B+ annual deal value',
-      'Middle East/North Africa, $15B+ annual deal value',
-      'Sub-Saharan Africa, $5B+ annual VC deal value'
+    ds('You put money in a farm far away. What’s first?',[
+      'You trade dollars for their money',
+      'The farm buys seeds',
+      'The beans grow',
+      'The farm sells them',
+      'You get your share',
+      'You trade it back for dollars'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'re allocating $5 million of a pension fund to emerging market alternatives. You need to balance higher returns against the specific risks of EM investing. What is your approach?',[
-      {label:'Put all $5M into Indian PE, it has the best returns',outcome:'Single-country concentration exposes you to India-specific risks: rupee depreciation, regulatory changes (like the 2016 demonetization surprise), and political shifts. If India\'s economy hits a rough patch, your entire EM allocation suffers. Diversification across regions is essential.',correct:false},
-      {label:'Diversify: $2M India PE (strongest growth), $1.5M Brazil farmland (USD crop revenues as natural hedge), $1M Southeast Asia tech VC (digital leapfrogging), $500K African infrastructure (highest-growth demographic), across four regions, three asset types, with currency hedging on 60% of non-USD exposure',outcome:'Excellent EM allocation. Four regions reduce single-country risk. Three asset types (PE, farmland, VC, infrastructure) provide diversification. Brazil farmland offers natural currency hedge through USD-priced commodities. The 60% currency hedge protects against major depreciation while keeping some EM premium. Total expected return: 14-18% with managed risk.',correct:true},
-      {label:'Invest in an EM index ETF instead, it\'s easier and more liquid',outcome:'An EM public equity ETF provides EM exposure but misses the alternative investment premium. PE, farmland, and private infrastructure offer 5-8% more than public EM equities because of the illiquidity premium. A pension fund with a 20+ year horizon should harvest that premium through alternatives, not settle for public market returns.',correct:false}
+    sc('You have $1,000. You think countries like India will grow fast. What do you do?',[
+      {label:'Put it all in one company there',outcome:'One new law, or one bad year, and it’s gone.',correct:false},
+      {label:'Put a little in a fund with lots of countries',outcome:'Right. If one has a bad year, the others can help.',correct:true},
+      {label:'Put it in, and take it out next month',outcome:'These jump around a lot. A month’s way too short.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('What premium (additional annual return) do emerging market PE investments typically earn over comparable developed market PE investments?',0,15,5,'%'),
+    sl('A fund there makes 12% a year. The hedge costs 3%, and its fees are 2%. How much is left for you?', 0, 15, 7, '%', '12 minus 3 is 9, and 9 minus 2 is 7.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -4670,10 +4683,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A friend says: "I\'m investing my entire retirement savings in a Vietnamese real estate fund because Vietnam\'s economy is growing 8% annually. It\'s like investing in China 20 years ago!" What risks is he overlooking?',
-      ['There are no risks, Vietnam is a sure thing','He\'s overlooking: (1) Currency risk, the Vietnamese dong could depreciate significantly against the dollar. (2) Liquidity risk, exiting Vietnamese real estate could take years with limited secondary markets. (3) Political risk, Vietnam is a one-party state where property rights and regulations can change rapidly. (4) Concentration risk, 100% in one country, one asset type, one emerging market. (5) Frontier market risk, Vietnam is less developed than India or Brazil with weaker legal protections for foreign investors.','The only risk is that real estate prices could fall','Vietnam\'s economy is too small to invest in'],
+    q('A country’s growing 8% a year. “I’m putting all my savings there!” says a friend. What are they missing?',
+      ['Nothing, because 8% is really good','A growing country can still lose you money','You’re not allowed to invest in other countries','8% is too small to matter'],
       1,
-      'Vietnam is a compelling EM story, but the friend is making every classic EM mistake: 100% concentration in one country (no diversification), one asset type (real estate), in a frontier market with limited legal protections. Vietnam\'s 8% growth is real, but the dong could depreciate 20-30% in a crisis, property rights are less established than in India or Brazil, and exiting could take years. Better approach: allocate 5-10% of alternatives to Vietnam as part of a diversified EM portfolio with currency management.'
+      'Its money could drop, or its rules could change. And it’s just one country.'
     ),
 
     // Step 18, Simulation Finale
@@ -4715,7 +4728,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Emerging Market Alternatives', [
+    summaryCards('They Skipped the Bank', [
       { takeaway: 'EM alternatives offer a structural return premium for investors who manage the risks', detail: 'Emerging markets represent 85% of world population and 60% of GDP growth but receive less than 20% of alternative investment capital. This capital gap creates 30-50% valuation discounts versus developed markets. Indian PE returns of 18-22% vs U.S. PE at 10-12% reflect the premium. The key: the premium is compensation for real risks that must be actively managed.' },
       { takeaway: 'Currency risk is the number one destroyer of EM returns for foreign investors', detail: 'Brazilian farmland returned 15-20% in reais but only 5-10% in USD after currency depreciation. Turkish lira lost 80% (2018-2023). Strategic currency management, combining financial hedges (50%), natural hedges (USD-revenue assets), and selective unhedged exposure, preserves most of the EM premium while protecting against catastrophic depreciation.' },
       { takeaway: 'Digital leapfrogging and demographics create unique EM alternative opportunities', detail: 'M-Pesa processes $300B+ annually in a continent that largely skipped traditional banking. India produced 100+ unicorn startups. Africa has 60% of the world\'s uncultivated farmland and the youngest global population. These structural advantages, massive populations adopting next-generation technology, create investment opportunities that simply don\'t exist in developed markets.' }
@@ -4723,7 +4736,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Emerging Market Alternatives',
+      'They Skipped the Bank',
       'Fund of Funds & Multi-Strategy',
       'Learn how fund of funds and multi-strategy approaches provide diversified access to alternatives, how institutions use these vehicles to build comprehensive alternative portfolios without selecting individual managers.',
       15
@@ -4752,18 +4765,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 18, FUND OF FUNDS & MULTI-STRATEGY
   // ===============================================================
-  L(18,'Fund of Funds & Multi-Strategy',50,[
+  L(18,'They Paid Twice, and Still Got Robbed',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Fund of Funds & Multi-Strategy',
-      'Citadel\'s multi-strategy hedge fund returned 38% in 2022, a year when the S&P 500 fell 18% and bonds dropped 13%. The fund manages $60+ billion across 20+ strategies simultaneously. Meanwhile, fund of funds like Grosvenor Capital provide access to 100+ underlying managers through a single investment. Multi-strategy is how the world\'s most sophisticated investors play the alternatives game.',
-      'By the end of this lesson, you\'ll understand how fund of funds and multi-strategy vehicles work, the double fee layer problem, when diversified access justifies the extra costs, and how to evaluate whether these structures add value for different investor types.',
+      'They Paid Twice, and Still Got Robbed',
+      'One company gave Bernie Madoff about $7 billion of other people’s money. It charged them to keep an eye on Madoff. It was all a fake.',
+      'Learn what a fund of funds is, and what it really costs you.',
       'Diagram: Single investor → Fund of Funds → Multiple underlying hedge funds, PE funds, VC funds, real asset funds',
-      { type: 'flow', title: 'Fund of Funds vs Multi-Strategy Architecture', nodes: [{ label: 'Investor', value: 'Capital allocation' }, { label: 'Fund of Funds', value: 'HF 1, PE 2, VC 3 (diversified, double fees)' }, { label: 'Multi-Strategy', value: 'Equity, Macro, Credit (single manager)' }], footer: 'Key trade-off: Diversification + access vs. double fee layer (FoF) or single-manager risk (multi-strat)', sentiment: 'positive' }
+      { type: 'flow', title: 'Everybody Takes a Cut', nodes: [{ label: 'You', value: 'Put in $100', sprite: 'wallet', explain: 'Here we go.' }, { label: 'The fund on top', value: 'Takes a fee to pick funds', sprite: 'receipt', explain: 'That’s one.' }, { label: 'The funds inside', value: 'Take a fee to invest it', sprite: 'receipt', explain: 'That’s two.' }, { label: 'You again', value: 'Get what’s left', sprite: 'piggy-bank', explain: 'It had better be a lot.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -4780,29 +4793,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'Fund of Funds vs Multi-Strategy, Two Approaches to Diversification',
+      'A Fund Full of Funds',
       [
-        'A fund of funds (FoF) spreads your money across 20-100+ other funds instead of buying shares itself. You pay twice: the FoF\'s 1% plus 10%, on top of each fund\'s 2% plus 20%. Total: 3-4% plus 20-30% of profits.',
-      'Multi-strategy firms, Citadel, Millennium and Balyasny, run many strategies in house, so no double fees. Citadel returned 38% in 2022. A $10M investor priced out of $5-25M minimums can reach 30+ managers via a $500K FoF; $100M+ investors go direct.'
+        'A fund of funds (FoF) doesn’t buy stocks. It buys other funds. So you pay fees twice, and that’s the double fee layer.',
+        'A multi-strategy fund does lots of things under one roof, so you pay once. Manager selection alpha is the extra you get if somebody’s great at picking managers.',
       ],
       [
-        { term: 'Fund of Funds (FoF)', definition: 'An investment vehicle that invests in multiple underlying funds rather than directly in securities. Provides diversified manager access through a single allocation, but charges an additional fee layer.', example: 'Grosvenor Capital manages $30B+ through fund of funds investing across 100+ underlying hedge fund and PE managers, with a $500K minimum.' },
-        { term: 'Multi-Strategy Fund', definition: 'A single fund that operates multiple investment strategies internally, equity, credit, macro, quant, and more. Avoids the double fee layer of fund of funds by running all strategies in-house.', example: 'Citadel manages $60B+ across 20+ strategies run by internal portfolio manager teams, returning 38% in 2022 while most markets declined.' },
-        { term: 'Double Fee Layer', definition: 'The compounding of management and performance fees in a fund of funds structure. Investors pay both the FoF\'s fees and each underlying fund\'s fees, significantly reducing net returns.', example: 'A FoF charging 1% + 10% investing in underlying funds charging 2% + 20%: total effective fees can reach 3%+ management and 25-30% of profits.' },
-        { term: 'Manager Selection Alpha', definition: 'The excess return generated by a fund of funds manager\'s ability to select top-performing underlying funds. Must exceed the additional fee layer to justify the FoF structure.', example: 'A FoF that consistently selects top-quartile managers adds 2-3% annually through selection alpha, potentially justifying its 1% + 10% fee layer.' }
+        { term: 'Fund of Funds (FoF)', definition: 'A fund that buys other funds for you.', example: 'A travel agent books your trip. You pay for the trip, and the agent.' },
+        { term: 'Multi-Strategy Fund', definition: 'One fund with lots of teams, and each team does something different.', example: 'One kitchen makes the pizza, the sushi and the tacos.' },
+        { term: 'Double Fee Layer', definition: 'You pay the fund on top, and the funds inside it, too.', example: 'You tip the waiter. Then the person who picked the restaurant wants a tip.' },
+        { term: 'Manager Selection Alpha', definition: 'Extra gains, because somebody picked the best managers.', example: 'You pick five kids for your team, and they all turn out to be stars.' }
       ],
       'Comparison chart: Fund of Funds (30+ managers, double fee layer, $500K min, broad diversification) vs Multi-Strategy (one firm, single fee, $5M+ min, internal diversification) vs Direct Investment (DIY, no extra fees, $50M+ needed, requires deep expertise)',
       undefined,
-      { type: 'flow', title: 'Fee Impact: Direct vs FoF vs Multi-Strategy', nodes: [{ label: 'Double fee layer costs FoF investors 2-3% annually vs direct investment', value: 'Double fee layer costs FoF investors 2-3% annually vs direct investment' }, { label: 'FoF justified when: investor too small for direct access OR needs broad diversification quickly', value: 'FoF justified when: investor too small for direct access OR needs broad diversification quickly' }], footer: 'FoF justified when: investor too small for direct access OR needs broad diversification quickly', sentiment: 'positive' }
+      { type: 'comparison', title: 'How Many Fees Do You Pay?', rows: [{ label: 'A plain index fund', value: 'One tiny one', explain: 'It’s a few cents for every $100.' }, { label: 'A hedge fund', value: 'One big one', explain: 'It’s often 2% a year, plus 20% of what it makes.' }, { label: 'A fund of funds', value: 'Two', explain: 'It’s often 1% a year and 10% more, on top of all that.' }], sentiment: 'negative' }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A fund of funds charges 1% management + 10% performance on top of underlying funds that charge 2% + 20%. An investor in this FoF earns a gross return of 15%. What is the approximate net return after all fee layers?',
-      ['15%, fees don\'t reduce returns','Approximately 8-9%. Underlying funds take 2% + 20% of profits: on 15% gross, that\'s 2% + 2.6% = ~4.6%, leaving ~10.4%. The FoF then takes 1% + 10% of the remaining return: 1% + ~0.94% = ~1.94%. Net to investor: roughly 8.5%. The double fee layer consumed over 40% of the gross return.','Approximately 12%, only the FoF fee matters','Approximately 3%, almost all return goes to fees'],
+      'The funds inside make 15%. They keep 5% of that, and the fund on top takes 2% more. What’s left for you?',
+      ['13%','8%','10%','3%'],
       1,
-      'Correct! The math demonstrates the fee drag. On a 15% gross return: (1) Underlying fund fees: 2% management + 20% of 13% profit = 2% + 2.6% = 4.6%. Remaining: ~10.4%. (2) FoF fees: 1% management + 10% of ~9.4% gain = 1% + 0.94% = 1.94%. Net to investor: ~8.5%. The double layer consumed ~6.5 percentage points, 43% of gross returns. This is why FoF only makes sense when you genuinely cannot access underlying managers directly.',
-      'Let\'s work through the math. Starting with 15% gross return: Underlying funds charge 2% management + 20% performance on profit above zero. That takes ~4.6%. Remaining: ~10.4%. The FoF takes 1% + 10% on top, consuming another ~1.9%. Net return to investor: ~8.5%. The total fee burden of ~6.5% consumed 43% of the gross return, illustrating why the double fee layer is the central challenge of fund of funds investing.'
+      '15 minus 5 is 10, and 10 minus 2 is 8. Almost half of it went to fees.',
+      '15 minus 5 is 10, and 10 minus 2 is 8. Almost half of it went to fees.'
     ),
 
     // Step 5, Interactive Graph
@@ -4836,27 +4849,28 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Evaluation framework',
-      'When Fund of Funds and Multi-Strategy Add (or Destroy) Value',
+      'Is It Ever Worth It?',
       [
-        'A fund of funds earns its fee when you are too small for direct access: a $1M investor cannot spread money across top funds alone, and picking good managers takes expertise you may lack.',
-      'It destroys value when you already have enough capital to invest directly: 1-3% extra each year for access you do not need. Multi-strategy funds sell speed instead: Citadel can shift billions between strategies in days. Spread across 2-3 firms.'
+        'Maybe, if you’re too small to get in on your own. But it takes a lot of selection alpha to make up for two fees.',
+        'Big multi-strategy funds are quick. They move money to whatever’s working. That’s capital allocation efficiency.',
       ],
       [
-        { term: 'Selection Alpha', definition: 'The excess return generated by a FoF manager\'s ability to identify and access top-performing funds before they become widely known or fully subscribed.', example: 'A FoF that identified emerging managers who later became top-decile performers added 2-3% annual selection alpha, more than justifying their fee layer.' },
-        { term: 'Capital Allocation Efficiency', definition: 'The speed and flexibility with which a multi-strategy fund can move capital between strategies based on opportunity and risk assessment. A key advantage over fund of funds.', example: 'Citadel reallocated $5B from equity strategies to commodity trading in weeks during 2022, capturing the commodity boom while protecting against equity losses.' }
+        { term: 'Selection Alpha', definition: 'The extra you make, just from picking better funds.', example: 'Most funds made 8%. The ones you picked made 11%. That 3% is it.' },
+        { term: 'Capital Allocation Efficiency', definition: 'How fast a fund moves money to its best ideas.', example: 'The taco line’s out the door, so you send two cooks over there.' }
       ],
       'Decision matrix: Investor size (small/large) × Investment expertise (low/high) → Recommended approach: Small/Low = FoF, Small/High = FoF or multi-strat, Large/Low = Multi-strategy, Large/High = Direct investment',
       undefined,
-      AI18_TEACH2
+      AI18_TEACH2,
+      { recap: 'Everybody between you and your money takes a cut. Make sure they’ve earned it.' }
     ),
 
     // Step 7, Embedded Micro-Check
     microCheck(
-      'An investor with $500K wants diversified alternative investment exposure. They cannot meet most funds\' $5-25M minimums directly. Should they use a fund of funds despite the double fee layer?',
-      ['Never, the double fee layer always destroys value','Yes, for a $500K investor, the FoF provides access to 20-30+ managers at a $500K minimum that would otherwise require $100M+ to replicate directly. The 2-3% annual fee premium is the cost of access to institutional-quality diversification that is literally unavailable at their scale.','They should invest in individual stocks instead','They should wait until they have $25M to invest directly'],
+      'Why would anybody pay two sets of fees?',
+      ['They really love paying fees','They’re too small to get in alone','It’s the law in most countries','It always makes more money'],
       1,
-      'Correct! This is the FoF value proposition in its purest form. A $500K investor cannot access top-tier hedge funds, PE funds, or VC funds directly, the minimums are 10-50x larger than their total budget. A FoF providing access to 30+ managers at $500K minimum offers genuine diversification that\'s impossible to achieve otherwise. The 2-3% annual fee premium is the "price of admission." As the investor\'s capital grows past $5-25M, they can transition to direct investments and eliminate the FoF layer.',
-      'Not quite. For a $500K investor, the fund of funds serves a genuine, mathematically justified purpose. They literally cannot access individual alternative funds with $5-25M minimums. The FoF provides 20-30+ manager exposure through a single $500K investment. While the double fee layer costs 2-3% annually, the alternative is zero alternative investment exposure, which costs far more in missed returns and lost diversification over a 20-year period.'
+      'Some funds won’t talk to you unless you have millions. A fund of funds lets a group go in together.',
+      'Some funds won’t talk to you unless you have millions. A fund of funds lets a group go in together.'
     ),
 
     // Step 8, Key Terms Reference Cards
@@ -4892,24 +4906,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Order these approaches from LOWEST total fee burden to HIGHEST:',[
-      'Direct investment in single hedge fund (2% + 20%)',
-      'Multi-strategy fund (2.5% + 20-25%)',
-      'Multi-strategy fund with platform fees (3-4% + 20-25%)',
-      'Fund of funds investing in low-fee managers (2.5% + 20-25%)',
-      'Fund of funds investing in standard-fee managers (3% + 25-30%)',
-      'Fund of funds with premium access to top-tier managers (3.5% + 30%+)'
+    ds('Follow your $100 through a fund of funds. What’s first?',[
+      'You hand over $100',
+      'The top fund picks 20 funds',
+      'Those funds buy stocks',
+      'The stocks go up',
+      'The funds take their fees',
+      'You get what’s left'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'re advising a family office with $3 million to allocate to alternatives. They want exposure to hedge funds, private equity, and real assets. Their internal team has limited alternative investment expertise. What structure do you recommend?',[
-      {label:'Direct investment in individual funds, avoid all extra fees',outcome:'At $3M total, the family office cannot access most top-tier funds ($5-25M minimums each). Even if they found lower-minimum funds, $3M across 3 managers = $1M each, providing insufficient diversification. The savings on FoF fees are offset by concentration risk and likely lower-quality manager access.',correct:false},
-      {label:'A fund of funds with $1M-$3M minimum that provides access to 20-30+ managers across hedge funds, PE, and real assets. Accept the double fee layer as the cost of institutional-quality access and diversification at their capital level. As capital grows past $10-25M, transition to direct relationships.',outcome:'Optimal for their situation. At $3M with limited expertise, the FoF provides: (1) Diversified access to 20-30+ managers impossible to reach directly. (2) Professional due diligence they lack internally. (3) Ongoing monitoring and rebalancing. The 1-3% annual fee premium is justified by the access and expertise. A clear plan to transition to direct investment at scale reduces long-term cost.',correct:true},
-      {label:'A single multi-strategy fund to avoid the double fee layer',outcome:'Multi-strategy is a good option but concentrates the entire $3M in one firm. If that firm has problems (operational, compliance, talent losses), the entire alternative allocation is at risk. A FoF providing exposure to 20-30 managers offers better diversification at this scale.',correct:false}
+    sc('You have $2,000. Somebody says, “Get 30 hedge funds in one! It’s only 3% a year.” What do you do?',[
+      {label:'Buy it, because 30 is better than 1',outcome:'You’d pay 3% a year, and there are more fees hiding inside.',correct:false},
+      {label:'Buy a cheap index fund',outcome:'Right. You get hundreds of companies, and keep almost everything they make.',correct:true},
+      {label:'Buy it, but only for a year',outcome:'A year of big fees is still a year of big fees.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('What percentage of gross returns does the fund of funds double fee layer typically consume over a 20-year period?',10,60,35,'%'),
+    sl('Your money makes $1,000. The fund inside keeps 20%. Then the one on top keeps 10% of what’s left. How much do you get?', 300, 1000, 720, '$', '20% off leaves $800. Then 10% off that leaves $720.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -4933,10 +4947,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A $200 million pension fund currently pays 1% + 10% to a fund of funds for hedge fund exposure. The FoF provides access to 25 underlying managers. The pension board asks: "Should we continue paying the FoF fee layer or invest directly?" What is your analysis?',
-      ['Continue with the FoF, changing is too disruptive','At $200M, the pension can likely invest directly with 10-15 managers at $10-20M each, eliminating the FoF fee layer. The savings: approximately $2-3M annually in excess fees. Over 20 years, that\'s $40-60M in preserved wealth. The transition requires building internal expertise or hiring a consultant, but the long-term savings dwarf the transition costs. Recommended: phase out FoF over 2-3 years while building direct manager relationships.','Fire the FoF immediately and invest directly tomorrow','The FoF is always better because of the diversification'],
+    q('You’re paying somebody to check on Bernie Madoff for you. What’s the one thing they should’ve asked?',
+      ['What’s your favorite stock?','Who’s really holding the money?','Can you make it go up faster?','How many people work here?'],
       1,
-      'At $200M, the pension has long surpassed the scale where FoF adds value. The math is clear: 1% + 10% FoF fees on $200M = $2-3M annually in excess costs. Over 20 years: $40-60M in destroyed wealth. The pension can build a diversified portfolio of 10-15 direct managers, hire a dedicated alternatives team (cost: $500K-$1M/year), and still save $1.5-2M annually. The transition should be gradual (2-3 years) to maintain portfolio continuity and build direct relationships.'
+      'A bank should hold it, so nobody can fake it. With Madoff, the only one holding the money was Madoff.'
     ),
 
     // Step 18, Simulation Finale
@@ -4978,7 +4992,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Fund of Funds & Multi-Strategy', [
+    summaryCards('They Paid Twice, and Still Got Robbed', [
       { takeaway: 'Fund of funds solve the access problem at a quantifiable cost', detail: 'For investors below direct fund minimums ($5-25M per fund), FoF provides access to 20-100+ managers through a single $250K-$1M investment. The double fee layer (1% + 10% on top of 2% + 20%) consumes 30-40% of gross returns over 20 years, but the alternative is zero alternative exposure. FoF is justified below the access threshold and should be systematically eliminated as capital grows.' },
       { takeaway: 'Multi-strategy funds offer diversification without double fees', detail: 'Citadel returned 38% in 2022 managing $60B+ across 20+ strategies. The ability to reallocate capital in real-time between strategies, impossible for FoF with quarterly redemption windows, provides a structural advantage. Single-firm concentration risk is the trade-off: diversify across 2-3 multi-strategy firms to mitigate.' },
       { takeaway: 'The optimal structure evolves with investor scale', detail: 'At $1-10M: FoF for broad access. At $10-25M: hybrid FoF + multi-strategy + selective direct. At $25M+: primarily direct with multi-strategy for dynamic allocation. At $100M+: fully direct portfolio. Each transition eliminates fee layers and preserves wealth. The key: plan these transitions in advance so fee optimization is systematic, not reactive.' }
@@ -4986,7 +5000,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Fund of Funds & Multi-Strategy',
+      'They Paid Twice, and Still Got Robbed',
       'Due Diligence for Alternatives',
       'Master the art and science of evaluating alternative investments, the due diligence frameworks used by the world\'s most sophisticated investors to separate genuine alpha from clever marketing.',
       15
@@ -5015,18 +5029,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 19, DUE DILIGENCE FOR ALTERNATIVES
   // ===============================================================
-  L(19,'Due Diligence for Alternatives',50,[
+  L(19,'$125 Million, Sold for $1',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Due Diligence for Alternatives',
-      'Bernie Madoff ran a $65 billion Ponzi scheme for 17 years, and many fund of funds that invested with him never verified his trading records, never confirmed his custodian held actual assets, and never questioned returns that were impossibly consistent. The lesson: in alternatives, due diligence isn\'t optional, it\'s the difference between building wealth and being defrauded.',
-      'By the end of this lesson, you\'ll master the due diligence framework used by institutional investors to evaluate alternative investments: manager assessment, operational verification, fee analysis, risk measurement, and the red flags that signal fraud or incompetence.',
+      '$125 Million, Sold for $1',
+      'Rupert Murdoch put about $125 million into Theranos, a blood test company. The tests didn’t work. Reporters say Murdoch sold it all back for $1.',
+      'Learn what to check before you hand somebody your money.',
       'Checklist showing 5 pillars of due diligence: Manager Assessment, Operational Verification, Fee Analysis, Risk Measurement, Red Flag Detection',
-      { type: 'flow', title: 'The Five Pillars of Alternative Due Diligence', nodes: [{ label: 'Madoff: $65B Ponzi survived 17 years, no one verified the basics', value: 'Due diligence failures cost investors more than market losses ever will' }, { label: 'Institutional DD framework: 200+ checkpoint evaluation', value: 'Manager, operations, fees, risk, and fraud detection, all five pillars required' }], footer: 'Manager, operations, fees, risk, and fraud detection, all five pillars required', sentiment: 'positive' }
+      { type: 'flow', title: 'What Went Wrong at Theranos?', nodes: [{ label: 'The promise', value: 'Lots of tests, one drop of blood', sprite: 'first-aid', explain: 'Famous people put in hundreds of millions.' }, { label: 'The truth', value: 'The machine didn’t work', sprite: 'crack', explain: 'It secretly used other companies’ machines.' }, { label: 'The question', value: 'Did anybody check?', sprite: 'magnifier', explain: 'Not enough of them did.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -5043,29 +5057,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'The Five Pillars of Alternative Investment Due Diligence',
+      'Look Under the Hood',
       [
-        'Pillar 1, manager assessment: check the team\'s verifiable track record, not a pitch deck. Pillar 2, operational verification: an independent custodian holds the assets, unlike Madoff. A 2023 study found operational failures cost investors more than bad picks.',
-      'Pillar 3, fee analysis: add up every cost, and ask for a hurdle rate, a minimum return before performance fees start. Total fees in alternatives commonly run 3-7% a year, so know exactly what you pay.'
+        'Operational due diligence (ODD) means checking the boring stuff, like who holds the money. Manager co-investment asks if they put in their own.',
+        'The Sharpe ratio is what you made for each bump. Over 3 for years is fishy. A high-water mark means no fee until you’re past your old high.',
       ],
       [
-        { term: 'Operational Due Diligence (ODD)', definition: 'The investigation of a fund\'s non-investment infrastructure: custodian, administrator, auditor, compliance, technology, and business continuity. ODD failures have caused more investor losses than poor investment decisions.', example: 'Madoff\'s fund had no independent custodian, he claimed to hold all assets himself. Any proper ODD would have flagged this as a disqualifying red flag.' },
-        { term: 'High-Water Mark', definition: 'A provision ensuring that performance fees are only charged on net new profits above the previous highest NAV. Prevents managers from charging performance fees twice on the same gains.', example: 'A fund drops from $100 to $80, then recovers to $110. With a high-water mark, performance fees apply only to the $10 above the previous high ($100), not the full $30 recovery.' },
-        { term: 'Manager Co-Investment', definition: 'When fund managers invest their own personal capital alongside investor capital. The strongest alignment signal, the manager\'s wealth rises and falls with yours.', example: 'Ray Dalio had most of his personal wealth invested in Bridgewater\'s funds. This co-investment meant his financial interests were perfectly aligned with investor outcomes.' },
-        { term: 'Sharpe Ratio', definition: 'A measure of risk-adjusted return, the excess return per unit of volatility. Higher is better. A Sharpe above 1.0 is good; above 2.0 is exceptional; above 3.0 sustained is suspicious (may indicate fraud or smoothing).', example: 'Madoff reported a Sharpe ratio above 3.0 for years, statistically nearly impossible and one of the key red flags Harry Markopolos identified.' }
+        { term: 'Operational Due Diligence (ODD)', definition: 'You check how a fund runs: who holds the money, and who checks the books.', example: 'Before you buy a used car, you look under the hood.' },
+        { term: 'High-Water Mark', definition: 'If your money drops, there’s no fee on gains until it’s past its old high.', example: 'You drop from $100 to $80, then climb back to $100. You’re just even, so there’s no fee.' },
+        { term: 'Manager Co-Investment', definition: 'The boss has their own money in it, right next to yours.', example: 'Does the chef eat here, too?' },
+        { term: 'Sharpe Ratio', definition: 'How much you made, compared to how bumpy the ride was.', example: 'You both made $100. But one of you slept fine all year.' }
       ],
       'Flowchart: Initial Screen → Manager Assessment (pass/fail) → Operational Verification (pass/fail) → Fee Analysis (acceptable/excessive) → Risk Measurement → Red Flag Check → INVEST or REJECT',
       undefined,
-      { type: 'flow', title: 'Madoff Red Flags, All Detectable by DD', nodes: [{ label: 'No independent custodian', value: 'No independent custodian' }, { label: '3-person audit firm for $65B', value: '3-person audit firm for $65B' }, { label: 'Sharpe ratio >3.0 (impossible)', value: 'Sharpe ratio >3.0 (impossible)' }, { label: 'Trades didn\'t match market data', value: 'Trades didn\'t match market data' }, { label: 'Harry Markopolos identified the fraud in 2000-8 years early', value: 'Used quantitative analysis + operational verification = basic DD' }, { label: 'Lesson: Every major fraud was detectable, DD failures are always human failures', value: 'Lesson: Every major fraud was detectable, DD failures are always human failures' }], footer: 'Lesson: Every major fraud was detectable, DD failures are always human failures', sentiment: 'positive' }
+      { type: 'comparison', title: 'Three Answers That Mean “Run”', rows: [{ label: 'Who holds the money?', value: '“I do.”', explain: 'It should be a big bank.' }, { label: 'Who checks the books?', value: '“My cousin.”', explain: 'It should be a real firm, with nothing to gain.' }, { label: 'Is your own money in it?', value: '“No need!”', explain: 'Then why should yours be?' }], sentiment: 'negative' }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'Harry Markopolos identified Madoff\'s fraud 8 years before it collapsed by analyzing returns data. The key red flag: Madoff reported consistent 10-12% annual returns with virtually zero losing months. Why is this statistically suspicious?',
-      ['10-12% is below market average so it seems realistic','No legitimate investment strategy can produce positive returns every month for years, even the best managers have losing months. Madoff\'s impossibly smooth return stream (Sharpe ratio above 3.0) violated basic statistics. Even a strategy with a genuine 10-12% average would have monthly losses 30-40% of the time due to normal market volatility.','The returns were too low to be interesting','Statistics can\'t detect fraud'],
+      'Bernie Madoff’s fund went up about 1% a month, for years. It hardly ever dropped. Why’s that a warning?',
+      ['1% a month is way too small','Real investments have bad months','Good funds only go up in summer','It should’ve gone up every day'],
       1,
-      'Correct! Markopolos\'s key insight was mathematical: returns that are "too good to be true" statistically MUST be fabricated. A legitimate 10-12% annual return strategy would have monthly volatility producing losing months 30-40% of the time. Madoff reported nearly zero losing months for 17 years, the probability of this occurring naturally is essentially zero. A Sharpe ratio above 3.0 sustained over years is a mathematical impossibility for any legitimate strategy. This is why quantitative due diligence is so powerful, numbers don\'t lie, even when managers do.',
-      'Not quite. The red flag was statistical impossibility: no legitimate strategy produces positive returns every month for years. Normal market volatility means even excellent strategies have losing months 30-40% of the time. Madoff\'s near-perfect consistency produced a Sharpe ratio above 3.0, a mathematical impossibility for any real trading strategy. This is the power of quantitative due diligence: it can detect fraud that qualitative assessment misses.'
+      'When stocks fell, Madoff’s fund still went up. That’s because it was made up.',
+      'When stocks fell, Madoff’s fund still went up. That’s because it was made up.'
     ),
 
     // Step 5, Interactive Graph
@@ -5099,27 +5113,28 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Advanced analysis',
-      'Quantitative Due Diligence, The Numbers That Reveal the Truth',
+      'Too Smooth to Be True',
       [
-        'Sharpe ratio, return per unit of risk, is good above 1.0, exceptional above 2.0; above 3.0 suggests fraud. Max drawdown is the worst fall: 15% returns with -50% drawdown is riskier than -15%. Sortino counts downside risk only.',
-      'Red flags: too many winning months in a row, as with Madoff. Fee drag: a fund charging 2% plus 20% on a 10% gross return costs 4% yearly, leaving 6% net. Why not an index fund earning 10%?'
+        'Real investments bounce around. If a fund never does, it might be return smoothing: hiding its bad months.',
+        'So ask for its maximum drawdown, the biggest drop it’s ever had. Could you have sat through that?',
       ],
       [
-        { term: 'Return Smoothing', definition: 'The practice of understating volatility by reporting artificially stable returns. Can indicate valuation manipulation or outright fraud. Detected through statistical tests like serial correlation analysis.', example: 'Madoff\'s returns showed near-zero serial correlation and minimal variance, statistically consistent with fabricated rather than market-generated returns.' },
-        { term: 'Maximum Drawdown', definition: 'The largest peak-to-trough decline in a fund\'s history. Reveals the worst-case scenario investors have experienced. Critical for assessing whether you can tolerate the downside.', example: 'A hedge fund with 15% annual returns sounds great until you learn its maximum drawdown was -55%. Could you hold through a -55% decline without panic selling?' }
+        { term: 'Return Smoothing', definition: 'Making the ride look less bumpy than it really was.', example: 'Your friend says they get a B on every test. Every single one?' },
+        { term: 'Maximum Drawdown', definition: 'The biggest drop, from its highest point down to the bottom.', example: 'It went from $100 to $60, then came back. That’s a 40% drop.' }
       ],
       'Checklist comparison: Legitimate fund (independent custodian ✓, Big 4 auditor ✓, Sharpe 1.2 ✓, manager co-investment ✓) vs Suspicious fund (self-custody ✗, unknown auditor ✗, Sharpe 3.5 ✗, no co-investment ✗)',
       undefined,
-      AI19_TEACH2
+      AI19_TEACH2,
+      { recap: 'Check the boring stuff first. Who holds the money? Who checks the books? Has it ever had a bad month?' }
     ),
 
     // Step 7, Embedded Micro-Check
     microCheck(
-      'A hedge fund reports 12% annual returns with only 2 losing months out of 60 (over 5 years) and a Sharpe ratio of 2.8. The fund uses an independent custodian and Big 4 auditor. Should you invest?',
-      ['Yes, the returns are great and it passes operational checks','Proceed with caution. While the operational infrastructure is sound (independent custodian, Big 4 auditor), the return pattern is statistically suspicious. Only 2 losing months out of 60 and a Sharpe of 2.8 are at the edge of what\'s achievable. Demand: detailed monthly return attribution, full position transparency, and independent verification of the return stream before investing.','No, any fund with high returns must be a fraud','The Sharpe ratio doesn\'t matter if returns are good'],
+      'A fund had just 2 bad months in 5 years. A big bank holds its money, and a real firm checks its books. What do you do?',
+      ['Put in everything you have','Ask how it skips the bad months','Call the police right away','Forget it, because 2 is too many'],
       1,
-      'Correct! This is a nuanced situation. The operational infrastructure is strong (unlike Madoff), but the return statistics are borderline suspicious. A Sharpe of 2.8 over 5 years is possible but rare, you need to understand HOW. Key next steps: (1) Detailed return attribution, what drives each month\'s return? (2) Position-level transparency, can you independently verify the strategy? (3) Comparison to known strategies, does the return pattern match the claimed approach? (4) Drawdown analysis, what happened during market stress? The goal: determine if the returns reflect genuine skill or potential smoothing.',
-      'Not quite. The answer isn\'t binary. Passing operational checks (custodian, auditor) significantly reduces fraud risk, Madoff would have failed these tests. But the return statistics warrant deeper analysis. A Sharpe of 2.8 and only 2 losing months in 60 is at the outer boundary of what\'s statistically possible. Demand detailed return attribution and position transparency before investing. Due diligence is about asking better questions, not making snap judgments.'
+      'It passed the boring checks. But that’s really smooth, so they should be able to tell you how they do it.',
+      'It passed the boring checks. But that’s really smooth, so they should be able to tell you how they do it.'
     ),
 
     // Step 8, Key Terms Reference Cards
@@ -5155,24 +5170,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Order these due diligence steps from FIRST (initial screen) to LAST (final check):',[
-      'Preliminary review, strategy fit, minimum track record, obvious red flags',
-      'Manager assessment, team experience, investment process, track record analysis',
-      'Operational verification, custodian, administrator, auditor, compliance',
-      'Quantitative analysis, Sharpe ratio, drawdowns, return attribution, statistical tests',
-      'Fee analysis, total cost, alignment, hurdle rates, high-water marks',
-      'Reference checks, investor references, regulatory history, background checks'
+    ds('You’re checking out a fund. What’s first?',[
+      'A friend tells you about it',
+      'You look up its name',
+      'You see which bank holds the money',
+      'You call that bank to make sure',
+      'You get the contract, and read it',
+      'You sign it, and send your money'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('A colleague recommends a hedge fund with the following profile: 18% annual returns, Sharpe ratio of 2.9, the manager\'s brother-in-law is the auditor, no independent custodian (manager holds assets directly), and the manager says co-investment is "not necessary because our returns speak for themselves." What do you do?',[
-      {label:'Invest, 18% returns are excellent and the manager seems confident',outcome:'This fund has every red flag from the Madoff playbook: (1) Sharpe of 2.9, nearly impossible to sustain legitimately. (2) Related-party auditor, zero independence. (3) No independent custodian, the single biggest fraud indicator. (4) No co-investment, the manager doesn\'t trust their own fund. This is either fraud or gross operational deficiency. Either way, your capital is at extreme risk.',correct:false},
-      {label:'Reject immediately, this fund has at least four disqualifying red flags: near-impossible Sharpe ratio (2.9), no independent custodian (Madoff\'s key structural fraud enabler), related-party auditor (zero independence), and no manager co-investment. Any ONE of these would warrant rejection. Together, they paint a picture of either fraud or extreme operational negligence.',outcome:'Exactly right. This is a textbook example of red flags that should trigger immediate rejection. Compare to what a legitimate fund looks like: independent custodian (JPMorgan), Big 4 auditor (Deloitte), reasonable Sharpe (1.0-1.5), and substantial manager co-investment. The fund in question fails every operational test. No return level justifies investing in a fund with this profile.',correct:true},
-      {label:'Ask for more information before deciding',outcome:'While seeking information is generally wise, some red flag combinations are immediately disqualifying. No independent custodian + related-party auditor is the exact Madoff structure. You don\'t need more information, you need to walk away. Spending more time analyzing a fund with these red flags wastes time and risks being persuaded by a compelling narrative that masks fundamental problems.',correct:false}
+    sc('A fund says it made 18% every year. The boss holds the money, and the boss’s brother checks the books. What do you do?',[
+      {label:'Jump in, because 18% is amazing',outcome:'It might be. Or it might be made up, and nobody outside the family can tell you.',correct:false},
+      {label:'Walk away',outcome:'Right. You don’t have to find the lie. If nobody can check, that’s enough.',correct:true},
+      {label:'Put in a little, just to try it',outcome:'If it’s fake, your first “gains” are fake, too. They’re there to get you to put in more.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('What sustained Sharpe ratio level should be considered a red flag for potential fraud or return smoothing?',1,5,3,''),
+    sl('A fund went from $200 down to $150. Then it climbed to $260. What’s the biggest drop it’s had?', 5, 60, 25, '%', 'It lost $50 of its $200. That’s 25%. The climb after that doesn’t count.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -5196,10 +5211,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('You\'re evaluating two hedge funds for a $5M investment. Fund A: 12% returns, Sharpe 1.1, JPMorgan custodian, Deloitte auditor, -18% max drawdown, $30M manager co-investment, 2% + 20% fees. Fund B: 20% returns, Sharpe 2.5, self-custody, unknown auditor, -3% max drawdown, no co-investment, 1% + 10% fees. Which is the better investment?',
-      ['Fund B, higher returns and lower fees','Fund A, despite lower returns and higher fees. Every DD indicator favors Fund A: institutional custodian (vs self-custody), Big 4 auditor (vs unknown), reasonable Sharpe (vs suspiciously high), honest drawdown reporting (vs impossibly smooth), and substantial co-investment (vs none). Fund B\'s profile matches Madoff\'s structure exactly. Higher returns mean nothing if the fund is fraudulent or poorly operated.','Both are equally good options','Neither, both have problems'],
+    q('Fund A makes 12% a year. It fell 18% once, and a bank holds its money. Fund B makes 20%, never falls, and holds its own money. Which one?',
+      ['B, because 20% beats 12%','A, because you can check on it','B, because it never falls','Neither, because all funds are fake'],
       1,
-      'Fund A passes all five DD pillars with strong marks. Fund B fails all five with major red flags: self-custody (Madoff\'s structure), unknown auditor (no independent verification), Sharpe of 2.5 (nearly impossible sustained), -3% max drawdown (impossibly smooth returns), and zero co-investment (manager doesn\'t eat their own cooking). The lower fees are likely designed to attract capital without scrutiny, exactly what Madoff did. Fund A\'s "boring" 12% with proper infrastructure is infinitely more likely to be real and sustainable.'
+      'A great number that you can’t check isn’t a great number.'
     ),
 
     // Step 18, Simulation Finale
@@ -5241,7 +5256,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Due Diligence for Alternatives', [
+    summaryCards('$125 Million, Sold for $1', [
       { takeaway: 'Operational due diligence prevents the catastrophic losses that market risk never causes', detail: 'Madoff ($65B), FTX ($32B), Celsius ($10B), Woodford ($10B), every major alternative investment scandal was detectable through basic operational checks: independent custodian, reputable auditor, third-party administrator. A single phone call to verify custodial arrangements would have prevented billions in losses. Operational DD is non-negotiable.' },
       { takeaway: 'Quantitative analysis detects what qualitative assessment misses', detail: 'Harry Markopolos used basic statistics to prove Madoff\'s returns were fabricated 8 years before the collapse. A Sharpe ratio above 3.0 is statistically near-impossible. Too-smooth returns violate normal market volatility patterns. Return attribution should explain where every percentage point comes from. Numbers reveal truths that charismatic managers can obscure.' },
       { takeaway: 'Red flags are additive, multiple flags always warrant rejection', detail: 'No single check catches everything, but multiple red flags together paint a clear picture. Madoff had: self-custody + tiny auditor + impossible Sharpe + no drawdowns + no co-investment. Any legitimate fund will have at most one minor flag. Three or more flags should trigger automatic rejection regardless of return potential. The cost of missing a fraud far exceeds the cost of missing a genuine opportunity.' }
@@ -5249,7 +5264,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Due Diligence for Alternatives',
+      '$125 Million, Sold for $1',
       'Liquidity & Lock-Up Considerations',
       'Explore the critical dimension of liquidity in alternative investing, lock-up periods, redemption gates, the illiquidity premium, and how to structure a portfolio that balances return potential with the ability to access your capital.',
       15
@@ -5278,16 +5293,16 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 20, LIQUIDITY & LOCK-UP CONSIDERATIONS
   // ===============================================================
-  L(20,'Liquidity & Lock-Up Considerations',50,[
+  L(20,'The Door That Only Opens a Crack',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
     hookOpener(
-      'Liquidity & Lock-Up Considerations',
-      'In 2022, Blackstone\'s BREIT real estate fund hit its 5% monthly redemption gate, investors who wanted their money back were told to wait. The UK\'s Woodford Equity Income Fund suspended $10 billion in redemptions entirely, trapping investors for years. Liquidity, the ability to access your own money, is the most underrated risk in alternative investing.',
-      'By the end of this lesson, you\'ll understand lock-up periods, redemption gates, the illiquidity premium, how to structure portfolios that balance returns with access to capital, and the warning signs that a fund\'s liquidity terms may trap you.',
+      'The Door That Only Opens a Crack',
+      'In 2022, too many people tried to leave a $69 billion real estate fund at once. The door only lets out 5% every three months.',
+      'Learn why some money gets locked up, and how to keep yours from getting stuck.',
       'Timeline: Major liquidity crises, 2008 hedge fund gates, 2019 Woodford suspension, 2022 BREIT gates, 2022 UK pension LDI crisis',
-      { type: 'comparison', title: 'Liquidity Crises in Alternative Investments', rows: [{ label: '2008', value: '2019' }, { label: '2022', value: '2008' }, { label: '$100B+ trapped', value: '$10B frozen' }, { label: '5% monthly cap', value: '$100B+ trapped' }, { label: '$1T+ margin calls', value: '$100B+ trapped' }], footer: 'Lesson: Liquidity risk materializes exactly when you need it most, during crises', sentiment: 'positive' }
+      { type: 'flow', title: 'Everybody Wants Out (Example)', nodes: [{ label: '100 people ask to leave', value: 'All at once', sprite: 'crowd', explain: 'They got nervous at the same time.' }, { label: 'The door lets out 25', value: 'That’s the limit', sprite: 'lock', explain: 'It was in the contract all along.' }, { label: 'The other 75 wait', value: 'And ask again in 3 months', sprite: 'hourglass', explain: 'Hope they didn’t need it for rent.' }] }
     ),
     stakesCard(
       { label: 'Ignoring liquidity terms when investing in alternatives', detail: 'During the 2008 crisis, hundreds of hedge funds imposed redemption gates, investors who needed cash couldn\'t access their own money for 1-3 years. PE fund capital calls arrived precisely when investors\' other assets had crashed. BREIT\'s 5% monthly limit meant investors could wait 20+ months to fully exit. Liquidity risk is invisible in good times and devastating in bad times.' },
@@ -5300,27 +5315,27 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
     teachingSlide(
       'The foundations',
-      'Understanding Liquidity in Alternative Investments',
+      'Easy In, Hard Out',
       [
-        'Alternatives sit on a liquidity spectrum. Public REITs and commodity ETFs sell instantly. Hedge funds need 30-90 days notice, plus lock-ups, periods when you cannot withdraw, of 1-3 years. Private equity runs 7-10 years, venture capital 8-12.',
-      'The extra return for illiquidity is 1-2% semi-liquid, 3-5% fully illiquid. Gates cap withdrawals: BREIT allows 5% monthly. After 2008, match money to time: 0-12 months cash, 1-5 years semi-liquid, 5+ years illiquid with 7-12 year lock-ups.'
+        'A lock-up period is when you can’t take money out at all. A redemption gate only lets a little out at a time.',
+        'It works the other way, too. A capital call means it’s time to pay what you promised. For all that hassle, you hope to earn extra: the illiquidity premium.',
       ],
       [
-        { term: 'Illiquidity Premium', definition: 'The additional return investors earn for accepting reduced ability to sell an investment. Ranges from 1-2% for semi-liquid to 3-5% for fully illiquid alternatives, above comparable liquid investments.', example: 'Private equity returns 3-5% above public equities partly because investors commit capital for 7-10 years, the illiquidity premium compensates for this lockup.' },
-        { term: 'Redemption Gate', definition: 'A fund provision limiting total redemptions to a percentage of AUM per period. Prevents a "run on the fund" during market stress, but traps investors who want to exit.', example: 'BREIT\'s 5% monthly gate meant if 20% of investors wanted out simultaneously, the remaining 75% would wait 4+ months for their redemptions to be processed.' },
-        { term: 'Lock-Up Period', definition: 'A mandatory minimum holding period during which investors cannot redeem their investment. Ranges from 1-3 years for hedge funds to 7-12 years for PE and VC.', example: 'A PE fund with a 10-year lock-up means your $5M investment is completely inaccessible until the fund\'s term expires, no early exit available.' },
-        { term: 'Capital Call', definition: 'In PE and VC, the fund\'s request for investors to deliver committed capital. Calls arrive on the fund\'s schedule, not yours, often during market downturns when your other assets have declined.', example: 'An investor commits $10M to a PE fund. Over 3-4 years, the fund makes capital calls in $1-3M increments. During the 2008 crisis, calls arrived just as investors\' stock portfolios crashed 40%.' }
+        { term: 'Illiquidity Premium', definition: 'Extra you might earn, because you can’t sell whenever you want.', example: 'You’d want more back if your friend borrowed $100 for a year, not a day.' },
+        { term: 'Redemption Gate', definition: 'A limit on how much money can leave at once.', example: 'The concert’s over, but only one door’s open.' },
+        { term: 'Lock-Up Period', definition: 'How long you have to wait before you can take any money out.', example: 'You can’t break open the piggy bank until you’re 18.' },
+        { term: 'Capital Call', definition: 'The fund asks for the money you promised. You get about 10 days.', example: 'You said you’d chip in for pizza. The pizza’s here.' }
       ],
       'Liquidity spectrum: Instant (public REITs, ETFs) → Daily (liquid alt funds) → Monthly (interval funds) → Quarterly (hedge funds) → Annual (some HFs) → 7-10 year (PE/VC) → 10+ year (direct RE)',
       undefined,
-      { type: 'flow', title: 'Liquidity Spectrum, Alternatives', nodes: [{ label: 'Illiquidity Premium: 1-2% (semi-liquid) → 3-5% (fully illiquid)', value: 'Extra return compensates for reduced access to capital' }, { label: 'Liquidity risk materializes during crises, exactly when you need cash', value: '2008 gates, 2019 Woodford, 2022 BREIT, always during market stress' }], footer: '2008 gates, 2019 Woodford, 2022 BREIT, always during market stress', sentiment: 'positive' }
+      { type: 'comparison', title: 'How Fast Can You Get Your Money?', rows: [{ label: 'A savings account', value: 'Today', explain: 'That’s where emergency money goes.' }, { label: 'A stock', value: 'The next day', explain: 'You sell it, and the cash shows up.' }, { label: 'A hedge fund', value: 'Months', explain: 'You have to ask way ahead.' }, { label: 'A private company fund', value: 'About 10 years', explain: 'Yes, really.' }], sentiment: 'positive' }
     ),
     microCheck(
-      'In 2022, Blackstone\'s BREIT real estate fund hit its 5% monthly redemption gate. Why is a fund that offers "monthly redemption" with a 5% gate NOT truly liquid?',
-      ['It is truly liquid, monthly redemption means monthly access','The 5% gate means only 5% of fund AUM can be redeemed per month. If 20% of investors want out simultaneously, 75% of them wait months. The fund holds illiquid real estate (buildings can\'t be sold instantly), but marketed monthly access, creating a liquidity mismatch. True liquidity means you can access ALL your capital when you want it, not 5% per month.','Gates only apply during extreme situations','The fund manager chooses who gets redeemed first'],
+      'A fund says, “Take your money out any month!” But only 5% of its money can leave each month. Now 20% of it wants out. What happens?',
+      ['Everybody gets paid right away','Most of them have to wait','They all get paid double','The fund kicks them out'],
       1,
-      'Correct! BREIT\'s "monthly redemption" is conditional, it works only when fewer than 5% of investors want out simultaneously. During market stress, when everyone wants to exit, the gate turns "monthly" into "maybe quarterly or longer." This is the fundamental liquidity mismatch: the fund holds buildings (months to sell) but promises monthly access. The gate exists precisely because the underlying assets aren\'t liquid enough to meet simultaneous redemptions. Read the fine print: any fund with a gate is NOT truly liquid.',
-      'Not quite. A 5% monthly gate fundamentally changes the liquidity profile. In normal times, monthly redemption works fine (few investors exit simultaneously). During stress, when many investors want out, the 5% cap means only 1 in 4 or 1 in 5 gets out each month. Your "monthly" redemption becomes a 4-5 month wait. The disconnect between marketed liquidity ("monthly") and actual liquidity ("monthly with conditions") is the core risk investors must understand.'
+      '5 is a quarter of 20. So each person gets about a quarter of what they asked for.',
+      '5 is a quarter of 20. So each person gets about a quarter of what they asked for.'
     ),
     interactiveGraph(
       'Liquidity management',
@@ -5350,25 +5365,26 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Strategic application',
-      'Managing Liquidity Risk Across Market Cycles',
+      'Stuck at the Worst Time',
       [
-        'Liquidity risk gets worse exactly when you need cash. In 2008, hedge fund gates trapped $100B+, stocks crashed 40%, and property would not sell. Plan for crisis conditions, not normal ones.',
-      'A $10M private equity commitment gets called over 3-4 years, so keep liquid reserves worth 25-30% of uncalled commitments. Secondary sales hit $100 billion in 2023: discounts run 5-15% normally, 20-40% in stress. Losing 5-40% still beats no exit.'
+        'When stocks crash, the money you can’t touch becomes a bigger piece of the pie. That’s the denominator effect.',
+        'Need out anyway? You can sell your spot on the PE secondary market. But you’ll probably get less than it’s worth.',
       ],
       [
-        { term: 'Denominator Effect', definition: 'When liquid portfolio losses increase the percentage allocation to illiquid alternatives, making the investor overweight illiquid assets precisely during a crisis. A dangerous structural phenomenon.', example: 'A pension with 20% in PE and 80% in stocks. If stocks fall 40%, PE is now 31% of the portfolio, overweight and still demanding capital calls.' },
-        { term: 'PE Secondary Market', definition: 'A market where investors sell existing PE/VC fund positions to specialized buyers at a discount to NAV. Provides liquidity for otherwise locked-up capital.', example: 'Harvard endowment sold $1.5B in PE secondaries in 2020 to generate liquidity, accepting a ~15% discount to NAV.' }
+        { term: 'Denominator Effect', definition: 'Your stocks shrink, so everything else takes up more of the pie.', example: 'Somebody ate most of the cheese slices. Now the box is mostly mushroom.' },
+        { term: 'PE Secondary Market', definition: 'Where you sell your spot in a locked-up fund to somebody else.', example: 'You can’t make the concert, so you sell your ticket for a little less.' }
       ],
       'Stress test scenario: Normal times (liquid 60% / semi-liquid 25% / illiquid 15%) → Crisis times (liquid drops to 36%, semi-liquid gated, illiquid demands capital calls) → Portfolio illiquid percentage jumps to 40%+',
       undefined,
-      AI20_TEACH2
+      AI20_TEACH2,
+      { recap: 'Never lock up money you might need. The door gets tight right when everybody wants out.' }
     ),
     microCheck(
-      'During the 2008 crisis, a pension fund had 20% in PE (illiquid, 10-year lockup) and 80% in public stocks. Stocks fell 40%. What happened to the PE allocation percentage, and why is this dangerous?',
-      ['PE stayed at 20%, percentages don\'t change','The "denominator effect": stocks fell from 80% to ~48% of original portfolio, while PE (marked at cost or slow to mark down) remained near 20%. PE is now 29% of the portfolio, far above the target. Worse: PE funds continue making capital calls, requiring the pension to sell crashed stocks to fund commitments, locking in losses.','PE dropped proportionally to 12%','The pension should have sold PE during the crash'],
+      'You have $80 in stocks, and $20 locked in a fund. Stocks drop 40%. How much of your money is locked up now?',
+      ['Still 20%','About 29%','About 60%','None of it'],
       1,
-      'Correct! The denominator effect is one of the most dangerous liquidity risks in alternatives. Starting portfolio: $100M (80% stocks = $80M, 20% PE = $20M). After 40% stock crash: stocks = $48M, PE still ~$20M. PE is now $20M/$68M = 29%, well above the 20% target. And it gets worse: PE capital calls of $2-3M still arrive, requiring the pension to sell stocks at depressed prices to fund commitments. The pension is forced to sell low and buy illiquid, the worst possible combination. Tiered liquidity planning prevents this by maintaining reserves specifically for crisis-period capital calls.',
-      'Not quite. The denominator effect occurs when liquid assets crash while illiquid alternatives hold their (reported) value. The PE percentage jumps from 20% to 29% as the total portfolio shrinks. This mechanical effect makes the pension overweight illiquid assets precisely during a crisis, and PE capital calls continue arriving, forcing the sale of crashed stocks to fund commitments. Understanding this dynamic is essential for anyone with PE allocations.'
+      'Your stocks are worth $48 now. So you have $68, and $20 of that’s stuck.',
+      'Your stocks are worth $48 now. So you have $68, and $20 of that’s stuck.'
     ),
     keyTermsCards([
       { term: 'Illiquidity Premium', definition: 'Extra return of 2-5% for locking up capital in illiquid alternatives. The compensation for accepting reduced access to your money.', example: 'PE earns ~3-5% above public equities partly because investors commit capital for 7-10 years.', sentence: 'The endowment\'s 25% allocation to illiquid alternatives earned an estimated 3.5% illiquidity premium, adding $17.5M annually to the $500M portfolio.' },
@@ -5394,20 +5410,20 @@ const lessons: PathwayLesson[] = [
       ['How do interval funds bridge the liquidity gap?','Interval funds offer quarterly redemption (typically 5-25% of AUM) while investing in semi-liquid alternatives: credit, real estate debt, and CLOs. They provide the illiquidity premium (1-3% above liquid alternatives) with more access than PE. The trade-off: gates can activate during stress, and the quarterly windows mean you can\'t exit instantly.'],
       ['What was the 2008 liquidity lesson for alternative investors?','Every illiquidity risk materialized simultaneously: hedge fund gates, PE capital calls, frozen real estate, seized credit markets. Investors learned three rules: (1) Never invest illiquid capital you might need. (2) Maintain reserves for capital calls during worst-case scenarios. (3) Tiered liquidity, have enough Tier 1 liquid assets to survive without touching Tier 2 or Tier 3.']
     ]),
-    ds('Order these investments from MOST liquid to LEAST liquid:',[
-      'Publicly traded REIT ETF (sell instantly on exchange)',
-      'Liquid alternative mutual fund (daily redemption)',
-      'Interval fund with quarterly 5% redemption window',
-      'Hedge fund with 1-year lock-up and quarterly redemption after',
-      'Real estate fund with 5% monthly gate (like BREIT)',
-      'Private equity fund with 10-year lock-up'
+    ds('Which turns into cash the fastest? Put that one first.',[
+      'A $20 bill',
+      'A savings account',
+      'A stock',
+      'A house',
+      'A fund that’s locked for 5 years',
+      'A fund that’s locked for 10 years'
     ]),
-    sc('You manage a $10M portfolio. You want 30% in alternatives. Your cash flow needs: $200K annually for living expenses, $500K for a planned renovation in 3 years, and no other liquidity needs. How do you structure the $3M alternative allocation?',[
-      {label:'Put all $3M in a PE fund with a 10-year lockup for maximum illiquidity premium',outcome:'Dangerous. You need $200K annually and $500K in 3 years. If your liquid portfolio suffers a 40% drawdown, you may need to draw from alternatives, but PE is locked for 10 years. Capital calls from PE would further strain your liquid assets. Always match illiquidity to genuine long-term capital.',correct:false},
-      {label:'Tiered approach: $1.2M in liquid alternatives (daily-dealing hedge fund, liquid alt ETF), $1M in semi-liquid (interval fund, quarterly-redemption credit fund), $800K in illiquid PE/VC (only capital genuinely not needed for 10+ years). Maintain $700K+ in liquid reserves outside alternatives for the renovation.',outcome:'Excellent liquidity matching. The $1.2M liquid tier provides an additional buffer accessible in days. The $1M semi-liquid tier captures moderate illiquidity premium while accessible quarterly. The $800K PE tier earns the full premium with capital you genuinely don\'t need for a decade. The $700K liquid reserve covers the renovation. Even in a 2008-style crisis, your liquidity needs are covered.',correct:true},
-      {label:'Put all $3M in hedge funds with quarterly redemption, it\'s a good compromise',outcome:'Better than PE, but concentrating all $3M in quarterly-redemption funds means waiting up to 90 days for access during stress (and gates could extend this). The tiered approach with some liquid alternatives provides faster access for unexpected needs while still capturing illiquidity premiums on longer-horizon capital.',correct:false}
+    sc('You have $5,000. You’ll need $3,000 of it for a car next year. A fund pays 10%, but it’s locked for 5 years. What do you do?',[
+      {label:'Lock up all $5,000',outcome:'Next year, you’ll need a car, and your money will be stuck.',correct:false},
+      {label:'Keep the car money out of it',outcome:'Right. Only lock up money you’re sure you won’t need.',correct:true},
+      {label:'Lock it all up, and sell your spot later',outcome:'You might have to sell it cheap. That could eat up the whole 10%.',correct:false}
     ]),
-    sl('What percentage discount to NAV do PE secondary market transactions typically trade at during normal market conditions?',0,40,12,'%'),
+    sl('You promised a fund $10,000. It’s asked for 30% so far. How much do you still have to keep ready?', 1000, 10000, 7000, '$', 'It took $3,000. The other $7,000 could be due any time.'),
     tf([
       {s:'BREIT hit its 5% monthly redemption gate in 2022, limiting investor withdrawals',a:true},
       {s:'The illiquidity premium typically adds 2-5% annual return for locked-up capital',a:true},
@@ -5425,10 +5441,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
     // PHASE 4, APPLY (Steps 17-18)
     // ═══════════════════════════════════════════
-    q('A friend says: "I\'m putting 80% of my savings into private equity because it has the best returns. I can always sell on the secondary market if I need money." What is wrong with this reasoning?',
-      ['Nothing, PE secondary markets provide full liquidity','Three critical problems: (1) 80% illiquid concentration is extreme, any liquidity need forces secondary sales at 10-40% discounts. (2) PE secondary markets are not guaranteed, during crises, buyers demand 30-40% discounts or disappear entirely. (3) Capital calls require additional liquid reserves, if 80% is in PE, the remaining 20% may be insufficient to fund calls during market stress. Maximum PE allocation should be sized to capital genuinely not needed for 10+ years.','The only problem is that PE returns might disappoint','PE secondary markets always offer fair prices'],
+    q('A friend puts 80% of their savings in a locked-up fund. “I can always sell my spot!” they say. What’s wrong with that?',
+      ['Nothing, because selling’s always easy','In a crash, hardly anybody’s buying','80% isn’t enough to matter','You’re never allowed to sell a spot'],
       1,
-      'The friend is making three classic liquidity mistakes. First, 80% illiquid concentration means any unexpected cash need forces fire sales. Second, PE secondary markets are NOT guaranteed liquidity, during the 2008-2009 crisis, secondary discounts hit 40%+ and many positions had no buyers at all. Third, PE capital calls will demand MORE cash (typically 25-30% of committed capital over 3-4 years), requiring liquid reserves the friend doesn\'t have. Optimal PE allocation: only the portion of capital genuinely not needed for 10+ years, with 25-30% liquid reserves for capital calls.'
+      'That’s when they’ll need the cash most. And everybody else will be selling, too.'
     ),
     simulationFinale(
       'Portfolio Liquidity Stress Test',
@@ -5466,13 +5482,13 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
     // PHASE 5, CONSOLIDATE (Steps 19-20)
     // ═══════════════════════════════════════════
-    summaryCards('Liquidity & Lock-Up Considerations', [
+    summaryCards('The Door That Only Opens a Crack', [
       { takeaway: 'Liquidity risk materializes exactly when you need cash most, during crises', detail: 'In 2008: hedge fund gates trapped $100B+. In 2022: BREIT\'s 5% gate limited withdrawals. The pattern is consistent, liquidity restrictions activate during market stress when investors most want to exit. Your liquidity plan must be stress-tested for crisis conditions, not normal markets.' },
       { takeaway: 'The illiquidity premium rewards patient capital with 2-5% extra return', detail: 'PE earns 3-5% above public equities, partly as illiquidity premium. But you only earn it by holding to term, forced early exits (secondary market at 10-40% discount) can erase the premium entirely. Only invest illiquid capital that genuinely has no liquidity requirement for the full fund term.' },
       { takeaway: 'Tiered liquidity management is the solution to the illiquidity dilemma', detail: 'Tier 1 (liquid, 50-60%): cash, public markets, instant access. Tier 2 (semi-liquid, 20-30%): quarterly hedge funds, interval funds, 30-90 day access. Tier 3 (illiquid, 10-25%): PE, VC, 7-12 year lockup. Plus: 25-30% of uncalled commitments in liquid reserves. This structure captures the illiquidity premium while ensuring you never need to sell at distressed prices.' }
     ]),
     whatsNext(
-      'Liquidity & Lock-Up Considerations',
+      'The Door That Only Opens a Crack',
       'Tax Implications of Alternative Investments',
       'Understand how taxes impact alternative investment returns, from carried interest to K-1 complexity, UBTI risks, and tax-efficient structuring that can add 1-3% to after-tax returns.',
       15
@@ -5498,13 +5514,13 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 21, TAX IMPLICATIONS OF ALTERNATIVE INVESTMENTS
   // ===============================================================
-  L(21,'Tax Implications of Alternative Investments',55,[
+  L(21,'Why the Secretary Paid a Higher Rate',55,[
     hookOpener(
-      'Tax Implications of Alternative Investments',
-      'Warren Buffett famously noted he pays a lower tax rate than his secretary. How? Much of his income comes from long-term capital gains (20% rate) and carried interest in investment partnerships. In alternative investments, tax structuring can add 1-3% to after-tax returns annually, or destroy them if misunderstood. The difference between a taxable and tax-advantaged alternative investment is often larger than the manager\'s alpha.',
-      'By the end of this lesson, you\'ll understand how different alternative investment structures are taxed, the complexity of K-1 tax reporting, UBTI risk for tax-exempt investors, carried interest taxation, and strategies to maximize after-tax returns from your alternative portfolio.',
+      'Why the Secretary Paid a Higher Rate',
+      'Warren Buffett was one of the richest people in the world. But he once worked out that he paid a lower tax rate than his own secretary.',
+      'Learn how different kinds of money get taxed, and how waiting can save you a lot.',
       'Comparison: same 15% gross return taxed at different rates depending on structure, from 12% after-tax (optimal) to 8% after-tax (worst case)',
-      { type: 'flow', title: 'After-Tax Returns: Same 15% Gross, Different Structures', nodes: [{ label: 'Tax drag of 3-7% on gross returns = largest hidden cost in alternatives', value: 'Proper tax structuring adds 1-3% to after-tax returns annually' }, { label: 'K-1 complexity, UBTI risk, carried interest, state tax variation', value: 'Alternative tax planning requires specialized expertise, generic advice fails' }], footer: 'Alternative tax planning requires specialized expertise, generic advice fails', sentiment: 'positive' }
+      { type: 'comparison', title: 'Taxes in Buffett’s Office, 2010', rows: [{ label: 'Warren Buffett', value: '17%', explain: 'Most of his money came from investments.' }, { label: 'Everybody else, on average', value: '36%', explain: 'Most of theirs came from paychecks.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Ignoring tax implications of alternative investments', detail: 'Tax drag can consume 3-7% of gross alternative returns annually, more than management fees in many cases. K-1 reporting delays can force filing extensions. UBTI in tax-exempt accounts triggers unexpected tax bills. State tax nexus from PE investments in multiple states creates filing obligations. Phantom income (taxed on gains not yet received) strains cash flow. Tax-unaware alternative investing is like earning a salary without knowing your tax bracket.' },
@@ -5517,27 +5533,27 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
     teachingSlide(
       'The foundations',
-      'How Alternative Investments Are Taxed',
+      'Same Money, Different Tax',
       [
-        'Most alternative funds are limited partnerships: the fund pays no tax. Income flows to you on a Schedule K-1, a partner\'s tax form. Short-term gains are taxed up to 37%, long-term gains at 20% plus a 3.8% investment income tax.',
-      'Carried interest, the 20% performance fee managers earn, is taxed at 23.8%, not 37%. A manager with $50M pays about $12M instead of $18.5M. Keep gains 12+ months, and hold high-turnover funds inside an IRA or 401k.'
+        'Hold something for over a year, and you pay less tax. A fund’s boss often gets that rate on their cut, called carried interest.',
+        'Your share shows up on a k-1 (schedule k-1). You can owe tax before you’re paid: Phantom income. Even an IRA can owe: UBTI (unrelated business taxable income).',
       ],
       [
-        { term: 'K-1 (Schedule K-1)', definition: 'Tax form issued by partnerships reporting each investor\'s share of income, deductions, credits, and gains. The primary tax document for alternative fund investors, often arriving late and adding filing complexity.', example: 'A hedge fund LP receives a K-1 showing $50K in short-term gains, $30K in long-term gains, $5K in dividends, and $10K in expenses, each taxed at different rates.' },
-        { term: 'UBTI (Unrelated Business Taxable Income)', definition: 'Income generated within a tax-exempt account (IRA, pension) that triggers a tax obligation, typically from leveraged investments or operating business income in alternatives. Creates unexpected tax bills for tax-exempt investors.', example: 'A PE fund in an IRA uses leverage (debt) to buy companies. The leveraged income generates UBTI, the IRA owes taxes on this income despite its tax-exempt status, starting at $1,000.' },
-        { term: 'Carried Interest', definition: 'The ~20% performance allocation that fund managers receive, controversially taxed at long-term capital gains rates (~23.8%) instead of ordinary income rates (~37%). Benefits managers, not typically investors directly.', example: 'A PE manager earns $50M in carried interest on a successful fund. Taxed at 23.8% = $11.9M in taxes. At ordinary rates (37%), it would be $18.5M, a $6.6M annual tax benefit for the manager.' },
-        { term: 'Phantom Income', definition: 'Taxable income allocated to an investor on a K-1 that doesn\'t correspond to actual cash received. Creates a tax bill without cash to pay it.', example: 'A PE fund reinvests profits rather than distributing them. The investor owes taxes on $200K of allocated gains but received $0 in cash, requiring other funds to pay the tax bill.' }
+        { term: 'K-1 (Schedule K-1)', definition: 'A tax form that shows your share of what the fund made.', example: 'Three friends own a food truck. Each one gets a form with a third of the profit.' },
+        { term: 'UBTI (Unrelated Business Taxable Income)', definition: 'Business money inside a tax-free account. It can get taxed anyway.', example: 'Your IRA’s fund borrows money to buy a building. Part of that profit can get taxed.' },
+        { term: 'Carried Interest', definition: 'The cut of the gains that a fund’s boss gets.', example: 'The fund makes $100 million, and the boss gets $20 million of it.' },
+        { term: 'Phantom Income', definition: 'You owe tax on it, but nobody’s paid you yet.', example: 'The food truck made $300, and spent it on a grill. You still owe tax on your $100.' }
       ],
       'Decision matrix: Taxable account → long-term PE, real estate (depreciation shields income), opportunity zone funds. Tax-advantaged account → high-turnover hedge funds, short-term trading strategies. Avoid in IRA: leveraged strategies generating UBTI.',
       undefined,
-      { type: 'flow', title: 'Tax Rates by Income Type, Alternative Investments', nodes: [{ label: 'Tax Planning Impact: 1-3% annual after-tax return improvement', value: 'Over 20 years on $1M: $200K-$660K in additional wealth from tax efficiency alone' }, { label: 'Asset Location: tax-inefficient alts in IRA, tax-efficient in taxable', value: 'Avoid UBTI-generating strategies in tax-exempt accounts' }], footer: 'Avoid UBTI-generating strategies in tax-exempt accounts', sentiment: 'positive' }
+      { type: 'comparison', title: 'You Made $1,000. When Did You Sell? (Example)', rows: [{ label: 'After 11 months', value: '$240 in tax', explain: 'It gets taxed like a paycheck.' }, { label: 'After 13 months', value: '$150 in tax', explain: 'You waited, so the rate’s lower.' }], sentiment: 'positive' }
     ),
     microCheck(
-      'A PE fund in your IRA uses leverage to buy companies. The leveraged income generates UBTI. Why is this problematic for a tax-exempt account?',
-      ['UBTI is always a good thing, it means the investment is making money','UBTI (Unrelated Business Taxable Income) triggers a tax obligation WITHIN the tax-exempt IRA. The IRA must file a separate tax return (Form 990-T) and pay taxes on UBTI exceeding $1,000, negating the tax-exempt benefit for that portion. Leveraged PE in an IRA can generate significant unexpected tax bills.','IRAs can\'t invest in PE funds','UBTI only applies to charitable organizations'],
+      'An IRA is supposed to be tax-free. Yours owns a fund that borrows money to buy companies. What might happen?',
+      ['The whole IRA gets canceled','The IRA could owe some tax','Your tax rate drops to zero','You get a bigger refund'],
       1,
-      'Correct! The whole point of an IRA is tax-exempt or tax-deferred growth. UBTI undermines this, it creates a tax bill inside an account designed to avoid taxes. PE funds commonly use leverage (debt financing), which generates UBTI on the leveraged portion of income. If a PE fund in your IRA generates $50K in UBTI, you owe taxes on it (at trust tax rates, which hit the highest bracket at just $14,450 of income). Solutions: use offshore feeder structures designed for tax-exempt investors, or hold leveraged PE in taxable accounts where you\'re already paying taxes.',
-      'Not quite. UBTI is a specific tax issue for tax-exempt accounts (IRAs, pensions, endowments). When a fund inside a tax-exempt account earns income through leverage or operating businesses, that income becomes "unrelated business taxable income", subject to taxes despite being in a tax-exempt wrapper. The IRA must file Form 990-T and pay taxes, partially negating the tax-exempt advantage. This is why asset location matters: leveraged strategies belong in taxable accounts, not IRAs.'
+      'That’s UBTI. Borrowed money can bring a tax bill, even inside an IRA.',
+      'That’s UBTI. Borrowed money can bring a tax bill, even inside an IRA.'
     ),
     interactiveGraph(
       'Tax efficiency',
@@ -5567,25 +5583,26 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Practical strategies',
-      'Tax Optimization Techniques for Alternative Investors',
+      'Pay Less, Legally',
       [
-        'Holding 12+ months turns 37% short-term gains into 23.8% long-term gains, saving 13.2 percentage points, so every held gain saves 13.2%. Private equity\'s 3-5 year holds do this automatically. Harvesting losses from weak funds adds 0.5-1% yearly.',
-      'Opportunity Zone funds back designated areas. Putting gains there delays tax, cuts the original gain 10% after 5+ years, and erases tax on new gains after 10+ years: on a 15% return over 10 years, roughly 4-5% saved yearly.'
+        'You can use a loss to cancel out a gain. Or own a building: Depreciation lets you subtract wear and tear.',
+        'An opportunity zone fund invests in places that need money. Stay for 10 years, and there’s no tax on what it grew.',
       ],
       [
-        { term: 'Opportunity Zone Fund', definition: 'A fund investing in economically distressed areas that offers tax deferral on invested capital gains, reduction of the original gain, and elimination of tax on new gains if held 10+ years.', example: 'Investing $1M of capital gains into an OZ fund: the original gain is deferred, and if the OZ investment triples to $3M over 10 years, the $2M new gain is completely tax-free.' },
-        { term: 'Depreciation', definition: 'A non-cash tax deduction for real estate and business assets that reduces taxable income without reducing actual cash flow. One of the most powerful tax benefits in alternative investing.', example: 'A $10M building is depreciated over 27.5 years, generating $364K annually in tax deductions, reducing taxable income while the building may actually appreciate in value.' }
+        { term: 'Opportunity Zone Fund', definition: 'A fund for neighborhoods that need help. Stay long enough, and you get a tax break.', example: 'Your $1,000 grows to $2,500 in 10 years. There’s no tax on that extra $1,500.' },
+        { term: 'Depreciation', definition: 'A building gets older, so you subtract a little from its profit each year.', example: 'Your rental made $10,000. Subtract $7,000 of wear and tear, and you’re only taxed on $3,000.' }
       ],
       'Asset location guide: Taxable accounts → long-term PE, real estate (depreciation), Opportunity Zone funds. Tax-advantaged accounts → high-turnover hedge funds, short-term strategies. Avoid in IRA → leveraged PE/VC generating UBTI.',
       undefined,
-      AI21_TEACH2
+      AI21_TEACH2,
+      { recap: 'What counts is what you keep after taxes. Waiting a whole year is the easiest way to keep more.' }
     ),
     microCheck(
-      'You have two hedge fund investments: Fund A generated $100K in short-term gains, Fund B generated $80K in losses. How does tax-loss harvesting help?',
-      ['It doesn\'t help, losses are just losses','Fund B\'s $80K loss offsets $80K of Fund A\'s short-term gains, reducing your taxable gain to $20K. At the 37% short-term rate, you save approximately $29,600 in taxes (37% x $80K). You still have the $100K gain and $80K loss economically, but the tax bill drops from $37K to $7.4K.','You should sell Fund A to avoid the gains','Losses can\'t be used against gains from different funds'],
+      'You made $100,000 on one fund, and lost $80,000 on another. How much of that gets taxed?',
+      ['All $100,000','Just $20,000','All $180,000','None of it'],
       1,
-      'Correct! Tax-loss harvesting is one of the most powerful tools in alternative tax planning. The $80K loss from Fund B offsets $80K of Fund A\'s $100K short-term gain. Tax on the remaining $20K at 37% = $7,400. Without harvesting, tax on the full $100K = $37,000. Savings: $29,600. You still have the net $20K economic gain, but the tax bill dropped 80%. In a diversified alternative portfolio, losses from some funds routinely offset gains from others, making harvesting a reliable annual tax reduction strategy.',
-      'Not quite. Tax-loss harvesting allows investment losses to offset investment gains in the same tax year. Fund B\'s $80K loss directly reduces Fund A\'s $100K taxable gain to just $20K. The tax savings: 37% x $80K = ~$29,600. Harvesting works across different funds and even different asset classes within the same year. This is why diversified alternative portfolios have an inherent tax advantage, some funds are always down, providing losses to harvest against winners.'
+      'A loss cancels a gain. So it’s $100,000 minus $80,000.',
+      'A loss cancels a gain. So it’s $100,000 minus $80,000.'
     ),
     keyTermsCards([
       { term: 'K-1 (Schedule K-1)', definition: 'Partnership tax form reporting investor\'s share of income, gains, losses, and deductions. The standard tax document for alternative fund investors.', example: 'A PE fund K-1 shows $40K in long-term gains, $10K in short-term gains, and $5K in deductible expenses, each affecting taxes differently.', sentence: 'The investor budgeted $3,000 annually for tax preparation complexity from six K-1s generated by her alternative investment portfolio.' },
@@ -5611,20 +5628,20 @@ const lessons: PathwayLesson[] = [
       ['Why are K-1s such a headache for alternative investors?','K-1s arrive late (March-September), delaying tax filing past April 15. They report income in multiple categories (short-term gains, long-term gains, dividends, interest, deductions) each taxed differently. PE funds investing across states create multi-state filing obligations. Some investors receive 10-20 K-1s, each requiring professional review at $500-$5K per form.'],
       ['How does phantom income create cash flow problems?','PE funds may allocate taxable gains to investors without distributing cash (reinvesting profits instead). An investor might owe taxes on $200K of allocated gains while receiving $0 in cash. This requires using other funds to pay the tax bill. Always ask: does the fund distribute enough cash to cover tax obligations, or will I face phantom income situations?']
     ]),
-    ds('Order these alternative investments from MOST tax-efficient to LEAST tax-efficient in a taxable account:',[
-      'Opportunity Zone fund (tax-free growth after 10 years)',
-      'Long-hold PE fund (long-term capital gains at 23.8%)',
-      'Real estate fund (depreciation shields income from taxes)',
-      'Diversified hedge fund (mix of short and long-term gains)',
-      'High-frequency trading fund (100% short-term gains at 37%)',
-      'Leveraged commodity fund (short-term gains + complex K-1)'
+    ds('How can a loss save you money? What’s first?',[
+      'You buy two stocks',
+      'One goes up, and one goes down',
+      'You sell both of them',
+      'You subtract the loss from the gain',
+      'You pay tax on what’s left',
+      'You keep more of your money'
     ]),
-    sc('You\'re investing $500K in alternatives and have $300K of available space in your IRA and $200K in taxable accounts. You\'re choosing between a high-turnover hedge fund and a long-hold real estate fund. How do you allocate?',[
-      {label:'$300K hedge fund in IRA, $200K real estate in taxable, since the hedge fund generates short-term gains (37% tax in taxable) that are shielded in the IRA, and real estate generates long-term gains plus depreciation that are already tax-efficient in taxable',outcome:'Optimal asset location. The hedge fund\'s short-term gains (37% rate) are completely shielded inside the IRA. The real estate fund\'s long-term gains (23.8%) and depreciation deductions are optimally placed in the taxable account. Estimated annual tax savings: 1.5-2.5% on the hedge fund allocation vs placing it in taxable. Over 20 years: $90-150K in additional wealth from one allocation decision.',correct:true},
-      {label:'$300K real estate in IRA, $200K hedge fund in taxable, maximize IRA growth with real estate appreciation',outcome:'Suboptimal. Real estate\'s long-term gains are already tax-efficient (23.8%) in taxable accounts, and depreciation deductions are WASTED in an IRA (you can\'t use deductions in a tax-exempt account). Meanwhile, the hedge fund\'s short-term gains are taxed at 37% in the taxable account, the highest possible rate. This allocation wastes both the depreciation benefit and the IRA\'s tax shield.',correct:false},
-      {label:'Split both funds equally across both accounts, diversify everything',outcome:'Splitting loses the asset location benefit. The portions of the hedge fund in the taxable account still pay 37% on short-term gains, and the real estate portions in the IRA waste depreciation deductions. Asset location requires deliberate placement, not even splitting.',correct:false}
+    sc('You’ve owned a stock for 11 months, and it’s way up. You want the money for this summer. What do you do?',[
+      {label:'Wait one more month, then sell',outcome:'Right. After a year, you pay the lower rate. It could drop while you wait, but the savings are big.',correct:true},
+      {label:'Sell it today',outcome:'You could. But you’d pay the higher rate, just to save a month.',correct:false},
+      {label:'Never sell, so you never pay tax',outcome:'You’d skip the tax. You’d also skip the summer.',correct:false}
     ]),
-    sl('How much can proper tax-efficient structuring add to after-tax alternative investment returns annually?',0,5,2,'%'),
+    sl('You made $4,000, and you’d held it for two years. Your tax rate’s 15%. How much do you owe?', 100, 2000, 600, '$', '15% of $4,000 is $600.'),
     tf([
       {s:'Tax drag of 3-7% on alternative returns often exceeds management fees as the largest cost',a:true},
       {s:'UBTI in an IRA can trigger unexpected tax bills from leveraged alternative investments',a:true},
@@ -5642,10 +5659,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
     // PHASE 4, APPLY (Steps 17-18)
     // ═══════════════════════════════════════════
-    q('A financial advisor says: "Don\'t worry about taxes, focus on pre-tax returns and the taxes will take care of themselves." Why is this advice particularly dangerous for alternative investments?',
-      ['The advisor is correct, pre-tax returns are all that matter','This advice is especially dangerous for alternatives because: (1) Tax drag of 3-7% can exceed management fees, the largest hidden cost. (2) Income character varies enormously (short-term at 37% vs long-term at 23.8%, a 13.2% difference). (3) Asset location can add 1-2% annually. (4) UBTI in tax-exempt accounts creates unexpected bills. (5) K-1 complexity requires proactive planning. Ignoring taxes in alternatives is like ignoring a 3-7% annual fee.','Taxes don\'t apply to alternative investments','The advisor should focus on minimizing fees instead'],
+    q('Fund A makes 15%, but it trades all day, so taxes take 5 of that. Fund B makes 12%, and taxes only take 1. Which one leaves you more?',
+      ['A, because 15 is more than 12','B, because you keep 11%','They’re the same, because tax is tax','A, because it trades more'],
       1,
-      'In public markets, tax differences between funds are modest (index vs active). In alternatives, the tax spread is enormous. The same 15% gross return can net 8% or 12% after taxes depending on structure, a 4% gap. Over 20 years on $1M: $1.7M vs $2.6M. Treating taxes as an afterthought in alternatives is leaving hundreds of thousands (or millions for larger portfolios) on the table. Tax planning should be step one, not an afterthought, determining which alternatives go in which accounts before any investment is made.'
+      'A leaves you 10%, and B leaves you 11%. The bigger number lost.'
     ),
     simulationFinale(
       'Tax-Efficient Alternative Portfolio Design',
@@ -5679,13 +5696,13 @@ const lessons: PathwayLesson[] = [
       'Hedge fund in IRA (shields short-term gains), leveraged PE in taxable (avoids UBTI), OZ fund in taxable (captures tax-free growth), scoring 9/9.',
       'Tax optimization is the highest-ROI activity in alternative investing. The framework: (1) Asset location first, place tax-inefficient alternatives in tax-advantaged accounts and vice versa. (2) Avoid UBTI traps, keep leveraged strategies out of IRAs. (3) Maximize special incentives, OZ funds only work in taxable accounts. (4) Harvest losses, use losing positions to offset winners. (5) Manage holding periods, 12+ months converts 37% tax to 23.8% tax. These five strategies combined can add 2-3% annually to after-tax returns, often more impactful than manager selection or fee negotiation.'
     ),
-    summaryCards('Tax Implications of Alternative Investments', [
+    summaryCards('Why the Secretary Paid a Higher Rate', [
       { takeaway: 'Tax drag of 3-7% is often the largest cost in alternative investing, bigger than fees', detail: 'The same 15% gross return can net 8% or 12% after taxes depending on structure. Over 20 years on $1M: the difference is $900K+ in wealth. Tax structuring impacts returns 2-4x more than typical fee negotiations. Yet most investors spend hours on fees and minutes on tax planning.' },
       { takeaway: 'Asset location is the single most impactful optimization', detail: 'Placing high-turnover hedge funds (37% short-term rate) in IRAs and long-hold PE (23.8% long-term rate) in taxable accounts saves 13.2% in tax rate on each dollar of gain. Avoid leveraged PE in IRAs (UBTI trap). OZ funds only benefit in taxable accounts. One allocation decision can add 1-2% annually.' },
       { takeaway: 'K-1 complexity and UBTI require proactive planning', detail: 'Each LP investment generates a K-1 (late-arriving, multi-category, potentially multi-state). Leveraged investments in tax-exempt accounts trigger UBTI. Phantom income creates tax bills without cash distributions. These aren\'t reasons to avoid alternatives, they\'re reasons to engage a specialist tax advisor before investing. The $3-5K annual cost pays for itself many times over in tax savings.' }
     ]),
     whatsNext(
-      'Tax Implications of Alternative Investments',
+      'Why the Secretary Paid a Higher Rate',
       'Alternative Data & Analytics',
       'Discover how alternative data, satellite imagery, credit card transactions, web traffic, and social media sentiment, is revolutionizing how investors evaluate alternative investments and identify opportunities.',
       15
@@ -5711,13 +5728,13 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 22, ALTERNATIVE DATA & ANALYTICS
   // ===============================================================
-  L(22,'Alternative Data & Analytics',55,[
+  L(22,'Reading Shadows From Space',55,[
     hookOpener(
-      'Alternative Data & Analytics',
-      'In 2020, hedge funds using satellite imagery of Walmart parking lots predicted quarterly earnings beats 2 weeks before official announcements, earning millions while traditional analysts relied on outdated survey data. Welcome to the era of alternative data, where credit card transactions, satellite photos, web scraping, and social media sentiment are replacing traditional financial analysis.',
-      'By the end of this lesson, you\'ll understand what alternative data is, how hedge funds and PE firms use it to gain informational edges, the major categories (geospatial, consumer, web, sentiment), the ethical and legal boundaries, and how these tools are democratizing investment analysis.',
+      'Reading Shadows From Space',
+      'Big oil tanks have lids that float. So from space, a shadow shows how full they are. One company watched about 20,000 tanks that way.',
+      'Learn how investors find clues early, and which ones could land you in jail.',
       'Diagram showing alternative data sources: satellite imagery, credit card data, web traffic, social sentiment, patent filings, job postings',
-      { type: 'metric', title: 'Alternative Data Ecosystem, $7B+ Market', value: '$7B+ market', detail: 'Alt Data | Satellite Imagery | Credit Card Data | Web Traffic | Social Sentiment | Patents | Job Pos', footer: 'Hedge funds spend $3B+ annually on alternative data for informational edges', sentiment: 'positive' }
+      { type: 'flow', title: 'How Full Is That Tank?', nodes: [{ label: 'The lid floats on the oil', value: 'Less oil, lower lid', sprite: 'arrow-split', explain: 'It moves up and down.' }, { label: 'A satellite takes a photo', value: 'From way up in space', sprite: 'globe', explain: 'Again and again.' }, { label: 'A low lid sits in shadow', value: 'So the tank’s pretty empty', sprite: 'magnifier', explain: 'A computer measures it.' }, { label: 'Add up all the tanks', value: 'Now you know before the news', sprite: 'newspaper', explain: 'That’s worth a lot of money.' }] }
     ),
     stakesCard(
       { label: 'Relying only on traditional financial data for investment decisions', detail: 'Traditional data, quarterly earnings, SEC filings, analyst reports, is backward-looking and available to everyone simultaneously. By the time earnings are reported, the market has already priced in the information. In a world where hedge funds process satellite imagery, credit card data, and web traffic in real-time, investors using only traditional data have a structural informational disadvantage.' },
@@ -5730,27 +5747,27 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
     teachingSlide(
       'The foundations',
-      'What Is Alternative Data and Why Does It Matter?',
+      'Clues Are Everywhere',
       [
-        'Alternative data is investment information from outside financial statements and SEC filings. Six types: satellite images, credit card spending, web and app data, Twitter/Reddit and LinkedIn signals, job postings, patent filings.',
-      'Timing is the edge: earnings arrive 6-12 weeks late, satellite and card data arrive now. Costs fell from $1M+ yearly: Bloomberg Terminal $25K/year, Quandl (now Nasdaq Data Link) $500/month, SimilarWeb, Glassdoor, Google Trends, Sentinel-2, Planet Labs, $100-500/month.'
+        'Alternative data is any clue that isn’t in a company’s reports. Geospatial data comes from satellites and maps, like how full a parking lot is.',
+        'Sentiment analysis checks if people sound happy or mad online. Web scraping is a program that copies prices and reviews from websites.',
       ],
       [
-        { term: 'Alternative Data', definition: 'Any dataset used for investment decisions that doesn\'t come from traditional financial sources. Includes satellite imagery, credit card data, web traffic, social sentiment, and more.', example: 'Hedge funds analyzing Chipotle credit card transaction data estimated same-store sales growth 3 weeks before the earnings announcement, correctly predicting the beat.' },
-        { term: 'Geospatial Data', definition: 'Data derived from satellite imagery, drone footage, or GPS tracking. Used to monitor physical activity at retail locations, construction sites, oil storage facilities, and agricultural areas.', example: 'Orbital Insight processes satellite images of 500+ million parking spaces across 250,000+ retail locations to predict quarterly retail sales.' },
-        { term: 'Sentiment Analysis', definition: 'Using natural language processing (NLP) to quantify the emotional tone of text data, news articles, social media posts, earnings call transcripts, and product reviews.', example: 'A hedge fund\'s NLP model scored Tesla earnings call transcripts and detected Elon Musk\'s increasing negative sentiment 2 quarters before the stock declined 50%.' },
-        { term: 'Web Scraping', definition: 'Automatically extracting data from websites, product prices, availability, reviews, job postings, and app download counts. A core technique in alternative data collection.', example: 'Scraping Amazon product listings daily revealed that a new product from a public company had 50,000 5-star reviews in its first month, predicting a revenue beat.' }
+        { term: 'Alternative Data', definition: 'Any clue about a company that didn’t come from the company.', example: 'The line at the new taco place goes around the block. You just learned something.' },
+        { term: 'Geospatial Data', definition: 'Clues about places: photos from space, maps, and where people go.', example: 'Somebody counts the cars outside a store on Black Friday, from space.' },
+        { term: 'Sentiment Analysis', definition: 'A computer reads tons of posts, and tells you the mood.', example: 'It reads 10,000 posts about a new game. Most of them are angry.' },
+        { term: 'Web Scraping', definition: 'A program visits websites, and copies down what’s there.', example: 'A program checks the price of the same sneakers every hour.' }
       ],
       'Data value chain: Raw Alternative Data → Processing & Cleaning → Signal Extraction → Investment Thesis → Portfolio Decision → Alpha Generation',
       undefined,
-      { type: 'metric', title: 'Alternative Data Categories, $7B+ Market', value: 'Geospatial', detail: 'Satellite, GPS, drones | Parking lots, crops, oil | Consumer | Credit card, POS data | Real-time spe', footer: 'Institutional: $1M+/year | Retail accessible: $100-500/month (Google Trends, SimilarWeb, Glassdoor)', sentiment: 'positive' }
+      { type: 'comparison', title: 'When Do You Find Out?', rows: [{ label: 'A photo from space', value: 'That day', explain: 'You can count the cars yourself.' }, { label: 'Reviews online', value: 'That week', explain: 'People don’t wait to complain.' }, { label: 'The company’s report', value: 'Weeks after it’s over', explain: 'By then, it’s old news.' }], sentiment: 'positive' }
     ),
     microCheck(
-      'Hedge funds used satellite imagery of Walmart parking lots to predict quarterly earnings before official announcements. What makes this data valuable for investment analysis?',
-      ['Satellite data is always more accurate than financial statements','Satellite imagery provides real-time physical world observation, parking lot fill rates directly correlate with customer traffic and sales. This data is available 2-3 weeks before the quarterly earnings announcement, giving investors a temporal advantage. Traditional analysis must wait for the official numbers; satellite analysis observes the activity generating those numbers.','Satellite imagery is free and easy for anyone to use','Parking lot data is only useful for retail companies'],
+      'A store’s parking lots are way fuller than last year. Its report comes out in 3 weeks. Why’s that clue worth something?',
+      ['Photos from space are never wrong','You know before the report comes out','A full lot means the stock has to go up','The store paid for the photos'],
       1,
-      'Correct! The key value is temporal advantage: the earnings haven\'t been reported yet, but the parking lots have already been observed. When Walmart parking lots are 8% fuller than average for 3 months, Q4 same-store sales will likely beat estimates. This physical observation provides information days or weeks before any financial report. The broader principle: alternative data creates value by observing the activities that GENERATE financial results, rather than waiting for the results themselves.',
-      'Not quite. The primary value of satellite parking lot data is the timing advantage, observing consumer behavior weeks before the financial data is reported. Traditional investors wait for earnings announcements. Satellite-equipped investors observe the parking lots filling (or emptying) in real-time, predicting the results before they\'re reported. This temporal edge is the fundamental value proposition of alternative data across all categories.'
+      'Everybody gets the report on the same day. You got a hint 3 weeks early. It could still be wrong, though.',
+      'Everybody gets the report on the same day. You got a hint 3 weeks early. It could still be wrong, though.'
     ),
     interactiveGraph(
       'Alt data applications',
@@ -5780,25 +5797,26 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Practical access',
-      'Alternative Data Tools for Every Investor Level',
+      'The Line You Can’t Cross',
       [
-        'Free tools: Google Trends, Glassdoor, LinkedIn job postings, Reddit/Twitter sentiment, SEC EDGAR 13-F filings showing what institutions own, and Google Earth or Sentinel-2 satellite images. For $100-$500/month: SimilarWeb, App Annie/data.ai, Quandl/Nasdaq Data Link, PatSnap, Crunchbase.',
-      'Trading on material non-public information (MNPI), meaning confidential company facts, is illegal. Respect Terms of Service when scraping, and anonymize data. Photographing a public parking lot is fine; an insider leaking sales figures is not. The SEC prosecutes.'
+        'Clues anybody could find are fine. Material non-public information (MNPI) is a secret from the inside. Trading on that is a crime.',
+        'Clues wear out, too. Once everybody has the same one, it stops helping. That’s data alpha decay.',
       ],
       [
-        { term: 'Material Non-Public Information (MNPI)', definition: 'Confidential information that could affect a security\'s price if made public. Trading on MNPI is illegal insider trading regardless of the data source.', example: 'Knowing from an insider that a company will miss earnings is MNPI. Observing from satellite imagery that their parking lots are empty is public information, legally distinct.' },
-        { term: 'Data Alpha Decay', definition: 'The phenomenon where an alternative data signal loses predictive power as more investors access the same data. First-movers extract the most value; latecomers find the signal priced in.', example: 'When only 5 hedge funds used satellite parking lot data, the signal was highly predictive. Now that 500+ funds use it, the signal is partially priced into stock prices before earnings.' }
+        { term: 'Material Non-Public Information (MNPI)', definition: 'A secret that would move the stock, and only insiders know it.', example: 'Your aunt works there. “Don’t tell anybody,” she says, “but we’re getting bought.”' },
+        { term: 'Data Alpha Decay', definition: 'A clue’s worth less and less as more people use it.', example: 'You found a shortcut to school. Then everybody did, and now there’s traffic.' }
       ],
       'Accessibility pyramid: Base (free) = Google Trends, Glassdoor, Reddit, EDGAR. Middle ($100-500/mo) = SimilarWeb, data.ai, Quandl. Top ($10K+/mo) = Second Measure, Orbital Insight, proprietary datasets.',
       undefined,
-      AI22_TEACH2
+      AI22_TEACH2,
+      { recap: 'Look for clues that anybody could find, but nobody bothers to. And never trade on a secret.' }
     ),
     microCheck(
-      'A hedge fund discovers that a company\'s employees are posting negative reviews on Glassdoor at 3x the normal rate. This data is public and free. Is this useful alternative data, and is it legal to trade on?',
-      ['It\'s not useful, employee reviews don\'t predict stock performance','Yes, it\'s useful AND legal. Employee sentiment on Glassdoor is publicly available data derived from voluntary public postings. Surging negative reviews often predict management problems, talent attrition, and eventual financial underperformance 2-4 quarters later. This is precisely the kind of legal, public alternative data that provides an informational edge without crossing ethical or legal boundaries.','It\'s illegal, employee data is always confidential','It\'s legal but not useful for investment decisions'],
+      'Workers at a company are posting 3 times more bad reviews than usual. Can you use that?',
+      ['No, because reviews are a secret','Yes, because anybody can read them','No, because workers always complain','Yes, but only if you work there, too'],
       1,
-      'Correct! Glassdoor reviews are publicly posted, voluntary, and anonymized, making them fully legal to analyze for investment decisions. The signal is powerful: when employees are unhappy (3x normal negative review rate), it often precedes: key talent departures, product quality decline, customer satisfaction drops, and eventually financial underperformance. Studies show that companies with declining Glassdoor ratings underperform their peers by 5-10% over the following 12 months. This is free, legal, and genuinely useful alternative data.',
-      'Not quite. Glassdoor data is publicly available, voluntary, and legal to trade on. Employee sentiment is a leading indicator: unhappy employees → talent departures → product quality declines → customer satisfaction drops → revenue misses. The 3x spike in negative reviews is a strong signal that management or cultural problems are developing, typically manifesting in financial results 2-4 quarters later. This is a textbook example of useful, legal, free alternative data.'
+      'It’s public, so it’s legal. And unhappy workers can be an early sign of trouble.',
+      'It’s public, so it’s legal. And unhappy workers can be an early sign of trouble.'
     ),
     keyTermsCards([
       { term: 'Alternative Data', definition: 'Non-traditional datasets used for investment analysis, satellite imagery, credit card transactions, web traffic, social sentiment, job postings, and patent filings.', example: 'Hedge funds using credit card data predicted Chipotle\'s earnings beat 3 weeks before the announcement.', sentence: 'The fund allocated $500K annually to alternative data subscriptions, estimating the informational edge generated 2-3% in additional annual returns.' },
@@ -5824,20 +5842,20 @@ const lessons: PathwayLesson[] = [
       ['How does alternative data apply to PE due diligence?','When evaluating a PE acquisition target: (1) Satellite imagery verifies facility utilization. (2) Web traffic data confirms digital presence claims. (3) Glassdoor reviews reveal employee satisfaction. (4) Job posting data shows growth or contraction. (5) Credit card data validates revenue trends. This data independently verifies (or contradicts) what management presents.'],
       ['What is the biggest risk of relying on alternative data?','Alpha decay, as more investors use the same data, the edge disappears. Also: data quality issues (incomplete panels, biased samples), overfitting (finding patterns that don\'t predict future results), and legal risk (accidentally crossing into MNPI territory). Alternative data supplements but doesn\'t replace fundamental analysis.']
     ]),
-    ds('Order these alternative data sources from MOST accessible (free) to LEAST accessible (expensive):',[
-      'Google Trends, completely free, real-time search volume data',
-      'Glassdoor / LinkedIn, free with sign-up, employee and job data',
-      'SimilarWeb free tier, basic website traffic estimates',
-      'Data.ai (App Annie), $200-500/month for app download data',
-      'Second Measure credit card panel, $50K+/year institutional data',
-      'Orbital Insight satellite analytics, $100K+/year custom analysis'
+    ds('How does a photo turn into a trade? What’s first?',[
+      'A satellite flies over a store',
+      'It takes a photo of the lot',
+      'A program counts the cars',
+      'You compare it to last year',
+      'You buy the stock',
+      'The store’s report comes out'
     ]),
-    sc('You\'re conducting due diligence on a PE fund\'s claim that their portfolio company is "growing rapidly." Management says revenue is up 25%. What alternative data would you check to verify this claim?',[
-      {label:'Trust management, they know their own company best',outcome:'Never trust management claims without independent verification in due diligence. Alternative data exists precisely to independently validate or challenge management narratives. The best PE firms systematically verify every claim with external data sources.',correct:false},
-      {label:'Check multiple alt data sources: (1) SimilarWeb for website traffic trends, is web traffic up 25%? (2) Google Trends for brand search interest, growing or flat? (3) Indeed/LinkedIn for hiring patterns, are they adding staff to support 25% growth? (4) Credit card data (if available) for spending trends. (5) Glassdoor for employee sentiment, are employees optimistic about the company\'s direction?',outcome:'Comprehensive verification approach. Five independent data sources either confirm or challenge the 25% growth claim. If web traffic is up 25%, hiring is accelerating, and credit card spending confirms the trend, management\'s claim is credible. If web traffic is flat, they\'re not hiring, and sentiment is negative, the 25% claim needs scrutiny. Alternative data provides the independent verification that due diligence requires.',correct:true},
-      {label:'Only check the company\'s Instagram followers, social media tells the whole story',outcome:'Social media followers are one data point, not a comprehensive verification. A company can have growing followers and declining revenue (or vice versa). Proper verification requires multiple independent data sources, web traffic, spending data, hiring patterns, and sentiment, to triangulate the truth.',correct:false}
+    sc('A company says its sales are up 25%. You want to check before you buy in. What do you do?',[
+      {label:'Believe them, because they’d know',outcome:'They would. They’d also really like you to buy in.',correct:false},
+      {label:'Check its web traffic, reviews and job ads',outcome:'Right. If sales are really up 25%, you should see it in more than one place.',correct:true},
+      {label:'See how many followers it has',outcome:'One number’s easy to fake. People even buy followers.',correct:false}
     ]),
-    sl('What is the approximate accuracy rate of credit card data in predicting quarterly earnings direction (beat or miss)?',40,90,65,'%'),
+    sl('A clue is right 65 times out of 100. You use it 20 times. How many times would you expect it to be right?', 1, 20, 13, '', '65% of 20 is 13. So it’s wrong about 7 times. Never bet it all on one clue.'),
     tf([
       {s:'The alternative data market exceeded $7 billion in 2023 and is growing 30%+ annually',a:true},
       {s:'Satellite imagery of public parking lots is illegal to use for investment decisions',a:false},
@@ -5855,10 +5873,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
     // PHASE 4, APPLY (Steps 17-18)
     // ═══════════════════════════════════════════
-    q('A friend says: "I subscribed to a satellite data service for $1,000/month. It shows that Apple store traffic is up 12% this quarter. I\'m going to buy Apple stock before earnings." What is the flaw in this reasoning?',
-      ['There is no flaw, satellite data is always predictive','Data alpha decay: hundreds of other funds have the same satellite data and have already traded on it. The Apple store traffic information is likely already priced into the stock. Additionally, one data source (foot traffic) doesn\'t capture online sales, international performance, or margin changes. Finally, $1K/month for retail-accessible satellite data is likely less detailed than the $100K+ institutional versions.','Satellite data can\'t measure foot traffic','Apple stores are too small for satellites to monitor'],
+    q('You pay $1,000 a month for photos of Apple’s stores. They’re 12% busier! Should you buy the stock, just because of that?',
+      ['Yes, because photos don’t lie','No, because big funds saw it first','Yes, because 12% is a lot','No, because photos are against the law'],
       1,
-      'This scenario illustrates several key alternative data challenges: (1) Alpha decay, when hundreds of funds access the same data, the informational edge is priced in before you can trade. (2) Incomplete picture, foot traffic is one input; Apple\'s revenue depends on online sales, services revenue, international markets, and margins. (3) Data quality, retail-accessible satellite data may be less granular than institutional versions. (4) Cost-benefit, spending $12K/year for a signal that\'s already widely known may not generate alpha. Alternative data works best when proprietary or combined with other signals.'
+      'If lots of funds have the same photos, it’s probably in the price already. And plenty of iPhones get sold somewhere else.'
     ),
     simulationFinale(
       'Alternative Data Due Diligence Strategy',
@@ -5892,13 +5910,13 @@ const lessons: PathwayLesson[] = [
       'Triangulating growth claims across multiple data sources, investigating employee sentiment decline, and correctly identifying MNPI legal boundaries, scoring 9/9.',
       'Alternative data is transforming how investors analyze and verify investment opportunities, from satellite parking lot analysis to credit card spending panels to employee sentiment tracking. The framework: (1) Triangulate claims across 3+ independent data sources. (2) Use alt data as a trigger for better questions, not as definitive answers. (3) Combine free tools (Google Trends, Glassdoor, LinkedIn) with paid sources for comprehensive coverage. (4) Recognize alpha decay, widely available data provides less edge than proprietary signals. (5) Never cross the MNPI line, alternative data must be derived from publicly observable sources. (6) Alternative data supplements but never replaces fundamental financial analysis.'
     ),
-    summaryCards('Alternative Data & Analytics', [
+    summaryCards('Reading Shadows From Space', [
       { takeaway: 'Alternative data provides temporal and informational advantages that traditional data cannot', detail: 'Credit card panels predict earnings 2-3 weeks early. Satellite imagery reveals physical activity in real-time. Web traffic shows digital growth before quarterly reports. Employee sentiment on Glassdoor predicts company performance 2-4 quarters ahead. These data sources observe the activities that generate financial results, not just the results themselves.' },
       { takeaway: 'Alternative data is increasingly accessible at every budget level', detail: 'Free: Google Trends, Glassdoor, LinkedIn, Reddit, SEC EDGAR. Mid-tier ($100-500/month): SimilarWeb, data.ai, Quandl. Institutional ($10K+/month): credit card panels, satellite analytics. Even free tools provide meaningful analytical edges when combined with traditional analysis. The democratization of alt data means every investor can improve their process.' },
       { takeaway: 'Ethics and legality are non-negotiable boundaries in alternative data use', detail: 'Public data from observable sources (satellite imagery, web traffic, public reviews) is legal. Private data from confidential sources (internal emails, unreleased financials) is MNPI, illegal to trade on. The test: could anyone access this data without insider access? If not, it\'s off-limits. Alpha must be generated from better analysis of public information, not from accessing private information.' }
     ]),
     whatsNext(
-      'Alternative Data & Analytics',
+      'Reading Shadows From Space',
       'Structuring Alternative Investment Vehicles',
       'Learn how alternative investments are structured, LP/GP relationships, fund formation, feeder funds, and the legal architecture that determines your rights, fees, and risk exposure as an investor.',
       15
@@ -5924,18 +5942,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 23, STRUCTURING ALTERNATIVE INVESTMENT VEHICLES
   // ===============================================================
-  L(23,'Structuring Alternative Investment Vehicles',55,[
+  L(23,'What Whale Hunters Taught Wall Street',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Structuring Alternative Investment Vehicles',
-      'When Blackstone raised its $30.4 billion real estate fund in 2019, the largest ever, most investors never saw the term sheet. The fund was structured as a Delaware limited partnership with a Cayman Islands feeder, a Luxembourg parallel vehicle for European LPs, and a UBTI-blocking offshore blocker for tax-exempt investors. The structure alone determined whether investors paid 20% or 40% effective tax rates on identical returns.',
-      'By the end of this lesson, you\'ll understand the legal architecture of alternative investment vehicles, LP/GP relationships, fund formation documents, feeder fund structures, co-investment vehicles, and how structure determines your rights, fees, liquidity, and tax treatment as an investor.',
+      'What Whale Hunters Taught Wall Street',
+      'In the 1800s, rich people paid for whaling trips. The captain and crew got a cut of the catch. Funds still work a lot like that.',
+      'Learn who does what in a private fund, and who gets paid first.',
       'Flowchart showing fund structure: GP entity at top, management company and fund LP below, with feeder funds (domestic, offshore, UBTI-blocker) connecting to different investor types',
-      { type: 'flow', title: 'Alternative Fund Structure, LP/GP Architecture', nodes: [{ label: 'GP Entity', value: 'General Partner manages the fund' }, { label: 'Domestic Feeder (US)', value: 'US Taxable LPs + Tax-Exempt LPs' }, { label: 'Offshore Feeder', value: 'Non-US LPs' }, { label: 'Master Fund', value: 'Combined investment vehicle' }], footer: 'Structure determines tax treatment, rights, liquidity, and fee exposure for each LP type', sentiment: 'positive' }
+      { type: 'comparison', title: 'A Whaling Trip and a Fund', rows: [{ label: 'Who puts in the money?', value: 'People who stay home', explain: 'That’s true for both.' }, { label: 'Who does the work?', value: 'The captain, or the fund’s boss', explain: 'They decide where to go.' }, { label: 'How do they get paid?', value: 'With a cut of the catch', explain: 'No whale, no cut.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -5952,29 +5970,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'The LP/GP Relationship, The Core of Alternative Fund Structure',
+      'The Captain and the Crowd',
       [
-        'A limited partnership, LP, is the base. The general partner, GP, manages the fund and carries unlimited liability. Limited partners give capital and get returns, with no control, and they risk only their committed capital.',
-      'The rulebook, the limited partnership agreement, runs 100-200 pages: fees 1.5-2%, carried interest 20% of profits, payout order. Delaware funds raise for 12-18 months, invest years 1-5, sell years 5-10. Your money is locked 7-12 years.'
+        'The general partner (GP) runs the fund, like a captain. A limited partner (LP) puts in the money, and stays home.',
+        'Who gets what? It’s all in the limited partnership agreement (LPA). When the fund wants the money you promised, that’s a capital call.',
       ],
       [
-        { term: 'General Partner (GP)', definition: 'The managing entity of a fund that makes investment decisions, executes deals, and has unlimited liability. Typically receives management fees and carried interest as compensation.', example: 'Blackstone Group acts as GP for its PE funds, sourcing deals, managing portfolio companies, and earning 2% management fee plus 20% carry.' },
-        { term: 'Limited Partner (LP)', definition: 'An investor who commits capital to a fund but has no management control. Liability is limited to the amount of capital committed. Receives returns after fees and carried interest.', example: 'CalPERS commits $500M as an LP in a Blackstone fund, providing capital but having no say in which companies Blackstone acquires.' },
-        { term: 'Limited Partnership Agreement (LPA)', definition: 'The governing legal document of a fund that defines all terms: fees, carry, distribution waterfall, investment restrictions, GP duties, LP rights, and fund lifecycle.', example: 'The LPA specifies a 2% management fee on committed capital during the investment period, stepping down to 1.5% on invested capital during the harvesting period.' },
-        { term: 'Capital Call', definition: 'A notice from the GP requiring LPs to fund a portion of their committed capital, typically with 10-15 business days\' notice. Failure to meet a capital call can result in forfeiture of existing investment.', example: 'An LP committed $10M to a PE fund. In Year 2, the GP makes a capital call for 15% ($1.5M) to fund a new acquisition. The LP must wire the money within 10 days.' }
+        { term: 'General Partner (GP)', definition: 'The boss of the fund. It picks what to buy.', example: 'The captain decides where the ship goes.' },
+        { term: 'Limited Partner (LP)', definition: 'Somebody who puts in money, but doesn’t get to steer.', example: 'You paid for the trip, but you’re not on the boat.' },
+        { term: 'Limited Partnership Agreement (LPA)', definition: 'The contract. It says what you pay, and who gets paid first.', example: 'Before the ship leaves, everybody agrees how to split the catch.' },
+        { term: 'Capital Call', definition: 'The fund asks for money you promised, and you have to pay up.', example: 'The captain writes to you: “I need that $500 now. We’re buying sails.”' }
       ],
       'Fund lifecycle timeline: Year 0 fundraise, Years 1-5 investment period (capital calls), Years 5-10 harvest period (distributions), Year 10-12 wind-down and final distributions',
       undefined,
-      { type: 'flow', title: 'Fund Lifecycle, Capital Calls & Distributions', nodes: [{ label: 'LPA governs all terms: fees, carry, waterfall, GP removal, investment restrictions', value: 'LPA governs all terms: fees, carry, waterfall, GP removal, investment restrictions' }, { label: 'Capital is ILLIQUID for 7-12 years, failure to meet capital calls = forfeiture', value: 'Capital is ILLIQUID for 7-12 years, failure to meet capital calls = forfeiture' }], footer: 'Capital is ILLIQUID for 7-12 years, failure to meet capital calls = forfeiture', sentiment: 'positive' }
+      { type: 'flow', title: 'Who Gets Paid First? (Usually)', nodes: [{ label: 'You get your money back', value: 'Every dollar you put in', sprite: 'piggy-bank', explain: 'That comes first.' }, { label: 'You get a little extra', value: 'Often 8% a year', sprite: 'chart-up', explain: 'The boss still has nothing.' }, { label: 'The boss catches up', value: 'They get the next chunk', sprite: 'wallet', explain: 'Until they have a fifth of the profit.' }, { label: 'You split the rest', value: '$80 for you, $20 for them', sprite: 'pie-slice', explain: 'That’s out of every $100.' }] }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'A pension fund commits $200M to a PE fund. In Year 3, the GP issues a capital call for 20% ($40M) with 10 business days\' notice to acquire a target company. The pension fund\'s treasury is temporarily strained. What happens if the pension fund fails to meet the capital call?',
-      ['Nothing, capital calls are optional suggestions','Defaulting on a capital call triggers severe LPA penalties: the LP may forfeit 50-100% of their existing investment in the fund (potentially $60M+ already deployed), lose all future distributions, and face reputational damage in the PE community. Capital calls are legally binding obligations, not optional requests.','The GP extends the deadline indefinitely','The pension fund can negotiate a smaller amount'],
+      'You promised a fund $200. It calls for $40 of that, and you have 10 days. You can’t pay. What could happen?',
+      ['Nothing, because you can pay later','You could lose money you already put in','The fund pays your part for you','You get out of your promise'],
       1,
-      'Correct! Capital call default is one of the most serious risks in PE investing. The LPA typically specifies draconian penalties, forfeiture of existing investment, loss of distributions, and sometimes additional damages. This is why institutional LPs maintain dedicated "dry powder" reserves to meet capital calls. The reputational damage is equally severe: a defaulting LP may be excluded from future fund offerings across the industry. Liquidity management is essential in alternative investing.',
-      'Not quite. Capital calls are legally binding contractual obligations specified in the LPA. Failing to meet a capital call typically triggers the harshest penalties in the agreement: forfeiture of 50-100% of existing investment, loss of all future distributions, and severe reputational damage. This is why LPs must maintain adequate reserves and model expected capital call timing before committing to a fund.'
+      'It’s in the contract. The fund’s counting on that money, so the penalty can be harsh.',
+      'It’s in the contract. The fund’s counting on that money, so the penalty can be harsh.'
     ),
 
     // Step 5, Interactive Graph
@@ -6008,27 +6026,28 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Advanced structures',
-      'Feeder Funds, Co-Investments & Special Purpose Vehicles',
+      'Different Doors, Same Ship',
       [
-        'Feeder funds are separate doors into one master fund: a Delaware LP for US taxable investors filing K-1s, a Cayman Islands feeder for non-US investors, and a blocker company shielding pensions and endowments from UBTI tax.',
-      'Co-investment lets LPs join one deal at 0-1% fees, not the fund\'s 2/20. That market now tops $200 billion a year, up from $30 billion a decade ago. Single deal SPVs and continuation funds add flexibility, and fee conflicts.'
+        'A big fund can have a few doors. Each feeder fund is a door for one kind of investor, because of taxes. It all lands in one place.',
+        'Co-investment means you put extra into just one deal, for a smaller fee.',
       ],
       [
-        { term: 'Feeder Fund', definition: 'A separate legal entity that pools capital from a specific type of investor and invests into a master fund. Used to accommodate different tax, regulatory, and reporting requirements for diverse LP bases.', example: 'A Cayman Islands feeder fund pools non-US investor capital and invests into the US master fund, investors receive identical returns but avoid US tax filing obligations.' },
-        { term: 'Co-Investment', definition: 'A direct investment alongside a fund in a specific deal, typically at reduced or zero management fees and carry. Offered to select LPs, usually those committing the largest amounts.', example: 'A PE fund acquires a $2B company. The fund invests $1B, and three large LPs co-invest $300M each at zero carry, accessing the same deal at dramatically lower cost.' }
+        { term: 'Feeder Fund', definition: 'A small fund that collects money, and pours it into the big one.', example: 'There are two lines, but it’s the same roller coaster.' },
+        { term: 'Co-Investment', definition: 'You put extra money in one deal, right next to the fund.', example: 'The captain spots a huge whale, and asks if you want to pay for one more boat.' }
       ],
       'Master-feeder structure diagram: Domestic LP, Offshore Feeder, UBTI Blocker all flowing into Master Fund, which invests in portfolio companies',
       undefined,
-      AI23_TEACH2
+      AI23_TEACH2,
+      { recap: 'Before you put in a dollar, read the contract. It says who gets paid first. It should be you.' }
     ),
 
     // Step 7, Practice Phase Micro-Check
     microCheck(
-      'A university endowment (tax-exempt) wants to invest in a leveraged buyout fund. The fund offers three vehicles: a domestic LP, an offshore feeder, and a UBTI-blocking entity. Which should the endowment choose and why?',
-      ['Domestic LP, it\'s the simplest option','The UBTI-blocking entity. As a tax-exempt investor, the endowment\'s primary concern is avoiding UBTI from leveraged investments. The UBTI-blocker (typically an offshore corporation) absorbs the leveraged income at the entity level, preventing it from flowing through to the endowment as UBTI. The domestic LP would generate UBTI from leverage; the offshore feeder is designed for non-US investors.','Offshore feeder, it avoids US taxes','It doesn\'t matter, all three vehicles produce identical results'],
+      'A college doesn’t usually pay taxes. It wants to join a fund that borrows a lot. Which door should it use?',
+      ['The regular US door','The one that blocks the surprise tax','Any of them, because they’re all the same','None, because colleges can’t invest'],
       1,
-      'Correct! The UBTI-blocker exists specifically for US tax-exempt investors in leveraged funds. Without it, leveraged PE income flows through as UBTI, triggering taxes inside the tax-exempt endowment at punitive trust tax rates (37% at just $14,450). The blocker absorbs the leveraged income at the corporate level, the endowment receives clean distributions without UBTI issues. This is exactly why multi-vehicle fund structures exist: matching the right vehicle to each investor\'s tax and regulatory situation.',
-      'Not quite. The key issue is UBTI, Unrelated Business Taxable Income. When tax-exempt investors (endowments, pensions, IRAs) hold leveraged investments through pass-through entities (like a domestic LP), the leveraged portion generates UBTI, creating tax obligations inside the tax-exempt wrapper. The UBTI-blocker solves this by interposing a corporate entity that absorbs the UBTI before it reaches the endowment.'
+      'Borrowed money can bring a tax bill, even for a college. The special door keeps it away.',
+      'Borrowed money can bring a tax bill, even for a college. The special door keeps it away.'
     ),
 
     // ═══════════════════════════════════════════
@@ -6045,19 +6064,19 @@ const lessons: PathwayLesson[] = [
       ['How do key-person clauses protect LPs?','Key-person provisions suspend the fund\'s investment period if specified senior professionals leave the GP. If the founding partner who drove prior fund performance departs, the fund pauses until LPs vote on whether to continue. Without this clause, a GP could lose its best talent and continue deploying LP capital under weaker management. Insist on key-person clauses covering the most critical decision-makers.'],
       ['What is a GP clawback provision?','A clawback requires the GP to return excess carried interest if later fund losses reduce overall returns below the hurdle rate. Example: the GP earns $20M in carry from early exits, but later deals lose money. The clawback requires the GP to return enough carry to ensure LPs received their hurdle rate on the whole fund. Clawbacks are essential but often weakly enforced, negotiate for escrow provisions.']
     ]),
-    ds('Order the distribution waterfall steps from FIRST to LAST in a European-style fund:',[
-      'Return of contributed capital to LPs',
-      'Preferred return (hurdle rate) paid to LPs, typically 8% annually',
-      'GP catch-up, GP receives 100% of distributions until reaching its carry share',
-      'Carried interest split, remaining profits split 80% LP / 20% GP',
-      'Final distributions and fund wind-down'
+    ds('The fund made money! Who gets paid first?',[
+      'You get back what you put in',
+      'You get your 8% a year',
+      'The boss catches up',
+      'You and the boss split the rest',
+      'The fund closes for good'
     ]),
-    sc('You\'re a $5B pension fund evaluating two PE fund offerings. Fund Alpha: 2/20, American waterfall, no GP co-invest, no side letter flexibility. Fund Beta: 1.5/20, European waterfall, 3% GP co-invest, full side letter negotiation. Both have strong track records. Which do you choose?',[
-      {label:'Fund Beta, lower fees (1.5% vs 2%), European waterfall (LP-protective carry), 3% GP co-invest (strong alignment), and side letter flexibility (ability to negotiate co-investment rights, MFN provisions, and enhanced reporting)',outcome:'Excellent structural analysis. Fund Beta\'s terms are superior on every dimension: (1) 0.5% lower management fee saves $2.5M annually on a $500M commitment. (2) European waterfall saves 1-3% in carry over the fund life. (3) GP co-investment of 3% signals confidence and alignment. (4) Side letter flexibility enables further customization. Over the 10-year fund life, these structural advantages could add $30-50M in net returns versus Fund Alpha\'s terms.',correct:true},
-      {label:'Fund Alpha, simpler structure means easier administration',outcome:'Simplicity isn\'t a valid reason to accept inferior terms. Fund Alpha\'s higher fees, GP-friendly waterfall, lack of GP skin-in-the-game, and inflexible terms cost real money, potentially $30-50M over the fund life on a $500M commitment. Structural simplicity should never come at the cost of material economics.',correct:false},
-      {label:'Neither, negotiate both to offer identical terms',outcome:'While negotiation is valuable, Fund Beta\'s baseline terms are already significantly better. In practice, a GP offering 2/20 with an American waterfall and no co-invest signals a less LP-friendly culture. Fund Beta\'s starting position suggests a partnership-oriented GP more likely to offer additional concessions in side letter negotiations.',correct:false}
+    sc('Fund A takes 1.5% a year, and pays you back before its boss gets a cut. Fund B takes 2%, and its boss gets a cut after every good deal. Which one?',[
+      {label:'Fund A',outcome:'Right. It’s cheaper, and its boss has to wait until you’re paid.',correct:true},
+      {label:'Fund B',outcome:'It costs more. And its boss could get paid for one good deal, even if the next five flop.',correct:false},
+      {label:'Either one, because they’re the same',outcome:'They’re not! The contract’s what makes them different.',correct:false}
     ]),
-    sl('What is the typical preferred return (hurdle rate) that LPs must receive before the GP earns carried interest?',0,15,8,'%'),
+    sl('You put in $1,000 for a year. You get that back, plus 8%, before the boss gets anything. How much is that?', 1000, 1200, 1080, '$', '8% of $1,000 is $80. Add it to your $1,000.'),
     tf([
       {s:'The GP has unlimited liability for the fund\'s obligations while LP liability is limited to committed capital',a:true},
       {s:'Capital calls are optional, LPs can choose whether to fund them without consequence',a:false},
@@ -6075,10 +6094,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
     // PHASE 4, APPLY (Steps 17-18)
     // ═══════════════════════════════════════════
-    q('A friend says: "I got into a top PE fund, I just signed the LPA without reading it. The returns are what matter, not the legal structure." What critical risks is this investor taking?',
-      ['The friend is right, returns are the only thing that matters','By not reading the LPA, the investor doesn\'t know: (1) Fee structure, could be paying 2.5/30 instead of 2/20. (2) Waterfall type, an American waterfall could cost 1-3% in excess carry. (3) Capital call obligations, they could face calls at any time with 10-day deadlines. (4) Liquidity, capital may be locked for 10-12 years with no secondary market. (5) GP removal provisions, if the GP underperforms, there may be no recourse. (6) Side letters, other LPs may have negotiated much better terms. Structure IS the investment.','The LPA is just standard boilerplate','Reading the LPA is only important for institutional investors'],
+    q('“I signed it without reading it. It’s a famous fund!” says a friend. What could go wrong?',
+      ['Nothing, because famous funds are safe','They don’t know the fees, or how to get out','The fund could change its name','They might have to sign it again'],
       1,
-      'The LPA is the most important document in alternative investing, it defines the entire economic relationship. Not reading it is like buying a house without reading the mortgage terms. Real-world consequences of LPA ignorance: investors have been trapped in 12-year lockups they didn\'t expect, paid American waterfall carry they didn\'t understand, faced capital calls during the 2008 crisis they couldn\'t meet (forfeiting millions), and discovered other LPs received side letter terms 50% better than theirs. Structure determines net returns as much as investment performance.'
+      'Maybe their money’s locked up for 10 years. They’ll find out when they need it.'
     ),
     simulationFinale(
       'Fund Structure Due Diligence',
@@ -6112,13 +6131,13 @@ const lessons: PathwayLesson[] = [
       'Negotiating a European waterfall with clawback escrow, securing meaningful GP co-investment, and formalizing co-investment rights via side letter, scoring 9/9.',
       'Fund structure due diligence is not a legal formality, it\'s an economic imperative. The framework: (1) Waterfall structure determines carry calculation, European protects LPs by 1-3% over fund life. (2) GP co-investment aligns interests, demand 2-5% commitment. (3) Side letters formalize negotiated terms, co-investment rights, fee reductions, MFN clauses. (4) Feeder vehicle selection determines tax treatment, choose the right vehicle for your tax status. (5) Clawback and escrow provisions ensure GP accountability. (6) Every structural term has economic value, negotiate each one as rigorously as you evaluate the investment thesis.'
     ),
-    summaryCards('Structuring Alternative Investment Vehicles', [
+    summaryCards('What Whale Hunters Taught Wall Street', [
       { takeaway: 'The LP/GP structure defines every aspect of an alternative investment', detail: 'The LPA governs fees, carry, waterfall, capital calls, liquidity, GP duties, and LP rights across a 7-12 year fund life. Not reading the LPA is like buying a house without reading the mortgage. Capital call defaults can result in forfeiture of your entire investment. Structure IS the investment, not a technicality.' },
       { takeaway: 'Distribution waterfalls determine how profits flow, and LPs should insist on European waterfalls', detail: 'European (whole-fund) waterfalls calculate carry on cumulative performance, losses offset winners. American (deal-by-deal) waterfalls allow GPs to earn carry on winners even if the fund has losers. The difference: 1-3% of total fund returns over the fund life. Always negotiate for European waterfalls with clawback escrow provisions.' },
       { takeaway: 'Side letters, co-investment rights, and vehicle selection create material economic differences', detail: 'Large LPs negotiate management fee reductions (0.5-1% savings), co-investment at zero fees (saving 2/20 per deal), MFN clauses, and advisory board seats. Choosing the correct feeder vehicle (domestic LP, offshore, UBTI-blocker) determines tax treatment. These structural decisions collectively add 1-3% to net returns annually.' }
     ]),
     whatsNext(
-      'Structuring Alternative Investment Vehicles',
+      'What Whale Hunters Taught Wall Street',
       'Regulation & Compliance in Alternatives',
       'Explore the regulatory landscape governing alternative investments, SEC registration, accredited investor rules, Dodd-Frank requirements, and how compliance frameworks protect investors while shaping market structure.',
       15
@@ -6144,18 +6163,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 24, REGULATION & COMPLIANCE IN ALTERNATIVES
   // ===============================================================
-  L(24,'Regulation & Compliance in Alternatives',55,[
+  L(24,'Why Can’t You Buy This?',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Regulation & Compliance in Alternatives',
-      'When Bernie Madoff\'s $65 billion Ponzi scheme collapsed in 2008, it exposed catastrophic regulatory failures: the SEC had received detailed warnings for over a decade but failed to act. In response, the Dodd-Frank Act of 2010 required hedge fund advisers managing over $150M to register with the SEC for the first time, fundamentally reshaping the alternative investment landscape. Regulation isn\'t just bureaucracy, it\'s the guardrail between legitimate investing and fraud.',
-      'By the end of this lesson, you\'ll understand the regulatory framework governing alternative investments, SEC registration requirements, accredited investor rules, the Investment Company Act exemptions, Dodd-Frank reforms, Form ADV and PF reporting, and how compliance shapes which investors can access alternatives and on what terms.',
+      'Why Can’t You Buy This?',
+      'You can spend every dollar you have on lottery tickets. But for most people, the law says you can’t put $1 in a hedge fund.',
+      'Learn who’s allowed in, and how to look up anybody who wants your money.',
       'Regulatory hierarchy diagram: SEC at top, then Dodd-Frank/Investment Company Act/Securities Act, then specific rules (accredited investor, Form ADV, Form PF), then fund compliance programs',
-      { type: 'flow', title: 'Alternative Investment Regulatory Framework', nodes: [{ label: 'SEC (Securities & Exchange Commission)', value: '' }, { label: 'Form ADV, Form PF', value: 'Form ADV, Form PF' }, { label: 'Accredited Investors', value: 'Accredited Investors' }, { label: 'Reg D Exemptions', value: 'Reg D Exemptions' }, { label: 'Post-Madoff: all hedge fund advisers with $150M+ AUM must register with the SEC', value: 'Post-Madoff: all hedge fund advisers with $150M+ AUM must register with the SEC' }, { label: 'Regulation protects investors while creating barriers that shape market access', value: 'Regulation protects investors while creating barriers that shape market access' }], footer: 'Regulation protects investors while creating barriers that shape market access', sentiment: 'positive' }
+      { type: 'comparison', title: 'Are You Allowed to Buy It?', rows: [{ label: 'Lottery tickets', value: 'Yes', explain: 'In most states, you just have to be 18.' }, { label: 'Stocks', value: 'Yes', explain: 'A parent can open an account with you.' }, { label: 'A hedge fund', value: 'Probably not', explain: 'You’d have to be rich, or pass a hard test.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -6172,29 +6191,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'The Regulatory Architecture of Alternative Investments',
+      'Who Gets In?',
       [
-        'Private funds escape the Investment Company Act of 1940 through exemptions: 3(c)(1) caps them at 100 accredited investors, 3(c)(7) allows unlimited qualified purchasers with $5M+ invested. Dodd-Frank, from 2010 after the 2008 crash, was the biggest shift in 70 years.',
-      'It now makes advisers with $150M+ register, filing Form ADV and Form PF. Accredited investors need $200K income ($300K joint) over two years, $1M net worth, or Series 7, 65, 82 certifications. 2020 widened this; 1982\'s $1M equals $3.2M today.'
+        'Private funds don’t have to tell you much. So most of them only take an accredited investor. The biggest ones want a qualified purchaser.',
+        'Regulation d (506(b) and 506(c)) lets them skip a lot of paperwork. But most managers still file a form ADV, and anybody can read it.',
       ],
       [
-        { term: 'Accredited Investor', definition: 'An individual meeting SEC financial thresholds: $200K+ income ($300K joint) for two years, or $1M+ net worth excluding primary residence, or certain professional certifications. Required to invest in most alternative funds.', example: 'A software engineer earning $250K annually for three consecutive years qualifies as accredited, enabling access to PE funds, hedge funds, and private placements.' },
-        { term: 'Qualified Purchaser', definition: 'A higher bar than accredited investor: individuals with $5M+ in investments. Required for Section 3(c)(7) funds, which can accept unlimited investors but only qualified purchasers.', example: 'A $10B PE fund structured under 3(c)(7) can accept thousands of investors, but each must have at least $5M in investments, limiting access to high-net-worth individuals and institutions.' },
-        { term: 'Form ADV', definition: 'The public disclosure document filed by registered investment advisers with the SEC. Part 1 covers business information; Part 2 (the "brochure") describes services, fees, conflicts of interest, and disciplinary history. Publicly searchable on the SEC website.', example: 'Before investing with a hedge fund, an investor searches the manager\'s Form ADV on the SEC website, discovering a prior disciplinary action for misleading performance advertising, a critical red flag.' },
-        { term: 'Regulation D (506(b) and 506(c))', definition: 'SEC exemptions allowing private fund offerings without full registration. 506(b) allows up to 35 non-accredited investors but prohibits general solicitation. 506(c) permits general solicitation but ALL investors must be verified accredited investors.', example: 'A new hedge fund raises capital under Rule 506(c), allowing them to advertise to a broad audience, but requiring each investor to provide documentation (tax returns, brokerage statements) proving accredited status.' }
+        { term: 'Accredited Investor', definition: 'Somebody who makes over $200,000 a year, has $1 million besides their house, or passed certain tests.', example: 'A surgeon who makes $400,000 a year gets in. Most teachers don’t.' },
+        { term: 'Qualified Purchaser', definition: 'Somebody with $5 million or more in investments.', example: 'A family with $8 million in stocks.' },
+        { term: 'Form ADV', definition: 'It says who runs the firm, what it charges, and if it’s been in trouble.', example: 'Your uncle has a “money guy.” You look the guy up in five minutes.' },
+        { term: 'Regulation D (506(b) and 506(c))', definition: 'The rules for selling an investment privately, not to everybody.', example: 'With one of them, you can’t advertise. With the other, you can, but you have to check who’s rich.' }
       ],
       'Regulatory timeline: 1933 Securities Act, 1940 Investment Company Act (3(c)(1)/(7) exemptions), 1982 Reg D accredited investor rules, 2010 Dodd-Frank Act, 2020 expanded accredited investor definition',
       undefined,
-      { type: 'flow', title: 'Accredited Investor Requirements', nodes: [{ label: 'Qualified Purchaser (3(c)(7) funds): $5M+ in investments', value: 'Higher bar than accredited, required for funds accepting unlimited investors' }, { label: '$1M threshold set in 1982 = $3.2M today, far more people now qualify', value: '$1M threshold set in 1982 = $3.2M today, far more people now qualify' }], footer: '2020 expansion: professional certifications (Series 7, 65, 82) now qualify regardless of wealth', sentiment: 'positive' }
+      { type: 'comparison', title: 'How Much Do You Need?', rows: [{ label: 'Stocks and index funds', value: 'A few dollars', explain: 'They have to tell everybody how they’re doing.' }, { label: 'Most private funds', value: '$200,000 a year, or $1 million', explain: 'They tell you a lot less.' }, { label: 'The biggest private funds', value: '$5 million in investments', explain: 'They can let in a lot more people.' }], sentiment: 'positive' }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'A hedge fund is structured under Section 3(c)(1) of the Investment Company Act. It currently has 95 investors. A non-accredited investor with $500K in net worth wants to invest. Can the fund accept this investor?',
-      ['Yes, anyone can invest in hedge funds','Under 3(c)(1), the fund can accept up to 100 investors, but they must be accredited investors ($200K+ income or $1M+ net worth excluding primary residence). A $500K net worth doesn\'t meet the accredited investor threshold, so the fund cannot accept this investor regardless of remaining capacity. The fund must verify accredited status for all investors.','Yes, the fund has 5 spots remaining','Only if the investor signs a waiver'],
+      'A fund can take 100 people, and all of them have to be accredited. It has 95. Your neighbor makes $60,000 a year. Can they join?',
+      ['Yes, because there are 5 spots left','No, because they don’t make enough','Yes, if they ask really nicely','No, because the fund’s full'],
       1,
-      'Correct! The 3(c)(1) exemption limits funds to 100 accredited investors. Both conditions must be met: (1) under 100 total investors AND (2) each investor must be accredited. A $500K net worth falls below the $1M threshold (excluding primary residence). Accepting a non-accredited investor could jeopardize the fund\'s exemption from the Investment Company Act, potentially requiring registration as a mutual fund with all attendant restrictions on leverage, liquidity, and strategy. No legitimate fund manager would risk this for a single investor.',
-      'Not quite. Section 3(c)(1) has TWO requirements: a maximum of 100 investors AND each must be accredited. The accredited investor standard requires $200K+ individual income ($300K joint) for two consecutive years OR $1M+ net worth excluding primary residence. A $500K net worth doesn\'t qualify under either test. Accepting non-accredited investors in a 3(c)(1) fund violates the exemption and could force the fund to register under the Investment Company Act, a potentially fatal regulatory outcome.'
+      'There’s room, but they’d need to make over $200,000, have $1 million saved, or pass certain tests.',
+      'There’s room, but they’d need to make over $200,000, have $1 million saved, or pass certain tests.'
     ),
 
     // Step 5, Interactive Graph
@@ -6228,27 +6247,28 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Investor protection',
-      'How Regulation Protects Alternative Investors, And Its Limits',
+      'Look Them Up',
       [
-        'Form ADV Part 1 lists assets, clients and disciplinary history. Part 2 covers fees, conflicts, strategies and risks. Both are free on the SEC\'s public IAPD database, so search any manager before investing, it takes five minutes.',
-      'But the SEC examines only 10-15% of advisers yearly, rarely verifies filings, and its 2022 Marketing Rule permits backtested results, performance simulated on past data. The 2023 Private Fund Advisers Rule, partly struck down, still signals more disclosure ahead.'
+        'Go to the IAPD (investment adviser public disclosure) website, and type in a name. It’s free, and it shows any trouble they’ve been in.',
+        'The marketing rule (rule 206(4)-1) says ads can’t lie. But they can show “what if” numbers that never really happened.',
       ],
       [
-        { term: 'IAPD (Investment Adviser Public Disclosure)', definition: 'The SEC\'s free online database where anyone can search registered investment advisers\' Form ADV filings, including business practices, conflicts of interest, and disciplinary history.', example: 'Before investing $1M in a hedge fund, an investor searches the manager on IAPD and discovers two prior SEC enforcement actions for misleading performance advertising, a critical red flag that would have been invisible without the regulatory disclosure.' },
-        { term: 'Marketing Rule (Rule 206(4)-1)', definition: 'Updated SEC rule governing investment adviser advertising and performance presentation. Allows hypothetical and backtested performance but requires specific disclosures about methodology, assumptions, and limitations.', example: 'A hedge fund advertises a "backtested 25% annual return", but the Marketing Rule requires disclosure that backtested results were calculated after the fact and may not reflect actual trading decisions, costs, or market impact.' }
+        { term: 'IAPD (Investment Adviser Public Disclosure)', definition: 'A free government website where you look up people who manage money.', example: 'You type in the name, and nothing comes up. That’s a bad sign.' },
+        { term: 'Marketing Rule (Rule 206(4)-1)', definition: 'The rules for what a money manager can say in an ad.', example: '“We would’ve made 30%!” Okay, but did you?' }
       ],
       'Due diligence checklist: (1) Search Form ADV on SEC IAPD, (2) Verify fund registration, (3) Check disciplinary history, (4) Review compliance infrastructure, (5) Confirm auditor independence, (6) Evaluate conflicts of interest',
       undefined,
-      AI24_TEACH2
+      AI24_TEACH2,
+      { recap: 'Rules keep some of the crooks out, but not all of them. So take five minutes, and look them up yourself.' }
     ),
 
     // Step 7, Practice Phase Micro-Check
     microCheck(
-      'An investor is considering a hedge fund that is NOT registered with the SEC, uses a small unknown accounting firm for audits, and does not allow investors to verify assets with an independent custodian. How should the investor evaluate these red flags?',
-      ['These are normal practices for smaller hedge funds','These are among the most critical fraud red flags in alternative investing. Madoff exhibited all three: (1) Not registered despite managing billions, avoiding SEC oversight. (2) Used a tiny, three-person accounting firm for audits, no independent verification. (3) Self-custodied assets, no third-party confirmation that assets existed. Any one of these alone warrants extreme caution; all three together should be an automatic disqualification.','Registration doesn\'t matter if the returns are good','Only large funds need independent auditors'],
+      'A fund isn’t registered. Nobody’s heard of the firm that checks its books. And its boss holds all the money. What do you think?',
+      ['That’s normal for a small fund','That’s three reasons to walk away','It must be really exclusive','It’s fine, if the returns are good'],
       1,
-      'Correct! These three red flags, no SEC registration, non-independent audit, and no third-party custody, form the "fraud triangle" in alternative investments. Every major alternative investment fraud in the past 20 years exhibited at least two of these characteristics. Independent custody is particularly critical: if the manager controls both investment decisions AND asset reporting, there is no independent verification that the assets exist. Madoff generated fabricated account statements for decades because no independent custodian verified the underlying positions.',
-      'Not quite. These are the most serious structural red flags in alternative investing. SEC registration provides regulatory oversight and public disclosure. Independent auditing by a recognized firm verifies financial statements. Third-party custody ensures assets actually exist and are accurately reported. Without these three safeguards, there is no independent verification of anything the manager claims, performance, assets, or strategy. The lesson from Madoff: when a manager avoids all three forms of independent oversight, the question isn\'t whether something is wrong, but what.'
+      'Any one of those should worry you. All three? You’re done here.',
+      'Any one of those should worry you. All three? You’re done here.'
     ),
 
     // ═══════════════════════════════════════════
@@ -6265,19 +6285,19 @@ const lessons: PathwayLesson[] = [
       ['How did the Volcker Rule change alternative investments?','The Volcker Rule prohibited banks from proprietary trading and limited bank investment in PE and hedge funds to 3% of Tier 1 capital. Impact: (1) Banks closed proprietary trading desks, reducing a major source of hedge fund competition. (2) Banks divested most hedge fund and PE fund stakes, reducing capital available to alternatives. (3) Former bank traders launched independent hedge funds, increasing the number of fund managers. Net effect: banks are less involved in alternatives, but the industry grew as former bank traders became independent managers.'],
       ['What is the significance of independent custody for alternative fund investors?','Independent custody means assets are held at a third-party custodian (e.g., Goldman Sachs, JP Morgan, BNY Mellon) rather than by the fund manager. The custodian independently verifies asset existence and valuations. Without independent custody, investors rely entirely on the manager\'s representations, creating the opportunity for fabrication. Madoff self-custodied assets, allowing him to generate fictitious account statements for decades. Always verify that assets are held at a recognized independent custodian.']
     ]),
-    ds('Order these investor categories from LOWEST to HIGHEST qualification threshold:',[
-      'Non-accredited retail investor (no minimum requirements)',
-      'Accredited investor ($200K income or $1M net worth)',
-      'Qualified client ($2.2M net worth or $1.1M AUM with adviser)',
-      'Qualified purchaser ($5M+ in investments)',
-      'Qualified institutional buyer ($100M+ in securities, institutions only)'
+    ds('Somebody wants your money. What’s first?',[
+      'They tell you their name',
+      'You type it into the website',
+      'You open their Form ADV',
+      'You read about any trouble',
+      'You say yes or no'
     ]),
-    sc('A new hedge fund manager (first fund, $50M target) asks you to invest. The fund is not yet registered with the SEC, has no independent auditor, and the manager will custody assets himself. He shows a backtested track record of 30% annual returns. What do you do?',[
-      {label:'Decline the investment, the combination of no SEC registration, no independent audit, no third-party custody, and backtested (not actual) performance represents an unacceptable concentration of red flags that mirrors the structural conditions of every major alternative investment fraud',outcome:'Correct risk assessment. Any one red flag warrants investigation; all four together should be disqualifying. (1) No registration means no regulatory oversight or public disclosure. (2) No independent audit means no verification of financials. (3) Self-custody means no confirmation assets exist. (4) Backtested returns mean the track record is hypothetical, not actual trading results. This combination mirrors Madoff, Stanford, and virtually every major alternative investment fraud. The 30% returns should increase suspicion, not confidence.',correct:true},
-      {label:'Invest, 30% returns are exceptional and the manager seems trustworthy',outcome:'Dangerous reasoning. Personal trust without structural verification is exactly how fraud victims are recruited. Madoff was one of the most trusted figures on Wall Street, former NASDAQ chairman, philanthropist, industry leader. Every structural safeguard that would have exposed his fraud (registration, independent audit, third-party custody) was absent. Exceptional returns without independent verification should increase skepticism, not confidence.',correct:false},
-      {label:'Invest a small amount to test the waters first',outcome:'There is no safe amount to invest in a structurally unsound fund. If the fund is legitimate, the manager should welcome independent oversight. If the manager resists registration, independent auditing, and third-party custody, the structural conditions for fraud exist regardless of investment size. Start by requesting that the manager address the red flags, not by investing.',correct:false}
+    sc('A new fund wants $10,000 from you. It isn’t registered, nobody checks its books, and it says it “would’ve” made 30% a year. What do you do?',[
+      {label:'Say no',outcome:'Right. It never really made 30%. And nobody can check any of it.',correct:true},
+      {label:'Say yes, because 30% is huge',outcome:'It never happened! It’s a story about what might have.',correct:false},
+      {label:'Put in $1,000, just to see',outcome:'If you can’t check it, there’s no safe amount.',correct:false}
     ]),
-    sl('What percentage of registered investment advisers does the SEC examine annually?',0,50,12,'%'),
+    sl('There are about 15,000 of these money managers. The government checks about 12% of them a year. How many is that?', 500, 15000, 1800, '', '12% of 15,000 is 1,800. So most of them don’t get checked this year. That’s why you should.'),
     tf([
       {s:'The Dodd-Frank Act required hedge fund advisers managing $150M+ to register with the SEC for the first time',a:true},
       {s:'Accredited investors must have $200K+ income or $1M+ net worth excluding primary residence',a:true},
@@ -6295,10 +6315,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
     // PHASE 4, APPLY (Steps 17-18)
     // ═══════════════════════════════════════════
-    q('A financial advisor says: "Regulation just adds costs and makes it harder for ordinary people to invest in alternatives. We\'d all be better off without the accredited investor rules." Evaluate this argument from both sides.',
-      ['The advisor is completely right, regulation should be eliminated','The argument has merit but misses critical context. For the argument: the $1M threshold (set in 1982, now equivalent to $3.2M) is increasingly arbitrary and excludes many sophisticated investors. Compliance costs ($1-3M annually) are passed to investors, reducing net returns. Regulation creates barriers to entry that protect large incumbent managers. Against the argument: without accredited investor rules, unsophisticated investors would face the full complexity of alternatives, lockups, capital calls, leverage, and illiquidity. The Madoff fraud demonstrates that even wealthy, sophisticated investors can be deceived. Regulation provides a flawed but meaningful framework for investor protection.','The advisor is completely wrong, we need more regulation','Regulation only matters for institutional investors'],
+    q('“Let everybody buy hedge funds! It’s not fair,” says a friend. What’s a good answer?',
+      ['You’re right, so drop all the rules','Good point, but the rules protect people','No, because rich people are smarter','It doesn’t matter, because they’re boring'],
       1,
-      'This is a genuine policy debate with legitimate arguments on both sides. The accredited investor standard is a blunt instrument, using wealth as a proxy for sophistication. The 2020 expansion (allowing professional certifications) was a small step toward a knowledge-based standard. The optimal approach likely combines: (1) a modernized threshold reflecting current economics, (2) a knowledge-based qualification path (financial literacy testing or professional credentials), (3) maintained structural protections (registration, independent audit, third-party custody) that protect all investors, and (4) graduated access (some alternatives available to non-accredited investors with additional protections, like interval funds and registered funds of funds).'
+      'Being rich doesn’t make you smart. But you can lose some, and still pay rent. Some people want a test instead.'
     ),
     simulationFinale(
       'Regulatory Due Diligence Assessment',
@@ -6332,13 +6352,13 @@ const lessons: PathwayLesson[] = [
       'Correctly assessing three regulatory profiles: approving the clean fund, investigating the mixed fund, and immediately disqualifying and reporting the fraudulent fund, scoring 9/9.',
       'Regulatory due diligence is the first layer of alternative investment evaluation. The framework: (1) Always search Form ADV on the SEC IAPD database, it\'s free and reveals disciplinary history. (2) Verify independent custody at a recognized institution, not the fund manager or an affiliate. (3) Confirm audit by a recognized firm with alternative fund expertise. (4) Check compliance with Investment Company Act exemptions (investor limits, accredited/qualified status). (5) Investigate any disciplinary history, context matters, but patterns are disqualifying. (6) Report potential fraud, false registration claims and securities law violations should be referred to the SEC. Regulation doesn\'t guarantee safety, but regulatory red flags reliably predict problems.'
     ),
-    summaryCards('Regulation & Compliance in Alternatives', [
+    summaryCards('Why Can’t You Buy This?', [
       { takeaway: 'The regulatory framework creates both investor protection and access barriers', detail: 'Accredited investor rules ($200K income / $1M net worth) limit access to alternatives. Investment Company Act exemptions (3(c)(1) for 100 accredited investors, 3(c)(7) for unlimited qualified purchasers) define fund structure. Dodd-Frank requires $150M+ advisers to register with the SEC. These regulations protect investors from fraud and unsuitable investments, while simultaneously creating barriers that restrict access for millions of capable investors.' },
       { takeaway: 'Form ADV and independent oversight are the investor\'s primary due diligence tools', detail: 'Search the manager\'s Form ADV on the SEC IAPD database before investing, it reveals conflicts, disciplinary history, and business practices for free. Verify independent custody (assets held at a recognized third-party custodian). Confirm audit by a recognized firm. These three checks would have identified Madoff, Stanford, and virtually every major alternative investment fraud. Five minutes of regulatory due diligence can prevent catastrophic losses.' },
       { takeaway: 'Compliance costs reshape the industry while regulation continues to evolve', detail: 'Alternative fund compliance costs have increased 60% since Dodd-Frank, driving industry consolidation toward mega-managers. The SEC examines only 10-15% of advisers annually, self-reported compliance is the norm. The trend is toward greater transparency: the SEC\'s Private Fund Advisers Rule (partially struck down) signals continued push for standardized reporting, fee disclosure, and investor protection. Anticipate increasing regulatory requirements over the next decade.' }
     ]),
     whatsNext(
-      'Regulation & Compliance in Alternatives',
+      'Why Can’t You Buy This?',
       'Alternative Investments Advanced Capstone',
       'Put everything together in the ultimate alternative investments challenge, integrating fund structure, regulation, tax optimization, alternative data, and portfolio construction into comprehensive investment decisions.',
       15
@@ -6364,18 +6384,18 @@ const lessons: PathwayLesson[] = [
   // ===============================================================
   // LESSON 25, ALTERNATIVE INVESTMENTS ADVANCED CAPSTONE
   // ===============================================================
-  L(25,'Alternative Investments Advanced Capstone',60,[
+  L(25,'Where Did the Other 8% Go?',60,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Alternative Investments Advanced Capstone',
-      'In 2023, the Abu Dhabi Investment Authority (ADIA), one of the world\'s largest sovereign wealth funds at $900 billion, allocated 45% of its portfolio to alternatives: 12% private equity, 10% real estate, 8% infrastructure, 7% hedge funds, 5% private credit, and 3% natural resources. This allocation required evaluating fund structures across 40+ jurisdictions, navigating regulations from the SEC to the FCA to MAS, optimizing tax treatment across multiple treaty networks, and deploying alternative data to verify GP claims. Every concept in this course converges in real-world portfolio construction.',
-      'This capstone integrates everything you\'ve learned: fund structuring (LP/GP relationships, waterfall mechanics, side letters), regulation and compliance (SEC registration, accredited investor rules, Form ADV due diligence), tax optimization (asset location, UBTI management, K-1 complexity), alternative data analytics, and portfolio-level allocation across the full spectrum of alternative asset classes.',
+      'Where Did the Other 8% Go?',
+      'A fund says it made 18% a year. You put your money in, and you only keep about 10% (example). Nobody lied to you.',
+      'Put it all together: check it, read it, and count what you really keep.',
       'Integration diagram: Fund Structure + Regulation + Tax + Alt Data + Portfolio Construction converging into comprehensive alternative investment decision-making',
-      { type: 'flow', title: 'Advanced Capstone, Integrating All Domains', nodes: [{ label: 'Fund Structure', value: 'Fund Structure' }, { label: 'Portfolio Allocation', value: 'Portfolio Allocation' }, { label: 'Alternative Data', value: 'Alternative Data' }, { label: 'Every domain converges in real-world alternative investment decisions', value: 'Every domain converges in real-world alternative investment decisions' }], footer: 'Every domain converges in real-world alternative investment decisions', sentiment: 'positive' }
+      { type: 'flow', title: 'From 18% Down to 10% (Example)', nodes: [{ label: 'The fund makes 18%', value: 'That’s what the ad says', sprite: 'chart-up', explain: 'And it’s true.' }, { label: 'It takes its yearly fee', value: 'Now it’s 16%', sprite: 'receipt', explain: 'That’s 2% a year.' }, { label: 'It takes a cut of the gains', value: 'Now it’s 12.8%', sprite: 'pie-slice', explain: 'A fifth of what’s left.' }, { label: 'You pay your taxes', value: 'You keep about 10%', sprite: 'tax-form', explain: 'That’s the only one you can spend.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -6392,27 +6412,27 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The integration framework',
-      'Connecting Structure, Regulation, Tax & Data',
+      'Four Questions to Ask',
       [
-        'Four checks before investing. One: verify the manager on Form ADV, the SEC IAPD filing, 30 minutes of work. Two: read the fund contract for fees and profit split order, European or American waterfall.',
-      'Three: choose vehicles and accounts that lower tax. A 15% gross return as 100% short-term gains nets 9.5%; as long-term gains, 15% nets 11.5%, a 2% gap that compounds. Four: verify claims with SimilarWeb traffic, LinkedIn hiring, Glassdoor reviews.'
+        'Who are they? What does the contract say? What will taxes take? Does anything else back up the story? Asking all four is integrated due diligence.',
+        'Then count what you’d really keep, after everything. That’s your net-of-everything return.',
       ],
       [
-        { term: 'Integrated Due Diligence', definition: 'A comprehensive evaluation framework combining regulatory verification, structural analysis, tax optimization, and alternative data verification to assess alternative investments across all dimensions simultaneously.', example: 'Before committing $50M to a PE fund, the family office runs all four layers: verifies SEC registration (clean), analyzes the LPA (European waterfall, 3% GP co-invest), selects UBTI-blocker vehicle (tax-exempt investor), and triangulates GP growth claims with SimilarWeb and LinkedIn data.' },
-        { term: 'Net-of-Everything Return', definition: 'The actual return received after accounting for management fees, carried interest, fund expenses, tax drag, and structural costs. The only metric that matters for comparing alternative investments.', example: 'A hedge fund reports 18% gross returns. After 2% management fee, 20% carry on profits above 8% hurdle, 0.5% fund expenses, and 25% effective tax rate: the net-of-everything return is approximately 9.8%, barely half the headline number.' }
+        { term: 'Integrated Due Diligence', definition: 'You check the people, the contract, the taxes and the story, all together.', example: 'A used car looks great. But did you check the engine, the price and its history?' },
+        { term: 'Net-of-Everything Return', definition: 'What’s left after every fee and every tax.', example: 'The job pays $20 an hour. After taxes and the bus, it’s more like $15.' }
       ],
       'Four-layer evaluation framework: (1) Regulatory → (2) Structural → (3) Tax → (4) Data Verification, each feeding into the investment decision',
       undefined,
-      { type: 'flow', title: 'Four-Layer Evaluation Framework', nodes: [{ label: 'Integrated investment decision', value: '' }, { label: 'Integrated analysis adds 3-6%+ to net returns vs siloed evaluation', value: 'Integrated analysis adds 3-6%+ to net returns vs siloed evaluation' }], footer: 'Integrated analysis adds 3-6%+ to net returns vs siloed evaluation', sentiment: 'positive' }
+      { type: 'comparison', title: 'How Do You Find Out?', rows: [{ label: 'Who are they?', value: 'Look them up', explain: 'It’s free, and it takes five minutes.' }, { label: 'Who gets paid first?', value: 'Read the contract', explain: 'It should be you.' }, { label: 'What will taxes take?', value: 'Ask before you buy', explain: 'Don’t wait for April.' }, { label: 'Is the story true?', value: 'Find a second clue', explain: 'Try web traffic, reviews or job ads.' }], sentiment: 'positive' }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'A family office is evaluating a $1B PE fund for a $25M commitment. The GP reports 22% gross IRR on prior funds. The family office runs the four-layer framework and finds: (1) SEC registration is clean, (2) American waterfall with low GP co-investment, (3) UBTI risk for the tax-exempt portion of their capital, and (4) SimilarWeb data shows portfolio company web traffic declining 15% while the GP claims accelerating growth. What should the family office prioritize?',
-      ['Invest immediately, 22% gross IRR is exceptional','The alternative data contradiction (Layer 4) is the most urgent finding: declining web traffic directly contradicts the GP\'s growth claims and suggests the 22% IRR may be based on inflated valuations. The structural issues (Layer 2: American waterfall, low GP co-invest) reduce net returns by 1-3%. The UBTI risk (Layer 3) requires vehicle selection correction. All three must be addressed, but the data contradiction calls the entire investment thesis into question.','Ignore all findings, trust the GP\'s track record','Only the tax issue matters, fix UBTI and proceed'],
+      'A fund made 22% a year, and it’s registered. But its boss hardly put any money in, and its best company is losing customers. What do you do?',
+      ['Jump in, because 22% is amazing','Ask hard questions before you pay a cent','Trust it, because it’s registered','Buy it, but don’t tell anybody'],
       1,
-      'Correct! The four-layer framework reveals issues at every level, but the alternative data contradiction is most critical because it challenges the fundamental investment thesis. If portfolio companies are actually declining (not growing), the 22% IRR may be based on unrealized, inflated marks, not genuine value creation. Priority order: (1) Investigate the data contradiction, request GP explanation and additional data verification. (2) If the thesis survives, negotiate structural improvements (European waterfall, higher GP co-invest). (3) Select the UBTI-blocking vehicle. The framework works because each layer surfaces different risks that siloed analysis would miss.',
-      'Not quite. The four-layer framework creates a comprehensive risk picture. While the 22% IRR is attractive, the framework reveals: (1) Clean regulatory profile (good). (2) GP-friendly structure reducing net returns (concerning). (3) UBTI risk for tax-exempt capital (fixable). (4) Alternative data directly contradicting the GP\'s growth narrative (critical red flag). The data contradiction should trigger immediate investigation: are portfolio companies growing or declining? If declining, the 22% IRR may be built on unrealized, overstated marks, and the real returns could be far lower.'
+      'Registered just means they filled out the forms. It doesn’t mean they’re good.',
+      'Registered just means they filled out the forms. It doesn’t mean they’re good.'
     ),
 
     // Step 5, Interactive Graph
@@ -6446,27 +6466,28 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Mastery application',
-      'Building a Complete Alternative Investment Portfolio',
+      'Don’t Do It All at Once',
       [
-        'Spread alternatives across 4-6 types: private equity 25-35%, real estate 15-25%, hedge funds 15-25%, infrastructure 10-15%, private credit 10-15%, venture capital 5-10%. Each does a different job: growth, inflation protection, downside protection, steady cash, yield, big winners.',
-      'Split commitments across 3-4 start years: a 2007 fund bought at peak prices, a 2009 fund bought cheap. Lockups run 7-12 years. Keep 5-10% in cash for capital calls, money the fund demands, and model them quarterly over 5 years.'
+        'A private fund usually drops first, then climbs. That dip is the j-curve effect.',
+        'And nobody knows which year is a good one to start. So start a little in each. That’s vintage year diversification.',
       ],
       [
-        { term: 'Vintage Year Diversification', definition: 'Spreading alternative investment commitments across multiple years to avoid concentration in a single market cycle. The alternative investment equivalent of dollar-cost averaging.', example: 'Instead of committing $100M to PE in 2024 alone, commit $25M each in 2023, 2024, 2025, and 2026, ensuring exposure to multiple entry points and market conditions.' },
-        { term: 'J-Curve Effect', definition: 'The pattern of negative returns in the early years of a PE/VC fund (when fees are charged on committed capital but investments haven\'t appreciated) followed by positive returns in later years as exits occur.', example: 'A PE fund shows -5% returns in Years 1-2 (management fees on uncommitted capital), breaks even by Year 4, and generates 15%+ returns in Years 5-8 as portfolio companies are sold.' }
+        { term: 'Vintage Year Diversification', definition: 'You start in a few different years, so one bad year can’t sink you.', example: 'You plant a few seeds each week, not all of them on one day.' },
+        { term: 'J-Curve Effect', definition: 'You pay fees before anything’s been sold. So it dips, and then it climbs.', example: 'A lemonade stand starts out behind. You had to buy the table.' }
       ],
       'Portfolio allocation model: PE 30%, Real Estate 20%, Hedge Funds 20%, Infrastructure 12%, Private Credit 10%, VC 8%, with vintage year diversification across 4-year commitment cycles',
       undefined,
-      AI25_TEACH2
+      AI25_TEACH2,
+      { recap: 'Look them up, read the contract, and count what you’d keep. Can’t check it? Skip it. There’s always an index fund.' }
     ),
 
     // Step 7, Practice Phase Micro-Check
     microCheck(
-      'A $500M endowment is building its first alternatives portfolio. They plan to commit $200M (40%) to alternatives, all in one year, all to a single PE mega-fund. What are the two most significant risks of this approach?',
-      ['There are no risks, a PE mega-fund is the safest alternative investment','The two most significant risks are: (1) Vintage year concentration, committing 100% in one year means the entire alternatives portfolio depends on a single market entry point. If it\'s a peak year (like 2007), returns will underperform for the entire portfolio life. (2) Manager concentration, a single fund means zero diversification across GP skill, strategy, and sector exposure. If that manager underperforms, the entire alternatives allocation fails. Best practice: diversify across 4+ vintage years and 6-8 managers.','The only risk is fee levels, negotiate better terms','Mega-funds always outperform so concentration doesn\'t matter'],
+      'A college puts $200 million in private funds. It’s all in one fund, in one year. What’s the problem?',
+      ['That’s not nearly enough money','One bad fund or year could sink it','Colleges can’t own private funds','It should’ve waited until next year'],
       1,
-      'Correct! Both vintage year concentration and manager concentration compound each other\'s risk. If the endowment committed $200M in 2007 to a single fund that returned 5% net IRR (below the hurdle), the entire alternatives program would underperform for a decade. By contrast, spreading $50M across 4 vintage years (2024-2027) and 2-3 managers per year would create a diversified portfolio of 8-12 managers across multiple entry points, dramatically reducing the impact of any single poor vintage or underperforming manager. The institutional standard is never to concentrate more than 10-15% of the alternatives allocation in a single GP.',
-      'Not quite. The two key risks are vintage year concentration and manager concentration. Committing everything in one year means the portfolio\'s success depends entirely on the market environment at that single entry point. A 2007 commitment (peak market) vs a 2009 commitment (crisis buying opportunity) shows a 20%+ difference in returns. Manager concentration means the entire program depends on one GP\'s skill, no diversification across investment approach, sector focus, or decision-making. The solution: spread commitments across years and managers.'
+      'Spread it over a few funds, and a few years. Then no single mistake can hurt that much.',
+      'Spread it over a few funds, and a few years. Then no single mistake can hurt that much.'
     ),
 
     // ═══════════════════════════════════════════
@@ -6483,20 +6504,20 @@ const lessons: PathwayLesson[] = [
       ['What role does alternative data play in ongoing portfolio monitoring?','Alternative data enables continuous monitoring between the GP\'s quarterly reports. Track portfolio company web traffic (SimilarWeb) for revenue trends, employee sentiment (Glassdoor) for operational health, hiring/firing patterns (LinkedIn) for strategic direction, and satellite imagery for physical operations. This creates an early warning system: if three data sources show a portfolio company declining while the GP\'s Q3 report shows growth, you can raise questions at the LPAC meeting before the next valuation, potentially influencing the GP to address problems earlier.'],
       ['How does vintage year diversification interact with market cycles?','Vintage diversification is counter-cyclical by design. In boom years (2021), you\'re committing capital at high valuations (likely lower returns). In bust years (2009, 2020), you\'re committing at low valuations (likely higher returns). By committing consistently, you automatically buy more "cheaply" during downturns and less during peaks, similar to dollar-cost averaging. The discipline is emotional: it requires committing capital during crises when most investors retreat. Top endowments maintain commitment pacing through all market environments.']
     ]),
-    ds('Order these due diligence steps from FIRST to LAST when evaluating a new alternative fund:',[
-      'Layer 1: Search Form ADV on SEC IAPD, verify registration and check disciplinary history (30 minutes)',
-      'Layer 1: Confirm independent audit (recognized firm) and independent custody (tier-one custodian)',
-      'Layer 2: Analyze the LPA, waterfall type, fee structure, GP co-investment, key-person clauses',
-      'Layer 2: Negotiate side letter terms, fee reductions, co-investment rights, MFN clauses',
-      'Layer 3: Select correct fund vehicle for tax status and model after-tax returns',
-      'Layer 4: Triangulate GP claims with alternative data, web traffic, credit card data, employee sentiment'
+    ds('You’re checking one last fund. What’s first?',[
+      'You see an ad that says 18%',
+      'You look up who runs it',
+      'You read their contract',
+      'You take out all the fees',
+      'You take out taxes, too',
+      'You compare that to an index fund'
     ]),
-    sc('You manage a $2B pension fund (tax-exempt) evaluating a $100M commitment to a new PE fund. The GP has top-quartile prior funds but offers an American waterfall, 0.5% GP co-invest, and the fund uses leverage. Which vehicle do you enter through, and what terms do you negotiate?',[
-      {label:'Enter through the UBTI-blocking vehicle (avoiding leveraged income UBTI in the tax-exempt pension), and negotiate via side letter for: (1) European waterfall conversion, (2) increased GP co-invest to 3%+, (3) pro-rata co-investment rights at zero fees, (4) MFN clause ensuring best-available terms, and (5) advisory board seat for governance oversight',outcome:'Comprehensive and correct. The UBTI-blocker is essential for a tax-exempt investor in a leveraged fund, preventing UBTI from generating taxes inside the pension. The side letter negotiation addresses every structural weakness: European waterfall protects carry economics, higher GP co-invest improves alignment, co-investment rights reduce blended fees, MFN ensures parity, and the advisory board seat provides governance visibility. On a $100M commitment, these negotiated terms could add $10-20M in net value over the fund life.',correct:true},
-      {label:'Enter through the domestic LP and accept standard terms, the GP has a great track record',outcome:'Two critical errors: (1) A tax-exempt pension fund entering through the domestic LP of a leveraged fund will face UBTI, generating tax obligations inside the pension at punitive trust tax rates. This is the most common and costly vehicle selection mistake. (2) Accepting standard terms without negotiation wastes the leverage of a $100M commitment (2% of the fund). Every structural term has economic value, and large LPs are expected to negotiate.',correct:false},
-      {label:'Skip this fund, leveraged PE is too complex for pension funds',outcome:'Leveraged PE is a core allocation for pension funds globally, CalPERS, CPPIB, and ADIA all invest heavily. The complexity is manageable with proper vehicle selection (UBTI-blocker) and structural negotiation. Avoiding PE due to complexity sacrifices the 3-5% illiquidity premium that pension funds are ideally positioned to capture given their long time horizons.',correct:false}
+    sc('A fund checks out: real bank, fair fees, 14% a year. But it’s locked for 10 years, and you need the money for college in 3. What do you do?',[
+      {label:'Skip it, even though it’s good',outcome:'Right. A great fund is still wrong for you if you need the money sooner.',correct:true},
+      {label:'Put it all in, because it checks out',outcome:'It does check out. But you’d start college with your money stuck.',correct:false},
+      {label:'Put it in, and ask for it back early',outcome:'That’s what the lock is for. They’ll say no.',correct:false}
     ]),
-    sl('What is the typical range of gross-to-net spread (the difference between gross returns and actual net returns) for alternative investments?',0,15,7,'%'),
+    sl('A fund makes 12%. It takes 2% for its fee, and then a fifth of what’s left. What do you keep, before taxes?', 1, 12, 8, '%', '12 minus 2 is 10. A fifth of 10 is 2, so you keep 8.'),
     tf([
       {s:'The four-layer evaluation framework covers regulatory, structural, tax, and alternative data verification',a:true},
       {s:'Vintage year diversification across 4+ years reduces the impact of market timing on alternative portfolio returns',a:true},
@@ -6514,10 +6535,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
     // PHASE 4, APPLY (Steps 17-18)
     // ═══════════════════════════════════════════
-    q('A financial advisor recommends investing $500K in a "private equity fund" that guarantees 20% annual returns, is not SEC-registered, uses the advisor\'s own firm for auditing and custody, and requires wire transfer to an offshore account. Apply the four-layer framework to evaluate this.',
-      ['The guaranteed returns make this a safe investment','Four-layer analysis reveals this is almost certainly fraudulent: Layer 1 (Regulatory): No SEC registration means no oversight or public disclosure, the first red flag. Layer 2 (Structural): No mention of LPA, waterfall, or GP co-investment, suggesting no legitimate fund structure exists. Layer 3 (Tax): Wire transfer to an offshore account with no vehicle documentation suggests money may not be recoverable. Layer 4 (Data): "Guaranteed 20% returns" is impossible in PE, the best funds in history average 20% gross with significant variance. Self-auditing and self-custody eliminate all independent verification. This exhibits every Madoff-style fraud indicator.','Request additional documentation before deciding','Invest a small amount to test the returns'],
+    q('After fees and taxes, a fund would leave you 10% a year. It’s locked for 10 years. An index fund might leave you 8%, and you can sell any day. What should you ask?',
+      ['Which one has the cooler name?','Is 2% more worth being stuck?','Aren’t index funds just for beginners?','Which one’s harder to get into?'],
       1,
-      'This scenario exhibits EVERY fraud indicator simultaneously: (1) No SEC registration, no regulatory oversight. (2) "Guaranteed" returns, no legitimate investment guarantees fixed returns, especially 20%. (3) Self-audit and self-custody, no independent verification. (4) Offshore wire with no documentation, no recovery path. (5) No LPA or fund structure, no LP protections. The four-layer framework would identify this as fraudulent in Layer 1 (30 minutes of regulatory due diligence). Every subsequent layer confirms the assessment. The lesson: the framework doesn\'t just optimize returns, it prevents catastrophic losses from fraud.'
+      'Sometimes it’s worth it, and sometimes it’s not. But now you know which numbers to compare.'
     ),
     simulationFinale(
       'Complete Alternative Investment Portfolio Construction',
@@ -6551,13 +6572,13 @@ const lessons: PathwayLesson[] = [
       'Building a diversified 6-asset-class portfolio across 4 vintage years, proactively managing UBTI through blocker vehicles, and negotiating comprehensive side letter improvements, scoring 9/9.',
       'This capstone demonstrates that alternative investment success requires mastery across every domain: (1) Portfolio construction, 4-6 asset classes, vintage year diversification, manager diversification, and liquidity reserves. (2) Regulatory compliance, verify registration, confirm independent oversight, match funds to investor qualification. (3) Tax optimization, vehicle selection (UBTI-blockers for tax-exempt), asset location, income character management. (4) Structural negotiation, European waterfalls, fee reductions, co-investment rights, GP alignment. (5) Data verification, continuous monitoring using alternative data to verify GP claims and detect problems early. No single layer is sufficient, the compounding advantage of all five layers is what separates institutional-quality results (12-15% net) from mediocre outcomes (8-10% net). You now have the comprehensive framework used by the world\'s best institutional investors.'
     ),
-    summaryCards('Alternative Investments Advanced Capstone', [
+    summaryCards('Where Did the Other 8% Go?', [
       { takeaway: 'The four-layer framework (regulatory, structural, tax, data) creates compound advantages', detail: 'Each layer adds 1-3% to net returns: regulatory verification prevents fraud and identifies red flags. Structural negotiation improves waterfall, fees, and alignment. Tax optimization recovers 1-3% through vehicle selection and asset location. Alternative data verification improves selection and monitoring. Combined: 3-6%+ improvement in net-of-everything returns versus siloed or passive approaches.' },
       { takeaway: 'Portfolio construction requires vintage year and manager diversification', detail: 'Spreading commitments across 4+ vintage years eliminates market timing risk, the difference between a 2007 vintage (5% returns) and a 2009 vintage (25% returns) is enormous. Diversifying across 6-8+ managers prevents GP concentration. Maintaining 5-10% liquid reserves ensures capital call capacity. These construction principles are more important than any single fund selection decision.' },
       { takeaway: 'Net-of-everything returns, not gross returns, determine actual wealth creation', detail: 'An 18% gross return typically becomes 10-12% net after fees (2%), carry (20% of profits), expenses (0.5%), and taxes (20-37%). The gross-to-net spread consumes 40-50% of headline returns. By optimizing every layer, structure, regulation, tax, and data, sophisticated investors narrow this spread by 2-4%, creating millions in additional wealth over long holding periods. The best investors focus relentlessly on what they actually receive, not what the GP reports.' }
     ]),
     whatsNext(
-      'Alternative Investments Advanced Capstone',
+      'Where Did the Other 8% Go?',
       'Wealth Management',
       'Apply your comprehensive knowledge of traditional and alternative investments to the practice of wealth management, integrating estate planning, risk management, client advisory, and multi-generational wealth preservation.',
       15

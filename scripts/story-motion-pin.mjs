@@ -65,8 +65,8 @@ const STORIES = await imported('src/lib/pixel/stories/index.ts');
 const S = await imported('src/lib/mobile-lesson/parts/story.ts');
 const { actorTrack } = await imported('src/lib/mobile-lesson/parts/story-track.ts');
 const T = await imported('src/lib/mobile-lesson/parts/toggle.ts');
-const { ACTOR_ENTER_MS, ACTOR_EXIT_MS, ACTOR_SLIDE_MS } = await imported('src/lib/mobile-lesson/parts/scene.ts');
-const { beatHoldMs, STAMP_STAGGER_MS } = await imported('src/lib/mobile-lesson/clickthrough/timing.ts');
+const { ACTOR_ENTER_MS, ACTOR_EXIT_MS, ACTOR_SLIDE_MS, BEAT_MOTION_MAX_MS } = await imported('src/lib/mobile-lesson/parts/scene.ts');
+const { BEAT_MAX_MS, beatHoldMs, STAMP_STAGGER_MS } = await imported('src/lib/mobile-lesson/clickthrough/timing.ts');
 const N = await imported('src/lib/native-lessons/index.ts');
 // Question scenes are new (2026-10-15). If this module goes while a lesson still uses `scene`, that is reported.
 const QS = await imported('src/lib/mobile-lesson/parts/question-scene.ts').catch(() => null);
@@ -417,10 +417,12 @@ function checkQuestion(screen, step, arts, groups) {
   const rest = play({ art, frame: sc.frame, scale: QS.QUESTION_SCENE_MAX_SCALE ?? 3, cast, prev: null, carry: new Set(), fade: false, labels: sc.labels ?? [], prevLabels: null, labelsAt: 0, strip: null, end: -1, via: 'as drawn', where }, groups);
   return [...atlas, ...featherCheck(where, rest, QS.bandOf(sc, H), 'QUESTION_FEATHER_PX'), ...driftCheck(where, rest, cast, art)];
 }
-function checkAll({ arts, lessons, hold = beatHoldMs, scale }) {
+function checkAll({ arts, lessons, hold = beatHoldMs, scale, longest = BEAT_MOTION_MAX_MS }) {
   holdOf = hold;
   [played, allowedLog.length] = [0, 0];
   const [P, groups] = [[...FACTS.P, ...(scale ? scaleGuard(scale) : [])], new Map()];
+  // A story and a clip are the same player to a learner, so one beat may run as long in either.
+  if (longest !== BEAT_MAX_MS) P.push(`tempo: a story beat may run ${String(longest)}ms and a clip's ${String(BEAT_MAX_MS)}ms`);
   for (const { key, lesson } of lessons) {
     if (!lesson) { P.push(`${key}: the native lesson does not load under node`); continue; }
     lesson.steps.forEach((step, si) => {
@@ -437,6 +439,9 @@ function checkAll({ arts, lessons, hold = beatHoldMs, scale }) {
 async function realInputs() {
   const arts = new Map(await Promise.all(Object.keys(STORIES.STORY_ART_LOADERS).map(async (key) => [key, await STORIES.loadStoryArt(key)])));
   const lessons = await Promise.all(N.nativeLessonKeys().map(async (key) => ({ key, lesson: await N.loadNativeLesson(key) })));
+  // the stories the hands-on lessons borrow (src/lib/lab-lessons) play on the same stage
+  const { resolveLabLessons } = await imported('src/lib/lab-lessons/index.ts');
+  for (const [num, steps] of await resolveLabLessons('personal-finance')) lessons.push({ key: `personal-finance:${String(num)}`, lesson: { steps } });
   return { arts, lessons, scale: readScaleSources(ROOT) };
 }
 
@@ -465,6 +470,7 @@ async function selftest() {
     ['two people in one spot in a question scene', /scene .*characters: /, (x) => { const sc = need(x.lessons[0].lesson.steps.find((s) => s.scene?.cast && maya(s.scene))?.scene, 'a question scene with Maya'); sc.cast.push({ actor: need(other, 'a second character'), do: 'slide', at: { x: maya(sc).at.x + 3, y: maya(sc).at.y } }); }],
     // The hold before 2026-10-15, which counted reading time from the beat's start, so motion ate it.
     ['a hold that reads from the beat\'s start', /reading: /, (x) => { x.hold = (b) => Math.max(Math.min(3500, b.motionMs) + 700, 50 * b.caption.length); }],
+    ['a story beat allowed to run longer than a clip\'s', /tempo: /, (x) => { x.longest = 5000; }],
     ['Atlas in a question scene', /atlas: "atlas"/, (x) => { need(x.lessons[0].lesson.steps.find((s) => s.scene?.cast), 'a question scene with a cast').scene.cast.push({ actor: 'atlas', do: 'slide', at: { x: 30, y: 26 } }); }],
     ['a customer standing on the keeper', /figure: .*the keeper/, (x) => { need(states(x).flatMap((s) => s.cast ?? []).find((c) => c.actor === other && c.at), 'a toggle customer').at.x = KEEPER.x; }],
     ['a bill left lying on the drawer', /contact: drawer .* overlaps bill/, (x) => { const b = need(specs(x).find((s) => s.kind === 'story').beats.find((q) => q.cast?.some((c) => c.actor === 'bill' && c.do === 'exit')), 'a beat that puts the bill away'); b.cast = b.cast.filter((c) => !(c.actor === 'bill' && c.do === 'exit')); }],

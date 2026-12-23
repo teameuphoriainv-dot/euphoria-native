@@ -26,7 +26,7 @@
  */
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { isNativeLesson } from './native-skip.mjs';
+import { isReplacedLesson } from './native-skip.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const imported = (p) => import(pathToFileURL(join(ROOT, p)).href);
@@ -181,7 +181,7 @@ for (const course of wrapped.COURSES) {
   // Capped like the phone (withCappedPractice, 2026-10-01) so W and R stay index-aligned.
   const R = (await raw.loadCourseLessons(course.id)).map((l) => ({ ...l, steps: wrapped.withCappedPractice(l.steps) }));
   W.forEach((lesson, li) => lesson.steps.forEach((step, si) => {
-    if (isNativeLesson(course.id, lesson.num)) { nativeSkipped.add(`${course.id}:${String(lesson.num)}`); return; }
+    if (isReplacedLesson(course.id, lesson.num)) { nativeSkipped.add(`${course.id}:${String(lesson.num)}`); return; }
     const id = `${course.id}:L${lesson.num}:s${si}`;
     const rs = R[li]?.steps?.[si];
     if (!rs) return;
@@ -279,7 +279,7 @@ const rows = [
 
 console.log('QUESTION SHORTENER PIN');
 console.log(`  ${questions} choice questions, ${optionSetsShortened} option sets shortened, ${promptsShortened} prompts shortened`);
-if (nativeSkipped.size) console.log(`  skipped ${nativeSkipped.size} native lesson(s), whose questions native-lesson-pin holds: ${[...nativeSkipped].join(', ')}`);
+if (nativeSkipped.size) console.log(`  skipped ${nativeSkipped.size} lesson(s) replaced whole, whose questions native-lesson-pin and lab-lesson-pin hold: ${[...nativeSkipped].join(', ')}`);
 for (const [label, n, limit] of rows) console.log(`  ${label.padEnd(52)} ${String(n).padStart(4)}   (limit ${limit})`);
 
 const failing = rows.filter(([, n, limit]) => n > limit);

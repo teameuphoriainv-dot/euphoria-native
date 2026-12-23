@@ -933,9 +933,9 @@ export const lesson: NativeLesson = {
   // The raw courseIndex lesson this replaces (fingerprint recomputed 2026-10-17). If the web lesson changes, the
   // fingerprint stops matching, the app falls back to the synced lesson and native-lesson-pin fails printing
   // the new value.
-  source: { fingerprint: '53722447', title: 'Dollar Cost Averaging', reviewedAt: '2026-10-17' },
+  source: { fingerprint: '74da32d0', title: '$20 Every Friday, No Matter What', reviewedAt: '2026-12-23' },
   num: 8,
-  title: 'Dollar Cost Averaging',
+  title: '$20 Every Friday, No Matter What',
   xp: 30,
   steps: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13],
   challenge,

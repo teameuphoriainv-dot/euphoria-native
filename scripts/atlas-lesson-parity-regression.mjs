@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildAtlasLessonContext, ANSWER_FIELDS } from '../src/lib/atlas-lesson-context.ts';
 import { COURSES, loadCourseLessons } from '../src/lib/curriculum/courseIndex.ts';
+import { loadCourseLessons as loadPhoneLessons } from '../src/lib/curriculum/index.ts';
 import { expandSteps, expandedStepIdentities, normalizeStep } from '../src/lib/lesson-steps.ts';
 import { defaultGraphValues, effectiveGraphSliders } from '../src/lib/interactive-graph-model.ts';
 
@@ -130,7 +131,41 @@ for (const course of COURSES) {
 
 assert.ok(maxBytes <= 12_000, `largest lesson context is ${maxBytes} bytes and exceeds the server bound`);
 
-// Inflation Eroder, Portfolio Mixer, and two Compound Growth labs are specialized graph screens
-// rather than prose fallbacks, so the complete corpus contains 293 graph contexts.
-assert.equal(graphScreens, 293, 'all interactive graph screens must carry live controls to Atlas');
-console.log(`atlas lesson parity regression: PASS — ${screens} runtime screens, ${graphScreens} graphs with live controls, max context ${maxBytes} bytes`);
+// 294 graph steps and the 4 explorables (Inflation Eroder, Portfolio Mixer, two Compound Growth labs).
+assert.equal(graphScreens, 298, 'all interactive graph screens must carry live controls to Atlas');
+
+/*
+ * THE PHONE'S OWN CARDS. A deck carries its hints, its goal and its worked answer as data. Until
+ * 2026-12-23 the whole deck went to the tutor as "visible", so a learner stuck on "$2,400 x 6" could be
+ * told $14,400 before trying. Atlas now gets card-words.ts: what the card says, and nothing it is saving.
+ */
+const saved = (card) => {
+  const spec = card.kind === 'interactive' ? card.spec : null;
+  if (spec?.kind === 'answer') return [...spec.hints, ...spec.solution];
+  if (spec?.kind === 'graph') return [spec.model.challenge?.done, spec.model.challenge?.check, ...(spec.puzzle?.hints ?? [])];
+  if (spec?.kind === 'voxel') return [spec.find?.done];
+  if (spec?.kind === 'ledger') return [spec.ask.right, ...spec.ask.wrong];
+  return [];
+};
+let decks = 0;
+for (const course of COURSES) {
+  for (const lessonItem of await loadPhoneLessons(course.id)) {
+    for (const [index, step] of lessonItem.steps.entries()) {
+      if (step.type !== 'mobileDeck') continue;
+      decks += 1;
+      const where = `${course.id}/${lessonItem.num}/${index}`;
+      const context = buildAtlasLessonContext({
+        courseId: course.id, lessonTitle: lessonItem.title, lessonNumber: lessonItem.num, step, normalized: normalizeStep(step),
+        stepIndex: index, total: lessonItem.steps.length, attempted: false, correctSoFar: 0, recentMistakes: [],
+      });
+      const told = JSON.stringify(context);
+      assertNoAnswerKey(context.step.visible, where);
+      assert.ok(told.length <= 12_000, `${where}: ${told.length} characters, and the server refuses more than 12,000`);
+      assert.equal(context.step.visible.cards.length, step.cards.length, `${where}: Atlas cannot see every card`);
+      for (const [i, words] of context.step.visible.cards.entries()) assert.ok(JSON.stringify(words ?? '').length > 12, `${where} card ${i + 1}: Atlas is told nothing about it`);
+      for (const secret of step.cards.flatMap(saved).filter(Boolean)) assert.ok(!told.includes(JSON.stringify(secret).slice(1, -1)), `${where}: Atlas is told "${secret}" before the learner has tried`);
+    }
+  }
+}
+assert.ok(decks > 600, `only ${decks} decks reached this check`);
+console.log(`atlas lesson parity regression: PASS — ${screens} runtime screens, ${graphScreens} graphs with live controls, ${decks} phone decks that keep their answers, max context ${maxBytes} bytes`);

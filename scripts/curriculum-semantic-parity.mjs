@@ -29,7 +29,13 @@ if (args[0] === '--ref') {
   webRef = args.splice(0, 2)[1];
 }
 
-const webRoot = resolve(args[0] ?? join(homedir(), 'euphoriaweb-current'));
+// The same places sync-curriculum.sh looks, in the same order: the first that has the wanted commit.
+const beside = join(import.meta.dirname, '../..');
+const usual = [join(homedir(), 'euphoriaweb-current'), join(beside, 'euphoriaweb-master'), join(beside, 'euphoriaweb')];
+const hasCommit = (dir) => {
+  try { execFileSync('git', ['-C', dir, 'rev-parse', '--verify', `${webRef || 'HEAD'}^{commit}`], { stdio: 'ignore' }); return true; } catch { return false; }
+};
+const webRoot = resolve(args[0] ?? usual.find(hasCommit) ?? usual[0]);
 let sourceRoot = webRoot;
 
 if (webRef) {

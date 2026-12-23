@@ -16,7 +16,7 @@
 import { useState, type ReactNode } from 'react';
 import MaskedView from '@react-native-masked-view/masked-view';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 
 import { AuthoredSvg } from '@/components/authored-svg';
@@ -24,7 +24,9 @@ import { LessonVisual } from '@/components/lesson-visual';
 import { ThemedText } from '@/components/themed-text';
 import { PixelScene } from '@/components/mobile-lesson/PixelScene';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
-import type { MobileCard } from '@/lib/mobile-lesson/types';
+import { Radius } from '@/constants/theme';
+import type { IdeaWord, MobileCard } from '@/lib/mobile-lesson/types';
+import { Duration } from '@/shared/motion/tokens';
 
 /** Entering motion, or none at all when the learner has asked for none. */
 function useEnter(reduced: boolean) {
@@ -83,28 +85,80 @@ const CARD_EDGE_FADE = 28;
 const sameWords = (a?: string, b?: string) =>
   !!a && !!b && a.toLowerCase().replace(/[^a-z0-9]/g, '') === b.toLowerCase().replace(/[^a-z0-9]/g, '');
 
+/** The longest first, so "Sunk Cost Fallacy" wins over the "Sunk Cost" inside it. */
+function pieces(text: string, words: IdeaWord[]): { text: string; word?: IdeaWord }[] {
+  const out: { text: string; word?: IdeaWord }[] = [];
+  const byLength = [...words].sort((a, b) => b.term.length - a.term.length);
+  const letter = /[A-Za-z0-9]/;
+  let from = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    if (i && letter.test(text[i - 1]) && letter.test(text[i])) continue;
+    const word = byLength.find((w) => text.slice(i, i + w.term.length).toLowerCase() === w.term.toLowerCase()
+      && !(letter.test(w.term.slice(-1)) && letter.test(text[i + w.term.length] ?? '')));
+    if (!word) continue;
+    if (i > from) out.push({ text: text.slice(from, i) });
+    from = i + word.term.length;
+    out.push({ text: text.slice(i, from), word });
+    i = from - 1;
+  }
+  if (from < text.length) out.push({ text: text.slice(from) });
+  return out;
+}
+
+/** Past this many characters the words need the room more than the picture does. */
+const LONG_BODY = 200;
+
+/**
+ * The claim, with its new words underlined where they are used. A tap says what one means, in a panel
+ * at the foot of the card, where it shows however far the text has scrolled; VoiceOver gets the same words as actions on the paragraph, since it reads a paragraph whole.
+ */
 export function IdeaCard({ card }: { card: Extract<MobileCard, { kind: 'idea' }> }) {
   const reduced = useReducedMotion();
   const enter = useEnter(reduced);
+  const [open, setOpen] = useState<IdeaWord | null>(null);
+  const words = card.words ?? [];
+  const short = useWindowDimensions().height < 700;
   return (
-    <CardFrame>
-      <Animated.View entering={enter.art}>
-        <PixelScene scene={card.scene} size={128} />
-      </Animated.View>
-      <Animated.View entering={enter.text} style={styles.block}>
-        <ThemedText style={styles.title}>{card.title}</ThemedText>
-        <ThemedText style={styles.body}>{card.body}</ThemedText>
-      </Animated.View>
-    </CardFrame>
+    <View style={styles.frame}>
+      <CardFrame>
+        <Animated.View entering={enter.art}>
+          <PixelScene scene={card.scene} size={card.body.length > LONG_BODY ? (short ? 48 : 96) : 128} />
+        </Animated.View>
+        <Animated.View entering={enter.text} style={styles.block}>
+          <ThemedText style={styles.title}>{card.title}</ThemedText>
+          {card.body.split(/\n\n/).map((paragraph, i) => {
+            const parts = pieces(paragraph, words);
+            const inside = parts.flatMap((p) => (p.word ? [p.word] : []));
+            return (
+              <ThemedText
+                key={i}
+                style={styles.body}
+                accessibilityActions={inside.map((w) => ({ name: w.term, label: `What ${w.term} means` }))}
+                onAccessibilityAction={(e) => setOpen(inside.find((w) => w.term === e.nativeEvent.actionName) ?? null)}>
+                {parts.map((p, k) => (p.word ? (
+                  <ThemedText key={k} style={styles.word} suppressHighlighting onPress={() => setOpen((o) => (o === p.word ? null : p.word ?? null))}>{p.text}</ThemedText>
+                ) : p.text))}
+              </ThemedText>
+            );
+          })}
+        </Animated.View>
+      </CardFrame>
+      {open ? (
+        <Animated.View key={open.term} entering={reduced ? undefined : FadeInDown.duration(Duration.fast)} style={styles.meaning}>
+          <Pressable onPress={() => setOpen(null)} accessibilityRole="button" accessibilityHint="Closes this" style={styles.meaningPad}>
+            <ThemedText style={styles.meaningWord}>{open.term}</ThemedText>
+            <ThemedText style={styles.meaningText}>{open.definition}</ThemedText>
+            {open.example ? <ThemedText style={styles.meaningExample}>{open.example}</ThemedText> : null}
+          </Pressable>
+        </Animated.View>
+      ) : null}
+    </View>
   );
 }
 
 /**
- * One piece of vocabulary.
- *
- * The web slide highlights up to four terms inline and opens each in a popover. That is a good
- * desktop affordance and a bad phone one: it buries the definition behind a tap on a word the
- * learner has to notice first. Here the word IS the card, so the definition cannot be missed.
+ * One piece of vocabulary, for a hand-written lesson. A slide's own new words are explained in the
+ * sentence that uses them, with a tap for more (IdeaCard).
  */
 export function TermCard({ card }: { card: Extract<MobileCard, { kind: 'term' }> }) {
   const reduced = useReducedMotion();
@@ -191,6 +245,12 @@ const styles = StyleSheet.create({
     color: LessonColors.text,
     textAlign: 'center',
   },
+  word: { color: LessonColors.accent, fontFamily: LessonTypography.bodyMedium.fontFamily, textDecorationLine: 'underline', textDecorationStyle: 'dotted' },
+  meaning: { position: 'absolute', left: 8, right: 8, bottom: 4, borderRadius: Radius.lg, borderWidth: 1, borderColor: LessonColors.border, backgroundColor: LessonColors.backgroundElement },
+  meaningPad: { gap: 4, padding: 14 },
+  meaningWord: { ...LessonTypography.smallBold, color: LessonColors.accent },
+  meaningText: { ...LessonTypography.small, color: LessonColors.text },
+  meaningExample: { ...LessonTypography.small, color: LessonColors.mutedForeground },
   takeaway: {
     ...LessonTypography.heading,
     color: LessonColors.text,

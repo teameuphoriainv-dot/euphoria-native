@@ -13,69 +13,69 @@ import type { PathwayLesson } from '../types';
 // ═══════════════════════════════════════════════════════════════
 
 // ─── LESSON 10 (Capstone) ───
-const WM10_HOOK: AnimatedVisual = { type: 'grid', title: 'Wealth Management: The Complete Framework', items: [{ label: 'Build & Preserve', value: 'Five pillars', color: '#A451E6' }, { label: 'Tax-Advantaged Investing', value: '401k, Roth, HSA', color: '#10B981' }, { label: 'Estate & Insurance', value: 'Trusts, ILITs', color: '#3B82F6' }, { label: 'Retirement & Advisors', value: '4% rule, fiduciaries', color: '#F59E0B' }], footer: 'Eight disciplines, one integrated strategy', sentiment: 'positive' };
-const WM10_TEACH1: AnimatedVisual = { type: 'flow', title: 'The Integrated Wealth Management System', nodes: [{ label: 'EARN: career & business sets tax bracket', color: '#10B981' }, { label: 'SAVE: funds tax-advantaged accounts', color: '#3B82F6' }, { label: 'INVEST: drives asset location strategy', color: '#F59E0B' }, { label: 'PROTECT: trusts & insurance shape estate', color: '#EF4444' }, { label: 'TRANSFER: end goal shapes every decision', color: '#A451E6' }], footer: 'Every decision affects every other decision', sentiment: 'positive' };
+const WM10_HOOK: AnimatedVisual = { type: 'flow', title: 'One Choice Changes the Next', nodes: [{ label: 'You get a big raise', value: 'So your tax rate goes up', sprite: 'paycheck', explain: 'Nice problem to have.' }, { label: 'So you use a 401(k)', value: 'And pay less tax today', sprite: 'piggy-bank', explain: 'You’ll pay it later, when your rate’s lower.' }, { label: 'So your bonds go in there', value: 'Their interest isn’t taxed yet', sprite: 'vault', explain: 'Stocks can go somewhere else.' }, { label: 'So your kids get the Roth', value: 'They won’t owe tax on it', sprite: 'gift', explain: 'And it all started with a raise.' }] };
+const WM10_TEACH1: AnimatedVisual = { type: 'comparison', title: 'A Bond Pays You $500 (Example)', rows: [{ label: 'In a regular account', value: 'You keep $380', explain: 'This year, 24% goes to tax.' }, { label: 'In an IRA', value: 'You keep $500', explain: 'There’s no tax while it’s in there.' }], sentiment: 'positive' };
 
 // ─── LESSON 11 (Asset Location) ───
-const WM11_TEACH2: AnimatedVisual = { type: 'flow', title: 'Tax-Efficient Withdrawal Sequencing', nodes: [{ label: '1. RMDs first (mandatory)', color: '#EF4444' }, { label: '2. Taxable accounts (preserve tax-advantaged growth)', color: '#F59E0B' }, { label: '3. Tax-deferred 401k/IRA (fill lower brackets)', color: '#3B82F6' }, { label: '4. Roth last (compound tax-free longest)', color: '#10B981' }], footer: 'TLH adds ~1.8%/yr (Wealthfront)', sentiment: 'positive' };
+const WM11_TEACH2: AnimatedVisual = { type: 'flow', title: 'Three Accounts, One Order', nodes: [{ label: 'First, the regular account', value: 'You only pay tax on the gain', sprite: 'wallet', explain: 'So it’s a small bill.' }, { label: 'Next, your IRA', value: 'You pay tax on all of it', sprite: 'tax-form', explain: 'So take out a little each year.' }, { label: 'Last, your Roth', value: 'You pay no tax', sprite: 'vault', explain: 'So let it grow the longest.' }] };
 
 // ─── LESSON 12 (Social Security) ───
-const WM12_TEACH1: AnimatedVisual = { type: 'flow', title: 'How Social Security Benefits Are Calculated', nodes: [{ label: 'Highest 35 years of earnings → AIME', color: '#3B82F6' }, { label: 'Progressive formula → PIA (benefit at FRA 67)', color: '#A451E6' }, { label: 'Claim at 62: −30% permanent reduction', color: '#EF4444' }, { label: 'Delay to 70: +24% delayed credits', color: '#10B981' }], footer: 'Only 4% of retirees claim at the optimal time', sentiment: 'positive' };
-const WM12_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Medicare Enrollment & IRMAA', rows: [{ label: 'Eligibility', value: 'Age 65-7-month enrollment window' }, { label: 'Late enrollment penalty', value: '10% Part B premium per 12 months missed, for life' }, { label: 'IRMAA threshold', value: '$103K single / $206K married, based on income 2 years prior' }, { label: 'HSA', value: 'Triple tax advantage, but no contributions once on Medicare' }], footer: 'Manage income in the 2 years before 65', sentiment: 'positive' };
+const WM12_TEACH1: AnimatedVisual = { type: 'flow', title: 'From Your Job to Your Check', nodes: [{ label: 'You work, and pay in', value: '6.2% of your pay', sprite: 'paycheck', explain: 'Your boss puts in 6.2%, too.' }, { label: 'They pick your 35 best years', value: 'A year with no job counts as $0', sprite: 'calendar', explain: 'So 35 years beats 30.' }, { label: 'They work out your full check', value: 'That’s if you start at 67', sprite: 'calculator', explain: 'It goes up with prices, too.' }, { label: 'You pick when to start', value: 'Any time from 62 to 70', sprite: 'clock', explain: 'This part’s up to you.' }] };
+const WM12_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Signing Up Late for Medicare, 2027', rows: [{ label: 'On time', value: '$209 a month', explain: 'That’s the usual price for doctor visits.' }, { label: '2 years late', value: 'About $251 a month', explain: 'It’s 10% extra for each year, unless you had insurance at work.' }, { label: '5 years late', value: 'About $314 a month', explain: 'And it never goes back down.' }], sentiment: 'negative' };
 
 // ─── LESSON 13 (HSAs) ───
-const WM13_TEACH1: AnimatedVisual = { type: 'comparison', title: 'HSA: The Only Triple Tax Advantage', rows: [{ label: 'HSA', value: 'Deductible IN + tax-free growth + tax-free OUT (3 advantages)' }, { label: 'Traditional IRA', value: 'Deductible IN + tax-deferred growth, taxed OUT (1.5)' }, { label: 'Roth IRA', value: 'After-tax IN + tax-free growth + tax-free OUT (2)' }, { label: '2024 family limit', value: '$8,300, invested 35 yrs at 8% = $1.1M tax-free' }], footer: 'Only 9% of HSA holders invest their funds', sentiment: 'positive' };
-const WM13_TEACH2: AnimatedVisual = { type: 'flow', title: 'The HSA Lifecycle', nodes: [{ label: 'Accumulation (30-65): invest & save receipts', color: '#10B981' }, { label: 'Medicare integration (65-75): pay premiums tax-free', color: '#3B82F6' }, { label: 'Distribution & estate (75+): spouse inherits tax-free', color: '#A451E6' }], footer: 'Long-term care is the largest unfunded healthcare risk', sentiment: 'positive' };
+const WM13_TEACH1: AnimatedVisual = { type: 'flow', title: 'The Shoebox Trick (Example)', nodes: [{ label: 'You get a $300 bill', value: 'Pay it with cash', sprite: 'receipt', explain: 'Not from your HSA.' }, { label: 'Keep the receipt', value: 'In a shoebox, or on your phone', sprite: 'phone', explain: 'A photo works.' }, { label: 'Leave the $300 invested', value: 'In 20 years, it’s $1,400', sprite: 'chart-up', explain: 'That’s if it earns 8% a year.' }, { label: 'Now pay yourself back', value: 'Take out $300, tax-free', sprite: 'wallet', explain: 'And the other $1,100 is still in there.' }] };
+const WM13_TEACH2: AnimatedVisual = { type: 'flow', title: 'Your HSA, Your Whole Life', nodes: [{ label: 'Now', value: 'Put money in, and invest it', sprite: 'seedling', explain: 'Pay small bills with cash, if you can.' }, { label: 'At 65', value: 'It can pay for Medicare', sprite: 'first-aid', explain: 'Once you’re on Medicare, you can’t add more.' }, { label: 'After 65', value: 'You can spend it on anything', sprite: 'gift', explain: 'If it’s not for your health, you pay tax, like with an IRA.' }] };
 
 // ─── LESSON 14 (Real Estate) ───
-const WM14_TEACH1: AnimatedVisual = { type: 'grid', title: 'Four Pillars of Real Estate Wealth', items: [{ label: 'Appreciation', value: '3-5%/yr nationally', color: '#10B981' }, { label: 'Rental Income', value: '5-10% cash-on-cash', color: '#3B82F6' }, { label: 'Tax Benefits', value: 'Depreciation shelters income', color: '#F59E0B' }, { label: 'Leverage', value: '20% down = 5x amplification', color: '#A451E6' }], footer: '5% appreciation on 5x leverage = 25% equity return', sentiment: 'positive' };
-const WM14_TEACH2: AnimatedVisual = { type: 'flow', title: 'The 1031 Exchange Chain', nodes: [{ label: 'Property A: sell, defer all capital gains', color: '#3B82F6' }, { label: 'Property B: reinvest within 180 days', color: '#A451E6' }, { label: 'Property C: chain exchanges indefinitely', color: '#F59E0B' }, { label: 'Step-up in basis at death: taxes eliminated', color: '#10B981' }], footer: 'Cost segregation accelerates depreciation; opportunity zones zero out gains after 10 yrs', sentiment: 'positive' };
+const WM14_TEACH1: AnimatedVisual = { type: 'flow', title: 'A Year With a Rental (Example)', nodes: [{ label: 'Rent comes in', value: '$24,000', sprite: 'house', explain: 'That’s $2,000 a month.' }, { label: 'Bills and the loan go out', value: '$20,000', sprite: 'receipt', explain: 'And the dishwasher broke.' }, { label: 'You keep $4,000', value: 'Real cash', sprite: 'wallet', explain: 'It’s in your bank.' }, { label: 'Now subtract $10,000', value: 'That’s depreciation', sprite: 'tax-form', explain: 'On paper, you lost money. So there’s no tax on that $4,000.' }] };
+const WM14_TEACH2: AnimatedVisual = { type: 'flow', title: 'Tick, Tock', nodes: [{ label: 'Day 0', value: 'You sell', sprite: 'house', explain: 'Somebody else holds the cash. If you touch it, the deal’s off.' }, { label: 'Day 45', value: 'You’ve picked the next one', sprite: 'magnifier', explain: 'In writing.' }, { label: 'Day 180', value: 'You’ve bought it', sprite: 'key', explain: 'And there’s no tax yet.' }] };
 
 // ─── LESSON 15 (Business Owner) ───
-const WM15_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Entity Selection for Tax Optimization', rows: [{ label: 'Sole Proprietor', value: '15.3% SE tax on ALL profit, no protection' }, { label: 'LLC', value: 'Asset protection + flexible taxation' }, { label: 'S-Corporation', value: 'Salary/distribution split saves ~$15,300/yr on $200K' }, { label: 'C-Corporation', value: '21% flat rate, QSBS excludes up to $10M in gains' }], footer: 'Most businesses earning $80K+ benefit from S-Corp election', sentiment: 'positive' };
-const WM15_TEACH2: AnimatedVisual = { type: 'bars', title: 'Exit Planning Multiplies Business Value', items: [{ label: 'No planning', value: 33, displayValue: '3x earnings' }, { label: '1-year plan', value: 67, displayValue: '5x earnings' }, { label: '5+ year plan', value: 100, displayValue: '7-8x earnings' }], footer: 'Systems, recurring revenue & documentation drive valuation', sentiment: 'positive' };
+const WM15_TEACH1: AnimatedVisual = { type: 'flow', title: 'Where Does $100,000 Go? (Example)', nodes: [{ label: 'Your shop makes $100,000', value: 'That’s after the bills', sprite: 'food', explain: 'Lots of cake.' }, { label: '$60,000 is your pay', value: 'It gets the extra tax', sprite: 'paycheck', explain: 'That’s Social Security and Medicare.' }, { label: '$40,000 is your profit', value: 'It skips the extra tax', sprite: 'wallet', explain: 'You still owe income tax on it.' }, { label: 'You save about $4,900', value: 'Every year', sprite: 'piggy-bank', explain: 'Minus some extra paperwork.' }] };
+const WM15_TEACH2: AnimatedVisual = { type: 'bars', title: 'Both Shops Make $200,000 a Year (Example)', items: [{ label: 'It stops when you’re sick', value: 400000, displayValue: '$400,000', sprite: 'clock', explain: 'That’s 2 times. Nobody wants to buy your job.' }, { label: 'It runs without you', value: 1000000, displayValue: '$1 million', sprite: 'factory', explain: 'That’s 5 times, for the same profit!' }], sentiment: 'positive' };
 
 // ─── LESSON 16 (Divorce) ───
-const WM16_TEACH1: AnimatedVisual = { type: 'comparison', title: 'After-Tax Value: $500K House vs $500K 401(k)', rows: [{ label: '$500K Home Equity', value: 'No embedded tax, ~$500K after-tax' }, { label: '$500K Traditional 401(k)', value: 'Taxed at ordinary rates, ~$315K after-tax' }, { label: 'Hidden gap', value: '$185K, same face value, unequal split' }], footer: 'Always compare after-tax values, not face values', sentiment: 'negative' };
-const WM16_TEACH2: AnimatedVisual = { type: 'flow', title: 'The QDRO Process', nodes: [{ label: 'Divorce decree specifies the split', color: '#3B82F6' }, { label: 'QDRO sent to retirement plan administrator', color: '#A451E6' }, { label: 'Receiving spouse rolls funds into own IRA', color: '#10B981' }, { label: 'Result: tax-free, penalty-free transfer', color: '#10B981' }], footer: 'QDRO recipients under 59.5 can withdraw 401(k) funds penalty-free', sentiment: 'positive' };
+const WM16_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Is It Mine, or Ours?', rows: [{ label: 'Money I had before', value: 'Mine', explain: 'As long as I kept it separate.' }, { label: 'A gift from my grandma', value: 'Mine', explain: 'Same deal. Don’t mix it in.' }, { label: 'My paycheck while married', value: 'Ours', explain: 'Even if it only has my name on it.' }, { label: 'A car we bought together', value: 'Ours', explain: 'That one’s easy.' }], sentiment: 'positive' };
+const WM16_TEACH2: AnimatedVisual = { type: 'flow', title: 'How to Split a 401(k)', nodes: [{ label: 'The judge says who gets what', value: 'You each get a part', sprite: 'scales', explain: 'It’s written down.' }, { label: 'The court signs the QDRO', value: 'It goes to the 401(k) company', sprite: 'tax-form', explain: 'Don’t skip this one.' }, { label: 'They move your part', value: 'Into your own account', sprite: 'arrow-split', explain: 'It doesn’t stop at your bank first.' }, { label: 'No tax, and no penalty', value: 'Until you take it out', sprite: 'shield', explain: 'Then you pay tax, like anybody else.' }] };
 
 // ─── LESSON 17 (Behavioral) ───
-const WM17_TEACH1: AnimatedVisual = { type: 'comparison', title: 'The Behavior Gap (DALBAR 30-Year Study)', rows: [{ label: 'S&P 500 annual return', value: '10.65%' }, { label: 'Average investor return', value: '7.13%' }, { label: 'Behavior gap', value: '3.52%/yr, buying high, selling low' }, { label: 'Cost on $100K over 30 years', value: '$1.3M ($2.1M vs $800K)' }], footer: 'The biggest threat to your wealth is you', sentiment: 'negative' };
-const WM17_TEACH2: AnimatedVisual = { type: 'grid', title: 'Three Defenses Against Your Brain', items: [{ label: 'Investment Policy Statement', value: 'Written rules remove emotion', color: '#3B82F6' }, { label: 'Automation', value: 'Auto-contribute & rebalance', color: '#10B981' }, { label: 'Behavioral Coach', value: 'Advisor worth 1.5%/yr', color: '#A451E6' }], footer: 'Systems beat emotions, advised investors 7x less likely to panic-sell', sentiment: 'positive' };
+const WM17_TEACH1: AnimatedVisual = { type: 'flow', title: 'How to Lose Money in a Good Fund', nodes: [{ label: 'Stocks go up, and you feel great', value: 'So you buy', sprite: 'chart-up', explain: 'The price is already high.' }, { label: 'Stocks drop, and you feel sick', value: 'So you sell', sprite: 'chart-down', explain: 'The price is already low.' }, { label: 'Stocks come back', value: 'But you’re not in them', sprite: 'hourglass', explain: 'You’re waiting until it feels safe.' }, { label: 'The fund made money', value: 'And you didn’t', sprite: 'piggy-crack', explain: 'Same fund. Different you.' }] };
+const WM17_TEACH2: AnimatedVisual = { type: 'comparison', title: 'It’s Crash Day', rows: [{ label: 'You, with no plan', value: 'Sell everything', explain: 'You felt sick, so you had to do something.' }, { label: 'You, with a plan', value: 'Read the page', explain: 'You already decided. So you go for a walk.' }], sentiment: 'positive' };
 
 // ─── LESSON 18 (Alternatives) ───
-const WM18_TEACH1: AnimatedVisual = { type: 'grid', title: 'The Alternatives Universe', items: [{ label: 'Private Equity', value: '15-20%+ returns, illiquid', color: '#A451E6' }, { label: 'Venture Capital', value: 'Highest potential & risk', color: '#10B981' }, { label: 'Hedge Funds', value: 'Varied strategies', color: '#F59E0B' }, { label: 'Real Assets', value: 'Inflation protection, income', color: '#3B82F6' }], footer: 'Illiquidity premium: 3-5% over public equities', sentiment: 'positive' };
-const WM18_TEACH2: AnimatedVisual = { type: 'flow', title: 'How Individuals Can Access Alternatives', nodes: [{ label: 'Public: REITs, BDCs, MLPs, no minimums, liquid', color: '#10B981' }, { label: 'Semi-liquid: interval funds, Fundrise, $500-$25K', color: '#3B82F6' }, { label: 'Private: direct PE, hedge funds, VC, $250K-$5M+', color: '#A451E6' }], footer: 'Keep total alternatives at 10-30% of portfolio', sentiment: 'positive' };
+const WM18_TEACH1: AnimatedVisual = { type: 'comparison', title: '$10,000 After 10 Years (Example)', rows: [{ label: 'An index fund', value: '$25,900', explain: 'It earned 10% a year, and you could leave any day.' }, { label: 'A great private fund', value: '$31,100', explain: 'It earned 12%, if you picked the right one.' }, { label: 'A bad private fund', value: '$16,300', explain: 'It earned 5%, and you couldn’t get out.' }], sentiment: 'positive' };
+const WM18_TEACH2: AnimatedVisual = { type: 'flow', title: 'What Does It Take to Get In?', nodes: [{ label: 'A REIT', value: 'The price of one share', sprite: 'house', explain: 'Leave any day you want.' }, { label: 'An interval fund', value: 'About $2,500', sprite: 'clock', explain: 'Leave a few times a year.' }, { label: 'A fund-of-funds', value: 'About $100,000', sprite: 'funnel', explain: 'And two sets of fees.' }, { label: 'A private fund', value: '$250,000 or more', sprite: 'vault', explain: 'See you in 10 years.' }] };
 
 // ─── LESSON 19 (International) ───
-const WM19_TEACH1: AnimatedVisual = { type: 'comparison', title: 'International Reporting Requirements', rows: [{ label: 'FBAR (FinCEN 114)', value: 'Aggregate foreign accounts over $10,000 at any point' }, { label: 'FATCA (Form 8938)', value: 'Foreign assets over $50K year-end (US residents)' }, { label: 'Foreign Tax Credit', value: 'Dollar-for-dollar credit, eliminates double taxation' }, { label: 'Penalty for non-filing', value: '$10,000+ per account per year' }], footer: '113 countries report US account holders to the IRS', sentiment: 'negative' };
-const WM19_TEACH2: AnimatedVisual = { type: 'flow', title: 'Eliminating Double Taxation', nodes: [{ label: 'Foreign income earned', color: '#3B82F6' }, { label: 'Identify income type & apply tax treaty', color: '#A451E6' }, { label: 'Claim Foreign Tax Credit or FEIE ($126,500)', color: '#10B981' }, { label: 'Avoid PFICs, use US-domiciled funds', color: '#F59E0B' }], footer: 'You pay the higher of the two countries’ rates, not both', sentiment: 'positive' };
+const WM19_TEACH1: AnimatedVisual = { type: 'comparison', title: 'You Work in Another Country (Example)', rows: [{ label: 'American tax on your pay', value: '$10,000', explain: 'Every citizen owes it, wherever they live.' }, { label: 'You already paid France', value: '$8,000', explain: 'That counts.' }, { label: 'So you still owe America', value: '$2,000', explain: 'You end up paying the bigger of the two, not both.' }], sentiment: 'positive' };
+const WM19_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Which One Helps You More?', rows: [{ label: 'You live in France', value: 'Use the credit', explain: 'You already paid a lot of tax there.' }, { label: 'You live in Dubai', value: 'Skip part of your pay', explain: 'You paid no tax there, so there’s nothing to take off.' }, { label: 'You just visited for a week', value: 'Neither one', explain: 'You have to really live there.' }], sentiment: 'positive' };
 
 // ─── LESSON 20 (Concentrated Stock) ───
-const WM20_TEACH1: AnimatedVisual = { type: 'metric', title: 'The Concentration Problem', value: 'Only 4%', detail: 'of stocks (1926-2016) created ALL net market wealth, 96% matched T-bills (Bessembinder)', footer: 'Enron employees lost $1.2B in 401(k)s, and their jobs', sentiment: 'negative' };
-const WM20_TEACH2: AnimatedVisual = { type: 'grid', title: 'Diversification Strategies', items: [{ label: '10b5-1 Plan', value: 'Systematic insider selling', color: '#3B82F6' }, { label: 'Exchange Fund', value: 'Diversify without taxes', color: '#10B981' }, { label: 'Protective Collar', value: 'Cap downside & upside', color: '#F59E0B' }, { label: 'Charitable (DAF)', value: 'Donate stock, avoid gains', color: '#A451E6' }], footer: 'Target: no single position above 10% of net worth', sentiment: 'positive' };
+const WM20_TEACH1: AnimatedVisual = { type: 'bars', title: 'Out of 100 Stocks, Who Made the Money?', items: [{ label: 'The big winners', value: 4, displayValue: '4', sprite: 'trophy', explain: 'These made all the extra money, from 1926 to 2016.' }, { label: 'All the rest', value: 96, displayValue: '96', sprite: 'dice', explain: 'Put together, they did about as well as super-safe government loans.' }], sentiment: 'positive' };
+const WM20_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Four Ways Out', rows: [{ label: 'Sell a little at a time', value: 'The tax gets spread out', explain: 'Simple, and it works for almost anybody.' }, { label: 'Swap it for a mix', value: 'The tax waits', explain: 'But you’re stuck for 7 years.' }, { label: 'Give some away', value: 'No tax on that part', explain: 'And a charity gets all of it.' }, { label: 'Set a floor and a ceiling', value: 'You can sleep at night', explain: 'But if it doubles, you miss out.' }], sentiment: 'positive' };
 
 // ─── LESSON 21 (Wealth Transfer) ───
-const WM21_TEACH2: AnimatedVisual = { type: 'grid', title: 'Advanced Transfer Strategies', items: [{ label: 'CLAT', value: 'Charity gets annuity, heirs get remainder', color: '#10B981' }, { label: 'Installment Sale to IDGT', value: 'No capital gains, growth above AFR is free', color: '#3B82F6' }, { label: 'GST Exemption', value: '$13.61M shields all future generations', color: '#A451E6' }, { label: 'Dynasty Trust', value: '$13.61M at 7% = $789M in 60 yrs', color: '#F59E0B' }], footer: 'Compounds tax-free across unlimited generations', sentiment: 'positive' };
+const WM21_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Who Gets Paid First?', rows: [{ label: 'The box that pays you back', value: 'You, then your kids', explain: 'You’re safe, even if the shares flop.' }, { label: 'The charity box', value: 'A charity, then your kids', explain: 'You do some good on the way.' }, { label: 'The IOU', value: 'You, a little each year', explain: 'Your kids get what it grows into.' }], sentiment: 'positive' };
 
 // ─── LESSON 22 (Impact Investing) ───
-const WM22_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Building Your Values Portfolio', rows: [{ label: 'Thematic Investing', value: 'Clean energy, water, housing, target megatrends' }, { label: 'Impact Measurement', value: 'IRIS+ metrics, the GAAP of impact' }, { label: 'Greenwashing Risk', value: 'SEC fined BNY Mellon $1.5M for false ESG claims' }, { label: 'Due Diligence', value: 'Verify methodology, check holdings, demand reports' }], footer: 'Measurement separates real impact from marketing', sentiment: 'positive' };
+const WM22_TEACH2: AnimatedVisual = { type: 'flow', title: 'Before You Buy a “Green” Fund', nodes: [{ label: 'Look at what it owns', value: 'The top 10 companies', sprite: 'magnifier', explain: 'You might be surprised.' }, { label: 'Look at the fee', value: 'Some cost a lot more', sprite: 'price-tag', explain: 'Good causes can still have bad fees.' }, { label: 'Look for proof', value: 'Numbers, and somebody who checked', sprite: 'check-badge', explain: 'A leaf isn’t proof.' }] };
 
 // ─── LESSON 23 (Retirement Income) ───
-const WM23_TEACH2: AnimatedVisual = { type: 'flow', title: 'The Retirement Income Pyramid', nodes: [{ label: 'Social Security: guaranteed base (delay to 70 = +77%)', color: '#10B981' }, { label: 'Annuities (SPIA): guaranteed middle layer', color: '#3B82F6' }, { label: 'Portfolio withdrawals: variable top layer', color: '#F59E0B' }, { label: 'Roth conversions before age 73 cut future RMDs', color: '#A451E6' }], footer: 'Layered income floor reduces sequence-of-returns risk', sentiment: 'positive' };
+const WM23_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Where Does the Paycheck Come From?', rows: [{ label: 'Social Security', value: 'A check for life', explain: 'And it goes up with prices.' }, { label: 'An annuity', value: 'A check for life', explain: 'But the insurance company keeps your pile.' }, { label: 'Your own savings', value: 'You decide', explain: 'It can grow, and it can run out.' }], sentiment: 'positive' };
 
 // ─── LESSON 24 (Technology) ───
-const WM24_TEACH2: AnimatedVisual = { type: 'flow', title: 'The Future Wealth Management Stack', nodes: [{ label: 'Robo-advisors: portfolio construction & TLH', color: '#3B82F6' }, { label: 'AI: financial planning & scenario analysis', color: '#A451E6' }, { label: 'Blockchain: tokenized assets, lower friction', color: '#F59E0B' }, { label: 'Human advisors: behavioral coaching & complex planning', color: '#10B981' }], footer: 'Winners leverage all four layers, not one over the others', sentiment: 'positive' };
+const WM24_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Who’s Better at It?', rows: [{ label: 'Doing the same thing every day', value: 'The robot', explain: 'It never gets bored.' }, { label: 'Not panicking', value: 'The robot', explain: 'It doesn’t read the news.' }, { label: '“Should I help my mom, or save?”', value: 'A person', explain: 'That’s not a math problem.' }], sentiment: 'positive' };
 
 // ─── LESSON 25 (Advanced Capstone) ───
-const WM25_TEACH1: AnimatedVisual = { type: 'metric', title: 'The Integration Premium', value: '2-4%/yr', detail: 'Coordinated tax, fees, behavior & estate planning vs siloed management', footer: 'Compounds to $1.8M+ over 30 years on a $1M portfolio', sentiment: 'positive' };
-const WM25_TEACH2: AnimatedVisual = { type: 'flow', title: 'Your Wealth Management Blueprint', nodes: [{ label: 'EARN & SAVE: max accounts, automate 20-30%', color: '#10B981' }, { label: 'INVEST & PROTECT: robo-advisor, umbrella, ILIT', color: '#3B82F6' }, { label: 'TRANSFER: living trust, GRATs, dynasty trust', color: '#A451E6' }, { label: 'INTEGRATE: annual review across all five pillars', color: '#F59E0B' }], footer: 'Review the full plan annually with your advisory team', sentiment: 'positive' };
+const WM25_TEACH1: AnimatedVisual = { type: 'flow', title: 'One Move, Three Wins (Example)', nodes: [{ label: 'You want to give $5,000', value: 'You also own a stock that’s way up', sprite: 'gift', explain: 'You paid $1,000 for it.' }, { label: 'Give the shares, not cash', value: 'Nobody pays tax on the gain', sprite: 'tax-form', explain: 'That could save you $600.' }, { label: 'Keep your $5,000 in cash', value: 'And buy an index fund', sprite: 'pie-slice', explain: 'Now you’re not stuck with one risky stock.' }] };
+const WM25_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Your One-Hour Checkup', rows: [{ label: 'Did your pay change?', value: 'Save a bit more', explain: 'Do it before you get used to it.' }, { label: 'Did your family change?', value: 'Check the names', explain: 'On your will, and on every account.' }, { label: 'Did your mix drift?', value: 'Put it back', explain: 'A good year can leave you with too many stocks.' }, { label: 'Are you paying extra fees?', value: 'Switch', explain: '1% a year adds up to a lot.' }], sentiment: 'positive' };
 
 const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 1, BUILDING & PRESERVING WEALTH
   // ═══════════════════════════════════════════════════════════════
-  L(1,'Building & Preserving Wealth',50,[
+  L(1,'Is Sid Rich?',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -398,30 +398,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 2, TAX-ADVANTAGED INVESTING
   // ═══════════════════════════════════════════════════════════════
-  L(2,'Tax-Advantaged Investing',50,[
+  L(2,'The $1,700 That Became $5 Billion',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Tax-Advantaged Investing',
-      'Peter Thiel turned $1,700 in PayPal founder shares inside a Roth IRA into over $5 billion, completely tax-free. It\'s the largest Roth IRA in history.',
-      'By the end of this lesson, you\'ll understand every major tax-advantaged account, 401(k), IRA, Roth IRA, HSA, and 529, and how to use them to legally keep hundreds of thousands more of your money.',
+      'The $1,700 That Became $5 Billion',
+      'In 1999, Peter Thiel put $1,700 of PayPal shares in a Roth IRA. Twenty years later, that account held about $5 billion.',
+      'Learn which accounts keep taxes away from your money, and which one to fill first.',
       'Comparison chart: taxable vs tax-advantaged growth of $6,500/year over 43 years',
-      {
-          type: 'line',
-          title: 'Roth IRA: $6,500/yr at 10% (Age 22-65)',
-          points: [
-            { label: 'Age 30', value: '10' },
-            { label: 'Age 40', value: '25' },
-            { label: 'Age 55', value: '60' },
-            { label: 'Age 65', value: '100' }
-          ],
-          trend: 'up',
-          footer: 'Tax-free: $2.4M | After tax: $1.6M | Tax-free growth saves $800K+',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: 'You Put In $5,000 a Year for 40 Years (Example)', rows: [{ label: 'In a Roth IRA', value: '$1.3 million', explain: 'You keep all of it.' }, { label: 'In a regular account', value: '$1.13 million', explain: 'You pay tax on what it made.' }, { label: 'The difference', value: '$164,000', explain: 'Same money, different account.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -461,41 +449,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The tax-advantaged toolkit',
-      'Understanding Every Account Type',
+      'Pay Now, Later, or Never',
       [
-        'A 401(k) is a workplace retirement account: contributions are pre-tax, withdrawals taxed. 2024 limit $23,000, $30,500 if 50+. Take the full employer match. An IRA you open yourself: traditional cuts tax now, Roth grows tax-free. Limit $7,000, $8,000 if 50+.',
-      'An HSA (health savings account) is triple tax-free: deductible contributions, tax-free growth, tax-free medical withdrawals. After 65, other withdrawals are penalty-free but taxed. 2024 limits: $4,150 individual, $8,300 family. 529 plans grow tax-free for education; 34 states add a deduction.'
+        'With a 401(k), you pay tax later, when you take money out. With a Roth IRA, you pay now, and never again. With an HSA, you might never pay at all.',
+        'Lost money on a stock? Tax-loss harvesting uses that loss to shrink your tax bill.',
       ],
       [
-        { term: '401(k)', definition: 'An employer-sponsored retirement plan where contributions reduce your current taxable income and investments grow tax-deferred until withdrawal.', example: 'Contributing $23,000 to your 401(k) at a 32% tax rate saves you $7,360 in taxes this year while the money grows tax-deferred for decades.' },
-        { term: 'Roth IRA', definition: 'A retirement account funded with after-tax dollars where all investment growth and qualified withdrawals are completely tax-free, forever.', example: '$6,500/year in a Roth IRA growing at 10% from age 22 to 65 becomes $2.4 million, all withdrawable tax-free in retirement.' },
-        { term: 'HSA', definition: 'A Health Savings Account offering triple tax benefits: tax-deductible contributions, tax-free growth, and tax-free withdrawals for medical expenses.', example: 'Maxing an HSA at $4,150/year for 30 years at 8% growth produces $508,000, all tax-free for medical expenses, which average $315,000 in retirement.' },
-        { term: 'Tax-Loss Harvesting', definition: 'Selling investments at a loss to offset capital gains, reducing your tax bill. You can offset up to $3,000 in ordinary income per year with excess losses.', example: 'You sell a stock for a $10,000 loss. This offsets $10,000 in gains from another sale, saving you $1,500-$2,380 in taxes.' }
+        { term: '401(k)', definition: 'A retirement account from your job. The money goes in before tax, and you pay when you take it out.', example: 'Some jobs add $1 for each $1 you put in. That’s free money!' },
+        { term: 'Roth IRA', definition: 'A retirement account you open yourself. You put in money you’ve already paid tax on.', example: 'You put in $1,000. It’s $8,000 by the time you retire. All $8,000 is yours.' },
+        { term: 'HSA', definition: 'Savings for doctor bills. There’s no tax going in, and none coming out for health costs.', example: 'You put in $500, and spend it on braces two years later. You never pay tax on it.' },
+        { term: 'Tax-Loss Harvesting', definition: 'Selling something that lost money, so the loss cancels out a gain.', example: 'You made $500 on one stock, and lost $500 on another. Sell both, and you owe nothing.' }
       ],
       'Comparison table of all tax-advantaged accounts: 401(k), Traditional IRA, Roth IRA, HSA, 529, showing contribution limits, tax treatment, and best use case for each.',
       undefined,
-      {
-          type: 'grid',
-          title: 'Tax-Advantaged Account Comparison',
-          items: [
-            { label: '401(k)', value: 'Limit: $23,000/yr | Tax-deferred growth', color: '#3b82f6' },
-            { label: 'Roth IRA', value: 'Limit: $7,000/yr | Tax-FREE forever', color: '#10b981' },
-            { label: 'HSA', value: 'Limit: $4,150/yr | TRIPLE tax advantage', color: '#ae66ed' },
-            { label: '529 Plan', value: 'No federal limit | Tax-free for education', color: '#f59e0b' },
-            { label: 'Capital Gains Tax Rates (2024)', value: 'Short-term (under 1yr): 10-37% | Long-term (1yr+): 0%, 15%, or 20% | Net Investment: +3.8% over $200K', color: '#ef4444' }
-          ],
-          footer: 'Max all accounts before using taxable brokerage',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: 'The Most You Can Put In, 2027', rows: [{ label: '401(k)', value: '$25,500', explain: 'You can only get one through a job.' }, { label: 'IRA', value: '$7,500', explain: 'Roth and regular IRAs share this limit.' }, { label: 'HSA', value: '$4,500', explain: 'You need a certain kind of health plan.' }], sentiment: 'positive' },
+      { recap: 'Take your job’s free money first. Then fill a Roth while you’re young, because your tax rate’s probably low.' }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'You\'re 25 years old and earn $70,000/year. You expect your income to grow significantly over your career. Your employer matches 401(k) contributions up to 4%. Which account should you prioritize AFTER getting the full employer match?',
-      ['Traditional IRA, since the upfront tax deduction saves you more money now than tax-free growth ever could later on', 'Roth IRA, tax-free growth is more valuable when you expect higher future tax rates', 'Taxable brokerage account, because the flexibility to withdraw anytime outweighs any tax shelter at your age', 'High-yield savings account, since keeping the money fully liquid and risk-free is the smartest move while you are young'],
+      'You’re 25. Your job matches the first $2,000 you save, and you’ve put that in. Where should your next dollar go?',
+      ['A checking account, so it’s close by', 'A Roth IRA, while your tax rate’s low', 'A regular stock account', 'Nowhere, because you’re done'],
       1,
-      'Correct! At 25 with a rising income trajectory, you want to pay taxes now (at your relatively lower rate) and let decades of growth compound tax-free. A Roth IRA at $7,000/year from 25 to 65 at 10% yields approximately $2.4 million, all tax-free. If your income rises to the 32-37% bracket, you\'ll be thrilled you paid taxes at 22% today.',
-      'Not quite. For a 25-year-old expecting rising income, a Roth IRA is optimal after the 401(k) match. You pay taxes now at a lower rate and get tax-free withdrawals in retirement when you\'re likely in a higher bracket. $7,000/year from 25 to 65 at 10% becomes ~$2.4M, all tax-free.'
+      'You’ll probably earn more later, and pay a higher rate. So pay the tax now, while it’s small.',
+      'You’ll probably earn more later, and pay a higher rate. So pay the tax now, while it’s small.'
     ),
 
     // Step 5, Interactive Graph
@@ -594,23 +571,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Order these accounts from MOST to LEAST tax-advantaged:',[
-      'HSA, triple tax advantage (deductible + tax-free growth + tax-free withdrawals)',
-      'Roth IRA, tax-free growth and tax-free withdrawals (no RMDs)',
-      '401(k)/Traditional IRA, tax-deferred growth (taxed on withdrawal)',
-      '529 Plan, tax-free growth for education expenses only',
-      'Taxable brokerage, no tax advantages (dividends, gains all taxed)'
+    ds('Follow $100 through a Roth IRA. What’s first?',[
+      'You earn $100 at work',
+      'You pay tax on it',
+      'You put what’s left in the Roth',
+      'It grows for 40 years',
+      'You take it all out, tax-free'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'re 30 years old, earning $95,000. You have $1,000/month for investing. Your employer matches 401(k) contributions up to 6% of salary ($5,700/year). You have a high-deductible health plan. How do you allocate?',[
-      {label:'$475/month to 401(k) (gets full 6% match) → $583/month to Roth IRA (maxes it) → remainder to HSA',outcome:'Optimal strategy. You capture $5,700 in free match money, build $2.4M+ in tax-free Roth growth, and start the triple-tax-advantage HSA. Every dollar is working in the most tax-efficient account available.',correct:true},
-      {label:'$1,000/month all to 401(k), keep it simple',outcome:'You get the full match (good) but miss the Roth IRA\'s tax-free growth and the HSA\'s triple advantage. At 30, you\'re likely in a lower tax bracket than you\'ll be in retirement, Roth contributions now are more valuable.',correct:false},
-      {label:'$1,000/month to a taxable brokerage, more flexibility',outcome:'You miss $5,700/year in free employer match money and $12,000+ in annual tax savings. Over 30 years, this "flexibility" costs you $400,000+ in lost wealth compared to the tax-advantaged strategy.',correct:false}
+    sc('You’ve got $300 a month to invest. Your job matches the first $100. What do you do?',[
+      {label:'Put $100 in the 401(k), and $200 in a Roth',outcome:'Right. You get $100 free every month, and the rest grows tax-free.',correct:true},
+      {label:'Put all $300 in a regular account',outcome:'You’d say no to $1,200 of free money a year.',correct:false},
+      {label:'Wait until you earn more',outcome:'You’d lose your best years. Money you put in early grows the longest.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('What is the 2024 long-term capital gains tax rate for most middle-income investors?',0,37,15,'%'),
+    sl('You held a stock for two years, and made $1,000. You owe $150. What’s your tax rate?', 0, 37, 15, '%', '$150 is 15% of $1,000. Lots of people pay that rate when they hold for over a year.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -635,15 +612,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Maria, 28, earns $80,000 and wants to start investing. She\'s in the 22% federal tax bracket now but expects to reach the 32% bracket by her 40s. She has no employer match available. She can invest $10,000/year. Using your knowledge of tax-advantaged accounts, capital gains rates, and the Roth vs Traditional decision framework, what is the optimal strategy?',
+    q('Maria’s 28, and pays a 22% tax rate. When she retires, she expects to pay 32%. Should she pick a Roth IRA, or a regular one?',
       [
-        'All $10,000 in a Traditional IRA, because grabbing the upfront deduction at her 22% rate beats paying any tax today, and the IRA limit easily absorbs the full amount she plans to invest each year',
-        '$7,000 in a Roth IRA (tax-free growth at a low current rate) + $3,000 in a taxable account with tax-efficient index funds held long-term for the 15% capital gains rate',
-        'All $10,000 in a taxable account, because the freedom to withdraw at any time without penalties is worth more than every tax shelter combined, especially before she turns forty',
-        'All $10,000 in a savings account until her balance is larger, since investing only makes sense once a person has built up a much bigger pile of starting cash'
+        'A regular one, to save 22% today',
+        'A Roth, because 22% is less than 32%',
+        'Neither one, because the tax is the same',
+        'Whichever one her friends have'
       ],
       1,
-      'At 28 in the 22% bracket with rising income, Maria should max the Roth IRA ($7,000), she\'ll pay 22% tax now but withdraw tax-free when she\'s in the 32%+ bracket. The remaining $3,000 goes to a taxable account with tax-efficient index funds held long-term (15% capital gains rate). This creates both a tax-free and a tax-efficient growth engine. Over 37 years to age 65, the Roth alone could grow to $1.8M tax-free.'
+      'Pay when your rate’s low. With a Roth, she pays 22% now, and skips the 32% later.'
     ),
 
     // Step 18, Simulation Finale
@@ -693,7 +670,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Tax-Advantaged Investing', [
+    summaryCards('The $1,700 That Became $5 Billion', [
       { takeaway: 'Max tax-advantaged accounts before taxable investing', detail: 'The optimal order: 401(k) to match → Roth IRA → HSA → additional 401(k) → 529 → taxable. You have $34,150+/year in tax-advantaged space. Use it all before putting a dollar in a taxable account.' },
       { takeaway: 'Roth IRA is the most powerful wealth-building account for young investors', detail: '$7,000/year from age 22 to 65 at 10% = $2.4 million completely tax-free. Peter Thiel turned $1,700 into $5 billion in his Roth, tax-free. Pay taxes now at your lowest rate, withdraw tax-free at your highest.' },
       { takeaway: 'Long-term capital gains rate (15%) beats short-term rate (up to 37%)', detail: 'Simply holding investments for 1+ year instead of trading frequently saves 15-22% in taxes on every gain. For income under $44,625, the long-term rate is 0%. Buy-and-hold is the most tax-efficient strategy.' }
@@ -701,7 +678,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 21, What's Next
     whatsNext(
-      'Tax-Advantaged Investing',
+      'The $1,700 That Became $5 Billion',
       'Retirement Planning & Withdrawal Strategies',
       'You\'ll learn how to plan for retirement, the 4% rule, sequence of returns risk, Social Security optimization, Roth conversion ladders, and building a withdrawal strategy that ensures your money lasts as long as you do.',
       25
@@ -729,28 +706,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 3, RETIREMENT PLANNING & WITHDRAWAL STRATEGIES
   // ═══════════════════════════════════════════════════════════════
-  L(3,'Retirement Planning & Withdrawal Strategies',40,[
+  L(3,'How Much Is Enough?',40,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Retirement Planning & Withdrawal Strategies',
-      'The average American has only $65,000 saved for retirement, yet needs roughly $1.46 million to retire comfortably. Meanwhile, a 25-year-old investing just $500/month at 10% average returns would have $3.16 million by age 65.',
-      'By the end of this lesson, you\'ll master the 4% rule, understand sequence-of-returns risk, learn Roth conversion ladders, and build a withdrawal strategy that ensures your money outlasts you, not the other way around.',
+      'How Much Is Enough?',
+      'A money adviser named Bill Bengen once tested every 30-year retirement since 1926. He wanted one number: how much can you spend and never run out?',
+      'Learn how much you’d need to stop working, and how to make it last.',
       'Split bar chart comparing average retirement savings ($65K) vs recommended target ($1.46M) with a growth curve showing $500/mo compounding over 40 years',
-      {
-          type: 'bars',
-          title: 'Retirement Savings Gap',
-          items: [
-            { label: 'Average Savings', value: 4, displayValue: '$65K' },
-            { label: 'Recommended Target', value: 46, displayValue: '$1.46M' },
-            { label: '$500/mo for 40yrs @10%', value: 100, displayValue: '$3.16M' }
-          ],
-          footer: 'Start early. The math does the heavy lifting.',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'His Answer Was 4% (Example)', nodes: [{ label: 'You’ve saved $1,000,000', value: 'And you just retired', sprite: 'stack-cash', explain: 'No more alarm clock.' }, { label: 'Spend $40,000 the first year', value: 'That’s 4%', sprite: 'wallet', explain: 'The rest stays invested.' }, { label: 'Prices go up 3%', value: 'So take $41,200 next year', sprite: 'price-tag', explain: 'That way, you can still buy the same stuff.' }, { label: 'Do that for 30 years', value: 'It never ran out', sprite: 'hourglass', explain: 'Not even if you retired right before the 1929 crash.' }] }
     ),
   
     // Step 2, Stakes Card
@@ -790,37 +757,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide
     teachingSlide(
       'The core framework',
-      'The 4% Rule & Safe Withdrawal Rates',
+      'The Times 25 Trick',
       [
-        'The 4% rule: withdraw 4% of your savings in retirement year one, then raise it with inflation. William Bengen built it in 1994 from 75 years of data, testing every 30 year window from 1926 to 1994. It never failed.',
-      'With $1 million, you take $40,000 in year one, then $41,200 if inflation is 3%. Flip it: the 25x rule. Save 25 times your yearly spending. Spend $60,000, need $1.5 million. Spend $100,000, need $2.5 million.'
+        'The 4% rule says to spend 4% of your savings the first year. After that, just keep up with prices.',
+        'Flip it around, and you get the 25x rule. Spend $40,000 a year? Save 25 times that, or $1 million. What’s safe for you is your safe withdrawal rate (SWR).',
       ],
       [
-        { term: '4% Rule', definition: 'A guideline stating you can safely withdraw 4% of your retirement portfolio in year one, adjusting for inflation annually, with a high probability of the money lasting 30+ years.', example: 'A $2 million portfolio supports $80,000/year in withdrawals. Adjusting for 3% inflation: $82,400 in year 2, $84,872 in year 3.' },
-        { term: '25x Rule', definition: 'The inverse of the 4% rule, multiply your desired annual retirement spending by 25 to find your target nest egg.', example: 'Want $80,000/year in retirement? You need $80,000 x 25 = $2,000,000 saved.' },
-        { term: 'Safe Withdrawal Rate (SWR)', definition: 'The maximum percentage you can withdraw from your portfolio annually with minimal risk of running out of money over a given retirement period.', example: 'A 4% SWR survived every historical 30-year period. Some researchers now suggest 3.5% for extra safety given low bond yields.' }
+        { term: '4% Rule', definition: 'Take out 4% the first year. Each year after, take a little more, as prices go up.', example: 'You’ve got $500,000. You take $20,000 the first year.' },
+        { term: '25x Rule', definition: 'What you spend in a year, times 25. That’s about what you need.', example: 'You spend $2,000 a month. That’s $24,000 a year, so you need $600,000.' },
+        { term: 'Safe Withdrawal Rate (SWR)', definition: 'The most you can take out each year, and probably never run out.', example: 'Want to retire at 45? Your money has to last longer, so you might only take 3%.' }
       ],
       'Diagram showing a $1M portfolio with a 4% faucet draining $40K/year while the remaining $960K continues to grow at 7-10%, refilling the "tank" faster than it drains.',
       undefined,
-      {
-          type: 'flow',
-          title: 'The 4% Rule in Action',
-          nodes: [
-            { label: 'Portfolio: $1,000,000 | Grows 7-10%/yr = $70K-$100K', color: '#A451E6' },
-            { label: 'Withdraw 4% = $40,000/yr', color: '#F59E0B' },
-            { label: 'Net Effect: +$30K-$60K | Portfolio keeps growing!', color: '#10B981' }
-          ],
-          footer: 'Most years, growth exceeds withdrawals. The 4% rule works because markets average 7-10%.'
-        }
+      { type: 'bars', title: 'What You Spend, and What You Need', items: [{ label: 'Spend $30,000 a year', value: 750000, displayValue: '$750,000', sprite: 'house', explain: 'That’s $30,000 times 25.' }, { label: 'Spend $50,000 a year', value: 1250000, displayValue: '$1.25 million', sprite: 'car', explain: 'It’s $20,000 more a year, so you need $500,000 more.' }, { label: 'Spend $80,000 a year', value: 2000000, displayValue: '$2 million', sprite: 'plane', explain: 'Nice vacations. Longer wait.' }], sentiment: 'positive' },
+      { recap: 'Spending less helps you twice. You save more every year, and you need less to retire.' }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'Using the 25x rule, how much does someone who spends $50,000/year need saved to retire?',
+      'You spend $50,000 a year. How much do you need to retire?',
       ['$500,000', '$750,000', '$1,000,000', '$1,250,000'],
       3,
-      'Correct! $50,000 x 25 = $1,250,000. At a 4% withdrawal rate, this portfolio generates $50,000/year. This simple multiplication gives you a concrete retirement target to work toward.',
-      'Not quite. The 25x rule says: multiply your annual spending by 25. So $50,000 x 25 = $1,250,000. This is the amount needed so that a 4% annual withdrawal covers your yearly expenses.'
+      'It’s $50,000 times 25. Check it: 4% of $1,250,000 is $50,000 again.',
+      'It’s $50,000 times 25. Check it: 4% of $1,250,000 is $50,000 again.'
     ),
   
     // Step 5, Case Study
@@ -918,23 +877,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag Sort
-    ds('Order these retirement withdrawal strategy steps from first to last:',[
-      'Calculate annual expenses and multiply by 25 to find your retirement number',
-      'Build a bucket strategy: cash for years 1-2, bonds for years 3-7, stocks for 8+',
-      'Begin Roth conversions in low-income years to reduce future RMDs and taxes',
-      'At retirement, withdraw 4% in year one and adjust for inflation annually',
-      'Reduce withdrawals during market downturns and spend from your cash bucket'
+    ds('Find your number, and then live off it. What’s first?',[
+      'Add up what you spend in a year',
+      'Multiply that by 25',
+      'Save until you get there',
+      'Retire, and take out 4%',
+      'Next year, take a bit more for higher prices'
     ]),
   
     // Step 13, Scenario
-    sc('You retire at 60 with $1.5 million. Six months in, the market crashes 35%. Your portfolio drops to $975K. You\'re withdrawing $60,000/year (4% of original). What should you do?',[
-      {label:'Temporarily reduce withdrawals to $45,000 using your cash bucket and cut discretionary spending',outcome:'Smart move. Reducing withdrawals during downturns dramatically improves portfolio survival. Your cash bucket exists exactly for this. Flexible spending is the #1 factor in successful retirement outcomes.',correct:true},
-      {label:'Continue withdrawing $60,000, the 4% rule says it will be fine',outcome:'Dangerous rigidity. The 4% rule is a guideline, not a commandment. Withdrawing $60K from a $975K portfolio is now 6.15%, far above the safe rate. Sequence of returns risk means early losses plus high withdrawals can permanently cripple your portfolio.',correct:false},
-      {label:'Move everything to cash to stop the bleeding',outcome:'Classic panic move. You\'d lock in 35% losses permanently. Markets have recovered from every crash in history. The 2020 crash recovered in 5 months. Selling at the bottom guarantees you\'ll miss the recovery that historically follows.',correct:false}
+    sc('You just retired with $1 million, and you take $40,000 a year. Six months later, stocks crash, and you’re down to $700,000. What now?',[
+      {label:'Spend a little less until stocks come back',outcome:'Right. If you sell less while prices are low, more is left to grow back.',correct:true},
+      {label:'Keep taking $40,000, no matter what',outcome:'That’s almost 6% of what’s left. It might be okay, but it’s risky.',correct:false},
+      {label:'Sell everything, and keep cash',outcome:'Then you’d miss the comeback. And prices keep going up while your cash sits there.',correct:false}
     ]),
   
     // Step 14, Slider
-    sl('If you want to retire with $80,000/year in income using the 4% rule, how much do you need saved (in millions)?',0.5,5,2,'$M'),
+    sl('You want to spend $80,000 a year. How many millions do you need?', 0.5, 5, 2, '$M', '$80,000 times 25 is $2 million.'),
   
     // Step 15, True/False
     tf([
@@ -959,15 +918,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Question
-    q('Maria, age 50, has $800K in a Traditional 401(k) and wants to retire at 55. She expects to be in the 12% tax bracket in early retirement but the 24% bracket once RMDs kick in at 73. What strategy should she prioritize between ages 55 and 73?',
+    q('Ana and Ben each earn $80,000. Ana spends $40,000 a year, and Ben spends $70,000. Who needs more to retire?',
       [
-        'Keep everything in the Traditional 401(k) and simply wait for RMDs to begin at 73, since the account keeps growing tax-deferred until then',
-        'Convert chunks of her 401(k) to a Roth IRA each year while she\'s in the 12% bracket, reducing future RMDs and overall lifetime taxes',
-        'Withdraw all $800K at age 55 and move it into a high-yield savings account, so the money is safe, liquid, and free of any future market risk',
-        'Stop contributing entirely and let the 401(k) grow untouched, because the less she touches the account the more it will be worth at 73'
+        'Ana, because she saves more',
+        'Ben, because he spends more',
+        'It’s the same, because they earn the same',
+        'Nobody knows until they’re 65'
       ],
       1,
-      'Roth conversions during the low-income early retirement years are a tax arbitrage goldmine. Maria pays 12% on conversions now instead of 24% on RMDs later. Converting $60K/year for 18 years at 12% saves her approximately $129,600 in taxes compared to paying 24% on those same dollars as forced RMDs. Plus, Roth money has no RMDs and grows tax-free.'
+      'Ana needs $1 million, and Ben needs $1.75 million. It’s about what you spend, not what you earn.'
     ),
   
     // Step 18, Simulation Finale
@@ -1009,7 +968,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Retirement Planning & Withdrawal Strategies', [
+    summaryCards('How Much Is Enough?', [
       { takeaway: 'The 4% rule gives you a concrete number: 25x your annual spending', detail: 'Spending $60K/year? You need $1.5M. This simple formula, backed by 75+ years of data, removes the guesswork from retirement planning. A 95% success rate over 30-year periods.' },
       { takeaway: 'Sequence of returns risk is the #1 threat to retirees', detail: 'A market crash early in retirement is devastating because you\'re selling shares at low prices. The bucket strategy (cash, bonds, stocks by time horizon) prevents forced selling during downturns.' },
       { takeaway: 'Roth conversions in low-income years are a tax goldmine', detail: 'Converting Traditional 401(k)/IRA money to Roth during early retirement when your income is low means paying 10-12% taxes instead of 22-24% later. This saves six figures in lifetime taxes and eliminates future RMDs.' }
@@ -1017,7 +976,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Retirement Planning & Withdrawal Strategies',
+      'How Much Is Enough?',
       'Estate Planning & Trusts',
       'You\'ll learn how to protect and transfer your wealth using wills, trusts, and estate planning strategies. Discover why Prince lost $100M+ by dying without a plan, how irrevocable trusts can eliminate estate taxes, and why every adult needs at least a basic estate plan.',
       30
@@ -1046,29 +1005,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 4, ESTATE PLANNING & TRUSTS
   // ═══════════════════════════════════════════════════════════════
-  L(4,'Estate Planning & Trusts',45,[
+  L(4,'When Prince Didn’t Leave a Will',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Estate Planning & Trusts',
-      'When Prince died in 2016 without a will, his $300 million estate spent 6 years in probate court. Legal fees consumed over $45 million. His six half-siblings fought bitterly, and the IRS claimed $82.3 million in estate taxes. A basic estate plan would have prevented all of it.',
-      'By the end of this lesson, you\'ll understand wills, revocable trusts, irrevocable trusts, powers of attorney, and how to build an estate plan that protects your family, whether you have $50,000 or $50 million.',
+      'When Prince Didn’t Leave a Will',
+      'Prince died in 2016 without a will. It took six years, and tens of millions of dollars, to sort out who got what.',
+      'Learn how to make sure your stuff goes to the people you pick.',
       'Timeline showing Prince\'s estate losing value over 6 years: $300M at death, minus $45M in legal fees, minus $82.3M in taxes, leaving roughly $172M for 6 heirs',
-      {
-        type: 'flow',
-        title: 'Prince\'s Estate: No Plan = Chaos',
-        nodes: [
-          { label: '2016 | $300M | At death', color: '#A451E6' },
-          { label: 'Legal Fees | -$45M | 6 yrs probate', color: '#EF4444' },
-          { label: 'IRS Taxes | -$82.3M', color: '#F59E0B' },
-          { label: 'To Heirs | ~$172M | split 6 ways', color: '#10B981' }
-        ],
-        footer: 'Would have saved ~$125 million.',
-        sentiment: 'negative'
-      }
+      { type: 'flow', title: 'What Happened to Prince’s Money', nodes: [{ label: '2016', value: 'Prince dies, with no will', sprite: 'question', explain: 'Nobody knows what he wanted.' }, { label: 'A court takes over', value: 'It has to find his family', sprite: 'bank', explain: 'Lots of strangers said they were related.' }, { label: 'Lawyers get paid first', value: 'Tens of millions', sprite: 'briefcase', explain: 'That could’ve gone to his family.' }, { label: '2022', value: 'It’s finally over', sprite: 'hourglass', explain: 'The estate was worth about $156 million, before a big tax bill.' }] }
     ),
   
     // Step 2, Stakes Card
@@ -1108,38 +1056,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide
     teachingSlide(
       'The foundation',
-      'Wills, Trusts & the Probate Problem',
+      'Skip the Courtroom',
       [
-        'A will says who gets your things when you die, but it must go through probate, a public court process taking 6-18 months and 3-7% of the estate in fees. Anyone can look up what you owned.',
-      'A revocable living trust holds your assets while you stay in control, then your successor trustee distributes them at once, no probate. An irrevocable trust means giving up control, but assets escape lawsuits and the 40% federal estate tax.'
+        'When you die, a court checks your will. That’s probate, and it can take a year. A revocable living trust skips it, and you can change your mind any time.',
+        'An irrevocable trust can’t be undone. And a Power of attorney picks who decides things if you’re too sick to.',
       ],
       [
-        { term: 'Probate', definition: 'The court-supervised process of validating a will and distributing assets after death. It is public, slow, and expensive.', example: 'Prince\'s estate went through probate for 6 years. Even smaller estates typically take 6-18 months and cost 3-7% in legal and court fees.' },
-        { term: 'Revocable Living Trust', definition: 'A trust you create and control during your lifetime that automatically transfers assets at death without probate. You can modify or dissolve it at any time.', example: 'You create a trust, retitle your house and bank accounts into it, and name your daughter as successor trustee. When you die, she distributes everything per your instructions, no court involved.' },
-        { term: 'Irrevocable Trust', definition: 'A trust that cannot be modified once established. Assets placed in it are removed from your taxable estate and protected from creditors, but you give up control.', example: 'The Walton family (Walmart) used irrevocable trusts called GRATs to transfer $30+ billion to heirs while paying minimal estate taxes.' },
-        { term: 'Power of Attorney', definition: 'A legal document giving someone authority to make financial and/or medical decisions on your behalf if you become incapacitated.', example: 'A durable financial power of attorney lets your spouse pay bills and manage investments if you\'re in a coma, without a court appointing a guardian.' }
+        { term: 'Probate', definition: 'A court checks your will, pays your bills, and hands out the rest. Anybody can read the file.', example: 'Grandpa’s house sits empty for a year, while the court does its paperwork.' },
+        { term: 'Revocable Living Trust', definition: 'A box for your stuff. You run it now, and somebody you pick hands it out later.', example: 'You put your house in it, and still live there. Later, your sister gets the keys without going to court.' },
+        { term: 'Irrevocable Trust', definition: 'A box you can’t open again. What’s inside isn’t yours, so estate tax usually can’t touch it.', example: 'You put $1 million in for your kids. A year later, you want it back. Too bad!' },
+        { term: 'Power of Attorney', definition: 'A paper that says who can pay your bills, or talk to your doctor, if you can’t.', example: 'You’re in the hospital, and the rent’s due. Your brother can pay it for you.' }
       ],
       'Flowchart: "Death" branches into two paths, "With Will" leads to Probate Court (6-18 months, 3-7% fees, public record) then distribution. "With Trust" bypasses probate entirely and goes straight to immediate, private distribution.',
       undefined,
-      {
-          type: 'comparison',
-          title: 'Will vs. Trust: Two Paths After Death',
-          rows: [
-            { label: 'With will only', value: 'Probate Court: 6-18 months | 3-7% fees | 100% public record | Heirs wait & pay' },
-            { label: 'With trust', value: 'Instant transfer | Private | $0 fees | Days | Heirs receive immediately' }
-          ],
-          footer: 'A trust bypasses probate entirely',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: 'Who Gets Your House?', rows: [{ label: 'With no will', value: 'The state decides', explain: 'It follows a list. Your best friend isn’t on it.' }, { label: 'With a will', value: 'You decide', explain: 'But a court has to check it first, and anybody can read it.' }, { label: 'With a living trust', value: 'You decide', explain: 'There’s no court, and it stays private.' }], sentiment: 'positive' },
+      { recap: 'Write down who gets what, even if you don’t have much. If you don’t pick, the state picks for you.' }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'What is the key advantage of a revocable living trust over a will?',
-      ['It is far cheaper to create than a will, so the lower upfront legal cost is the main reason families choose it', 'It avoids probate, assets transfer instantly, privately, and without court involvement', 'It eliminates all estate taxes, since moving assets into the trust permanently removes them from your taxable estate', 'It cannot be changed once created, and that permanence is exactly what makes it stronger and safer than a will'],
+      'What’s the best thing about a living trust?',
+      ['You never pay any tax again', 'Your family can skip probate', 'Nobody can ever change it', 'It makes your house worth more'],
       1,
-      'Correct! A revocable living trust bypasses probate entirely. Assets transfer immediately to beneficiaries without court involvement, public record, or the 3-7% probate fees. The trust can be changed at any time during your life, that\'s what "revocable" means.',
-      'The main advantage is that a revocable trust avoids probate. Unlike a will, which must go through court, a trust transfers assets instantly and privately. Note: it does NOT eliminate estate taxes (that\'s what irrevocable trusts are for). And "revocable" means you CAN change it.'
+      'There’s no waiting for a court. But it won’t get rid of estate tax, because it’s still your stuff.',
+      'There’s no waiting for a court. But it won’t get rid of estate tax, because it’s still your stuff.'
     ),
   
     // Step 5, Interactive Graph
@@ -1238,23 +1178,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag Sort
-    ds('Order these estate planning steps from most urgent to least urgent:',[
-      'Create a healthcare directive and power of attorney (covers incapacity NOW)',
-      'Write a will or establish a revocable living trust (covers death)',
-      'Update beneficiary designations on all retirement accounts and insurance',
-      'Consider irrevocable trusts for estate tax reduction if above exemption',
-      'Review and update the entire plan every 3-5 years or after major life events'
+    ds('What happens in probate? What’s first?',[
+      'Somebody dies',
+      'The family takes the will to court',
+      'The court checks that it’s real',
+      'Bills and taxes get paid',
+      'The family gets what’s left'
     ]),
   
     // Step 13, Scenario
-    sc('Your grandmother has $8 million in assets. The estate tax exemption is dropping to ~$7M in 2026. She currently has only a basic will. What should she prioritize?',[
-      {label:'Create a revocable trust (avoids probate), and an irrevocable trust to move $1M+ above the future exemption out of her taxable estate before 2026',outcome:'Excellent strategy. The revocable trust avoids probate for all assets. The irrevocable trust removes assets above the projected $7M exemption from her taxable estate. Acting before 2026 locks in the current higher exemption. Estimated tax savings: $400,000+.',correct:true},
-      {label:'Do nothing, the current exemption is $13.61M, so $8M is fine',outcome:'Dangerously short-sighted. The exemption drops to ~$7M in 2026. Her $8M estate would suddenly owe 40% on the $1M above the exemption = $400,000 in estate taxes. Plus her basic will means probate: another $240K-$560K in fees. Total cost of inaction: up to $960K.',correct:false},
-      {label:'Give all $8 million to her children now',outcome:'Gift tax nightmare. Gifts above $18,000/person/year count against the lifetime exemption. Giving $8M at once triggers a massive gift tax filing and uses her entire exemption. She also loses control of all assets. If she needs care later, she has nothing.',correct:false}
+    sc('Your grandma’s 78. She has a house, some savings, and no will. “You kids will work it out,” she says. What do you tell her?',[
+      {label:'Write a will, and pick a power of attorney',outcome:'Right. Now she decides who gets what, and who helps if she gets sick.',correct:true},
+      {label:'Don’t worry, our family gets along',outcome:'So do most families, until there’s a house to split.',correct:false},
+      {label:'Give everything away today',outcome:'Then she’d have no house of her own. And she might need that money.',correct:false}
     ]),
   
     // Step 14, Slider
-    sl('Probate typically costs what percentage of an estate in legal and court fees?',1,15,5,'%'),
+    sl('Somebody leaves $400,000. The court and the lawyers cost $20,000. What percent is that?', 1, 15, 5, '%', '$20,000 is 5% of $400,000. That’s money the family never sees.'),
   
     // Step 15, True/False
     tf([
@@ -1279,15 +1219,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Question
-    q('After getting married, your colleague asks which beneficiary designations they should update first. They have a 401(k) from their previous job, a Roth IRA, two life insurance policies, and a joint bank account. What\'s the most critical update?',
+    q('Dana put their brother’s name on a life insurance form years ago. Now Dana’s will says everything goes to the kids. Who gets the insurance money?',
       [
-        'The joint bank account, it\'s the most liquid',
-        'The 401(k) and life insurance, beneficiary designations on these override wills and trusts. If they still name an ex or parent instead of the new spouse, the wrong person inherits regardless of what the will says',
-        'None, the will covers everything',
-        'The Roth IRA only, it\'s the most valuable'
+        'The kids, because of the will',
+        'The brother, because of the form',
+        'They split it down the middle',
+        'The insurance company keeps it'
       ],
       1,
-      'Beneficiary designations on retirement accounts and life insurance are the most critical to update after marriage. These designations supersede wills and trusts, the named beneficiary receives the asset regardless of other documents. Countless horror stories exist of ex-spouses receiving millions because the account holder forgot to update a 5-minute form.'
+      'The name on the form beats the will. So check your forms every few years.'
     ),
   
     // Step 18, Simulation Finale
@@ -1329,7 +1269,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Estate Planning & Trusts', [
+    summaryCards('When Prince Didn’t Leave a Will', [
       { takeaway: 'A revocable trust beats a will for almost everyone', detail: 'A will requires probate (3-7% fees, 6-18 months, public). A revocable trust transfers assets instantly, privately, for a one-time cost of $1,500-$5,000. It also covers incapacity, something a will can never do.' },
       { takeaway: 'Irrevocable trusts are the key to estate tax elimination', detail: 'Assets in an irrevocable trust are removed from your taxable estate. GRATs transfer appreciation tax-free. ILITs remove life insurance from your estate. The Walton family saved billions using these tools.' },
       { takeaway: 'Beneficiary designations override everything else', detail: 'Your 401(k) and life insurance beneficiary designations trump your will and trust. If you name the wrong person, they inherit, period. Update these after every major life event.' }
@@ -1337,7 +1277,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Estate Planning & Trusts',
+      'When Prince Didn’t Leave a Will',
       'Insurance as a Wealth Tool',
       'You\'ll discover how insurance goes beyond simple protection to become a strategic wealth-building tool. Learn about umbrella policies, cash-value life insurance strategies, long-term care planning, and why the right insurance decisions can protect millions for pennies on the dollar.',
       30
@@ -1366,30 +1306,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 5, INSURANCE AS A WEALTH TOOL
   // ═══════════════════════════════════════════════════════════════
-  L(5,'Insurance as a Wealth Tool',45,[
+  L(5,'The Cheapest Million You’ll Ever Buy',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Insurance as a Wealth Tool',
-      'A single lawsuit can destroy decades of wealth in an afternoon. The average jury award in personal injury cases exceeds $1 million. Meanwhile, a $1 million umbrella insurance policy costs just $150-$300 per year, protecting your entire net worth for less than $1/day.',
-      'By the end of this lesson, you\'ll understand how insurance functions as a wealth protection and transfer tool, from umbrella policies that shield millions to life insurance strategies that create tax-free generational wealth.',
+      'The Cheapest Million You’ll Ever Buy',
+      'You look down for two seconds, and hit another car. The driver’s hurt. You owe $500,000, but your insurance stops at $100,000.',
+      'Learn which insurance keeps one bad day from taking everything you own.',
       'Scale diagram: on one side a $2M net worth, on the other a $1M lawsuit, balanced by a thin shield labeled "Umbrella Policy: $200/yr"',
-      {
-          type: 'comparison',
-          title: 'Insurance: Pennies Protecting Millions',
-          rows: [
-            { label: 'Your Wealth', value: '$2,000,000' },
-            { label: 'Lawsuit Risk (avg jury award)', value: '$1,000,000' },
-            { label: 'Umbrella Policy', value: '$1M coverage = $200/yr' },
-            { label: 'Cost per day', value: '$0.55' },
-            { label: 'ROI if needed', value: '5,000x' }
-          ],
-          footer: 'The cheapest wealth protection strategy that exists',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'One Bad Day (Example)', nodes: [{ label: 'You owe $500,000', value: 'For the accident', sprite: 'car', explain: 'Two seconds. That’s all it took.' }, { label: 'Your car insurance pays $100,000', value: 'And then it stops', sprite: 'shield', explain: 'That’s the limit you picked.' }, { label: 'You still owe $400,000', value: 'Out of your own pocket', sprite: 'piggy-crack', explain: 'Your savings, and maybe part of every paycheck.' }, { label: 'Unless you’ve got an umbrella', value: 'It pays the rest', sprite: 'umbrella', explain: 'For about $300 a year.' }] }
     ),
   
     // Step 2, Stakes Card
@@ -1429,45 +1357,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide
     teachingSlide(
       'The framework',
-      'Insurance as Offense and Defense for Your Wealth',
+      'Cover What Would Ruin You',
       [
-        'Insurance plays defense and offense. Defense guards wealth you already have. Umbrella liability insurance, which covers lawsuits beyond your other policies, costs $150-$400/year per $1 million. Long-term care insurance stops a nursing home, averaging $108,000/year, from draining retirement savings.',
-      'Offense builds wealth. Life insurance held in an Irrevocable Life Insurance Trust (ILIT), a trust you cannot change, sits outside your taxable estate. A $50,000/year premium on a $5 million policy gives heirs $5 million, income-tax-free and estate-tax-free.'
+        'Umbrella insurance pays when your car or home insurance runs out. Term life insurance pays your family if you die within 20 or 30 years.',
+        'Whole life insurance never ends, but it costs a lot more. Rich families put it in an ILIT (irrevocable life insurance trust) to skip estate tax.',
       ],
       [
-        { term: 'Umbrella Insurance', definition: 'A liability policy that provides additional coverage above the limits of your auto, home, and other policies. Typically costs $150-$400/year per $1M in coverage.', example: 'Your auto policy covers $500K, but a car accident causes $1.8M in damages. Your $2M umbrella policy covers the remaining $1.3M, protecting your personal assets.' },
-        { term: 'Term Life Insurance', definition: 'Life insurance that provides a death benefit for a specific period (10-30 years) at a low cost. No cash value accumulates. Ideal for income replacement during working years.', example: 'A healthy 30-year-old can get a $1M, 20-year term policy for about $30-$50/month. If they die during the term, their family receives $1M tax-free.' },
-        { term: 'Whole Life Insurance', definition: 'Permanent life insurance with a guaranteed death benefit and a cash value component that grows over time. Significantly more expensive than term, often 10-15x the cost.', example: 'A $1M whole life policy might cost $800/month vs $40/month for term. The cash value grows at 2-4% and can be borrowed against. Critics argue the returns are low compared to "buy term and invest the difference."' },
-        { term: 'ILIT (Irrevocable Life Insurance Trust)', definition: 'A trust that owns a life insurance policy on your behalf, removing the death benefit from your taxable estate.', example: 'Without an ILIT, a $5M life insurance policy is included in your estate, potentially adding $2M in estate taxes. With an ILIT, the $5M goes to heirs 100% tax-free.' }
+        { term: 'Umbrella Insurance', definition: 'Extra cover that starts where your other insurance stops.', example: 'A friend gets hurt on your trampoline, and it costs $700,000. Your home insurance stops at $300,000.' },
+        { term: 'Term Life Insurance', definition: 'You pay for 20 or 30 years. If you die during that time, your family gets the money.', example: 'You’re 30, and you have a baby. About $40 a month could leave your family $1 million.' },
+        { term: 'Whole Life Insurance', definition: 'It lasts your whole life, and part of it works like savings. It can cost 10 times more.', example: 'That same $1 million could cost you $800 a month.' },
+        { term: 'ILIT (Irrevocable Life Insurance Trust)', definition: 'A trust that owns the insurance for you. It isn’t yours, so estate tax usually can’t touch it.', example: 'Your kids get $5 million, and none of it counts as part of what you left.' }
       ],
       'Two-column diagram: Left column "DEFENSE" lists umbrella, disability, long-term care, and health insurance. Right column "OFFENSE" lists ILIT, key person insurance, and cash value strategies. Both columns feed into a central box labeled "Wealth Protection & Growth."',
       undefined,
-      {
-          type: 'grid',
-          title: 'Insurance: Defense & Offense',
-          items: [
-            { label: 'DEFENSE', value: 'Protects existing wealth', color: '#10B981' },
-            { label: 'Umbrella', value: '$200/yr for $1M', color: '#10B981' },
-            { label: 'Term Life', value: '$40/mo for $1M', color: '#10B981' },
-            { label: 'Disability', value: 'Replaces 60% income', color: '#10B981' },
-            { label: 'LTC', value: 'Covers $108K/yr care', color: '#10B981' },
-            { label: 'OFFENSE', value: 'Creates & transfers wealth', color: '#A451E6' },
-            { label: 'ILIT', value: '$5M tax-free to heirs', color: '#A451E6' },
-            { label: 'Estate tax liquidity', value: 'Business value protection', color: '#A451E6' },
-            { label: 'Charitable life insurance', value: 'Tax-efficient giving', color: '#A451E6' }
-          ],
-          footer: 'Comprehensive Wealth Strategy',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: '$1 Million for Your Family (Example)', rows: [{ label: 'Term, for 20 years', value: '$40 a month', explain: 'It ends right when your kids are grown.' }, { label: 'Whole life', value: '$800 a month', explain: 'It never ends. Neither do the payments.' }, { label: 'The difference', value: '$760 a month', explain: 'You could invest that.' }], sentiment: 'positive' },
+      { recap: 'Buy insurance for what would ruin you, not for what would annoy you. And if somebody needs your paycheck, get term life.' }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'A $1 million umbrella insurance policy typically costs how much per year?',
-      ['$2,000-$5,000', '$500-$1,000', '$150-$300', '$50-$100'],
+      'About how much does $1 million of umbrella insurance cost a year?',
+      ['About $5,000', 'About $1,500', 'About $300', 'About $10'],
       2,
-      'Correct! A $1M umbrella policy costs just $150-$300/year, less than $1/day. It provides liability coverage above your auto/home limits. For anyone with a net worth above $500K, this is the single highest-ROI insurance purchase you can make.',
-      'Actually, umbrella policies are remarkably cheap: just $150-$300/year for $1 million in coverage. That\'s less than $1/day to protect your entire net worth from lawsuits. Each additional $1M in coverage is usually only $75-$100 more per year.'
+      'Most people never need it, so it’s cheap. That’s less than $1 a day.',
+      'Most people never need it, so it’s cheap. That’s less than $1 a day.'
     ),
   
     // Step 5, Case Study
@@ -1566,23 +1479,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag Sort
-    ds('Order these insurance priorities from most to least important for a 30-year-old with a family:',[
-      'Health insurance, catastrophic medical costs are the #1 cause of bankruptcy',
-      'Term life insurance, replace your income if you die ($1M for ~$35/month)',
-      'Disability insurance, you\'re 3-4x more likely to be disabled than to die young',
-      'Umbrella insurance, protect your net worth from lawsuits for <$1/day',
-      'Long-term care insurance, evaluate at age 55-60, not urgent at 30'
+    ds('You hit another car. Who pays for it? What’s first?',[
+      'You hit another car',
+      'You get a bill for $500,000',
+      'Your car insurance pays the first $100,000',
+      'Your umbrella pays the other $400,000',
+      'You get to keep your house'
     ]),
   
     // Step 13, Scenario
-    sc('You\'re 35 with a spouse, two kids, a $400K mortgage, and a $120K income. A life insurance agent recommends a $500K whole life policy for $600/month, emphasizing the "investment component." What should you do?',[
-      {label:'Decline. Buy a $1.5M, 30-year term policy for ~$60/month instead (covering 12.5x income). Invest the $540/month savings in a Roth IRA and index funds.',outcome:'This is the textbook answer. You need at least 10-12x your income in coverage ($1.2M-$1.44M). Term provides that for 10% of the cost. The $540/month invested at 10% for 30 years = $1.18M in wealth, plus your family has 3x the death benefit protection.',correct:true},
-      {label:'Buy the $500K whole life policy as recommended',outcome:'Two problems: $500K is dangerously inadequate (you need 10-12x income = $1.2M+), and you\'re overpaying by $540/month for a cash value that grows at only 2-4%. Your family would be underinsured AND you\'d build far less wealth than investing the difference.',correct:false},
-      {label:'Skip life insurance entirely, you\'re young and healthy',outcome:'With a spouse, two kids, and a $400K mortgage, dying without life insurance would be catastrophic for your family. They\'d lose the house and their standard of living. Life insurance isn\'t for you, it\'s for the people who depend on your income.',correct:false}
+    sc('You’re 35, with two kids, and you earn $100,000. Somebody offers you $500,000 of whole life for $600 a month. What do you do?',[
+      {label:'Get $1 million of term for about $60 a month',outcome:'Right. Your family gets twice as much, and you can invest the other $540.',correct:true},
+      {label:'Buy it, because it lasts forever',outcome:'$500,000 is just 5 years of your pay. And $600 a month is a lot.',correct:false},
+      {label:'Skip it, because you’re healthy',outcome:'Healthy people have accidents, too. Your kids need your paycheck.',correct:false}
     ]),
   
     // Step 14, Slider
-    sl('For a family earning $120,000/year, financial experts recommend life insurance coverage of how many times their annual income?',2,20,12,'x income'),
+    sl('You earn $100,000. If you died, your family would need $1.2 million. How many years of your pay is that?', 2, 20, 12, ' yrs', '$1.2 million divided by $100,000 is 12. Experts often say 10 to 12 times your pay.'),
   
     // Step 15, True/False
     tf([
@@ -1607,15 +1520,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Question
-    q('A couple has a $15M estate, including a $5M life insurance policy they own personally. The estate tax exemption is $13.61M per couple. Without planning, how much estate tax would the $5M life insurance add to their tax bill?',
+    q('You have $30 a month for one kind of insurance. Which one should you buy?',
       [
-        'Nothing, life insurance is always tax-free',
-        '$2 million, the $5M policy pushes them $1.39M over the per-person exemption, but the couple exemption covers it',
-        'Up to $2 million, the $5M policy is included in their taxable estate, and the amount above the $13.61M x 2 exemption is taxed at 40%',
-        'About $540,000-40% of the $1.39M above the couple exemption ($15M - $13.61M)'
+        'A warranty for your headphones',
+        'A plan for your old phone',
+        'A policy for your goldfish',
+        'Term life, because you have kids'
       ],
       3,
-      'This is a trick question that tests understanding. The couple exemption is $27.22M ($13.61M x 2), so $15M is under the federal limit. BUT: the $5M policy is still included in the estate for tax purposes, and when the exemption drops to ~$14M per couple in 2026, that $5M suddenly creates a $1M taxable amount = $400K in taxes. An ILIT removes the policy entirely, eliminating this risk for about $2,000 in setup costs.'
+      'You can buy new headphones. Your kids can’t buy a new you, or your paycheck.'
     ),
   
     // Step 18, Simulation Finale
@@ -1657,7 +1570,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Insurance as a Wealth Tool', [
+    summaryCards('The Cheapest Million You’ll Ever Buy', [
       { takeaway: 'Umbrella insurance: protect millions for less than $1/day', detail: 'A $1M-$3M umbrella policy costs $150-$500/year and protects your entire net worth from lawsuits above your auto/home limits. For anyone with assets above $500K, this is the highest-ROI insurance purchase.' },
       { takeaway: 'Buy term and invest the difference, for 90%+ of people', detail: 'Term life costs 90-95% less than whole life for the same death benefit. Investing the premium savings at 10% builds $1.2M+ more wealth over 30 years. Whole life\'s only compelling use case is estate tax planning inside an ILIT.' },
       { takeaway: 'Disability is more likely than death during working years', detail: 'You\'re 3-4x more likely to be disabled than die during your working years. Disability insurance replaces 60% of income, protecting your most valuable asset: your ability to earn.' }
@@ -1665,7 +1578,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Insurance as a Wealth Tool',
+      'The Cheapest Million You’ll Ever Buy',
       'Charitable Giving & Philanthropy',
       'You\'ll discover how charitable giving can simultaneously help causes you care about AND build wealth through tax deductions, donor-advised funds, charitable trusts, and strategic philanthropy. Learn from Warren Buffett\'s Giving Pledge and Bill Gates\' foundation strategy.',
       30
@@ -1694,29 +1607,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 6, CHARITABLE GIVING & PHILANTHROPY
   // ═══════════════════════════════════════════════════════════════
-  L(6,'Charitable Giving & Philanthropy',50,[
+  L(6,'Give the Stock, Not the Cash',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Charitable Giving & Philanthropy',
-      'Warren Buffett has donated over $55 billion to charity, more than any human in history. But here\'s the genius: by donating appreciated Berkshire Hathaway stock instead of cash, he avoided billions in capital gains taxes. His philanthropy was simultaneously the most generous and most tax-efficient financial decision possible.',
-      'By the end of this lesson, you\'ll understand donor-advised funds, charitable remainder trusts, the Giving Pledge, and how strategic philanthropy can reduce your tax bill while creating massive impact, even if you\'re starting with $50, not $50 billion.',
+      'Give the Stock, Not the Cash',
+      'Warren Buffett gave away more than $60 billion while he was alive. Hardly any of it was cash.',
+      'Learn how to give more, and pay less tax, without spending an extra dollar.',
       'Flow diagram: Buffett donates appreciated stock → avoids capital gains tax → gets income tax deduction → charity receives full value → total impact is 40-50% greater than donating cash',
-      {
-        type: 'flow',
-        title: 'Buffett\'s Genius: Donate Stock, Not Cash',
-        nodes: [
-          { label: 'STOCK VALUE | $1,000,000 | Cost basis: $100K', color: '#A451E6' },
-          { label: 'IF SOLD FIRST | Tax: -$214,200 | 23.8% on $900K gain', color: '#EF4444' },
-          { label: 'DONATE DIRECTLY | Tax: $0 | No capital gains!', color: '#10B981' },
-          { label: 'BONUS: Income Tax Deduction | Deduct full $1M value = save $370,000 (37% bracket)', color: '#F59E0B' },
-          { label: 'Total Impact | Charity gets $1M | You save $584,200 in taxes', color: '#10B981' }
-        ],
-        footer: 'Donating stock = 58% more efficient than selling and donating cash'
-      }
+      { type: 'comparison', title: 'You Give $1,000 of Stock (Example)', rows: [{ label: 'Sell it first', value: 'They get $865', explain: 'You paid $100 for it. The 15% tax on your $900 gain is $135.' }, { label: 'Give them the stock', value: 'They get $1,000', explain: 'You never sold it, so there’s no tax.' }, { label: 'The difference', value: '$135', explain: 'That’s a lot of canned soup.' }], sentiment: 'positive' }
     ),
   
     // Step 2, Stakes Card
@@ -1756,39 +1658,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide
     teachingSlide(
       'The tools',
-      'Donor-Advised Funds, Charitable Trusts & the Giving Pledge',
+      'Smart Ways to Give',
       [
-        'A donor-advised fund (DAF) holds your charity money: put in $50,000, deduct now, grant over 10 years. Fidelity Charitable, Schwab Charitable, Vanguard Charitable set $0-$5,000 minimums. A charitable remainder trust (CRT) pays you 5-50% a year; charity keeps the rest.',
-      'The Giving Pledge (Warren Buffett and Bill Gates, 2010) asks billionaires to give away half their wealth. Over 240 signers promised over $600 billion. Buffett gave over $55 billion in Berkshire Hathaway stock to the Bill & Melinda Gates Foundation.'
+        'Give stock that went up, and nobody pays tax on the gain. That’s an appreciated stock donation. A donor-advised fund (DAF) lets you give now, and pick later.',
+        'A charitable remainder trust (CRT) pays you first, then gives away the rest. The giving pledge asks billionaires to give half.',
       ],
       [
-        { term: 'Donor-Advised Fund (DAF)', definition: 'A charitable investment account where you contribute assets, receive an immediate tax deduction, and recommend grants to charities over time. Assets grow tax-free in the fund.', example: 'You contribute $30,000 in appreciated stock to a Fidelity Charitable DAF. You get a $30,000 tax deduction today, avoid capital gains, and distribute $3,000/year to charities over the next 10 years while the rest grows.' },
-        { term: 'Charitable Remainder Trust (CRT)', definition: 'A trust that pays you (or a beneficiary) income for life, with the remaining assets going to charity at death. Provides capital gains avoidance, income tax deductions, and lifetime income.', example: 'A retiree places $1M in appreciated real estate into a CRT. They receive 5% ($50,000/year) for life, avoid $180,000 in capital gains taxes, and get a $350,000 income tax deduction. At death, the remaining trust assets go to their chosen charity.' },
-        { term: 'Appreciated Stock Donation', definition: 'Donating stock that has increased in value directly to a charity or DAF, avoiding capital gains tax entirely while receiving a deduction for the full market value.', example: 'You bought Apple stock for $10,000 five years ago, it\'s now worth $50,000. Donating the stock avoids $9,520 in capital gains taxes (23.8% on $40K gain) AND gives you a $50,000 tax deduction.' },
-        { term: 'The Giving Pledge', definition: 'A commitment by the world\'s wealthiest individuals to donate at least half their wealth to charitable causes, started by Warren Buffett and Bill Gates in 2010.', example: 'Over 240 billionaires have signed, including Mark Zuckerberg, MacKenzie Scott, and Elon Musk, committing over $600 billion to philanthropy.' }
+        { term: 'Donor-Advised Fund (DAF)', definition: 'You put money in, and get the tax break now. You pick who gets it later.', example: 'You get a big bonus in December. You put in $5,000 now, and pick three charities next summer.' },
+        { term: 'Charitable Remainder Trust (CRT)', definition: 'It pays you some money each year. When it ends, a charity gets what’s left.', example: 'Grandma puts in $500,000, and gets $25,000 a year. One day, the animal shelter gets the rest.' },
+        { term: 'Appreciated Stock Donation', definition: 'Giving away stock that went up, instead of selling it first.', example: 'You paid $20 for a share, and now it’s worth $100. The charity gets the whole $100.' },
+        { term: 'The Giving Pledge', definition: 'A promise by billionaires to give away at least half of their money. Nobody can make them keep it.', example: 'Warren Buffett and Bill Gates helped start it in 2010. More than 200 people have signed.' }
       ],
       'Three-tier diagram: Bottom tier "Basic" shows cash donations and standard deductions. Middle tier "Intermediate" shows DAFs and appreciated stock donations. Top tier "Advanced" shows CRTs, CLTs, and private foundations. Each tier shows increasing tax efficiency and impact.',
       undefined,
-      {
-          type: 'comparison',
-          title: 'Charitable Giving Toolkit',
-          rows: [
-            { label: 'ADVANCED: CRTs, CLTs, Private Foundations', value: 'Lifetime income + estate tax elimination + maximum impact' },
-            { label: 'INTERMEDIATE: DAFs + Appreciated Stock', value: 'Avoid capital gains + immediate deduction + flexible timing' },
-            { label: 'BASIC: Cash Donations + Standard Deduction', value: 'Simple tax deduction, least efficient but most accessible | Tax efficiency increases as you move up the pyramid' }
-          ],
-          footer: 'Tax efficiency increases as you move up the pyramid',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: 'The Tax Rules for Giving, Since 2026', rows: [{ label: 'Most people', value: 'Take $1,000 off', explain: 'Only for cash you give. It’s $2,000 for a married couple.' }, { label: 'People who list every gift', value: 'A little doesn’t count', explain: 'That’s the first 0.5% of what they earn.' }, { label: 'Anybody with stock that went up', value: 'No tax on the gain', explain: 'Hold it for over a year first.' }], sentiment: 'positive' },
+      { recap: 'Did a stock go way up? Give that away, and keep your cash. They get more, and you pay less.' }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'Why is donating appreciated stock more tax-efficient than donating cash?',
-      ['Stock donations earn a larger deduction than cash, but you still owe the capital gains tax on the appreciation', 'You avoid capital gains tax on the appreciation AND get a deduction for the full market value, a double tax benefit', 'The charity sells the stock and splits the capital gains tax savings with you, so you each keep half the benefit', 'There is no real difference, the charity just prefers stock because it can be sold immediately for the same value'],
+      'You paid $1,000 for some stock. Now it’s worth $5,000, and you want to give that to a charity. What’s smartest?',
+      ['Sell it, then give the cash', 'Give the charity the stock', 'Wait for the price to drop', 'Borrow $5,000, and give that'],
       1,
-      'Correct! Donating appreciated stock provides a double tax benefit: (1) you avoid the capital gains tax you\'d owe if you sold the stock first (up to 23.8%), and (2) you get an income tax deduction for the full current market value. If you have stock worth $50K with a $10K cost basis, donating it saves you ~$9,520 in capital gains taxes PLUS gives a $50K deduction.',
-      'Donating appreciated stock is more tax-efficient because of the double benefit: you skip the capital gains tax on the appreciation (which you\'d pay if you sold first) AND receive a tax deduction for the full market value. For highly appreciated stock, this can make your effective cost of giving 40-60% less than a cash donation.'
+      'If you sell, you pay tax on the $4,000 you made. The charity doesn’t have to.',
+      'If you sell, you pay tax on the $4,000 you made. The charity doesn’t have to.'
     ),
   
     // Step 5, Interactive Graph
@@ -1887,23 +1780,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag Sort
-    ds('Rank these charitable giving strategies from most to least tax-efficient:',[
-      'Donate appreciated stock directly, avoid capital gains + full value deduction',
-      'Contribute to a Donor-Advised Fund with appreciated assets, same benefits + flexible timing',
-      'Qualified Charitable Distribution from IRA, satisfies RMD tax-free (age 70.5+)',
-      'Bunching strategy, combine years of giving for one large itemized deduction',
-      'Cash donation, simple but least tax-efficient (no capital gains benefit)'
+    ds('How do you use a donor-advised fund? What’s first?',[
+      'Your stock goes way up',
+      'You move it into the fund',
+      'You get your tax break that year',
+      'The money grows while you decide',
+      'You pick a charity to send it to'
     ]),
   
     // Step 13, Scenario
-    sc('You\'re 73, have a $1.5M Traditional IRA, and your Required Minimum Distribution is $56,600. You normally donate $30,000/year to your church. Currently, you take the RMD as income (taxed), then donate cash. Your advisor suggests a Qualified Charitable Distribution. What should you do?',[
-      {label:'Do a $30,000 QCD directly from your IRA to the church, it satisfies $30K of your $56,600 RMD without being taxed as income, then take the remaining $26,600 RMD as cash',outcome:'Excellent move. The $30K QCD satisfies part of your RMD but is NOT counted as taxable income. Previously, you were paying income tax on the full $56,600 RMD, then donating $30K for a deduction. The QCD is cleaner: $30K goes directly to charity tax-free, and only $26,600 is taxable income. This also reduces your Medicare premium surcharges (IRMAA) by lowering reported income.',correct:true},
-      {label:'Continue taking the full RMD as cash, then donating $30K separately',outcome:'This works but is tax-inefficient. You pay income tax on the full $56,600 RMD (~$13,584 at 24%), then get a $30,000 deduction that only saves you $7,200, IF you itemize. If you take the standard deduction, you get NO tax benefit from the donation. A QCD avoids this problem entirely.',correct:false},
-      {label:'Skip the RMD, you don\'t need the money',outcome:'Dangerous. Missing an RMD triggers a 25% penalty ($14,150 on a $56,600 RMD). The IRS is very strict about this. You must take the RMD, but you can direct part or all of it as a QCD to make it tax-free.',correct:false}
+    sc('Grandpa’s 75. He has to take $20,000 out of his IRA this year, and pay tax on it. He always gives $5,000 to his church. What’s smartest?',[
+      {label:'Send $5,000 straight from the IRA to the church',outcome:'Right. That $5,000 never counts as his income, so there’s no tax on it.',correct:true},
+      {label:'Take out all $20,000, then write a check',outcome:'That works. But first he’d owe tax on all $20,000.',correct:false},
+      {label:'Leave all the money in there',outcome:'He can’t. If he skips it, he could owe a penalty of 25%.',correct:false}
     ]),
   
     // Step 14, Slider
-    sl('Donating appreciated stock instead of cash is approximately what percentage more tax-efficient for someone in the 37% bracket with highly appreciated stock?',10,80,50,'%'),
+    sl('You paid $500 for stock that’s worth $1,000 now. What part of it is gain?', 10, 80, 50, '%', 'You made $500, and that’s half of $1,000. Give the stock, and nobody pays tax on that half.'),
   
     // Step 15, True/False
     tf([
@@ -1928,15 +1821,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Question
-    q('A business owner wants to sell $5 million in company stock (cost basis: $500K) to fund retirement. They\'re also passionate about education philanthropy. Their tax advisor suggests a Charitable Remainder Trust. What is the combined benefit?',
+    q('Priya gives $500 every year. This year, she earned a lot. Next year, she’s going back to school, and won’t earn much. What should she do?',
       [
-        'They get an income tax deduction only, the stock still has to be sold inside the trust and the capital gains tax is paid by the trust before any income is distributed to them',
-        'They avoid ~$1.07M in capital gains taxes, receive lifetime income from the trust (5% = $250K/year), get a partial income tax deduction (~$1.5M), and the remainder goes to education charities at death',
-        'They can withdraw all $5M from the trust tax-free immediately, because assets placed inside a charitable trust are permanently exempt from every form of federal and state taxation',
-        'The trust eliminates all of their future income taxes for life, since contributing appreciated stock to any irrevocable trust shields the donor from income tax on all other earnings'
+        'Stop giving until she graduates',
+        'Put a few years of gifts in a DAF now',
+        'Borrow money, so she can give more',
+        'Only give in the years she earns less'
       ],
       1,
-      'A CRT delivers four simultaneous benefits: (1) Avoids $1.07M in capital gains taxes (23.8% on $4.5M gain). (2) Provides 5% annual income = $250,000/year for life. (3) Generates a partial income tax deduction of approximately $1.5M (depending on term and payout rate). (4) Remaining trust assets go to their education charity at death. Total tax savings: approximately $2.5M. This is why CRTs are called the "ultimate win-win" in wealth management.'
+      'A tax break’s worth more in a big year. And she can still pick a charity every year.'
     ),
   
     // Step 18, Simulation Finale
@@ -1978,7 +1871,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Charitable Giving & Philanthropy', [
+    summaryCards('Give the Stock, Not the Cash', [
       { takeaway: 'Donate appreciated stock, never cash, it\'s 30-60% more efficient', detail: 'Donating appreciated stock avoids capital gains tax (up to 23.8%) AND provides a full market value deduction. The charity receives the same amount either way. Buffett saved an estimated $15+ billion by donating Berkshire stock instead of cash.' },
       { takeaway: 'DAFs are the Swiss Army knife of charitable giving', detail: 'Donor-Advised Funds let you contribute now (for the tax deduction), grow the assets tax-free, and distribute grants to charities over time. "Bunching" multiple years of giving into one DAF contribution maximizes tax savings. Minimums start at $0.' },
       { takeaway: 'QCDs turn required tax bills into tax-free charitable gifts', detail: 'After 70.5, Qualified Charitable Distributions send money directly from your IRA to charity, satisfying your RMD without creating taxable income. You were going to be taxed on that RMD anyway, so a QCD is essentially a free way to give.' }
@@ -1986,7 +1879,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Charitable Giving & Philanthropy',
+      'Give the Stock, Not the Cash',
       'Family Wealth & Multi-Generational Planning',
       'You\'ll learn how to build wealth that lasts beyond your lifetime, family governance structures, heir education, family meetings, and the strategies used by families like the Rockefellers to preserve wealth across 7+ generations while avoiding the "shirtsleeves to shirtsleeves" curse.',
       35
@@ -2014,28 +1907,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 7, FAMILY WEALTH & MULTI-GENERATIONAL PLANNING
   // ═══════════════════════════════════════════════════════════════
-  L(7,'Family Wealth & Multi-Generational Planning',50,[
+  L(7,'Rich to Broke in 100 Years',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Family Wealth & Multi-Generational Planning',
-      'The Walton family (Walmart) has preserved over $260 billion across three generations using a network of trusts, family governance structures, and a dedicated family office, making them the wealthiest family in America for over 30 years.',
-      'By the end of this lesson, you\'ll understand how to build wealth structures that survive across generations, from family governance and trust design to heir education and philanthropic strategy.',
+      'Rich to Broke in 100 Years',
+      'In 1877, Cornelius Vanderbilt was America’s richest man. In 1973, 120 of his family met for a reunion. Not one was a millionaire.',
+      'Learn why family money disappears, and how some families make it last.',
       'Timeline showing the Walton family wealth growth across three generations from Sam Walton to present-day heirs',
-      {
-          type: 'bars',
-          title: 'Walton Family: Multi-Generational Wealth',
-          items: [
-            { label: 'Gen 1 (Sam, 1992)', value: 38, displayValue: '$8B' },
-            { label: 'Gen 2 (Children, 2010)', value: 58, displayValue: '$150B' },
-            { label: 'Gen 3 (Heirs, 2025)', value: 100, displayValue: '$260B' }
-          ],
-          footer: 'Trusts + Family Office = Wealth that grows across generations',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'Where Did It All Go?', nodes: [{ label: '1877', value: 'About $100 million', sprite: 'stack-cash', explain: 'Cornelius ran ships and railroads.' }, { label: '1885', value: 'About $200 million', sprite: 'chart-up', explain: 'His son doubled it. So far, so good.' }, { label: 'Then came the mansions', value: 'And yachts, and parties', sprite: 'house', explain: 'Everybody was spending. Nobody was adding.' }, { label: '1973', value: '120 cousins, 0 millionaires', sprite: 'crack', explain: 'That’s how a family member told it in a book.' }] }
     ),
   
     // Step 2, Stakes Card
@@ -2075,40 +1958,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The blueprint',
-      'Building a Multi-Generational Wealth Framework',
+      'Money With a Rulebook',
       [
-        'Four pillars hold family wealth together. One: legal architecture, the trusts and LLCs that hold assets. Two: family governance, the councils and meetings that keep everyone aligned. Three: heir development, financial education starting young.',
-      'The Rockefellers tied allowances to chores at 6, required budget logs at 10, taught investing at 14. Four: philanthropic mission. The Waltons ($260B), Mars ($160B), Koch ($130B) and Rockefellers ($11B over 7 generations) use all four.'
+        'Big money can vanish in a few generations. So some families put it in a dynasty trust, which can last 100 years or more.',
+        'They hire a family office to run it, and use family governance to settle fights. And they start heir development early, so the kids can handle it.',
       ],
       [
-        { term: 'Dynasty Trust', definition: 'A trust designed to last multiple generations (sometimes perpetually), avoiding estate taxes at each generational transfer by keeping assets within the trust structure.', example: 'The Walton family uses Walton Enterprises LLC fed by a series of trusts. Assets inside these trusts have grown tax-free across generations, avoiding billions in estate taxes.' },
-        { term: 'Family Governance', definition: 'Formal structures (family council, constitution, regular meetings) that guide how a family makes collective financial decisions and resolves conflicts.', example: 'The Pritzker family (Hyatt Hotels) holds quarterly family council meetings where all adult members discuss investment strategy, philanthropy, and family values.' },
-        { term: 'Family Office', definition: 'A private wealth management firm serving one ultra-high-net-worth family, coordinating investments, tax planning, estate planning, philanthropy, and heir education.', example: 'The Gates family office, Cascade Investment, manages $70B+ in assets across real estate, equities, and alternative investments.' },
-        { term: 'Heir Development', definition: 'A systematic program to educate the next generation about wealth stewardship, financial literacy, and family values before they inherit.', example: 'The Rothschild family rotates young family members through different business divisions for 3-5 years before they can hold leadership positions.' }
+        { term: 'Dynasty Trust', definition: 'A trust built to last for your grandkids, and theirs. Nobody can grab it all at once.', example: 'It’ll pay for college, or a first house. But nobody can sell it all for a yacht.' },
+        { term: 'Family Governance', definition: 'The rules for how a family decides things together.', example: 'Every summer, 12 cousins meet and vote. One loud uncle can’t decide for everybody.' },
+        { term: 'Family Office', definition: 'A small company that works for just one rich family.', example: 'It’s like having your own accountant, lawyer, and investor down the hall.' },
+        { term: 'Heir Development', definition: 'Teaching kids about money before they get any.', example: 'The Rockefeller kids got an allowance. They had to write down every penny they spent.' }
       ],
       'Four-pillar framework: Legal Architecture, Family Governance, Heir Development, and Philanthropic Mission, supporting a roof labeled "Multi-Generational Wealth."',
       undefined,
-      {
-          type: 'grid',
-          title: 'Multi-generational wealth',
-          items: [
-            { label: 'LEGAL', value: 'Trusts | LLCs | Entities', color: '#10B981' },
-            { label: 'GOVERNANCE', value: 'Council | Constitution | Meetings', color: '#3b82f6' },
-            { label: 'Heir dev', value: 'Education | Allowances | Mentoring', color: '#F59E0B' },
-            { label: 'PHILANTHROPY', value: 'Foundation | Mission | Values', color: '#EF4444' }
-          ],
-          footer: 'FOUNDATION: Family Communication & Trust',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'What the Walton Family Did', nodes: [{ label: '1953', value: 'Sam puts his stores in a partnership', sprite: 'cart', explain: 'Walmart wouldn’t open for nine more years.' }, { label: 'Four kids get 20% each', value: 'It was hardly worth a thing', sprite: 'gift', explain: 'So there was hardly any tax.' }, { label: 'They keep it in one piece', value: 'And decide things together', sprite: 'handshake', explain: 'Nobody cashes out for a mansion.' }, { label: 'Today', value: 'Over $400 billion', sprite: 'trophy', explain: 'They’re one of the richest families in the world.' }] },
+      { recap: 'Money doesn’t last by itself. Teach your kids how to handle it, and make the rules before anybody fights.' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'Sam Walton died in 1992 with about $8 billion. Today, the Walton family is worth over $260 billion. What was the primary structural tool that enabled this growth?',
-      ['Aggressive stock trading', 'Walton Enterprises LLC and a network of trusts that avoided estate taxes at each generational transfer', 'Putting all money in savings accounts', 'Buying more Walmart stores directly'],
+      'Grandma leaves $3 million to 3 kids. Each of them splits their part between 3 kids. How much does each grandkid get?',
+      ['$1 million', 'About $333,000', '$3 million', '$30,000'],
       1,
-      'Correct! The Waltons used Walton Enterprises LLC, a family holding company fed by trusts, to hold their Walmart shares. This structure avoided estate taxes at each generational transfer and allowed the wealth to compound untaxed. Without this structure, the family would have owed billions in estate taxes each time wealth passed between generations.',
-      'Not quite. The Waltons\' secret weapon was Walton Enterprises LLC combined with a network of trusts. This legal architecture avoided billions in estate taxes and allowed the family wealth to grow from $8B to $260B+ across three generations. No trading strategy could achieve this, it was structural tax planning.'
+      'Each kid gets $1 million, and then cuts it 3 ways. Every generation, the slices get smaller.',
+      'Each kid gets $1 million, and then cuts it 3 ways. Every generation, the slices get smaller.'
     ),
   
     // Step 5, Interactive Graph
@@ -2208,23 +2081,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Sort
-    ds('Order the steps for building a multi-generational wealth plan:',[
-      'Define family values and create a family mission statement',
-      'Establish legal structures (trusts, LLCs, family holding company)',
-      'Create a family governance framework (council, constitution, meetings)',
-      'Develop a systematic heir education and mentorship program',
-      'Build a shared philanthropic mission through a family foundation'
+    ds('How does one family keep its money? What’s first?',[
+      'Grandma builds a business',
+      'She puts it in a trust',
+      'The trust says who gets what',
+      'Her kids learn how it works',
+      'Her grandkids take over'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You\'ve built a $4 million net worth and have two teenage children. Your estate attorney asks how you want to structure their inheritance. What approach best protects multi-generational wealth?',[
-      {label:'Create an incentive trust that distributes income matching their earned income, with principal access at ages 30, 35, and 40',outcome:'Excellent structure. Incentive provisions encourage heirs to build careers rather than live off the trust. Graduated principal access ensures maturity before full control. This mirrors the approach used by many successful multi-generational families.',correct:true},
-      {label:'Give them equal lump sums of $2 million each when they turn 18',outcome:'Statistically dangerous. An 18-year-old with $2M and no financial education is likely to spend recklessly. The Williams Group found 70% of large inheritances are depleted within one generation when given without structure or preparation.',correct:false},
-      {label:'Leave everything to charity, inheritance ruins children',outcome:'While philanthropy is admirable, this is an extreme reaction based on the myth that all inheritance is harmful. Structured inheritance with education and governance produces responsible, productive heirs. The Rockefellers have proven this for 7 generations.',correct:false}
+    sc('You have $2 million, and two teenagers. How do you leave it to them?',[
+      {label:'In a trust that pays out at 25, 30, and 35',outcome:'Right. If they blow the first part, there’s still more coming.',correct:true},
+      {label:'All of it, on their 18th birthdays',outcome:'What would you have done with $1 million at 18?',correct:false},
+      {label:'Don’t tell them a thing about it',outcome:'Then it’s a huge surprise, and nobody taught them what to do with it.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('The Walton family started with roughly $8 billion in 1992. Approximately how many billions is the family worth today (2025)?',50,500,260,'B'),
+    sl('A trust has $1 million, and earns 4% a year. How much can the family spend each year, and never shrink it?', 5000, 100000, 40000, '$', '4% of $1 million is $40,000. Leave the $1 million alone, and it keeps on paying.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -2249,15 +2122,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('The Johnson family (founders of Fidelity Investments) has preserved over $40 billion across four generations, while the Vanderbilts lost the largest American fortune in four generations. Both families started with comparable wealth in similar eras. Which structural difference best explains the divergent outcomes?',
+    q('Two families get $10 million each. One splits it up, and spends it. The other only spends what it earns. Who’s got more after 50 years?',
       [
-        'The Johnsons invested in better stocks',
-        'The Johnsons built a family office, established trusts, required heirs to work in the business, and maintained strict governance, the Vanderbilts had none of these structures',
-        'The Vanderbilts were taxed more heavily',
-        'The Johnsons were luckier with market timing'
+        'The first one, because they had more fun',
+        'The second one, because the pile’s still there',
+        'It’s the same, because they started equal',
+        'Nobody, because money only lasts 10 years'
       ],
       1,
-      'The Johnson family (Fidelity) mirrors the Rockefeller and Walton playbook: family office, trust structures, heir education, and governance. Each generation of Johnsons has worked within Fidelity, learning the business before assuming leadership. The Vanderbilts had zero structure, no trusts, no governance, no heir preparation. Their grandchildren competed to build the most expensive mansions while burning through the fortune. Structure, not luck or stock picks, determines whether wealth endures.'
+      'You can eat the apples every year. Just don’t chop down the tree.'
     ),
   
     // Step 18, Simulation Finale
@@ -2299,7 +2172,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Family Wealth & Multi-Generational Planning', [
+    summaryCards('Rich to Broke in 100 Years', [
       { takeaway: 'Four pillars: Legal Architecture, Governance, Heir Development, Philanthropy', detail: 'The most enduring family fortunes (Waltons, Rockefellers, Mars) all share these four structural pillars. Skip any pillar and you statistically join the 90% who lose everything by Generation 3.' },
       { takeaway: 'Structure wealth EARLY, before it appreciates', detail: 'Sam Walton transferred Walmart shares to trusts before the company went public. All future appreciation grew outside the estate tax system, saving the family an estimated $50B+ in taxes. Timing is everything in wealth structuring.' },
       { takeaway: 'Communication > investment returns for generational wealth', detail: 'The Williams Group found 60% of generational wealth failures come from lack of family communication and trust, not bad investments (only 3%). Family governance and heir preparation matter more than portfolio returns.' }
@@ -2307,7 +2180,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Family Wealth & Multi-Generational Planning',
+      'Rich to Broke in 100 Years',
       'Advanced Tax Optimization',
       'You\'ll master advanced tax strategies used by the wealthy, tax-loss harvesting, Roth conversions, opportunity zones, charitable remainder trusts, and strategic income timing. Learn how the top 1% legally reduce their tax burden by 30-50% and how you can apply similar strategies at any income level.',
       30
@@ -2336,28 +2209,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 8, ADVANCED TAX OPTIMIZATION
   // ═══════════════════════════════════════════════════════════════
-  L(8,'Advanced Tax Optimization',55,[
+  L(8,'How a Billionaire Paid $0',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Advanced Tax Optimization',
-      'Warren Buffett famously pays a lower effective tax rate (around 17%) than his secretary (around 35%). In 2021, ProPublica revealed that Elon Musk paid $0 in federal income tax in 2018 despite being worth $150 billion, all through legal tax strategies.',
-      'By the end of this lesson, you\'ll understand the advanced tax optimization strategies used by the wealthy, tax-loss harvesting, Roth conversions, opportunity zones, charitable giving strategies, and income timing, and how to apply them at any income level.',
+      'How a Billionaire Paid $0',
+      'In 2011, Jeff Bezos was worth about $18 billion. Reporters found he paid $0 in income tax, and got a $4,000 credit for his kids.',
+      'Learn the legal tricks rich people use, and which ones you can use, too.',
       'Bar chart comparing effective tax rates: Buffett (17%), average worker (22%), Buffett\'s secretary (35%)',
-      {
-        type: 'bars',
-        title: 'Effective Tax Rate Comparison',
-        items: [
-          { label: 'Buffett', value: 43, displayValue: '17%' },
-          { label: 'Avg Worker', value: 55, displayValue: '22%' },
-          { label: 'Secretary', value: 88, displayValue: '35%' }
-        ],
-        footer: 'Source: Buffett\'s 2011 NYT op-ed on tax inequality',
-        sentiment: 'positive'
-      }
+      { type: 'flow', title: 'Buy, Borrow, Die', nodes: [{ label: 'Buy something', value: 'It goes up by $1 million', sprite: 'chart-up', explain: 'You don’t owe tax until you sell.' }, { label: 'Borrow, and don’t sell', value: 'Live off the loan', sprite: 'bank', explain: 'A loan isn’t income, so there’s no tax.' }, { label: 'Die', value: 'Your kids get it all', sprite: 'hourglass', explain: 'The old gain gets erased. Nobody ever pays tax on it.' }] }
     ),
   
     // Step 2, Stakes Card
@@ -2397,43 +2260,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The tax playbook',
-      'Five Advanced Tax Strategies the Wealthy Use',
+      'Tricks You Can Use, Too',
       [
-        'Strategy 1: Tax-Loss Harvesting, sell investments at a loss to offset capital gains. You can offset unlimited gains and deduct up to $3,000/year against ordinary income. Unused losses carry forward indefinitely. Wealthfront and Betterment automate this, saving clients an estimated 1-2% in annual returns. Key rule: the wash-sale rule prevents buying back the same security within 30 days.',
-        'Strategy 2: Roth Conversions, convert Traditional IRA/401(k) funds to Roth during low-income years (job transitions, sabbaticals, early retirement). You pay taxes at your current low rate and never pay taxes on that money again. Strategy 3: Opportunity Zone Investing, invest capital gains in designated economically distressed areas. Defer original gain taxes, and if held 10+ years, pay ZERO tax on new appreciation. Created by the 2017 Tax Cuts and Jobs Act.',
-        'Strategy 4: Charitable Giving Strategies, donate appreciated stock directly to charity (avoid capital gains tax entirely), use donor-advised funds to "bunch" deductions into a single year, or create a charitable remainder trust for income + tax deduction. Strategy 5: Income Timing, defer income into lower-tax years, accelerate deductions into high-tax years, and use installment sales to spread gains over multiple years. Billionaires like Musk borrow against stock (loans are not taxable income) instead of selling and paying capital gains tax.'
+        'Sell a stock that dropped, and the loss cancels a gain. That’s tax-loss harvesting. Had a low-pay year? Do a Roth conversion, and pay less tax.',
+        'Put a gain in an opportunity zone for 10 years, and the new growth is tax-free. Or give stock to a donor-advised fund (DAF).',
       ],
       [
-        { term: 'Tax-Loss Harvesting', definition: 'Selling investments at a loss to offset capital gains taxes. Excess losses can offset up to $3,000/year in ordinary income, with unused losses carrying forward indefinitely.', example: 'You sold Stock A for a $50,000 gain. You sell Stock B at a $50,000 loss on the same day. Net taxable gain: $0. You saved $10,000-$11,900 in capital gains taxes.' },
-        { term: 'Roth Conversion', definition: 'Moving money from a Traditional IRA/401(k) to a Roth IRA. You pay income tax now on the converted amount, but all future growth and withdrawals are tax-free forever.', example: 'During a gap year between jobs (income: $20K), you convert $60K from Traditional to Roth. You pay only 12% tax ($7,200) instead of the 32% ($19,200) you\'d pay in a normal earning year. Savings: $12,000.' },
-        { term: 'Opportunity Zone', definition: 'Designated economically distressed areas where investing capital gains provides tax deferral and, after 10 years, complete tax exclusion on new appreciation.', example: 'You invest a $200K capital gain into a qualified opportunity zone fund. After 10 years, the investment has grown to $500K. The $300K in new gains is completely tax-free, saving $60,000+ in taxes.' },
-        { term: 'Donor-Advised Fund (DAF)', definition: 'A charitable investment account where you get an immediate tax deduction for contributions but can distribute grants to charities over time.', example: 'In a high-income year, you contribute $100K of appreciated stock to a DAF. You get a $100K deduction (saving $37K in taxes), avoid capital gains tax on the stock, and distribute grants to your favorite charities over the next decade.' }
+        { term: 'Tax-Loss Harvesting', definition: 'Selling something for a loss, on purpose, to shrink your taxes.', example: 'You made $3,000 on one stock, and lost $2,000 on another. You only pay tax on $1,000.' },
+        { term: 'Roth Conversion', definition: 'Moving money from a regular IRA to a Roth. You pay the tax now, so you don’t later.', example: 'You take a year off, and hardly earn a thing. You move $10,000, and pay 10% instead of 22%.' },
+        { term: 'Opportunity Zone', definition: 'A neighborhood that needs help. Invest there for 10 years, and you get a tax break.', example: 'You help build apartments there. Ten years later, you’re up $50,000, and there’s no tax on that.' },
+        { term: 'Donor-Advised Fund (DAF)', definition: 'A giving account. You get the tax break now, and pick the charity later.', example: 'You give $1,000 of stock. There’s no tax on the gain, and you get a break, too.' }
       ],
       'Five-strategy framework: Tax-Loss Harvesting, Roth Conversions, Opportunity Zones, Charitable Strategies, and Income Timing, each with annual savings estimates.',
       undefined,
-      {
-          type: 'grid',
-          title: 'The 5 Tax Optimization Strategies',
-          items: [
-            { label: 'Tax-Loss Harvesting', value: 'Offset gains with losses: 1-2%/yr', color: '#10B981' },
-            { label: 'Roth Conversions', value: 'Low-income year conversion', color: '#3b82f6' },
-            { label: 'Opportunity Zones', value: '0% tax on new gains after 10yr', color: '#F59E0B' },
-            { label: 'Charitable Strategies', value: 'DAFs, CRTs, donate stock', color: '#EF4444' },
-            { label: 'Income Timing', value: 'Defer income, accelerate deductions', color: '#A451E6' },
-            { label: 'Combined savings: 20-40% effective rate reduction', color: '#10B981' }
-          ],
-          footer: 'Combined savings: 20-40% effective rate reduction',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'Don’t Buy It Right Back', nodes: [{ label: 'You sell a stock that dropped', value: 'You lost $1,000', sprite: 'chart-down', explain: 'You can use that loss.' }, { label: 'A week later, you buy it back', value: 'Uh-oh', sprite: 'cart', explain: 'You missed it already?' }, { label: 'Now the loss doesn’t count', value: 'Not this year', sprite: 'tax-form', explain: 'Wait 30 days. That’s called the wash-sale rule.' }] },
+      { recap: 'You don’t owe tax until you sell. So a loss can help you, and a gain can wait.' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'You sold Stock A for a $30,000 capital gain this year. You also hold Stock B, which is down $30,000 from your purchase price. What tax optimization strategy should you consider?',
-      ['Opportunity Zone investing, reinvest the gain', 'Tax-loss harvesting, sell Stock B to offset the $30,000 gain, potentially saving $6,000-$7,140 in taxes', 'Roth conversion, move the gain into a Roth IRA', 'Do nothing, losses are always bad'],
+      'You made $3,000 on one stock this year. Another one’s down $3,000. How can you owe $0?',
+      ['Don’t tell anybody about it', 'Sell the one that’s down, too', 'Buy more of the winner', 'File your taxes a year late'],
       1,
-      'Correct! By selling Stock B at a $30,000 loss, you offset the $30,000 gain from Stock A completely. Net taxable gain: $0. At a 20% long-term capital gains rate plus 3.8% NIIT, you save up to $7,140 in taxes. You can immediately buy a similar (but not identical) investment to maintain your portfolio allocation.',
-      'The optimal strategy here is tax-loss harvesting. Sell Stock B at a $30,000 loss to offset the $30,000 gain from Stock A. Your net taxable gain becomes $0, saving $6,000-$7,140 in capital gains taxes. The key is that you can reinvest in a similar asset (just not identical within 30 days due to the wash-sale rule).'
+      'The loss cancels the gain. Just wait 30 days before you buy it back.',
+      'The loss cancels the gain. Just wait 30 days before you buy it back.'
     ),
   
     // Step 5, Interactive Graph
@@ -2533,23 +2383,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Sort
-    ds('Order the "Buy, Borrow, Die" tax strategy in its correct sequence:',[
-      'Buy, acquire appreciating assets like stocks, real estate, or businesses',
-      'Hold, let assets appreciate without selling (unrealized gains are not taxed)',
-      'Borrow, take loans against assets for living expenses (loans are not taxable income)',
-      'Die, at death, heirs inherit with step-up in basis, permanently erasing all capital gains',
-      'Heirs repeat, the next generation begins the cycle again with a fresh cost basis'
+    ds('How does “buy, borrow, die” work? What’s first?',[
+      'You buy a stock',
+      'It goes way up',
+      'You borrow against it, instead of selling',
+      'You live off the loan',
+      'Your kids get it, and the old gain’s erased'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You\'re in a high-income year (earning $350,000) and want to donate $50,000 to charity. You also hold $50,000 of stock with a cost basis of $10,000 (a $40,000 unrealized gain). What\'s the most tax-efficient way to make this donation?',[
-      {label:'Donate the appreciated stock directly to a donor-advised fund, you get a $50,000 deduction AND avoid $8,000-$9,520 in capital gains tax on the $40,000 gain',outcome:'Optimal strategy. You get the full $50,000 charitable deduction (saving $18,500 at your 37% rate) AND permanently avoid the $8,000-$9,520 capital gains tax. Total tax savings: ~$27,000-$28,000. The charity receives the full $50,000 value. Everyone wins.',correct:true},
-      {label:'Sell the stock, pay capital gains tax, then donate the cash',outcome:'This works but wastes $8,000-$9,520 in unnecessary capital gains taxes. By selling first, you trigger the 20% + 3.8% NIIT on the $40,000 gain. You still get the charitable deduction, but you\'ve thrown away thousands that could have gone to charity or stayed in your pocket.',correct:false},
-      {label:'Just write a check for $50,000 from your bank account',outcome:'You get the deduction but miss the opportunity to eliminate the capital gains tax on the appreciated stock. The stock with a $40,000 unrealized gain is still sitting in your portfolio, creating a future tax liability. Donating the stock instead eliminates both problems simultaneously.',correct:false}
+    sc('You’re between jobs, so you’ll only earn $10,000 this year. Next year, it’ll be $90,000. You have $20,000 in a regular IRA. What do you do?',[
+      {label:'Move it to a Roth this year',outcome:'Right. Your rate’s tiny this year. Pay the tax now, and never again.',correct:true},
+      {label:'Move it to a Roth next year',outcome:'You’d pay a much higher rate on the same $20,000.',correct:false},
+      {label:'Take it out, and spend it',outcome:'You’d owe the tax, and maybe a 10% penalty on top.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('Wealthfront\'s data shows automated tax-loss harvesting generates approximately what percentage of annual tax alpha for clients?',0,5,1.8,'%'),
+    sl('You made $8,000 on one stock, and lost $3,000 on another. How much of that gets taxed?', 1000, 11000, 5000, '$', 'The $3,000 loss cancels part of the gain. So you pay tax on $5,000.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -2574,15 +2424,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('Sarah is 58 years old and retiring early. She has $1.2M in a Traditional IRA, expects minimal income for the next 4 years until Social Security starts at 62, and will then be in the 32% bracket. Her financial advisor suggests a Roth conversion strategy. What should she do?',
+    q('On Monday, Sara sold a stock, and lost $2,000. On Friday, she bought the same stock again. Can she use that loss this year?',
       [
-        'Convert the entire $1.2M to Roth in one year, since doing it all at once locks in a single low tax rate on the whole balance',
-        'Convert roughly $250K-$300K per year over 4 low-income years, filling up the 22-24% brackets each year to minimize total tax paid on the conversion',
-        'Leave everything in the Traditional IRA and pay 32% or more in taxes during retirement withdrawals, since conversions are never worth the upfront tax bill',
-        'Withdraw all $1.2M in cash now and move it to a savings account, where it can sit safely until she needs it in retirement'
+        'Yes, because she really lost the money',
+        'No, because she bought it back too soon',
+        'Yes, but only half of it',
+        'No, because losses never count'
       ],
       1,
-      'The optimal strategy is spreading conversions across the 4 low-income years before Social Security. By converting $250K-$300K/year, Sarah fills the 22-24% brackets each year instead of the 32%+ she\'d pay later. Converting $1.1M at an average 23% rate instead of 32% saves approximately $99,000 in lifetime taxes. This is one of the most powerful legal tax strategies available, and it requires zero investment skill, just planning.'
+      'She has to wait 30 days. Or she could buy a different fund right away.'
     ),
   
     // Step 18, Simulation Finale
@@ -2624,7 +2474,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Advanced Tax Optimization', [
+    summaryCards('How a Billionaire Paid $0', [
       { takeaway: 'Five strategies: Harvesting, Roth Conversions, Opportunity Zones, Charitable Giving, Income Timing', detail: 'Combined, these legal strategies can reduce your effective tax rate by 20-40%. Automated tax-loss harvesting alone adds 1-2% in annual after-tax returns, compounding into hundreds of thousands over a career.' },
       { takeaway: 'Buy, Borrow, Die explains billionaire tax rates', detail: 'The wealthy accumulate appreciating assets (untaxed), borrow against them (loans are not income), and at death heirs receive step-up in basis (erasing all gains). Understanding this framework reveals why Buffett pays a lower rate than his secretary.' },
       { takeaway: 'Donate appreciated stock, not cash', detail: 'Donating stock with large unrealized gains gives you the full fair market value deduction AND eliminates the capital gains tax permanently. On a $50K stock with a $40K gain, this saves an additional $8,000-$9,520 versus donating cash.' }
@@ -2632,7 +2482,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Advanced Tax Optimization',
+      'How a Billionaire Paid $0',
       'Working with Financial Advisors',
       'You\'ll learn how to evaluate, hire, and work effectively with financial advisors, the difference between fiduciary and non-fiduciary advisors, fee structures that align incentives, red flags to watch for, and how to build a professional team that serves your wealth management goals.',
       25
@@ -2661,28 +2511,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 9, WORKING WITH FINANCIAL ADVISORS
   // ═══════════════════════════════════════════════════════════════
-  L(9,'Working with Financial Advisors',50,[
+  L(9,'The 2% That Eats Your Future',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Working with Financial Advisors',
-      'A 2023 Vanguard study found that a good financial advisor adds approximately 3% per year in net returns through tax optimization, behavioral coaching, and rebalancing, a concept they call "Advisor\'s Alpha." Yet 46% of Americans with financial advisors don\'t know whether their advisor is legally required to act in their best interest.',
-      'By the end of this lesson, you\'ll know how to evaluate, hire, and work with financial advisors, understanding fiduciary vs. suitability standards, fee structures, red flags, and how to build a professional wealth management team.',
+      'The 2% That Eats Your Future',
+      'Two people can look after your $100,000. One charges 0.25% a year, and one charges 2%. After 30 years, that’s a $364,000 difference.',
+      'Learn how to find somebody who’s really on your side.',
       'Comparison of advisor fee structures and their impact on portfolio growth over 30 years',
-      {
-          type: 'bars',
-          title: 'Advisor Fee Impact on $500K (30 Years)',
-          items: [
-            { label: '0.25% fee', value: 100, displayValue: '$5.0M' },
-            { label: '1.0% fee', value: 74, displayValue: '$3.7M' },
-            { label: '2.0% fee', value: 48, displayValue: '$2.4M' }
-          ],
-          footer: 'Fee difference: $2.6M over 30 years on same $500K',
-          sentiment: 'positive'
-        }
+      { type: 'bars', title: '$100,000 After 30 Years (Example)', items: [{ label: '0.25% fee', value: 938700, displayValue: '$938,700', sprite: 'chart-up', explain: 'It earned 8% a year, minus the fee.' }, { label: '2% fee', value: 574300, displayValue: '$574,300', sprite: 'chart-down', explain: 'Same investments. The rest went to somebody else.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -2722,41 +2562,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The advisor landscape',
-      'Understanding Who\'s Actually on Your Side',
+      'Who Do They Work For?',
       [
-        'A fiduciary must legally act in your best interest and disclose conflicts. A suitability standard only requires advice to be "suitable", so a broker can pick a fund paying them a 5% commission over an identical no commission fund.',
-      'Fee-only advisers charge 0.25-1% of assets, no commissions. Fee-based add commissions. On a $500K portfolio over 30 years, 0.25% versus 2% is $2.6 million. A CFP needs 6,000 hours of experience. Titles like "wealth specialist" need none.'
+        'A fiduciary has to do what’s best for you. Not everybody with a nice office does. So ask!',
+        'A fee-only advisor only gets paid by you, never for selling you things. Many charge an AUM fee, a slice of your money each year. What good advice adds is advisor\'s alpha.',
       ],
       [
-        { term: 'Fiduciary', definition: 'A person or entity legally obligated to act in your best interest at all times, putting your needs ahead of their own compensation and disclosing all conflicts of interest.', example: 'A fiduciary advisor who discovers a lower-cost fund identical to one they recommended must tell you about it and switch, even if it reduces their compensation.' },
-        { term: 'Fee-Only Advisor', definition: 'An advisor compensated exclusively through client-paid fees (flat fee, hourly, or AUM percentage) who accepts zero commissions, referral fees, or other third-party compensation.', example: 'A fee-only advisor charges 0.5% of your $1M portfolio ($5,000/year). Their income is the same regardless of which investments they recommend, perfectly aligned with your interests.' },
-        { term: 'AUM Fee', definition: 'Assets Under Management fee, a percentage of your total portfolio value charged annually. The industry standard ranges from 0.25% to 1.5%.', example: 'At 1% AUM on a $2M portfolio, you pay $20,000/year. At 0.3% with a robo-advisor, you pay $6,000, a $14,000/year difference for often similar or better service.' },
-        { term: 'Advisor\'s Alpha', definition: 'The value a good financial advisor adds beyond investment returns, through tax optimization, behavioral coaching, rebalancing, and comprehensive planning. Vanguard estimates this at approximately 3% per year.', example: 'During the 2020 COVID crash, clients with advisors were far less likely to panic-sell. Those who stayed invested saw their portfolios recover within months. Behavioral coaching alone can add 1-2% per year.' }
+        { term: 'Fiduciary', definition: 'Somebody who has to put you first. It’s the law.', example: 'Two funds are the same, but one pays them $500 to sell it. They still have to pick what’s best for you.' },
+        { term: 'Fee-Only Advisor', definition: 'You pay them, and nobody else does. So nobody else can tell them what to sell you.', example: 'You pay $300 for two hours of advice. That’s it.' },
+        { term: 'AUM Fee', definition: 'A fee based on how much of your money they look after. It’s often about 1% a year.', example: 'You have $200,000. A 1% fee is $2,000, every single year.' },
+        { term: 'Advisor\'s Alpha', definition: 'What you get from good advice, like lower taxes, and not panicking.', example: 'Stocks crash, and you want to sell it all. They talk you out of it.' }
       ],
       'Comparison matrix of advisor types: Fee-Only Fiduciary, Fee-Based, Commission-Only, showing compensation structure, legal standard, and typical cost.',
       undefined,
-      {
-        type: 'grid',
-        title: 'Advisor Types Compared',
-        items: [
-          { label: 'Fee-Only', value: 'Fiduciary: YES | Commissions: NONE | Cost: 0.25-1% AUM | BEST CHOICE', color: '#10B981' },
-          { label: 'Fee-Based', value: 'Fiduciary: PARTIAL | Commissions: YES | Cost: 1-2%+ effective | HIDDEN CONFLICTS', color: '#F59E0B' },
-          { label: 'Commission', value: 'Fiduciary: NO | Commissions: 100% | Cost: 2-5%+ hidden | AVOID', color: '#EF4444' },
-          { label: 'Vanguard Advisor\'s Alpha: ~3% per Year', value: 'Behavioral coaching 1.5% | Tax efficiency 0.75% | Rebalancing 0.35% | Spending strategy 0.35%', color: '#A451E6' },
-          { label: 'Fee difference: 0.25% vs 2.0% = $2.6M lost on $500K over 30 years', value: 'Always ask: "Are you a fiduciary? Are you fee-only?"', color: '#EF4444' }
-        ],
-        footer: 'Always ask: "Are you a fiduciary? Are you fee-only?"',
-        sentiment: 'positive'
-      }
+      { type: 'comparison', title: 'Who Pays Them?', rows: [{ label: 'Fee-only', value: 'Just you', explain: 'They don’t earn a thing for pushing a product.' }, { label: 'Fee-based', value: 'You, and somebody else', explain: 'It sounds the same, doesn’t it? It’s not.' }, { label: 'Commission', value: 'Whoever made the product', explain: 'The more they sell you, the more they make.' }], sentiment: 'positive' },
+      { recap: 'Before you hire anybody, ask two things. “Do you always have to put me first?” And, “How do you get paid?”' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'You\'re interviewing two financial advisors. Advisor A is "fee-based", charges 1% AUM and also earns commissions on the funds they recommend. Advisor B is "fee-only", charges 0.5% AUM and earns zero commissions. Which should you hire and why?',
-      ['Advisor A, they earn more so they must be more experienced', 'Advisor B, a fee-only fiduciary has no commission conflicts, and lower fees compound into hundreds of thousands in savings over time', 'Either one, both charge similar amounts', 'Neither, you should manage your own money'],
+      'Alex charges 1%, and gets paid extra when you buy certain funds. Sam charges 0.5%, and that’s it. Who’s more likely to be on your side?',
+      ['Alex, because Alex earns more', 'Sam, because only you pay Sam', 'They’re both the same', 'Whoever has the nicer office'],
       1,
-      'Correct! Advisor B is the clear winner. Fee-only means zero commission conflicts, their advice is never influenced by what pays them the most. And the fee difference matters enormously: on a $1M portfolio, Advisor A\'s effective cost (1% + commission-driven fund fees) could be 2%+, while Advisor B charges 0.5%. That 1.5% difference on $1M over 30 years is $1.8 million in lost wealth.',
-      'Advisor B is the better choice. Fee-only advisors have no commission conflicts and their recommendations are never influenced by which products pay them the most. The lower 0.5% fee versus 1%+ effective cost compounds into hundreds of thousands in savings. Always choose fee-only fiduciary advisors.'
+      'When somebody else is paying, it’s hard to know whose side they’re on.',
+      'When somebody else is paying, it’s hard to know whose side they’re on.'
     ),
   
     // Step 5, Interactive Graph
@@ -2856,23 +2685,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Sort
-    ds('Order the steps for finding and hiring a financial advisor:',[
-      'Define your needs: comprehensive planning, investment management, tax advice, or estate planning',
-      'Search for fee-only fiduciary advisors (use NAPFA.org or Garrett Planning Network)',
-      'Verify credentials (CFP, CFA, CPA) and check for disciplinary history on SEC IAPD and FINRA BrokerCheck',
-      'Interview 3+ candidates: ask about fiduciary status, fee structure, investment philosophy, and minimum requirements',
-      'Confirm assets will be held at an independent custodian (Schwab, Fidelity, Vanguard), never solely by the advisor'
+    ds('How do you hire somebody to help with your money? What’s first?',[
+      'Figure out what you need help with',
+      'Find a few who have to put you first',
+      'Look them up, and check for trouble',
+      'Meet them, and ask how they get paid',
+      'Pick one, and sign'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You\'re interviewing a financial advisor who seems knowledgeable and personable. They recommend a variable annuity product with a "guaranteed 7% return." They mention the product pays them a 6% commission. What do you do?',[
-      {label:'Decline and continue interviewing fee-only fiduciary advisors, the 6% commission is a massive red flag that their recommendation is driven by compensation, not your best interest',outcome:'Smart decision. A 6% upfront commission means $60,000 of your $1M goes to the advisor on day one. Variable annuities also carry 2-3% annual fees. A low-cost index portfolio with a fee-only advisor would cost a fraction of this. "Guaranteed returns" often have complex conditions and high costs buried in fine print.',correct:true},
-      {label:'Invest, a guaranteed 7% return sounds great and the advisor seems trustworthy',outcome:'Dangerous decision. No legitimate investment "guarantees" 7% with no risk. The "guarantee" likely has complex conditions, surrender charges (you can\'t withdraw for 7-10 years without a 5-8% penalty), and the 2-3% annual fees erode actual returns dramatically. This product benefits the advisor ($60K commission), not you.',correct:false},
-      {label:'Invest half your money, diversify between this and other investments',outcome:'Splitting doesn\'t solve the problem. The variable annuity is a poor product regardless of the allocation. You\'d still lose $30K+ to commissions and ongoing fees. The issue isn\'t diversification, it\'s a conflicted advisor recommending a product that pays them the most.',correct:false}
+    sc('Somebody friendly shows you an investment. “It pays 7%, and you can’t lose!” They get 6% if you buy it. What do you do?',[
+      {label:'Say no, and find somebody who’s fee-only',outcome:'Right. Nobody can promise you 7% with no risk. And that 6% comes from you.',correct:true},
+      {label:'Buy it, because they seem nice',outcome:'Being friendly’s part of the job. So is the 6%.',correct:false},
+      {label:'Only put in half',outcome:'Then you’ve only been fooled with half of it.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('According to Vanguard\'s research, a good financial advisor adds approximately what percentage per year in "Advisor\'s Alpha"?',0,10,3,'%'),
+    sl('Somebody charges 1% a year to look after your $300,000. How much is that?', 500, 10000, 3000, '$', '1% of $300,000 is $3,000. And you pay it every year, even when stocks drop.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -2897,15 +2726,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('Two investors each have $1 million. Investor A uses a commission-based advisor who puts them in actively managed funds with 2% total annual fees. Investor B uses a fee-only robo-advisor charging 0.25% with index funds. Both earn 8% gross returns. After 25 years, approximately how much more does Investor B have?',
+    q('You have $10,000 in one simple index fund. Somebody wants 1% a year to look after it. What do you say?',
       [
-        'About $100,000 more, since a 1.75% fee gap only adds up to a small dollar difference over a long time horizon',
-        'About $500,000 more, found by multiplying the 1.75% fee gap by the $1M balance across the 25-year period',
-        'Approximately $2 million more, Investor A ends with ~$4.3M vs. Investor B\'s ~$6.4M after fees',
-        'They end with roughly the same amount, since both portfolios earn the same 8% gross return before any fees'
+        'Yes, because 1% is nothing',
+        'Yes, because nobody can do it alone',
+        'No, because I can do that almost free',
+        'No, because it’s against the law'
       ],
       2,
-      'The math is devastating for high-fee investors. Investor A earns 8% - 2% fees = 6% net. $1M at 6% for 25 years = $4.29M. Investor B earns 8% - 0.25% = 7.75% net. $1M at 7.75% for 25 years = $6.37M. The difference: $2.08 million, all from a 1.75% fee gap. And remember, 92% of those expensive actively managed funds will underperform Investor B\'s index funds anyway. Higher fees, worse results, a double loss.'
+      'Save the help for when it gets tricky, like taxes, a business, or a family. Then a good one’s worth it.'
     ),
   
     // Step 18, Simulation Finale
@@ -2947,7 +2776,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Working with Financial Advisors', [
+    summaryCards('The 2% That Eats Your Future', [
       { takeaway: 'Always choose fee-only fiduciaries', detail: 'Fee-only advisors have zero commission conflicts. Fiduciary status means they\'re legally required to act in your best interest. Ask two questions: "Are you a fiduciary 100% of the time?" and "Are you fee-only?" If either answer is no, keep looking.' },
       { takeaway: 'Fees matter more than returns', detail: 'The difference between 0.25% and 2.0% fees on $500K over 30 years is $2.2 million. And 92% of high-fee active funds underperform low-cost index funds. Lower fees + index funds = higher returns for most investors.' },
       { takeaway: 'Good advisors add ~3% per year in value', detail: 'Vanguard\'s Advisor\'s Alpha research shows the biggest value comes from behavioral coaching (1.5%), tax efficiency (0.75%), rebalancing (0.35%), and spending strategy (0.35%). The right advisor pays for themselves many times over.' }
@@ -2955,7 +2784,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Working with Financial Advisors',
+      'The 2% That Eats Your Future',
       'Wealth Management Capstone',
       'You\'ll bring together everything you\'ve learned across all wealth management lessons, from the five pillars and tax-advantaged investing to multi-generational planning, tax optimization, and building your professional team. The capstone tests your comprehensive wealth management knowledge with real-world scenarios.',
       35
@@ -2984,16 +2813,16 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 10, WEALTH MANAGEMENT CAPSTONE
   // ═══════════════════════════════════════════════════════════════
-  L(10,'Wealth Management Capstone',60,[
+  L(10,'Three Doctors, Three Pills',60,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Wealth Management Capstone',
-      'You\'ve learned the complete wealth management framework: building and preserving wealth, tax-advantaged investing, estate planning, insurance, retirement planning, multi-generational planning, advanced tax optimization, and working with advisors. Now it\'s time to prove you can apply all of these together, because real wealth management is never one skill in isolation.',
-      'In this capstone lesson, you\'ll face comprehensive scenarios that test your ability to integrate ALL wealth management concepts into unified decision-making. This is where knowledge becomes wisdom.',
+      'Three Doctors, Three Pills',
+      'Three doctors each give you a pill. None of them knows about the other two. That’s how lots of people handle their money.',
+      'Learn how taxes, investing, and family plans fit together, and try running the whole thing.',
       'Interconnected web showing all wealth management topics flowing into a central "Comprehensive Strategy" node',
       WM10_HOOK
     ),
@@ -3037,29 +2866,30 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The integrated framework',
-      'Connecting Every Wealth Management Discipline',
+      'One Plan, Not Four',
       [
-        'Wealth management is one system, not separate topics. Your earning strategy sets your tax bracket, which shapes account choice: 401k or Roth. Your saving rate funds investing. Your investing shapes asset location, which accounts hold which investments for tax reasons.',
-      'Protection through trusts and insurance shapes your estate plan, and your transfer plan shapes everything else. The Waltons, Rockefellers, Gates and Mars use family offices: integrated teams where tax, investment, estate and insurance experts coordinate. This capstone tests that thinking.'
+        'Asset location means putting each thing in the account where it’s taxed the least. Wealth coordination means your helpers talk to each other.',
+        'Put it all on one page, and you’ve got an integrated financial plan. The goal’s financial independence: you work because you want to, not because you have to.',
       ],
       [
-        { term: 'Asset Location', definition: 'The strategy of placing investments in the most tax-efficient account type. Tax-inefficient assets (bonds, REITs) go in tax-advantaged accounts; tax-efficient assets (index funds, stocks) go in taxable accounts.', example: 'Placing a bond fund (taxed at 37% ordinary rates) in your 401(k) vs. your taxable account saves thousands per year. An S&P 500 index fund (long-term capital gains at 15-20%) is more tax-efficient in a taxable account.' },
-        { term: 'Integrated Financial Plan', definition: 'A comprehensive strategy that coordinates investment management, tax planning, estate planning, insurance, retirement planning, and risk management into a unified approach where every component supports every other.', example: 'A family office coordinates: the trust structure (estate), the portfolio allocation (investing), the tax-loss harvesting schedule (tax), the insurance coverage (protection), and the heir education program (transfer), all as one cohesive system.' },
-        { term: 'Wealth Coordination', definition: 'The practice of ensuring all financial professionals (advisor, CPA, estate attorney, insurance agent) communicate and align their recommendations into a coherent strategy.', example: 'Your CFP advisor, CPA, and estate attorney hold an annual joint meeting to review your plan. The CPA identifies a tax opportunity that requires the attorney to update the trust and the advisor to adjust the portfolio, all coordinated.' },
-        { term: 'Financial Independence', definition: 'The point at which your investment income and passive income cover all living expenses, making paid work optional. Typically requires 25x annual expenses invested (the 4% rule).', example: 'A family spending $100K/year needs $2.5 million invested to be financially independent. With tax optimization saving $20K/year, they need only $2 million, reaching independence 5-8 years sooner.' }
+        { term: 'Asset Location', definition: 'Choosing which account holds which investment, so you pay less tax.', example: 'Bonds pay interest, and that gets taxed every year. So keep them in your IRA.' },
+        { term: 'Integrated Financial Plan', definition: 'One plan for saving, investing, taxes, insurance, and your family.', example: 'You want a house in 3 years. So that money stays out of stocks.' },
+        { term: 'Wealth Coordination', definition: 'Getting your accountant, your lawyer, and your adviser on the same page.', example: 'Your lawyer sets up a trust. If nobody tells your bank, that trust stays empty.' },
+        { term: 'Financial Independence', definition: 'Your investments pay for your life, so you don’t need a paycheck.', example: 'You spend $40,000 a year, and you’ve saved $1 million.' }
       ],
       'Central hub-and-spoke diagram showing "Integrated Wealth Strategy" in the center, with spokes connecting to: Investments, Tax, Estate, Insurance, Retirement, Protection, Transfer, and Advisors.',
       undefined,
-      WM10_TEACH1
+      WM10_TEACH1,
+      { recap: 'Every money choice bumps into another one. So before you change one thing, ask what else it changes.' }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A family has $5M in investments, an estate plan with trusts, and a high income. Their CPA, investment advisor, and estate attorney have never communicated with each other. What is the primary risk of this fragmented approach?',
-      ['No risk, specialists should work independently', 'Missed synergies: the CPA might miss tax-loss harvesting opportunities that affect the estate, the advisor might use tax-inefficient asset locations, and the attorney might design trusts that conflict with the investment strategy', 'The only risk is paying three professionals', 'They need a fourth advisor to coordinate'],
+      'Your lawyer set up a trust. Your accountant doesn’t know about it, and your adviser doesn’t either. What could go wrong?',
+      ['Nothing, because they’re experts', 'The pieces might not fit together', 'They’ll all charge you half price', 'You’ll have to start over'],
       1,
-      'Correct! Fragmented advice leads to fragmented outcomes. Without coordination: the CPA can\'t optimize taxes without knowing the portfolio strategy, the advisor might place assets in the wrong accounts for estate efficiency, and the attorney might structure trusts that create investment constraints. Integrated teams consistently outperform siloed professionals. This is why family offices and comprehensive CFP advisors coordinate all disciplines.',
-      'Fragmented professional advice is one of the biggest wealth leaks for affluent families. The CPA, advisor, and attorney need to coordinate because their decisions are interdependent. Tax strategy affects investment selection, which affects estate planning, which affects insurance needs. When these professionals work in silos, the family loses synergies worth thousands to tens of thousands per year.'
+      'Each one can do a great job, and there can still be a hole in the plan.',
+      'Each one can do a great job, and there can still be a hole in the plan.'
     ),
   
     // Step 5, Interactive Graph
@@ -3159,23 +2989,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Sort
-    ds('Order a comprehensive wealth management plan from foundation to capstone:',[
-      'Build an emergency fund (3-6 months expenses) and eliminate high-interest debt',
-      'Maximize tax-advantaged accounts: 401(k) match, then Roth IRA, then HSA, then full 401(k)',
-      'Invest in low-cost, diversified index funds with tax-efficient asset location',
-      'Implement protection: umbrella insurance, revocable living trust, updated beneficiaries',
-      'Build multi-generational structures: dynasty trust, family governance, heir education program'
+    ds('Build a plan from the ground up. What’s first?',[
+      'Save enough for a surprise bill',
+      'Get your job’s free match',
+      'Fill up your Roth IRA',
+      'Invest more in a regular account',
+      'Plan what you’ll leave to your family'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You\'re reviewing your comprehensive wealth management plan and notice that your CPA, investment advisor, and estate attorney have never spoken to each other. Your CPA doesn\'t know your investment strategy, your advisor doesn\'t know your trust structure, and your attorney doesn\'t know your tax situation. What is the most important action?',[
-      {label:'Schedule an annual coordination meeting with all three professionals to align your tax strategy, investment approach, and estate plan into a unified framework',outcome:'This is exactly what wealthy families do through family offices, coordinate all professionals into a single strategy. An annual meeting ensures: the CPA optimizes taxes around the investment strategy, the advisor uses tax-efficient asset locations that work with the trust structure, and the attorney designs trusts that support the investment and tax plan. This single action can add 0.5-1% per year in wealth coordination value.',correct:true},
-      {label:'Fire all three and hire a robo-advisor, automation is better than coordination',outcome:'Robo-advisors are excellent for investment management but cannot coordinate tax strategy, estate planning, and insurance. At significant wealth levels, you need human professionals, but they must communicate. The issue isn\'t the professionals; it\'s the lack of coordination.',correct:false},
-      {label:'Leave things as they are, each professional is an expert in their area',outcome:'Individual expertise without coordination leaves massive value on the table. Your CPA might recommend a tax strategy that conflicts with your trust structure. Your advisor might use asset locations that are tax-inefficient given your overall plan. The Williams Group found that lack of coordination is a primary driver of wealth erosion.',correct:false}
+    sc('You pay three people to help with your money. They’ve never talked to each other. You’ve got one free hour. What do you do?',[
+      {label:'Get all three on one call',outcome:'Right. One hour can catch a mistake that costs you thousands.',correct:true},
+      {label:'Fire them all, and use an app',outcome:'An app can pick your funds. It can’t write your will.',correct:false},
+      {label:'Leave them alone, because they’re experts',outcome:'They are. But nobody’s looking at the whole picture.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('According to SPIVA data, what percentage of actively managed large-cap funds underperform the S&P 500 over 15 years?',50,100,92,'%'),
+    sl('Remember the times 25 trick? You spend $30,000 a year. How much do you need to stop working?', 100000, 1500000, 750000, '$', '$30,000 times 25 is $750,000.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -3200,15 +3030,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('A 45-year-old entrepreneur sells their business for $12 million. They have a spouse, two children (ages 15 and 18), no estate plan, and all assets in personal accounts. They want to minimize taxes, protect assets, and build multi-generational wealth. Which INTEGRATED approach addresses the most wealth management disciplines simultaneously?',
+    q('Jo just sold a business for $2 million. Jo has two kids, no will, and a big tax bill coming. What’s first?',
       [
-        'Put the entire $12M into a single S&P 500 index fund and leave it untouched, since broad diversification alone solves every problem, this approach covers the investment discipline well but completely ignores estate planning, asset protection, tax structure, and heir development, leaving the family exposed on every front except market risk',
-        'Establish a dynasty trust funded with the $12M (avoiding future estate tax), place $2M in opportunity zone investments (deferring/eliminating capital gains tax), create a family LLC for ongoing business ventures (asset protection), set up a donor-advised fund with $1M in appreciated assets (charitable deduction + no capital gains), hire a fee-only fiduciary CFP to coordinate all strategies, and begin a family governance and heir education program',
-        'Gift $6M to each child outright this year to remove the money from the estate, assuming this avoids all future estate tax, in reality outright gifts to teenagers provide zero asset protection, waste the lifetime gift exemption inefficiently, and create no structure for tax planning, investment management, or responsible inheritance',
-        'Move everything into physical real estate and gold because hard assets feel safest, this concentrates the entire net worth in two illiquid asset classes, generates no coordinated tax strategy, offers no estate or trust structure, and leaves the family with a portfolio that is hard to divide, hard to sell, and hard to protect'
+        'Buy a boat, because Jo earned it',
+        'Set aside the tax, and write a will',
+        'Put it all in one hot stock',
+        'Give it all to the kids today'
       ],
       1,
-      'This integrated approach touches every discipline: Trust structure (dynasty trust avoids estate taxes and protects assets), Tax optimization (opportunity zones defer/eliminate capital gains, DAF provides deductions), Asset protection (family LLC shields business assets), Philanthropy (DAF creates charitable legacy and tax efficiency), Professional coordination (fee-only fiduciary CFP coordinates everything), and Heir development (governance and education programs). Each component supports and enhances the others, this is integrated wealth management in practice.'
+      'Take care of what could hurt you first. The investing can wait a month.'
     ),
   
     // Step 18, Simulation Finale
@@ -3250,14 +3080,14 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Wealth Management Capstone', [
+    summaryCards('Three Doctors, Three Pills', [
       { takeaway: 'Integration beats isolation', detail: 'Coordinating tax, investment, estate, and protection strategies through a unified team adds 1.5-3% per year versus managing each in isolation. On a $2M portfolio, that\'s $30K-$60K/year in integration alpha compounding over decades.' },
       { takeaway: 'Structure creates wealth; spending destroys it', detail: 'The Waltons ($260B across 3 generations) and Rockefellers ($11B across 7) succeeded through trusts, governance, and heir education. The Vanderbilts (lost everything in 4 generations) had no structure. Your wealth plan\'s architecture matters more than any single investment.' },
       { takeaway: 'Start now, at any level', detail: 'A 25-year-old maxing a Roth IRA accumulates $3.4M tax-free by 65. Starting at 35 yields $1.27M, a $2.13M penalty for waiting. Every wealth management principle in this course works at $1K or $1B. The only wrong time to start is never.' }
     ]),
   
     // Step 20, What's Next
-    whatsNext('Wealth Management Capstone','All Courses Complete!','Congratulations! You have mastered all 12 courses in the Euphoria financial literacy pathway. You are now equipped with comprehensive knowledge spanning investing, personal finance, economics, corporate finance, strategy, analytics, behavioral finance, accounting, quantitative analysis, risk management, alternative investments, and wealth management.',0)
+    whatsNext('Three Doctors, Three Pills','All Courses Complete!','Congratulations! You have mastered all 12 courses in the Euphoria financial literacy pathway. You are now equipped with comprehensive knowledge spanning investing, personal finance, economics, corporate finance, strategy, analytics, behavioral finance, accounting, quantitative analysis, risk management, alternative investments, and wealth management.',0)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -3282,27 +3112,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 11, ASSET LOCATION & TAX-EFFICIENT PORTFOLIOS
   // ═══════════════════════════════════════════════════════════════
-  L(11,'Asset Location & Tax-Efficient Portfolios',50,[
+  L(11,'Ice Cream Goes in the Freezer',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Asset Location & Tax-Efficient Portfolios',
-      'A Vanguard study found that optimal asset location, placing the right investments in the right account types, adds 0.75% per year in after-tax returns. On a $1 million portfolio over 30 years, that\'s an extra $450,000 in wealth, simply by moving assets between accounts.',
-      'By the end of this lesson, you\'ll master the art of asset location, knowing exactly which investments belong in taxable, tax-deferred, and tax-free accounts to minimize your lifetime tax bill and maximize after-tax wealth.',
+      'Ice Cream Goes in the Freezer',
+      'You buy ice cream and bread. It’s the same food, wherever you put it. But the wrong shelf can ruin it.',
+      'Learn which account each investment belongs in, so less of it melts into taxes.',
       'Side-by-side comparison of optimal vs. suboptimal asset location showing after-tax wealth difference over 30 years',
-      {
-          type: 'bars',
-          title: 'Asset Location Impact: $1M Over 30 Years',
-          items: [
-            { label: 'Optimized', value: 100, displayValue: '$4.15M' },
-            { label: 'Random', value: 74, displayValue: '$3.70M' }
-          ],
-          footer: '+$450K from location alone',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: 'Where Does It Go?', rows: [{ label: 'Ice cream', value: 'The freezer', explain: 'Leave it out, and it melts.' }, { label: 'Bonds', value: 'An IRA', explain: 'Leave them out, and taxes eat the interest every year.' }, { label: 'Something that could get huge', value: 'A Roth IRA', explain: 'It’ll never get taxed in there.' }, { label: 'An index fund', value: 'Any shelf’s okay', explain: 'It hardly gets taxed until you sell it.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -3344,39 +3165,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The framework',
-      'Asset Location: The Tax-Efficient Placement Strategy',
+      'Pick the Right Shelf',
       [
-        'Asset allocation asks what you own. Asset location asks which account holds it. Put tax-inefficient assets, bonds, REITs and active funds taxed as ordinary income up to 37%, inside a 401(k) or Traditional IRA, where growth is tax deferred.',
-      'Tax-efficient assets, index funds and ETFs, fit taxable accounts, where long-term gains are taxed at 0-20%. Put your fastest growers in a Roth, an account whose gains are never taxed: $100K that becomes $1M costs $0 in tax, ever.'
+        'Asset location is picking the right account for each thing. A tax-inefficient asset, like a bond, gets taxed every year. Hide it in an IRA.',
+        'A tax-efficient asset, like an index fund, hardly gets taxed until you sell. Never sell, and your kids get a step-up in basis: the old gain’s erased.',
       ],
       [
-        { term: 'Asset Location', definition: 'The strategy of placing specific investments in the most tax-efficient account type to minimize total lifetime taxes.', example: 'Placing a bond fund yielding 5% in a 401(k) instead of a taxable account saves $1,850/year on $100K at the 37% bracket.' },
-        { term: 'Tax-Inefficient Asset', definition: 'An investment that generates regular taxable income (interest, short-term gains, non-qualified dividends). Bonds, REITs, and actively traded funds are tax-inefficient.', example: 'A REIT paying 8% in dividends taxed at 37% ordinary rates loses $2,960/year per $100K to taxes in a taxable account, vs. $0 in a 401(k).' },
-        { term: 'Tax-Efficient Asset', definition: 'An investment with minimal annual tax impact, low turnover, qualified dividends, long-term gains. Index funds and growth stocks are tax-efficient.', example: 'A total stock index fund with 0.1% dividend yield and near-zero turnover generates almost no annual tax liability in a taxable account.' },
-        { term: 'Step-Up in Basis', definition: 'At death, the cost basis of assets in taxable accounts resets to current market value, permanently erasing all unrealized capital gains.', example: 'Stock bought for $10K, worth $500K at death: heirs inherit at $500K basis. The $490K gain is never taxed, a powerful reason to hold appreciated stocks in taxable accounts.' }
+        { term: 'Asset Location', definition: 'Picking which account holds each investment, so you pay less tax.', example: 'Bonds in the IRA, and an index fund outside. It’s the same stuff, with a smaller tax bill.' },
+        { term: 'Tax-Inefficient Asset', definition: 'Something that gets taxed every year, even if you don’t sell it.', example: 'A bond pays you $500 a year. You owe tax on that $500, every year.' },
+        { term: 'Tax-Efficient Asset', definition: 'Something that hardly gets taxed until you sell it.', example: 'Your index fund goes up $5,000. You don’t owe tax on that until you sell.' },
+        { term: 'Step-Up in Basis', definition: 'When somebody dies, the tax people pretend their stuff was bought that day.', example: 'Grandma paid $10,000. It’s worth $100,000 when she dies. Sell it that day, and you owe nothing.' }
       ],
       'Three-column diagram showing Taxable, Tax-Deferred, and Tax-Free account types with optimal asset placements in each',
       undefined,
-      {
-          type: 'grid',
-          title: 'Optimal Asset Location Framework',
-          items: [
-            { label: 'TAXABLE', value: 'Index funds | ETFs | Muni bonds | Growth stocks | Tax: 0-20% LTCG rates | Step-up at death', color: '#F59E0B' },
-            { label: 'TAX-DEFERRED', value: 'Bonds | REITs | Active funds | TIPS | Tax deferred until withdrawal | Ordinary rates', color: '#3b82f6' },
-            { label: 'TAX-FREE', value: 'High-growth stocks | Small-cap funds | Emerging markets | Crypto | Tax: $0 forever | Max growth here', color: '#10B981' }
-          ],
-          footer: 'Place tax-inefficient assets in tax-advantaged accounts',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: 'A $10,000 Bond and a $10,000 Fund (Example)', rows: [{ label: 'Bond outside, fund in the IRA', value: '$120 of tax a year', explain: 'The bond’s interest gets taxed.' }, { label: 'Fund outside, bond in the IRA', value: 'About $20 a year', explain: 'Only the fund’s small payments get taxed.' }, { label: 'You switched two things', value: 'And saved $100 a year', explain: 'You still own the same stuff.' }], sentiment: 'positive' }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'You have $100K in bonds (5% yield) and $100K in a total stock index fund. You have both a taxable brokerage and a Traditional IRA. Where should each go for optimal tax efficiency?',
-      ['Bonds in taxable, stocks in IRA', 'Stocks in taxable, bonds in IRA, bond interest is taxed at ordinary rates (up to 37%) while index funds generate mostly long-term gains taxed at 0-20%', 'It doesn\'t matter, taxes are the same either way', 'Both in the IRA'],
+      'You’ve got a bond that pays interest every year, and an index fund. You have an IRA and a regular account. What goes where?',
+      ['The bond outside, and the fund in the IRA', 'The fund outside, and the bond in the IRA', 'They both go outside', 'It doesn’t matter at all'],
       1,
-      'Correct! Bonds generate interest taxed at ordinary income rates (up to 37%). Placing them in the IRA defers that tax. Index funds generate mostly qualified dividends and long-term capital gains taxed at favorable 0-20% rates, making them more tax-efficient in a taxable account. This placement alone can save $1,700+/year on $100K.',
-      'Bond interest is taxed at ordinary income rates (up to 37%), while index funds generate mostly long-term capital gains (taxed at 0-20%). The bond fund should go in the IRA where the high-tax income is sheltered, and the index fund should go in the taxable account where its tax-efficient nature minimizes annual tax drag.'
+      'The bond’s interest gets taxed every year, so hide it. The fund hardly gets taxed until you sell.',
+      'The bond’s interest gets taxed every year, so hide it. The fund hardly gets taxed until you sell.'
     ),
 
     // Step 5, Interactive Graph
@@ -3411,19 +3222,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Advanced strategies',
-      'Tax-Loss Harvesting & Tax-Efficient Withdrawals',
+      'Which One Do You Spend First?',
       [
-        'Tax-loss harvesting means selling losers to offset gains. With $20K of gains and $15K of losses, taxable gains drop to $5K, saving $3,000 at the 20% rate. Deduct up to $3,000 of net losses yearly.',
-      'The wash sale rule blocks rebuying the same security within 30 days: sell Vanguard, buy Schwab. Betterment and Wealthfront automate this. Withdraw in order: (1) required minimum distributions, (2) taxable, (3) 401k/IRA, (4) Roth.'
+        'Tax-loss harvesting uses losers to shrink your tax. But there’s the wash sale rule: don’t buy it back for 30 days.',
+        'Withdrawal sequencing is which account you empty first. Usually, that’s the regular one. The IRA’s next, and the Roth’s last.',
       ],
       [
-        { term: 'Tax-Loss Harvesting', definition: 'Selling investments at a loss to offset capital gains and reduce taxes, then reinvesting in similar (not identical) securities to maintain market exposure.', example: 'Selling a fund down $15K, offsetting $15K in gains elsewhere, saving $3,000 in taxes. Immediately buying a similar index fund maintains your portfolio allocation.' },
-        { term: 'Wash Sale Rule', definition: 'An IRS rule prohibiting a tax deduction on a loss if you buy a substantially identical security within 30 days before or after the sale.', example: 'You sell VTI (Vanguard Total Stock) at a loss. You cannot rebuy VTI for 30 days, but you CAN buy SWTSX (Schwab Total Stock) immediately since it is not substantially identical.' },
-        { term: 'Withdrawal Sequencing', definition: 'The order in which you draw from different account types in retirement to minimize total lifetime taxes.', example: 'Drawing from taxable accounts first, then tax-deferred, then Roth last, allows the Roth to compound tax-free for decades longer.' }
+        { term: 'Tax-Loss Harvesting', definition: 'Selling something that dropped, to cancel out a gain.', example: 'You made $2,000, and lost $500. You only pay tax on $1,500.' },
+        { term: 'Wash Sale Rule', definition: 'If you buy the same thing back within 30 days, you can’t use the loss yet.', example: 'You sell on May 1, and buy it back on May 10. That loss doesn’t count yet.' },
+        { term: 'Withdrawal Sequencing', definition: 'The order you spend your accounts in when you retire.', example: 'You live off the regular account for 8 years. All that time, your Roth keeps growing.' }
       ],
       'Flowchart showing withdrawal sequencing: RMDs first, then taxable, then tax-deferred, then Roth last',
       undefined,
-      WM11_TEACH2
+      WM11_TEACH2,
+      { recap: 'What you own matters. Where you keep it matters, too. Hide the stuff that gets taxed a lot.' }
     ),
 
     // Step 7, Multiple Choice
@@ -3461,20 +3273,19 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 10, Build It
-    bi('Design Your Tax-Efficient Portfolio Location','Assign each asset to its optimal account type for a $1M portfolio across three accounts.',
+    bi('Put Each Thing on the Right Shelf','You’ve got a regular account, an IRA, and a Roth. What goes where?',
     [
-      {label:'$200K in REITs goes in:',options:['Taxable account','Traditional IRA','Roth IRA'],correct:1},
-      {label:'$300K in bond funds goes in:',options:['Taxable account','Traditional IRA','Roth IRA'],correct:1},
-      {label:'$100K in aggressive small-cap growth goes in:',options:['Taxable account','Traditional IRA','Roth IRA'],correct:2},
-      {label:'$300K in total stock index fund goes in:',options:['Taxable account','Traditional IRA','Roth IRA'],correct:0},
-      {label:'$100K in municipal bonds goes in:',options:['Taxable account','Traditional IRA','Roth IRA'],correct:0}
+      { label: 'A fund that owns buildings. It pays you a lot every year, and that gets taxed.', options: ['The regular account', 'The IRA', 'The savings account'], correct: 1, why: 'It makes a tax bill every year. So hide it.' },
+      { label: 'Bonds. They pay you interest every year.', options: ['The regular account', 'The IRA', 'Under the mattress'], correct: 1, why: 'Interest gets taxed like a paycheck. In here, it doesn’t, until you take it out.' },
+      { label: 'Small companies that could grow 10 times bigger.', options: ['The regular account', 'The IRA', 'The Roth IRA'], correct: 2, why: 'If it gets huge, you won’t owe a penny.' },
+      { label: 'A plain index fund. It hardly pays anything until you sell.', options: ['The regular account', 'You can’t own one', 'It has to go in the IRA'], correct: 0, why: 'It’s fine outside. Save the good hiding spots for the stuff that needs them.' },
     ]),
 
     // Step 11, Scenario
-    sc('You hold $50,000 in a total stock index fund in your taxable account that is currently down $8,000. You also have $12,000 in realized capital gains this year from selling another investment. What should you do?',[
-      {label:'Sell the index fund to harvest the $8,000 loss, reducing taxable gains from $12K to $4K (saving $1,600 in taxes at 20%). Immediately buy a similar but not identical index fund to maintain market exposure.',outcome:'Excellent tax-loss harvesting execution. You save $1,600 in taxes this year and maintain your portfolio allocation. The key is buying a similar, not identical, fund to avoid the wash sale rule. This is exactly what robo-advisors automate daily.',correct:true},
-      {label:'Hold the fund and wait for it to recover, selling at a loss means losing money',outcome:'Common misconception. You\'re not "losing money" by harvesting the loss, you\'re still invested in the market via the replacement fund. But you ARE missing $1,600 in tax savings that could be reinvested. The loss exists whether you realize it or not; harvesting it just captures the tax benefit.',correct:false},
-      {label:'Sell the fund and stay in cash for 31 days to avoid the wash sale rule',outcome:'You do avoid the wash sale, but being out of the market for 31 days means missing potential gains. Markets can rise significantly in a month. The better approach is to immediately buy a similar (not identical) fund, different fund company, same index, so you stay invested.',correct:false}
+    sc('Your fund’s down $800. You also made $1,200 on another stock this year. What do you do?',[
+      {label:'Sell the fund, and buy a different one',outcome:'Right. Now you only pay tax on $400. And you’re still invested if stocks come back.',correct:true},
+      {label:'Hold on, because selling makes it a loss',outcome:'It’s already down $800. You might as well use that.',correct:false},
+      {label:'Sell it, and sit out for a month',outcome:'You’d get the tax break. But you’d miss it if stocks jump.',correct:false}
     ]),
 
     // Step 12, Match Pairs
@@ -3487,10 +3298,10 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 13, Progressive Calc
-    pc('Calculate the Tax Savings from Asset Location',[
-      {prompt:'You hold $200K in bonds yielding 5% ($10K/year interest) in a taxable account. At the 37% tax bracket, how much tax do you pay annually on this interest?',options:['$2,000','$3,700','$5,000','$1,000'],correct:1},
-      {prompt:'If you moved those bonds to your Traditional IRA, how much tax would you save this year on the bond interest?',options:['$0, taxes are just deferred','$3,700, the full tax is deferred until withdrawal','$1,850','$10,000'],correct:1},
-      {prompt:'Over 20 years, reinvesting that $3,700/year tax savings at 8% growth, how much additional wealth do you accumulate?',options:['$74,000','$112,000','$169,000','$220,000'],correct:2}
+    pc('Your Turn: Move One Bond',[
+      { prompt: 'You have a $20,000 bond in a regular account. It pays 5%. How much interest is that a year?', options: ['$500', '$1,000', '$2,000', '$5,000'], correct: 1, explanation: '5% of $20,000 is $1,000.' },
+      { prompt: 'Your tax rate’s 24%. How much of that $1,000 goes to tax?', options: ['$24', '$240', '$760', '$100'], correct: 1, explanation: '24% of $1,000 is $240. And you pay it every year.' },
+      { prompt: 'You put the bond in your IRA, and move a fund out. The fund costs you $40 of tax a year. How much do you save?', options: ['$40', '$280', '$200', '$240'], correct: 2, explanation: '$240 minus $40 is $200 a year. All you did was switch shelves.' },
     ]),
 
     // Step 14, Fill in the Blank
@@ -3504,15 +3315,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 16, Applied Question
-    q('A retired couple in the 22% bracket has $2M: $800K in a Traditional IRA, $400K in a Roth IRA, and $800K in a taxable account. They need $80K/year. What is the most tax-efficient withdrawal sequence?',
+    q('You just retired. Why would you spend your Roth last?',
       [
-        'Draw everything from the Traditional IRA first',
-        'Draw from the Roth first, it\'s tax-free',
-        'Draw from taxable first (taking advantage of lower capital gains rates and step-up basis potential), then Traditional IRA to fill the 22% bracket, and preserve the Roth for last to maximize tax-free compounding',
-        'Draw equally from all three accounts'
+        'It’s always the smallest one',
+        'There’s a big penalty for using it',
+        'It keeps growing, with no tax ever',
+        'Roths close when you turn 80'
       ],
       2,
-      'Drawing from taxable first takes advantage of favorable capital gains rates (0-20% vs. 37% ordinary income). Then, fill the 22% bracket with Traditional IRA withdrawals, this is also the window for strategic Roth conversions. Keep the Roth for last: every year it compounds tax-free is another year of tax-free growth. This sequencing can save $200K+ in lifetime taxes versus a random approach.'
+      'Every extra year in there is tax-free. So let it grow the longest.'
     ),
 
     // Step 17, Simulation Finale
@@ -3550,14 +3361,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 18, Summary Cards
-    summaryCards('Asset Location & Tax-Efficient Portfolios', [
+    summaryCards('Ice Cream Goes in the Freezer', [
       { takeaway: 'Location matters as much as allocation', detail: 'Asset location adds 0.75% per year in after-tax returns. On a $1M portfolio over 30 years, that\'s an extra $450K in wealth, without changing what you own, only where you hold it.' },
       { takeaway: 'Tax-inefficient in tax-advantaged, tax-efficient in taxable', detail: 'Bonds and REITs go in Traditional IRAs/401(k)s. Growth stocks go in Roth IRAs. Index funds and munis go in taxable accounts. This hierarchy minimizes lifetime tax drag.' },
       { takeaway: 'Tax-loss harvesting creates free money', detail: 'Selling losers to offset gains saves thousands annually. The key: immediately buy a similar (not identical) fund to stay invested. Robo-advisors automate this daily, capturing an estimated 1-2% per year in tax alpha.' }
     ]),
 
     // Step 19, What's Next
-    whatsNext('Asset Location & Tax-Efficient Portfolios','Social Security & Government Benefits','Learn how to optimize Social Security claiming strategies, understand Medicare enrollment windows, and maximize government benefit programs as part of your comprehensive wealth management plan.',15)
+    whatsNext('Ice Cream Goes in the Freezer','Social Security & Government Benefits','Learn how to optimize Social Security claiming strategies, understand Medicare enrollment windows, and maximize government benefit programs as part of your comprehensive wealth management plan.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -3582,28 +3393,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 12, SOCIAL SECURITY & GOVERNMENT BENEFITS
   // ═══════════════════════════════════════════════════════════════
-  L(12,'Social Security & Government Benefits',50,[
+  L(12,'Wait 8 Years, Get 77% More',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Social Security & Government Benefits',
-      'Claiming Social Security at 62 vs. 70 can differ by $182,000+ over a lifetime. Yet 70% of Americans claim before their full retirement age, leaving hundreds of thousands on the table. The average monthly benefit is $1,907, but optimal strategies can push it above $4,500.',
-      'By the end of this lesson, you\'ll understand how to maximize Social Security benefits, navigate Medicare enrollment, and integrate government benefits into your overall wealth management plan.',
+      'Wait 8 Years, Get 77% More',
+      'You can start Social Security at 62. Or wait until you’re 70, and every check’s 77% bigger, for the rest of your life.',
+      'Learn when to start your checks, and what happens if you’re late for Medicare.',
       'Chart comparing cumulative Social Security income from claiming at ages 62, 67, and 70 with crossover points',
-      {
-          type: 'bars',
-          title: 'Social Security: Claiming Age Impact',
-          items: [
-            { label: 'Age 62', value: 43, displayValue: '$300K' },
-            { label: 'Age 67', value: 71, displayValue: '$500K' },
-            { label: 'Age 70', value: 100, displayValue: '$700K' }
-          ],
-          footer: 'Claiming at 70 maximizes lifetime income if you live past ~82',
-          sentiment: 'positive'
-        }
+      { type: 'bars', title: 'Your Check Each Month (Example)', items: [{ label: 'Start at 62', value: 1400, displayValue: '$1,400', sprite: 'clock', explain: 'It’s smaller, for good.' }, { label: 'Start at 67', value: 2000, displayValue: '$2,000', sprite: 'calendar', explain: 'That’s your full check.' }, { label: 'Start at 70', value: 2480, displayValue: '$2,480', sprite: 'trophy', explain: 'You waited, so it’s bigger for good.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -3643,16 +3444,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The system',
-      'How Social Security Benefits Are Calculated',
+      'How Big Is Your Check?',
       [
-        'Social Security averages your highest 35 earning years, adjusted for inflation. The 2024 formula pays 90% of the first $1,115, 32% up to $6,721, then 15% above $6,721. That is your PIA, the benefit at full retirement age.',
-      'Full retirement age is 67 if born in 1960 or later. Claiming at 62 cuts benefits 30% for life. Waiting adds 8% a year until 70. A spouse can claim 50% of the higher earner\'s PIA, a survivor 100%.'
+        'They look at your 35 best-paid years. That sets your primary insurance amount (PIA): your check if you start at 67. Wait longer, and delayed retirement credits add 8% a year, until 70.',
+        'Married? A spousal benefit is up to half your partner’s check. A survivor benefit can be all of it.',
       ],
       [
-        { term: 'Primary Insurance Amount (PIA)', definition: 'Your Social Security benefit amount at Full Retirement Age, calculated from your highest 35 years of inflation-adjusted earnings.', example: 'Someone with an AIME of $6,000/month would have a PIA of approximately $2,575, their monthly benefit at age 67.' },
-        { term: 'Delayed Retirement Credits', definition: 'An 8% per year increase in Social Security benefits for each year you delay claiming past Full Retirement Age, up to age 70.', example: 'A PIA of $2,500 at age 67 becomes $3,100 at age 70, a 24% permanent increase. This 8%/year guaranteed return exceeds virtually all risk-free investments.' },
-        { term: 'Spousal Benefit', definition: 'A Social Security benefit equal to up to 50% of the higher-earning spouse\'s PIA, available to married, divorced (married 10+ years), or surviving spouses.', example: 'If your spouse\'s PIA is $3,000, you can claim $1,500 in spousal benefits even if your own work record would yield less.' },
-        { term: 'Survivor Benefit', definition: 'The Social Security benefit available to a surviving spouse, equal to 100% of the deceased spouse\'s benefit (including any delayed retirement credits).', example: 'If the higher earner delays to 70 and gets $3,720/month, the surviving spouse would receive $3,720/month after the higher earner\'s death, making delay especially valuable for couples.' }
+        { term: 'Primary Insurance Amount (PIA)', definition: 'Your full check. It’s what you get if you start at 67.', example: 'Your full check’s $2,000. Start at 62, and it’s only $1,400.' },
+        { term: 'Delayed Retirement Credits', definition: 'Extra for waiting. Each year after 67 adds 8%, until you’re 70.', example: 'Your $2,000 check turns into $2,480 if you wait until 70.' },
+        { term: 'Spousal Benefit', definition: 'Up to half of your husband or wife’s full check, if that’s more than your own.', example: 'Grandma stayed home with the kids. Grandpa’s check is $2,000, so she can get up to $1,000.' },
+        { term: 'Survivor Benefit', definition: 'If your husband or wife dies, you can get their check, if it’s bigger than yours.', example: 'His check’s $2,400, and hers is $1,000. If he dies, she gets $2,400.' }
       ],
       'Flowchart showing the Social Security calculation from 35 years of earnings through AIME to PIA, with early/late claiming adjustments',
       undefined,
@@ -3661,11 +3462,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'Social Security offers an 8% annual increase for each year you delay claiming past Full Retirement Age (67) up to age 70. Why is this considered one of the best "investments" available?',
-      ['Because the stock market averages 8% too', 'Because the 8% return is guaranteed, inflation-adjusted, and lasts your entire lifetime, no other investment offers a guaranteed 8% real return with zero risk of loss', 'Because 8% is the maximum possible return', 'Because everyone should always delay to 70'],
+      'Why do some people wait until 70 to start Social Security?',
+      ['The checks are tax-free after 70', 'Each check’s bigger, for life', 'The law says they have to', 'They get one giant check'],
       1,
-      'Correct! The 8% delayed retirement credit is unique: it\'s guaranteed (not market-dependent), inflation-adjusted (COLA increases apply to the higher base), and it pays for life (longevity insurance). No bond, CD, annuity, or other risk-free investment offers an 8% real annual return. For those who can afford to delay, it\'s the single highest-value decision in retirement planning.',
-      'The 8% delayed retirement credit is guaranteed by the US government, adjusted annually for inflation via COLA, and pays for your entire lifetime. Unlike stocks (which could lose 30-50% in a crash), this is a risk-free 8% annual return that becomes even more valuable the longer you live.'
+      'It’s 8% more for each year after 67. And it goes up with prices, too.',
+      'It’s 8% more for each year after 67. And it goes up with prices, too.'
     ),
 
     // Step 5, Interactive Graph
@@ -3699,19 +3500,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'MEDICARE & BENEFITS',
-      'Medicare Enrollment, IRMAA, and Government Benefit Programs',
+      'Medicare Has a Deadline',
       [
-        'Medicare starts at 65. You can sign up from 3 months before your 65th birthday to 3 months after. Miss that window and your Part B premium rises 10% for every 12-month period you skipped, for life.',
-      'Higher earners pay a Medicare surcharge called IRMAA. Income above $103,000 single or $206,000 married in 2024 raises your 2026 premiums, since IRMAA looks back 2 years. Health savings accounts and disability benefits fill other gaps.'
+        'Medicare starts at 65. You get 7 months to sign up: your Medicare initial enrollment period. Miss it, and you could pay extra forever.',
+        'Earn a lot, and IRMAA makes you pay more. A health savings account (HSA) can cover it, tax-free.',
       ],
       [
-        { term: 'IRMAA', definition: 'Income-Related Monthly Adjustment Amount, Medicare premium surcharges for high-income beneficiaries. Based on Modified AGI from 2 years prior.', example: 'A couple with $250K MAGI pays an extra $230/month in Part B IRMAA surcharges (each), costing $5,520/year above standard premiums.' },
-        { term: 'Medicare Initial Enrollment Period', definition: 'The 7-month window around your 65th birthday (3 months before, the birthday month, 3 months after) during which you can enroll in Medicare without penalty.', example: 'Missing the IEP and enrolling 2 years late means a 20% Part B premium penalty, roughly $35/month extra, for the rest of your life.' },
-        { term: 'Health Savings Account (HSA)', definition: 'A triple-tax-advantaged account: contributions are tax-deductible, growth is tax-free, and withdrawals for qualified medical expenses are tax-free. Available with high-deductible health plans.', example: 'Contributing $8,300/year (family max for 2024) to an HSA from age 30-65 at 8% growth creates a $1.1M tax-free medical fund for retirement.' }
+        { term: 'IRMAA', definition: 'An extra Medicare charge if you earn a lot. It looks at what you made two years ago.', example: 'You sell your business, and have one huge year. Two years later, Medicare costs you more.' },
+        { term: 'Medicare Initial Enrollment Period', definition: 'Seven months to sign up. It starts 3 months before the month you turn 65.', example: 'Your birthday’s in June. You can sign up from March to September.' },
+        { term: 'Health Savings Account (HSA)', definition: 'Savings for health costs. There’s no tax going in, or coming out.', example: 'Medicare’s about $209 a month in 2027. Your HSA can pay that.' }
       ],
       'Timeline showing Medicare enrollment windows, IRMAA brackets, and the 2-year lookback period',
       undefined,
-      WM12_TEACH2
+      WM12_TEACH2,
+      { recap: 'Healthy, and don’t need the money yet? Waiting until 70 gets you the biggest check, for life.' }
     ),
 
     // Step 7, Tap to Reveal
@@ -3745,17 +3547,17 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 10, Progressive Calc
-    pc('Calculate the Value of Delaying Social Security',[
-      {prompt:'Your PIA (Full Retirement Age benefit at 67) is $2,500/month. If you claim at 62, your benefit is reduced 30%. What is your monthly benefit at 62?',options:['$1,500','$1,750','$2,000','$1,250'],correct:1},
-      {prompt:'If you delay to 70 (3 years of 8% delayed retirement credits = 24% increase), what is your monthly benefit at 70?',options:['$2,750','$3,000','$3,100','$3,500'],correct:2},
-      {prompt:'The difference between claiming at 62 ($1,750/mo) and 70 ($3,100/mo) is $1,350/month. Over 20 years (age 70-90), how much more does the age-70 claimer receive?',options:['$162,000','$270,000','$324,000','$108,000'],correct:2}
+    pc('Your Turn: Is Waiting Worth It?',[
+      { prompt: 'Your full check at 67 is $2,000. Start at 62, and it’s 30% smaller. How much is it?', options: ['$600', '$1,400', '$1,700', '$2,600'], correct: 1, explanation: '30% of $2,000 is $600. Take that away, and you get $1,400.' },
+      { prompt: 'Wait until 70, and it’s 24% bigger than $2,000. How much is it?', options: ['$2,024', '$2,240', '$2,480', '$4,800'], correct: 2, explanation: '24% of $2,000 is $480. Add that on.' },
+      { prompt: 'But if you start at 62, you get 8 extra years of $1,400 checks. How much is that?', options: ['$11,200', '$16,800', '$134,400', '$1 million'], correct: 2, explanation: 'After 70, waiting pays you $1,080 more a month. So you catch up a little after 80.' },
     ]),
 
     // Step 11, Scenario
-    sc('A married couple: husband (higher earner, PIA $3,000) and wife (lower earner, PIA $1,200). Husband is 66, wife is 64. Both are healthy with family longevity. What claiming strategy maximizes their lifetime household income?',[
-      {label:'Husband delays to 70 ($3,720/mo), wife claims at 62 ($840/mo) now and switches to spousal benefit ($1,500) at 67, this provides some income now while maximizing the husband\'s benefit and the eventual survivor benefit',outcome:'Strong strategy. The wife receives immediate income while the husband\'s benefit grows 8%/year. At 70, the husband gets $3,720/mo. The wife switches to 50% spousal ($1,500) at her FRA. When the husband dies, the wife inherits $3,720/mo (survivor benefit). This maximizes the critical survivor benefit for the lower-earning spouse.',correct:true},
-      {label:'Both claim at 62, start getting income immediately',outcome:'The husband would receive $2,100/mo (30% reduction) instead of $3,720 at 70, losing $1,620/mo for life. The wife gets $840 instead of $1,500 spousal. Worst of all, the survivor benefit is permanently reduced to $2,100 instead of $3,720, costing the surviving spouse $1,620/mo potentially for 20+ years.',correct:false},
-      {label:'Both delay to 70, maximize both benefits',outcome:'This maximizes individual benefits but may not be optimal. The wife\'s benefit at 70 ($1,488/mo) is still less than her spousal benefit ($1,500/mo). Delaying her claim means 8 years of zero income for no gain. The husband should delay; the wife should claim earlier.',correct:false}
+    sc('You’re 62, healthy, and you still like your job. Your grandparents all lived past 90. When do you start your checks?',[
+      {label:'Wait until 70',outcome:'Right. You don’t need it yet, and you could get 20 years of bigger checks.',correct:true},
+      {label:'Start now, just in case',outcome:'You could. But it’s 30% smaller, and that could be for 30 years.',correct:false},
+      {label:'Start now, and invest it all',outcome:'You’d have to earn a lot, and never have a bad year. That’s hard.',correct:false}
     ]),
 
     // Step 12, Fill in the Blank
@@ -3765,24 +3567,24 @@ const lessons: PathwayLesson[] = [
     sl('According to the Stanford Center on Longevity, what percentage of retirees claim Social Security at the mathematically optimal time?',0,50,4,'%'),
 
     // Step 14, Drag and Sort
-    ds('Order these Social Security claiming strategies from MOST to LEAST financially optimal for a healthy high-earning individual:',[
-      'Delay to age 70, maximum benefit with 24% delayed retirement credits',
-      'Claim at Full Retirement Age (67), receive 100% of PIA',
-      'Claim at 65, small reduction but 2 years of income',
-      'Claim at 62, maximum reduction (30%) but earliest income',
-      'Never contribute to Social Security (not a legal option for most workers)'
+    ds('Which one happens first, as you get older?',[
+      'You can start Social Security',
+      'Medicare starts',
+      'You can get your full check',
+      'Waiting longer stops helping',
+      'You have to start emptying your IRA'
     ]),
 
     // Step 15, Multiple Choice
-    q('A 64-year-old plans a large Roth conversion of $300K this year. How might this affect their Medicare costs?',
+    q('Rosa’s 64. She sells her business, and has one giant year. What should she watch out for?',
       [
-        'No effect, Medicare premiums are based on current income',
-        'The $300K in additional income will trigger IRMAA surcharges on their Medicare premiums starting 2 years later (at age 66), potentially costing $5,000-$10,000+ per year in extra premiums',
-        'Medicare premiums are always the same regardless of income',
-        'They won\'t be eligible for Medicare for 2 years'
+        'Her Social Security gets canceled',
+        'Medicare could cost more at 66',
+        'She can’t ever get Medicare',
+        'Nothing, because Medicare’s free'
       ],
       1,
-      'Medicare IRMAA uses a 2-year lookback. A $300K Roth conversion at 64 means MAGI spikes, triggering IRMAA surcharges at 66. The cost can be $5K-$10K+ in extra premiums. The solution: plan Roth conversions BEFORE Medicare enrollment or keep annual conversions below IRMAA thresholds. This is a perfect example of why integrated planning (coordinating tax and Medicare strategies) matters.'
+      'Medicare looks back two years. So one big year at 64 can mean a bigger bill at 66.'
     ),
 
     // ═══════════════════════════════════════════
@@ -3824,14 +3626,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Social Security & Government Benefits', [
+    summaryCards('Wait 8 Years, Get 77% More', [
       { takeaway: 'Delay is the best guaranteed investment', detail: 'Each year of delay past FRA earns 8% guaranteed, inflation-adjusted returns. Claiming at 70 vs. 62 can mean $182K+ more in lifetime benefits. For couples, the higher earner\'s delay also maximizes the survivor benefit.' },
       { takeaway: 'Medicare enrollment is non-negotiable at 65', detail: 'Missing the Initial Enrollment Period triggers a 10% Part B premium penalty per year of delay, lasting for life. IRMAA surcharges hit high-income retirees based on income from 2 years prior, requiring proactive planning.' },
       { takeaway: 'Integration multiplies the value', detail: 'Coordinating Social Security timing with Roth conversions, Medicare enrollment, withdrawal sequencing, and tax planning can save $200K-$500K in lifetime benefits and taxes versus treating each in isolation.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Social Security & Government Benefits','Health Care Planning & HSAs','Discover how Health Savings Accounts provide the ultimate triple tax advantage, and learn to integrate healthcare costs into your long-term wealth management strategy.',15)
+    whatsNext('Wait 8 Years, Get 77% More','Health Care Planning & HSAs','Discover how Health Savings Accounts provide the ultimate triple tax advantage, and learn to integrate healthcare costs into your long-term wealth management strategy.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -3856,30 +3658,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 13, HEALTH CARE PLANNING & HSAs
   // ═══════════════════════════════════════════════════════════════
-  L(13,'Health Care Planning & HSAs',50,[
+  L(13,'The Account With No Tax, Ever',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Health Care Planning & HSAs',
-      'Fidelity estimates the average 65-year-old couple needs $315,000 for healthcare in retirement, and that\'s AFTER Medicare. Yet only 9% of HSA holders invest their funds for long-term growth. An HSA invested from age 30 to 65 could grow to over $1 million, providing a completely tax-free healthcare fund.',
-      'By the end of this lesson, you\'ll master the Health Savings Account, the only triple-tax-advantaged account in the US tax code, and learn to integrate healthcare costs into your comprehensive wealth management plan.',
+      'The Account With No Tax, Ever',
+      'Somebody who retires this year could spend $185,500 on health care. And that’s with Medicare helping.',
+      'Learn about the one account that can skip tax three times.',
       'Comparison of HSA growth invested vs. used annually showing the $1M+ potential over 35 years',
-      {
-          type: 'line',
-          title: 'HSA: Invested vs. Spent Annually',
-          points: [
-            { label: 'Year 1', value: '5' },
-            { label: 'Year 10', value: '20' },
-            { label: 'Year 20', value: '45' },
-            { label: 'Year 35', value: '100' }
-          ],
-          trend: 'up',
-          footer: '$8,300/yr invested at 8% for 35 years = $1.1M tax-free',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: 'How Many Times Do You Skip Tax?', rows: [{ label: 'A 401(k)', value: '2 times', explain: 'Going in, and while it grows.' }, { label: 'A Roth IRA', value: '2 times', explain: 'While it grows, and coming out.' }, { label: 'An HSA', value: '3 times', explain: 'Going in, while it grows, and coming out for health costs.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -3919,16 +3709,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The triple tax advantage',
-      'Why the HSA Is the Most Powerful Account in the Tax Code',
+      'Three Breaks in One',
       [
-        'A health savings account, or HSA, is the only account with three tax breaks: pre-tax money in, tax-free growth, tax-free medical withdrawals. No Roth IRA or 401(k) matches. After 65, non-medical withdrawals are taxed like a Traditional IRA, penalty-free.',
-      'In 2024 you can add $4,150 alone or $8,300 per family, plus $1,000 at 55+, if you hold a high-deductible health plan: at least $1,600 individual or $3,200 family. Save receipts and reimburse yourself decades later.'
+        'An HSA has a triple tax advantage: no tax going in, while it grows, or coming out. To get one, you need a high-deductible health plan (HDHP).',
+        'Spend it on qualified medical expenses, like braces. Or try the receipt shoebox strategy: pay cash now, keep the receipt, and pay yourself back later.',
       ],
       [
-        { term: 'Triple Tax Advantage', definition: 'The unique HSA benefit of tax-deductible contributions, tax-free growth, and tax-free withdrawals for qualified medical expenses, the only account with all three advantages.', example: 'Contributing $8,300 pre-tax saves $3,071 in taxes (37% bracket). Invested at 8% for 30 years, it grows to $30,840, all withdrawable tax-free for medical expenses. Total tax savings: over $14,000 per year\'s contribution.' },
-        { term: 'High-Deductible Health Plan (HDHP)', definition: 'A health insurance plan with a minimum deductible of $1,600 (individual) or $3,200 (family) in 2024, required to qualify for HSA contributions.', example: 'An HDHP with a $3,200 deductible and $150/month premium may cost less overall than a low-deductible plan at $400/month, especially when you factor in the HSA tax savings.' },
-        { term: 'Qualified Medical Expenses', definition: 'IRS-approved medical expenses that can be paid tax-free from an HSA, including prescriptions, dental, vision, Medicare premiums, and long-term care insurance.', example: 'At 65, Medicare Part B premiums ($174.70/month in 2024) can be paid tax-free from your HSA, that\'s $2,096/year in tax-free withdrawals just for premiums.' },
-        { term: 'Receipt Shoebox Strategy', definition: 'The practice of paying current medical expenses out of pocket, saving receipts, and reimbursing yourself from the HSA years or decades later, allowing the HSA to grow tax-free longer.', example: 'You pay $5,000 in medical bills out of pocket at age 35. At age 65, you reimburse yourself $5,000 tax-free from the HSA. Meanwhile, that $5,000 grew tax-free for 30 years inside the HSA.' }
+        { term: 'Triple Tax Advantage', definition: 'No tax when you put it in, while it grows, or when you spend it on your health.', example: 'You put in $1,000, and it grows to $4,000. You spend it on knee surgery. The tax is $0.' },
+        { term: 'High-Deductible Health Plan (HDHP)', definition: 'Insurance that costs less each month. But you pay more before it starts to help.', example: 'You break your arm. You pay the first $2,000, and then insurance helps.' },
+        { term: 'Qualified Medical Expenses', definition: 'Health costs the rules allow, like glasses, medicine, and doctor visits.', example: 'Braces count. Teeth whitening doesn’t.' },
+        { term: 'Receipt Shoebox Strategy', definition: 'Save your receipts now. Take that money out years later, after the rest has grown.', example: 'You pay $300 for glasses today. In 20 years, you can still take out $300, tax-free.' }
       ],
       'Comparison diagram showing HSA triple tax advantage vs. Roth (2 advantages) vs. Traditional IRA (1 advantage)',
       undefined,
@@ -3937,11 +3727,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'What makes the HSA unique compared to every other tax-advantaged account (401(k), Roth IRA, Traditional IRA)?',
-      ['It allows much higher annual contribution limits than a 401(k) or an IRA, so you can shelter far more income from tax each year', 'It\'s the only account with ALL THREE tax advantages: tax-deductible contributions, tax-free growth, AND tax-free withdrawals for medical expenses', 'It has no age restrictions, so you can contribute and withdraw at any age without the early withdrawal penalties that apply to other accounts', 'It is the only tax-advantaged account that is allowed to hold alternative investments like real estate, private equity, and cryptocurrency'],
+      'What can an HSA do that a Roth IRA can’t?',
+      ['It can hold stocks', 'It can skip tax going in, too', 'It lets you put in all you want', 'It has no rules at all'],
       1,
-      'Correct! The HSA is the only triple-tax-advantaged account. The Traditional IRA gives you deductible contributions and tax-deferred growth, but withdrawals are taxed. The Roth IRA gives you tax-free growth and withdrawals, but contributions are after-tax. Only the HSA provides all three benefits, making it mathematically the most powerful tax shelter available.',
-      'Think of it this way: Traditional IRA = tax break going in. Roth IRA = tax break going out. HSA = tax break going in, while growing, AND going out. No other account in the US tax code offers this triple benefit.'
+      'With a Roth, you pay tax before the money goes in. With an HSA, you skip that part, too.',
+      'With a Roth, you pay tax before the money goes in. With an HSA, you skip that part, too.'
     ),
 
     // Step 5, Interactive Graph
@@ -3976,30 +3766,31 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Advanced HSA strategies',
-      'Long-Term Care, Medicare Integration & Estate Planning',
+      'Getting Old Costs a Lot',
       [
-        'A private nursing home room averages $108,405 a year (Genworth 2023) and Medicare skips this custodial care. An HSA can pay long-term care insurance premiums, up to $5,880 for ages 61-70 and $7,350 for 71+ in 2024.',
-      'At 65, your HSA pays Medicare premiums tax-free, including Part B at $174.70 a month, but you can no longer contribute. A surviving spouse keeps the HSA; any other heir owes income tax on the whole balance.'
+        'Long-term care is help with eating, or getting dressed. A nursing home’s about $130,000 a year. Medicare usually won’t pay.',
+        'HSA estate treatment is what happens to your HSA when you die. Your spouse gets it tax-free. Anybody else pays tax on it.',
       ],
       [
-        { term: 'Long-Term Care', definition: 'Assistance with daily living activities (bathing, dressing, eating) that Medicare does not cover. The average nursing home stay costs $108K+/year.', example: 'A 3-year nursing home stay costs $325K+. Without insurance or savings, this can devastate a retirement plan. HSA funds used for long-term care insurance premiums are tax-free.' },
-        { term: 'HSA Estate Treatment', definition: 'Upon death, HSA assets pass to a named spouse beneficiary as their HSA (tax-free), or to non-spouse beneficiaries as taxable income in the year of death.', example: 'A $500K HSA passing to a non-spouse child becomes $500K of taxable income, potentially a $185K+ tax bill. Spend the HSA on medical costs and leave other assets to children.' }
+        { term: 'Long-Term Care', definition: 'Daily help for somebody who can’t do it all alone anymore.', example: 'Grandma can’t use the stairs, and forgets her pills. Somebody has to be there every day.' },
+        { term: 'HSA Estate Treatment', definition: 'Who gets your HSA when you die, and who owes tax on it.', example: 'You leave $50,000. Your spouse would keep all of it. Your son would owe tax on it.' }
       ],
       'Diagram showing HSA lifecycle: accumulation phase (30-65), Medicare integration phase (65-75), distribution & estate phase (75+)',
       undefined,
-      WM13_TEACH2
+      WM13_TEACH2,
+      { recap: 'An HSA isn’t only for this year’s doctor bills. Pay cash if you can, and let it grow.' }
     ),
 
     // Step 7, Multiple Choice
-    q('A 35-year-old with a family HDHP pays $4,000/year in medical expenses. They have $8,300/year to allocate. What is the optimal HSA strategy?',
+    q('You get a $200 bill for glasses. You have $200 in cash, and $3,000 invested in your HSA. What helps your money grow the most?',
       [
-        'Contribute the full $8,300 to the HSA, then immediately pay the $4,000 of medical bills straight from the HSA and invest only the leftover $4,300, since the account is meant to cover current health costs first',
-        'Contribute $8,300 to the HSA, invest ALL of it in growth funds, pay the $4,000 in medical bills from your checking account, save all receipts for future tax-free reimbursement decades later',
-        'Contribute only $4,000 to the HSA so the account exactly matches this year\'s medical expenses, and invest the other $4,300 in a regular taxable brokerage account instead',
-        'Skip the HSA entirely because the high-deductible health plan carries too large a deductible, and put the full $8,300 toward a traditional low-deductible insurance plan instead'
+        'Pay with the HSA, because it’s for that',
+        'Pay cash, and keep the receipt',
+        'Just don’t pay it',
+        'Close the HSA, and buy stocks'
       ],
       1,
-      'The optimal strategy is to max the HSA ($8,300), invest 100% in growth funds, pay current medical bills from other savings, and save receipts. At age 65, you can reimburse yourself for all past medical expenses tax-free. Meanwhile, the full $8,300 compounds tax-free for 30 years. The $4,000 you paid from checking preserves $4,000 of HSA growth, worth $40,000+ after 30 years of compounding.'
+      'The $200 in your HSA keeps growing. And you can still take it out later, tax-free.'
     ),
 
     // Step 8, True/False
@@ -4033,29 +3824,29 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 11, Progressive Calc
-    pc('Calculate Your HSA\'s Retirement Value',[
-      {prompt:'A family contributes $8,300/year to an HSA. At 8% annual return, how much is the HSA worth after 10 years?',options:['$83,000','$96,000','$122,000','$145,000'],correct:2},
-      {prompt:'Continuing at $8,300/year at 8%, how much after 25 years?',options:['$350,000','$590,000','$790,000','$1,000,000'],correct:2},
-      {prompt:'Fidelity says a couple needs $315K for healthcare in retirement. After 25 years ($790K), how much surplus does the HSA provide?',options:['$275,000','$375,000','$475,000','$575,000'],correct:2}
+    pc('Your Turn: Grow an HSA',[
+      { prompt: 'You put $4,000 a year in your HSA for 30 years. How much did you put in?', options: ['$4,030', '$34,000', '$120,000', '$400,000'], correct: 2, explanation: '30 times $4,000 is $120,000.' },
+      { prompt: 'It earned 8% a year, so now you have $453,000. How much of that’s growth?', options: ['$120,000', '$253,000', '$333,000', '$453,000'], correct: 2, explanation: '$453,000 minus the $120,000 you put in. Most of it’s growth!' },
+      { prompt: 'You spend $100,000 of it on surgery. How much tax do you owe?', options: ['$0', '$24,000', '$8,000', '$12,000'], correct: 0, explanation: 'It’s a health cost, so it comes out tax-free.' },
     ]),
 
     // Step 12, Scenario
-    sc('You\'re 62, with a $400K invested HSA, planning to retire at 65. You have $15,000 in accumulated medical receipts from the past 20 years. What\'s the optimal HSA withdrawal strategy?',[
-      {label:'Continue investing the HSA until 65, enroll in Medicare, then use HSA for Medicare premiums and medical expenses tax-free. Reimburse the $15K in old receipts whenever you need tax-free cash. After 65, non-medical withdrawals are penalty-free (taxed as income).',outcome:'Optimal comprehensive strategy. The HSA continues growing for 3 more years. At 65, Medicare premiums come from the HSA tax-free. The $15K in receipts is a tax-free withdrawal card you can play anytime. After 65, even non-medical withdrawals are penalty-free.',correct:true},
-      {label:'Withdraw everything now to lock in the tax-free benefit',outcome:'Terrible strategy. You can only withdraw tax-free for medical expenses. Withdrawing $400K for non-medical reasons before 65 triggers income tax PLUS a 20% penalty. Even after 65, non-medical withdrawals are taxable income. Keep the HSA invested and withdraw strategically.',correct:false},
-      {label:'Roll the HSA into your IRA for simplification',outcome:'You cannot roll an HSA into an IRA. They are separate account types. HSA funds should stay in the HSA because the triple tax advantage for medical expenses makes it more valuable than an IRA for healthcare costs.',correct:false}
+    sc('You’re 62, with $50,000 in your HSA. You also have $6,000 of old doctor receipts in a shoebox. You want $6,000 for a trip. What do you do?',[
+      {label:'Pay yourself back for the old receipts',outcome:'Right. That’s $6,000, tax-free. And you can spend it on anything.',correct:true},
+      {label:'Take out $6,000, and toss the receipts',outcome:'With no health cost to show, you’d owe tax, plus a 20% penalty.',correct:false},
+      {label:'Put the trip on a credit card',outcome:'You’d pay interest, with tax-free money just sitting there.',correct:false}
     ]),
 
     // Step 13, Fill in the Blank
     fb('The HSA provides ____ tax advantages: contributions are ____, growth is ____, and withdrawals for qualified medical expenses are ____.',['three / tax-deductible / tax-free / tax-free','two / after-tax / tax-free / tax-free','one / tax-deductible / taxable / tax-free','four / tax-deductible / tax-free / tax-free / penalty-free'],0),
 
     // Step 14, Drag and Sort
-    ds('Order these tax-advantaged accounts from MOST to LEAST tax-efficient for healthcare expenses:',[
-      'HSA, triple tax advantage (deductible + tax-free growth + tax-free medical withdrawals)',
-      'Roth IRA, tax-free withdrawals but after-tax contributions',
-      'Traditional IRA, tax-deductible contributions but taxable withdrawals',
-      'Taxable brokerage, no tax advantages, all distributions taxable',
-      'Flexible Spending Account (FSA), use-it-or-lose-it, not investable'
+    ds('How does the shoebox trick work? What’s first?',[
+      'You open an HSA',
+      'You get a doctor bill',
+      'You pay it with cash',
+      'Your HSA grows for years',
+      'You take that money out, tax-free'
     ]),
 
     // Step 15, Slider Prediction
@@ -4100,14 +3891,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Health Care Planning & HSAs', [
+    summaryCards('The Account With No Tax, Ever', [
       { takeaway: 'The HSA is the most powerful tax-advantaged account', detail: 'Triple tax advantage: deductible contributions, tax-free growth, tax-free medical withdrawals. No other account offers all three. Max it ($8,300/family in 2024) and invest it, building a $1M+ tax-free healthcare fund over 30 years.' },
       { takeaway: 'Invest the HSA, don\'t spend it', detail: 'Only 9% of HSA holders invest their funds. Paying medical bills from checking (not the HSA) and saving receipts for future reimbursement allows full compound growth. The difference: $1.1M invested vs. $290K spent annually.' },
       { takeaway: 'Healthcare costs are a retirement planning essential', detail: 'Average couple needs $315K for retirement healthcare. Long-term care adds $100K+/year risk. An invested HSA, Medicare optimization, and long-term care planning form the three pillars of healthcare wealth management.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Health Care Planning & HSAs','Real Estate in Wealth Management','Explore how real estate serves as an inflation hedge, income generator, and tax shelter, from rental properties and REITs to 1031 exchanges and opportunity zones.',15)
+    whatsNext('The Account With No Tax, Ever','Real Estate in Wealth Management','Explore how real estate serves as an inflation hedge, income generator, and tax shelter, from rental properties and REITs to 1031 exchanges and opportunity zones.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -4132,29 +3923,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 14, REAL ESTATE IN WEALTH MANAGEMENT
   // ═══════════════════════════════════════════════════════════════
-  L(14,'Real Estate in Wealth Management',50,[
+  L(14,'Swap Till You Drop',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Real Estate in Wealth Management',
-      'Real estate has created more millionaires than any other asset class. Andrew Carnegie said "90% of all millionaires become so through owning real estate." US real estate is worth $45 trillion, yet a single 1031 exchange can defer millions in capital gains taxes indefinitely, and depreciation lets you pay zero taxes on rental income even while cash-flowing.',
-      'By the end of this lesson, you\'ll understand how real estate fits into a comprehensive wealth plan, from tax benefits and leverage to REITs, 1031 exchanges, and opportunity zones.',
+      'Swap Till You Drop',
+      'You buy a building for $200,000. Now it’s worth $500,000. You can trade it in, and not pay the tax yet. Maybe not ever.',
+      'Learn how owning buildings can save you on taxes, and what can go wrong.',
       'Bar chart showing real estate appreciation, rental income, tax benefits, and leverage multiplier effects on wealth',
-      {
-          type: 'grid',
-          title: 'Real Estate Wealth Building Pillars',
-          items: [
-            { label: 'Appreciation', value: 'Property value growth over time', color: '#10B981' },
-            { label: 'Income', value: 'Rental cash flow', color: '#3b82f6' },
-            { label: 'Tax Benefits', value: 'Depreciation, 1031 exchanges, deductions', color: '#F59E0B' },
-            { label: 'Leverage', value: 'Use mortgage to amplify returns', color: '#A451E6' }
-          ],
-          footer: 'Four pillars: appreciation + income + tax benefits + leverage',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'Swap, Don’t Sell (Example)', nodes: [{ label: 'You bought it for $200,000', value: 'Now it’s worth $500,000', sprite: 'house', explain: 'You’re up $300,000.' }, { label: 'Sell it for cash', value: 'You could owe $45,000 or more', sprite: 'tax-form', explain: 'That’s 15% of what you made.' }, { label: 'Swap it for another building', value: 'You owe $0 for now', sprite: 'arrow-split', explain: 'The tax waits.' }, { label: 'Keep on swapping until you die', value: 'Your kids get it', sprite: 'gift', explain: 'And the old gain’s erased.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -4194,16 +3974,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The real estate advantage',
-      'Four Pillars: Appreciation, Income, Tax Benefits & Leverage',
+      'More Than Just Rent',
       [
-        'Real estate pays four ways: prices rise 3-5% yearly, rent returns 5-10% cash on cash, taxes drop via depreciation and 1031 exchanges, and leverage: 20% down is 5x, so 3% growth equals 15%.',
-      'Depreciation, a yearly write-off, runs 27.5 years on homes, 39 on commercial: a $500K rental minus $100K land shelters $14,545 of income. You cannot borrow 80% for stocks, but $100K down on $500K gaining 5% returns $25K, 25%.'
+        'A building pays you rent, and the price might go up. You borrow most of the cost. So check your cash-on-cash return: what you keep, compared to what you put in.',
+        'Then come the tax breaks: Depreciation, a 1031 exchange, or an opportunity zone.',
       ],
       [
-        { term: 'Cash-on-Cash Return', definition: 'Annual pre-tax cash flow divided by total cash invested. Measures the actual return on your invested capital.', example: 'A rental property generating $12,000/year in net cash flow on a $150,000 down payment/renovation investment has an 8% cash-on-cash return.' },
-        { term: 'Depreciation', definition: 'A non-cash tax deduction allowing rental property owners to deduct the cost of the building (not land) over 27.5 years (residential) or 39 years (commercial).', example: 'A $400K building cost / 27.5 years = $14,545/year in depreciation deductions, sheltering rental income from taxes even as the property appreciates.' },
-        { term: '1031 Exchange', definition: 'A tax code provision allowing you to defer all capital gains taxes when selling an investment property, provided you reinvest the proceeds into a "like-kind" property within 180 days.', example: 'Sell a rental property for $300K profit (would owe $71K in taxes). Through a 1031 exchange, reinvest into a larger property, the entire $300K stays invested instead of losing $71K to taxes.' },
-        { term: 'Opportunity Zone', definition: 'Designated low-income census tracts where investments receive special tax treatment: capital gains invested in opportunity zone funds are deferred, and gains on the new investment held 10+ years are completely tax-free.', example: 'Invest $500K in capital gains into an opportunity zone fund. After 10 years, all appreciation on the new investment is tax-free, potentially saving $100K+ in capital gains taxes.' }
+        { term: 'Cash-on-Cash Return', definition: 'What you keep each year, compared to the cash you put in.', example: 'You put in $50,000, and keep $4,000 a year. That’s 8%.' },
+        { term: 'Depreciation', definition: 'The tax people pretend your building wears out a little each year. So you pay less tax.', example: 'A $275,000 building loses $10,000 a year, but only on paper. So $10,000 of rent isn’t taxed.' },
+        { term: '1031 Exchange', definition: 'Swapping one rental for another, so you can put off the tax.', example: 'You trade a small apartment for a bigger one. You don’t owe tax yet.' },
+        { term: 'Opportunity Zone', definition: 'A neighborhood that needs help. Build there, wait 10 years, and get a tax break.', example: 'You fix up an old store there. Ten years later, the new gain’s tax-free.' }
       ],
       'Four-pillar diagram showing appreciation, income, tax benefits, and leverage supporting a "Real Estate Wealth" roof',
       undefined,
@@ -4212,11 +3992,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'You put 20% down ($100K) on a $500K rental property that appreciates 5% in one year ($25K). What is your return on invested equity, and why?',
-      ['5%, the property appreciated 5%', '25%, because leverage amplifies returns. The $25K gain is on your $100K investment (5x leverage from 20% down), not on the full $500K property value', '10%, split between equity and mortgage', '2.5%, after subtracting costs'],
+      'You put in $100,000, and borrow $400,000 for a building. It goes up 5%, or $25,000. How much did your own money grow?',
+      ['5%', '25%', '20%', '100%'],
       1,
-      'Correct! The power of leverage: 5% appreciation on a $500K property is $25K. But YOU only invested $100K, so your equity return is 25%. This 5x leverage effect is why real estate has created more millionaires than any other asset class. The same 5% appreciation with no leverage (all cash) would be just 5%. Leverage amplifies your returns on equity, but remember, it also amplifies losses if property values decline.',
-      'Leverage is the key concept. When you put 20% down, you control an asset 5x the size of your investment. A 5% gain on the full property value translates to a 25% gain on your invested equity ($25K gain / $100K invested = 25%). This is why real estate generates outsized returns compared to stock investing where you typically use no leverage.'
+      'You made $25,000 with $100,000 of your own. But if it drops 5%, you’re down 25%.',
+      'You made $25,000 with $100,000 of your own. But if it drops 5%, you’re down 25%.'
     ),
 
     // Step 5, Interactive Graph
@@ -4251,19 +4031,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Tax strategies',
-      '1031 Exchanges, Depreciation & Opportunity Zones',
+      'The Swap Has a Clock',
       [
-        'A 1031 exchange lets you sell and reinvest, deferring capital gains tax up to 23.8%: identify in 45 days, close in 180. Cost segregation speeds depreciation from 27.5 years to 5-15, giving a $1M property $200K-$300K in first-year deductions.',
-      'Opportunity zone funds: invest a capital gain within 180 days, defer tax until 2026, and after 10+ years all growth is tax-free. A $500K gain at 8% for 15 years gains about $1.08M, saving over $250K.'
+        'A 1031 exchange gives you 45 days to pick a new building, and 180 to buy it. Miss it, and you owe.',
+        'Cost segregation counts carpets and wiring sooner, for a bigger tax break now. An opportunity zone fund does the building for you.',
       ],
       [
-        { term: '1031 Exchange', definition: 'A tax-deferred exchange of like-kind investment properties. All capital gains taxes are deferred when proceeds are reinvested into a new property within 180 days using a qualified intermediary.', example: 'Sell a duplex for $600K ($200K gain). Instead of paying $47.6K in taxes, 1031 into a fourplex. The entire $600K stays invested. Repeat indefinitely.' },
-        { term: 'Cost Segregation', definition: 'An engineering study that identifies property components eligible for accelerated depreciation (5-15 years instead of 27.5-39 years), creating larger upfront tax deductions.', example: 'A cost segregation study on a $1M commercial property might generate $300K in first-year depreciation via bonus depreciation, offsetting significant income from other sources.' },
-        { term: 'Opportunity Zone Fund', definition: 'An investment vehicle in designated low-income areas where investors can defer capital gains and pay zero tax on new appreciation if held for 10+ years.', example: 'Invest a $500K capital gain into an opportunity zone fund. After 10+ years, sell with $800K in new appreciation, the $800K is completely tax-free.' }
+        { term: '1031 Exchange', definition: 'Swapping one rental for another, so you can put off the tax. You’ve got 180 days.', example: 'You sell on January 1. Pick the next one by February 15, and buy it by June 30.' },
+        { term: 'Cost Segregation', definition: 'Splitting a building into parts, because carpets wear out faster than walls.', example: 'A fridge wears out in 5 years. So you get that tax break in 5 years, not 27.' },
+        { term: 'Opportunity Zone Fund', definition: 'You put in money, and the fund builds in places that need it.', example: 'Your $10,000 turns into $20,000 in 10 years. There’s no tax on the new $10,000.' }
       ],
       'Flowchart showing 1031 exchange chain: Property A → Property B → Property C → step-up in basis at death (taxes eliminated permanently)',
       undefined,
-      WM14_TEACH2
+      WM14_TEACH2,
+      { recap: 'Buildings come with great tax breaks. But a tax break on a bad building’s still a bad deal.' }
     ),
 
     // Step 7, Multiple Choice
@@ -4313,29 +4094,28 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Progressive Calc
-    pc('Calculate Real Estate Investment Returns',[
-      {prompt:'You put $100K down (20%) on a $500K rental. Annual rent: $36K. Expenses (mortgage, tax, insurance, maintenance): $30K/year. What is your annual cash flow?',options:['$6,000','$12,000','$36,000','$30,000'],correct:0},
-      {prompt:'The property also appreciates 5% ($25K/year) and depreciation gives you a $14,545 tax deduction. Cash flow ($6K) + appreciation ($25K) = $31K. What is your total return on the $100K invested?',options:['5%','15%','31%','12%'],correct:2},
-      {prompt:'After 10 years, you 1031 exchange into a $1.2M property. How much capital gains tax did you defer?',options:['$0, all deferred via 1031','$47,600','$95,000','$23,800'],correct:0}
+    pc('Your Turn: Is This Rental Any Good?',[
+      { prompt: 'You put $50,000 into a rental. Rent’s $2,000 a month. How much is that a year?', options: ['$24,000', '$20,000', '$2,400', '$50,000'], correct: 0, explanation: '$2,000 times 12 months.' },
+      { prompt: 'The bills and the loan cost $20,000 a year. What do you keep?', options: ['$44,000', '$20,000', '$4,000', '$2,000'], correct: 2, explanation: '$24,000 minus $20,000.' },
+      { prompt: 'You put in $50,000, and you keep $4,000 a year. What’s your cash-on-cash return?', options: ['8%', '4%', '12.5%', '80%'], correct: 0, explanation: '$4,000 divided by $50,000 is 8%. But one new roof could eat two years of that.' },
     ]),
 
     // Step 13, Scenario
-    sc('You own a $800K rental property (purchased for $500K) generating $3,000/month net income. You want to retire and stop managing properties. What\'s the most tax-efficient exit strategy?',[
-      {label:'Sell and pay capital gains tax, $300K gain x 23.8% = $71,400 in taxes',outcome:'Most expensive option. You lose $71,400 to taxes immediately. If you don\'t need cash and could reinvest, the 1031 exchange or other strategies would preserve that $71K working for you.',correct:false},
-      {label:'1031 exchange into a Delaware Statutory Trust (DST) or NNN lease property, defer all taxes, eliminate management, and maintain passive income',outcome:'Optimal strategy. A 1031 exchange into a DST or triple-net (NNN) property defers the entire $71,400 tax bill while converting your active management into completely passive income. DSTs are professionally managed. NNN leases make the tenant responsible for all expenses. You keep your income with zero management.',correct:true},
-      {label:'Gift the property to your children, they can manage it',outcome:'Gifting triggers depreciation recapture and potentially gift tax. The children inherit your cost basis ($500K), meaning they\'ll owe significant capital gains when they eventually sell. A better estate strategy: hold until death for the step-up in basis, which eliminates all deferred gains.',correct:false}
+    sc('Your rental went from $500,000 to $800,000. You’re tired of fixing toilets, but you still want the rent. What do you do?',[
+      {label:'Sell it, pay the tax, and keep the rest',outcome:'You could. But you’d owe tax on $300,000. That could be $45,000 or more.',correct:false},
+      {label:'Swap it for one that somebody else runs',outcome:'Right. You put off the tax, and nobody calls you at 2 in the morning.',correct:true},
+      {label:'Give it to your kids today, toilets and all',outcome:'Now they’ve got the toilets. And they’d owe the tax if they sell.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
     sl('What percentage of millionaires cite real estate as a major factor in building their wealth?',30,100,90,'%'),
 
     // Step 15, Build It
-    bi('Structure a Real Estate Portfolio for Wealth Building','Allocate $500K across real estate strategies for a balanced portfolio.',
+    bi('Three Choices for $100,000','You’ve got $100,000 for real estate. What do you do with it?',
     [
-      {label:'$200K for direct rental properties (down payments on $1M in properties):',options:['Diversified locations with positive cash flow','Single luxury property in one market','Vacation homes for personal use'],correct:0},
-      {label:'$150K allocation to REITs:',options:['Publicly traded REIT index fund for liquidity and diversification','Single private REIT from a cold call','Only office REITs'],correct:0},
-      {label:'$100K into an opportunity zone fund:',options:['Qualified fund in a high-growth designated area for tax-free appreciation','Any investment in any neighborhood','A fund with no track record and 5% fees'],correct:0},
-      {label:'$50K cash reserve for:',options:['Property maintenance, vacancies, and emergency repairs','More down payments immediately','Speculation on raw land'],correct:0}
+      { label: 'You buy one rental. Which one?', options: ['One near jobs, where the rent covers the bills', 'A beach house you fell in love with', 'The cheapest house you can find online'], correct: 0, why: 'If the rent covers the bills, you can wait out a bad year.' },
+      { label: 'You want more real estate, but no more toilets. What do you buy?', options: ['A fund that owns lots of buildings', 'A second rental, right away', 'Part of your cousin’s bar'], correct: 0, why: 'That’s a REIT fund. You get a bit of the rent, and somebody else fixes the sink.' },
+      { label: 'The water heater explodes. What pays for it?', options: ['Cash you set aside', 'A credit card', 'Next year’s rent'], correct: 0, why: 'Something always breaks. Keep a few months of bills in the bank.' },
     ]),
 
     // ═══════════════════════════════════════════
@@ -4343,26 +4123,26 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 16, Applied Question
-    q('A real estate investor dies owning $3M in rental properties (original cost basis $1M) that were part of a chain of 1031 exchanges over 30 years. The total deferred capital gains is $2M. What happens to those deferred taxes?',
+    q('Your aunt swaps buildings for 30 years, and never pays the tax. She dies, and leaves you a $3 million building. How much of her old gain gets taxed?',
       [
-        'The heirs owe $476K in capital gains tax (23.8% of $2M)',
-        'The deferred gains are eliminated permanently through the step-up in basis, heirs inherit at the current $3M value and owe ZERO taxes on the $2M gain. This is why 1031 exchanges combined with the step-up in basis is called "swap till you drop"',
-        'The estate pays the deferred taxes',
-        'The 1031 exchange is reversed and original taxes are due'
+        'All of it, because taxes always win',
+        'None of it, because it gets erased',
+        'Half of it',
+        'It depends on your birthday'
       ],
       1,
-      '"Swap till you drop" is the most powerful tax strategy in real estate. By continuously 1031 exchanging throughout your lifetime (deferring all gains) and then dying with the properties, your heirs receive a stepped-up basis to current market value. The $2M in deferred capital gains ($476K in potential taxes) is permanently eliminated, legally and completely. This strategy alone can save families hundreds of thousands to millions in taxes over generations.'
+      'It’s the step-up you met in lesson 11. People call this “swap till you drop.”'
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Real Estate in Wealth Management', [
+    summaryCards('Swap Till You Drop', [
       { takeaway: 'Real estate builds wealth through four channels simultaneously', detail: 'Appreciation (3-5%/yr), rental income (5-10% cash-on-cash), tax benefits (depreciation shields income), and leverage (5x multiplier on equity returns). No other asset class offers all four in combination.' },
       { takeaway: '1031 exchanges + step-up = "swap till you drop"', detail: 'Chain 1031 exchanges to defer all capital gains across your investing lifetime. At death, heirs inherit at stepped-up basis, all deferred taxes are permanently eliminated. This strategy saves families hundreds of thousands in taxes.' },
       { takeaway: 'Depreciation is the ultimate tax shelter for real estate', detail: 'Deducting building costs over 27.5 years often eliminates taxes on rental income entirely. Cost segregation studies can accelerate this to 5-15 years, creating massive upfront deductions. Real estate offers tax benefits available in no other asset class.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Real Estate in Wealth Management','Business Owner Wealth Strategies','Learn how business ownership creates unique wealth-building opportunities through entity structuring, tax optimization, succession planning, and the strategies that help founders build and preserve multi-generational wealth.',15)
+    whatsNext('Swap Till You Drop','Business Owner Wealth Strategies','Learn how business ownership creates unique wealth-building opportunities through entity structuring, tax optimization, succession planning, and the strategies that help founders build and preserve multi-generational wealth.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -4387,28 +4167,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 15, BUSINESS OWNER WEALTH STRATEGIES
   // ═══════════════════════════════════════════════════════════════
-  L(15,'Business Owner Wealth Strategies',50,[
+  L(15,'When You’re the Boss, You Pay Twice',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Business Owner Wealth Strategies',
-      'Business owners create 70% of the wealth in America, yet 75% of businesses fail to sell for their expected value when the owner exits. The average small business is worth 2-4x annual earnings, but owners who plan 5+ years ahead for exit achieve 50-100% higher valuations. A well-structured business is the ultimate wealth-building vehicle, combining income, tax benefits, and equity appreciation.',
-      'By the end of this lesson, you\'ll understand entity selection, tax optimization strategies unique to business owners, succession planning, and how to maximize the value of your business as your single largest asset.',
+      'When You’re the Boss, You Pay Twice',
+      'Your cake shop makes $100,000. You owe about $14,100 before income tax even starts. Some owners cut that by a third. Legally.',
+      'Learn how owners save on taxes, save for retirement, and sell for more.',
       'Chart showing business value multipliers based on exit planning lead time: 5+ years vs 1 year vs no planning',
-      {
-          type: 'bars',
-          title: 'Business Value: Exit Planning Impact',
-          items: [
-            { label: '5+ yr plan', value: 100, displayValue: '$9M' },
-            { label: '1 yr plan', value: 67, displayValue: '$6M' },
-            { label: 'No plan', value: 33, displayValue: '$3M' }
-          ],
-          footer: 'Same $1M/yr earnings business -- planning triples exit value',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: 'Social Security and Medicare Tax on $100,000', rows: [{ label: 'You work for somebody', value: '$7,650', explain: 'Your boss pays the other half.' }, { label: 'You’re the boss', value: 'About $14,100', explain: 'You pay both halves.' }, { label: 'You split it into pay and profit', value: 'About $9,200', explain: 'That’s with $60,000 of pay.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -4448,16 +4218,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Entity selection',
-      'Choosing the Right Business Structure for Tax Optimization',
+      'Pay Yourself the Smart Way',
       [
-        'A sole proprietor pays 15.3% self-employment tax on all $200K profit: $30,600. An S-Corp, best above $80K profit, splits it into $100K salary and $100K distribution: $15,300 saved yearly, $306K over 20 years. C-Corps pay 21%, taxed twice.',
-      'Owners also get bigger retirement limits. A Solo 401(k) allows $69,000 yearly, $76,500 if 50+, versus $23,000 for employees. A defined benefit pension shelters $200K-$300K+; add a health savings account ($8,300) for $77,300-$300K+.'
+        'An s-corporation election lets you split your money into pay and profit. Only the pay gets that extra tax. Just give yourself a reasonable salary.',
+        'A solo 401(k) lets you save more, because you’re the worker and the boss. Qualified small business stock (QSBS) can be tax-free when you sell.',
       ],
       [
-        { term: 'S-Corporation Election', definition: 'A tax election allowing an LLC or corporation to pass income to shareholders without entity-level tax, while enabling salary/distribution splitting to reduce self-employment taxes.', example: 'An LLC earning $200K elects S-Corp status. Owner pays $100K salary (payroll taxed) + $100K distribution (no SE tax) = $15,300/year saved versus sole proprietorship.' },
-        { term: 'Solo 401(k)', definition: 'A 401(k) plan for self-employed individuals with no employees (except a spouse). Allows both employee ($23K) and employer (25% of compensation) contributions up to $69K total.', example: 'A business owner paying themselves $150K salary can contribute $23K as employee + $37.5K as employer = $60.5K/year in tax-deferred retirement savings.' },
-        { term: 'Reasonable Salary', definition: 'The IRS requirement that S-Corp owners pay themselves a salary commensurate with their role before taking distributions. Setting this too low invites IRS audit.', example: 'A dentist earning $400K in their S-Corp should pay a salary of at least $150K-$200K (what an employed dentist would earn). The remainder ($200K-$250K) can be taken as distributions.' },
-        { term: 'Qualified Small Business Stock (QSBS)', definition: 'Section 1202 of the tax code that excludes up to $10M in capital gains from taxation on the sale of qualifying small business C-Corp stock held for 5+ years.', example: 'A founder with $5M in QSBS gains pays $0 in federal capital gains tax, saving $1.19M versus the standard 23.8% rate. This is one of the largest tax breaks in the entire code.' }
+        { term: 'S-Corporation Election', definition: 'A form that changes how your business gets taxed. You get a salary, plus the profit.', example: 'Your shop makes $100,000. You take $60,000 as pay, and $40,000 as profit.' },
+        { term: 'Solo 401(k)', definition: 'A 401(k) for people who work for themselves. You put in money as the worker, and as the boss.', example: 'You put in $20,000 as the worker. Then your business adds $15,000 more.' },
+        { term: 'Reasonable Salary', definition: 'What you’d pay somebody else to do your job. Go too low, and you’re in trouble.', example: 'Bakers near you make $60,000. If you pay yourself $5,000, that won’t fool anybody.' },
+        { term: 'Qualified Small Business Stock (QSBS)', definition: 'Shares in a small company. If you hold them long enough, you might skip the tax.', example: 'You help start a company. Five years later, you make $2 million on your shares. The tax could be $0.' }
       ],
       'Decision tree for entity selection based on income level, number of owners, and primary tax goals',
       undefined,
@@ -4466,11 +4236,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A sole proprietor earns $200K in business profit. By electing S-Corp status and paying a $100K salary (taking $100K as a distribution), approximately how much do they save in self-employment taxes annually?',
-      ['$0, S-Corp doesn\'t affect taxes', '$15,300, the distribution portion ($100K) avoids the 15.3% SE tax', '$30,600, all income becomes tax-free', '$7,650, only half the savings'],
+      'Your shop makes $100,000. You take $60,000 as pay, and $40,000 as profit. Which part skips the extra tax?',
+      ['The $60,000', 'The $40,000', 'All of it', 'None of it'],
       1,
-      'Correct! As a sole proprietor, the full $200K is subject to 15.3% SE tax ($30,600). As an S-Corp, only the $100K salary is subject to payroll taxes ($15,300). The $100K distribution is exempt from SE tax. Annual savings: $15,300. Over 20 years, that\'s $306K in tax savings, before investing the difference.',
-      'The S-Corp strategy works because distributions to S-Corp shareholders are not subject to self-employment (FICA/SE) taxes, while sole proprietor income is. The key is setting a "reasonable salary", if the IRS deems it too low, they can reclassify distributions as salary and assess back taxes plus penalties.'
+      'Only the pay gets that tax. You still owe income tax on both.',
+      'Only the pay gets that tax. You still owe income tax on both.'
     ),
 
     // Step 5, Interactive Graph
@@ -4505,40 +4275,41 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Exit planning',
-      'Maximizing Business Value & Tax-Efficient Exit Strategies',
+      'Sell It for More',
       [
-        'A business earning $1M/year in profit might sell for 3x earnings, $3M, unprepared, or 6-8x, $6-8M, after 5 years of exit planning. Build systems that run without you, spread the client base, add recurring revenue, document processes.',
-      'An ESOP, selling to employees, defers 100% of gains. QSBS (Section 1202) excludes $10M on C-Corp stock held 5+ years. Gift shares yearly using the $18,000 exclusion and $13.61M lifetime exemption, with 20-40% valuation discounts.'
+        'A business valuation multiple turns profit into a price. Make $200,000 a year, at 3 times, and that’s $600,000.',
+        'Can it run without you? Then it’s worth more. QSBS (section 1202) can wipe out the tax. With an ESOP, your workers buy it.',
       ],
       [
-        { term: 'Business Valuation Multiple', definition: 'The ratio of sale price to annual earnings (usually EBITDA). Higher multiples indicate more valuable, scalable businesses.', example: 'A business with $1M EBITDA selling at 5x multiple = $5M valuation. Improving systems and reducing owner dependence could increase the multiple to 7x = $7M, a $2M increase from the same earnings.' },
-        { term: 'QSBS (Section 1202)', definition: 'Qualified Small Business Stock exclusion allowing up to $10M in capital gains to be excluded from federal tax on the sale of qualifying C-Corp stock held for 5+ years.', example: 'A tech founder sells their C-Corp for $12M with $10M in gains. QSBS excludes $10M from capital gains tax, saving $2.38M in federal taxes (23.8% rate).' },
-        { term: 'ESOP', definition: 'Employee Stock Ownership Plan, a retirement plan that buys company stock. The selling owner can defer 100% of capital gains by reinvesting proceeds in qualified replacement securities within 12 months.', example: 'A $10M business sold to an ESOP allows the owner to defer $2.38M in capital gains taxes by reinvesting in a diversified stock portfolio. The ESOP also provides a market for the business without needing an external buyer.' }
+        { term: 'Business Valuation Multiple', definition: 'How many years of profit somebody will pay for your business.', example: 'A lawn business makes $50,000 a year, and sells for $150,000. That’s 3 times.' },
+        { term: 'QSBS (Section 1202)', definition: 'The rule that lets some owners skip the tax when they sell their shares.', example: 'You hold your shares for 5 years, and make $8 million. You could owe $0.' },
+        { term: 'ESOP', definition: 'A plan where the workers end up owning the company.', example: 'King Arthur Baking makes flour. Its workers own the whole company.' }
       ],
       'Timeline showing 5-year exit planning roadmap: systemize operations, diversify clients, build management team, maximize valuation, execute tax-efficient sale',
       undefined,
-      WM15_TEACH2
+      WM15_TEACH2,
+      { recap: 'Build a business that can run without you. It’ll sell for more, and you’ll finally get a vacation.' }
     ),
 
     // Step 7, Multiple Choice
-    q('A 55-year-old business owner has a C-Corp that qualifies for QSBS (Section 1202). They expect to sell for $8M in gains. How much federal capital gains tax will they owe?',
+    q('Two bakeries each make $200,000 a year. At one, the owner does it all. At the other, a manager runs it. Which one sells for more?',
       [
-        '$1,904,000 (23.8% of $8M)',
-        '$0, QSBS Section 1202 excludes up to $10M in capital gains from C-Corp stock held 5+ years. Since the $8M gain is under the $10M limit, the entire gain is tax-free',
-        '$800,000 (10% rate for QSBS)',
-        '$476,000 (half the normal rate)'
+        'The first, because that owner works hard',
+        'The second, because it can run alone',
+        'They’re the same, because the profit is',
+        'Neither, because nobody buys a bakery'
       ],
       1,
-      'QSBS (Section 1202) is one of the most generous tax provisions in the US code. For qualifying C-Corp stock held 5+ years, up to $10M (or 10x the cost basis, whichever is greater) in capital gains is completely excluded from federal tax. On $8M, the savings is $1.904M in avoided federal taxes. This is why many startup founders structure as C-Corps rather than S-Corps, the QSBS benefit at exit can save millions.'
+      'If the first owner leaves, what’s left to buy?'
     ),
 
     // Step 8, Drag and Sort
-    ds('Order these business wealth strategies from most fundamental to most advanced:',[
-      'Choose the right entity structure (LLC, S-Corp, C-Corp) for tax efficiency',
-      'Establish a Solo 401(k) or SEP IRA and maximize annual contributions',
-      'Implement salary/distribution splitting to minimize self-employment taxes',
-      'Create a 5+ year exit plan with systems, documentation, and management team development',
-      'Use advanced techniques (QSBS, ESOP, GRAT, family limited partnerships) for tax-efficient transfer'
+    ds('You want to sell your business for a great price. What’s first?',[
+      'Write down how you do everything',
+      'Hire somebody, and teach them',
+      'Take a month off, as a test',
+      'Show buyers it runs without you',
+      'Sell it'
     ]),
 
     // ═══════════════════════════════════════════
@@ -4564,20 +4335,20 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 11, Scenario
-    sc('You\'re a 60-year-old dentist earning $500K/year through your practice (sole proprietorship). You plan to retire in 5 years. What structural changes would maximize your wealth?',[
-      {label:'Elect S-Corp status (save ~$30K+/yr in SE taxes), establish a defined benefit plan (shelter $265K/yr), max Solo 401(k) ($76.5K with catch-up), start 5-year exit plan to sell the practice at maximum valuation',outcome:'Comprehensive optimization. S-Corp saves $30K+/year in SE taxes. Defined benefit plan shelters $265K/year from taxes (saving $98K/year at 37%). Solo 401(k) adds $76.5K more. Over 5 years, the combined tax savings and retirement funding could exceed $1.5M. Plus, exit planning increases the practice sale price by 50-100%.',correct:true},
-      {label:'Keep everything as-is, too close to retirement for changes',outcome:'Five years is plenty of time for major optimization. Staying as a sole proprietor means paying $76.5K/year in unnecessary SE taxes ($382.5K over 5 years), missing $1M+ in defined benefit plan contributions, and selling the practice at a discount without exit planning. The cost of inaction is catastrophic.',correct:false},
-      {label:'Convert to a C-Corp for the 21% flat tax rate',outcome:'A C-Corp would create double taxation: 21% corporate rate plus 23.8% on dividends = effective ~40% rate. Worse than S-Corp for most professional practices. C-Corp makes sense primarily for businesses that will qualify for QSBS or reinvest heavily, not for practices distributing most profits.',correct:false}
+    sc('You own a dental office, and want to retire in 5 years. Right now, it can’t run without you. What do you do?',[
+      {label:'Spend 5 years making it run without you',outcome:'Right. A buyer pays more for a business than for a job.',correct:true},
+      {label:'Sell it next week, and get it over with',outcome:'You’d get a lot less. You’ve got 5 years, so use them.',correct:false},
+      {label:'Just lock the door on your last day',outcome:'Then you’d get nothing for all those years of work.',correct:false}
     ]),
 
     // Step 12, Fill in the Blank
     fb('QSBS Section 1202 excludes up to $____ in capital gains from federal tax on qualifying ____-Corp stock held for ____ years or more.',['$10 million / C / 5','$5 million / S / 3','$1 million / C / 10','$10 million / S / 7'],0),
 
     // Step 13, Progressive Calc
-    pc('Calculate Your Business Tax Optimization',[
-      {prompt:'As a sole proprietor earning $300K, your SE tax is 15.3% on the first $168.6K (Social Security cap) plus 2.9% Medicare on the rest. Approximate total SE tax:',options:['$29,600','$45,900','$25,800','$38,400'],correct:0},
-      {prompt:'As an S-Corp with $150K salary and $150K distribution, SE tax applies only to the salary. How much do you save?',options:['$7,200','$10,500','$14,800','$4,600'],correct:2},
-      {prompt:'Investing the $14,800/year savings at 8% for 20 years, how much additional wealth does the S-Corp election create?',options:['$296,000','$528,000','$728,000','$400,000'],correct:2}
+    pc('Your Turn: Pay Yourself',[
+      { prompt: 'Your shop makes $100,000. You take $60,000 as pay. How much is profit?', options: ['$40,000', '$60,000', '$160,000', '$4,000'], correct: 0, explanation: '$100,000 minus $60,000.' },
+      { prompt: 'The extra tax is 15.3% of your pay. What’s 15.3% of $60,000?', options: ['$918', '$6,000', '$9,180', '$15,300'], correct: 2, explanation: '10% would be $6,000. So 15.3% is $9,180.' },
+      { prompt: 'Without the split, you’d pay about $14,100. How much do you save?', options: ['$14,100', '$9,180', 'About $4,900', '$0'], correct: 2, explanation: '$14,100 minus $9,180 is about $4,900. And you save it every year.' },
     ]),
 
     // Step 14, Tap to Reveal
@@ -4630,14 +4401,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Business Owner Wealth Strategies', [
+    summaryCards('When You’re the Boss, You Pay Twice', [
       { takeaway: 'Entity structure is the foundation', detail: 'S-Corp election saves 15.3% SE tax on distributions (~$15K-$30K/year). LLC provides asset protection. The right structure saves $500K-$1M+ over a business career before considering any other strategies.' },
       { takeaway: 'Business owners have the largest tax shelters', detail: 'Solo 401(k) ($69K/year) → Defined Benefit Plan ($200K+/year) → HSA ($8,300) → QSBS ($10M exclusion) → Augusta Rule ($7K-$28K). No employee has access to this magnitude of tax-advantaged savings.' },
       { takeaway: 'Exit planning multiplies your largest asset', detail: 'A $1M/year business sells for $3M with no planning or $6-8M with 5+ years of exit preparation. Building systems, diversifying revenue, and choosing the right sale structure can double or triple the value of your single largest asset.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Business Owner Wealth Strategies','Divorce & Financial Separation','Understand the financial complexities of divorce, from asset division and alimony to QDRO retirement splits and tax implications, and how to protect your wealth during life\'s most expensive legal event.',15)
+    whatsNext('When You’re the Boss, You Pay Twice','Divorce & Financial Separation','Understand the financial complexities of divorce, from asset division and alimony to QDRO retirement splits and tax implications, and how to protect your wealth during life\'s most expensive legal event.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -4662,29 +4433,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 16, DIVORCE & FINANCIAL SEPARATION
   // ═══════════════════════════════════════════════════════════════
-  L(16,'Divorce & Financial Separation',55,[
+  L(16,'Two Piles That Aren’t Really Equal',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Divorce & Financial Separation',
-      'Divorce is the single most expensive legal event most people experience. The average divorce costs $15,000-$30,000 in legal fees alone, but the financial impact is far greater: studies show the average divorced person\'s wealth drops 77% compared to their married trajectory. Jeff Bezos\' divorce transferred $38 billion, the largest property settlement in history.',
-      'By the end of this lesson, you\'ll understand how assets are divided in divorce, the tax implications of different settlement structures, how retirement accounts are split via QDROs, and strategies to protect wealth during life\'s most financially devastating event.',
+      'Two Piles That Aren’t Really Equal',
+      'A couple splits up. One gets a $300,000 house. The other gets a $300,000 retirement account. It looks fair. It’s not.',
+      'Learn how money gets split when a marriage ends, and how to keep it fair.',
       'Chart showing wealth trajectory comparison: married couple vs. divorced individuals over 20 years',
-      {
-          type: 'line',
-          title: 'Wealth Impact of Divorce',
-          points: [
-            { label: 'Pre-divorce', value: '100' },
-            { label: 'During', value: '50' },
-            { label: 'Post-divorce', value: '23' }
-          ],
-          trend: 'down',
-          footer: 'Average wealth drops 77% vs. married trajectory',
-          sentiment: 'negative'
-        }
+      { type: 'comparison', title: 'They Both Say $300,000 (Example)', rows: [{ label: 'The house', value: 'About $300,000 to spend', explain: 'When you sell your home, you usually don’t owe tax.' }, { label: 'The 401(k)', value: 'About $228,000 to spend', explain: 'You owe tax when it comes out. Here, that’s 24%.' }, { label: 'The difference', value: '$72,000', explain: 'It was hiding in the taxes.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -4724,16 +4484,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Asset division',
-      'Understanding Community Property vs. Equitable Distribution',
+      'Fair Isn’t Always Half',
       [
-        'Community property (9 states: AZ, CA, ID, LA, NV, NM, TX, WA, WI) splits marital assets 50/50. Equitable distribution (41 states + DC) divides them fairly, not always equally. Assets owned before marriage stay separate unless mixed into joint accounts.',
-      'A $500K house and a $500K 401(k) are not equal: the 401(k) is taxed on withdrawal, losing $185K at the 37% bracket, leaving $315K. The house keeps $500K, with a $250K capital gains exclusion.'
+        'In 9 states, like Texas and California, it’s community property: what you earn while married belongs to you both. Others use equitable distribution: a judge decides what’s fair.',
+        'Commingling mixes your own money into a shared pile. And a QDRO splits a 401(k) with no penalty.',
       ],
       [
-        { term: 'Community Property', definition: 'A legal system (9 states) where all assets acquired during marriage are owned 50/50 by both spouses regardless of who earned them. Divided equally in divorce.', example: 'In California, a spouse who earned $0 during a 20-year marriage is entitled to exactly 50% of all assets accumulated during the marriage, including retirement accounts, stock options, and business equity.' },
-        { term: 'Equitable Distribution', definition: 'A legal system (41 states) where marital assets are divided "fairly" based on multiple factors. Fair does not necessarily mean equal.', example: 'In New York, a judge might award 60% of marital assets to a lower-earning spouse with primary custody of children, considering future earning capacity and childcare responsibilities.' },
-        { term: 'QDRO', definition: 'Qualified Domestic Relations Order, a court order that splits retirement accounts (401(k), pensions) between divorcing spouses without triggering early withdrawal penalties or immediate taxes.', example: 'A QDRO splits a $600K 401(k) into $300K for each spouse. The receiving spouse can roll their portion into their own IRA with no penalties and no immediate tax liability.' },
-        { term: 'Commingling', definition: 'Mixing separate property (pre-marital or inherited assets) with marital property, potentially converting it to divisible marital property.', example: 'Depositing a $200K inheritance into a joint checking account used for household expenses may convert it to marital property, making it divisible in divorce.' }
+        { term: 'Community Property', definition: 'What either of you earns while married belongs to both of you.', example: 'One of you earned $70,000, and the other earned $30,000. You both own all $100,000.' },
+        { term: 'Equitable Distribution', definition: 'A judge looks at your whole story, and decides what’s fair. It might not be half.', example: 'One of you stayed home with the kids for 10 years. The judge counts that, too.' },
+        { term: 'QDRO', definition: 'A court paper that splits a 401(k), with no penalty.', example: 'The court sends it to the 401(k) company. They move your part into your own account.' },
+        { term: 'Commingling', definition: 'Mixing money that’s only yours with money you share. It’s hard to un-mix.', example: 'Grandma leaves you $20,000. You put it in the shared account, and buy a couch. Now whose is it?' }
       ],
       'Side-by-side comparison of a $500K house vs. $500K 401(k) showing after-tax values: $500K vs. $315K',
       undefined,
@@ -4742,11 +4502,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'In a divorce settlement, you\'re offered a choice: $500K equity in the family home OR $500K in your spouse\'s 401(k) via QDRO. Which is worth more in after-tax value?',
-      ['They\'re equal, both are $500K', 'The house, home equity has no embedded tax liability (up to $250K in capital gains exclusion for single filers), while the 401(k) will be taxed at ordinary income rates when withdrawn, potentially reducing its after-tax value to $315K-$370K', 'The 401(k), it grows tax-deferred', 'It depends on the stock market'],
+      'You can have a $300,000 house, or a $300,000 401(k). Which one’s probably worth more, once you spend it?',
+      ['They’re the same, because the numbers match', 'The house, because there’s usually no tax', 'The 401(k), because it’s for retirement', 'Neither one’s worth a thing'],
       1,
-      'Correct! The house equity of $500K is essentially $500K in after-tax value (assuming you sell within the $250K capital gains exclusion). The 401(k) contains pre-tax money, every dollar withdrawn will be taxed at ordinary rates. At a 30% average tax rate, the $500K 401(k) is worth only $350K after-tax. This $150K difference is why financial analysis is essential in divorce settlements.',
-      'This is one of the most common and expensive mistakes in divorce. All assets are not created equal. Pre-tax retirement accounts (401k, Traditional IRA) contain embedded tax liabilities. After-tax accounts (Roth IRA, home equity) do not. Always compare after-tax values, not face values.'
+      'You owe tax on every dollar that comes out of the 401(k). With your home, you usually don’t.',
+      'You owe tax on every dollar that comes out of the 401(k). With your home, you usually don’t.'
     ),
 
     // Step 5, Interactive Graph
@@ -4779,19 +4539,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'QDROs & RETIREMENT',
-      'Splitting Retirement Accounts Properly in Divorce',
+      'Split It Without a Penalty',
       [
-        'A qualified domestic relations order (QDRO), the court order that splits a retirement account, makes the transfer tax free and penalty free. Without one, moving 401(k) or pension money triggers tax plus a 10% early withdrawal penalty.',
-      'Under 59.5, you can withdraw QDRO money from a 401(k) with no 10% penalty, though income tax applies. IRAs use a transfer incident to divorce instead: the money must move directly between IRAs, or it is taxed.'
+        'To split a 401(k), get a QDRO, or you could owe tax and a penalty. With the QDRO early access rule, you can even take some cash early.',
+        'An IRA uses a transfer incident to divorce, straight from one IRA to the other.',
       ],
       [
-        { term: 'QDRO', definition: 'A court order that allows retirement plan assets to be divided between divorcing spouses without triggering taxes or penalties. Required for 401(k)s, 403(b)s, and pension plans.', example: 'A QDRO splits a $800K 401(k): $400K stays with the participant, $400K is rolled into the ex-spouse\'s new IRA, zero taxes, zero penalties on the transfer.' },
-        { term: 'QDRO Early Access Rule', definition: 'A unique exception allowing a QDRO recipient under 59.5 to withdraw 401(k) funds received via QDRO without the 10% early withdrawal penalty (income tax still applies).', example: 'A 45-year-old receives $200K from an ex-spouse\'s 401(k) via QDRO. They can withdraw $50K for living expenses paying only income tax, no 10% penalty. If they rolled it into an IRA first, the penalty WOULD apply.' },
-        { term: 'Transfer Incident to Divorce', definition: 'The tax-free transfer of IRA assets between spouses as part of a divorce decree. Must be a direct trustee-to-trustee transfer to avoid taxation.', example: 'A $300K Traditional IRA is split: $150K transferred directly to the ex-spouse\'s new Traditional IRA. No taxes, no penalties, as long as the transfer is trustee-to-trustee.' }
+        { term: 'QDRO', definition: 'A court paper that splits a 401(k), with no penalty.', example: 'The judge says you get half of a $200,000 401(k). This tells them to send you $100,000.' },
+        { term: 'QDRO Early Access Rule', definition: 'You can take that 401(k) cash early, and skip the 10% penalty. You still owe tax.', example: 'You need $10,000 for a new apartment. You take it out, and skip the $1,000 penalty.' },
+        { term: 'Transfer Incident to Divorce', definition: 'Moving IRA money to your ex’s IRA, with no tax and no penalty.', example: 'A $60,000 IRA gets cut in half. So $30,000 goes straight into yours.' }
       ],
       'Flowchart: QDRO process from divorce decree to retirement plan administrator to receiving spouse\'s IRA rollover',
       undefined,
-      WM16_TEACH2
+      WM16_TEACH2,
+      { recap: 'Before you split anything, ask what it’s worth after taxes. Two piles can say the same number, and not be the same.' }
     ),
 
     // Step 7, Match Pairs
@@ -4817,29 +4578,29 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 9, Scenario
-    sc('You\'re divorcing with $3M in total assets. Your spouse offers you a "generous" deal: you get the $1.5M house (no mortgage). They keep the $800K 401(k), $400K stock options, and $300K in cash. Should you accept?',[
-      {label:'No, the split is dramatically unequal after taxes. Your spouse\'s $1.5M includes $800K in pre-tax 401(k) (worth ~$520K after-tax), $400K in stock options (worth ~$260K after-tax if exercised), and $300K cash. Their after-tax value: ~$1.08M. Your house: $1.5M after-tax (with $250K cap gains exclusion). The real split is 58/42 in your favor, but the house is illiquid and has carrying costs.',outcome:'Excellent analysis. While the face value appears 50/50, the after-tax reality favors you, but you\'re illiquid. The house requires ongoing payments (taxes, insurance, maintenance of ~$20K-$40K/year), ties up your capital, and may be too large for your post-divorce needs. A better deal might be: keep the house AND negotiate for a larger share of the liquid/retirement assets to compensate for the embedded tax liabilities in the 401(k) and options.',correct:true},
-      {label:'Yes, $1.5M is exactly half of $3M, so the split is fair',outcome:'Face value does not equal fair value. The $800K 401(k) is worth only ~$520K after-tax. The $400K stock options are worth ~$260K after-tax. Their portfolio has $620K in hidden tax liabilities. Meanwhile, your house is illiquid, has $20K-$40K/year in carrying costs, and may not suit your post-divorce living needs.',correct:false},
-      {label:'Counter-offer: take $750K of the 401(k) instead of the house',outcome:'Taking more 401(k) means more embedded tax liability for you. The better approach: get a Certified Divorce Financial Analyst (CDFA) to model the after-tax values of all assets and negotiate based on true economic value, not face value.',correct:false}
+    sc('You’re splitting $600,000. You’d get a $300,000 401(k), and your ex gets a $300,000 house. “It’s half and half,” they say. What do you do?',[
+      {label:'Ask to count it after taxes',outcome:'Right. Yours might be worth $228,000. You could ask for some cash to even it out.',correct:true},
+      {label:'Say yes, because half is half',outcome:'The numbers match. What you can spend doesn’t.',correct:false},
+      {label:'Say no to everything, and fight',outcome:'Lawyers can cost thousands. Show them the math first.',correct:false}
     ]),
 
     // Step 10, Progressive Calc
-    pc('Calculate After-Tax Values in a Divorce Settlement',[
-      {prompt:'Your spouse has a $600K Traditional 401(k). At a 32% tax rate, what is the after-tax value?',options:['$600,000','$480,000','$408,000','$360,000'],correct:2},
-      {prompt:'You have a $600K Roth IRA. What is its after-tax value?',options:['$600,000, Roth withdrawals are tax-free','$480,000','$408,000','$360,000'],correct:0},
-      {prompt:'The "equal" split of $600K 401(k) vs $600K Roth creates a real inequality of approximately:',options:['$0','$72,000','$120,000','$192,000'],correct:3}
+    pc('Your Turn: Make It Fair',[
+      { prompt: 'A 401(k) says $200,000. Tax will take 24%. How much can you really spend?', options: ['$200,000', '$176,000', '$152,000', '$48,000'], correct: 2, explanation: '24% of $200,000 is $48,000. That leaves $152,000.' },
+      { prompt: 'The other pile’s a $200,000 house, with no tax. How much more is that worth?', options: ['$48,000', '$24,000', '$0', '$152,000'], correct: 0, explanation: '$200,000 minus $152,000.' },
+      { prompt: 'To make it even, the one with the house pays half of that gap. How much?', options: ['$48,000', '$12,000', '$96,000', '$24,000'], correct: 3, explanation: 'Now you each have $176,000 to spend.' },
     ]),
 
     // Step 11, Fill in the Blank
     fb('For divorces finalized after 2018, alimony is ____ tax-deductible for the payer and ____ taxable income for the recipient.',['NOT / NOT','fully / fully','partially / partially','NOT / fully'],0),
 
     // Step 12, Drag and Sort
-    ds('Order these divorce financial steps from first to last:',[
-      'Hire a Certified Divorce Financial Analyst (CDFA) to model after-tax values',
-      'Identify and classify all assets as marital or separate property',
-      'Calculate the after-tax value of every asset (401k, house, options, pensions)',
-      'File QDROs for retirement account division before settlement is finalized',
-      'Update all beneficiary designations, estate plans, and insurance policies post-divorce'
+    ds('Somebody’s getting divorced. What do they do with the money first?',[
+      'List everything they own, and owe',
+      'Mark what’s yours, mine, and ours',
+      'Work out what it’s worth after tax',
+      'Agree on a split, and sign it',
+      'Take their ex’s name off everything'
     ]),
 
     // Step 13, Tap to Reveal
@@ -4854,15 +4615,15 @@ const lessons: PathwayLesson[] = [
     sl('Studies show the average divorced person\'s wealth drops what percentage compared to their married trajectory?',30,100,77,'%'),
 
     // Step 15, Multiple Choice
-    q('You were married for 12 years and your ex-spouse earns significantly more than you. Which Social Security benefit are you potentially entitled to?',
+    q('Kim and Pat were married for 12 years, then split up. Pat never earned much, and isn’t married now. What could Pat get one day?',
       [
-        'None, divorce ends all Social Security connections',
-        'Up to 50% of your ex-spouse\'s PIA (Primary Insurance Amount) if you were married 10+ years, are currently unmarried, and are 62+, this does NOT reduce your ex-spouse\'s benefit at all',
-        'Your ex-spouse\'s full Social Security benefit',
-        '25% of their benefit for each 5 years of marriage'
+        'Nothing, because the marriage is over',
+        'A Social Security check from Kim’s record',
+        'Half of every paycheck Kim earns',
+        'Whatever Kim leaves in a will'
       ],
       1,
-      'If you were married for 10 or more years and are currently unmarried, you can claim spousal benefits based on your ex-spouse\'s record, up to 50% of their PIA. This does NOT reduce their benefit or affect their spouse\'s benefit if they remarried. You don\'t need your ex\'s permission, and they don\'t even need to be notified. For a lower-earning ex-spouse, this can mean thousands more per month in Social Security income.'
+      'If you were married for 10 years, you can get up to half of your ex’s full check. It doesn’t cost them a penny.'
     ),
 
     // ═══════════════════════════════════════════
@@ -4904,14 +4665,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Divorce & Financial Separation', [
+    summaryCards('Two Piles That Aren’t Really Equal', [
       { takeaway: 'After-tax value, not face value, determines true fairness', detail: 'A $500K 401(k) is worth $325K-$370K after-tax while $500K in Roth or home equity is worth $500K. Settlements that look equal on paper can hide $200K+ in real inequality. Always hire a CDFA.' },
       { takeaway: 'QDROs are essential for retirement account division', detail: 'Without a QDRO, splitting 401(k) or pension funds triggers taxes and penalties. The QDRO early access rule allows under-59.5 recipients to withdraw 401(k) funds penalty-free, a critical liquidity option unavailable with IRAs.' },
       { takeaway: 'Post-divorce cleanup is as important as the settlement', detail: 'Update all beneficiary designations (they override your will), revise estate plans, ensure QDROs are processed by plan administrators, and explore divorced spousal Social Security benefits if married 10+ years.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Divorce & Financial Separation','Behavioral Wealth Management','Explore the psychology of money, how cognitive biases, emotional decisions, and behavioral patterns destroy more wealth than bad investments, and how to build systems that protect your wealth from your own brain.',15)
+    whatsNext('Two Piles That Aren’t Really Equal','Behavioral Wealth Management','Explore the psychology of money, how cognitive biases, emotional decisions, and behavioral patterns destroy more wealth than bad investments, and how to build systems that protect your wealth from your own brain.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -4936,27 +4697,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 17, BEHAVIORAL WEALTH MANAGEMENT
   // ═══════════════════════════════════════════════════════════════
-  L(17,'Behavioral Wealth Management',55,[
+  L(17,'Tie Yourself to the Mast',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Behavioral Wealth Management',
-      'DALBAR\'s annual study reveals the average equity investor earned 7.13% per year over 30 years while the S&P 500 returned 10.65%. That 3.52% annual "behavior gap" on a $100K investment costs $1.8 million over 30 years. The biggest threat to your wealth isn\'t the market, it\'s you.',
-      'By the end of this lesson, you\'ll identify the cognitive biases that destroy wealth, understand why your brain is wired to make terrible financial decisions, and build systems to protect your portfolio from your own psychology.',
+      'Tie Yourself to the Mast',
+      'In an old Greek story, a sailor wants to hear the deadly Sirens sing. So first, he has his crew tie him to the mast.',
+      'Learn why smart people make bad money choices, and how to stop yourself ahead of time.',
       'Chart showing S&P 500 returns vs. average investor returns over 30 years with the behavior gap highlighted',
-      {
-          type: 'bars',
-          title: 'The Behavior Gap: 30-Year Impact on $100K',
-          items: [
-            { label: 'S&P 500', value: 100, displayValue: '$2.1M' },
-            { label: 'Average Investor', value: 38, displayValue: '$800K' }
-          ],
-          footer: 'Gap: $1.3M lost to behavioral mistakes (DALBAR 2023)',
-          sentiment: 'negative'
-        }
+      { type: 'flow', title: 'Plan Before the Storm', nodes: [{ label: 'The sailor knows he’ll want to jump', value: 'So he gets tied up first', sprite: 'anchor', explain: 'He can listen, and live.' }, { label: 'You know you’ll want to sell', value: 'Stocks always crash sometime', sprite: 'chart-down', explain: 'It’s going to feel awful.' }, { label: 'So write your rule now', value: 'While you’re calm', sprite: 'lightbulb', explain: '“If stocks drop, I don’t sell.”' }, { label: 'Then the crash comes', value: 'And you’re already tied up', sprite: 'shield', explain: 'You made the choice months ago.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -4996,16 +4748,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The behavior gap',
-      'Why Your Brain Is Wired to Destroy Wealth',
+      'Your Brain’s Not on Your Side',
       [
-        'Loss aversion means losses hurt about 2x as much as equal gains feel good, so people panic sell. DALBAR\'s 30-year study: investors trail their own funds by 3-4% yearly. In 2020, the S&P 500 fell 34% in 23 days.',
-      'Investors pulled $326 billion from equity funds, then the market recovered within 5 months, and late returners missed 20-40% of it. Barber and Odean (UC Davis): active traders lag index fund holders by 6.5% a year. Discipline beats brains.'
+        'Loss aversion: losing $100 hurts about twice as much as winning $100 feels good. Recency bias: you think whatever just happened will keep happening.',
+        'Overconfidence bias: you think you’re better at this than you are. Add them up, and you get the behavior gap: your fund does well, and you don’t.',
       ],
       [
-        { term: 'Loss Aversion', definition: 'The cognitive bias where losses are felt approximately twice as intensely as equivalent gains. A $10,000 loss feels as painful as a $20,000 gain feels good.', example: 'During a 30% market decline, loss aversion causes investors to sell at the bottom, crystallizing a temporary paper loss into a permanent real loss. The market eventually recovers, but the investor who sold doesn\'t participate.' },
-        { term: 'Recency Bias', definition: 'The tendency to overweight recent events and project them into the future. Good recent performance leads to overallocation; bad recent performance leads to exit.', example: 'After tech stocks rose 100% in 2023, investors piled in at peak valuations. After tech stocks crashed 35% in 2022, investors sold at the bottom. Both decisions were driven by recency bias.' },
-        { term: 'Behavior Gap', definition: 'The difference between investment returns (what the market delivers) and investor returns (what investors actually earn due to poor timing). Typically 3-4% per year.', example: 'The S&P 500 returned 10.65% annually over 30 years. The average investor earned 7.13%. The 3.52% behavior gap on $100K over 30 years = $1.3M in lost wealth.' },
-        { term: 'Overconfidence Bias', definition: 'The belief that your investment knowledge and skill exceed your actual ability. Leads to excessive trading, under-diversification, and ignoring professional advice.', example: 'Active traders at Charles Schwab traded 70% more than average investors but earned 6.5% less per year, overconfidence in stock-picking ability destroyed returns through transaction costs and poor timing.' }
+        { term: 'Loss Aversion', definition: 'Losing hurts more than winning feels good. So people sell when they’re scared.', example: 'You find $20, and smile for a minute. You lose $20, and you’re mad all day.' },
+        { term: 'Recency Bias', definition: 'Thinking tomorrow will be just like last week.', example: 'It’s rained for three days, so you cancel next month’s picnic.' },
+        { term: 'Behavior Gap', definition: 'The space between what your fund made, and what you made.', example: 'Your fund made 10%. But you bought late and sold early, so you only made 8%.' },
+        { term: 'Overconfidence Bias', definition: 'Thinking you know more than you really do.', example: 'Ask a room full of drivers who’s better than average. Almost everybody raises a hand.' }
       ],
       'Brain diagram showing cognitive biases mapped to investment mistakes: amygdala (panic selling) vs. prefrontal cortex (rational planning)',
       undefined,
@@ -5014,11 +4766,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'DALBAR found the average equity investor earned 7.13% per year while the S&P 500 returned 10.65%. On a $100K investment over 30 years, approximately how much does this 3.52% behavior gap cost?',
-      ['About $50,000', 'About $200,000', 'About $500,000', 'Approximately $1.3 million, $100K at 10.65% grows to $2.1M vs. $800K at 7.13%'],
+      'A fund made 10% a year. Most people who owned it made less than that. How?',
+      ['The fund was lying', 'They forgot their passwords', 'They held on the whole time', 'They bought high, and sold low'],
       3,
-      'Correct! The math reveals the devastating cost of behavioral mistakes: $100K at 10.65% for 30 years = $2.1M. $100K at 7.13% for 30 years = $800K. The behavior gap cost: $1.3 million. This isn\'t from picking bad funds, it\'s from buying high, selling low, and timing the market poorly. The solution: automate investments, stop watching daily market movements, and maintain a long-term plan.',
-      'Compound interest amplifies even small annual differences dramatically. A 3.52% annual gap may seem modest, but over 30 years it compounds into a 62% loss of potential wealth. $100K becomes $2.1M with patience and discipline or $800K with emotional reactions, same investments, different behavior.'
+      'They jumped in after it went up, and jumped out after it dropped.',
+      'They jumped in after it went up, and jumped out after it dropped.'
     ),
 
     // Step 5, Interactive Graph
@@ -5052,19 +4804,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Behavioral defenses',
-      'Systems That Protect Your Wealth from Your Brain',
+      'Decide Before It Hurts',
       [
-        'Write an investment policy statement, a document naming your target mix and rebalancing rules. If the market crashes 30%, it says buy equities back to target. Automate too: auto-enrolled 401(k) savers end up with 50% more.',
-      'Vanguard values behavioral coaching, an advisor talking you out of selling, at 1.5% a year, the biggest piece of its 3% Advisor Alpha total. During COVID, advised investors were 7x less likely to sell at the bottom.'
+        'An investment policy statement (IPS) is a page you write while you’re calm. It says what you’ll do in a crash.',
+        'Auto-escalation saves a little more each year, without asking you. And behavioral coaching is somebody who talks you out of a panic.',
       ],
       [
-        { term: 'Investment Policy Statement (IPS)', definition: 'A written document detailing your investment objectives, asset allocation targets, rebalancing rules, and predetermined responses to market events. Removes emotion from decision-making.', example: 'Your IPS states: "If equities drop below 55% of portfolio (target: 60%), rebalance by buying equities within 30 days." During a crash, you follow the IPS, buying low instead of selling low.' },
-        { term: 'Behavioral Coaching', definition: 'The service of helping investors maintain discipline during emotional market periods. Valued at 1.5% per year by Vanguard, the single most valuable advisor service.', example: 'During a 30% market crash, your advisor calls and says "we\'re rebalancing, buying equities at a 30% discount to your target allocation." Without the advisor, you\'d likely sell in panic.' },
-        { term: 'Auto-Escalation', definition: 'Automatic annual increases in retirement contribution rates (typically 1% per year). Overcomes the inertia that prevents people from voluntarily increasing savings.', example: 'Auto-escalating from 6% to 15% over 9 years increases a $100K earner\'s annual contributions from $6K to $15K, without ever feeling the pain of a single large increase.' }
+        { term: 'Investment Policy Statement (IPS)', definition: 'Your own rules, on one page. You write them before anything goes wrong.', example: '“If stocks drop 30%, I won’t sell. I’ll keep putting in $100 a month.”' },
+        { term: 'Behavioral Coaching', definition: 'Help from a calm person, when you’re about to do something silly.', example: 'You call at midnight, ready to sell it all. They say, “Let’s read your page first.”' },
+        { term: 'Auto-Escalation', definition: 'Your savings go up by themselves, often by 1% of your pay each year.', example: 'You save 5% this year, 6% next year, and 7% after that. You hardly notice.' }
       ],
       'Three shields diagram: IPS (written rules), Automation (remove decisions), Behavioral Coach (advisor as guardrail)',
       undefined,
-      WM17_TEACH2
+      WM17_TEACH2,
+      { recap: 'You can’t stop yourself from getting scared. But you can make the choice before you are.' }
     ),
 
     // Step 7, Misconceptions
@@ -5101,33 +4854,33 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 10, Scenario
-    sc('It\'s March 2020. The S&P 500 has fallen 34% in 23 days due to COVID-19. Headlines scream "worst crash since 2008." Your $500K portfolio is now worth $330K. You feel physically sick looking at the numbers. What do you do?',[
-      {label:'Follow your Investment Policy Statement: the IPS says to rebalance when equities drop 5%+ below target. This 34% crash means you should BUY equities to restore your target allocation, buying at a 34% discount to where the market was 3 weeks ago',outcome:'Textbook discipline. The S&P 500 recovered fully within 5 months and gained 100%+ from the bottom within 18 months. Your rebalancing bought equities at a deep discount. By following the IPS instead of emotions, your portfolio recovered faster than the market and you captured gains from buying low.',correct:true},
-      {label:'Sell everything and move to cash, protect what\'s left',outcome:'You lock in a $170K loss. The market recovers fully within 5 months. You wait until it "feels safe" (perhaps August 2020, already up 50% from the bottom). You buy back at $250K. You\'ve permanently lost $80K+ by selling low and buying high, the exact behavior gap that costs investors millions over a lifetime.',correct:false},
-      {label:'Do nothing, just stop looking at your portfolio',outcome:'Doing nothing is actually the SECOND best option, far better than panic selling. But the IPS-driven rebalancing is better because it captures the opportunity to buy equities at a 34% discount. Doing nothing preserves wealth; disciplined rebalancing grows it.',correct:false}
+    sc('Stocks just fell 34%. Your $5,000 is down to $3,300. You won’t need it for 20 years. Your page says, “Don’t sell.” What do you do?',[
+      {label:'Do what the page says',outcome:'Right. That’s why you wrote it. In 2020, stocks were back in about 5 months.',correct:true},
+      {label:'Sell, and wait until it’s safe',outcome:'It never feels safe until prices are already back up.',correct:false},
+      {label:'Sell half, to feel better',outcome:'You’d feel better today. But half of your loss would be for real.',correct:false}
     ]),
 
     // Step 11, Fill in the Blank
     fb('J.P. Morgan research shows that missing just the ____ best trading days over 20 years cuts your total return by more than ____.',['10 / half','5 / a quarter','20 / 10%','30 / 75%'],0),
 
     // Step 12, Drag and Sort
-    ds('Order these behavioral defense strategies from most foundational to most advanced:',[
-      'Create a written Investment Policy Statement with predetermined rules',
-      'Automate contributions, rebalancing, and dividend reinvestment',
-      'Reduce portfolio check frequency from daily to quarterly or less',
-      'Hire a fee-only fiduciary advisor for behavioral coaching during market stress',
-      'Practice pre-commitment: write down what you will do in a 30%+ crash BEFORE it happens'
+    ds('How do you tie yourself to the mast? What’s first?',[
+      'Get calm, and pick your mix',
+      'Write down what you’ll do in a crash',
+      'Stocks crash',
+      'You want to sell it all',
+      'You read your page, and don’t'
     ]),
 
     // Step 13, Progressive Calc
-    pc('Calculate the Cost of Behavioral Mistakes',[
-      {prompt:'Your $500K portfolio earns 10% market return, but your behavior gap is 3.5%. What is your actual annual return?',options:['10%','6.5%','3.5%','13.5%'],correct:1},
-      {prompt:'$500K at 10% for 20 years = $3.36M. $500K at 6.5% for 20 years = $1.77M. How much does the behavior gap cost you?',options:['$590,000','$1,000,000','$1,590,000','$300,000'],correct:2},
-      {prompt:'If behavioral coaching (1.5% of Advisor Alpha) closes half the gap (1.75%), your net return becomes 8.25%. $500K at 8.25% for 20 years = $2.42M. The advisor saves you approximately:',options:['$250,000','$450,000','$650,000','$150,000'],correct:2}
+    pc('Your Turn: The Price of Panic',[
+      { prompt: 'Your fund makes 10% a year. But you jump in and out, and miss 2% a year. What do you make?', options: ['12%', '8%', '2%', '20%'], correct: 1, explanation: '10% minus 2%. It doesn’t sound that bad, does it?' },
+      { prompt: 'After 30 years, $10,000 at 10% is about $174,000. At 8%, it’s about $101,000. What did jumping around cost you?', options: ['$2,000', '$20,000', 'About $73,000', '$101,000'], correct: 2, explanation: '$174,000 minus $101,000. That’s a lot of money for being jumpy.' },
+      { prompt: 'So what’s the cheapest fix?', options: ['A faster phone', 'A smarter stock app', 'One page of rules', 'A second job'], correct: 2, explanation: 'It’s free, and it takes 10 minutes.' },
     ]),
 
     // Step 14, Slider Prediction
-    sl('According to DALBAR, the average equity investor\'s annual behavior gap compared to the S&P 500 is approximately:',0,10,3.5,'%'),
+    sl('A fund made 10% this year. You sold in the crash, bought back late, and made 6%. How big is your behavior gap?', 0, 10, 4, '%', '10% minus 6%. You owned the same fund as everybody else.'),
 
     // Step 15, Tap to Reveal
     tr('Behavioral Wealth Management Tactics',[
@@ -5176,14 +4929,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Behavioral Wealth Management', [
+    summaryCards('Tie Yourself to the Mast', [
       { takeaway: 'The behavior gap costs 3-4% per year', detail: 'DALBAR shows the average investor earns 7.13% while the S&P 500 returns 10.65%. Over 30 years on $100K, this gap costs $1.3M. The gap comes from panic selling, performance chasing, and overtrading, not from bad investment selection.' },
       { takeaway: 'Systems beat willpower every time', detail: 'Write an Investment Policy Statement, automate contributions and rebalancing, and reduce portfolio check frequency. Written pre-commitments increase follow-through by 40%. The best investors remove themselves from as many decisions as possible.' },
       { takeaway: 'Behavioral coaching is the most valuable advisor service', detail: 'Vanguard values behavioral coaching at 1.5%/year, more than tax optimization, rebalancing, and all other services combined. An advisor who prevents one panic sell per decade pays for themselves many times over.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Behavioral Wealth Management','Alternative Investments for HNW Clients','Explore the world of alternative investments, private equity, hedge funds, venture capital, and commodities, that high-net-worth investors use for diversification, returns, and tax advantages beyond traditional stocks and bonds.',15)
+    whatsNext('Tie Yourself to the Mast','Alternative Investments for HNW Clients','Explore the world of alternative investments, private equity, hedge funds, venture capital, and commodities, that high-net-worth investors use for diversification, returns, and tax advantages beyond traditional stocks and bonds.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -5208,30 +4961,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 18, ALTERNATIVE INVESTMENTS FOR HNW CLIENTS
   // ═══════════════════════════════════════════════════════════════
-  L(18,'Alternative Investments for HNW Clients',55,[
+  L(18,'The Club That Costs $1 Million to Join',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Alternative Investments for HNW Clients',
-      'Yale\'s endowment, managed by the legendary David Swensen, earned 13.7% annually over 20 years by allocating 77% to alternatives (private equity, venture capital, real assets, hedge funds). Harvard, Stanford, and other top endowments followed this model, consistently outperforming traditional 60/40 portfolios. Alternatives represent $13 trillion in global AUM, and they\'re no longer just for institutions.',
-      'By the end of this lesson, you\'ll understand the major alternative asset classes, their risk-return profiles, how accredited and qualified investors access them, and when alternatives genuinely add value versus when they\'re expensive distractions.',
+      'The Club That Costs $1 Million to Join',
+      'Some investments have a guard at the door. To get in, you usually need $1 million, or a $200,000 salary.',
+      'Learn what’s behind that door, and why you’re not missing as much as you think.',
       'Pie chart comparing Yale Endowment allocation (77% alternatives) vs. traditional 60/40 portfolio',
-      {
-          type: 'pie',
-          title: 'Yale Endowment vs. Traditional Portfolio',
-          segments: [
-            { label: 'Private Equity', percent: 24, color: '#A451E6' },
-            { label: 'Venture Capital', percent: 23, color: '#10B981' },
-            { label: 'Real Assets', percent: 18, color: '#3b82f6' },
-            { label: 'Hedge Funds', percent: 12, color: '#F59E0B' },
-            { label: 'Stocks', percent: 23, color: '#EF4444' }
-          ],
-          footer: 'Yale: 13.7%/yr vs. Traditional 60/40: 8.5%/yr',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: 'What’s Behind the Door?', rows: [{ label: 'Whole companies', value: 'Locked up for years', explain: 'They fix them up, and hope to sell for more.' }, { label: 'Brand-new startups', value: 'Most of them fail', explain: 'A few turn into giants.' }, { label: 'Hedge funds', value: 'Big fees', explain: 'Lots of them haven’t beaten a plain index fund.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -5271,16 +5012,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The alternatives universe',
-      'Private Equity, Venture Capital, Hedge Funds & Real Assets',
+      'Inside the Club',
       [
-        'Four types: private equity buys private companies, 15-20%+ returns, 3-5% above stocks, money locked 7-10+ years. Venture capital: 65% of startups lose money; Google, Amazon, Facebook returned 10-100x. Real assets: property, farmland, commodities. Hedge funds use leverage.',
-      'Top 25% of hedge funds add value, but average ones trail the S&P 500 since 2009; Warren Buffett won his $1M 10-year bet. Access needs $200K income, $1M net worth, or $5M investments; minimums $100K to $5M, Fundrise from $500-$10K.'
+        'Private equity (PE) buys whole companies, fixes them up, and sells them. Venture capital (VC) bets on brand-new ones.',
+        'You usually have to be an accredited investor to get in. Your money’s stuck for years, so you hope to earn extra. That’s the illiquidity premium.',
       ],
       [
-        { term: 'Private Equity (PE)', definition: 'Investment funds that buy, restructure, and sell private companies over 5-10 year holding periods. Returns come from operational improvements, financial engineering, and multiple expansion.', example: 'KKR buys a $500M company, improves operations, grows revenue, and sells it for $1.5B in 7 years, a 3x return or approximately 17% annual IRR for investors.' },
-        { term: 'Venture Capital (VC)', definition: 'Investment in early-stage, high-potential startups. Returns are power-law distributed: most investments fail, but rare winners generate 10-100x returns.', example: 'Sequoia Capital invested $60M in WhatsApp. When Facebook acquired WhatsApp for $22B, Sequoia\'s return was approximately 50x, turning $60M into $3B.' },
-        { term: 'Accredited Investor', definition: 'SEC classification requiring $200K+ annual income ($300K joint) for 2 years, or $1M+ net worth excluding primary residence, to access private placements and alternative investments.', example: 'An individual earning $250K/year with $800K in investments qualifies as an accredited investor and can access private equity funds, hedge funds, and private real estate deals.' },
-        { term: 'Illiquidity Premium', definition: 'The additional return earned by investors who commit capital for long periods (7-10+ years) without the ability to withdraw. Compensates for lack of liquidity.', example: 'Private equity\'s historical 3-5% annual outperformance over public equities is largely attributed to the illiquidity premium, investors are paid extra for accepting locked-up capital.' }
+        { term: 'Private Equity (PE)', definition: 'Funds that buy whole companies, and try to sell them for more.', example: 'They buy a tired pizza chain, fix the menu, and sell it 5 years later.' },
+        { term: 'Venture Capital (VC)', definition: 'Funds that bet on tiny new companies. Most fail, and a few get huge.', example: 'They back 10 startups. Seven flop, two do okay, and one pays for everything.' },
+        { term: 'Accredited Investor', definition: 'Somebody with over $1 million, not counting their house, or a salary over $200,000.', example: 'You’ve earned $210,000 for two years in a row. You’re in.' },
+        { term: 'Illiquidity Premium', definition: 'Extra you might earn, because you can’t get your money out.', example: 'You’d want more than a savings account pays, if you couldn’t touch it for 10 years.' }
       ],
       'Four-quadrant diagram showing alternative categories: PE (high return, illiquid), VC (highest potential, highest risk), Hedge Funds (varied strategies), Real Assets (inflation protection, income)',
       undefined,
@@ -5289,11 +5030,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'The "illiquidity premium" in private equity refers to the additional return investors earn for what trade-off?',
-      ['Higher management fees', 'Locking up capital for 7-10+ years without the ability to withdraw, investors accept illiquidity in exchange for approximately 3-5% higher annual returns than public equities', 'Taking on more stock market risk', 'Investing in riskier companies'],
+      'Why might a private fund pay more than stocks?',
+      ['Rich people are luckier', 'Your money’s stuck for years', 'It can’t ever lose money', 'The government pays extra'],
       1,
-      'Correct! The illiquidity premium compensates investors for giving up the ability to access their capital for extended periods. PE fund commitments typically lock capital for 7-10 years (or longer). This premium has historically been 3-5% annually over public market equivalents. The trade-off is clear: higher returns in exchange for patience. Investors who don\'t need liquidity on that capital are well-positioned to capture this premium.',
-      'The illiquidity premium is one of the most reliable return premiums in finance. Because most investors prefer (or need) liquidity, those willing to lock up capital earn a premium. Private equity, venture capital, and private real estate all capture this premium, which is why endowments with 20+ year time horizons allocate so heavily to alternatives.'
+      'You give up your way out, so you want more back. But nobody promises you’ll get it.',
+      'You give up your way out, so you want more back. But nobody promises you’ll get it.'
     ),
 
     // Step 5, Interactive Graph
@@ -5328,19 +5069,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Practical access',
-      'How Individual Investors Can Access Alternatives',
+      'The Side Door',
       [
-        'Public options trade freely with no minimums: REITs (real estate), BDCs (private lending), MLPs (energy pipelines). Interval funds allow quarterly withdrawals, capped at 5-25%, with minimums $2,500 to $25,000. Fundrise starts at $500, Yieldstreet at $2,500, AngelList takes accredited investors.',
-      'Fund-of-funds spread money across 20+ managers for $100K-$500K; direct private equity funds need $250K-$5M+. Cap any single alternative at 5-10% of your portfolio, and all alternatives at 10-30%.'
+        'You don’t need $1 million. A REIT (real estate investment trust) lets you own buildings for the price of one share.',
+        'An interval fund opens the door a few times a year. A fund-of-funds buys lots of private funds, and charges you twice.',
       ],
       [
-        { term: 'REIT (Real Estate Investment Trust)', definition: 'A publicly traded company that owns income-producing real estate. REITs must distribute 90% of taxable income to shareholders and trade on stock exchanges like regular stocks.', example: 'Vanguard Real Estate ETF (VNQ) provides exposure to 160+ REITs with a 0.12% expense ratio and ~3.5% dividend yield, instant real estate diversification with full liquidity.' },
-        { term: 'Interval Fund', definition: 'A semi-liquid investment fund that offers periodic redemption windows (typically quarterly) for a limited percentage (5-25%) of shares. Provides alternative exposure with more liquidity than traditional PE.', example: 'An interval fund investing in private real estate offers 10% quarterly redemptions with a $10K minimum, providing illiquidity premium exposure without a 10-year lockup.' },
-        { term: 'Fund-of-Funds', definition: 'An investment fund that allocates across multiple alternative managers, providing diversification within alternatives. Charges an additional layer of fees (0.5-1.5%) on top of underlying fund fees.', example: 'A PE fund-of-funds invests in 25 different PE managers for a $100K minimum. This diversifies away single-manager risk but adds 0.5-1.5% in additional fees.' }
+        { term: 'REIT (Real Estate Investment Trust)', definition: 'A company that owns buildings, and shares the rent with you.', example: 'For about $100, you own a tiny bit of hundreds of warehouses.' },
+        { term: 'Interval Fund', definition: 'A fund you can only leave a few times a year, and only a little at a time.', example: 'Every 3 months, the door opens. If too many people want out, you wait.' },
+        { term: 'Fund-of-Funds', definition: 'A fund that buys other funds. You pay their fees, and then you pay its fee, too.', example: 'You pay somebody to pick a tour guide. Then you pay the tour guide.' }
       ],
       'Pyramid showing alternative access: bottom = public (REITs, BDCs), middle = semi-liquid (interval funds, platforms), top = private (direct PE, hedge funds, VC)',
       undefined,
-      WM18_TEACH2
+      WM18_TEACH2,
+      { recap: 'A locked door doesn’t mean there’s treasure inside. If you do go in, keep it small.' }
     ),
 
     // Step 7, Multiple Choice
@@ -5378,29 +5120,29 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 10, Scenario
-    sc('You have $2M in investable assets and qualify as an accredited investor. A friend recommends putting $500K (25%) into a single private equity fund with a 10-year lockup. What should you do?',[
-      {label:'Decline the specific offer but consider alternatives strategically: allocate 15-20% ($300K-$400K) across MULTIPLE alternative vehicles, a PE fund-of-funds ($100K), two interval funds ($50K each), REITs ($50K-$100K), and keep individual PE fund commitments to 5% of portfolio ($100K max)',outcome:'Excellent risk management. Diversifying across multiple alternative types and managers captures the illiquidity premium while managing single-manager risk. The 15-20% total allocation is appropriate for an accredited investor with a long time horizon. No single investment exceeds 5% of the portfolio.',correct:true},
-      {label:'Invest the full $500K, your friend had great returns',outcome:'Concentrating 25% in a single alternative fund with a 10-year lockup is extremely risky. If the manager underperforms (bottom-quartile PE returns ~5%), you\'ve locked up a quarter of your wealth at below-market returns for a decade. Friend recommendations are not due diligence. Diversify across managers and alternative types.',correct:false},
-      {label:'Avoid alternatives entirely, stick with index funds',outcome:'A reasonable but suboptimal approach. With $2M and accredited status, a modest allocation to quality alternatives (15-20%) can improve risk-adjusted returns through diversification and the illiquidity premium. Index funds should remain the core (80%+), but thoughtful alternative exposure enhances the total portfolio.',correct:false}
+    sc('You’ve saved $200,000. A friend wants you to put $100,000 of it in one private fund, for 10 years. What do you do?',[
+      {label:'Put in a little, or skip it',outcome:'Right. One fund shouldn’t be able to wreck you.',correct:true},
+      {label:'Put in the whole $100,000',outcome:'That’s half of your money, in one spot, and you can’t get out for 10 years.',correct:false},
+      {label:'Borrow $100,000 to do it',outcome:'Now you’ve got a loan to pay, and money you can’t touch.',correct:false}
     ]),
 
     // Step 11, Drag and Sort
-    ds('Order these alternative investment access methods from most accessible to most exclusive:',[
-      'Publicly traded REITs and BDCs (no minimums, fully liquid, available to all investors)',
-      'Alternative investment platforms like Fundrise ($500-$10K minimums)',
-      'Interval funds and non-traded REITs ($2,500-$25K minimums, accredited investors)',
-      'PE fund-of-funds ($100K-$500K minimums, accredited investors)',
-      'Direct PE/VC fund commitments ($250K-$5M+ minimums, qualified purchasers with $5M+ in investments)'
+    ds('Which one can you get out of the fastest? Put that first.',[
+      'A savings account',
+      'A REIT on the stock market',
+      'An interval fund',
+      'A 5-year private loan',
+      'A 10-year private fund'
     ]),
 
     // Step 12, Fill in the Blank
     fb('The traditional alternative fund fee structure is called "____", a ____% annual management fee plus ____% of profits.',['2 and 20 / 2 / 20','1 and 10 / 1 / 10','3 and 30 / 3 / 30','5 and 50 / 5 / 50'],0),
 
     // Step 13, Progressive Calc
-    pc('Calculate Alternative Investment Impact',[
-      {prompt:'You invest $2M: 80% in index funds (9%/yr) and 20% in alternatives (12%/yr after fees). What is your blended portfolio return?',options:['9.6%','10.2%','9%','11%'],correct:0},
-      {prompt:'$2M at 9% for 20 years = $11.2M. $2M at 9.6% for 20 years = $12.5M. How much value do alternatives add?',options:['$500,000','$1,300,000','$2,000,000','$300,000'],correct:1},
-      {prompt:'If you chose a bottom-quartile manager (5% alternative return instead of 12%), the blended return drops to 8.2%. $2M at 8.2% for 20 years = $9.7M. Manager selection risk:',options:['$500K','$1.5M','$2.8M','$800K'],correct:2}
+    pc('Your Turn: Does a Little Bit Help?',[
+      { prompt: 'You put 80% in index funds that earn 9%, and 20% in private funds that earn 12%. What do you earn overall?', options: ['9.6%', '21%', '10.5%', '9%'], correct: 0, explanation: '80% of 9 is 7.2, and 20% of 12 is 2.4. Add them up.' },
+      { prompt: 'You have $10,000. In one year, how much more is 9.6% than 9%?', options: ['$6', '$60', '$600', '$1,200'], correct: 1, explanation: '$960 minus $900.' },
+      { prompt: 'Now the private funds only earn 4%. What do you earn overall?', options: ['9%', '6.5%', '8%', '4%'], correct: 2, explanation: 'Now you’re behind the index funds. And you can’t leave!' },
     ]),
 
     // Step 14, Slider Prediction
@@ -5419,26 +5161,26 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 16, Applied Question
-    q('An accredited investor with $3M wants to add alternatives to their portfolio. They can access: (A) Vanguard REIT ETF (0.12% fee, liquid), (B) an interval fund investing in private real estate (1.5% fee, quarterly liquidity), (C) a top-quartile PE fund (2-and-20 fees, 10-year lockup, $500K minimum). What allocation makes sense?',
+    q('Your friend says, “Rich people buy it, so it must be better.” What do you say?',
       [
-        'All in PE, highest returns',
-        'A balanced approach: 5% REIT ETF ($150K) for liquid real estate exposure, 5% interval fund ($150K) for semi-liquid illiquidity premium, 5% PE fund ($150K) for maximum alternative premium, total 15% alternatives, 85% traditional',
-        'All in the REIT ETF, lowest fees',
-        '50% in all three alternatives'
+        '“True, so let’s put it all in”',
+        '“A locked door isn’t always a good deal”',
+        '“Rich people never lose money”',
+        '“Regular stocks are for beginners”'
       ],
       1,
-      'A layered approach matches liquidity tiers: REITs provide liquid, low-cost alternative exposure. The interval fund adds illiquidity premium with quarterly access. The PE fund captures the maximum premium with the longest lockup. Total alternatives at 15% is appropriate for a $3M portfolio, meaningful enough to impact returns while keeping 85% in liquid traditional investments. The PE allocation of $150K is below the $500K minimum, so in practice, the investor might increase PE to $500K (17%) or use a PE fund-of-funds instead.'
+      'Warren Buffett once bet that a plain index fund would beat hedge funds for 10 years. He won, and it wasn’t close.'
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Alternative Investments for HNW Clients', [
+    summaryCards('The Club That Costs $1 Million to Join', [
       { takeaway: 'Alternatives can enhance returns but manager selection is critical', detail: 'Top-quartile PE earns 20%+ while bottom-quartile earns 5%. The dispersion is 15%+ per year, far wider than public equities. Yale proved alternatives work, but only with superior manager access. Most individual investors should use index funds as their core.' },
       { takeaway: 'The illiquidity premium is real but requires patience', detail: 'Locking up capital for 7-10+ years in PE has historically earned a 3-5% annual premium over public equities. Investors who don\'t need the capital during the lockup period can capture this reliable premium.' },
       { takeaway: 'Democratization is making alternatives accessible', detail: 'REITs, BDCs, interval funds, and platforms like Fundrise now offer alternative exposure starting at $500-$10K. While not equivalent to institutional PE access, these vehicles provide diversification and some illiquidity premium at accessible minimums.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Alternative Investments for HNW Clients','International Wealth Management','Navigate the complexities of managing wealth across borders, from FATCA reporting and foreign tax credits to offshore trusts, international retirement accounts, and currency risk management.',15)
+    whatsNext('The Club That Costs $1 Million to Join','International Wealth Management','Navigate the complexities of managing wealth across borders, from FATCA reporting and foreign tax credits to offshore trusts, international retirement accounts, and currency risk management.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -5463,28 +5205,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 19, INTERNATIONAL WEALTH MANAGEMENT
   // ═══════════════════════════════════════════════════════════════
-  L(19,'International Wealth Management',55,[
+  L(19,'The Mayor Who Got a Tax Bill From America',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'International Wealth Management',
-      'Americans abroad face a unique burden: the US is one of only two countries (with Eritrea) that taxes citizens on worldwide income regardless of where they live. FATCA (Foreign Account Tax Compliance Act) requires every financial institution globally to report American account holders to the IRS. Non-compliance penalties start at $10,000 per unreported account per year. International wealth management isn\'t optional, it\'s a compliance requirement.',
-      'By the end of this lesson, you\'ll understand FATCA and FBAR reporting requirements, foreign tax credits and treaties, international retirement accounts, currency risk, and strategies for managing wealth across borders.',
+      'The Mayor Who Got a Tax Bill From America',
+      'Boris Johnson was born in New York, and left at five. Decades later, he sold his house in London. America sent him a tax bill.',
+      'Learn why American taxes follow you around the world, and how to not pay twice.',
       'World map highlighting US worldwide taxation reach vs. territorial taxation countries',
-      {
-          type: 'comparison',
-          title: 'US Worldwide Taxation: Global Reach',
-          rows: [
-            { label: 'United States taxes citizens on', value: 'Worldwide income' },
-            { label: 'Most EU countries tax on', value: 'Residence only' },
-            { label: 'Most of Asia taxes on', value: 'Territorial income' }
-          ],
-          footer: 'FATCA: 113 countries report US account holders to IRS',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'A Tax Bill From Far Away', nodes: [{ label: 'He’s born in New York', value: 'So he’s American', sprite: 'globe', explain: 'His parents were British.' }, { label: 'He grows up in England', value: 'He becomes mayor of London', sprite: 'bank', explain: 'He hadn’t lived in America since he was five.' }, { label: 'He sells his London house', value: 'England doesn’t tax it', sprite: 'house', explain: 'It was his home.' }, { label: 'America does', value: 'He calls it “outrageous”', sprite: 'tax-form', explain: 'He paid it in 2015. Later, he gave up being American.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -5524,16 +5256,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Reporting requirements',
-      'FATCA, FBAR & International Tax Compliance',
+      'It Follows You Everywhere',
       [
-        'File an FBAR, FinCEN Form 114, if all your foreign accounts together top $10,000 any day that year. Due April 15, extended to October 15. Penalties start at $10,000, reaching $100,000 or 50% of the balance.',
-      'Form 8938, the FATCA form, is separate: file it with your return if foreign assets top $50,000 ($200,000 for couples abroad). Penalty: $10,000, plus $10,000 per 30 days, up to $50,000. 113 countries report you to the IRS.'
+        'America taxes its citizens wherever they live. Over $10,000 in foreign banks? You file an FBAR (FinCEN 114). With a lot more, you add FATCA (form 8938).',
+        'But you usually don’t pay twice. A foreign tax credit counts what you paid over there. A tax treaty sorts out who taxes what.',
       ],
       [
-        { term: 'FBAR (FinCEN 114)', definition: 'Report of Foreign Bank and Financial Accounts, required when aggregate foreign account values exceed $10,000 at any point during the year. Filed with FinCEN, not with your tax return.', example: 'You have a UK bank account ($8,000) and a German investment account ($3,000). Combined peak value of $11,000 exceeds $10,000, triggering FBAR filing, even though neither account individually exceeds $10,000.' },
-        { term: 'FATCA (Form 8938)', definition: 'Foreign Account Tax Compliance Act reporting on IRS Form 8938, attached to your tax return. Thresholds vary: $50K year-end / $75K during year (US residents) to $200K year-end / $300K during year (foreign residents, MFJ).', example: 'A US citizen living in London with a £150,000 UK brokerage account must file Form 8938 with their US tax return AND file an FBAR separately.' },
-        { term: 'Foreign Tax Credit', definition: 'A dollar-for-dollar credit on your US tax return for income taxes paid to foreign governments, eliminating double taxation on the same income.', example: 'You earn $50K working in Germany and pay $15K in German income tax. You claim a $15K foreign tax credit on your US return, reducing your US tax liability by $15K, so you\'re not taxed twice on the same income.' },
-        { term: 'Tax Treaty', definition: 'A bilateral agreement between two countries that determines which country has taxing rights on specific types of income, often reducing withholding rates and preventing double taxation.', example: 'The US-UK tax treaty reduces UK withholding on dividends from 20% to 15% for US investors, and allows UK pension contributions to be tax-deferred for US tax purposes.' }
+        { term: 'FBAR (FinCEN 114)', definition: 'A form that says, “I have money in a foreign bank.” It isn’t a tax.', example: 'You have $6,000 in Japan, and $5,000 in Spain. That’s $11,000, so you file it.' },
+        { term: 'FATCA (Form 8938)', definition: 'Another form, for people with a lot of money in other countries.', example: 'You live in Texas, and have $60,000 in a bank in India. You file this one, too.' },
+        { term: 'Foreign Tax Credit', definition: 'You paid tax in another country, so America takes that much off your bill.', example: 'You paid $8,000 in France. Your American bill’s $10,000. You only owe $2,000.' },
+        { term: 'Tax Treaty', definition: 'A deal between two countries about who gets to tax what.', example: 'You own a British stock. The treaty can keep both countries from taking a big bite.' }
       ],
       'Flowchart showing international reporting requirements: FBAR ($10K+), FATCA Form 8938 ($50K+), Foreign Tax Credit Form 1116, Treaty Benefits',
       undefined,
@@ -5542,11 +5274,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A US citizen has a bank account in Japan worth $6,000 and an investment account in Singapore worth $5,000. The combined peak value is $11,000. Which filing requirements apply?',
-      ['No filing required, neither account exceeds $10,000 individually', 'FBAR is required because the AGGREGATE value of all foreign accounts exceeds $10,000 at some point during the year. FATCA Form 8938 may also be required depending on total foreign assets and filing status.', 'Only FATCA filing is needed', 'They must close one of the accounts'],
+      'You’re American. You have $6,000 in a bank in Japan, and $5,000 in one in Spain. Do you have to tell America?',
+      ['No, because each one’s under $10,000', 'Yes, because together it’s over $10,000', 'Only if you spend it', 'Only if you live in Japan'],
       1,
-      'Correct! FBAR uses the aggregate value of ALL foreign financial accounts. Even though neither account individually exceeds $10,000, the combined $11,000 triggers the FBAR filing requirement. Many Americans with modest foreign accounts miss this, the "aggregate" rule is one of the most commonly misunderstood aspects of international tax compliance. The penalties ($10,000+ per account per year) make proper filing essential.',
-      'The FBAR threshold of $10,000 applies to the COMBINED maximum value of all foreign accounts during the year. If you have three accounts that each held $4,000 at some point but never simultaneously, you may still trigger FBAR if the aggregate peak across any one day exceeded $10,000.'
+      'They add it all up. $6,000 plus $5,000 is $11,000, so you file the form.',
+      'They add it all up. $6,000 plus $5,000 is $11,000, so you file the form.'
     ),
 
     // Step 5, Interactive Graph
@@ -5580,19 +5312,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Foreign tax credits',
-      'Eliminating Double Taxation on International Income',
+      'Two Ways to Not Pay Twice',
       [
-        'The foreign tax credit cancels double taxation: pay $10,000 in UK tax, cut your US tax bill by $10,000. You pay the higher of the two rates, not both. Foreign mutual funds (PFICs) are taxed punitively. Use US funds.',
-      'Tax treaties with 60+ countries help too: the US-UK treaty cuts the tax withheld on dividends from 30% to 15%. Living abroad, you may exclude up to $126,500 (2024) of earned income from US tax.'
+        'The foreign tax credit (FTC) takes off what you already paid. The foreign earned income exclusion (FEIE) skips about $137,000 of your pay.',
+        'Watch out for a PFIC (passive foreign investment company), like a fund from another country. The tax on those is awful.',
       ],
       [
-        { term: 'Foreign Tax Credit (FTC)', definition: 'A dollar-for-dollar credit on your US tax return for income taxes paid to foreign governments. Eliminates double taxation by reducing US taxes owed.', example: 'Pay $20K in French income tax, claim $20K FTC on US return. Net effect: you pay the higher rate between France and the US, not both.' },
-        { term: 'Foreign Earned Income Exclusion (FEIE)', definition: 'An exclusion allowing US citizens living abroad to exclude up to $126,500 (2024) in foreign earned income from US taxation if they meet physical presence or bona fide residence tests.', example: 'A US citizen living in Singapore earning $150K excludes $126,500 from US taxation, owing US tax only on the remaining $23,500.' },
-        { term: 'PFIC (Passive Foreign Investment Company)', definition: 'A foreign corporation where 75%+ of income is passive or 50%+ of assets produce passive income. Subject to punitive US taxation including excess distribution rules and annual mark-to-market elections.', example: 'A foreign mutual fund held by a US investor is almost certainly a PFIC, subject to complex and punitive taxation. US investors abroad should generally use US-domiciled funds instead.' }
+        { term: 'Foreign Tax Credit (FTC)', definition: 'You paid tax over there, so you owe less over here.', example: 'Great if you live somewhere with high taxes, like France.' },
+        { term: 'Foreign Earned Income Exclusion (FEIE)', definition: 'If you live abroad, America skips the first part of your pay.', example: 'Great if you live somewhere with no income tax, like Dubai. You earn $90,000, and owe $0 of income tax.' },
+        { term: 'PFIC (Passive Foreign Investment Company)', definition: 'A fund from another country. America taxes it so hard that it’s hardly worth it.', example: 'You live in London, and buy a British index fund. Oops. An American one’s much easier.' }
       ],
       'Decision tree: Foreign income → Identify type → Apply treaty → Claim FTC or FEIE → File required forms',
       undefined,
-      WM19_TEACH2
+      WM19_TEACH2,
+      { recap: 'If you’re American, you file every year, wherever you live. Most people owe little or nothing. The trouble starts when you don’t file.' }
     ),
 
     // Step 7, True/False
@@ -5618,29 +5351,29 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 9, Scenario
-    sc('A US citizen living in London earns $200K, pays $50K in UK income tax, has a UK bank account ($80K) and a UK pension ($150K). What are their US filing requirements?',[
-      {label:'File US tax return reporting worldwide income ($200K), claim $50K Foreign Tax Credit on Form 1116, file FBAR for the bank account (over $10K), file FATCA Form 8938 (foreign assets exceed $200K threshold for foreign residents), and report the UK pension per the US-UK tax treaty',outcome:'Comprehensive compliance. The FTC eliminates double taxation (US tax on $200K minus $50K credit). FBAR covers all foreign accounts. Form 8938 reports total foreign assets ($230K exceeds the $200K threshold for MFJ abroad). The UK pension gets treaty-favorable treatment but must still be reported. Missing any of these creates penalty exposure.',correct:true},
-      {label:'No US filing required, they live in the UK and pay UK taxes',outcome:'Dangerously wrong. The US taxes citizens on WORLDWIDE income regardless of residence. Failing to file creates penalties: FBAR ($10K+ per account per year), FATCA ($10K+ per form), plus tax evasion charges for unreported income. The IRS knows about these accounts through FATCA reporting by UK banks.',correct:false},
-      {label:'Just file a US tax return, no need for FBAR or FATCA since they pay UK taxes',outcome:'Incomplete. Paying UK taxes and claiming FTC is correct for the income tax issue, but FBAR and FATCA are separate reporting requirements with separate penalties. The bank account and pension trigger FBAR. Total foreign assets trigger Form 8938. All three filings are required.',correct:false}
+    sc('You’re American, and you move to London for work. Britain takes tax out of every paycheck. Spring comes. What do you do about America?',[
+      {label:'File, and count the tax you paid',outcome:'Right. You might owe nothing. But you still have to file.',correct:true},
+      {label:'Nothing, because you pay Britain',outcome:'You still have to file. The fines can be bigger than the tax.',correct:false},
+      {label:'Wait until you move back home',outcome:'That could be ten years of forms you missed.',correct:false}
     ]),
 
     // Step 10, Drag and Sort
-    ds('Order these international tax compliance steps from first to last:',[
-      'Identify all foreign financial accounts and assets',
-      'Determine if FBAR threshold is met (aggregate foreign accounts > $10,000)',
-      'Determine if FATCA Form 8938 threshold is met (varies by filing status and residence)',
-      'Calculate foreign tax credits (Form 1116) to eliminate double taxation',
-      'Review applicable tax treaty benefits for specific income types'
+    ds('You move to another country for work. What’s first?',[
+      'Open a bank account there',
+      'Get paid, and pay tax there',
+      'Add up what you have in foreign banks',
+      'File your American tax return',
+      'Do it all again next year'
     ]),
 
     // Step 11, Fill in the Blank
     fb('FBAR penalties for non-willful violations are $____ per ____ per year, while willful violations can result in penalties up to ____% of the account balance.',['10,000 / account / 50','5,000 / account / 25','1,000 / filing / 10','50,000 / person / 100'],0),
 
     // Step 12, Progressive Calc
-    pc('Calculate Foreign Tax Credit Savings',[
-      {prompt:'You earn $150K abroad and your US tax on this income would be $35K. You paid $28K in foreign income taxes. What is your Foreign Tax Credit?',options:['$28,000, dollar-for-dollar credit for foreign taxes paid','$35,000','$7,000','$0'],correct:0},
-      {prompt:'After the $28K FTC, how much additional US tax do you owe?',options:['$0','$7,000, the difference between $35K US tax and $28K FTC','$35,000','$28,000'],correct:1},
-      {prompt:'If you used the FEIE instead (excluding $126,500), only $23,500 would be US-taxable. At 24% marginal rate, US tax = $5,640. Which method saves more?',options:['FTC saves more ($7K owed vs $5,640)','FEIE saves more in this case ($5,640 vs $7,000)','They\'re identical','Neither provides savings'],correct:1}
+    pc('Your Turn: Don’t Pay Twice',[
+      { prompt: 'You work in Spain. America wants $12,000 of tax. You already paid Spain $9,000. What do you still owe America?', options: ['$3,000', '$12,000', '$21,000', '$9,000'], correct: 0, explanation: '$12,000 minus $9,000.' },
+      { prompt: 'You move, and the new country takes $15,000. America still wants $12,000. What do you owe America?', options: ['$12,000', '$0', '$3,000', '$27,000'], correct: 1, explanation: 'You already paid more than America wants. You owe nothing, but you still file.' },
+      { prompt: 'How much tax did you pay in total this time?', options: ['$12,000', '$27,000', '$15,000', '$3,000'], correct: 2, explanation: 'You pay the bigger of the two, not both.' },
     ]),
 
     // Step 13, Tap to Reveal
@@ -5655,15 +5388,15 @@ const lessons: PathwayLesson[] = [
     sl('The Foreign Earned Income Exclusion for US citizens living abroad allows excluding up to approximately how much in 2024?',50000,200000,126500,'$'),
 
     // Step 15, Multiple Choice
-    q('A US citizen moves to Singapore (no income tax) and earns $300K. They claim the FEIE ($126,500 exclusion). What is the optimal strategy for the remaining $173,500?',
+    q('Your friend’s American, and works in Dubai. There’s no income tax there. “So I don’t have to file anything,” they say. Are they right?',
       [
-        'Nothing, they still owe US tax on the excess',
-        'They owe US tax on $173,500 but should also evaluate: (A) whether the FTC would be more beneficial overall (it wouldn\'t here since Singapore has no income tax), (B) maximizing deductions (401k, HSA if eligible), and (C) using the housing exclusion to further reduce taxable income',
-        'File as a Singapore resident to avoid all taxes',
-        'The FEIE covers all their income'
+        'Yes, because Dubai has no tax',
+        'No, they still have to file',
+        'Yes, if they stay for a year',
+        'No, and they have to move home'
       ],
       1,
-      'In a no-income-tax country like Singapore, the FEIE is clearly better than FTC (there are no foreign taxes to credit). The remaining $173,500 is subject to US taxation at graduated rates. Additional strategies: the Foreign Housing Exclusion can exclude qualifying housing expenses above a base amount, further reducing taxable income. Maximizing any available deductions (if self-employed: Solo 401(k), HSA) reduces the US tax bill further. A US citizen in a no-tax country should never assume zero tax liability, the US still taxes the excess over the FEIE.'
+      'They might not owe any income tax. But they have to file to prove it.'
     ),
 
     // ═══════════════════════════════════════════
@@ -5671,14 +5404,14 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 16, Summary Cards
-    summaryCards('International Wealth Management', [
+    summaryCards('The Mayor Who Got a Tax Bill From America', [
       { takeaway: 'The US taxes worldwide income, compliance is mandatory', detail: 'FBAR ($10K aggregate), FATCA Form 8938 ($50K+), and annual US tax returns are required for all US citizens regardless of residence. 113 countries report American accounts to the IRS. Penalties for non-compliance: $10K-$100K+ per account per year.' },
       { takeaway: 'Foreign Tax Credits eliminate double taxation', detail: 'Dollar-for-dollar credits for taxes paid to foreign governments ensure you pay the higher of the two rates, not both. The choice between FTC and FEIE depends on your specific situation, the wrong choice can cost tens of thousands.' },
       { takeaway: 'Avoid PFICs and manage currency risk', detail: 'Foreign mutual funds are classified as PFICs with punitive US taxation. US investors abroad should use US-domiciled funds. Currency risk can add or subtract 10%+ from foreign investment returns in any given year, consider hedging for short-term holdings.' }
     ]),
 
     // Step 17, What's Next
-    whatsNext('International Wealth Management','Concentrated Stock Positions','Learn strategies for managing concentrated stock positions, from executives with large company holdings to entrepreneurs after liquidity events, including exchange funds, 10b5-1 plans, collars, and charitable solutions.',15)
+    whatsNext('The Mayor Who Got a Tax Bill From America','Concentrated Stock Positions','Learn strategies for managing concentrated stock positions, from executives with large company holdings to entrepreneurs after liquidity events, including exchange funds, 10b5-1 plans, collars, and charitable solutions.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -5703,29 +5436,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 20, CONCENTRATED STOCK POSITIONS
   // ═══════════════════════════════════════════════════════════════
-  L(20,'Concentrated Stock Positions',55,[
+  L(20,'All Your Eggs in Your Boss’s Basket',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Concentrated Stock Positions',
-      'Executives at Enron, Lehman Brothers, and WorldCom lost $1 billion+ collectively when their concentrated stock positions went to zero. A J.P. Morgan study found that 40% of all stocks have suffered catastrophic losses (70%+ decline from peak) since 1980. Yet many employees hold 30-50%+ of their net worth in a single company stock, their employer.',
-      'By the end of this lesson, you\'ll understand the strategies for managing concentrated stock positions, from 10b5-1 trading plans and exchange funds to protective collars and charitable giving, turning a single-stock risk into diversified, protected wealth.',
+      'All Your Eggs in Your Boss’s Basket',
+      'At Enron, over 60% of the workers’ retirement money was in Enron stock. Then the company died. Their jobs and their savings went together.',
+      'Learn why one stock’s so risky, and how to get out without a giant tax bill.',
       'Chart showing concentrated stock risk: 40% of stocks experience catastrophic (70%+) declines from peak',
-      {
-          type: 'grid',
-          title: 'Single Stock Risk: Historical Outcomes',
-          items: [
-            { label: '40% of stocks: catastrophic decline (70%+)', color: '#EF4444' },
-            { label: '25% underperform index significantly', color: '#F59E0B' },
-            { label: '25% match market', color: '#10B981' },
-            { label: '10% outperform', color: '#B862ED' }
-          ],
-          footer: 'Source: J.P. Morgan, Bessembinder (2018)',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'What Happened at Enron', nodes: [{ label: 'You work there', value: 'It pays you', sprite: 'paycheck', explain: 'So far, so good.' }, { label: 'You save in its stock', value: 'It’s going up, and you trust it', sprite: 'chart-up', explain: 'It got to about $90.' }, { label: 'Enron falls apart', value: 'The stock drops under $1', sprite: 'chart-down', explain: 'That took a little over a year.' }, { label: 'You lose your job', value: 'And your savings, too', sprite: 'piggy-crack', explain: 'It was all in one basket.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -5765,16 +5487,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The concentration problem',
-      'Why Single-Stock Positions Destroy Wealth',
+      'One Stock Is a Big Bet',
       [
-        'Hendrik Bessembinder studied 26,000 stocks from 1926-2016. Just 4% created all the market\'s wealth; the other 96% matched Treasury bills. So a single stock has a 96% chance of trailing an index fund, which owns the whole market.',
-      'When Enron collapsed, workers lost their jobs, income $0, their 401(k) retirement savings, 90%+ in Enron stock, and their options. One event wiped out pay and savings together. In 2000, tech staff watched 80-90% of paper wealth vanish.'
+        'Too much money in one stock is a concentrated stock position. Lots of people get there just by working somewhere.',
+        'There are ways out. A 10b5-1 trading plan sells a little at a time. An exchange fund swaps it for a mix. And a protective collar sets a floor and a ceiling.',
       ],
       [
-        { term: 'Concentrated Stock Position', definition: 'Holding more than 10-15% of your net worth in a single stock. Creates uncompensated risk, the market doesn\'t reward you for taking concentration risk.', example: 'A tech executive with $3M in company stock and $2M in other assets has 60% concentration. If the stock drops 50%, net worth falls from $5M to $3.5M (30% decline) from a single position.' },
-        { term: '10b5-1 Trading Plan', definition: 'A pre-arranged trading plan that allows corporate insiders to buy or sell stock on a predetermined schedule, regardless of material non-public information. Provides legal safe harbor for systematic selling.', example: 'A CEO sets up a 10b5-1 plan to sell 10,000 shares per quarter for the next 2 years. Sales execute automatically regardless of stock price or company news.' },
-        { term: 'Exchange Fund', definition: 'A fund where multiple investors contribute concentrated stock positions in exchange for diversified shares of the combined pool. Allows tax-deferred diversification without selling (no capital gains triggered).', example: 'You contribute $1M of Apple stock to an exchange fund. You receive $1M in a diversified portfolio of 50+ stocks. No capital gains tax is triggered on the exchange.' },
-        { term: 'Protective Collar', definition: 'An options strategy combining a protective put (downside protection) and a covered call (upside cap). Limits both losses and gains on a concentrated stock position.', example: 'You own $1M of stock at $100/share. You buy a $90 put (protection below $90) and sell a $115 call (cap gains above $115). Your range is $90-$115 regardless of stock movement, downside protected at a cost of capped upside.' }
+        { term: 'Concentrated Stock Position', definition: 'Having too much of your money in one stock. Over 10% is a lot.', example: 'You’ve saved $50,000, and $40,000 of it is in your company’s stock.' },
+        { term: '10b5-1 Trading Plan', definition: 'A selling schedule you set ahead of time, so nobody can say you cheated.', example: '“Sell 100 shares on the first of every month.” You pick that in January, and then leave it alone.' },
+        { term: 'Exchange Fund', definition: 'You and other people each put in one big stock. You all get a slice of the mix.', example: 'You bring Apple, and I bring Nike. Now we both own some of each.' },
+        { term: 'Protective Collar', definition: 'A deal that stops you from losing too much. But you can’t win too much, either.', example: 'It’s at $100. You can’t lose below $90, or gain above $115.' }
       ],
       'Risk diagram showing concentrated vs diversified portfolios through a market downturn and recovery',
       undefined,
@@ -5783,11 +5505,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'Bessembinder\'s study of 26,000 stocks found that what percentage of individual stocks accounted for ALL of the stock market\'s total wealth creation from 1926-2016?',
-      ['50%, half of stocks drive all the gains', '25%, the top quartile drives returns', '4%, just 4% of stocks accounted for ALL net wealth creation, while 96% collectively matched Treasury bills', '10%, the top decile'],
+      'Somebody studied almost 26,000 stocks, going back 90 years. How many out of every 100 made all the extra money?',
+      ['About 50', 'About 25', 'About 4', 'All of them'],
       2,
-      'Correct! This is one of the most important findings in financial research. Only 4% of stocks, approximately 1,000 out of 26,000, accounted for all $35 trillion in net stock market wealth creation. The other 96% collectively returned no more than Treasury bills. This means holding any single stock gives you a 96% chance of long-term underperformance versus an index fund. Concentration isn\'t just risky, it\'s statistically likely to lose.',
-      'Bessembinder\'s research at Arizona State University found extreme positive skewness in stock returns: a tiny number of mega-winners (Apple, Amazon, Microsoft) drive ALL net wealth creation, while the vast majority of stocks have lifetime returns at or below risk-free rates. This is the strongest academic argument for broad index fund ownership over individual stock picking.'
+      'So if you pick just one, you’ll probably miss. Own them all, and you’ve got the winners.',
+      'So if you pick just one, you’ll probably miss. Own them all, and you’ve got the winners.'
     ),
 
     // Step 5, Interactive Graph
@@ -5821,19 +5543,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Diversification strategies',
-      '10b5-1 Plans, Exchange Funds, Collars & Charitable Giving',
+      'Getting Out Without a Huge Tax Bill',
       [
-        'A 10b5-1 plan, a pre-set selling schedule, shields insiders legally and starts after a 90-day cooling off, spread over 2-5 years. Exchange funds pool your shares with other holders, untaxed under Section 1031 style rules. Minimum $500K-$1M, 7-year lockup.',
-      'Donate appreciated stock to a donor advised fund, a charity account: full deduction, no capital gains tax. On $1M stock with a $200K basis, that saves $190K+. Collars buy a put and sell a call, capping losses and gains.'
+        'Selling it all at once can mean a big tax bill. A 10b5-1 plan spreads it out. An exchange fund puts it off.',
+        'Want to give some away? Put the shares in a donor-advised fund (DAF). Nobody pays tax on the gain.',
       ],
       [
-        { term: '10b5-1 Plan', definition: 'A pre-arranged, systematic trading plan for corporate insiders to sell stock on a predetermined schedule. Provides legal safe harbor and removes emotional decision-making.', example: 'A VP sets up a 10b5-1 to sell $100K in stock each month for 24 months. Sales execute automatically, gradually reducing concentration from 40% to 15% of net worth.' },
-        { term: 'Exchange Fund', definition: 'A partnership where multiple investors contribute concentrated stocks and receive diversified interests in the combined pool, avoiding capital gains taxes on the diversification.', example: 'You contribute $2M of a single stock (cost basis $300K). Instead of selling and paying $400K in capital gains tax, the exchange fund gives you $2M in a diversified portfolio, $0 in immediate taxes.' },
-        { term: 'Donor-Advised Fund (DAF)', definition: 'A charitable account where you make an irrevocable contribution and receive an immediate tax deduction. You recommend grants to charities over time. Donating appreciated stock avoids capital gains tax.', example: 'Donate $500K of stock (cost basis $50K) to a DAF: deduction of $500K (saves $185K at 37%) + avoid $107K in capital gains tax = $292K total tax benefit.' }
+        { term: '10b5-1 Plan', definition: 'A selling schedule you set ahead of time, and can’t mess with.', example: 'You sell a bit every 3 months, for 3 years. The tax gets spread out, too.' },
+        { term: 'Exchange Fund', definition: 'You trade your one stock for a slice of lots of them. You’re stuck for 7 years.', example: 'It’s mostly for rich people. You usually need $500,000 of stock.' },
+        { term: 'Donor-Advised Fund (DAF)', definition: 'An account for giving. You put it in now, and pick the charities later.', example: 'You bought shares for $1,000, and now they’re worth $10,000. Give them, and skip the tax on $9,000.' }
       ],
       'Decision matrix: Diversification strategy selection based on tax situation, time horizon, and insider status',
       undefined,
-      WM20_TEACH2
+      WM20_TEACH2,
+      { recap: 'Your job already depends on your company. Don’t make your savings depend on it, too.' }
     ),
 
     // Step 7, True/False
@@ -5853,10 +5576,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 9, Scenario
-    sc('You\'re a VP at a tech company with $4M in company stock (cost basis $500K). The stock is 65% of your $6.2M net worth. You believe in the company but recognize the concentration risk. What is the best approach?',[
-      {label:'Implement a multi-strategy approach: (1) Set up a 10b5-1 plan to sell $200K/quarter over 3 years, (2) Donate $500K in appreciated stock to a DAF (save $280K+ in taxes), (3) Use protective collars on the remaining position to limit downside while the systematic sale progresses. Target: reduce to 15-20% concentration within 3 years.',outcome:'Excellent integrated strategy. The 10b5-1 provides systematic, legally-protected selling. The DAF donation maximizes tax efficiency on the most appreciated shares. Collars protect the remaining position during the multi-year diversification process. The phased approach balances tax efficiency with risk reduction.',correct:true},
-      {label:'Hold everything, you know the company and believe it will keep growing',outcome:'This is familiarity bias. You "know" the company but you don\'t control its stock price. 40% of stocks suffer catastrophic (70%+) declines. Enron employees "knew" their company too. With 65% concentration, a 50% stock decline would cut your net worth by 32%, from $6.2M to $4.2M. No insider knowledge justifies this level of uncompensated risk.',correct:false},
-      {label:'Sell everything immediately and diversify into index funds',outcome:'Immediate sale triggers approximately $833K in capital gains taxes (23.8% of $3.5M gain). While diversification is correct, the tax-unaware approach wastes $833K. A phased strategy using 10b5-1 selling, exchange funds, DAF donations, and collars can achieve the same diversification while saving $200K-$400K in taxes through timing and structure optimization.',correct:false}
+    sc('You’ve got $40,000 in your company’s stock, and $10,000 in everything else. You love it there. What do you do?',[
+      {label:'Sell a little every few months',outcome:'Right. The tax gets spread out, and you still own some if it does great.',correct:true},
+      {label:'Keep it all, because you know the company',outcome:'People at Enron thought they knew their company, too.',correct:false},
+      {label:'Buy even more, because it’s going up',outcome:'Now one bad day could take your job and your savings.',correct:false}
     ]),
 
     // Step 10, Match Pairs
@@ -5869,19 +5592,19 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 11, Progressive Calc
-    pc('Calculate Tax-Efficient Diversification',[
-      {prompt:'You have $2M in company stock with a $400K cost basis. If you sell outright, capital gains tax at 23.8% on the $1.6M gain equals:',options:['$280,000','$380,800','$476,000','$200,000'],correct:1},
-      {prompt:'If you donate $500K of the most appreciated stock (cost basis $50K) to a DAF instead, you save: $450K x 23.8% in avoided gains plus $500K x 37% in charitable deduction =',options:['$107K + $185K = $292K total tax benefit','$50K total','$200K total','$450K total'],correct:0},
-      {prompt:'After the $500K DAF donation, you sell the remaining $1.5M (cost basis $350K, gain $1.15M). Tax: $1.15M x 23.8% = $273.7K. Total tax paid: $273.7K vs $380.8K if you had sold everything. Tax savings from the DAF strategy:',options:['$50,000','$107,000','About $399,000 (including the charitable deduction benefit)','$10,000'],correct:2}
+    pc('Your Turn: Get Out of One Stock',[
+      { prompt: 'You paid $10,000 for shares that are now worth $50,000. How much is your gain?', options: ['$10,000', '$40,000', '$50,000', '$60,000'], correct: 1, explanation: '$50,000 minus $10,000. You only pay tax on the gain.' },
+      { prompt: 'You sell it all. The tax on the gain is 15%. How much is that?', options: ['$6,000', '$7,500', '$1,500', '$15,000'], correct: 0, explanation: '15% of $40,000 is $6,000.' },
+      { prompt: 'Then you put what’s left in an index fund. How much goes in?', options: ['$40,000', '$34,000', '$44,000', '$50,000'], correct: 2, explanation: '$50,000 minus $6,000. You paid some tax, but one bad company can’t sink you now.' },
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order these concentration management strategies from most conservative to most aggressive:',[
-      'Protective collar, locks in a price range, limiting both downside and upside',
-      'Donate appreciated shares to a DAF, eliminates shares from portfolio with maximum tax benefit',
-      '10b5-1 systematic selling plan, gradual, disciplined reduction over 2-5 years',
-      'Exchange fund, swap concentrated stock for diversified portfolio (tax-deferred)',
-      'Hold and hope, maintain full concentration (highest risk)'
+    ds('Which one leaves you with the most money in one stock? Put that last.',[
+      'Sell it all today',
+      'Sell most of it this year',
+      'Sell a little for 3 years',
+      'Keep it, and hope',
+      'Borrow money to buy more'
     ]),
 
     // Step 13, Slider Prediction
@@ -5900,15 +5623,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 15, Applied Question
-    q('A tech executive has $10M in company stock (cost basis $1M). They want to diversify to 10% concentration ($1M in company stock, $9M diversified). What is the most tax-efficient path?',
+    q('Mia’s company pays her partly in stock. Now it’s 70% of her savings. What’s the problem?',
       [
-        'Sell $9M and pay $1.9M in capital gains tax',
-        'A layered approach: donate $2M to a DAF (save $866K in taxes), transfer $3M to an exchange fund (zero current tax), sell $4M over 3 years via 10b5-1 (spread the gain across years/brackets), total tax savings of $400K-$800K versus selling everything at once',
-        'Hold and wait for a step-up in basis at death',
-        'Convert to an S-Corp and distribute'
+        'She has to pay it back one day',
+        'If the company fails, she loses twice',
+        'Company stock always goes down',
+        'She’s not allowed to own that much'
       ],
       1,
-      'The layered approach minimizes taxes while achieving diversification: DAF ($2M): saves $475K in capital gains + $740K charitable deduction benefit = $1.2M+ in tax value. Exchange fund ($3M): zero current tax, diversified immediately. 10b5-1 sales ($4M over 3 years): spreading gains across years keeps you in lower brackets. Compared to a lump-sum $9M sale ($1.9M in taxes), this approach saves $400K-$800K while achieving the same diversification target.'
+      'She’d lose her paycheck and her savings in the same week.'
     ),
 
     // Step 16, Simulation Finale
@@ -5946,14 +5669,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Concentrated Stock Positions', [
+    summaryCards('All Your Eggs in Your Boss’s Basket', [
       { takeaway: '96% of stocks underperform index funds long-term', detail: 'Bessembinder found only 4% of stocks drove ALL market wealth creation since 1926. Holding any single stock gives you a 96% chance of long-term underperformance. Diversification isn\'t just safer, it\'s statistically likely to produce better returns.' },
       { takeaway: 'Protect first, optimize second', detail: 'Use protective collars to limit immediate downside while implementing longer-term strategies. A zero-cost collar (selling calls to finance puts) can protect a $5M position at no upfront cost while you plan the tax-efficient diversification.' },
       { takeaway: 'Layer strategies for maximum tax efficiency', detail: 'Combine DAF donations (avoid gains + deduction), exchange funds (tax-deferred diversification), 10b5-1 plans (systematic selling), and multi-year spreading (bracket management) to save $400K-$600K+ in taxes versus selling everything at once.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Concentrated Stock Positions','Wealth Transfer Techniques','Master the advanced techniques for transferring wealth to the next generation, GRATs, IDGTs, family limited partnerships, dynasty trusts, and the strategies that enable families like the Waltons to pass billions with minimal taxation.',15)
+    whatsNext('All Your Eggs in Your Boss’s Basket','Wealth Transfer Techniques','Master the advanced techniques for transferring wealth to the next generation, GRATs, IDGTs, family limited partnerships, dynasty trusts, and the strategies that enable families like the Waltons to pass billions with minimal taxation.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -5978,32 +5701,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 21, WEALTH TRANSFER TECHNIQUES
   // ═══════════════════════════════════════════════════════════════
-  L(21,'Wealth Transfer Techniques',55,[
+  L(21,'The Box That Pays You Back',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Wealth Transfer Techniques',
-      'The Walton family transferred an estimated $100 billion+ to heirs using a Grantor Retained Annuity Trust (GRAT) structure, paying near-zero gift or estate tax. Meanwhile, the average American family loses 40% of wealth above $13.61M to the federal estate tax simply because they failed to plan.',
-      'By the end of this lesson, you\'ll master the advanced wealth transfer vehicles, GRATs, IDGTs, FLPs, dynasty trusts, and charitable lead trusts, that enable ultra-high-net-worth families to move billions across generations with minimal taxation.',
+      'The Box That Pays You Back',
+      'Before Facebook went public, two of its founders put shares in a special box. Forbes guessed $185 million would pass to others, with no gift tax.',
+      'Learn how rich families pass money down, and what these boxes really do.',
       'Diagram comparing taxable estate transfer (40% lost to taxes) vs. structured transfer using GRATs and trusts (near-zero tax)',
-      {
-          type: 'comparison',
-          title: 'Wealth Transfer: Taxable vs. Structured',
-          rows: [
-            { label: 'Estate Value', value: '$50M' },
-            { label: 'No Planning: Federal Tax (40%)', value: '-$14.6M' },
-            { label: 'No Planning: State Tax', value: '-$2.5M' },
-            { label: 'No Planning: Heirs Receive', value: '$32.9M (34% lost)' },
-            { label: 'GRAT + Trust: Transfers', value: '$35M tax-free' },
-            { label: 'GRAT + Trust: Tax on transfers', value: '~$0' },
-            { label: 'GRAT + Trust: Heirs Receive', value: '$48M+ (~4% lost)' }
-          ],
-          footer: 'Source: Walton Family GRAT Strategy Analysis',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'How the Box Works (Example)', nodes: [{ label: 'You put in $100,000 of shares', value: 'For two years', sprite: 'vault', explain: 'It’s a trust. Think of it as a box with rules.' }, { label: 'The box has to pay you back', value: 'About $108,000', sprite: 'wallet', explain: 'That’s your money, plus some interest.' }, { label: 'The shares shoot up', value: 'To $158,000', sprite: 'rocket', explain: 'That’s the part you’re hoping for.' }, { label: 'Your kids get what’s left', value: '$50,000, with no gift tax', sprite: 'gift', explain: 'If the shares flop, they get nothing. You just get your shares back.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -6043,40 +5752,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The transfer toolkit',
-      'GRATs, IDGTs, FLPs & Dynasty Trusts',
+      'Four Kinds of Boxes',
       [
-        'A GRAT, or grantor retained annuity trust, pays you an annuity over 2-10 years. Growth above the IRS Section 7520 hurdle rate, about 5% in 2024, goes to heirs gift tax free. The Waltons moved $100B+ this way.',
-      'An intentionally defective grantor trust buys assets for notes at the applicable federal rate, 4-5%. Growth above it passes tax free. A family limited partnership discounts gifts 25-40%: keep 1%, gift 99%, valuing $10M at $6-7.5M, saving $1.4-1.6M.'
+        'A GRAT (grantor retained annuity trust) pays you back, and your kids keep the extra. With an IDGT (intentionally defective grantor trust), you pay the box’s taxes, so it grows faster.',
+        'An FLP (family limited partnership) is a family company. And a dynasty trust can last for generations.',
       ],
       [
-        { term: 'GRAT (Grantor Retained Annuity Trust)', definition: 'An irrevocable trust where the grantor receives annuity payments for a set term. Growth above the IRS Section 7520 hurdle rate passes to beneficiaries gift-tax-free. "Zeroed-out" GRATs have zero gift tax cost.', example: 'You fund a 2-year GRAT with $10M in stock. The 7520 rate is 5%. If stocks return 15%, the $2M excess growth ($10M x 10% excess x 2 years) passes to heirs tax-free. If stocks return 3%, nothing transfers, no penalty, try again.' },
-        { term: 'IDGT (Intentionally Defective Grantor Trust)', definition: 'A trust that is "defective" for income tax purposes (grantor pays taxes) but effective for estate tax purposes (assets excluded from estate). The grantor\'s tax payments act as additional tax-free gifts.', example: 'You sell $5M in assets to an IDGT at 4% AFR. All growth above 4% is estate-tax-free. You pay $200K/year in income taxes on the trust\'s earnings, effectively a tax-free gift that lets the trust compound faster.' },
-        { term: 'FLP (Family Limited Partnership)', definition: 'A partnership structure that enables transfer of assets at 25-40% valuation discounts due to lack of control and marketability of limited partner interests.', example: 'A $10M portfolio in an FLP is valued at $6.5M for gift tax. You gift 99% limited partner interests ($6.435M) using your $13.61M exemption. You\'ve transferred $9.9M in value while using only $6.435M of your exemption, saving $1.4M+ in future estate taxes.' },
-        { term: 'Dynasty Trust', definition: 'A trust designed to last for multiple generations (or perpetually in some states), avoiding estate tax at each generational transfer. Combined with generation-skipping transfer (GST) tax exemption, assets can compound tax-free indefinitely.', example: 'A $10M dynasty trust growing at 7% becomes $76M after 30 years, $579M after 60 years, all passing to grandchildren and beyond without any additional estate or gift tax at each generation.' }
+        { term: 'GRAT (Grantor Retained Annuity Trust)', definition: 'A box that pays you back, plus interest. Anything extra goes to your kids.', example: 'You put in $100,000, and get back $108,000. The shares made more than that, so your kids keep the rest.' },
+        { term: 'IDGT (Intentionally Defective Grantor Trust)', definition: 'A box for your kids, where you pay the taxes. So all of the money inside keeps growing.', example: 'The box owes $3,000 of tax. You pay it from your own pocket. That’s $3,000 more for your kids.' },
+        { term: 'FLP (Family Limited Partnership)', definition: 'A family company. You run it, and your kids own slices.', example: 'The family owns a farm. Each kid gets a slice, but Grandpa still decides what to plant.' },
+        { term: 'Dynasty Trust', definition: 'A box that can last for your kids, their kids, and even their kids.', example: 'Your great-grandkids could use it to pay for college.' }
       ],
       'Decision tree: choosing between GRAT, IDGT, FLP, and dynasty trust based on asset type, size, and transfer goals',
       undefined,
-      {
-          type: 'grid',
-          title: 'Wealth Transfer Toolkit',
-          items: [
-            { label: 'GRAT', value: 'Excess growth tax-free | Zeroed-out = $0 gift tax | Best for: appreciating assets', color: '#10B981' },
-            { label: 'IDGT', value: 'Grantor pays trust taxes | Growth above AFR = free | Best for: income-producing', color: '#B862ED' },
-            { label: 'FLP', value: '25-40% valuation discounts | Retain control as GP | Best for: real estate/business', color: '#F59E0B' },
-            { label: 'Dynasty Trust', value: 'Multi-generational tax-free | Avoids estate tax each gen | Best for: long-term legacy', color: '#EF4444' }
-          ],
-          footer: 'Best for: long-term legacy',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: 'Pick a Box', rows: [{ label: 'You own something that could shoot up', value: 'The box that pays you back', explain: 'Your kids only get the extra.' }, { label: 'You have a family farm', value: 'The family company', explain: 'They own it, and you still run it.' }, { label: 'You want it to last 100 years', value: 'The box for generations', explain: 'It has rules about who gets what, and when.' }], sentiment: 'positive' }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'The Walton family used "zeroed-out" GRATs to transfer $100B+ in wealth. How does a GRAT transfer wealth tax-free?',
-      ['The trust avoids all taxes entirely', 'The grantor receives annuity payments equal to the contributed amount plus the IRS hurdle rate, any growth above the hurdle rate passes to heirs gift-tax-free', 'GRATs are illegal tax evasion vehicles', 'The government subsidizes GRAT transfers'],
+      'You put shares in a box that pays you back. The shares drop. What do your kids get?',
+      ['They owe you money', 'Nothing, and you get your shares back', 'Half of what you put in', 'Everything that’s in the box'],
       1,
-      'Correct! A "zeroed-out" GRAT returns the full contribution plus the IRS Section 7520 hurdle rate to the grantor via annuity payments, making the taxable gift technically $0. But any appreciation ABOVE the hurdle rate (e.g., if assets grow 15% vs. a 5% hurdle) passes to beneficiaries completely free of gift and estate tax. It\'s a "heads I win, tails I break even" bet.',
-      'A GRAT transfers wealth by exploiting the spread between actual investment returns and the IRS hurdle rate (Section 7520 rate). The annuity payments "zero out" the taxable gift, while excess appreciation passes tax-free. If investments underperform the hurdle rate, nothing transfers, but there\'s no penalty. You simply try again with a new GRAT.'
+      'The box pays you first. There’s nothing extra, so there’s nothing for them. You’re out a lawyer’s bill.',
+      'The box pays you first. There’s nothing extra, so there’s nothing for them. You’re out a lawyer’s bill.'
     ),
 
     // Step 5, Interactive Graph
@@ -6111,19 +5809,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Advanced transfer strategies',
-      'Charitable Lead Trusts, Installment Sales & Generation-Skipping',
+      'Three More Tricks',
       [
-        'A charitable lead annuity trust reverses the GRAT: charity gets the annuity, heirs the rest above the 7520 rate. Or sell assets to a grantor trust for a note at the applicable federal rate, 4-5%, with no capital gains.',
-      'The generation-skipping transfer tax takes 40% on gifts that skip a generation, but $13.61M is exempt in 2024. Put that in a dynasty trust, one lasting many generations, growing 7%: $104M after 30 years, $789M after 60.'
+        'A CLAT (charitable lead annuity trust) pays a charity first. Your kids get what’s left. An installment sale to IDGT sells something to the box, for an IOU.',
+        'And the GST exemption is how much can skip down to your grandkids, tax-free.',
       ],
       [
-        { term: 'CLAT (Charitable Lead Annuity Trust)', definition: 'An irrevocable trust that pays annuities to a charity for a term, then distributes the remainder to non-charitable beneficiaries (heirs). Growth above the 7520 rate passes to heirs at reduced or zero gift tax.', example: 'A 20-year CLAT funded with $10M pays $700K/year to charity ($14M total). If assets grow at 8%, approximately $8M passes to heirs at the end, with a near-zero gift tax because the charitable payments "zeroed out" the gift value.' },
-        { term: 'Installment Sale to IDGT', definition: 'Selling appreciated assets to an Intentionally Defective Grantor Trust for a promissory note. Because it\'s a grantor trust, no capital gains are triggered on the sale. Growth above the note\'s interest rate (AFR) passes to heirs estate-tax-free.', example: 'You sell $5M in stock (basis $1M) to your IDGT at 4.5% AFR. No capital gains tax on the sale. If the stock grows 10%/year, the 5.5% annual excess ($275K/year) accumulates in the trust estate-tax-free.' },
-        { term: 'GST Exemption', definition: 'Each person has a $13.61M (2024) exemption from the Generation-Skipping Transfer tax. When allocated to a dynasty trust, it shields trust assets, and ALL future growth, from transfer taxes at every subsequent generation.', example: 'Allocate $13.61M GST exemption to a dynasty trust. At 7% growth over 60 years, the trust holds $789M, entirely GST-exempt. Without the exemption, each generational transfer would face a 40% tax.' }
+        { term: 'CLAT (Charitable Lead Annuity Trust)', definition: 'A box that pays a charity for years. Then your kids get what’s left.', example: 'It gives $5,000 a year to the animal shelter, for 10 years. After that, it’s your kids’.' },
+        { term: 'Installment Sale to IDGT', definition: 'You sell something to your kids’ box. It pays you back a little each year.', example: 'You sell it a $200,000 building. The rent pays you back. If the building goes up, that’s theirs.' },
+        { term: 'GST Exemption', definition: 'What you can pass to your grandkids before an extra tax starts. It’s about $15 million.', example: 'You leave $1 million to your granddaughter. It’s way under the limit, so there’s no extra tax.' }
       ],
       'Flowchart: decision path for selecting CLAT vs. GRAT vs. installment sale based on charitable intent, asset type, and transfer goals',
       undefined,
-      WM21_TEACH2
+      WM21_TEACH2,
+      { recap: 'These boxes don’t make money appear. They pass on the growth, so it doesn’t count as a gift.' }
     ),
 
     // Step 7, True/False
@@ -6143,10 +5842,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 9, Scenario
-    sc('A tech founder has $30M in company stock. They want to transfer as much as possible to their children with minimal gift/estate tax. Which strategy is most effective?',[
-      {label:'Create a series of 2-year rolling GRATs funded with company stock. The stock\'s expected 12-15% annual return far exceeds the 5% IRS hurdle rate, so 7-10% of the GRAT value transfers tax-free every 2 years. Simultaneously, contribute $10M in stock to an FLP (35% discount, valued at $6.5M for gift tax) and gift LP interests to a dynasty trust using GST exemption. Within 5-7 years, $20M+ transfers at near-zero gift tax.',outcome:'Optimal multi-vehicle strategy. Rolling GRATs capture excess returns above the hurdle rate tax-free. The FLP provides a 35% valuation discount, allowing $10M in stock to be transferred for only $6.5M in gift tax value. Placing LP interests in a dynasty trust means all future growth is estate-tax-free forever. Combined, this approach could transfer $20M+ to the next generation at near-zero cost.',correct:true},
-      {label:'Simply gift $13.61M using the lifetime exemption and pay estate tax on the rest at death',outcome:'This uses the exemption but wastes the opportunity to leverage it. The $16.39M above the exemption faces 40% tax ($6.56M). By contrast, GRATs, FLPs, and IDGTs can transfer the same $30M with $0-$2M in total transfer taxes, saving $4.5M+ compared to this simple approach.',correct:false},
-      {label:'Wait until death for a stepped-up basis and let heirs deal with estate tax',outcome:'The step-up in basis helps with income tax, but the 40% estate tax on $16.39M ($6.56M) is catastrophic. Moreover, Congress has discussed eliminating or limiting the step-up in basis. Active lifetime wealth transfer using GRATs and trusts preserves dramatically more wealth for heirs.',correct:false}
+    sc('You start a company. You think it’ll be huge in three years, and you want your kids to get some of that. What do you do now?',[
+      {label:'Put some shares in a box that pays you back',outcome:'Right. They’re worth very little today. The big growth goes to your kids.',correct:true},
+      {label:'Wait until it’s huge, and then give it to them',outcome:'Now it’s a giant gift. It uses up your limit, or it gets taxed.',correct:false},
+      {label:'Hand them the whole company',outcome:'You wouldn’t own any of it. And they’re in third grade.',correct:false}
     ]),
 
     // Step 10, Match Pairs
@@ -6159,19 +5858,19 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 11, Progressive Calc
-    pc('Calculate GRAT Wealth Transfer',[
-      {prompt:'You fund a 2-year GRAT with $10M. The IRS 7520 rate is 5%. Your annuity payments total $10M + 5% hurdle = $10.5M returned to you. If assets grow at 12%/year, the total after 2 years is approximately $10M x 1.12^2 =',options:['$12,544,000','$11,200,000','$10,500,000','$14,400,000'],correct:0},
-      {prompt:'The GRAT returns $10.5M to you as annuity (zeroed-out). The excess passes to heirs tax-free: $12,544,000 - $10,500,000 =',options:['$0','$1,044,000','$2,044,000','$3,000,000'],correct:2},
-      {prompt:'If you run 5 consecutive rolling 2-year GRATs (10 years total), each transferring ~$2M tax-free, the cumulative tax-free transfer is approximately:',options:['$2,000,000','$5,000,000','$10,000,000+','$500,000'],correct:2}
+    pc('Your Turn: What’s Left in the Box?',[
+      { prompt: 'You put in $100,000 of shares. They grow to $158,000. The box owes you $108,000. What’s left for your kids?', options: ['$58,000', '$50,000', '$108,000', '$8,000'], correct: 1, explanation: '$158,000 minus $108,000.' },
+      { prompt: 'Say a gift like that would’ve been taxed at 40%. How much tax did you skip?', options: ['$5,000', '$40,000', '$20,000', '$43,200'], correct: 2, explanation: '40% of $50,000 is $20,000.' },
+      { prompt: 'Next time, the shares only grow to $104,000. The box still owes you $108,000. What do your kids get?', options: ['$0', '$4,000', '$8,000', '$104,000'], correct: 0, explanation: 'It can’t even pay you all of it. You take it all back, and try again.' },
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order these wealth transfer vehicles from simplest to most complex in implementation:',[
-      'Annual gift tax exclusion ($18K/person/year), simplest, no legal structure needed',
-      'Lifetime gift tax exemption ($13.61M), simple, just file a gift tax return',
-      'GRAT, requires trust drafting, annuity calculations, and actuarial work',
-      'IDGT with installment sale, requires trust creation, promissory note, and AFR calculations',
-      'FLP + dynasty trust + rolling GRATs, most complex, requires partnership agreement, multiple trusts, and ongoing administration'
+    ds('Which one’s the easiest to do? Put that first.',[
+      'Hand your kid some birthday cash',
+      'Put $1,000 in their savings account',
+      'Write a will',
+      'Set up a box that pays you back',
+      'Build a box that lasts 100 years'
     ]),
 
     // Step 13, Slider Prediction
@@ -6190,15 +5889,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 15, Applied Question
-    q('A couple has a $40M estate. The lifetime gift/estate tax exemption is $13.61M per person ($27.22M combined). How should they structure their wealth transfer to minimize taxes?',
+    q('Your parents have $600,000. The government’s limit is about $15 million each. Should they get one of these boxes to save on tax?',
       [
-        'Use both exemptions ($27.22M) and pay 40% tax on the remaining $12.78M ($5.11M in tax)',
-        'Each spouse funds a series of rolling GRATs with $10M each ($20M total). With 12% returns vs. 5% hurdle, approximately $2.8M transfers tax-free every 2 years from each GRAT. Place $10M in an FLP (discounted to $6.5M) and gift LP interests to a dynasty trust using their exemptions. Place remaining $10M in a CLAT for charitable giving + future family transfer. Total projected tax: under $500K on $40M, saving $4.6M+ vs. the simple approach.',
-        'Give everything to charity',
-        'Put all $40M in a single GRAT'
+        'Yes, because everybody needs one',
+        'No, they’re nowhere near the limit',
+        'Yes, or they’ll lose 40% of it',
+        'No, because only charities can'
       ],
       1,
-      'The layered approach uses multiple vehicles: Rolling GRATs transfer excess appreciation tax-free (~$5.6M per 2-year cycle). The FLP\'s 35% discount means $10M transfers at $6.5M gift value, saving $1.4M in exemption. The dynasty trust shelters all future growth from estate tax indefinitely. The CLAT provides charitable deductions now while transferring remainder to heirs. Combined, this approach transfers $40M+ to heirs at under $500K in total transfer taxes, versus $5.11M using exemptions alone.'
+      'They don’t owe estate tax anyway. A simple will does a lot more for them.'
     ),
 
     // Step 16, Simulation Finale
@@ -6236,14 +5935,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Wealth Transfer Techniques', [
+    summaryCards('The Box That Pays You Back', [
       { takeaway: 'GRATs are the most powerful wealth transfer tool', detail: 'A zeroed-out GRAT transfers excess growth above the IRS 7520 hurdle rate at zero gift tax cost. If assets underperform, nothing transfers, no loss. The Waltons transferred $100B+ using this strategy.' },
       { takeaway: 'FLPs provide 25-40% valuation discounts', detail: 'Limited partner interests lack control and marketability, justifying IRS-accepted discounts. A $10M portfolio in an FLP can be valued at $6-7.5M for gift tax, effectively transferring $2.5-4M tax-free.' },
       { takeaway: 'Dynasty trusts avoid estate tax forever', detail: 'Assets in a dynasty trust pass from generation to generation without estate or GST tax at any transfer. A $13.61M trust at 7% growth becomes $789M after 60 years, all transfer-tax-free.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Wealth Transfer Techniques','Impact Investing & Values-Based Portfolios','Discover how to align your investments with your values, from ESG screening and thematic investing to impact measurement and community development, while still achieving competitive financial returns.',15)
+    whatsNext('The Box That Pays You Back','Impact Investing & Values-Based Portfolios','Discover how to align your investments with your values, from ESG screening and thematic investing to impact measurement and community development, while still achieving competitive financial returns.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -6268,29 +5967,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 22, IMPACT INVESTING & VALUES-BASED PORTFOLIOS
   // ═══════════════════════════════════════════════════════════════
-  L(22,'Impact Investing & Values-Based Portfolios',55,[
+  L(22,'The “Good” Car Company That Cheated',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Impact Investing & Values-Based Portfolios',
-      'The global impact investing market reached $1.164 trillion in 2022 (GIIN), growing 63% in just two years. BlackRock\'s ESG-integrated funds attracted $150 billion in net inflows in a single year. Yet a Stanford study found that 68% of investors believe sustainable investing requires sacrificing returns, a myth that decades of data have debunked.',
-      'By the end of this lesson, you\'ll understand how to align your portfolio with your values using ESG integration, thematic investing, and impact measurement, while maintaining or even enhancing financial returns.',
+      'The “Good” Car Company That Cheated',
+      'In September 2015, a big list ranked Volkswagen the most responsible car company. Eight days later, it admitted its cars cheated on pollution tests.',
+      'Learn how to invest in what you care about, and how to spot a fake.',
       'Growth chart showing impact investing market surge from $502B (2019) to $1.164T (2022)',
-      {
-          type: 'bars',
-          title: 'Impact Investing Market Growth',
-          items: [
-            { label: '2019', value: 43, displayValue: '$502B' },
-            { label: '2020', value: 60, displayValue: '$715B' },
-            { label: '2021', value: 80, displayValue: '$930B' },
-            { label: '2022', value: 100, displayValue: '$1.164T' }
-          ],
-          footer: 'Source: Global Impact Investing Network (GIIN)',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'Eight Days in September', nodes: [{ label: 'September 10', value: 'It’s number one on the list', sprite: 'trophy', explain: 'It was the top car company for being responsible.' }, { label: 'September 18', value: 'The truth comes out', sprite: 'magnifier', explain: 'Its cars could tell when they were being tested. Then they polluted less.' }, { label: 'October 6', value: 'It’s off the list', sprite: 'crack', explain: 'And its stock had crashed.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -6330,41 +6018,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'ESG integration',
-      'Environmental, Social & Governance Investing',
+      'Four Ways to Care',
       [
-        'ESG rates companies on environment, society and governance. A review of 2,200+ studies (Friede et al., 2015) found ESG linked to better financial results in 90% of cases. Approaches range from excluding industries to funding measurable impact.',
-      'MSCI ESG Leaders Index has matched or beaten MSCI World over 5, 10 and 15 years. The top ESG quarter of firms show 25% lower earnings swings, 20% lower cost of capital, 3x fewer bankruptcies (Bank of America, 2020).'
+        'ESG integration looks at how a company treats the planet, its people, and the rules. Negative screening just says no to things, like cigarettes.',
+        'Impact investing pays for something good, and checks if it worked. And greenwashing is when a company only looks good.',
       ],
       [
-        { term: 'ESG Integration', definition: 'Systematically incorporating Environmental, Social, and Governance data into financial analysis and investment decisions, not as a screen but as additional analytical factors alongside traditional metrics.', example: 'An analyst evaluating two oil companies finds Company A has $5B in potential carbon liabilities while Company B has invested $2B in transition energy. ESG integration adjusts the valuation model to reflect these material risks.' },
-        { term: 'Negative Screening', definition: 'Excluding specific industries, companies, or practices from a portfolio based on values. The oldest and simplest form of values-based investing.', example: 'A faith-based pension fund excludes tobacco, gambling, alcohol, and weapons manufacturers from its investment universe, reducing the investable universe by 5-8% but aligning with organizational values.' },
-        { term: 'Impact Investing', definition: 'Investments made with the intention to generate positive, measurable social and environmental impact alongside a financial return. Requires intentionality, measurement, and additionality.', example: 'A $50M investment in affordable housing development generates 6-8% annual returns while creating 500 affordable housing units in underserved communities. Returns are measured financially AND by housing units delivered.' },
-        { term: 'Greenwashing', definition: 'The practice of making misleading claims about the environmental or social benefits of a product, service, or investment. A major risk in ESG investing that requires due diligence.', example: 'A fund marketed as "sustainable" holds significant positions in oil companies, justifying it because the companies have "transition plans." Without rigorous standards, almost any portfolio can claim to be ESG-aligned.' }
+        { term: 'ESG Integration', definition: 'Checking how a company treats the planet, people, and rules before you buy.', example: 'Two factories make shoes. One keeps getting fined for dumping. You pick the other one.' },
+        { term: 'Negative Screening', definition: 'Leaving out companies you don’t want to own.', example: '“I don’t want to own any cigarette companies.” So your fund skips them.' },
+        { term: 'Impact Investing', definition: 'Paying for something good, and counting if it really helped.', example: 'You help pay for 100 wells. Next year, they show you that 94 still work.' },
+        { term: 'Greenwashing', definition: 'Pretending to be good for the planet, so people will buy.', example: 'The bottle has a big green leaf on it. It’s the same soap.' }
       ],
       'Pyramid of values-based investing approaches: from negative screening (base) to impact investing (top), with increasing intentionality and measurement',
       undefined,
-      {
-          type: 'grid',
-          title: 'Values-Based Investing Spectrum',
-          items: [
-            { label: 'Impact Investing', value: 'Highest social/environmental impact', color: '#10B981' },
-            { label: 'Thematic Investing', value: 'Clean energy, water, healthcare', color: '#10B981' },
-            { label: 'ESG Integration', value: 'Analyze all environmental, social, governance factors', color: '#B862ED' },
-            { label: 'Positive Screening', value: 'Overweight ESG leaders', color: '#F59E0B' },
-            { label: 'Negative Screening', value: 'Exclude bad actors (tobacco, weapons)', color: '#94A3B8' }
-          ],
-          footer: 'Impact increases from screening to direct investment',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: 'Real, or Just Green Paint?', rows: [{ label: '“We love the planet!”', value: 'That’s just an ad', explain: 'Anybody can say that.' }, { label: '“We cut our pollution 30%.”', value: 'That’s a number', explain: 'Now you can check it.' }, { label: '“Somebody else checked it.”', value: 'That’s proof', explain: 'This is what you want.' }], sentiment: 'positive' }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A meta-analysis of 2,200+ academic studies found what relationship between ESG performance and financial performance?',
-      ['Negative, ESG always hurts returns', '90% of studies found a positive or neutral correlation between ESG and financial performance', 'No relationship exists', 'ESG helps returns only in developing markets'],
+      'A fund’s called “Green Future.” What should you do first?',
+      ['Buy it, because of the name', 'Look at what it owns', 'Ask if it comes in blue', 'Skip it, because they’re all fake'],
       1,
-      'Correct! The Friede et al. (2015) meta-analysis is the definitive study, reviewing 2,200+ individual studies. 90% found a positive or neutral relationship between ESG and financial performance. The "performance penalty" myth is not supported by the overwhelming weight of academic evidence.',
-      'The Friede et al. meta-analysis, the largest ever conducted on this topic, found that 90% of 2,200+ studies showed ESG factors had a positive or neutral relationship with corporate financial performance. The remaining 10% with negative findings were concentrated in specific sectors and time periods. The weight of evidence clearly supports ESG integration as additive, not costly.'
+      'The name’s just a name. The list of companies tells you the truth.',
+      'The name’s just a name. The list of companies tells you the truth.'
     ),
 
     // Step 5, Interactive Graph
@@ -6399,19 +6075,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Building your values portfolio',
-      'Thematic Investing, Impact Measurement & Avoiding Greenwashing',
+      'Check the Label',
       [
-        'Thematic funds back solutions to one problem, like clean energy, a $500B+ market. The Clean Energy ETF (ICLN) returned 140% from 2020-2021. Real impact needs measurement: the Impact Management Project (IMP) framework, and IRIS+ metrics from the GIIN.',
-      'Greenwashing means claiming green credentials you lack. The SEC fined BNY Mellon $1.5M in 2022; DWS, owned by Deutsche Bank, faced investigation. Check holdings and outside verification: GRESB for property, B Corp for companies.'
+        'Thematic investing picks one idea, like clean water. Iris+ metrics are a list of ways to count what got better.',
+        'Community development financial institutions (CDFIs) lend to people that big banks turn down. You can even open a savings account at some.',
       ],
       [
-        { term: 'Thematic Investing', definition: 'Investing in companies providing solutions to specific global challenges, clean energy, water scarcity, healthcare access, etc. More concentrated than broad ESG, targeting structural megatrends.', example: 'A clean energy thematic portfolio holds solar manufacturers, wind turbine companies, battery makers, and grid infrastructure firms. As the $150T energy transition unfolds over decades, these companies capture secular growth.' },
-        { term: 'IRIS+ Metrics', definition: 'The GIIN\'s standardized system for measuring, managing, and optimizing impact. Provides consistent, comparable metrics across impact investments, the "GAAP of impact measurement."', example: 'An affordable housing fund reports IRIS+ metrics: 2,500 housing units built, 8,000 people housed, average rent 30% below market, 95% occupancy rate, alongside 7.2% annual financial return.' },
-        { term: 'Community Development Financial Institutions (CDFIs)', definition: 'Private financial institutions dedicated to delivering responsible, affordable lending to underserved communities. CDFIs provide loans for affordable housing, small businesses, and community facilities in low-income areas.', example: 'Investing $100K in a CDFI note at 2-3% return funds affordable housing loans in underserved neighborhoods. The below-market return is offset by measurable community impact and low default rates (CDFIs average 1-2% default).' }
+        { term: 'Thematic Investing', definition: 'Buying companies that all work on one idea.', example: 'A fund that only buys solar and wind companies. If that idea has a bad year, so do you.' },
+        { term: 'IRIS+ Metrics', definition: 'A shared list of things to count, so nobody can make up their own score.', example: '“How many people got clean water?” Everybody counts it the same way.' },
+        { term: 'Community Development Financial Institutions (CDFIs)', definition: 'Lenders that help neighborhoods where it’s hard to get a loan.', example: 'A baker can’t get a loan at the big bank. This one says yes, and now there’s a bakery.' }
       ],
       'Comparison matrix: ESG approach vs. expected return, impact measurement rigor, and greenwashing risk',
       undefined,
-      WM22_TEACH2
+      WM22_TEACH2,
+      { recap: 'You can invest in what you care about. Just don’t trust the label. Open it up, and look.' }
     ),
 
     // Step 7, True/False
@@ -6431,10 +6108,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 9, Scenario
-    sc('An investor with $2M wants to align their portfolio with environmental values while maintaining competitive returns. What approach do you recommend?',[
-      {label:'A three-layer values-aligned strategy: (1) Core (60%): ESG-integrated index funds (MSCI ESG Leaders or equivalent), broad diversification with ESG overlay, matching market returns with lower volatility. (2) Thematic (25%): Clean energy, water, and sustainable agriculture ETFs, capturing energy transition megatrend. (3) Impact (15%): Direct impact investments, green bonds, CDFI notes, and community solar projects with measurable environmental outcomes. Total portfolio maintains diversification while achieving strong values alignment.',outcome:'Excellent tiered approach. The core ESG-integrated allocation provides market returns with ESG risk reduction. The thematic layer captures high-growth sustainability trends. The impact layer generates measurable environmental outcomes. This structure allows the investor to be aggressive on values without concentrating in a single theme.',correct:true},
-      {label:'Put everything in a clean energy ETF, it returned 140% in 2020-2021',outcome:'Clean energy had exceptional returns in 2020-2021 but fell 30%+ in 2022. Concentrating $2M in a single thematic ETF creates sector concentration risk. A diversified values-aligned portfolio achieves environmental alignment without betting everything on one theme.',correct:false},
-      {label:'Ignore ESG, it\'s just marketing and always hurts returns',outcome:'This contradicts 2,200+ academic studies showing positive or neutral ESG-financial performance correlation. Ignoring ESG means missing material risk signals, governance failures, environmental liabilities, and social controversies that destroy shareholder value.',correct:false}
+    sc('You care about clean air. You’ve got $1,000 to invest, and you won’t need it for 20 years. What do you do?',[
+      {label:'Pick a big, low-cost fund that skips polluters',outcome:'Right. You own hundreds of companies, and none of the ones you can’t stand.',correct:true},
+      {label:'Put it all in one solar company',outcome:'You could be right about solar, and still pick the one that fails.',correct:false},
+      {label:'Don’t invest, because companies are bad',outcome:'Then your $1,000 doesn’t grow, and nothing changes.',correct:false}
     ]),
 
     // Step 10, Match Pairs
@@ -6447,19 +6124,19 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 11, Progressive Calc
-    pc('Calculate Values-Aligned Portfolio Growth',[
-      {prompt:'You invest $500K in an ESG-integrated index fund earning 9% annually (vs. 8.5% for the conventional index, the 0.5% ESG alpha). After 15 years, the ESG portfolio grows to $500K x 1.09^15 =',options:['$1,822,000','$1,715,000','$1,500,000','$2,000,000'],correct:0},
-      {prompt:'The conventional portfolio at 8.5%: $500K x 1.085^15 = $1,715,000. The ESG alpha advantage over 15 years is:',options:['$0, returns are identical','$107,000 (ESG outperforms by $107K)','$500,000','$50,000'],correct:1},
-      {prompt:'If the ESG portfolio also avoided a governance-related -30% event that hit a conventional holding (5% of portfolio), the avoided loss equals:',options:['$0','$27,360 (5% of $1,822K x 30%)','$500,000','$100,000'],correct:1}
+    pc('Your Turn: What Does “Green” Cost?',[
+      { prompt: 'A plain fund costs $1 a year for every $1,000. A green one costs $6. You have $10,000. What does the green one cost a year?', options: ['$60', '$6', '$10', '$600'], correct: 0, explanation: '10 times $6 is $60.' },
+      { prompt: 'How much more is that than the plain one?', options: ['$60', '$50', '$10', '$5'], correct: 1, explanation: '$60 minus $10 is $50 a year.' },
+      { prompt: 'You find another green fund that costs $2 for every $1,000. What does that cost you a year?', options: ['$2', '$200', '$20', '$12'], correct: 2, explanation: '10 times $2 is $20. Same idea, and a much better price.' },
     ]),
 
     // Step 12, Drag and Sort
-    ds('Rank these ESG approaches from least active to most active investor engagement:',[
-      'Negative screening, simply exclude certain industries or companies',
-      'Positive screening, overweight top ESG-rated companies within each sector',
-      'ESG integration, use ESG data in every investment analysis and decision',
-      'Thematic investing, build concentrated positions in sustainability themes',
-      'Impact investing, invest specifically to generate measurable social/environmental outcomes alongside returns'
+    ds('You want to check a green fund. What’s first?',[
+      'Hear about it from an ad',
+      'Look up what it owns',
+      'Compare its fee with others',
+      'Decide if it’s worth it',
+      'Buy it, and check again next year'
     ]),
 
     // Step 13, Slider Prediction
@@ -6478,15 +6155,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 15, Applied Question
-    q('A foundation with $50M in assets wants to align 100% of its portfolio with its environmental mission. How should it structure the portfolio?',
+    q('Which one sounds the most like greenwashing?',
       [
-        'Keep the endowment in conventional investments and use only the 5% annual distribution for mission',
-        'A total portfolio activation strategy: (1) 50% in ESG-integrated public equities (market-rate returns, ESG risk reduction). (2) 20% in green bonds and climate-themed fixed income (4-6% returns, direct climate impact). (3) 15% in clean energy and climate tech private equity (12-15% target returns, high impact). (4) 10% in CDFIs and community development loans (2-4% returns, direct community impact). (5) 5% in catalytic/concessionary capital for early-stage climate solutions (0-3% returns, highest additionality). This aligns 100% of assets with mission, not just the 5% annual distribution.',
-        'Put everything in clean energy stocks',
-        'Only invest in treasuries, environmental investing is too risky'
+        '“We cut trash by 20%. Here’s the report.”',
+        '“Our planet-friendly promise!” and no numbers',
+        '“We don’t own any cigarette companies.”',
+        '“An outside team counted the trees we planted.”'
       ],
       1,
-      'Total portfolio activation means every dollar works toward the mission. The tiered structure balances return expectations across the risk spectrum: ESG equities provide market-rate returns with ESG benefits, green bonds and climate PE provide above-average returns in mission-aligned sectors, CDFIs provide community impact at modest returns, and concessionary capital funds breakthrough solutions. This approach generates 6-8% blended returns while achieving 100% mission alignment, versus only 5% alignment when the endowment ignores values.'
+      'It feels nice, but there’s nothing to check. That’s the trick.'
     ),
 
     // Step 16, Simulation Finale
@@ -6524,14 +6201,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Impact Investing & Values-Based Portfolios', [
+    summaryCards('The “Good” Car Company That Cheated', [
       { takeaway: 'ESG investing is risk management, not charity', detail: '90% of 2,200+ studies found positive or neutral ESG-financial performance correlation. Companies with strong ESG have 25% lower earnings volatility, 20% lower cost of capital, and 3x lower bankruptcy risk.' },
       { takeaway: 'Layer your approach: core ESG + thematic + impact', detail: 'ESG-integrated index funds form the core (market returns + ESG benefits). Thematic ETFs capture sustainability megatrends. Direct impact investments (green bonds, CDFIs) generate measurable outcomes. Diversify across all three layers.' },
       { takeaway: 'Demand measurement and watch for greenwashing', detail: 'Use IRIS+ metrics for impact reporting. Verify fund holdings match ESG claims. Look for third-party verification. The SEC is cracking down on greenwashing, be as rigorous about ESG claims as you are about financial claims.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Impact Investing & Values-Based Portfolios','Retirement Income Strategies','Master the art of converting your accumulated wealth into sustainable retirement income, from the 4% rule and bucket strategies to annuity ladders and dynamic withdrawal methods.',15)
+    whatsNext('The “Good” Car Company That Cheated','Retirement Income Strategies','Master the art of converting your accumulated wealth into sustainable retirement income, from the 4% rule and bucket strategies to annuity ladders and dynamic withdrawal methods.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -6556,30 +6233,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 23, RETIREMENT INCOME STRATEGIES
   // ═══════════════════════════════════════════════════════════════
-  L(23,'Retirement Income Strategies',55,[
+  L(23,'Same Savings, Different Luck',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Retirement Income Strategies',
-      'The average American couple retiring at 65 will need $315,000 just for healthcare in retirement (Fidelity, 2023). Yet 56% of Americans have no idea how much they need for retirement, and 40% of retirees say their biggest fear is running out of money before running out of life. The shift from accumulation to decumulation is the most critical, and least understood, financial transition.',
-      'By the end of this lesson, you\'ll master the strategies for converting your accumulated wealth into sustainable retirement income, from the 4% rule and bucket strategies to annuity ladders, dynamic withdrawal methods, and Social Security optimization.',
+      'Same Savings, Different Luck',
+      'Two sisters each retire with $500,000. They spend the same, and get the same good and bad years. One runs out. One still has $500,000.',
+      'Learn why the first few years matter the most, and how to protect them.',
       'Chart showing the "retirement income gap": projected expenses vs. guaranteed income sources over a 30-year retirement',
-      {
-          type: 'comparison',
-          title: 'The Retirement Income Gap',
-          rows: [
-            { label: 'Total Annual Expenses', value: '~$100K' },
-            { label: 'Social Security', value: '~$40K' },
-            { label: 'Income gap', value: '~$60K/year' },
-            { label: 'Gap filled by', value: 'Portfolio withdrawals, pensions, annuities' },
-            { label: 'Over 30 years', value: '$1.8M+ needed (with inflation)' }
-          ],
-          footer: 'Source: Fidelity Retirement Analysis, 2023',
-          sentiment: 'positive'
-        }
+      { type: 'bars', title: 'After 25 Years (Example)', items: [{ label: 'Ana’s bad years came first', value: 0, displayValue: '$0', sprite: 'chart-down', explain: 'She ran out in year 15.' }, { label: 'Bea’s bad years came last', value: 500000, displayValue: '$500,000', sprite: 'chart-up', explain: 'Same bad years, just in a different order.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -6619,38 +6284,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'THE 4% RULE & BEYOND',
-      'Withdrawal Strategies for Sustainable Retirement Income',
+      'Bad Luck Hurts Most at the Start',
       [
-        'The 4% rule (William Bengen, 1994): withdraw 4% year one, then adjust for inflation. Data from 1926-1992 gave a 95% success rate over 30 years with a 50/50 stock and bond mix. On $1M, that\'s $40,000.',
-      'Buckets by time: 1-2 years cash, 3-7 years bonds, 8+ years stocks, so a slump never forces a sale. Guyton-Klinger guardrails: start at 5%, cut spending 10% above 6%, raise it 10% below 4%, reaching 5.2%+.'
+        'The 4% rule says to spend 4% of your savings the first year. But bad years right at the start can still wreck it. That’s sequence of returns risk.',
+        'So keep a few years of cash. That’s the bucket strategy. Or spend less after a bad year. That’s the guardrails method.',
       ],
       [
-        { term: '4% Rule', definition: 'Withdraw 4% of portfolio in year 1 of retirement, then adjust for inflation annually. Historically provided a 95% success rate over 30 years. Based on Bengen\'s 1994 research using 1926-1992 data.', example: '$1M portfolio: Year 1 withdrawal = $40,000. Year 2 (3% inflation): $41,200. Year 3: $42,436. The portfolio must grow enough to sustain these increasing withdrawals for 30 years.' },
-        { term: 'Sequence of Returns Risk', definition: 'The danger that poor investment returns early in retirement, when withdrawals begin, permanently deplete the portfolio, even if average returns over the full period would have been adequate.', example: 'Two 30-year periods both averaged 8% returns. But Period A had -20% in year 1 (with withdrawals), ending with $200K. Period B had -20% in year 28 (withdrawals already taken), ending with $1.8M. Same average returns, dramatically different outcomes.' },
-        { term: 'Bucket Strategy', definition: 'Dividing a retirement portfolio into 3 time-based segments: cash (1-2 years), bonds (3-7 years), and growth (8+ years). Prevents forced selling of growth assets during downturns.', example: '$1.5M portfolio: Bucket 1 = $120K cash (2 years of $60K expenses). Bucket 2 = $360K bonds (6 years). Bucket 3 = $1.02M stocks (8+ years of growth). During a 2-year bear market, you spend from Bucket 1 while stocks recover.' },
-        { term: 'Guardrails Method', definition: 'A dynamic withdrawal strategy that adjusts spending based on portfolio performance. Cut 10% if withdrawal rate exceeds upper guardrail; increase 10% if below lower guardrail. Allows higher initial withdrawal rate (~5.2%) than the static 4% rule.', example: 'Start withdrawing 5% ($50K from $1M). If portfolio drops to $769K, your withdrawal rate hits 6.5% (above 6% guardrail), cut to $45K. If portfolio rises to $1.25M, your rate drops to 4% (at lower guardrail), increase to $55K.' }
+        { term: '4% Rule', definition: 'Spend 4% of your savings the first year. After that, go up with prices.', example: 'You have $500,000, so you spend $20,000 the first year.' },
+        { term: 'Sequence of Returns Risk', definition: 'The danger of getting your bad years first, while you’re taking money out.', example: 'Stocks crash the year you retire. You have to sell cheap, just to buy groceries.' },
+        { term: 'Bucket Strategy', definition: 'Cash for now, bonds for soon, and stocks for later.', example: 'Stocks crash. You live on the cash, and wait for them to come back.' },
+        { term: 'Guardrails Method', definition: 'Spend a little less after bad years, and a little more after good ones.', example: 'It’s been a bad year, so you skip the big trip. Next year’s better, so you go.' }
       ],
       'Three-bucket diagram showing cash, bonds, and growth allocations with flow arrows showing how money moves between buckets over time',
       undefined,
-      {
-          type: 'flow',
-          title: 'The Bucket Strategy',
-          nodes: [
-            { label: 'BUCKET 1 | Cash: 1-2 Years | $120K | Immediate income | No market risk', color: '#10B981' },
-            { label: 'BUCKET 2 | Bonds: 3-7 Years | $360K | Stable income | Refills Bucket 1', color: '#F59E0B' },
-            { label: 'BUCKET 3 | Stocks: 8+ Years | $1.02M | Growth engine | Long-term power', color: '#B862ED' }
-          ],
-          footer: 'Total: $1.5M portfolio supporting $60K/year for 30+ years'
-        }
+      { type: 'flow', title: 'Three Buckets', nodes: [{ label: 'Now', value: '2 years of cash', sprite: 'wallet', explain: 'You live on this one.' }, { label: 'Soon', value: '5 years of bonds', sprite: 'shield', explain: 'It fills up the first bucket.' }, { label: 'Later', value: 'The rest in stocks', sprite: 'chart-up', explain: 'If they crash, you’ve got about 7 years to wait.' }] }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'The biggest risk to a retirement portfolio isn\'t poor average returns, it\'s poor returns in the early years of retirement. What is this risk called?',
-      ['Inflation risk', 'Longevity risk', 'Sequence of returns risk, poor returns early in retirement permanently deplete the portfolio because withdrawals lock in losses, even if later returns are strong', 'Market risk'],
+      'Two people have the same savings, and the same good and bad years. Why could one of them run out?',
+      ['One of them can’t count', 'One had a nicer house', 'One got the bad years first', 'It’s not possible'],
       2,
-      'Correct! Sequence of returns risk is the #1 killer of retirement portfolios. Two retirees with identical average returns can have dramatically different outcomes depending on WHEN the bad years occur. Bad returns + withdrawals in early years = permanent portfolio damage. The bucket strategy specifically addresses this by ensuring you never sell growth assets during downturns.',
-      'Sequence of returns risk matters because withdrawals interact with returns asymmetrically. A 30% drop in year 1 with $50K withdrawal: portfolio goes from $1M to $650K. Even with 15% recovery in year 2, you\'re at $697.5K. Without withdrawals, you\'d be at $805K. The withdrawal locked in a $107.5K permanent loss. This is why the bucket strategy keeps 1-2 years in cash, you spend from cash during downturns, letting growth assets recover without forced selling.'
+      'If you sell stocks while they’re down, they’re not there to come back with everybody else.',
+      'If you sell stocks while they’re down, they’re not there to come back with everybody else.'
     ),
 
     // Step 5, Interactive Graph
@@ -6685,19 +6341,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Advanced income strategies',
-      'Annuities, Social Security Optimization & Tax-Efficient Withdrawal Sequencing',
+      'Make a Paycheck That Never Stops',
       [
-        'A SPIA, or single premium immediate annuity, turns a lump sum into guaranteed lifetime income. Use 25-30% of your portfolio for essentials. Withdrawing from taxable accounts first, traditional IRA or 401k next, Roth last adds 2-5 years.',
-      'Required minimum distributions, forced withdrawals from tax-deferred accounts, start at 73 under the SECURE 2.0 Act. Converting $50K-$100K yearly to Roth before then fills the 22-24% brackets and can save $100K-$300K in lifetime taxes.'
+        'A SPIA (single premium immediate annuity) turns a pile of cash into a check for life. A Roth conversion ladder moves IRA money into a Roth, a bit each year.',
+        'Required minimum distributions (RMDs) make you empty your IRA in your 70s.',
       ],
       [
-        { term: 'SPIA (Single Premium Immediate Annuity)', definition: 'An insurance contract where you pay a lump sum and receive guaranteed monthly income for life. Creates a "personal pension." Cannot be outlived but principal is irrecoverable.', example: 'A 65-year-old man pays $300K for a SPIA and receives $1,750/month ($21,000/year) for life, a 7% payout rate. If he lives to 90, he receives $525K total on a $300K investment.' },
-        { term: 'Roth Conversion Ladder', definition: 'Systematically converting traditional IRA/401(k) funds to Roth accounts during low-income years (typically early retirement before RMDs). Pays taxes now at lower rates to create tax-free income later.', example: 'Convert $80K/year from traditional IRA to Roth for 8 years (age 65-73). Pay 22% tax ($17,600/year). This converts $640K to Roth, reducing future RMDs by $640K and creating $640K in tax-free income, saving $100K+ in lifetime taxes.' },
-        { term: 'Required Minimum Distributions (RMDs)', definition: 'Mandatory annual withdrawals from tax-deferred retirement accounts starting at age 73. Calculated based on account balance divided by IRS life expectancy factor. Failure to take RMDs results in a 25% penalty.', example: 'At age 73 with $1M in a traditional IRA, RMD = $1M / 26.5 (IRS factor) = $37,736. This amount must be withdrawn and taxed as ordinary income whether you need it or not.' }
+        { term: 'SPIA (Single Premium Immediate Annuity)', definition: 'You pay an insurance company once. It pays you every month, until you die.', example: 'You pay $100,000 at 65, and get about $600 a month. If you live to 100, they still pay.' },
+        { term: 'Roth Conversion Ladder', definition: 'Moving IRA money to a Roth in years when your tax is low.', example: 'You retire at 62, with no paycheck. You move $20,000 a year, and pay a small tax.' },
+        { term: 'Required Minimum Distributions (RMDs)', definition: 'Money you have to take out of your IRA every year, once you’re old enough.', example: 'You’re 75, with $250,000 in your IRA. This year, you have to take out about $10,000.' }
       ],
       'Retirement income pyramid: Social Security (base, guaranteed), annuities (middle, guaranteed), portfolio withdrawals (top, variable), building a layered income floor',
       undefined,
-      WM23_TEACH2
+      WM23_TEACH2,
+      { recap: 'You can’t pick when the bad years come. But if you’ve got a few years of cash, you won’t have to sell when it hurts.' }
     ),
 
     // Step 7, True/False
@@ -6717,10 +6374,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 9, Scenario
-    sc('A couple, both 62, has $1.5M in retirement savings (60% traditional IRA, 25% Roth, 15% taxable). Social Security benefits: $2,500/month (husband) and $1,800/month (wife) at age 62. Annual expenses: $80,000. What is the optimal retirement income strategy?',[
-      {label:'Delay both Social Security benefits to 70: husband gets $4,425/month ($53,100/year), wife gets $3,186/month ($38,232/year) = $91,332/year guaranteed income (exceeds $80K expenses). Bridge the 8-year gap (age 62-70) by: Years 1-3: spend from taxable account ($225K). Years 4-8: spend from traditional IRA ($250K) while doing $80K/year Roth conversions in the 22% bracket. Set up bucket strategy: Bucket 1 (cash $120K), Bucket 2 (bonds $300K), Bucket 3 (stocks $500K+).',outcome:'Optimal strategy. Delaying Social Security creates $91K/year in guaranteed, inflation-adjusted income, covering 100% of expenses. The 8-year bridge period is funded by taxable accounts (favorable capital gains rates) and traditional IRA withdrawals. Roth conversions during these low-income years ($80K/year for 5 years = $400K converted) reduce future RMDs and create tax-free income. By 70, guaranteed income exceeds expenses and the remaining $700K+ portfolio is icing on the cake.',correct:true},
-      {label:'Claim Social Security immediately at 62 and invest the savings',outcome:'Claiming at 62 gives $4,300/month ($51,600/year) combined, $28,400/year short of $80K expenses. You must withdraw $28,400/year from the portfolio permanently. The 77% benefit increase from delaying to 70 means giving up $39,732/year in guaranteed income for life. No investment strategy can reliably replicate a 77% guaranteed, inflation-adjusted increase.',correct:false},
-      {label:'Withdraw 6% ($90K/year) from the portfolio and ignore Social Security timing',outcome:'6% withdrawal rate has only a 60-70% success rate over 30 years. With a life expectancy of 85-90+, this creates a significant risk of running out of money. Social Security optimization (delay to 70) provides $39,732/year more in guaranteed income, dramatically reducing portfolio strain.',correct:false}
+    sc('You just retired with $500,000. Then stocks drop 30%. You need $20,000 to live on this year. Where do you get it?',[
+      {label:'Your cash bucket',outcome:'Right. That’s what it’s for. Your stocks get time to come back.',correct:true},
+      {label:'Sell stocks, like you do every year',outcome:'You’d be selling at the worst price, and those shares never come back.',correct:false},
+      {label:'Sell all of your stocks, to be safe',outcome:'Now you’ve locked in the drop. And you’ve got 30 years to pay for.',correct:false}
     ]),
 
     // Step 10, Match Pairs
@@ -6733,19 +6390,19 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 11, Progressive Calc
-    pc('Calculate Retirement Income Optimization',[
-      {prompt:'Social Security at 62: $2,500/month. At 70: $4,425/month (77% increase). Monthly difference = $1,925. Annual difference:',options:['$12,000','$23,100','$15,000','$30,000'],correct:1},
-      {prompt:'If a couple delays both benefits to 70, combined annual increase is $23,100 + $16,632 = $39,732. Over 20 years (age 70-90), the additional guaranteed income is:',options:['$200,000','$500,000','$794,640','$1,000,000'],correct:2},
-      {prompt:'During the 8-year delay (age 62-70), the couple needs $80K/year from savings = $640K total. Cost of delay: $640K. Benefit of delay: $794,640+ in additional guaranteed income. Net benefit:',options:['Net loss of $200,000','Net benefit of $154,640+ in additional guaranteed, inflation-adjusted income, plus it continues for every year past 90','Break even','Impossible to calculate'],correct:1}
+    pc('Your Turn: Fill the Buckets',[
+      { prompt: 'You have $500,000. You spend 4% of it the first year. How much is that?', options: ['$2,000', '$20,000', '$40,000', '$50,000'], correct: 1, explanation: '4% of $500,000 is $20,000.' },
+      { prompt: 'You want 2 years of that in cash. How much goes in the first bucket?', options: ['$20,000', '$22,000', '$40,000', '$10,000'], correct: 2, explanation: '2 times $20,000.' },
+      { prompt: 'Stocks crash. You skip a trip, and spend 10% less. What do you spend this year?', options: ['$18,000', '$19,900', '$10,000', '$2,000'], correct: 0, explanation: '10% of $20,000 is $2,000. One smaller year can make your savings last a lot longer.' },
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order the optimal tax-efficient withdrawal sequence for retirement accounts:',[
-      'Taxable brokerage accounts first, capital gains rates are lower than income tax rates',
-      'Roth conversions during low-income years, fill lower brackets to reduce future RMDs',
-      'Traditional IRA/401(k) withdrawals, pay ordinary income tax as needed',
-      'Roth IRA withdrawals last, tax-free growth continues as long as possible',
-      'Required Minimum Distributions at 73, mandatory, taxed as ordinary income'
+    ds('You’re retired. Which money do you spend first?',[
+      'The cash in your first bucket',
+      'Bonds in your second bucket',
+      'Stocks in your regular account',
+      'Stocks in your IRA',
+      'Stocks in your Roth'
     ]),
 
     // Step 13, Slider Prediction
@@ -6764,15 +6421,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 15, Applied Question
-    q('A 65-year-old retiree has $2M: $1.2M traditional IRA, $500K Roth IRA, $300K taxable. Social Security (at 70) will be $3,500/month. Annual expenses: $90,000. Design the optimal income plan.',
+    q('You’re 70, and scared of running out of money. What gives you a check for as long as you live?',
       [
-        'Withdraw 4.5% ($90K) from the traditional IRA each year',
-        'Years 65-70: Spend $90K from taxable account ($300K covers 3.3 years) then traditional IRA. Simultaneously convert $80K/year from traditional IRA to Roth (5 years = $400K converted at 22% bracket). At 70: Social Security provides $42,000/year. Remaining $48,000 needed from portfolio. Buy a $200K SPIA at 70 for $14,000/year guaranteed income. Withdraw remaining $34,000 from traditional IRA (now reduced to ~$600K after conversions and spending). Roth ($900K after conversions + growth) remains untouched until later years for tax-free income and legacy.',
-        'Put everything in an annuity',
-        'Withdraw 6% and hope for the best'
+        'A bigger savings account',
+        'An annuity',
+        'A hot stock',
+        'A credit card'
       ],
       1,
-      'This layered approach optimizes every dimension: taxable account first (lower tax rates on capital gains), Roth conversions during the low-income bridge period ($400K converted at 22% instead of future RMD rates of 24-32%), Social Security delayed to maximize guaranteed income ($42K/year), SPIA to create an income floor ($14K/year guaranteed for life), and Roth preserved for tax-free income in later years. Total guaranteed income at 70: $42K (SS) + $14K (SPIA) = $56K/year. Portfolio only needs to provide $34K/year, a 3.4% withdrawal rate on $1M+ remaining. Success rate: 99%+.'
+      'You give up a pile of cash, and you can’t outlive the checks. Lots of people only do this with part of it.'
     ),
 
     // Step 16, Simulation Finale
@@ -6810,14 +6467,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Retirement Income Strategies', [
+    summaryCards('Same Savings, Different Luck', [
       { takeaway: 'The 4% rule is a starting point, not the final answer', detail: 'Bengen\'s 4% rule provides a 95% success rate over 30 years, but dynamic strategies like the guardrails method allow 5.2%+ initial withdrawal rates. Flexibility in spending dramatically improves outcomes.' },
       { takeaway: 'Delay Social Security to maximize guaranteed income', detail: 'Delaying from 62 to 70 increases benefits by 77%. For a couple, this can mean $30K-$40K more per year in guaranteed, inflation-adjusted income for life, the single most impactful retirement decision.' },
       { takeaway: 'Build an income floor, not just a portfolio', detail: 'Layer guaranteed income (Social Security + SPIA) to cover essential expenses. Use the bucket strategy for the remaining portfolio. When guaranteed income exceeds essentials, the portfolio becomes discretionary, eliminating the fear of running out of money.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Retirement Income Strategies','Technology & Robo-Advisors in Wealth Management','Explore how technology is democratizing wealth management, from robo-advisors and algorithmic trading to AI-powered financial planning and blockchain-based asset management.',15)
+    whatsNext('Same Savings, Different Luck','Technology & Robo-Advisors in Wealth Management','Explore how technology is democratizing wealth management, from robo-advisors and algorithmic trading to AI-powered financial planning and blockchain-based asset management.',15)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -6842,30 +6499,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 24, TECHNOLOGY & ROBO-ADVISORS IN WEALTH MANAGEMENT
   // ═══════════════════════════════════════════════════════════════
-  L(24,'Technology & Robo-Advisors in Wealth Management',55,[
+  L(24,'The Free Robot That Wasn’t Free',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Technology & Robo-Advisors in Wealth Management',
-      'Robo-advisors now manage over $2.5 trillion globally, up from nearly zero in 2010. Betterment and Wealthfront launched with a radical promise: professional-grade portfolio management at 0.25% annual fees, compared to the traditional 1% financial advisor fee. That 0.75% annual savings compounds to $340,000+ over 30 years on a $500K portfolio. Yet 60% of robo-advisor users supplement with human advice, revealing that technology is a tool, not a replacement.',
-      'By the end of this lesson, you\'ll understand how technology is reshaping wealth management, from robo-advisors and tax-loss harvesting algorithms to AI-powered financial planning and blockchain-based assets, and how to use these tools to optimize your financial life.',
+      'The Free Robot That Wasn’t Free',
+      'A big company offered a robot to run your money, with no fee. But there was a catch. In 2022, it paid $187 million to settle.',
+      'Learn what money robots are good at, what they can’t do, and how they get paid.',
       'Growth chart of robo-advisor assets: from $0 (2010) to $2.5T+ (2024)',
-      {
-          type: 'line',
-          title: 'Robo-Advisor Assets Under Management',
-          points: [
-            { label: '2014', value: '5' },
-            { label: '2017', value: '20' },
-            { label: '2020', value: '50' },
-            { label: '2024', value: '100' }
-          ],
-          trend: 'up',
-          footer: 'Exponential growth from $0 to $2.5T+ in 14 years',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'So How Did It Make Money?', nodes: [{ label: '“No fee!”', value: 'It sounded great', sprite: 'gift', explain: 'It was Charles Schwab, one of the biggest.' }, { label: 'It kept some of your money in cash', value: 'Sometimes over a quarter of it', sprite: 'wallet', explain: 'Cash hardly grows.' }, { label: 'The company’s bank lent it out', value: 'And kept most of the interest', sprite: 'bank', explain: 'That’s how they got paid.' }, { label: 'They didn’t make that clear', value: 'So the government stepped in', sprite: 'scales', explain: 'Schwab didn’t say it did anything wrong. But it paid.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -6905,41 +6550,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The robo-advisor revolution',
-      'Automated Investing, Tax-Loss Harvesting & Portfolio Optimization',
+      'What the Robot Does All Day',
       [
-        'Robo-advisors, apps that pick and rebalance your investments by algorithm, cost 80% less: Betterment, Wealthfront, Schwab Intelligent Portfolios, Vanguard Digital Advisor. Tax-loss harvesting sells a losing holding to book a loss, offsetting gains and $3,000/year of income.',
-      'Wealthfront reports 1.5-2.0% a year: $7,500-$10,000 on $500K, above the 0.25% ($1,250) fee. Direct indexing buys all 500 S&P 500 stocks instead, finding 2-3x more losses. Parametric serves accounts above $100K-$500K, once $1M+ only.'
+        'A robo-advisor is an app that picks your mix, and keeps it in shape. Lots of them cost 0.25% a year.',
+        'It can do tax-loss harvesting (TLH), without breaking the wash sale rule. Some even do direct indexing: you own the 500 companies yourself.',
       ],
       [
-        { term: 'Robo-Advisor', definition: 'An automated investment platform that uses algorithms to build, rebalance, and manage diversified portfolios based on your risk profile and goals. Typical fee: 0.25% annually (vs. 1% for human advisors).', example: 'You deposit $100K into Betterment, answer risk questions, and the algorithm invests in a diversified portfolio of 12-15 low-cost ETFs. It rebalances automatically when allocations drift and harvests tax losses daily, all for $250/year.' },
-        { term: 'Tax-Loss Harvesting (TLH)', definition: 'Selling investments at a loss to offset capital gains and up to $3,000/year in ordinary income. Robo-advisors automate this process daily, capturing losses that manual management would miss.', example: 'Your Vanguard Total Stock ETF (VTI) drops 5%. The robo-advisor sells VTI, buys Schwab U.S. Broad Market ETF (SCHB), essentially identical market exposure. You book the 5% loss for tax purposes while maintaining your investment position.' },
-        { term: 'Direct Indexing', definition: 'Buying individual stocks that comprise an index (instead of an index fund) to enable stock-level tax-loss harvesting and customization. Generates 2-3x more tax losses than fund-level TLH.', example: 'Instead of holding one S&P 500 ETF, you hold all 500 stocks. When Apple drops 3% but the overall index is up, you can harvest Apple\'s loss while keeping the other 499 stocks, impossible with a fund. This generates significantly more tax savings.' },
-        { term: 'Wash Sale Rule', definition: 'IRS rule prohibiting claiming a tax loss if you purchase a "substantially identical" security within 30 days before or after the sale. Robo-advisors navigate this by swapping between similar but not identical securities.', example: 'Selling Vanguard Total Stock (VTI) at a loss and buying iShares Core S&P Total (ITOT) within 30 days is allowed, different funds tracking slightly different indexes. Selling VTI and buying VTI back within 30 days triggers the wash sale rule, disallowing the loss.' }
+        { term: 'Robo-Advisor', definition: 'An app that invests for you, using rules instead of a person.', example: 'You answer a few questions, and put in $50 a month. It does the rest.' },
+        { term: 'Tax-Loss Harvesting (TLH)', definition: 'Selling something that dropped, to cancel out a gain.', example: 'One fund drops $300. The robot sells it that day, and buys one that’s a lot like it.' },
+        { term: 'Direct Indexing', definition: 'Owning every stock in an index one by one, instead of one fund.', example: 'You own 500 tiny slices. If Nike drops, it can sell just that one.' },
+        { term: 'Wash Sale Rule', definition: 'Buy the same thing back within 30 days, and you can’t use the loss yet.', example: 'The robot sells a fund on Monday. It won’t buy that same one back until next month.' }
       ],
       'Comparison dashboard: traditional advisor (1% fee, quarterly rebalancing, annual TLH) vs. robo-advisor (0.25% fee, daily rebalancing, daily TLH)',
       undefined,
-      {
-          type: 'comparison',
-          title: 'Traditional Advisor vs. Robo-Advisor',
-          rows: [
-            { label: 'Fee', value: 'Traditional: 1.0% ($10K/yr on $1M) | Robo: 0.25% ($2.5K/yr)' },
-            { label: 'Rebalancing', value: 'Traditional: Quarterly | Robo: Continuous' },
-            { label: 'Tax-Loss Harvesting', value: 'Traditional: Annual (manual) | Robo: Daily (automated)' },
-            { label: 'Minimum', value: 'Traditional: $250K-$1M | Robo: $0-$500' },
-            { label: 'Approach', value: 'Traditional: Human judgment + bias | Robo: Algorithmic + consistent' }
-          ],
-          footer: '30yr savings from lower fees: $340K+',
-          sentiment: 'positive'
-        }
+      { type: 'comparison', title: '$10,000 for a Year', rows: [{ label: 'Do it yourself', value: 'About $3', explain: 'You buy one index fund, and leave it alone.' }, { label: 'A robot', value: 'About $25', explain: 'It picks the mix, and keeps it in shape.' }, { label: 'A person', value: 'About $100', explain: 'They can talk you out of a panic, too.' }], sentiment: 'positive' }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'Wealthfront reports that automated tax-loss harvesting adds how much value annually for most clients?',
-      ['0.1-0.25%', '0.5-1.0%', '1.5-2.0%, far exceeding the 0.25% management fee', '5-10%'],
+      'An app says, “We’ll invest your money for free!” What’s the best question to ask?',
+      ['Does it have dark mode?', 'How many people use it?', 'How do you get paid?', 'Can I start tonight?'],
       2,
-      'Correct! Automated TLH adds 1.5-2.0% annually by harvesting losses daily, capturing opportunities that manual management misses. This means the 0.25% robo-advisor fee is paid for 6-8 times over by tax savings alone. Tax-loss harvesting is the single most valuable service robo-advisors provide.',
-      'The 1.5-2.0% annual TLH benefit comes from daily scanning and instant execution. A human advisor might review portfolios quarterly and catch major losses. An algorithm checks every position every day, executing swaps whenever a meaningful loss exists. Over a year, these small, frequent harvesting events compound into significant tax savings, $7,500-$10,000/year on a $500K portfolio.'
+      'Somebody’s paying for it. If you can’t tell who, it might be you.',
+      'Somebody’s paying for it. If you can’t tell who, it might be you.'
     ),
 
     // Step 5, Interactive Graph
@@ -6974,19 +6607,20 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'AI, blockchain & the future',
-      'Next-Generation Wealth Management Technology',
+      'Smart Isn’t the Same as Right',
       [
-        'AI planning tools read thousands of variables at once: income, spending, taxes, insurance. Wealthfront\'s Self-Driving Money splits your paycheck automatically between bills, savings, investments and debt. It handles tedious optimization, not emotional calls.',
-      'Blockchain, a shared digital ledger, lets you own a slice of a property for $100 instead of $50K+ minimums. Decentralized finance (DeFi) lends outside banks, but rules and security are shaky. Winners combine robo-advisors, AI, blockchain and human advisors.'
+        'AI financial planning can read your spending, and spot things you’d miss. But it can be wrong, and sound very sure.',
+        'Direct indexing used to be only for the rich. And tokenization cuts something big, like a building, into tiny pieces you buy online.',
       ],
       [
-        { term: 'AI Financial Planning', definition: 'Machine learning algorithms that create and dynamically adjust financial plans by analyzing thousands of variables simultaneously, income, spending, taxes, markets, insurance, and estate planning.', example: 'An AI planner analyzes your spending patterns, income trajectory, and tax situation to recommend: increase 401(k) by 2%, open a backdoor Roth, refinance mortgage, and shift $50K from savings to a taxable investment account, all optimized simultaneously.' },
-        { term: 'Direct Indexing', definition: 'Owning individual stocks that compose an index (instead of an index fund) to enable stock-level tax-loss harvesting and ESG customization. Technology has reduced the cost from $1M+ minimums to $100K-$500K.', example: 'A direct indexing account holds 500 individual stocks replicating the S&P 500. When 50 stocks have losses while the index is up, all 50 losses are harvested, generating 2-3x more tax savings than holding a single S&P 500 ETF.' },
-        { term: 'Tokenization', definition: 'Converting ownership of an asset (real estate, art, private equity) into digital tokens on a blockchain. Enables fractional ownership, 24/7 trading, and reduced transaction costs.', example: 'A $10M commercial building is tokenized into 100,000 tokens at $100 each. An investor can buy 10 tokens ($1,000) to own 0.01% of the building, receiving proportional rental income and appreciation, previously impossible without $500K+ minimums.' }
+        { term: 'AI Financial Planning', definition: 'A computer that looks at your money, and suggests a plan.', example: '“You’re paying for three music apps.” That’s helpful. “This stock will double.” That’s not.' },
+        { term: 'Direct Indexing', definition: 'Owning every stock in an index one by one, instead of one fund.', example: 'You work at Apple, so you tell it to skip Apple. A regular fund can’t do that.' },
+        { term: 'Tokenization', definition: 'Cutting something big into tiny online pieces, so lots of people can own a bit.', example: 'A building costs $1 million. You buy $50 of it. But it might be hard to sell your piece.' }
       ],
       'Future wealth management stack: four layers showing robo-advisors (base), AI planning, blockchain assets, and human advisors (top) working together',
       undefined,
-      WM24_TEACH2
+      WM24_TEACH2,
+      { recap: 'Robots are great at boring jobs. Before you use one, ask how it gets paid.' }
     ),
 
     // Step 7, True/False
@@ -7006,10 +6640,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 9, Scenario
-    sc('A 35-year-old with $200K in investments currently pays a traditional advisor 1% ($2,000/year). They want to optimize costs while maintaining quality management. What do you recommend?',[
-      {label:'Switch core portfolio management to a robo-advisor (0.25% = $500/year) for automated rebalancing, daily TLH, and diversified portfolio construction. The $1,500/year savings gets reinvested. For complex needs (tax planning, estate planning), consult a fee-only financial planner annually ($1,500-$2,500 flat fee). Total cost: $2,000-$3,000/year with better daily portfolio management than the 1% advisor provides. Over 30 years: the $1,500/year in fee savings (reinvested at 7%) compounds to $142K+ in additional wealth.',outcome:'Optimal hybrid approach. The robo-advisor handles the daily work (rebalancing, TLH) better than a human can, algorithms don\'t forget, don\'t get emotional, and check positions every day. The fee-only planner provides human judgment for complex decisions. The cost is similar or lower than the 1% advisor, but the quality of daily portfolio management is higher.',correct:true},
-      {label:'Stay with the 1% advisor, you get what you pay for',outcome:'Not necessarily. Research shows that the median financial advisor does not add enough alpha to justify a 1% fee after accounting for tax inefficiency and missed TLH opportunities. Robo-advisors provide superior daily portfolio management (daily TLH, continuous rebalancing) at 75% lower cost. The 1% fee makes sense only if the advisor provides exceptional planning, tax, and behavioral coaching value.',correct:false},
-      {label:'Manage everything yourself using free brokerage accounts',outcome:'DIY investing avoids advisory fees entirely but requires significant time and discipline. Most DIY investors fail to rebalance consistently, miss tax-loss harvesting opportunities, and make emotional decisions during market stress (selling low, buying high). A robo-advisor at 0.25% provides professional management at minimal cost, the fee is paid for many times over by TLH savings alone.',correct:false}
+    sc('You have $5,000, and don’t want to think about investing. You won’t need it for 20 years. What do you do?',[
+      {label:'Use a cheap robot, or one index fund',outcome:'Right. They’re both cheap, and they both leave it alone.',correct:true},
+      {label:'Ask a chatbot which stock will double',outcome:'It’ll give you an answer. That doesn’t mean it knows.',correct:false},
+      {label:'Trade every day on your phone',outcome:'You said you didn’t want to think about it. This is a second job.',correct:false}
     ]),
 
     // Step 10, Match Pairs
@@ -7022,19 +6656,19 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 11, Progressive Calc
-    pc('Calculate the True Cost of Advisory Fees',[
-      {prompt:'You have $500K with a 1% advisor ($5,000/year fee). A robo-advisor charges 0.25% ($1,250/year). Annual savings:',options:['$1,000','$2,500','$3,750','$5,000'],correct:2},
-      {prompt:'That $3,750/year in savings, invested at 7% annual return for 30 years, compounds to approximately:',options:['$112,500 (just $3,750 x 30)','$354,000+','$50,000','$1,000,000'],correct:1},
-      {prompt:'Adding automated TLH benefit of 1.5% on $500K = $7,500/year. Over 30 years at 7%, this TLH benefit compounds to approximately:',options:['$225,000','$500,000','$708,000+','$100,000'],correct:2}
+    pc('Your Turn: Robot or Person?',[
+      { prompt: 'You have $20,000. A robot costs 0.25% a year. How much is that?', options: ['$5', '$25', '$50', '$500'], correct: 2, explanation: '1% would be $200. A quarter of that is $50.' },
+      { prompt: 'A person costs 1% a year. How much more is that than the robot?', options: ['$200', '$150', '$50', '$100'], correct: 1, explanation: '1% of $20,000 is $200. Take away $50.' },
+      { prompt: 'In a crash, you want to sell it all. The person talks you out of it, and saves you $4,000. Was the extra $150 worth it?', options: ['No, it’s always too much', 'No, robots do that, too', 'Yes, that year it was'], correct: 2, explanation: 'If you’d never panic, take the robot. If you might, a calm person can be worth it.' },
     ]),
 
     // Step 12, Drag and Sort
-    ds('Rank these wealth management technologies from most established to most emerging:',[
-      'Online brokerage platforms (Schwab, Fidelity), established since the 1990s',
-      'Robo-advisors (Betterment, Wealthfront), launched 2010, now $2.5T+ AUM',
-      'Direct indexing, available since 2020 at lower minimums ($100K-$500K)',
-      'AI-powered financial planning, emerging, early adoption phase',
-      'Blockchain tokenized assets, earliest stage, regulatory framework still developing'
+    ds('Which one costs the least for $10,000? Put that first.',[
+      'One index fund, on your own',
+      'A robot',
+      'A person who charges 1%',
+      'A fund that charges 2%',
+      'A hedge fund'
     ]),
 
     // Step 13, Slider Prediction
@@ -7053,15 +6687,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 15, Applied Question
-    q('An investor with $1M wants to build the optimal technology-enabled wealth management stack. What combination provides the best value?',
+    q('Which job would you give to a person, not a robot?',
       [
-        'Traditional 1% AUM advisor handling everything',
-        'Robo-advisor for core portfolio ($750K at 0.25% = $1,875/year): automated rebalancing, daily TLH (adds ~$11,250-$15,000/year in tax savings), diversified ETF portfolio. Direct indexing for taxable accounts ($250K): stock-level TLH generating 2-3x more tax losses. Fee-only financial planner ($3,000/year flat): annual comprehensive review, tax strategy, estate planning, behavioral coaching. AI planning tools ($0-$200/year): scenario analysis, spending optimization, goal tracking. Total annual cost: ~$5,075. Traditional 1% advisor: $10,000/year. Savings: $4,925/year with better daily management.',
-        'Do everything yourself to avoid all fees',
-        'Use only cryptocurrency platforms'
+        'Moving $50 every Friday',
+        'Helping you decide if you should quit',
+        'Checking 500 stocks for losses',
+        'Keeping your mix at 80% stocks'
       ],
       1,
-      'The tech-optimized stack costs half of a traditional advisor while delivering superior daily portfolio management. Robo-advisor + direct indexing generates $15K-$20K/year in TLH savings, 3-4x the total cost. The fee-only planner provides human judgment for complex decisions at a flat fee (no AUM conflict of interest). AI tools automate scenario analysis and goal tracking. Over 30 years, the $4,925/year savings (reinvested at 7%) compounds to $467K+ in additional wealth, while receiving better service.'
+      'The first one, the third one, and the last one are rules. This one’s your life.'
     ),
 
     // Step 16, Simulation Finale
@@ -7099,14 +6733,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Technology & Robo-Advisors in Wealth Management', [
+    summaryCards('The Free Robot That Wasn’t Free', [
       { takeaway: 'Robo-advisors cut fees by 75% while improving daily management', detail: 'At 0.25% vs. 1% for traditional advisors, robo-advisors save $340K+ over 30 years on a $500K portfolio. Automated daily rebalancing and TLH provide superior portfolio management compared to quarterly human reviews.' },
       { takeaway: 'Tax-loss harvesting is the killer app', detail: 'Automated TLH adds 1.5-2.0% annually, generating a 6-8x return on the 0.25% robo-advisor fee. Direct indexing amplifies this by 2-3x through stock-level harvesting. No human can scan 500+ stocks daily for tax opportunities.' },
       { takeaway: 'The hybrid model wins', detail: 'Robo-advisor for daily management + fee-only planner for complex strategy + AI for planning tools + limited emerging tech = optimal stack. Technology handles what algorithms do best; humans handle what requires judgment, empathy, and context.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Technology & Robo-Advisors in Wealth Management','Wealth Management Advanced Capstone','Synthesize everything you\'ve learned across the entire wealth management curriculum into a comprehensive capstone assessment, demonstrating mastery of all five pillars: earn, save, invest, protect, and transfer.',20)
+    whatsNext('The Free Robot That Wasn’t Free','Wealth Management Advanced Capstone','Synthesize everything you\'ve learned across the entire wealth management curriculum into a comprehensive capstone assessment, demonstrating mastery of all five pillars: earn, save, invest, protect, and transfer.',20)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
@@ -7131,30 +6765,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 25, WEALTH MANAGEMENT ADVANCED CAPSTONE
   // ═══════════════════════════════════════════════════════════════
-  L(25,'Wealth Management Advanced Capstone',60,[
+  L(25,'Five Stars Who Never Pass the Ball',60,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Wealth Management Advanced Capstone',
-      'You\'ve completed 24 lessons covering every dimension of wealth management, from building and preserving wealth to estate planning, impact investing, retirement income, and financial technology. The median American household has $192,900 in net worth. The top 1% has $13.7 million+. The difference isn\'t just income, it\'s the systematic application of every principle you\'ve learned: tax optimization, asset protection, diversification, estate planning, and disciplined execution.',
-      'In this capstone, you\'ll synthesize everything into a comprehensive wealth management plan, proving your mastery of all five pillars: Earn, Save, Invest, Protect, and Transfer.',
+      'Five Stars Who Never Pass the Ball',
+      'Imagine a team with five stars who never pass. They’d lose to a team that plays together. Your money’s like that, too.',
+      'Put the whole course together into one plan that fits on a page.',
       'The five pillars of wealth management unified into a single integrated framework',
-      {
-          type: 'grid',
-          title: 'The Complete Wealth Management Framework',
-          items: [
-            { label: 'EARN', value: 'Income, career, business (L1)', color: '#10b981' },
-            { label: 'SAVE', value: 'Tax-advantaged accounts (L2)', color: '#3b82f6' },
-            { label: 'INVEST', value: 'Diversification, allocation (L10-11)', color: '#f59e0b' },
-            { label: 'PROTECT', value: 'Insurance, trusts, asset protection (L4-5)', color: '#ef4444' },
-            { label: 'TRANSFER', value: 'Estate planning, philanthropy (L3-6)', color: '#ae66ed' }
-          ],
-          footer: 'FOUNDATION: Financial Literacy (All 25 Lessons) | TECHNOLOGY: Robo-advisors + AI + Blockchain (L24)',
-          sentiment: 'positive'
-        }
+      { type: 'flow', title: 'Meet Your Team', nodes: [{ label: 'Earn', value: 'Money comes in', sprite: 'paycheck', explain: 'Your job, or your business.' }, { label: 'Save', value: 'You keep some', sprite: 'piggy-bank', explain: 'Before you spend it.' }, { label: 'Invest', value: 'It grows', sprite: 'chart-up', explain: 'While you sleep.' }, { label: 'Protect', value: 'Nothing wrecks it', sprite: 'umbrella', explain: 'Insurance, and some cash.' }, { label: 'Pass it on', value: 'To people you love', sprite: 'gift', explain: 'A will, and the right names on your accounts.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -7196,14 +6818,14 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Integration is everything',
-      'How the Five Pillars Work Together as One System',
+      'Pass the Ball',
       [
-        'Selling $500K of appreciated stock, fragmented: pay $95K in capital gains tax. Integrated: donate $200K to a donor advised fund, avoiding $38K of tax plus a $74K deduction, worth $112K.',
-      'Sell $150K over 3 years via a 10b5-1 plan, saving $8K, and move $150K into a GRAT so growth passes to heirs. Same $500K, $120K+ saved. Also save 20%+, using 401(k) and 529 accounts.'
+        'Integrated wealth management just means your money’s a team. One move helps another.',
+        'And financial planning integration is asking, “What else does this change?” Say you want to give to charity. Give shares, not cash. Now it’s a gift, a tax break, and one less risky stock.',
       ],
       [
-        { term: 'Integrated Wealth Management', definition: 'A holistic approach where every financial decision considers its impact across all five pillars, earning, saving, investing, protecting, and transferring. Each action is optimized not in isolation but as part of a unified system.', example: 'An integrated plan coordinates: Roth conversions during low-income years (save pillar + invest pillar), FLP discounts on transferred assets (protect pillar + transfer pillar), and ILIT-owned life insurance (protect pillar + transfer pillar). Each decision reinforces the others.' },
-        { term: 'Financial Planning Integration', definition: 'The practice of connecting all financial strategies, tax, investment, estate, insurance, and income, so that each reinforces the others. The opposite of siloed planning where each area is managed independently.', example: 'Tax planning informs investment decisions (TLH, Roth conversions). Estate planning informs asset protection (trusts shield from creditors AND reduce estate taxes). Insurance planning informs estate planning (ILIT-owned life insurance provides estate liquidity tax-free).' }
+        { term: 'Integrated Wealth Management', definition: 'Making all of your money choices work together, like a team.', example: 'You get a raise. So you save more, and get more insurance, and update your will.' },
+        { term: 'Financial Planning Integration', definition: 'Before you do one thing, asking what else it changes.', example: 'You want to sell a stock. You check your taxes first, and wait two weeks for a lower rate.' }
       ],
       'System diagram showing all five pillars connected by bidirectional arrows, with "Integration" at the center, every decision flows through all pillars',
       undefined,
@@ -7212,11 +6834,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'The Williams Group found that 90% of wealthy families lose their fortune by the 3rd generation. What is the PRIMARY cause of this failure?',
-      ['Bad investments (3% of failures)', 'Excessive taxes and poor planning', '60% of failures are due to lack of family communication and trust, not financial mistakes. Only 3% are caused by bad investments. Integrated wealth management must include family governance and communication, not just financial structures.', 'Market crashes'],
+      'You want to give $1,000 to an animal shelter. You also own a stock that went way up. What’s the smartest way to give?',
+      ['Sell the stock, and give the cash', 'Put it on a credit card', 'Give them $1,000 of the shares', 'Wait until you’re 80'],
       2,
-      'Correct! The Williams Group\'s study of 3,250 wealthy families is stunning: 60% of wealth transfer failures are caused by lack of communication and trust within the family. Another 25% are caused by inadequate heir preparation. Only 3% are caused by poor financial planning. This means the "soft" elements, family meetings, shared values, financial education for heirs, and clear governance, are 20x more important than the technical financial structures.',
-      'This finding revolutionized estate planning. Technical excellence (GRATs, FLPs, trusts) is necessary but insufficient. Families that preserve wealth across generations combine financial structures with family governance: regular family meetings, shared mission statements, financial education for each generation, transparent communication about wealth, and mentorship programs. The Rockefellers exemplify this, their family meetings and governance structure are as sophisticated as their financial structures.'
+      'The shelter gets all $1,000. You skip the tax, and you’ve got less in one stock.',
+      'The shelter gets all $1,000. You skip the tax, and you’ve got less in one stock.'
     ),
 
     // Step 5, Interactive Graph
@@ -7251,18 +6873,19 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Your wealth management blueprint',
-      'The Complete Action Plan Across All Five Pillars',
+      'One Page, Once a Year',
       [
-        'Lessons 1-10, earn and save: negotiate pay, automate a 20-30% savings rate, max a 401(k) at $23,000 plus $7,500 catch-up, backdoor Roth IRA $7,000, HSA $4,150 or $8,300 family, 529 plans, and a 6-12 month emergency fund.',
-      'Lessons 11-20, invest and protect: a robo-advisor at 0.25% fees, real estate in LLCs, $2-5M umbrella insurance, disability cover for 60-70% of income. Lessons 21-25, transfer: living trust, GRATs, FLPs at 25-40% discounts, dynasty trust.'
+        'A wealth management blueprint is your plan, on one page: what you’ll earn, save, invest, protect, and pass on.',
+        'Then do an annual integration review. Once a year, sit down for an hour. What changed? What needs fixing?',
       ],
       [
-        { term: 'Wealth Management Blueprint', definition: 'A comprehensive, documented plan integrating all five pillars, earning, saving, investing, protecting, and transferring, with specific actions, timelines, responsible parties, and review schedules for each element.', example: 'A complete blueprint includes: income optimization strategy, automated savings plan, investment policy statement, insurance schedule, asset protection structures, estate plan documents, beneficiary review calendar, annual integration review, and family governance protocol.' },
-        { term: 'Annual Integration Review', definition: 'A yearly comprehensive review of all financial strategies to ensure alignment across pillars. Checks that tax changes are reflected in investment strategy, life changes are reflected in estate plans, and all beneficiary designations are current.', example: 'Annual review agenda: tax law changes affecting strategies, portfolio performance and rebalancing, insurance coverage adequacy, estate plan updates (births, deaths, marriages, divorces), beneficiary designation audit, trust funding verification, and next-year goal setting.' }
+        { term: 'Wealth Management Blueprint', definition: 'Your whole money plan, on one page.', example: '“Save 15%. Keep 6 months of cash. Index funds. Good insurance. A will.” That’s it.' },
+        { term: 'Annual Integration Review', definition: 'A checkup for your money, once a year.', example: 'You got married in May. In January, you see your old roommate’s still on your 401(k). Fix it!' }
       ],
       'Comprehensive wealth management blueprint: timeline from age 25 to 75+ showing key actions at each life stage across all five pillars',
       undefined,
-      WM25_TEACH2
+      WM25_TEACH2,
+      { recap: 'You’ve got all five players now. Write one page, check it once a year, and go live your life.' }
     ),
 
     // Step 7, True/False
@@ -7282,10 +6905,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 9, Scenario
-    sc('A 45-year-old couple earns $400K combined with $2M in investments, $500K home equity, and two children (ages 10 and 12). They have no estate plan, a 1% financial advisor, basic insurance, and have never done tax optimization. Design their comprehensive wealth management overhaul.',[
-      {label:'Full five-pillar overhaul: EARN: Negotiate deferred compensation and equity at next review. SAVE: Max 401(k)s ($46K combined), backdoor Roths ($14K), HSA ($8,300), 529s ($20K). INVEST: Switch to robo-advisor + direct indexing ($5K→$15K/year in TLH savings, $7.5K/year fee reduction). ESG integration. PROTECT: $3M umbrella policy ($500/year), real estate LLC, disability insurance, ILIT for $2M life insurance. TRANSFER: Revocable living trust, pour-over wills, POA/healthcare directives. Begin GRAT planning for future wealth transfer. Start annual family financial education for children.',outcome:'Comprehensive integration across all five pillars. Tax optimization saves $15K-$25K/year (TLH + better accounts). Fee reduction saves $7.5K/year. Insurance protects against catastrophic loss. Estate plan ensures efficient transfer. Family education prepares heirs. Estimated integration premium: $30K-$50K/year in total value, compounding to $1.5M-$3M+ over 20 years.',correct:true},
-      {label:'Just switch to a cheaper advisor and add more to the 401(k)',outcome:'This addresses fees (one dimension) and saving (one dimension) while ignoring protection, transfer, tax optimization, and comprehensive investment strategy. The 1% advisor switch saves money, but without the full integration, TLH, estate planning, insurance, asset protection, the couple misses $20K-$40K/year in potential value across the other pillars.',correct:false},
-      {label:'Focus only on investing more aggressively to grow the portfolio faster',outcome:'More aggressive investing without protection means a lawsuit, disability, or market crash could devastate the family. Without an estate plan, the $2M+ in assets goes through costly probate. Without tax optimization, $10K-$20K/year leaks to unnecessary taxes. Investing is one pillar, the other four matter just as much.',correct:false}
+    sc('You’re 30, and just had a baby. You’ve got $5,000 in cash, a 401(k), and no insurance or will. What’s first?',[
+      {label:'Get life insurance, and a will',outcome:'Right. If something happens to you, your baby’s okay. You can grow the rest later.',correct:true},
+      {label:'Put the $5,000 in stocks',outcome:'That’s your emergency cash. And babies come with surprises.',correct:false},
+      {label:'Save for college',outcome:'That’s nice, but it’s 18 years away. Being safe comes first.',correct:false}
     ]),
 
     // Step 10, Match Pairs
@@ -7298,19 +6921,19 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 11, Progressive Calc
-    pc('Calculate the Lifetime Integration Premium',[
-      {prompt:'A couple has $1M invested. The integration premium (tax optimization + fee reduction + behavioral coaching + estate planning) is 3%/year. Annual value of integration:',options:['$10,000','$30,000','$50,000','$100,000'],correct:1},
-      {prompt:'Over 30 years, the integrated portfolio grows at 10% (7% base + 3% premium) vs. the fragmented portfolio at 7%. Integrated: $1M x 1.10^30 = $17.45M. Fragmented: $1M x 1.07^30 = $7.61M. Integration advantage:',options:['$1 million','$5 million','$9.84 million','$20 million'],correct:2},
-      {prompt:'If the integrated estate plan also saves 30% in transfer taxes at death on the $17.45M (vs. 40% tax on the fragmented $7.61M): Integrated heirs receive $17.45M x 0.70 = $12.22M. Fragmented heirs receive $7.61M x 0.60 = $4.57M. Generational wealth advantage:',options:['$2 million','$5 million','$7.65 million, heirs receive 2.7x more from the integrated approach','$20 million'],correct:2}
+    pc('Your Turn: Three Small Fixes',[
+      { prompt: 'You have $50,000. You switch from a 1% fund to one that costs almost nothing. About how much do you save this year?', options: ['$50', '$500', '$5,000', '$100'], correct: 1, explanation: '1% of $50,000 is $500.' },
+      { prompt: 'You move a bond into your IRA, and save $200 of tax. Then you give shares, not cash, and save $300. What’s your total now?', options: ['$500', '$700', '$1,000', '$1,500'], correct: 2, explanation: '$500 plus $200 plus $300 is $1,000 a year.' },
+      { prompt: 'You invest that $1,000 every year, for 30 years, at 7%. About how much is that?', options: ['$30,000', '$37,000', '$94,000', '$1 million'], correct: 2, explanation: 'You put in $30,000, and it grew a lot. All from three small fixes.' },
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order the wealth management priorities from most foundational to most advanced:',[
-      'Emergency fund (6-12 months) and debt elimination, financial stability foundation',
-      'Max tax-advantaged accounts (401k, IRA, HSA) and automate savings, systematic wealth building',
-      'Diversified investment portfolio with robo-advisor and TLH, optimized growth engine',
-      'Comprehensive insurance and asset protection (umbrella, LLCs, ILIT), wealth preservation',
-      'Estate plan with GRATs, dynasty trusts, and family governance, generational wealth transfer'
+    ds('You’re starting from zero. What’s first?',[
+      'Save a little emergency cash',
+      'Pay off your credit card',
+      'Start investing every month',
+      'Buy a house, and insure it',
+      'Set up a plan for your grandkids'
     ]),
 
     // Step 13, Slider Prediction
@@ -7329,15 +6952,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 15, Applied Question
-    q('Design a comprehensive wealth management plan for a 50-year-old entrepreneur who just sold their business for $20M. They have a spouse, three children (18, 15, 12), no estate plan, and all $20M sitting in a bank account.',
+    q('Your friend picks great stocks. But they’ve got no emergency cash, no insurance, and a pile of credit card debt. How are they doing?',
       [
-        'Invest everything in the S&P 500 and relax',
-        'Immediate actions (Week 1): $1M to high-yield savings (emergency + operating cash). $2M to DAF (avoid $4.76M in cap gains on the most appreciated shares + $740K charitable deduction). Establish revocable living trust as the central estate planning vehicle. Get $5M umbrella insurance immediately. Months 1-3: Fund rolling GRATs with $5M (transfer excess growth tax-free). Create FLP for $3M in future real estate investments (30-35% valuation discounts). Establish dynasty trust with $13.61M GST exemption. Purchase $5M life insurance in an ILIT. Months 3-6: Invest remaining $9M+ through robo-advisor with direct indexing: 60% global equities, 25% fixed income, 10% real estate, 5% alternatives. Implement bucket strategy for any near-term income needs. Begin $100K/year Roth conversions during low-income years. Ongoing: Annual integration review. Family financial education program for all three children. Update estate plan as children reach adulthood. Use fee-only planner + CPA + estate attorney as integrated advisory team.',
-        'Buy real estate with all $20M',
-        'Give it all to the children immediately'
+        'Great, because the stocks are up',
+        'They’ve got one star, and no team',
+        'Fine, because they’re young',
+        'They just need better stocks'
       ],
       1,
-      'This plan integrates all five pillars: EARN: the $20M from the business sale is deployed to generate ongoing income. SAVE: Roth conversions optimize tax brackets during low-income post-exit years. INVEST: robo-advisor with direct indexing provides automated management with TLH at 0.25% fee. PROTECT: umbrella insurance, ILIT, LLCs, and revocable trust shield assets from every angle. TRANSFER: GRATs transfer excess growth tax-free, FLPs provide valuation discounts, dynasty trust preserves wealth across generations, and family education prepares heirs. Total estimated tax savings versus no planning: $5-8M over 20 years.'
+      'One bad week, and they’d have to sell those great stocks to pay the bills.'
     ),
 
     // Step 16, Simulation Finale
@@ -7375,14 +6998,14 @@ const lessons: PathwayLesson[] = [
     ),
 
     // Step 17, Summary Cards
-    summaryCards('Wealth Management Advanced Capstone', [
+    summaryCards('Five Stars Who Never Pass the Ball', [
       { takeaway: 'Integration is the multiplier', detail: 'Managing the five pillars as one system generates 2-4% annual additional value versus fragmented approaches. Over 30 years on $1M, that\'s $9.84M in additional wealth. Every financial decision should consider its impact across all five pillars.' },
       { takeaway: 'Family communication matters more than financial structures', detail: '60% of generational wealth failures are caused by lack of communication and trust, not bad investments (only 3%). GRATs, FLPs, and dynasty trusts are essential, but family meetings, financial education for heirs, and shared values are 20x more important.' },
       { takeaway: 'The three most impactful actions', detail: '(1) Automate savings at 20%+ into diversified, low-cost index funds. (2) Buy comprehensive insurance: umbrella, disability, life in ILIT. (3) Establish a revocable living trust with updated beneficiaries. These three actions capture 80% of the curriculum\'s value.' }
     ]),
 
     // Step 18, What's Next
-    whatsNext('Wealth Management Advanced Capstone','','Congratulations, you\'ve completed the entire Euphoria financial literacy curriculum!',0)
+    whatsNext('Five Stars Who Never Pass the Ball','','Congratulations, you\'ve completed the entire Euphoria financial literacy curriculum!',0)
   ],[
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions

@@ -3,8 +3,9 @@
  * WHAT THIS GUARDS NOW, AND WHY IT IS STILL HERE.
  *
  * iOS no longer renders this step type. `src/lib/curriculum/index.ts` replaces every teachingSlide
- * and every interactiveGraph with a `mobileDeck` before the app sees it, so in the shipping app the
- * normalized kind counts are deck:721, teaching:0, graph:4 (the 4 being explorables, not graphs).
+ * and every interactiveGraph with a `mobileDeck` before the app sees it, so in the shipping app no
+ * lesson reaches this renderer except through the 4 explorables. The graph a phone draws is the
+ * website's own recipe (src/lib/pathway/graph, pinned by graph-card-pin.mjs).
  *
  * It is kept, not deleted, for two reasons. It imports `./curriculum/courseIndex` directly, which
  * is the untransformed authored corpus, so it still proves the normaliser can faithfully render
@@ -265,7 +266,8 @@ for (const course of COURSES) {
   }
 }
 
-ok(graphs === 289, `expected 289 interactive graphs, found ${graphs}`);
+// 289 -> 294 on 2026-12-23: the website's rewrite of all 300 lessons turned five more slides into graphs.
+ok(graphs === 294, `expected 294 interactive graphs, found ${graphs}`);
 ok(compoundLabs >= 2, `expected at least two authored compound-growth labs, found ${compoundLabs}`);
 ok(failures.length === 0, `unrenderable graph models:\n${failures.slice(0, 20).join('\n')}`);
 console.log(`interactive graph model ok — ${graphs} graphs + ${compoundLabs} compound labs, DALBAR semantics verified`);

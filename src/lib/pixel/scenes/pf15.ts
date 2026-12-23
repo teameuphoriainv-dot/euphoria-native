@@ -1,5 +1,5 @@
 /**
- * Personal Finance lesson 15, Introduction to Investing: water it every month and let it grow.
+ * Personal Finance lesson 15, Own a Little of Everything: water it every month and let it grow.
  *
  * A new set, a balcony at sunset: the glass door of home on the left (the cat watching from inside),
  * the parapet across the front, and past the building's corner the sun going down behind the roofs.

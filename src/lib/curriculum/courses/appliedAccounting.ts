@@ -16,62 +16,62 @@ import type { PathwayLesson } from '../types';
 // ═══════════════════════════════════════════════════════════════
 
 // ─── LESSON 11 (Revenue Recognition & Accrual Accounting) ───
-const AA11_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Same Hammers, Different Profit (Inflation)', rows: [{ label: 'Cash Basis: Construction project', value: 'Year 1: $0 → Year 2: $10M', explain: 'Same crew, same two years of concrete, and cash basis reports a company that did nothing at all in year 1. Read year 1 on its own and you would think the business had no customers.' }, { label: 'Accrual Basis: Revenue when earned', value: 'Recognized as work is performed', explain: 'Accrual spreads that same $10 million across the months the work happened, so both years show roughly $5 million. Nothing about the building changed, only which year gets the credit.' }, { label: 'Accounts Receivable', value: 'Earned, not yet collected', explain: 'Revenue already counted, cash still outside the building. The law firm\'s $50,000 of December work is December revenue and a January deposit, and the receivable is what holds the two together.' }, { label: 'Deferred Revenue', value: 'Collected, not yet earned', explain: 'This one runs the other way, and it is a liability, not an asset. Netflix holds your $15.99 on day 1 and owes you 30 days of streaming, so it earns roughly 53 cents a day.' }], footer: 'Accrual records when EARNED or INCURRED, not when cash moves', sentiment: 'positive' };
-const AA11_TEACH2: AnimatedVisual = { type: 'flow', title: 'ASC 606: The Five-Step Revenue Model', nodes: [{ label: '1. Identify the contract', color: '#A451E6', sprite: 'certificate', explain: 'A contract needs approval, payment terms, and collection that is probably going to happen. Luckin failed right here: related party vending companies were not customers, so the other four steps had nothing to stand on.' }, { label: '2. Identify performance obligations', color: '#3B82F6', sprite: 'arrow-split', explain: 'One box on a shelf can be three separate promises. An iPhone with AppleCare+ and iCloud is a device today plus two services delivered over years, and each one runs on its own clock.' }, { label: '3. Determine transaction price', color: '#F59E0B', sprite: 'price-tag', explain: 'The price is not the number on the invoice. A drug maker that expects 5% of pills back has to cut recognized revenue by that 5% now, before a single bottle is actually returned.' }, { label: '4. Allocate price to obligations', color: '#10B981', sprite: 'pie-slice', explain: 'Sell an $800 phone with $480 of service for $1,280 and you cannot book $1,280. The total is split by standalone prices, so the phone\'s share lands at delivery and the service share drips out over 24 months.' }, { label: '5. Recognize revenue as satisfied', color: '#10B981', sprite: 'check-badge', explain: 'This is the only step where revenue actually exists, and it is the one Under Armour skipped. Shipping $408 million of unrequested goods under a secret return deal satisfied nothing.' }], footer: 'One unified model replaced dozens of industry-specific rules', sentiment: 'positive' };
+const AA11_TEACH1: AnimatedVisual = { type: 'comparison', title: 'You Fix a Bike in May. They Pay in June.', rows: [{ label: 'Cash basis', value: 'Count it in June', explain: 'That’s when the money shows up.' }, { label: 'Accrual', value: 'Count it in May', explain: 'That’s when you did the work.' }, { label: 'What if they paid in April?', value: 'You still owe them', explain: 'It isn’t yours until the bike’s fixed.' }], sentiment: 'positive' };
+const AA11_TEACH2: AnimatedVisual = { type: 'flow', title: 'You Promise 4 Mows for $80', nodes: [{ label: 'You shake on it', value: '$0 earned', sprite: 'handshake', explain: 'A deal isn’t a mowed lawn.' }, { label: 'You mow once', value: '$20 earned', sprite: 'seedling', explain: '$80 split 4 ways is $20.' }, { label: 'You mow again', value: '$40 earned', sprite: 'seedling', explain: 'You’re halfway there.' }, { label: 'All 4 are done', value: '$80 earned', sprite: 'check-badge', explain: 'You kept your whole promise.' }] };
 
 // ─── LESSON 12 (Inventory Accounting Methods) ───
-const AA12_TEACH1: AnimatedVisual = { type: 'bars', title: 'Same 150 Hammers Sold, Gross Profit by Method', items: [{ label: 'FIFO', value: 950, displayValue: '$950 (COGS $1,300)', sprite: 'bull', explain: 'The $8 January hammers plus half the $10 March batch: $1,300 of cost against $2,250 of sales. FIFO reports the biggest profit, and therefore hands over the biggest tax bill.' }, { label: 'Weighted Avg', value: 750, displayValue: '$750 (COGS $1,500)', sprite: 'calculator', explain: '300 hammers cost $3,000 in total, so each one is $10 and 150 of them cost $1,500. This is the method you use when the units are genuinely interchangeable, like gallons of fuel.' }, { label: 'LIFO', value: 550, displayValue: '$550 (COGS $1,700)', sprite: 'tax-form', explain: '$1,700 of COGS against the same $2,250 of sales. The extra $400 FIFO reported is not extra money in the till, it is just older price tags being expensed.' }], footer: 'During inflation: FIFO highest profit, LIFO lowest, same goods', sentiment: 'positive', sprite: 'scale-tip' };
-const AA12_TEACH2: AnimatedVisual = { type: 'flow', title: 'Catching Inventory Fraud', nodes: [{ label: 'Inventory grows faster than revenue', color: '#EF4444', sprite: 'wage-gap', explain: 'If sales climb 10 percent while inventory climbs 40 percent, either nobody wants the goods or the goods are not really there. Phar-Mor moved the same phantom stock between stores so each count came out right.' }, { label: 'Inventory turnover declining', color: '#F59E0B', sprite: 'vault', explain: 'Falling turnover means each item sits longer before it sells. Stock that sits is stock heading for obsolete, and obsolete stock is a write-down that has not been taken yet.' }, { label: 'Gross margins above peers', color: '#F59E0B', sprite: 'question', explain: 'A rival buying and selling the same goods should have roughly the same cost structure. Margins far above the peer group usually mean costs are being parked in inventory instead of going into COGS.' }, { label: 'Apply lower-of-cost-or-market (LCM)', color: '#10B981', sprite: 'shield', explain: 'This is the test that ends the game. If market value is below book cost on the balance sheet date, the loss goes in now, not when management feels ready. Peloton waited, and the $576 million only got larger.' }], footer: 'Toshiba overstated inventory $1.2B over 7 years', sentiment: 'positive', sprite: 'magnifier' };
+const AA12_TEACH1: AnimatedVisual = { type: 'bars', title: 'The Tax on That Hoodie, at 21%', items: [{ label: 'The first one (FIFO)', value: 8.4, displayValue: '$8.40', sprite: 'tax-form', explain: 'You made $40 on it.' }, { label: 'The average one', value: 6.3, displayValue: '$6.30', sprite: 'scales', explain: 'You made $30 on it.' }, { label: 'The last one (LIFO)', value: 4.2, displayValue: '$4.20', sprite: 'receipt', explain: 'You made $20. A small profit means a small tax.' }], sentiment: 'positive' };
+const AA12_TEACH2: AnimatedVisual = { type: 'flow', title: 'How Phar-Mor Fooled Its Checkers', nodes: [{ label: 'It had about 300 stores', value: 'That’s a lot to check', sprite: 'factory', explain: 'Nobody can count every shelf.' }, { label: 'The checkers picked 4', value: 'And they said which ones', sprite: 'magnifier', explain: 'They told Phar-Mor months ahead!' }, { label: 'It filled up those 4', value: 'They looked perfect', sprite: 'check-badge', explain: 'It’s easy when you know who’s coming.' }, { label: 'The rest were short', value: 'It was fake on paper', sprite: 'crack', explain: 'Its boss got more than 17 years in prison.' }] };
 
 // ─── LESSON 13 (Depreciation) ───
-const AA13_TEACH1: AnimatedVisual = { type: 'comparison', title: '$120M Plane: Three Depreciation Methods (Year 1)', rows: [{ label: 'Straight-Line', value: '$4.0M/year, equal every year', explain: 'That is ($120M cost − $20M salvage) / 25 years, and the number never moves. A plane parked in a desert all year charges the same $4.0M as one flying twice a day.' }, { label: 'Double-Declining Balance', value: '$9.6M Year 1, front-loaded', explain: '2/25 of the whole $120M is $9.6M, which is 2.4 times the straight-line charge. Notice it is taken on the full $120M: DDB ignores salvage value until the very end of the schedule.' }, { label: 'Units-of-Production', value: 'Varies with usage', explain: 'In a grounded year this can fall near zero and in a heavy flying year it can beat DDB. It is the only method where profit and actual wear on the plane move together.' }, { label: 'Total over life (all methods)', value: 'Identical: Cost − Salvage', explain: 'All three land on exactly $100M. Every extra dollar a method takes early is a dollar it cannot take later, so choosing a method moves profit between years and never creates any.' }], footer: 'Same total cost, only the TIMING of expense differs', sentiment: 'positive' };
-const AA13_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Capitalize vs. Expense: $100M Quarterly Cost', rows: [{ label: 'Correct: Expense immediately', value: '−$100M to profit this quarter', explain: 'The full $100M lands on one income statement, so the quarter reads as badly as it actually went. This is the honest version and it is the one nobody wanted to publish.' }, { label: 'WorldCom fraud: Capitalize as asset', value: 'Only −$10M/year depreciation', explain: 'Call it an asset with a 10 year life and only $10M of depreciation shows up instead of the full $100M. That leaves 90 percent of a cost you already paid sitting on the balance sheet as something you supposedly own.' }, { label: 'Quarterly profit inflation', value: '+$90M per item, per quarter', explain: 'That $90M is pure paper. The cash went out the door either way: WorldCom still wrote the check to the phone carriers, so the bank balance knew the truth while the income statement did not.' }, { label: 'Total fraud', value: '$11 billion', explain: '$11 billion is that same $100M move repeated about 110 times. No single entry looked big enough to stop, which is exactly why it ran for years before anyone caught it.' }], footer: 'WorldCom turned operating expenses into fake assets', sentiment: 'negative' };
+const AA13_TEACH1: AnimatedVisual = { type: 'bars', title: 'Year 1 of a $1,200 Laptop (Example)', items: [{ label: 'The same every year', value: 300, displayValue: '$300', sprite: 'calendar', explain: 'That’s straight-line, over 4 years.' }, { label: 'More at the start', value: 600, displayValue: '$600', sprite: 'chart-down', explain: 'That’s double-declining. It counts twice as much in year 1.' }, { label: 'By how much you use it', value: 120, displayValue: '$120', sprite: 'stopwatch', explain: 'You used up 10% of its life, so count 10% of the cost.' }], sentiment: 'positive' };
+const AA13_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Spread It Out, or Count It Now?', rows: [{ label: 'A delivery truck', value: 'Spread it out', explain: 'You’ll use it for years.' }, { label: 'A new oven', value: 'Spread it out', explain: 'It’ll make a lot of pizza.' }, { label: 'This month’s phone bill', value: 'Count it now', explain: 'Next month, it’s gone.' }, { label: 'Lunch for the team', value: 'Count it now', explain: 'It’s gone by 1 p.m.' }], sentiment: 'positive' };
 
 // ─── LESSON 14 (Receivables & Working Capital) ───
-const AA14_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Accounts Receivable Aging Schedule', rows: [{ label: 'Current', value: '$5.0M, 2% expected bad', percent: 20, explain: '$5 million in the newest bucket and only $100,000 of it is expected to go bad. Nearly six of every ten dollars in the whole book live here, which is what a healthy aging schedule looks like: boring at the top.' }, { label: '30 days', value: '$2.0M, 5% expected bad', percent: 40, explain: '$2 million that is already late, and the expected loss more than doubles, from 2 cents on the dollar to 5. Thirty days of slippage is enough to change the odds that much.' }, { label: '60 days', value: '$1.0M, 15% expected bad', percent: 65, explain: 'This bucket holds one fifth as much money as the current bucket, $1 million against $5 million, and still produces a bigger expected loss: $150,000 against $100,000.' }, { label: '90+ days', value: '$0.5M, 50% expected bad', percent: 100, explain: 'The thinnest slice, $500,000, and the company expects to lose half of it. That single bucket contributes $250,000 of the $600,000 total allowance, so under 6% of the book drives 42% of the damage.' }], footer: 'Older receivables = higher uncollectibility, rising DSO is a red flag', sentiment: 'negative' };
-const AA14_TEACH2: AnimatedVisual = { type: 'flow', title: 'Catching Receivables Fraud', nodes: [{ label: 'DSO trending above industry peers', color: '#EF4444', sprite: 'chart-up', explain: 'Peers collect in about 45 days and this company takes 91. That gap is not a style choice about credit terms, it is either customers who cannot pay or sales that were never real.' }, { label: '90+ day aging bucket growing', color: '#F59E0B', sprite: 'bar-chart', explain: 'The aging schedule already writes off half of everything in the 90+ bucket. A company letting that bucket swell is piling up the exact receivables it has itself admitted it will never collect.' }, { label: 'AR growing faster than revenue', color: '#EF4444', sprite: 'arrow-split', explain: 'Real sales create receivables in proportion. When AR climbs 50% and revenue climbs 10%, five dollars of paper are appearing for every one dollar of extra selling.' }, { label: 'Allowance not rising with AR', color: '#F59E0B', sprite: 'shield', explain: 'The allowance is management\'s own guess at what will go bad, and every dollar left unreserved stays in net income. Freezing it while AR climbs is the cheapest way there is to hold up a profit number.' }], footer: 'Satyam fabricated $1B in receivables from fake customers', sentiment: 'negative', sprite: 'magnifier' };
+const AA14_TEACH1: AnimatedVisual = { type: 'bars', title: 'Will They Ever Pay You? (Example)', items: [{ label: 'They’re on time', value: 98, displayValue: '98% will pay', sprite: 'check-badge', explain: 'Hardly anybody skips out.' }, { label: 'Two months late', value: 85, displayValue: '85% will pay', sprite: 'hourglass', explain: 'Now you should call them.' }, { label: 'Three months late', value: 50, displayValue: 'Half will pay', sprite: 'question', explain: 'It’s a coin flip. Plan on losing some of it.' }], sentiment: 'negative' };
+const AA14_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Is It a Real Sale?', rows: [{ label: 'They bought it and paid', value: 'Yes', explain: 'The cash is there.' }, { label: 'They’re a week late', value: 'Probably', explain: 'People forget.' }, { label: 'They’re a year late, and still “buying”', value: 'Look closer', explain: 'Why would you keep selling to them?' }, { label: 'Nobody can find them', value: 'No', explain: 'You can’t sell to a ghost.' }], sentiment: 'negative' };
 
 // ─── LESSON 15 (Payroll, SBC & Pensions) ───
-const AA15_TEACH1: AnimatedVisual = { type: 'stack', title: 'True Cost of a $100,000 Employee', total: '~$178,000', segments: [{ label: 'Base Salary', value: '$100,000', percent: 56, color: '#10B981', explain: 'This is the only number that ever appears on the offer letter, and it is 56 percent of what the company actually spends. The person earning it never sees the other 44 percent.' }, { label: 'Stock Compensation', value: '$30,000', percent: 17, color: '#A451E6', explain: 'Thirty thousand dollars of expense with no cash leaving the building. It is paid in newly issued shares, so the bill lands on existing shareholders, each of whom now owns a slightly thinner slice.' }, { label: 'Health Insurance', value: '$18,000', percent: 10, color: '#3B82F6', explain: 'One person\'s health plan costs the company exactly as much as the entire retirement contribution, and more than all the payroll taxes combined. It is the block nobody negotiates over.' }, { label: '401(k) + Pension', value: '$18,000', percent: 10, color: '#F59E0B', explain: 'A match is a known cost that ends the day it is paid. A pension is a promise that can keep growing for 40 years after this employee walks out, which is how GE ended up $77 billion deep.' }, { label: 'Employer Payroll Taxes', value: '$12,000', percent: 7, color: '#EF4444', explain: 'Roughly $7,650 of this is the employer copying the worker\'s own FICA deduction dollar for dollar. The other $4,350 is unemployment tax and workers\' comp, which is why the block reads $12,000 and not $7,650.' }], footer: 'True employer cost is 1.3x, 1.8x the base salary', sentiment: 'positive' };
-const AA15_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Defined Benefit vs. Defined Contribution', rows: [{ label: 'Defined Contribution (401k)', value: 'Employee bears investment risk', explain: 'The company pays the match, expenses it, and closes the file that same year. If the market falls 30 percent the account shrinks and nothing at all appears on the employer\'s balance sheet.' }, { label: 'Defined Benefit (Pension)', value: 'Employer bears ALL investment risk', explain: 'The promise is a fixed check for life, so the employer is guessing how long you live and what its investments earn. Miss on either guess and the company funds the shortfall out of its own cash.' }, { label: 'GE pension obligation', value: '$77 billion', explain: 'Seventy-seven billion owed to people who had already stopped working, with $15 billion of it unfunded. GE had to send catch-up cash to retirees instead of spending it on engines and research.' }, { label: 'US unfunded corporate pensions', value: 'Over $3.5 trillion', explain: 'Detroit filed the largest municipal bankruptcy in US history over $3.5 billion of unfunded promises. The corporate number is a thousand times larger: pensions granted decades ago landing on income statements written today.' }], footer: 'A 0.5% discount-rate change can swing the liability 5-10%', sentiment: 'negative' };
+const AA15_TEACH1: AnimatedVisual = { type: 'flow', title: 'You Work Monday. You Get Paid Friday.', nodes: [{ label: 'Monday night', value: 'They owe you $200', sprite: 'briefcase', explain: 'You did the work, but you don’t have the money yet.' }, { label: 'Wednesday night', value: 'They owe you $600', sprite: 'calendar', explain: 'It adds up every day.' }, { label: 'Friday', value: 'You get $1,000', sprite: 'paycheck', explain: 'Now they owe you nothing.' }] };
+const AA15_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Who Takes the Risk?', rows: [{ label: 'A pension', value: 'Your company', explain: 'If the money runs low, it has to add more.' }, { label: 'A 401(k)', value: 'You', explain: 'If the money runs low, that’s your problem.' }, { label: 'You live to 100', value: 'Pension: still paying', explain: 'With a 401(k), you could run out.' }], sentiment: 'negative' };
 
 // ─── LESSON 16 (Corporate Taxation) ───
-const AA16_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Book vs. Tax: $100M Temporary Difference', rows: [{ label: 'GAAP book income', value: '$500M (straight-line depreciation)', explain: 'Straight-line charges the same depreciation every year, so this $500M is the smooth version investors can compare across a decade.' }, { label: 'Taxable income', value: '$400M (MACRS accelerated)', explain: 'MACRS front-loads the write-off, so the tax return counts $100M more expense this year. Less profit on the IRS copy means a smaller check.' }, { label: 'Deferred Tax Liability created', value: '$100M × 21% = $21M', explain: 'The company holds $21M this year that it will hand over later, and the government charges no interest on the wait. That is why CFOs hunt for timing differences.' }, { label: 'Permanent differences', value: 'Never reverse (muni interest, fines)', explain: 'These never flip back. Municipal bond interest is income you are never taxed on, a fine is a cost you can never deduct, so they bend the effective rate forever rather than for one year.' }], footer: 'A DTL is an interest-free loan from the government', sentiment: 'positive' };
-const AA16_TEACH2: AnimatedVisual = { type: 'flow', title: 'International Tax: Profit Shifting & the Global Floor', nodes: [{ label: 'Transfer pricing shifts profit', color: '#EF4444', sprite: 'funnel', explain: 'One subsidiary invoices another for a brand or a patent. Nothing physical moves, no outside customer is involved, and the profit lands wherever that invoice was sent.' }, { label: 'Profits land in low-tax havens (~2%)', color: '#F59E0B', sprite: 'vault', explain: '2% against the 35% US rate of the time. On $10B of profit that gap is $3.3B a year, which is the whole reason the structure was built.' }, { label: 'OECD Pillar Two: 15% minimum tax', color: '#3B82F6', sprite: 'safety-net', explain: 'From 2024 there is a floor under the whole game. Paying 2% no longer ends the story, because the tax up to 15% is still owed to somebody.' }, { label: 'Home country collects the top-up', color: '#10B981', sprite: 'house', explain: 'If Ireland took 2%, the parent\'s home country bills the other 13%. Moving the profit stops shrinking the bill, so the haven loses its whole point.' }], footer: 'EU ordered Apple to repay $14.3B to Ireland', sentiment: 'positive', sprite: 'globe' };
+const AA16_TEACH1: AnimatedVisual = { type: 'comparison', title: 'You Buy a $100 Tool (Example)', rows: [{ label: 'This year', value: 'You pay less tax', explain: 'The tax rules let you count the whole cost right away.' }, { label: 'Next year', value: 'You pay more tax', explain: 'You’ve got no cost left to count.' }, { label: 'In the end', value: 'It’s the same tax', explain: 'You just got to pay it later.' }], sentiment: 'positive' };
+const AA16_TEACH2: AnimatedVisual = { type: 'flow', title: 'How a Profit Moves (Example)', nodes: [{ label: 'A store sells a game', value: '$100 comes in', sprite: 'coin', explain: 'That’s in a country with a 21% tax.' }, { label: 'It pays its own company', value: '$90 to an island', sprite: 'plane', explain: 'It says that’s “for using our name.”' }, { label: 'The store’s profit', value: '$10, taxed at 21%', sprite: 'tax-form', explain: 'That’s about $2 of tax.' }, { label: 'The island’s profit', value: '$90, taxed at 0%', sprite: 'umbrella', explain: 'That’s $0 of tax.' }] };
 
 // ─── LESSON 17 (Budgeting & Variance Analysis) ───
-const AA17_TEACH1: AnimatedVisual = { type: 'flow', title: 'The Master Budget Cascade', nodes: [{ label: 'Sales Budget (units & revenue)', color: '#A451E6', sprite: 'cart', explain: 'Everything below this box is a multiplication of this one guess. Forecast 12,000 units when 9,000 sell and every budget under it is 33 percent wrong before anyone makes a single mistake.' }, { label: 'Production Budget', color: '#3B82F6', sprite: 'factory', explain: 'Units to build is not the same as units to sell. Add the inventory you want sitting there at year end, subtract what is already in the warehouse.' }, { label: 'Materials, Labor & Overhead Budgets', color: '#F59E0B', sprite: 'paycheck', explain: 'These three turn units into dollars: pounds of steel per unit, hours of labor per unit, and the factory costs that run whether you build anything or not.' }, { label: 'Cash Budget', color: '#EF4444', sprite: 'calendar', explain: 'This is the only budget about timing. Bill $10M in December and collect it in February and you are profitable in one month and unable to make payroll in the next.' }, { label: 'Pro Forma Financial Statements', color: '#10B981', sprite: 'certificate', explain: 'The cascade ends in the same three statements from lessons 3, 4 and 5, just built forward from a forecast instead of backward from receipts.' }], footer: 'A cash flow crisis kills more businesses than unprofitability', sentiment: 'positive', sprite: 'funnel' };
-const AA17_TEACH2: AnimatedVisual = { type: 'grid', title: 'Advanced Variance Decomposition', items: [{ label: 'Sales Mix Variance', value: 'Profit impact of shifting product mix', color: '#A451E6', sprite: 'scales', explain: 'Shift 200 of your 1,000 units from a $100 item at 40 percent margin to a $50 item at 20 percent and revenue drops 10 percent while gross profit drops 15 percent. Same unit count, worse blend.' }, { label: 'Spending Variance', value: 'Overhead spent vs. expected', color: '#F59E0B', sprite: 'credit-card', explain: 'This is the piece of overhead you actually controlled: the rate you paid for power, rent and supervision, held apart from how many units you ran.' }, { label: 'Volume Variance', value: 'Fixed overhead over/under-applied', color: '#3B82F6', sprite: 'ladder', explain: 'Fixed overhead does not shrink when output does, so it gets spread across whatever you built. Build 8,000 units instead of 10,000 and each one has to absorb 25 percent more rent.' }, { label: 'Management by Exception', value: 'Investigate only material variances', color: '#10B981', sprite: 'flame', explain: 'A CFO looking at 50 line items cannot chase all 50. Set a threshold, say 5 percent or $50K, and the three lines above it get every minute of attention.' }], footer: 'Focus management attention on variances that move profit', sentiment: 'positive', sprite: 'pie-slice' };
+const AA17_TEACH1: AnimatedVisual = { type: 'flow', title: 'A Plan for a Lemonade Stand (Example)', nodes: [{ label: 'Sell 100 cups', value: '$200 comes in', sprite: 'cart', explain: 'Always start here.' }, { label: 'Buy lemons and cups', value: '$80 goes out', sprite: 'food', explain: 'More cups means more lemons.' }, { label: 'Pay your helper', value: '$50 goes out', sprite: 'crowd', explain: 'They get paid either way.' }, { label: 'What’s left', value: '$70', sprite: 'piggy-bank', explain: 'That’s your profit, if it all goes to plan.' }] };
+const AA17_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Which Surprise Comes First?', rows: [{ label: 'Napkins', value: '$2 over', explain: 'Let it go.' }, { label: 'Cheese', value: '$300 over', explain: 'Go look at this one now.' }, { label: 'Lights', value: '$5 under', explain: 'That’s nice, but it’s tiny.' }], sentiment: 'negative' };
 
 // ─── LESSON 18 (Consolidation & Group Accounting) ───
-const AA18_TEACH1: AnimatedVisual = { type: 'flow', title: 'Consolidation: Combining Parent + Subsidiary', nodes: [{ label: 'Add assets, liabilities, revenue line-by-line', color: '#3B82F6', sprite: 'calculator', explain: 'Line by line means all of it, not the share you own. A parent holding 80 percent still drops 100 percent of the subsidiary\'s revenue into consolidated revenue, and the outside 20 percent gets settled further down as NCI.' }, { label: 'Eliminate parent investment vs. sub equity', color: '#F59E0B', sprite: 'receipt', explain: 'The investment account is the parent\'s receipt for buying the sub, and the sub\'s equity is the same money seen from the other side. Keep both and the group counts one purchase twice.' }, { label: 'Eliminate ALL intercompany transactions', color: '#EF4444', sprite: 'cart', explain: 'ALL is doing real work in that label. Loans between subsidiaries, dividends paid upward, and receivables owed sideways all come out too. The trap is inventory the group sold to itself and still holds, because the profit on it was never earned from anyone outside.' }, { label: 'Recognize goodwill; separate NCI', color: '#10B981', sprite: 'gem', explain: 'Goodwill is never amortized away, it just sits on the books until an annual test rules it is worth less. The NCI half of this step is the slice of the subsidiary the parent does not own, parked in equity so a fully consolidated balance sheet still balances.' }], footer: 'Consolidated statements show only EXTERNAL activity', sentiment: 'positive', sprite: 'funnel' };
-const AA18_TEACH2: AnimatedVisual = { type: 'flow', title: 'Off-Balance-Sheet: Enron\'s SPE Loophole', nodes: [{ label: 'Enron created 3,000+ SPEs', color: '#EF4444', sprite: 'crowd', explain: 'Three thousand entities is not bookkeeping, it is camouflage. Nobody outside the company could read 3,000 separate sets of books, so nobody could point at the ones holding the losses.' }, { label: 'Just 3% outside equity avoided consolidation', color: '#EF4444', sprite: 'key', explain: 'The old rule let an entity stay off your books if outsiders funded 3 percent of its equity. Enron kept 97 percent of the risk and still reported the thing as somebody else\'s problem.' }, { label: '$38B debt hidden off balance sheet', color: '#EF4444', sprite: 'bill', explain: 'That 38 billion never touched the liabilities line anyone could see. Every leverage ratio from lesson 2, debt to equity included, was being calculated on a number missing its largest piece.' }, { label: 'Reform: FIN 46R / ASC 810 consolidates VIEs', color: '#10B981', sprite: 'certificate', explain: 'The fix stopped counting shares and started asking who eats the losses. Ownership percentage became evidence rather than the test itself, so an entity you hold no shares in at all can still be dragged onto your balance sheet.' }], footer: 'Post-Enron rules closed the loophole, control means consolidation', sentiment: 'negative', sprite: 'vault' };
+const AA18_TEACH1: AnimatedVisual = { type: 'flow', title: 'Add Them Up, Then Take Some Out', nodes: [{ label: 'The big company', value: 'It sold $100', sprite: 'factory', explain: 'It all went to other people.' }, { label: 'The little one', value: 'It sold $40', sprite: 'house', explain: '$10 of that went to the big one.' }, { label: 'Take out the $10', value: 'They sold it to themselves', sprite: 'scale-tip', explain: 'That’s like paying yourself for a cookie.' }, { label: 'One report', value: '$130', sprite: 'certificate', explain: 'Only sales to other people count.' }] };
+const AA18_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Do You Count It?', rows: [{ label: 'You own all of it', value: 'Yes', explain: 'It’s yours.' }, { label: 'You own 60%', value: 'Yes, all of it', explain: 'Then you say that 40% belongs to other people.' }, { label: 'You own 30%', value: 'Just your share', explain: 'You count 30% of its profit.' }, { label: 'You own none, but you run it', value: 'Yes', explain: 'That’s the rule Enron got around.' }], sentiment: 'positive' };
 
 // ─── LESSON 19 (IFRS vs. US GAAP) ───
-const AA19_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Principles vs. Rules: IFRS vs. US GAAP', rows: [{ label: 'IFRS, principles-based', value: '~2,500 pages | judgment-driven', explain: '2,500 pages is about one thick textbook. It cannot possibly name every deal, and that is deliberate: the rest is left to judgment.' }, { label: 'US GAAP, rules-based', value: '25,000+ pages | bright-line tests', explain: 'Ten times the pages of IFRS. GAAP tries to write down the answer in advance, so you look a treatment up instead of arguing it.' }, { label: 'IFRS philosophy', value: 'Substance over form', explain: 'The tiebreaker question is what actually happened, not what the contract is called. If a lease is a purchase in disguise, IFRS books a purchase.' }, { label: 'US GAAP risk', value: 'Bright-line gaming (Enron SPEs)', explain: 'A bright line tells you exactly where to stand beside it. Enron kept billions in debt off its books by funding outside entities with the bare minimum of independent equity the rule asked for, 3 percent, and every figure stayed technically correct.' }], footer: 'Two philosophies, two ways to see the same transaction', sentiment: 'positive' };
-const AA19_TEACH2: AnimatedVisual = { type: 'grid', title: 'Convergence vs. Persistent Differences', items: [{ label: 'Converged: Revenue', value: 'ASC 606 / IFRS 15, same 5-step model', color: '#10B981', sprite: 'handshake', explain: 'Both sides now walk the same five steps, so the top line is the one number you can carry across the border with no adjustment at all.' }, { label: 'Converged: Leases', value: 'ASC 842 / IFRS 16, on balance sheet', color: '#10B981', sprite: 'key', explain: 'Before this, a US airline could rent its whole fleet and show almost no debt for it. Now both frameworks drag the lease onto the balance sheet, so debt loads finally line up.' }, { label: 'Differs: LIFO', value: 'GAAP allows, IFRS bans', color: '#EF4444', sprite: 'cart', explain: 'This one pays cash. In inflation, LIFO sends the newest and priciest units into COGS, so a US firm reports less profit and hands less to the tax office than its identical IFRS twin. Lesson 12 covered the method itself.' }, { label: 'Differs: R&D & Impairment Reversal', value: 'IFRS capitalizes / reverses; GAAP does not', color: '#EF4444', sprite: 'seedling', explain: 'Two identical pharma firms spend $500M. The IFRS one can park $200M on the balance sheet as an asset the US one already expensed, and it can write a damaged asset back up later. The US write-down is permanent.' }], footer: 'A $5B reported-asset gap can come purely from the framework', sentiment: 'positive', sprite: 'arrow-split' };
+const AA19_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Who Uses Which Rules?', rows: [{ label: 'Most of the world', value: 'IFRS', explain: 'That’s over 140 countries.' }, { label: 'American companies', value: 'US GAAP', explain: 'The US has its own rules.' }, { label: 'A foreign company in the US', value: 'It can use IFRS', explain: 'So check which rules it used before you compare.' }], sentiment: 'positive' };
+const AA19_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Same Rule, or Not?', rows: [{ label: 'When a sale counts', value: 'Same', explain: 'You’ve earned it when you’ve done the work.' }, { label: 'Saying you sold the newest one', value: 'Only in the US', explain: 'That’s LIFO, and world rules ban it.' }, { label: 'Spreading out research costs', value: 'Mostly world rules', explain: 'The US makes you count almost all of it now.' }, { label: 'Raising a building’s price', value: 'Only world rules', explain: 'The US keeps what you paid.' }], sentiment: 'positive' };
 
 // ─── LESSON 20 (Nonprofit & Government Accounting) ───
-const AA20_TEACH1: AnimatedVisual = { type: 'flow', title: 'Fund Accounting: Money With Strings', nodes: [{ label: 'Donations flow into separate funds', color: '#A451E6', sprite: 'coin', explain: 'One organization, many sets of books. A company keeps one ledger, a university can be running thousands of funds at once, each with its own rules.' }, { label: 'Without donor restrictions', color: '#10B981', sprite: 'bank', explain: 'This is the pot that pays the electric bill, and it is usually the smallest one. That is the quiet reason charities beg for gifts with no strings.' }, { label: 'With donor restrictions (purpose/time)', color: '#F59E0B', sprite: 'calendar', explain: 'Two kinds of string: what for, and when. A gift marked for 2026 is real money sitting in the bank that you are not allowed to spend in 2025.' }, { label: 'Spent on program, mgmt & fundraising', color: '#3B82F6', sprite: 'receipt', explain: 'On the way out, every dollar gets stamped with one of these three labels, and donors judge the entire organization on how that split comes out.' }], footer: 'Harvard spends ~5% of its $50.7B endowment annually', sentiment: 'positive', sprite: 'scales' };
-const AA20_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Nonprofit Financial Health Metrics', rows: [{ label: 'Program Expense Ratio', value: '>85% good | >90% excellent', percent: 90, explain: 'The step from 85 to 90 sounds tiny. On a charity spending $400M it is $20M, which is the difference between more overhead and twenty million dollars of actual work.' }, { label: 'Fundraising Efficiency', value: '<$0.10 per $1 raised (top performers)', percent: 90, explain: 'At ten cents, raising $5M costs $500,000. A charity at fifty cents has to raise $10M to hand the same $5M to the mission, which is why it asks you twice as often.' }, { label: 'Endowment Spending Rate', value: '~5% rule preserves principal', explain: '5% of Harvard\'s $50.7B is about $2.5B a year, and it only works because returns above inflation quietly refill what was just spent. Take 8% and the principal shrinks every single year.' }, { label: 'Form 990', value: 'Publicly filed, primary transparency tool', explain: 'Corporate tax returns are private. Every nonprofit\'s is public, so you can look up the CEO\'s pay at any charity in the country before you hand it $20.' }], footer: 'Accountability metrics replace the bottom line', sentiment: 'positive' };
+const AA20_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Three Jars of Money', rows: [{ label: '“This is for library books”', value: 'Only books', explain: 'You can’t buy pizza with it.' }, { label: '“Use it for anything”', value: 'Anything they need', explain: 'Even pizza!' }, { label: '“Save it forever”', value: 'Only spend what it earns', explain: 'The rest stays in the jar.' }], sentiment: 'positive' };
+const AA20_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Where Does Your $100 Go? (Example)', rows: [{ label: 'Charity A', value: '$90 helps people', explain: 'Only $10 goes to the office and ads.' }, { label: 'Charity B', value: '$40 helps people', explain: 'So $60 goes to the office and ads. Look at its Form 990.' }], sentiment: 'positive' };
 
 // ─── LESSON 21 (Managerial Decision-Making) ───
-const AA21_TEACH1: AnimatedVisual = { type: 'line', title: 'Cost-Volume-Profit: Reaching Break-Even', points: [{ label: '0 units', value: '-$60,000', explain: 'Sell nothing all year and you are still $60,000 down. That is the fixed cost arriving on its own, before a single unit leaves the building.' }, { label: 'Break-even 3,000', value: '$0', explain: 'Three thousand units at $20 of margin each is exactly $60,000, which cancels the fixed cost to the dollar. Unit 3,001 is where profit actually begins.' }, { label: '5,000 units', value: '$40,000', explain: 'Going from 3,000 to 5,000 units is a 67 percent rise in sales, and profit goes from nothing to $40,000. Past break-even, every unit hands you its whole $20.' }], trend: 'up', footer: 'Operating leverage magnifies every move past break-even', sentiment: 'positive' };
-const AA21_TEACH2: AnimatedVisual = { type: 'grid', title: 'Decision Frameworks: Only Relevant Costs Matter', items: [{ label: 'Make-or-Buy', value: 'Internal relevant cost vs. supplier price', color: '#A451E6', sprite: 'factory', explain: 'The $60 full cost is the trap. Twenty dollars of it is allocated overhead that keeps arriving after you outsource, so the honest comparison is $40 variable against the $45 quote, and making wins by $5.' }, { label: 'Special Order', value: 'Accept if price > incremental cost', color: '#3B82F6', sprite: 'price-tag', explain: 'A $120 room looks like a deep cut off the $200 rate until you notice the room costs $40 to turn over. Thirty empty rooms at $80 of margin is $2,400 that would otherwise have been zero.' }, { label: 'Segment Discontinuation', value: 'Compare CM vs. avoidable costs only', color: '#F59E0B', sprite: 'scale-tip', explain: 'A store with $500,000 of revenue and $400,000 of costs looks thin until you find that $100,000 is corporate overhead that survives the closure. Avoidable costs are $300,000, so the store is handing you $200,000.' }, { label: 'Ignore', value: 'Sunk costs & allocated overhead', color: '#EF4444', sprite: 'lock', explain: 'Boeing had already spent $15B when the quality problems surfaced. No decision made afterward could bring any of it back, so its correct weight in the next choice was zero.' }], footer: 'Allocated overhead that does not change is irrelevant', sentiment: 'positive', sprite: 'arrow-split' };
+const AA21_TEACH1: AnimatedVisual = { type: 'comparison', title: 'It Costs $10,000 to Fly (Example)', rows: [{ label: '50 people buy a $100 seat', value: 'You lose $5,000', explain: 'You still have to pay for the whole flight.' }, { label: '100 people do', value: 'You break even', explain: 'Every cost is covered.' }, { label: '150 people do', value: 'You make $5,000', explain: 'After 100 seats, it’s nearly all profit.' }], sentiment: 'positive' };
+const AA21_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Does This Cost Matter Now?', rows: [{ label: 'What you’ve already spent', value: 'No', explain: 'It’s gone, no matter what you pick.' }, { label: 'Rent you’ll pay either way', value: 'No', explain: 'It won’t change.' }, { label: 'The cost of making one more', value: 'Yes', explain: 'It only happens if you say yes.' }, { label: 'What somebody else charges', value: 'Yes', explain: 'You could pay them instead.' }], sentiment: 'positive' };
 
 // ─── LESSON 22 (Financial Analysis & Quality of Earnings) ───
-const AA22_TEACH1: AnimatedVisual = { type: 'flow', title: 'DuPont: Decomposing Return on Equity', nodes: [{ label: 'Net Profit Margin (NI / Revenue)', color: '#10B981', sprite: 'piggy-bank', explain: 'GE kept 5 cents out of every sales dollar. Walmart keeps 2.5 cents. That thin slice is the entire cushion when sales dip, and GE was working with five cents of it.' }, { label: '× Asset Turnover (Revenue / Assets)', color: '#3B82F6', sprite: 'factory', explain: 'GE ran its asset base through the till 1.0 times a year, Walmart 2.5 times. Walmart earns half the margin per dollar and still wins here, because it collects that margin two and a half times as often.' }, { label: '× Equity Multiplier (Assets / Equity)', color: '#F59E0B', sprite: 'bank', explain: '4.0x means the owners put in $1 and control $4 of assets, so $3 of every $4 came from lenders. That is 75% of the company funded by people who get paid before the owners do.' }, { label: '= Return on Equity', color: '#A451E6', sprite: 'coin', explain: '5% x 1.0 x 4.0 gives GE 20%. Run the same three for Walmart, 2.5% x 2.5 x 3.0, and you get about 19%. Two nearly identical ROEs, and only the middle number tells you which one survives a bad year.' }], footer: 'Margin-driven ROE is durable; leverage-driven ROE is fragile', sentiment: 'positive', sprite: 'calculator' };
-const AA22_TEACH2: AnimatedVisual = { type: 'grid', title: 'Red Flags & the Beneish M-Score', items: [{ label: 'Beneish M-Score', value: 'Above −1.78 = likely manipulation', color: '#EF4444', sprite: 'bar-chart', explain: 'The whole scale is negative, so -1.2 is above the line and -3.0 is comfortably below it. Being right 76% of the time means one in four flags is a false alarm, so the score buys you a reason to dig, not a conclusion.' }, { label: 'Rising DSRI', value: 'Receivables growing faster than sales', color: '#F59E0B', sprite: 'bill', explain: 'Sales up 10% while receivables are up 30% means the sale got booked and the cash did not arrive. The revenue is on the income statement and the money is still sitting with the customer.' }, { label: 'Auditor / CFO changes', value: 'Governance warning signs', color: '#F59E0B', sprite: 'briefcase', explain: 'Nobody signs their name to numbers they cannot defend. A CFO resigning and a Big Four auditor being replaced by a small firm in the same year is the two people with the clearest view of the books both choosing to leave.' }, { label: 'Promoted non-GAAP metrics', value: 'WeWork "Community Adjusted EBITDA"', color: '#EF4444', sprite: 'newspaper', explain: 'WeWork\'s version excluded rent. For a company whose entire business is leasing buildings, rent is the single biggest bill it has, so the headline number measured the business with its largest cost deleted.' }], footer: 'M-Score flags manipulators with ~76% accuracy', sentiment: 'negative', sprite: 'flame' };
+const AA22_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Three Ways to Make More', rows: [{ label: 'Keep more of each dollar', value: 'A fancy watch store', explain: 'It doesn’t sell many, but it makes a lot on each one.' }, { label: 'Sell faster', value: 'A grocery store', explain: 'It makes a little on each thing, and sells tons of them.' }, { label: 'Borrow more', value: 'Careful!', explain: 'It works until something goes wrong.' }], sentiment: 'positive' };
+const AA22_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Four Things That Should Bug You', rows: [{ label: 'Customers owe a lot more', value: 'But sales barely grew', explain: 'Did they really buy anything?' }, { label: 'A new checker', value: 'It’s a tiny office', explain: 'What was wrong with the old one?' }, { label: 'The money boss quits', value: 'Nobody says why', explain: 'They know the numbers better than you do.' }, { label: '“If you don’t count rent…”', value: 'Then it’s a profit', explain: 'You have to count rent.' }], sentiment: 'negative' };
 
 // ─── LESSON 23 (Accounting Information Systems) ───
-const AA23_TEACH1: AnimatedVisual = { type: 'flow', title: 'ERP: One Transaction, Many Updates', nodes: [{ label: 'Customer order entered once', color: '#A451E6', sprite: 'receipt', explain: 'Once is the load bearing word. Nobody keys this order again into the warehouse system, then again into the ledger, then again into billing, so there is never a second version of it to reconcile.' }, { label: 'Inventory reduced automatically', color: '#3B82F6', sprite: 'hourglass', explain: 'The stock count drops in the same second the order lands, so the number on the warehouse shelf and the number on the balance sheet cannot drift apart during the day.' }, { label: 'Journal entry posted to General Ledger', color: '#F59E0B', sprite: 'book', explain: 'This is the debit and credit from lesson 6, written by software instead of a person. The rule did not change, only who holds the pen.' }, { label: 'AR updated; revenue recognized (ASC 606)', color: '#10B981', sprite: 'check-badge', explain: 'The ASC 606 test from lesson 11 is coded into the system, so the sale becomes revenue when control passes to the customer, not at the moment somebody typed the order.' }], footer: 'ERP creates a single source of financial truth', sentiment: 'positive', sprite: 'arrow-split' };
-const AA23_TEACH2: AnimatedVisual = { type: 'grid', title: 'Emerging Tech in Accounting', items: [{ label: 'RPA', value: 'Automates tasks, 25-50% cost cut', color: '#3B82F6', sprite: 'clock', explain: 'A bot clears 1,000 invoices in the time a clerk clears a few dozen. That is why the cost of the process falls by a quarter to a half, not by three percent.' }, { label: 'AI in Auditing', value: 'Tests 100% of transactions, not 1-5%', color: '#A451E6', sprite: 'magnifier', explain: 'Read the small number first: sampling 1 to 5 percent means at least 95 of every 100 entries were never opened by anyone. Going to 100 percent is not a bigger sample, it is the end of sampling.' }, { label: 'Blockchain', value: 'Immutable triple-entry ledger', color: '#10B981', sprite: 'lock', explain: 'Immutable means last quarter cannot be quietly edited tonight. The third entry is shared with the other company, so two ledgers can no longer disagree in private.' }, { label: 'Continuous Auditing', value: 'Real-time anomaly detection', color: '#F59E0B', sprite: 'shield', explain: 'Real time means a strange entry gets flagged the night it is posted, instead of eleven months later if the annual audit happens to pull that one out of the pile.' }], footer: 'From manual ledgers to AI-powered continuous auditing', sentiment: 'positive', sprite: 'lightbulb' };
+const AA23_TEACH1: AnimatedVisual = { type: 'flow', title: 'You Type It In Once', nodes: [{ label: 'Somebody buys a bike', value: 'You type it in', sprite: 'cart', explain: 'That’s all you have to do.' }, { label: 'The storeroom', value: 'One less bike', sprite: 'factory', explain: 'It counts it for you.' }, { label: 'The bill', value: 'It gets sent', sprite: 'receipt', explain: 'Nobody has to write it out.' }, { label: 'The books', value: 'The sale’s in there', sprite: 'book', explain: 'It went in the right locker, too.' }] };
+const AA23_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Who Should Do It?', rows: [{ label: 'Type in 1,000 bills', value: 'A bot', explain: 'It doesn’t get bored or tired.' }, { label: 'Find the weird ones', value: 'AI', explain: 'It can look at every single one.' }, { label: 'Find out why they’re weird', value: 'A person', explain: 'Somebody has to go ask.' }, { label: 'Decide what’s right', value: 'A person', explain: 'You can’t blame a bot.' }], sentiment: 'positive' };
 
 const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 1, The Language of Accounting
   // ═══════════════════════════════════════════════════════════════
-  L(1,'The Language of Accounting',30,[
+  L(1,'Deon’s Messy Notebook',30,[
     // PHASE 1, HOOK
     hookOpener(
       'The Language of Accounting',
@@ -298,14 +298,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 2, Financial Ratios: X-Raying a Company
   // ═══════════════════════════════════════════════════════════════
-  L(2,'Financial Ratios: X-Raying a Company',35,[
+  L(2,'The Clue in Hertz’s Numbers',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Financial Ratios: X-Raying a Company',
-      'In 2018, Hertz had $19 billion in debt and an interest coverage ratio of just 1.2x, meaning it barely earned enough to pay interest on its loans. Any analyst reading the ratios could see the company was one bad quarter away from collapse. Two years later, COVID hit, and Hertz filed for Chapter 11 bankruptcy. The warning signs were in the ratios all along. Meanwhile, Apple\'s ratios told a different story: 26% net margins, 171% ROE, and $100 billion in annual free cash flow. Ratios don\'t just describe companies, they predict their futures.',
-      'By the end of this lesson, you\'ll master the four pillars of financial ratio analysis, liquidity, profitability, leverage, and efficiency, and be able to X-ray any company\'s financial health using real data from Apple, Amazon, and Walmart.',
+      'The Clue in Hertz’s Numbers',
+      'In 2019, Hertz took in almost $10 billion renting cars. A year later, it was broke. One bit of division showed it was in danger.',
+      'Learn four quick ways to check if a company is healthy.',
       'Comparison table showing financial ratios for Apple, Amazon, and Walmart, revealing three radically different business models through numbers',
-      { type: 'comparison', title: "Financial Ratios: X-Raying Three Giants", rows: [{ label: "Current Ratio", value: "Apple 0.99 | Amazon 1.05 | Walmart 0.82", explain: 'All three sit at or under 1.05, so on paper every one of them owes more in the next year than it holds in short term assets. They are fine anyway because cash keeps arriving daily, which is the first sign that a ratio read on its own can lie to you.' }, { label: "ROE", value: "Apple 171% | Amazon 22% | Walmart 20%", explain: 'Apple returns 171 cents of profit per dollar of book equity, about eight times Amazon and Walmart. That is not eight times the business. Apple has bought back so much stock that the equity on the bottom of the fraction has nearly vanished, so the same profit looks enormous.' }, { label: "Net Margin", value: "Apple 26.3% | Amazon 7.8% | Walmart 2.4%", explain: 'Walmart keeps 2.4 cents of each sales dollar, Apple keeps 26.3. Walmart has to ring up roughly eleven dollars of groceries to end the day where Apple ends it on one iPhone sale.' }, { label: "D/E Ratio", value: "Apple 1.76 | Amazon 0.86 | Walmart 0.73", explain: 'Apple carries the most debt per dollar of equity here, which reads as the riskiest of the three. It is the safest. The same buybacks that inflated its ROE shrank the equity underneath this ratio too, so one accounting choice moved both rows at once.' }, { label: "Asset Turnover", value: "Apple 1.09 | Amazon 1.15 | Walmart 2.50", explain: 'Walmart squeezes $2.50 of sales out of every dollar of stores, trucks and shelves, more than double Apple. Set this row against the margin row and you have the whole trade in two numbers: Walmart wins on speed, Apple wins on price.' }], footer: "Hertz: Ratios showed distress 2 years before 2020 bankruptcy filing", sentiment: 'positive' }
+      { type: 'comparison', title: 'Can They Pay Their Bills? (Example)', rows: [{ label: 'Store A', value: 'Has $230, owes $100', explain: 'It could pay every bill twice.' }, { label: 'Store B', value: 'Has $70, owes $100', explain: 'It’s $30 short, and the bills are due soon.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Ignoring the ratios', detail: 'Hertz had a debt-to-equity ratio of 10.6x in 2018, meaning it owed $10.60 for every $1 of equity. Its interest coverage ratio was just 1.2x, barely covering debt payments. Any first-year analyst could see the distress. But management kept leveraging up, buying more fleet vehicles with borrowed money. When COVID reduced travel demand by 90%, Hertz had zero cushion. Filed for Chapter 11 in May 2020 with $19 billion in debt.' },
@@ -316,31 +316,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The four pillars',
-      'Financial Ratios: Diagnosing a Company Like a Doctor',
+      'Divide One Number by Another',
       [
-        'Revenue of $10 billion tells you little. Net margin, the share of sales left as profit, tells you plenty: Apple 26%, Walmart 2.4%. Benjamin Graham started this ratio analysis in 1934. ROE compares profit with shareholders\' money.',
-      'Liquidity: current ratio, assets over bills due soon, should top 1.5. The stricter quick ratio below 1.0 warns. Leverage: Hertz owed 10.6x its equity. Interest coverage under 1.5x signals distress. Efficiency: Walmart\'s 2.5x asset turnover turns $1 into $2.50.'
+        'Take what you have, and divide it by the bills due soon. That’s your current ratio. Under 1 is risky.',
+        'What you owe, divided by what’s yours, is your debt-to-equity ratio (D/E). Asset turnover is how much you sell for each dollar of stuff you own.',
       ],
       [
-        { term: 'Current Ratio', definition: 'Current Assets divided by Current Liabilities. Measures a company\'s ability to pay short-term obligations. A ratio above 1.5 is generally healthy; below 1.0 signals potential liquidity problems.', example: 'Amazon current ratio: 1.05, relatively tight but manageable because Amazon collects from customers immediately while paying suppliers on 60-90 day terms (negative cash conversion cycle).' },
+        { term: 'Current Ratio', definition: 'What you have, divided by the bills you have to pay soon.', example: 'You have $20, and you owe your friend $10. Your ratio is 2, so you’re fine.' },
         { term: 'Return on Equity (ROE)', definition: 'Net Income divided by Shareholders\' Equity. Measures how effectively a company uses shareholder capital to generate profits. Can be inflated by high leverage.', example: 'Apple ROE: 171%, extraordinarily high, partly driven by massive stock buybacks that reduce equity. For comparison, the S&P 500 average ROE is approximately 15-18%.' },
-        { term: 'Debt-to-Equity Ratio (D/E)', definition: 'Total Debt divided by Total Equity. Measures financial leverage. Higher ratios mean more debt-funded operations and greater risk of financial distress.', example: 'Hertz D/E: 10.6x, extremely leveraged. For every $1 of equity, Hertz owed $10.60. By contrast, Apple D/E: 1.76x, comfortable leverage given its massive cash flows.' },
-        { term: 'Asset Turnover', definition: 'Revenue divided by Total Assets. Measures how efficiently a company uses its assets to generate sales. Higher turnover means more productive asset utilization.', example: 'Walmart asset turnover: 2.50x, each dollar of assets generates $2.50 in revenue (high-volume, low-margin model). Apple: 1.09x, lower turnover but vastly higher margins.' }
+        { term: 'Debt-to-Equity Ratio (D/E)', definition: 'How much you owe for each dollar that’s really yours.', example: 'You put in $5, and borrowed $20. That’s 4, which is a lot.' },
+        { term: 'Asset Turnover', definition: 'How much you sell for each dollar of stuff you own.', example: 'A $100 lemonade stand that sells $300 of lemonade has a turnover of 3.' }
       ],
       'Four-quadrant diagram showing the four pillars of ratio analysis: Liquidity (can you pay bills?), Profitability (how well do you earn?), Leverage (how much debt risk?), and Efficiency (how well do you use assets?)',
       undefined,
-      { type: 'grid', title: "The Four Pillars of Financial Ratio Analysis", items: [{ label: "LIQUIDITY", value: "Can you pay your bills? Current Ratio, Quick Ratio", color: "#60a5fa", sprite: 'bill', explain: 'This pillar asks about the next twelve months only: is there enough on hand to cover what falls due. Hertz answered 0.75 here, which means 75 cents ready for every dollar owed soon.' }, { label: "PROFITABILITY", value: "How well do you earn? ROE, ROA, Net Margin", color: "#10b981", sprite: 'coin', explain: 'This is the only pillar that asks what you keep rather than what you move. Apple keeps 26 cents a dollar and Walmart keeps 2.4, and both are healthy, so the number means nothing until you put it next to rivals in the same trade.' }, { label: "LEVERAGE", value: "How much debt risk? D/E, Interest Coverage", color: "#ef4444", sprite: 'scale-tip', explain: 'Debt lifts returns in good years and ends companies in bad ones. Hertz sat at 10.6x on this pillar while Apple sat at 1.76x, and only one of them filed Chapter 11.' }, { label: "EFFICIENCY", value: "How well do you use assets? Asset Turnover, Inventory Turnover", color: "#fbbf24", sprite: 'factory', explain: 'This pillar asks how hard the assets work. Walmart turns each dollar of assets into $2.50 of sales, which is how it survives on a 2.4% margin that would look like a rounding error at Apple.' }], footer: "Ratios reveal what raw numbers hide: the QUALITY of a company's finances", sentiment: 'positive', sprite: 'magnifier' },
+      { type: 'comparison', title: 'Four Things to Ask', rows: [{ label: 'Can it pay its bills?', value: 'Current ratio', explain: 'What it has, divided by what’s due soon.' }, { label: 'Does it owe too much?', value: 'Debt-to-equity', explain: 'What it owes, divided by what’s its own.' }, { label: 'Does it sell a lot?', value: 'Asset turnover', explain: 'Sales for each $1 of stores and stuff.' }, { label: 'Do the owners do well?', value: 'Return on equity', explain: 'Profit for each $1 the owners put in.' }], sentiment: 'positive' },
       {
-        hint: 'Press each of the four pillars. Every one holds the real number a real company posted for it, including the two pillars where Hertz was already failing in 2018.',
-        recap: 'Lesson 1 handed you three raw totals in Assets = Liabilities + Equity. A ratio is just one of those totals divided by another, and the meaning lives in the division: $19 billion of debt says nothing until you set it beside Hertz\'s equity and get 10.6x. Then read all four pillars together, because Apple\'s 0.99 current ratio looks like the same illness as Hertz until the profitability pillar shows $100 billion of cash arriving behind it.',
+        recap: 'One big number doesn’t tell you much. Divide it by another one, and you can see if a company is healthy.',
       }
     ),
     microCheck(
-      'Company A has a current ratio of 0.7 and Company B has a current ratio of 2.3. A major recession hits and revenue drops 40% for both. Which company is more likely to survive?',
-      ['Company A, because a lower current ratio means a lean operation with less idle cash tied up', 'Company B, a current ratio of 2.3 means it has 2.3x more current assets than current liabilities, providing a significant liquidity cushion to absorb the revenue shock', 'Both face equal risk, since the current ratio reveals nothing about how a recession will hit them', 'Neither, because the current ratio measures past performance and cannot predict survival odds'],
+      'Company A has $70 for every $100 it has to pay soon. Company B has $230. Then a bad year hits. Who’s more likely to make it?',
+      ['Company A, since it doesn’t waste any cash', 'Company B, since it can cover its bills', 'Both, since bad years hit everybody', 'Neither one, because they both have bills to pay'],
       1,
-      'Correct! Company B has $2.30 in current assets for every $1 in current liabilities, a strong liquidity cushion. Company A has only $0.70 for every $1 owed, meaning it already can\'t cover short-term obligations BEFORE the recession. When revenue drops 40%, Company A will likely face immediate cash crisis.',
-      'A current ratio below 1.0 means current liabilities exceed current assets, the company already can\'t pay its short-term bills. A ratio of 2.3 provides substantial buffer. During the 2008 financial crisis and COVID-19, companies with strong liquidity ratios survived while highly leveraged companies (like Hertz) collapsed.'
+      'Company B can pay all its bills, with $130 left over. Company A is already short.',
+      'Company B can pay all its bills, with $130 left over. Company A is already short.'
     ),
     interactiveGraph(
       'Ratio analysis lab',
@@ -421,20 +420,20 @@ const lessons: PathwayLesson[] = [
       ['What is DuPont Analysis?', 'ROE decomposed into Net Margin × Asset Turnover × Equity Multiplier. Reveals whether ROE is driven by profitability (good), efficiency (good), or leverage (risky).', { stat: 'One ROE, three sources', sprite: 'arrow-split' }],
       ['Why can\'t you rely on a single ratio?', 'Individual ratios can be misleading. Apple\'s current ratio of 0.99 looks weak but is irrelevant given $100B+ in free cash flow. Ratios must be analyzed together as a system, in the context of the business model.', { stat: '0.99 current ratio, $100B of cash', sprite: 'network' }]
     ]),
-    ds('Rank these companies from strongest to weakest financial health based on their ratios:', [
-      'Apple: 26% margin, 1.76x D/E, 29x interest coverage',
-      'Amazon: 7.8% margin, 0.86x D/E, 12x interest coverage',
-      'Walmart: 2.4% margin, 0.73x D/E, 9x interest coverage',
-      'Average S&P 500 company: 10% margin, 1.5x D/E, 6x interest coverage',
-      'Hertz (2018): 3% margin, 10.6x D/E, 1.2x interest coverage',
-      'A company with negative margins and D/E above 15x'
+    ds('Which company is safest? Go from the safest to the riskiest.', [
+      'Owes nothing at all',
+      'Owes 50 cents for each $1 of its own',
+      'Owes $1 for each $1 of its own',
+      'Owes $3 for each $1 of its own',
+      'Owes $10 for each $1 of its own',
+      'Owes $10 for each $1, and loses money'
     ]),
-    sc('You\'re analyzing a potential investment. The company reports 40% revenue growth and a P/E of 8x (appears cheap). But you notice accounts receivable grew 200% and operating cash flow is negative. What do you do?', [
-      { label: 'Buy aggressively, 40% growth at a P/E of 8 is a steal, and receivables growth just means customers are buying more', outcome: 'This is a classic value trap. Receivables growing 5x faster than revenue means the company is booking revenue from customers who aren\'t paying. Negative cash flow despite "profits" is the Enron/WorldCom red flag. You\'re likely buying a fraud.', correct: false },
-      { label: 'Pass on the investment, receivables growing 5x faster than revenue with negative cash flow despite reported profits is a major fraud or aggressive accounting indicator', outcome: 'Excellent analysis. Revenue-receivable divergence combined with negative operating cash flow is the #1 accounting fraud indicator. This exact pattern appeared at Enron (2001), Satyam (2009), and Wirecard (2020). When profits can\'t be traced to cash, the profits likely aren\'t real.', correct: true },
-      { label: 'Invest a small position and monitor quarterly results', outcome: 'Even a "small" position in a potential fraud can result in 100% loss. Wirecard investors who held "small positions" still lost everything when the stock went from 100 to 0 in days. When fraud indicators are this clear, the correct position size is zero.', correct: false }
+    sc('A company says its sales grew 40%. But the money its customers still owe it grew 200%, and its cash is running low. What do you do?', [
+      { label: 'Buy lots of it, because 40% is amazing', outcome: 'Those sales might not be real. If they were, the cash would be showing up.', correct: false },
+      { label: 'Stay away, since the cash isn’t showing up', outcome: 'Right. If people aren’t paying, maybe nobody really bought anything.', correct: true },
+      { label: 'Buy a little bit, just to see what happens', outcome: 'A small bite of a bad apple is still a bad apple.', correct: false }
     ]),
-    sl('What was Hertz\'s debt-to-equity ratio in 2018, two years before filing for bankruptcy?', 1, 20, 10.6, 'x'),
+    sl('A company owes $60 million. Its owners’ share is $15 million. How many dollars does it owe for each $1 of its own?', 1, 12, 4, '$', '60 divided by 15 is 4. So it owes $4 for every $1 that’s really its own.'),
     tf([
       { s: 'A current ratio below 1.0 means a company cannot cover its short-term obligations with current assets', a: true },
       { s: 'Higher ROE is always better regardless of how it\'s achieved', a: false },
@@ -450,15 +449,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('Walmart has a 2.4% net margin while Apple has 26.3%. Yet both are among the world\'s most valuable companies. How is this possible?',
+    q('Walmart keeps about 2 cents of every dollar you spend there. Apple keeps about 26. So how is Walmart still so big?',
       [
-        'Walmart is actually struggling financially, and its thin 2.4% margin proves the company is barely surviving',
-        'They use completely different business models: Walmart compensates for low margins with extremely high asset turnover (2.5x) and massive volume ($640B revenue), while Apple uses premium pricing. DuPont Analysis shows both achieve strong ROE through different paths.',
-        'Net margin is irrelevant to valuation, so the gap between Apple and Walmart tells investors nothing useful',
-        'Apple is badly overvalued, and its 26.3% margin will inevitably collapse toward Walmart\'s level over time'
+        'It’s secretly about to go broke any day now',
+        'It sells a huge amount, really fast',
+        'It makes most of its money from parking',
+        'It charges more than other stores do'
       ],
       1,
-      'DuPont Analysis reveals the answer: Walmart ROE = 2.4% margin × 2.5 turnover × 3.3 leverage = 20%. Apple ROE = 26.3% × 1.09 × 5.97 = 171%. Walmart\'s strategy is volume and efficiency; Apple\'s is premium margins. Both work brilliantly, but the strategies cannot be mixed. Walmart with Apple\'s prices would have no customers; Apple with Walmart\'s margins would have no profits.'
+      'Two cents is tiny. But Walmart sells over $600 billion a year, and 2% of that is a fortune.'
     ),
     simulationFinale(
       'Investment Analyst: Ratio-Based Due Diligence',
@@ -494,13 +493,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Financial Ratios: X-Raying a Company', [
+    summaryCards('The Clue in Hertz’s Numbers', [
       { takeaway: 'Ratios transform raw numbers into diagnostic intelligence', detail: 'Liquidity, profitability, leverage, and efficiency ratios reveal the true health of a company, information that raw revenue and profit numbers can hide. Always analyze ratios as a system, not individually.' },
       { takeaway: 'Ratios predict the future, not just describe the present', detail: 'Hertz\'s 2018 ratios (D/E 10.6x, interest coverage 1.2x) predicted its 2020 bankruptcy. Companies with deteriorating ratios are ticking time bombs, the trigger is unknown, but the outcome is predictable.' },
       { takeaway: 'Same industry, different strategies, different ratio profiles', detail: 'Apple (26% margin, 1.09x turnover) and Walmart (2.4% margin, 2.5x turnover) succeed through opposite strategies. There is no single "good" set of ratios, context and strategy determine what\'s healthy.' }
     ]),
     whatsNext(
-      'Financial Ratios: X-Raying a Company',
+      'The Clue in Hertz’s Numbers',
       'The Income Statement Deep Dive',
       'You\'ll dissect every line of an income statement, revenue recognition, COGS, gross margin, operating expenses, EBITDA, and net income, learning how companies report profits and where they hide problems.',
       25
@@ -525,14 +524,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 3, THE INCOME STATEMENT DEEP DIVE
   // ═══════════════════════════════════════════════════════════════
-  L(3,'The Income Statement Deep Dive',40,[
+  L(3,'Where Did All the Money Go?',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'The Income Statement Deep Dive',
-      'In Q4 2022, Amazon reported revenue of $149.2 billion, roughly $1.6 billion per day. But here\'s the twist: despite all that revenue, Amazon\'s net income was just $0.3 billion, a razor-thin 0.2% margin. Meanwhile, Apple reported $117.2 billion in revenue the same quarter with $30 billion in net income, a staggering 25.6% margin. Both are trillion-dollar companies. The income statement reveals why one keeps $1 out of every $4 earned, while the other keeps less than 1 cent out of every $4. This single financial statement, also called the P&L (Profit and Loss), tells you whether a company is actually making money, or just moving money around.',
-      'By the end of this lesson, you\'ll be able to read every line of an income statement: revenue recognition, COGS, gross profit, operating expenses, EBITDA, operating income, and net income. You\'ll understand how companies report (and sometimes manipulate) profitability, with real examples from Apple, Amazon, Tesla, and the WeWork IPO disaster.',
+      'Where Did All the Money Go?',
+      'At the end of 2022, Amazon sold $149 billion of stuff in three months. From each dollar, it kept a fifth of one penny.',
+      'Learn how to follow a dollar from the sale to the profit.',
       'An income statement waterfall chart showing how revenue flows down through COGS, gross profit, operating expenses, and net income, with each step reducing the bar like a staircase',
-      { type: 'flow', title: "Income Statement Waterfall: Apple Q4 2022 ($B)", nodes: [{ label: "Revenue: $117.2B", color: "#10b981", sprite: 'stack-cash', explain: 'This is 90 days of selling everything Apple makes, phones, laptops, watches and App Store fees, collapsed into one number. Every line below it only subtracts.' }, { label: "COGS: -$66.8B", color: "#ef4444", sprite: 'factory', explain: 'More than half the top line leaves right away to pay for parts and assembly. $66.8B out of $117.2B means the physical stuff costs 57 cents of every dollar you hand over.' }, { label: "Gross Profit: $50.3B (42.9% margin)", color: "#10b981", sprite: 'pie-slice', explain: 'This is what is left before anyone in an office gets paid. The 42.9% is the number Buffett hunts for, because charging that far above cost usually means customers have nowhere else to go.' }, { label: "OpEx: -$14.3B", color: "#F59E0B", sprite: 'briefcase', explain: 'The entire research lab, sales force and head office run for $14.3B, about a fifth of what the parts cost. This same line is the one that wipes out the Amazon bottom line.' }, { label: "Operating Income: $36.0B", color: "#bb83f1", sprite: 'coin', explain: '$50.3B minus $14.3B. This is profit from selling things, counted before lenders and the tax office take a cut.' }, { label: "Net Income: $30.0B (25.6%)", color: "#A451E6", sprite: 'vault', explain: '$30B kept out of $117.2B. Amazon sold $149.2B that same quarter and kept $0.3B, so Amazon was the bigger seller and Apple was the far better keeper.' }], footer: "Apple keeps 25.6 cents of every dollar earned, Amazon keeps 0.2 cents", sentiment: 'positive', sprite: 'funnel' }
+      { type: 'flow', title: 'What Happens to $1? (Example)', nodes: [{ label: 'You sell a lemonade', value: '$1', sprite: 'coin', explain: 'It feels like you made a dollar. Not yet.' }, { label: 'Lemons, sugar and a cup', value: 'Minus 40 cents', sprite: 'receipt', explain: 'That’s what it cost to make.' }, { label: 'Your sign and your helper', value: 'Minus 30 cents', sprite: 'bill', explain: 'You pay for these no matter what you sell.' }, { label: 'Taxes', value: 'Minus 5 cents', sprite: 'tax-form', explain: 'Everybody gets a turn.' }, { label: 'You keep', value: '25 cents', sprite: 'piggy-bank', explain: 'That’s your real profit.' }] }
     ),
     stakesCard(
       { label: 'Misreading the income statement', detail: 'WeWork filed for its IPO in 2019 reporting $1.8 billion in revenue. Investors were impressed, until they read deeper. Cost of revenue was $1.5 billion. Selling, general, and administrative expenses added another $1.5 billion. The company was losing $1.6 billion per year. Founder Adam Neumann invented "Community Adjusted EBITDA", a made-up metric that excluded nearly all expenses to make losses look like profits. When the S-1 was scrutinized, the IPO collapsed, the valuation dropped from $47 billion to $8 billion, and Neumann was forced out.' },
@@ -555,31 +554,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The income statement structure',
-      'Revenue to Net Income: Every Line Tells a Story',
+      'It’s Like a Waterfall',
       [
-        'The income statement, or profit and loss statement, covers a quarter or a year. ASC 606 counts revenue when you deliver. Revenue minus cost of goods sold, direct production costs, is gross profit; over revenue, that\'s gross margin.',
-      'Subtract operating expenses like R&D from gross profit for operating income, also called EBIT. Take out interest and taxes: that\'s net income, the bottom line. EBITDA adds back non-cash charges, but WeWork abused it with "Community Adjusted EBITDA."'
+        'At the top is revenue (top line). That’s everything you sold. Take out what it cost to make, and you get your gross profit & gross margin.',
+        'Take out rent, pay and taxes too, and you’re at net income (bottom line). EBITDA leaves out some real costs, so be careful with it.',
       ],
       [
-        { term: 'Revenue (Top Line)', definition: 'The total income earned from selling goods or services during a period, before any costs are deducted. Under ASC 606, recognized when the performance obligation is satisfied.', example: 'Apple\'s Q4 2022 revenue of $117.2B includes $65.8B from iPhone sales, $11.5B from Mac, $9.7B from iPad, $9.7B from Wearables, and $20.8B from Services.' },
-        { term: 'Gross Profit & Gross Margin', definition: 'Gross Profit = Revenue - COGS. Gross Margin = Gross Profit / Revenue. Measures production efficiency and pricing power. A higher gross margin indicates a stronger competitive moat.', example: 'Apple\'s gross margin of ~43% means it keeps 43 cents of every revenue dollar after paying production costs. Software companies like Microsoft often exceed 65% because digital products have near-zero marginal cost.' },
-        { term: 'EBITDA', definition: 'Earnings Before Interest, Taxes, Depreciation, and Amortization. Approximates operating cash generation by adding non-cash charges back to operating income. Useful for comparing companies with different capital structures.', example: 'A company with $10M operating income, $2M depreciation, and $1M amortization has EBITDA of $13M. This helps compare it to a competitor with different depreciation schedules.' },
-        { term: 'Net Income (Bottom Line)', definition: 'Revenue minus all expenses (COGS, OpEx, interest, taxes). The final profit or loss for the period. Flows into Retained Earnings on the balance sheet.', example: 'Apple\'s Q4 2022 net income of $30B on $117.2B revenue = 25.6% net margin. Amazon\'s $0.3B on $149.2B = 0.2% margin. Same planet, completely different profitability profiles.' }
+        { term: 'Revenue (Top Line)', definition: 'All the money from sales, before you pay for anything.', example: 'You sold 10 cups for $1. That’s $10.' },
+        { term: 'Gross Profit & Gross Margin', definition: 'What’s left after you pay to make the thing. As a percent, it’s your margin.', example: 'You sell a hoodie for $50, and it cost $30 to make. You have $20 left, or 40%.' },
+        { term: 'EBITDA', definition: 'Profit before some big costs, like interest and taxes.', example: 'It’s like saying you got an A, if you don’t count the tests.' },
+        { term: 'Net Income (Bottom Line)', definition: 'What you keep after paying for everything.', example: 'It’s what you could put in your piggy bank.' }
       ],
       'An income statement flow diagram showing Revenue at the top, subtracting COGS to reach Gross Profit, subtracting OpEx to reach Operating Income, then subtracting interest and taxes to reach Net Income',
       undefined,
-      { type: 'flow', title: "Income Statement: From Revenue to Net Income", nodes: [{ label: "REVENUE, Total sales of goods and services", color: "#10b981", sprite: 'cart', explain: 'This line is only money coming in the door, and nothing has been paid for yet. Apple put $117.2 billion here in one quarter, and by the bottom of this same list only $30 billion of it was still theirs.' }, { label: "- Cost of Goods Sold (COGS)", color: "#ef4444", sprite: 'price-tag', explain: 'Only what physically went into the product counts here: chips, glass, assembly labor, shipping. The $66.8 billion Apple spends eats 57 cents of every revenue dollar before one office salary is counted.' }, { label: "GROSS PROFIT, Gross Margin = GP / Revenue", color: "#10b981", sprite: 'scales', explain: '$117.2B minus $66.8B leaves $50.3B, and divided by revenue that is 42.9%. Walmart runs this same line at 24%, so Apple keeps nearly twice as much per dollar for the same basic act of selling something.' }, { label: "- Operating Expenses (SG&A, R&D)", color: "#F59E0B", sprite: 'lightbulb', explain: 'Salaries, advertising and research sit here, and none of it can be traced to one specific phone. Apple spends $14.3 billion, only 12% of revenue, and that restraint is the entire reason its bottom line beats Amazon.' }, { label: "OPERATING INCOME (EBIT), Profit from core operations", color: "#bb83f1", sprite: 'target', explain: '$50.3B minus $14.3B is $36.0B, and this is the number that says whether the actual business works. Interest and tax have not been touched yet, so nothing here depends on how the company borrowed money.' }, { label: "NET INCOME, \"The Bottom Line\"", color: "#A451E6", sprite: 'dividend', explain: 'After interest and $5.9 billion of tax, $30.0 billion survives out of the $117.2 billion at the top. That is 25.6 cents kept per dollar, and it is the only line here that flows on into retained earnings, the equity side of the lesson 1 equation.' }], footer: "Margins reveal the truth that revenue alone cannot", sentiment: 'positive', sprite: 'calculator' },
+      { type: 'comparison', title: 'Out of Every $100 They Sold (2022)', rows: [{ label: 'Apple', value: 'Kept about $25', explain: 'People pay a lot more for a phone than it costs to make.' }, { label: 'Walmart', value: 'Kept about $2', explain: 'Low prices, but it sells a mountain of stuff.' }, { label: 'Amazon', value: 'Lost about 50 cents', explain: 'It was spending big, and some of its bets lost money that year.' }], sentiment: 'positive' },
       {
-        hint: 'Every line in this stack is pressable. Tap any one, from REVENUE at the top to NET INCOME at the bottom, and I will tell you what that step really takes out.',
-        recap: 'Six lines, and the one people quote is the first. Apple and Amazon both start near a 43% gross margin, then Apple keeps 25.6 cents of every dollar and Amazon keeps 0.2, and that whole gap opens up in the operating expense line. Lesson 2 taught you to read margins as ratios, this statement is where those ratios are actually made. Whatever survives down to NET INCOME then lands in retained earnings, the equity side of the equation from lesson 1.',
+        recap: 'Sales are only the top of the waterfall. Always look down at the bottom to see what they kept.',
       }
     ),
     microCheck(
-      'A company has $80M revenue, $48M COGS, and $20M in operating expenses. What is the gross margin and operating income?',
-      ['Gross margin 60%, Operating income $32M, dividing COGS by revenue and skipping the OpEx deduction', 'Gross margin 40%, Operating income $12M, Gross Profit is $80M - $48M = $32M, so GM = $32M/$80M = 40%, and Operating Income = $32M - $20M = $12M', 'Gross margin 40%, Operating income $32M, calculating margin correctly but forgetting to subtract OpEx', 'Gross margin 60%, Operating income $12M, mixing up the COGS ratio with the true gross margin'],
+      'A company sells $80 of toys. They cost $48 to make. Rent and pay cost another $20. How much is left?',
+      ['$32', '$12', '$60', '$28'],
       1,
-      'Correct! Gross Profit = $80M - $48M = $32M. Gross Margin = $32M / $80M = 40%. Operating Income = Gross Profit - OpEx = $32M - $20M = $12M. This company keeps 40 cents per revenue dollar after production costs, and 15 cents after all operating expenses.',
-      'Gross Profit = Revenue - COGS = $80M - $48M = $32M. Gross Margin = $32M / $80M = 40% (not 60%). Operating Income = Gross Profit - OpEx = $32M - $20M = $12M. Remember: gross margin measures production efficiency, operating margin measures overall business efficiency.'
+      '$80 minus $48 is $32. Take out the other $20, and it’s $12.',
+      '$80 minus $48 is $32. Take out the other $20, and it’s $12.'
     ),
     interactiveGraph(
       'Margin analysis',
@@ -650,20 +648,20 @@ const lessons: PathwayLesson[] = [
       ['Why did WeWork invent "Community Adjusted EBITDA"?', 'To hide losses. Standard EBITDA showed WeWork losing money. By excluding building expenses, stock comp, and marketing, they turned a $1.6B annual loss into an apparent $233M profit. The metric was widely ridiculed and contributed to the IPO collapse.', { stat: '$1.6B loss redrawn as $233M profit', sprite: 'house' }],
       ['How can a company with growing revenue be unprofitable?', 'If expenses grow faster than revenue, profits shrink despite top-line growth. WeWork grew revenue 100%+ annually while losing $1.6B/year because COGS and OpEx exceeded revenue. Revenue is vanity; profit is sanity.', { stat: 'Revenue doubled, $1.6B still lost', sprite: 'rocket' }]
     ]),
-    ds('Rank these income statement lines from top to bottom:', [
-      'Revenue (Net Sales)',
-      'Cost of Goods Sold (COGS)',
-      'Gross Profit',
-      'Operating Expenses (SG&A + R&D)',
-      'Operating Income (EBIT)',
-      'Net Income (Bottom Line)'
+    ds('Go down the waterfall, from the top to the bottom.', [
+      'Everything you sold',
+      'Take out what it cost to make',
+      'That leaves your gross profit',
+      'Take out rent and pay',
+      'Take out taxes',
+      'That’s what you keep'
     ]),
-    sc('You\'re an equity analyst reviewing a tech startup\'s income statement. Revenue grew 60% to $50M, but gross margin declined from 65% to 45%. The CEO says "We\'re investing in growth." What\'s your assessment?', [
-      { label: 'The CEO is right, revenue growth of 60% is impressive and worth the margin compression', outcome: 'Revenue growth is meaningless if margins are collapsing. A 20-percentage-point gross margin decline means the company is either cutting prices dramatically, losing pricing power to competitors, or its COGS structure is becoming less efficient. This is a serious red flag that requires investigation, not celebration.', correct: false },
-      { label: 'Gross margin decline of 20 points is a major red flag, it suggests the company is buying revenue growth through price cuts or the core economics are deteriorating, regardless of what the CEO claims', outcome: 'Excellent analysis. Gross margin compression of this magnitude usually means the company is sacrificing pricing power for growth, "buying" revenue by selling below optimal prices, or facing rising input costs it can\'t pass to customers. Amazon can afford thin margins because of massive scale; a $50M startup cannot. This trajectory leads to WeWork, not Apple.', correct: true },
-      { label: 'You need to see more quarters of data before making any judgment', outcome: 'A 20-point gross margin decline in one year is not a trend you wait and watch, it\'s a five-alarm fire. You should investigate immediately: are they discounting? Losing pricing power? Are input costs rising? Waiting for "more data" while the business economics deteriorate is how analysts miss WeWork-type collapses.', correct: false }
+    sc('A startup’s sales grew 60%. After making its product, it used to have 65 cents left from each dollar. Now it has 45. The boss says, “We’re growing!” What do you think?', [
+      { label: 'The boss is right, because 60% is huge', outcome: 'It’s selling more, but each sale is worth a lot less. You can’t do that forever.', correct: false },
+      { label: 'It might be buying sales with low prices', outcome: 'Right. Anybody can sell more if they charge less. Will there be any money left?', correct: true },
+      { label: 'It’s way too soon to say anything at all', outcome: 'Losing 20 cents of every dollar in one year is a big deal. Ask about it now.', correct: false }
     ]),
-    sl('Apple keeps approximately how many cents of every revenue dollar as net income (net profit margin)?', 15, 40, 26, ' cents'),
+    sl('You sell a hoodie for $50, and it costs $35 to make. What’s your gross margin?', 5, 90, 30, '%', 'You have $15 left out of $50. That’s 30%.'),
     tf([
       { s: 'Revenue is the same as profit', a: false },
       { s: 'Gross margin measures production efficiency and pricing power', a: true },
@@ -679,15 +677,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('Tesla\'s gross margin fell from 26% in 2022 to 18% in 2024 despite growing revenue. What is the most likely cause and what does it signal?',
+    q('Tesla sold more cars, but its gross margin fell from about 26% to 18%. What probably happened?',
       [
-        'Tesla simply became much less efficient at manufacturing, raising the cost to build each car',
-        'Tesla slashed vehicle prices by 20-30% to compete with Chinese EVs, revenue per car dropped while production costs stayed relatively fixed, compressing gross margins and signaling intensifying competition',
-        'Raw material costs doubled across the industry, which forced every automaker into the same margin squeeze',
-        'Tesla\'s gross margin is still healthy, so the eight-point decline does not matter to investors at all'
+        'It forgot to count some of the cars it sold',
+        'It cut prices more than its costs fell',
+        'It stopped selling cars in other countries',
+        'It started giving its workers free cars'
       ],
       1,
-      'Tesla cut prices aggressively (Model 3 from $46K to $33K) to maintain volume in the face of intense competition from BYD, NIO, and others. When the selling price drops but COGS per vehicle remains roughly constant, gross margin compresses. This is exactly what the income statement is designed to reveal: the economics of each sale are deteriorating, even though total revenue may be growing.'
+      'If you charge less, and the car costs about the same to make, there’s less left over.'
     ),
     simulationFinale(
       'Income Statement Detective: Spot the Red Flags',
@@ -723,13 +721,13 @@ const lessons: PathwayLesson[] = [
     ),
   
     // PHASE 5, CONSOLIDATE
-    summaryCards('The Income Statement Deep Dive', [
+    summaryCards('Where Did All the Money Go?', [
       { takeaway: 'The income statement tells the story of profitability from top to bottom', detail: 'Revenue (top line) → minus COGS → Gross Profit → minus OpEx → Operating Income (EBIT) → minus Interest & Taxes → Net Income (bottom line). Each step reveals a different dimension of business health.' },
       { takeaway: 'Gross margin is the most important indicator of competitive advantage', detail: 'Companies with consistent gross margins above 40% (Apple, Microsoft) have pricing power and competitive moats. Declining gross margins (Tesla 2023-24) signal intensifying competition or deteriorating unit economics.' },
       { takeaway: 'Beware of made-up profitability metrics', detail: 'WeWork\'s "Community Adjusted EBITDA" excluded rent, their biggest cost, turning a $1.6B loss into apparent profit. If a company invents its own metric, read the GAAP income statement twice. Charlie Munger: "EBITDA represents bullsh*t earnings."' }
     ]),
     whatsNext(
-      'The Income Statement Deep Dive',
+      'Where Did All the Money Go?',
       'The Balance Sheet Decoded',
       'You\'ll master the balance sheet, assets, liabilities, and equity, learning how to assess a company\'s financial position at a point in time. Real examples from Apple ($3.4T), banks with leverage, and the Silicon Valley Bank collapse.',
       25
@@ -755,14 +753,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 4, THE BALANCE SHEET DECODED
   // ═══════════════════════════════════════════════════════════════
-  L(4,'The Balance Sheet Decoded',40,[
+  L(4,'The Bank That Fell in Two Days',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'The Balance Sheet Decoded',
-      'On March 10, 2023, Silicon Valley Bank (SVB), the 16th largest bank in America with $209 billion in assets, collapsed in just 48 hours. The fastest bank failure since the Great Depression. The warning signs were all on the balance sheet: SVB had invested $91 billion in long-term bonds when interest rates were near zero. When the Fed raised rates aggressively, those bonds lost billions in value. But SVB classified them as "held-to-maturity" to avoid reporting the losses. Depositors, mostly tech startups, discovered the unrealized losses and withdrew $42 billion in a single day. The balance sheet told the whole story, but most people didn\'t read it until it was too late.',
-      'By the end of this lesson, you\'ll be able to read every section of a balance sheet: current vs. non-current assets, current vs. long-term liabilities, and the components of shareholders\' equity. You\'ll understand liquidity analysis, working capital, book value, and how companies like SVB, Lehman Brothers, and Apple manage (or mismanage) their balance sheets.',
+      'The Bank That Fell in Two Days',
+      'In March 2023, Silicon Valley Bank owned over $200 billion of stuff. Two days later, it was gone. The clue was in its own report.',
+      'Learn how to read what a company owns, owes and really has.',
       'A balance sheet diagram with Assets on the left equaling Liabilities plus Equity on the right, with SVB\'s bond portfolio highlighted as a risk zone',
-      { type: 'comparison', title: "Balance Sheet: SVB, March 2023", rows: [{ label: "ASSETS", value: "$209B total", explain: 'Two hundred and nine billion made SVB the 16th largest bank in the country, and size is the one thing that did not save it. This line tells you what the bank claimed to hold, not what any of it was worth on the morning people asked for their money back.' }, { label: "HTM Securities", value: "$91B face, unrealized loss -$15.1B", explain: 'A $15.1B hole in a $91B book means about 17 cents of every dollar in that portfolio was already gone. The held-to-maturity label let the balance sheet keep printing the $91B anyway, so the loss existed in the market and not on the page.' }, { label: "Customer Deposits", value: "$173B, $42B withdrawn in ONE DAY", explain: '$42B out of $173B left in a single day, close to one dollar in four. Old bank runs took weeks because people queued at branches. These depositors were startup finance teams who moved money by phone in the same hour they read the same news.' }, { label: "EQUITY", value: "$16B stated, only ~$0.9B if losses recognized", explain: 'Take the bond losses seriously and $16B becomes $0.9B, a cushion of about 0.4 percent against $209B of assets. At that thinness, being wrong about asset values by half of one percent is the difference between a bank and a bankruptcy.' }], footer: "The balance sheet warned about SVB months before the collapse", sentiment: 'negative' }
+      { type: 'comparison', title: 'Silicon Valley Bank’s Report', rows: [{ label: 'What it owned', value: '$212 billion', explain: 'It was mostly bonds and loans.' }, { label: 'What it owed', value: '$196 billion', explain: 'Most of that was people’s savings.' }, { label: 'What was left', value: '$16 billion', explain: 'That sounds like a lot.' }, { label: 'Losses it hadn’t counted', value: '$15 billion', explain: 'So there was really only about $1 billion left.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Ignoring the balance sheet', detail: 'Lehman Brothers had $639 billion in assets in Q2 2008, but $613 billion in liabilities, leaving just $26 billion in equity (4% cushion). They were leveraged 25:1. When mortgage-backed securities lost even 5% of their value, Lehman\'s equity was wiped out. The balance sheet showed a company that was one bad quarter away from insolvency. On September 15, 2008, Lehman filed the largest bankruptcy in U.S. history ($639B), triggering the global financial crisis that destroyed $10 trillion in global wealth.' },
@@ -796,31 +794,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The balance sheet',
-      'A Snapshot of Everything a Company Owns and Owes',
+      'A Photo of One Day',
       [
-        'The balance sheet is a financial photo of one moment, usually the last day of a quarter or fiscal year. It shows what a company owns (assets), owes (liabilities), and what is left for shareholders (equity).',
-      'Assets = Liabilities + Equity, always. Current items, like cash or bills due, convert or come due within 12 months; others are long term. Working capital, current assets minus current liabilities, is the key short-term health check.'
+        'A balance sheet shows what you own and what you owe. What’s left is yours. That’s shareholders\' equity.',
+        'Current assets can turn into cash within a year. Take away the bills due this year, and you get working capital. Goodwill is the extra you pay when you buy a whole company.',
       ],
       [
-        { term: 'Current Assets', definition: 'Assets expected to be converted to cash or consumed within 12 months. Listed in order of liquidity: cash, short-term investments, accounts receivable, inventory, prepaid expenses.', example: 'Apple\'s current assets (Sep 2023): Cash $29.9B, Short-term investments $31.6B, Accounts Receivable $29.5B, Inventory $6.3B, Other $14.7B = Total $112B.' },
-        { term: 'Working Capital', definition: 'Current Assets minus Current Liabilities. Measures short-term liquidity, the company\'s ability to meet obligations due within one year. Negative working capital can signal distress (or, for companies like Amazon, efficient capital management).', example: 'If a company has $50M current assets and $40M current liabilities, working capital is $10M, a healthy buffer. SVB had negative working capital in its final days as deposits (current liabilities) fled faster than assets could be liquidated.' },
-        { term: 'Shareholders\' Equity', definition: 'The residual interest in assets after deducting all liabilities. Components: common stock, additional paid-in capital, retained earnings, accumulated other comprehensive income, and treasury stock.', example: 'Apple\'s equity is actually quite small relative to assets (~$62B equity on $352B assets) because it has returned over $600B to shareholders through buybacks and dividends, reducing equity.' },
-        { term: 'Goodwill', definition: 'An intangible asset that appears when a company acquires another for more than the fair value of its net identifiable assets. It represents the premium paid for brand, customer relationships, and synergies. Subject to annual impairment testing.', example: 'Microsoft paid $69B for Activision Blizzard, whose net assets were worth ~$30B. The ~$39B difference appears as goodwill on Microsoft\'s balance sheet, representing the value of franchises like Call of Duty and World of Warcraft.' }
+        { term: 'Current Assets', definition: 'Things that will turn into cash within a year.', example: 'Cash, snacks you’re about to sell, and money your friend owes you.' },
+        { term: 'Working Capital', definition: 'What you have for this year, minus the bills due this year.', example: 'You have $80, and $50 of bills. You have $30 to work with.' },
+        { term: 'Shareholders\' Equity', definition: 'What’s left for the owners after you pay back everybody else.', example: 'Your bike is worth $200, and you still owe $50 on it. So $150 of it is yours.' },
+        { term: 'Goodwill', definition: 'The extra you paid for a company, above what its stuff is worth.', example: 'A bakery’s ovens are worth $50,000. You pay $90,000, because everybody loves it.' }
       ],
       'A balance sheet structure showing current and non-current assets on the left, current and non-current liabilities plus equity on the right, with arrows showing the liquidity ordering',
       undefined,
-      { type: 'grid', title: "Balance Sheet Structure: Assets = Liabilities + Equity", items: [{ label: "Current Assets (< 1 year)", value: "Cash, Investments, Receivables, Inventory", color: "#10b981", sprite: 'coin', explain: 'The dividing line here is 12 months, and the order inside the row is speed. Cash is already money, investments are a phone call away, receivables need a customer to pay, and inventory needs somebody to buy it first.' }, { label: "Non-Current Assets (> 1 year)", value: "PP&E, Intangibles, Goodwill, LT Investments", color: "#10b981", sprite: 'factory', explain: 'These cannot be turned into cash this week without taking a real haircut. SVB\'s $91B bond book effectively lived up here, which is why $42B of withdrawals could not be paid out of a bank holding $209B of assets.' }, { label: "Current Liabilities", value: "Accounts Payable, Short-term Debt, Deferred Revenue", color: "#ef4444", sprite: 'bill', explain: 'Everything owed inside 12 months. Subtract this row from the current assets row and you get working capital, which is the single number that says whether the next year is survivable at all.' }, { label: "Non-Current Liabilities", value: "Long-term Debt, Pension Obligations, Deferred Tax", color: "#ef4444", sprite: 'hourglass', explain: 'Debt due in ten years is the cheapest kind of pressure because nobody can demand it tomorrow. Lehman\'s real problem was never the $613B it owed, it was how much of that could be called in at once.' }, { label: "Shareholders' Equity", value: "Common Stock, APIC, Retained Earnings, Treasury Stock", color: "#bb83f1", sprite: 'certificate', explain: 'Equity is not a pile of money sitting somewhere, it is only what is left after the two liability rows are satisfied. That is why SVB\'s $15.1B of bond losses came out of equity dollar for dollar and took 94 percent of it.' }], footer: "The balance sheet always balances, if it doesn't, something is wrong", sentiment: 'positive', sprite: 'scales' },
+      { type: 'comparison', title: 'Your Own Balance Sheet (Example)', rows: [{ label: 'What you own', value: '$250', explain: 'A $200 bike and $50 in cash.' }, { label: 'What you owe', value: '$60', explain: 'You borrowed it from your brother.' }, { label: 'What’s yours', value: '$190', explain: '$250 minus $60.' }], sentiment: 'positive' },
       {
-        hint: 'Press any of the five tiles. The top row is what the company owns, the middle row is what it owes, and the purple tile at the bottom is only whatever is left over after the other four settle up.',
-        recap: 'One idea carries this whole lesson: equity is a leftover, not a reserve. Every dollar an asset turns out to be overstated is subtracted from equity directly, which is how SVB\'s stated $16B became about $0.9B once $15.1B of bond losses were counted. Lesson 3 walked you through a year of flows on the income statement, and this is the standing photo taken at one instant. The photo is what decides whether a company survives the week.',
+        recap: 'What you own, minus what you owe, is what’s really yours. If your stuff drops in price, that part shrinks first.',
       }
     ),
     microCheck(
-      'SVB had $209B in assets and $195B in liabilities. Its bond portfolio had $15.1B in unrealized losses hidden by HTM classification. What was the TRUE equity if losses were recognized?',
-      ['$14B, simply subtracting total liabilities from total assets without touching the bond losses', '$16B, because unrealized losses never count until the bonds are actually sold for cash', 'Approximately $0.9B, stated equity of $16B minus the $15.1B in real but unreported bond losses, leaving almost no cushion', '$193.9B, subtracting the bond losses straight from total assets instead of from equity'],
+      'A bank owns $100 billion, and owes $94 billion. Then the things it owns drop by $5 billion. How much is left for the owners?',
+      ['$6 billion', '$11 billion', '$1 billion', '$5 billion'],
       2,
-      'Correct! Stated equity was $16B ($209B - $195B + rounding). But the $15.1B in unrealized bond losses were real, the bonds had genuinely lost that value. Adjusted equity = $16B - $15.1B = ~$0.9B. That means SVB\'s true equity cushion was less than 0.5% of assets, effectively insolvent. This is why depositors panicked.',
-      'Stated equity = Assets - Liabilities = $209B - $195B = ~$16B (with rounding). But $15.1B in unrealized losses on the bond portfolio were hidden by HTM classification. True equity = $16B - $15.1B = ~$0.9B. The bank that appeared to have $16B in equity actually had less than $1B, a 0.4% cushion on $209B in assets.'
+      'It had $6 billion left. Now it owns $95 billion, and it still owes $94 billion.',
+      'It had $6 billion left. Now it owns $95 billion, and it still owes $94 billion.'
     ),
     interactiveGraph(
       'Balance sheet dynamics',
@@ -859,7 +856,7 @@ const lessons: PathwayLesson[] = [
       'SVB\'s collapse is a masterclass in balance sheet risk. Three lessons: (1) Asset-liability maturity mismatch is lethal, funding 30-year bonds with overnight deposits is inherently fragile. (2) "Held-to-maturity" classification can hide real losses, always read the footnotes. (3) Balance sheet equity can evaporate instantly when hidden losses are revealed. SVB\'s "stated" $16B equity became $0.9B once unrealized losses were recognized, and that thin cushion couldn\'t withstand a bank run.'
     ),
     keyTermsCards([
-      { term: 'Current Assets', definition: 'Assets expected to be converted to cash or consumed within 12 months. Listed in order of liquidity: cash, short-term investments, accounts receivable, inventory, prepaid expenses.', example: 'Apple\'s $112B in current assets includes $29.9B cash, $31.6B short-term investments, $29.5B receivables, and $6.3B inventory.', sentence: 'The auditor flagged that current assets had declined 30% while current liabilities were unchanged, indicating a potential liquidity crisis.' },
+      { term: 'Current Assets', definition: 'Things that will turn into cash within a year.', example: 'Apple\'s $112B in current assets includes $29.9B cash, $31.6B short-term investments, $29.5B receivables, and $6.3B inventory.', sentence: 'The auditor flagged that current assets had declined 30% while current liabilities were unchanged, indicating a potential liquidity crisis.' },
       { term: 'Working Capital', definition: 'Current Assets minus Current Liabilities. Measures short-term liquidity and the company\'s ability to meet near-term obligations. Positive = buffer; negative = potential risk or strategic choice.', example: 'A retailer with $25M current assets and $18M current liabilities has $7M working capital, a comfortable cushion. Amazon runs negative working capital by design ($-20B+) because it collects before paying suppliers.', sentence: 'Our working capital ratio of 1.4x gives us a healthy buffer, but we should monitor the trend as accounts receivable aging increases.' },
       { term: 'Goodwill', definition: 'An intangible asset recorded when a company acquires another for more than the fair value of its net identifiable assets. Represents brand value, customer relationships, and expected synergies. Must be tested annually for impairment.', example: 'Microsoft\'s $69B acquisition of Activision created ~$39B in goodwill. If Call of Duty franchise value declines, Microsoft must "impair" (write down) the goodwill, reducing assets and equity.', sentence: 'The $15B goodwill impairment charge signals that the 2018 acquisition has destroyed value rather than creating it.' },
       { term: 'Shareholders\' Equity', definition: 'The residual claim on assets after all liabilities are paid. Components: common stock, additional paid-in capital, retained earnings, AOCI, and treasury stock. Also called "book value."', example: 'Apple\'s equity (~$62B) is relatively small because it has returned $600B+ to shareholders through buybacks (treasury stock reduces equity) and dividends.', sentence: 'Shareholders\' equity declined this year not because of losses, but because the company repurchased $20B in stock, reducing the equity base.' },
@@ -880,20 +877,20 @@ const lessons: PathwayLesson[] = [
       ['What is goodwill and why does it matter?', 'Goodwill is the premium paid in an acquisition above the fair value of net assets. It can be massive, Microsoft paid ~$39B in goodwill for Activision. If the acquired business underperforms, goodwill must be written down (impaired), reducing assets and equity.', { stat: '$39B of the $69B price was goodwill', sprite: 'gem' }],
       ['Can a company have negative equity?', 'Yes. Companies that borrow heavily to fund share buybacks (like McDonald\'s or Starbucks) can have negative equity. This means liabilities exceed assets. It\'s not always bad, for profitable companies with strong cash flows, it reflects aggressive capital return to shareholders.', { stat: 'Starbucks carries roughly -$8B of equity', sprite: 'piggy-crack' }]
     ]),
-    ds('Rank these balance sheet items from MOST liquid to LEAST liquid:', [
-      'Cash and Cash Equivalents',
-      'Short-term Marketable Securities',
-      'Accounts Receivable',
-      'Inventory',
-      'Property, Plant & Equipment',
-      'Goodwill'
+    ds('Which one turns into cash the fastest? Go from fastest to slowest.', [
+      'Cash in the bank',
+      'Bonds you could sell today',
+      'Money customers owe you',
+      'Stuff on your shelves',
+      'A building',
+      'The extra you paid for a company'
     ]),
-    sc('You\'re reviewing a bank\'s balance sheet. It has $100B in assets, $94B in liabilities (mostly deposits), and $6B in equity. 60% of assets are 30-year mortgage bonds. Interest rates are expected to rise sharply. What\'s your assessment?', [
-      { label: 'The bank looks healthy, $6B in equity provides a solid cushion and government bonds are safe assets', outcome: 'This is exactly the thinking that missed SVB\'s collapse. $6B equity on $100B assets is only a 6% cushion. If interest rates rise and $60B in long-term bonds lose even 10% of their value ($6B), equity is completely wiped out. The bank has the same asset-liability mismatch that killed SVB: long-term fixed-rate assets funded by short-term callable deposits.', correct: false },
-      { label: 'Critical risk: the bank has SVB-like exposure, thin equity (6%), massive interest rate risk in long-term bonds, and asset-liability maturity mismatch. A sharp rate increase could wipe out equity entirely', outcome: 'Excellent analysis. You\'ve identified the SVB pattern: (1) thin equity cushion (6%), (2) concentrated exposure to interest rate risk (60% in 30-year bonds), and (3) maturity mismatch (30-year assets vs. overnight deposit liabilities). This bank is one rate hike away from technical insolvency.', correct: true },
-      { label: 'You need more information, this isn\'t enough to make a judgment', outcome: 'The information is sufficient for a clear risk assessment. 6% equity, 60% concentration in rate-sensitive long-term bonds, and short-term deposit funding create an unmistakable SVB-like risk profile. Waiting for "more information" while the interest rate risk crystallizes is how SVB depositors lost access to their money.', correct: false }
+    sc('A bank owns $100 billion, and owes $94 billion. Most of what it owns is old, low-rate loans. When rates go up, those are worth less. And rates are about to jump. What do you think?', [
+      { label: 'It’s fine, because it still has $6 billion', outcome: 'If what it owns drops just 6%, that $6 billion is gone.', correct: false },
+      { label: 'It’s in danger, even from a small drop', outcome: 'Right. It only takes a 6% drop to wipe it out. That’s what got Silicon Valley Bank.', correct: true },
+      { label: 'There’s no way to tell from these numbers', outcome: 'There is! Own 100, owe 94. That’s a very thin cushion.', correct: false }
     ]),
-    sl('Lehman Brothers was leveraged approximately ___:1 when it collapsed in 2008, meaning its equity was less than 4% of total assets.', 15, 40, 25, ':1'),
+    sl('You own a $300,000 house, and you still owe $240,000 on it. How much of the house is really yours?', 5, 90, 20, '%', '$300,000 minus $240,000 is $60,000. That’s 20% of the house.'),
     tf([
       { s: 'The balance sheet always shows a snapshot at a specific point in time, not over a period', a: true },
       { s: 'Negative working capital always indicates financial distress', a: false },
@@ -909,15 +906,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('Lehman Brothers used "Repo 105" transactions to temporarily move $50B in assets off its balance sheet before quarterly reporting dates. What was the purpose of this accounting trick?',
+    q('Before it went broke, Lehman Brothers moved $50 billion off its books for a few days, right before each report. Why?',
       [
-        'To reduce its tax liability, by shifting assets off the books to lower the taxes Lehman owed each quarter',
-        'To make the leverage ratio appear lower than it actually was, by temporarily removing assets (and the associated debt), the reported balance sheet showed less leverage, deceiving investors about the true risk level',
-        'To increase reported revenue, since moving the assets off the books somehow counted as new sales each quarter',
-        'To comply with banking regulations, because regulators required large banks to move assets off the balance sheet'
+        'To pay a little less in taxes that year',
+        'To look like it owed a lot less',
+        'To help its customers buy new houses',
+        'To keep the money safe from robbers'
       ],
       1,
-      'Repo 105 was a form of balance sheet manipulation. Lehman would "sell" assets ($50B) just before quarter-end, use the cash to pay down debt, then repurchase the assets days later. On reporting day, both assets and liabilities were artificially lower, making leverage appear ~12:1 instead of the actual ~25:1. This deception meant investors couldn\'t see the true risk on the balance sheet until it was too late.'
+      'It’s like shoving your mess in the closet right before your mom checks your room.'
     ),
     simulationFinale(
       'Balance Sheet Risk Analyst: Prevent the Next SVB',
@@ -953,13 +950,13 @@ const lessons: PathwayLesson[] = [
     ),
   
     // PHASE 5, CONSOLIDATE
-    summaryCards('The Balance Sheet Decoded', [
+    summaryCards('The Bank That Fell in Two Days', [
       { takeaway: 'The balance sheet reveals financial position at a point in time: Assets = Liabilities + Equity', detail: 'Assets (what you own) split into current and non-current. Liabilities (what you owe) also split by time horizon. Equity (what\'s left for shareholders) is the residual. Working capital (CA - CL) measures short-term liquidity.' },
       { takeaway: 'Leverage and liquidity determine survival more than profitability', detail: 'Lehman at 25:1 leverage failed from a 4% asset decline. SVB\'s $15.1B in hidden bond losses nearly wiped out $16B in equity. JPMorgan\'s "fortress balance sheet" with conservative leverage survived and thrived. The balance sheet predicts who survives financial shocks.' },
       { takeaway: 'Always read the footnotes, hidden risks live there', detail: 'SVB\'s $15.1B in unrealized bond losses were disclosed in footnotes but hidden from the face of the balance sheet by HTM classification. Lehman\'s Repo 105 manipulation was also disclosed in footnotes. The balance sheet face value is the beginning of analysis, not the end.' }
     ]),
     whatsNext(
-      'The Balance Sheet Decoded',
+      'The Bank That Fell in Two Days',
       'Cash Flow Statement Mastery',
       'You\'ll master the third and arguably most important financial statement, the cash flow statement. Learn why "cash is king," how to analyze operating, investing, and financing cash flows, and why profitable companies sometimes go bankrupt when they run out of cash.',
       25
@@ -985,14 +982,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 5, CASH FLOW STATEMENT MASTERY
   // ═══════════════════════════════════════════════════════════════
-  L(5,'Cash Flow Statement Mastery',45,[
+  L(5,'How to Go Broke While Making Money',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Cash Flow Statement Mastery',
-      'In 2001, Enron reported $979 million in net income, a seemingly profitable company. But its cash flow from operations was negative $457 million. The company was reporting profits while hemorrhaging cash. Within months, Enron was bankrupt. Contrast this with Amazon: for most of its first 20 years, Amazon reported tiny or negative net income. Yet its operating cash flow grew from $130 million (2002) to $46.8 billion (2022). Jeff Bezos famously said, "Percentage margins are not one of the things we are seeking to optimize. It\'s the absolute dollar free cash flow per share that you want to maximize." The cash flow statement reveals what the income statement can hide: whether a company actually generates real, spendable cash.',
-      'By the end of this lesson, you\'ll master all three sections of the cash flow statement, Operating, Investing, and Financing activities. You\'ll understand free cash flow, the difference between accrual profits and actual cash, and why "cash is king" is the most important principle in finance.',
+      'How to Go Broke While Making Money',
+      'Enron said it made $979 million in 2000. By the end of 2001, it was broke. How do you run out of money while making money?',
+      'Learn why profit and cash aren’t the same thing.',
       'A three-section cash flow diagram showing Operating (cash from business), Investing (cash for growth), and Financing (cash from/to investors and lenders) flowing into a total cash change indicator',
-      { type: 'flow', title: "Cash Flow Statement: Where Does the Cash Go? (Amazon 2022)", nodes: [{ label: "OPERATING: CFO $46.8B", value: "Net Income -$2.7B + D&A $41.9B + SBC $19.6B", color: "#10b981", sprite: 'briefcase', explain: 'Add the three pieces on this row and you get 58.8 billion, but CFO lands at 46.8 billion. About 12 billion drained back out through inventory and payment timing, so even this good news number has a hidden subtraction inside it.' }, { label: "INVESTING: CFI -$58.2B", value: "CapEx -$63.6B, Acquisitions -$8.3B", color: "#ef4444", sprite: 'seedling', explain: 'CapEx of 63.6 billion plus 8.3 billion of acquisitions is 71.9 billion going out, yet the section only reads 58.2 billion. Close to 14 billion came back the other way as investment securities matured, so the real building spend is bigger than this line admits.' }, { label: "FINANCING: CFF +$9.7B", value: "Debt +$21.2B, Repayments -$11.6B", color: "#bb83f1", sprite: 'bank', explain: 'Amazon borrowed 21.2 billion during the year and paid back 11.6 billion, and after the other financing items the section nets to 9.7 billion coming in. A company throwing off 46.8 billion of its own cash was still adding more debt than it retired.' }, { label: "Net Change in Cash: -$1.7B", color: "#fbbf24", sprite: 'scale-tip', explain: '46.8 minus 58.2 plus 9.7 is negative 1.7 billion. Amazon produced almost 47 billion dollars of cash from operations and still finished the year with less cash in the bank than it started with.' }], footer: "The cash flow statement exposed the fraud the income statement hid", sentiment: 'positive', sprite: 'arrow-split' }
+      { type: 'comparison', title: 'Your Week Selling Lemonade (Example)', rows: [{ label: 'You sold', value: '$100', explain: 'Great week!' }, { label: 'Friends who’ll pay you later', value: '$80', explain: 'It counts as a sale, but you can’t spend it.' }, { label: 'Cash in your pocket', value: '$20', explain: 'Can you even buy more lemons?' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Ignoring cash flow', detail: 'Toys "R" Us had $11.5 billion in annual revenue when it went bankrupt in 2017. It was "profitable" on the income statement, but its $5 billion in leveraged buyout debt required $400M annually in interest payments. Operating cash flow couldn\'t cover both debt service and store reinvestment. The stores deteriorated, customers left, and cash flow spiraled downward. A company that appears profitable on the income statement can die from cash starvation. Toys "R" Us is the poster child for why cash flow matters more than profit.' },
@@ -1002,32 +999,32 @@ const lessons: PathwayLesson[] = [
 
     // PHASE 1B, A QUICK GUT CHECK BEFORE WE TEACH
     microCheck(
-      'A company reports $15M net income. Depreciation was $5M, accounts receivable increased by $8M, and accounts payable increased by $3M. What is the operating cash flow?',
-      ['$15M, identical to net income, since the working capital changes simply cancel each other out', '$25M, adding net income, depreciation, receivables, and payables together without subtracting anything', '$15M + $5M - $8M + $3M = $15M, depreciation is added back, rising receivables are subtracted (cash not collected), and rising payables are added (cash not yet paid)', '$15M - $5M + $8M - $3M = $15M, subtracting depreciation and flipping the working capital signs'],
+      'You sell $90 of cookies, but $60 of that is “I’ll pay you tomorrow.” How much cash do you have right now?',
+      ['$90', '$60', '$30', '$150'],
       2,
-      'Correct! Start with net income ($15M), add back depreciation ($5M, non-cash expense), subtract the increase in receivables (-$8M, revenue recorded but cash not yet collected), add the increase in payables (+$3M, expenses recorded but cash not yet paid). CFO = $15M + $5M - $8M + $3M = $15M. Note that even though net income is $15M, the actual cash dynamics are different.',
-      'CFO starts with net income ($15M). Add depreciation ($5M) because it reduced income but no cash was spent. Subtract receivables increase (-$8M) because those sales haven\'t been collected in cash yet. Add payables increase (+$3M) because those expenses haven\'t been paid in cash yet. CFO = $15M + $5M - $8M + $3M = $15M.'
+      'You sold $90, but only $30 is in your hand. If somebody forgets to pay, you never get the rest.',
+      'You sold $90, but only $30 is in your hand. If somebody forgets to pay, you never get the rest.'
     ),
 
     // PHASE 2, TEACH
     teachingSlide(
       'The cash flow statement',
-      'The Three Cash Flow Activities: Operating, Investing, Financing',
+      'Profit Isn’t Cash',
       [
-        'The cash flow statement tracks real cash, not accounting profit. A company can look profitable and still run out of cash. Three sections: operating (running the business), investing (long-term assets), and financing (investors and lenders).'
+        'Profit is what you earned. Cash is what’s in your hand. The cash from your business is cash flow from operations (CFO). When customers pay late, it drops. That’s working capital changes.',
+        'Buying something big, like a truck, is capital expenditure (CapEx). What’s left is free cash flow (FCF).',
       ],
       [
-        { term: 'Cash Flow from Operations (CFO)', definition: 'Cash generated from the company\'s core business activities. Starts with net income and adjusts for non-cash items (depreciation, stock comp) and working capital changes. The most important section of the cash flow statement.', example: 'Amazon 2022: -$2.7B net income but $46.8B CFO. The difference: $41.9B depreciation added back, $19.6B stock comp added back, offset by working capital changes. CFO reveals the real cash-generating power hidden by accrual accounting.' },
-        { term: 'Free Cash Flow (FCF)', definition: 'Operating Cash Flow minus Capital Expenditures. Represents cash available to shareholders after the company has paid for its operations and reinvested in its business. Warren Buffett calls this "owner earnings."', example: 'Apple 2023: CFO $110B - CapEx $11B = FCF $99B. Microsoft 2023: CFO $87B - CapEx $28B = FCF $59B. Both generate massive free cash that funds buybacks, dividends, and acquisitions.' },
-        { term: 'Capital Expenditure (CapEx)', definition: 'Cash spent on long-term assets: property, equipment, technology infrastructure, and facilities. Appears in the Investing section. High CapEx means the company is investing heavily in future growth capacity.', example: 'Amazon spent $63.6B on CapEx in 2022, more than almost any company in history, building warehouses, data centers (AWS), and delivery infrastructure. This massive investment is why net income was negative despite positive cash flow.' },
-        { term: 'Working Capital Changes', definition: 'Adjustments in CFO for changes in current assets and liabilities. Increasing receivables = cash not yet collected (subtracted). Increasing payables = cash not yet paid (added). These adjustments reconcile accrual profits to actual cash.', example: 'If a company books $10M in sales but only collects $7M cash, the $3M increase in receivables is subtracted from net income in CFO. The income statement says $10M revenue; the cash flow statement says only $7M was actually collected.' }
+        { term: 'Cash Flow from Operations (CFO)', definition: 'The real cash your business brings in by doing its job.', example: 'You count the money in the jar, not the “I owe you” notes.' },
+        { term: 'Free Cash Flow (FCF)', definition: 'The cash you have left after buying the big stuff.', example: 'You made $500 in cash, and the cooler was $200. You have $300 to do what you want.' },
+        { term: 'Capital Expenditure (CapEx)', definition: 'Money you spend on big things that last for years.', example: 'You buy a $200 cooler. You’ll use it all summer.' },
+        { term: 'Working Capital Changes', definition: 'Cash that’s stuck, because people haven’t paid you or you bought extra stuff to sell.', example: 'You bought 50 extra lemons. You didn’t lose that money, but you can’t spend it.' }
       ],
       'Cash flow statement structure showing Operating (net income + adjustments), Investing (CapEx + acquisitions), and Financing (debt + equity) sections flowing to net cash change',
       undefined,
-      { type: 'flow', title: "From Net Income to Free Cash Flow", nodes: [{ label: "Net income", color: "#bb83f1", sprite: 'book', explain: 'Amazon starts this ladder 2.7 billion dollars in the hole. Stop reading at this rung and you would call 2022 a losing year, and you would be off by roughly 50 billion dollars.' }, { label: "Non-cash adjustments", color: "#10b981", sprite: 'scales', explain: 'For Amazon in 2022 this rung is 41.9 billion of depreciation plus 19.6 billion of stock comp, so 61.5 billion dollars of expense that never left a bank account.' }, { label: "Working capital changes", color: "#fbbf24", sprite: 'hourglass', explain: 'This is the timing rung. Money customers paid at checkout before Amazon paid its suppliers adds cash here, and money booked as a sale but never collected takes cash away here.' }, { label: "Operating cash flow (CFO)", color: "#10b981", sprite: 'coin', explain: 'Negative 2.7 billion plus 61.5 billion of add backs, trimmed by working capital and other timing swings, settles at 46.8 billion. Same company, same twelve months, and the two bottom lines sit about 49 billion dollars apart.' }, { label: "- Capital expenditures", color: "#ef4444", sprite: 'factory', explain: 'Amazon spent 63.6 billion on warehouses, planes and data centers, which is more cash than the whole business produced that year. It is the one subtraction big enough to flip a cash machine negative.' }, { label: "Free cash flow (FCF)", color: "#A451E6", sprite: 'piggy-bank', explain: '46.8 billion minus 63.6 billion is about negative 16.8 billion. Negative because Amazon chose to build, not because the business failed to produce cash, and those are two very different reasons.' }, { label: "Amazon 2022", color: "#fbbf24", sprite: 'cart', explain: 'Every rung here comes from one filing covering one year, so you can watch a single company look broke at the top of the ladder and enormously rich in the middle of it.' }, { label: "Starting point (accrual basis)", sprite: 'compass', explain: 'Accrual rules set the top number: revenue counted when earned, expenses when incurred. Lesson 3 built that income statement, and this ladder is where you check whether it turned into money.' }, { label: "+ Add back", sprite: 'magnet', explain: 'Add back means undo, not create. No cash arrives when you add 41.9 billion back in, you are only cancelling a subtraction that never took cash out in the first place.' }, { label: "+ Depreciation & Amortization", sprite: 'clock', explain: 'That 41.9 billion was really spent years ago, when the warehouses and servers were bought. Depreciation is old cash being reported in yearly slices, so this year it costs profit but not money.' }, { label: "+ Stock-Based Compensation", sprite: 'paycheck', explain: 'Amazon handed employees 19.6 billion of pay in shares. Workers got paid, the cash stayed in the bank, and existing shareholders covered it through dilution instead.' }], footer: "\"Profit is an opinion. Cash flow is a fact.\", Alfred Rappaport", sentiment: 'positive', sprite: 'calculator' },
+      { type: 'flow', title: 'From Profit to Real Cash', nodes: [{ label: 'Start with profit', value: '$100', sprite: 'chart-up', explain: 'That’s what the report says.' }, { label: 'People who haven’t paid', value: 'Minus $40', sprite: 'hourglass', explain: 'You can’t spend a promise.' }, { label: 'A new cooler', value: 'Minus $25', sprite: 'price-tag', explain: 'It’s useful, but it costs real cash.' }, { label: 'Free cash', value: '$35', sprite: 'stack-cash', explain: 'This is what you can really use.' }] },
       {
-        hint: 'Press any rung of this ladder to see what Amazon actually did with that number in 2022, from the negative profit at the top to the 63.6 billion of building at the bottom.',
-        recap: 'The top of this ladder and the middle of it disagree by about 49 billion dollars for the same company in the same year. The income statement from lesson 3 tells you what Amazon earned under the rules, and this statement tells you what landed in the bank. When those two argue, believe the one that pays the bills.',
+        recap: 'Profit is what you earned on paper. Cash pays the bills. When they don’t match, trust the cash.',
       }
     ),
     interactiveGraph(
@@ -1109,20 +1106,20 @@ const lessons: PathwayLesson[] = [
       ['How can Amazon lose money on the income statement but generate $47B in operating cash flow?', 'Amazon\'s huge depreciation expense ($42B) reduces net income but is added back in cash flow since no cash was spent. Plus, Amazon\'s negative working capital (collecting before paying) and deferred revenue (Prime subscriptions) generate additional cash beyond what the income statement shows.', { stat: '-$2.7B reported profit next to $46.8B of real cash', sprite: 'magnifier' }],
       ['What cash flow pattern signals a company in trouble?', 'Negative operating cash flow combined with positive financing cash flow means the business can\'t sustain itself and is surviving on borrowed money or investor cash. If this persists for multiple years, the company is likely heading toward distress or bankruptcy.', { stat: 'WeWork: -$2B operating, +$6B financing', sprite: 'flame' }]
     ]),
-    ds('Order these steps to calculate Free Cash Flow from Net Income:', [
-      'Start with Net Income',
-      'Add back depreciation and amortization (non-cash expenses)',
-      'Add back stock-based compensation (non-cash expense)',
-      'Adjust for working capital changes (receivables, payables, inventory)',
-      'This gives you Operating Cash Flow (CFO)',
-      'Subtract Capital Expenditures to get Free Cash Flow'
+    ds('Get from profit to free cash. Put the steps in order.', [
+      'Start with your profit',
+      'Add back costs you didn’t pay in cash',
+      'Take out what customers still owe you',
+      'Add the bills you haven’t paid yet',
+      'That’s the cash your business made',
+      'Take out what you spent on big stuff'
     ]),
-    sc('You\'re evaluating a startup that shows $5M in net income, $2M in depreciation, a $6M increase in accounts receivable, and $1M CapEx. What\'s the real cash picture?', [
-      { label: 'The company is doing great, $5M net income is solid', outcome: 'Net income is misleading here. Operating cash flow = $5M + $2M (depreciation) - $6M (receivables increase) = $1M. Free cash flow = $1M - $1M (CapEx) = $0. The company is generating essentially zero cash despite showing $5M profit. The $6M receivables increase means customers owe money but haven\'t paid, the "profit" hasn\'t converted to cash.', correct: false },
-      { label: 'CFO is only $1M ($5M + $2M - $6M) and FCF is $0, the $5M profit is mostly trapped in uncollected receivables. This company is barely generating cash despite looking profitable on the income statement', outcome: 'Excellent cash flow analysis! CFO = $5M + $2M - $6M = $1M. FCF = $1M - $1M = $0. The company appears profitable but generates zero free cash. The $6M receivables increase is concerning, are customers unable or unwilling to pay? Is the company offering overly generous credit terms to inflate revenue? This pattern requires immediate investigation.', correct: true },
-      { label: 'You can\'t assess the company without seeing the full cash flow statement', outcome: 'You actually have enough information to calculate operating cash flow and free cash flow. CFO = NI ($5M) + D&A ($2M) - increase in AR ($6M) = $1M. FCF = CFO ($1M) - CapEx ($1M) = $0. While the full statement would be ideal, these numbers tell a clear story: the company is barely cash-positive despite strong reported earnings.', correct: false }
+    sc('A startup says it made $5 million this year. But customers still owe it $6 million of that year’s sales, and it spent $1 million on machines. What do you think?', [
+      { label: 'It’s doing great, since $5 million is a lot', outcome: 'That’s on paper. In real life, it has $2 million less than when it started.', correct: false },
+      { label: 'It’s running low on cash, so be careful', outcome: 'Right. 5 minus 6 minus 1 is negative 2. It made a “profit,” and lost $2 million in cash.', correct: true },
+      { label: 'Nobody could tell from just these numbers', outcome: 'You can! Take out what it hasn’t been paid, and what it spent.', correct: false }
     ]),
-    sl('Apple\'s free cash flow in 2023 was approximately $___B, making it the largest FCF generator in the world.', 60, 120, 99, 'B'),
+    sl('Your snack stand brings in $900 of cash. You spend $350 on a new cooler. How much free cash do you have?', 100, 1000, 550, '$', '$900 minus $350 is $550. That’s yours to save or spend.'),
     tf([
       { s: 'Positive net income guarantees positive cash flow', a: false },
       { s: 'Depreciation is added back to net income when calculating operating cash flow because it\'s a non-cash expense', a: true },
@@ -1138,15 +1135,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('Amazon spent $63.6B on CapEx in 2022 while generating $46.8B in operating cash flow. This means free cash flow was -$16.8B. Does this make Amazon a bad investment?',
+    q('In 2022, Amazon’s business brought in $47 billion of cash. But it spent $64 billion on warehouses and computers. Is that bad?',
       [
-        'Yes, negative free cash flow always means the company is destroying value and should be avoided',
-        'No, Amazon is deliberately investing more than current cash flow in future growth capacity (warehouses, AWS data centers, delivery infrastructure). The CapEx is building assets that will generate decades of future operating cash flow. The key indicator is positive and growing CFO, not current-year FCF',
-        'It depends entirely on the stock price, which determines whether the negative FCF is acceptable',
-        'Free cash flow simply does not matter for tech companies, so the negative figure can be ignored'
+        'Yes, it means Amazon is about to go broke',
+        'Not if those things earn it back later',
+        'Yes, you should never spend more than you make',
+        'No, because warehouses don’t cost real money'
       ],
       1,
-      'Negative FCF from strategic CapEx investment is fundamentally different from negative FCF from an unprofitable business. Amazon\'s $63.6B CapEx was building data centers, fulfillment centers, and delivery infrastructure that will generate revenue for 15-20+ years. Operating cash flow ($46.8B) proves the existing business is a cash machine. The investment will likely generate positive returns for decades. Compare this to WeWork, whose negative FCF came from an unprofitable core business, not strategic investment.'
+      'It’s like buying a food truck. It costs a lot today, but it could make you money for years.'
     ),
     simulationFinale(
       'Cash Flow Forensics: Follow the Money',
@@ -1182,13 +1179,13 @@ const lessons: PathwayLesson[] = [
     ),
   
     // PHASE 5, CONSOLIDATE
-    summaryCards('Cash Flow Statement Mastery', [
+    summaryCards('How to Go Broke While Making Money', [
       { takeaway: '"Profit is an opinion; cash flow is a fact"', detail: 'Net income is based on accrual accounting with judgments and estimates. Cash flow measures actual money moving in and out. Enron showed $979M profit with -$457M operating cash flow. Amazon showed -$2.7B profit with $46.8B operating cash flow. Always trust the cash flow statement over the income statement.' },
       { takeaway: 'Free cash flow (CFO - CapEx) is the metric that matters most for valuation', detail: 'FCF represents the cash truly available to shareholders. Apple generates $99B FCF annually. Buffett values companies by discounting future FCF. Negative FCF from strategic investment (Amazon\'s data centers) is different from negative FCF from a broken business model (WeWork).' },
       { takeaway: 'When profit and cash flow diverge, investigate immediately', detail: 'Rising net income with falling cash flow is the #1 accounting fraud signal. Check: Are receivables growing faster than revenue? Is the company creating cash flow through one-time financing tricks? The divergence pattern appeared at Enron, WorldCom, Luckin Coffee, and Wirecard before their collapses.' }
     ]),
     whatsNext(
-      'Cash Flow Statement Mastery',
+      'How to Go Broke While Making Money',
       'Journal Entries & Double-Entry Bookkeeping',
       'You\'ll master the mechanics of recording transactions: journal entries, T-accounts, the general ledger, trial balances, and adjusting entries. Learn how every business event becomes a permanent financial record through the accounting cycle.',
       25
@@ -1214,14 +1211,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 6, JOURNAL ENTRIES & DOUBLE-ENTRY BOOKKEEPING
   // ═══════════════════════════════════════════════════════════════
-  L(6,'Journal Entries & Double-Entry Bookkeeping',45,[
+  L(6,'The Fake $11 Billion',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Journal Entries & Double-Entry Bookkeeping',
-      'In 2009, Cynthia Cooper, an internal auditor at WorldCom, noticed something strange in the journal entries. Billions of dollars in routine line costs (operating expenses) were being recorded as capital expenditures (assets). This single misclassification, moving expenses from the income statement to the balance sheet, inflated profits by $11 billion and turned America\'s second-largest telecom into the biggest accounting fraud of its era. Cooper traced the fraudulent journal entries back to CFO Scott Sullivan, who was recording hundreds of improper entries each quarter. Her understanding of how journal entries work, debits, credits, expense vs. asset classification, saved investors billions and earned her recognition as one of TIME\'s Persons of the Year in 2002.',
-      'By the end of this lesson, you\'ll master the complete accounting cycle: analyzing transactions, recording journal entries, posting to T-accounts and the general ledger, preparing trial balances, making adjusting entries, and understanding how these records flow into the three financial statements. You\'ll learn how proper entries prevent fraud and how improper entries enable it.',
+      'The Fake $11 Billion',
+      'In 2002, Cynthia Cooper checked her company’s books at night, in secret. She found billions in bills written down as things the company owned.',
+      'Learn how money gets written down, and how one label can lie.',
       'A flowchart showing the accounting cycle from business transaction through journal entry, T-account posting, trial balance, adjusting entries, and financial statement preparation',
-      { type: 'flow', title: "The Accounting Cycle: From Transaction to Financial Statements", nodes: [{ label: "1. TRANSACTION, Business event occurs", color: "#fbbf24", sprite: 'receipt', explain: 'Nothing gets recorded until something real happens: a sale rings up, a bill arrives, wages go out. The event comes first, the paperwork second, never the other way around.' }, { label: "2. JOURNAL ENTRY, Dr. & Cr. recorded", color: "#A451E6", sprite: 'book', explain: 'This is the only step where a human chooses the account names, and it is the step WorldCom corrupted. Every step after it just copies forward whatever got written here.' }, { label: "3. LEDGER POST, Posted to T-accounts", color: "#10b981", sprite: 'calculator', explain: 'Posting adds no new information, it sorts. Each debit and credit lands in its own account so you can read one running balance per account instead of thousands of loose entries.' }, { label: "4. TRIAL BALANCE, Verify Debits = Credits", color: "#60a5fa", sprite: 'scales', explain: 'This check catches lopsided entries, not dishonest ones. WorldCom\'s fraudulent entries balanced perfectly, because a $100M debit to PP&E balances exactly as well as a $100M debit to expense.' }, { label: "5. ADJUSTMENTS, Accruals, deferrals, depreciation", color: "#ef4444", sprite: 'calendar', explain: 'Step 5 exists because the calendar does not care about your invoices. Interest earned, rent used up and equipment wearing out all happened without anyone handing you a piece of paper.' }, { label: "6. Financial statements", color: "#bb83f1", sprite: 'bar-chart', explain: 'By step 6 you are formatting, not deciding. Every number on the statements was locked in five steps earlier, which is why fixing a bad statement means going back to the entries.' }], footer: "Dr. Cash $10,000, Cr. Sales Revenue $10,000", sentiment: 'positive', sprite: 'network' }
+      { type: 'comparison', title: 'Same Bill, Two Labels', rows: [{ label: '“We spent it”', value: 'Profit goes down', explain: 'That’s the truth. The money is gone.' }, { label: '“We own it”', value: 'Profit looks great', explain: 'That’s the lie. Nobody can sell a phone bill.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Improper journal entries', detail: 'WorldCom\'s CFO Scott Sullivan directed accountants to record $11 billion in operating expenses (line costs for network access) as capital expenditures. This single journal entry manipulation, debiting an asset account instead of an expense account, moved costs from the income statement to the balance sheet. Result: expenses disappeared, profits inflated by $11B, and the stock soared on fraudulent earnings. When internal auditor Cynthia Cooper traced the improper entries, she discovered the largest accounting fraud in U.S. history at that time (2002). Sullivan was sentenced to 5 years; CEO Bernie Ebbers got 25 years.' },
@@ -1232,31 +1229,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The accounting cycle',
-      'From Business Transaction to Financial Statement: Every Step Matters',
+      'Write It Down Twice',
       [
-        'The accounting cycle turns business events, like a sale or paying wages, into financial statements. Step 1: analyze the transaction. Step 2: record the journal entry, where debits must equal credits. Step 3: post it to the general ledger.',
-      'Step 4: prepare a trial balance, a list of account balances that must match. Step 5: record adjusting entries for amounts earned, incurred, or used but not yet recorded. Step 6: prepare the financial statements.'
+        'Every time money moves, you write it down twice: where it came from, and where it went. That’s a journal entry. They all go in one big book, the general ledger.',
+        'Then you check that both sides match. That’s the trial balance. If something’s missing, you fix it with an adjusting entry.',
       ],
       [
-        { term: 'Journal Entry', definition: 'The formal record of a business transaction in the accounting system. Contains: date, account names, debit amounts, credit amounts, and a description. Debits are listed first; credits are indented. Total debits must equal total credits.', example: 'Recording a $5,000 credit sale: Date: Mar 28 | Dr. Accounts Receivable $5,000 | Cr. Sales Revenue $5,000 | (Sold product on 30-day credit terms)' },
-        { term: 'General Ledger', definition: 'The master record containing all T-accounts. Every journal entry is "posted" (transferred) to the appropriate T-accounts in the general ledger. The ledger is the source for preparing the trial balance and financial statements.', example: 'After posting the credit sale entry above, the Accounts Receivable T-account shows a $5,000 debit and the Sales Revenue T-account shows a $5,000 credit. Both accounts in the general ledger now reflect this transaction.' },
-        { term: 'Adjusting Entry', definition: 'A journal entry made at the end of an accounting period to update account balances for transactions that have occurred but haven\'t been recorded yet. Types: accrued revenues, accrued expenses, deferred revenues, prepaid expenses, and depreciation.', example: 'A company pays $12,000 rent on Jan 1 for the full year. Monthly adjusting entry: Dr. Rent Expense $1,000, Cr. Prepaid Rent $1,000, recognizing one month of the prepaid expense.' },
-        { term: 'Trial Balance', definition: 'A list of all general ledger accounts with their debit or credit balances at a specific date. If total debits equal total credits, the books are "in balance." A balanced trial balance doesn\'t guarantee accuracy (errors can offset), but an unbalanced one guarantees a mistake.', example: 'Trial Balance: Cash $50,000 (Dr.), AR $20,000 (Dr.), Equipment $30,000 (Dr.) = $100,000 debits. AP $15,000 (Cr.), Loan $25,000 (Cr.), Revenue $40,000 (Cr.), Equity $20,000 (Cr.) = $100,000 credits. Balanced.' }
+        { term: 'Journal Entry', definition: 'A note that says where money came from, and where it went.', example: 'You buy a $10 ball. Cash goes down $10, and “things I own” goes up $10.' },
+        { term: 'General Ledger', definition: 'The one big book where every entry ends up.', example: 'It’s like your bank app, but for a whole company.' },
+        { term: 'Adjusting Entry', definition: 'A fix you make at the end, for something you left out.', example: 'You used the lights all month, but the bill hasn’t come yet. Write it down anyway.' },
+        { term: 'Trial Balance', definition: 'A check that both sides of the books add up to the same number.', example: 'It’s like counting both teams before a game, to make sure they’re even.' }
       ],
       'The accounting cycle flow: Transaction → Analyze → Journal Entry → Post to Ledger → Trial Balance → Adjusting Entries → Adjusted Trial Balance → Financial Statements → Closing Entries',
       undefined,
-      { type: 'comparison', title: "Journal Entry Anatomy & The WorldCom Fraud", rows: [{ label: "CORRECT: Dr. Line Cost Expense", value: "$100M, reduces profits immediately", explain: 'Debiting an expense pushes the full $100M through this quarter\'s income statement, so reported profit falls by $100M the moment the bill is recorded. Painful, and true.' }, { label: "CORRECT: Cr. Cash/Payable", value: "$100M, cash outflow recorded", explain: 'Look closely: the credit side is identical in the honest entry and the fraudulent one. The same $100M leaves WorldCom either way, so the cash column can never tell you which entry was made.' }, { label: "FRAUD: Dr. PP&E (Asset)", value: "$100M, cost hidden on balance sheet", explain: 'One word changes, expense becomes asset, and the $100M parks on the balance sheet as something WorldCom supposedly owns. No equipment arrived, the network fees still happened, the income statement simply never hears about them.' }, { label: "FRAUD: Cr. Cash/Payable", value: "$100M, same cash, profits inflated $11B", explain: 'Run that same swap 110 times and you arrive at $11B of profit that does not exist. Every one of those entries balanced, which is exactly why the books passed every routine check.' }], footer: "Cynthia Cooper traced improper entries → uncovered $11B fraud", sentiment: 'negative' },
+      { type: 'flow', title: 'You Buy a $10 Ball', nodes: [{ label: 'Where did it come from?', value: 'Cash, minus $10', sprite: 'wallet', explain: 'You have less cash now.' }, { label: 'Where did it go?', value: 'A ball, plus $10', sprite: 'gift', explain: 'But you have a ball.' }, { label: 'Do they match?', value: '$10 and $10', sprite: 'scales', explain: 'If they don’t, you made a mistake.' }] },
       {
-        hint: 'Read the four lines as two entries. The top two are the entry WorldCom should have made, the bottom two are the entry it actually made, and only one word is different between them.',
-        recap: 'Only the debit line changed. Line costs went to PP&E instead of to expense, so $100M at a time walked off the income statement you took apart in lesson 3 and quietly onto the balance sheet from lesson 4. Debits still matched credits on every single entry, so the trial balance never once complained. Balanced books are not honest books: the account name you choose is the whole story.',
+        recap: 'Every entry has two sides, and they have to match. But matching isn’t enough. The label has to be true, too.',
       }
     ),
     microCheck(
-      'WorldCom recorded $11B in line costs as PP&E instead of as expenses. How did this single classification change affect the financial statements?',
-      ['It increased revenue by $11B, because moving costs into PP&E reclassifies them as sales, so the income statement showed both higher revenue and higher profit for the period', 'It only affected the balance sheet, since PP&E is a balance sheet account the income statement was untouched, so reported profit stayed exactly the same as before the entry', 'By debiting an asset (PP&E) instead of an expense account, the $11B never appeared on the income statement, operating income was inflated by $11B. Meanwhile, the balance sheet showed $11B more in assets than actually existed', 'It reduced liabilities by $11B, because capitalizing the line costs cancelled the payables owed to network providers, leaving the company looking far less indebted than it truly was'],
+      'A company pays a $100 phone bill. But it writes it down as “something we own.” What happens?',
+      ['Its profit looks smaller than it really is', 'Nothing, because the money is gone either way', 'Its profit looks bigger than it really is', 'It gets the $100 back at the end of the year'],
       2,
-      'Correct! The fraudulent entry: Dr. PP&E $11B, Cr. Payables $11B. By debiting an asset account instead of an expense account, the cost was placed on the balance sheet (inflating assets by $11B) and never touched the income statement. Operating income appeared $11B higher than reality because the expenses were hidden as assets. The balance sheet also showed $11B in fictitious property.',
-      'When an expense is debited, it reduces operating income on the income statement. When an asset is debited, it increases assets on the balance sheet and has NO immediate impact on the income statement. WorldCom exploited this difference: by classifying operating expenses as capital assets, they removed $11B in costs from the income statement, making the company appear $11B more profitable than it actually was.'
+      'A cost makes profit go down. Hide the cost, and profit looks $100 better.',
+      'A cost makes profit go down. Hide the cost, and profit looks $100 better.'
     ),
     interactiveGraph(
       'Journal entry mechanics',
@@ -1333,20 +1329,20 @@ const lessons: PathwayLesson[] = [
       ['How did Cynthia Cooper detect WorldCom\'s fraud?', 'She noticed PP&E (asset) accounts growing by billions without purchase orders, vendor invoices, or board approvals. By tracing the journal entries, she found $11B in line costs (expenses) reclassified as assets. No supporting documentation existed, the entries were pure fabrication.', { stat: '$11B traced', sprite: 'key' }],
       ['Why do closing entries matter?', 'Closing entries reset revenue and expense accounts to zero for the new period and transfer the net difference (Net Income or Net Loss) to Retained Earnings. This connects the income statement to the balance sheet and ensures period-over-period comparisons are meaningful.', { stat: 'Reset to $0', sprite: 'funnel' }]
     ]),
-    ds('Order these steps in the accounting cycle from first to last:', [
-      'Identify and analyze the business transaction',
-      'Record the journal entry with debits and credits',
-      'Post the journal entry to the general ledger (T-accounts)',
-      'Prepare the unadjusted trial balance',
-      'Record adjusting entries (accruals, deferrals, depreciation)',
-      'Prepare financial statements from the adjusted trial balance'
+    ds('You sell a bike. What happens in the books, from first to last?', [
+      'The sale happens',
+      'Write down both sides of it',
+      'Copy it into the big book',
+      'Check that both sides match',
+      'Fix anything that’s missing',
+      'Make the reports'
     ]),
-    sc('You\'re a junior accountant and your manager asks you to record a $500,000 marketing campaign as a "prepaid asset" on the balance sheet instead of as a marketing expense on the income statement. He says "we\'ll amortize it over 3 years." What do you do?', [
-      { label: 'Record it as the manager says, prepaid assets are a legitimate accounting category, and amortizing over 3 years is reasonable', outcome: 'Marketing campaigns are NOT assets under GAAP, they are period expenses that should be recognized in the period incurred. Recording marketing as a prepaid asset artificially inflates the balance sheet and understates expenses on the income statement, overstating current-year profit by $500K. This is the EXACT type of expense-to-asset reclassification that WorldCom used to commit $11B in fraud.', correct: false },
-      { label: 'Refuse, marketing expenses must be recognized in the period incurred under GAAP. Recording them as an asset overstates current profits and inflates the balance sheet. Explain the correct entry: Dr. Marketing Expense $500K, Cr. Cash $500K', outcome: 'Exactly right. Under GAAP (ASC 720), advertising and marketing costs are generally expensed as incurred, they cannot be capitalized as assets because the future economic benefit is too uncertain. The correct entry puts $500K on the income statement immediately. Your manager\'s request, whether intentional fraud or ignorance, would have misstated both the income statement and balance sheet. This is how Cynthia Cooper saved WorldCom\'s investors.', correct: true },
-      { label: 'Record it as the manager says but flag it for the external auditors', outcome: 'Recording an entry you believe is incorrect and hoping auditors will catch it is not professional behavior, it makes you complicit. External auditors may miss it (Arthur Andersen missed Enron\'s fraud for years). Your duty is to refuse the improper entry and escalate to the controller or audit committee if the manager insists.', correct: false }
+    sc('Your boss says, “We spent $500,000 on ads. Write it down as something we own, so our profit looks better.” What do you do?', [
+      { label: 'Do it, because they’re the boss, not you', outcome: 'Your name is on it, too. At WorldCom, an accountant who followed orders went to prison.', correct: false },
+      { label: 'Say no, because an ad is a cost', outcome: 'Right. You can’t sell a used ad. Say it nicely, and write down why.', correct: true },
+      { label: 'Do it now, and tell the auditors about it later', outcome: 'By then, it’s your lie too. It’s a lot easier to say no first.', correct: false }
     ]),
-    sl('WorldCom\'s fraudulent journal entries inflated profits by approximately $___B, making it the largest accounting fraud of its era at the time of discovery.', 5, 20, 11, 'B'),
+    sl('You buy a $40 cooler. You pay $15 now, and you’ll pay the rest later. How much do you write down as money you owe?', 5, 40, 25, '$', '$40 minus $15 is $25. The two sides match: a $40 cooler, for $15 of cash and $25 you owe.'),
     tf([
       { s: 'A balanced trial balance guarantees that all journal entries are correct', a: false },
       { s: 'Adjusting entries are required under GAAP to ensure financial statements reflect the accrual basis of accounting', a: true },
@@ -1362,15 +1358,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('Satyam Computer Services fabricated $1.5B in cash balances through journal entries. What entries would create fictitious cash?',
+    q('In WorldCom’s books, both sides matched on every entry. So how could they still be fake?',
       [
-        'Dr. Expenses, Cr. Cash, recording costs against the cash account, which would lower cash rather than inflate it and shrink reported profit instead of raising it',
-        'Dr. Cash, Cr. Revenue, by recording fictitious sales (revenue credits) with corresponding cash debits, the company created the appearance of both revenue and cash that didn\'t exist. Supporting bank statements were also fabricated to pass audit verification',
-        'Dr. Revenue, Cr. Cash, debiting the revenue account, which would reduce reported sales and reduce the cash balance, the opposite of what a fraud designed to look prosperous needs',
-        'Dr. Cash, Cr. Equity, crediting paid-in capital, which implies shareholders invested new money and would not create the fake revenue Raju needed to inflate the income statement'
+        'Somebody must have added the numbers up wrong',
+        'The numbers matched, but the label was a lie',
+        'They were real, because matching books are always true',
+        'The computers they used were just too old'
       ],
       1,
-      'To fabricate cash, you need a credit entry paired with the cash debit. Satyam recorded: Dr. Cash $1.5B (inflating the asset), Cr. Revenue $1.5B (inflating income). This made both the balance sheet (more cash) and income statement (more revenue) look better. Satyam also fabricated bank confirmation letters to fool auditors, because the cash didn\'t actually exist, normal bank verification would have caught it. The fraud lasted 6 years before chairman Raju confessed.'
+      'They called a cost something they owned. The math was perfect, and it was still a lie.'
     ),
     simulationFinale(
       'Accounting Cycle Auditor: Trace the Entries',
@@ -1406,13 +1402,13 @@ const lessons: PathwayLesson[] = [
     ),
   
     // PHASE 5, CONSOLIDATE
-    summaryCards('Journal Entries & Double-Entry Bookkeeping', [
+    summaryCards('The Fake $11 Billion', [
       { takeaway: 'Journal entries are the atomic units of all financial reporting', detail: 'Every number on every financial statement, Apple\'s $117B revenue, Amazon\'s $46.8B cash flow, Microsoft\'s $352B in assets, traces back to individual journal entries. Understanding how to read and verify entries is the most fundamental skill in accounting and financial analysis.' },
       { takeaway: 'The accounting cycle connects transactions to financial statements through a systematic process', detail: 'Transaction → Journal Entry → General Ledger → Trial Balance → Adjusting Entries → Financial Statements → Closing Entries. Each step has built-in checks (debits = credits, trial balance, auditor review) designed to catch errors and fraud.' },
       { takeaway: 'Most accounting fraud is executed through journal entries, and caught the same way', detail: 'WorldCom ($11B), Satyam ($1.5B), and countless other frauds were committed by recording improper journal entries. Cynthia Cooper caught WorldCom\'s fraud by tracing entries backward. The key red flags: expense-to-asset reclassification, period-end concentration, single-person approval, and missing documentation.' }
     ]),
     whatsNext(
-      'Journal Entries & Double-Entry Bookkeeping',
+      'The Fake $11 Billion',
       'Cost Accounting & Break-Even Analysis',
       'You\'ll learn how companies analyze their cost structures: fixed vs. variable costs, contribution margin, break-even analysis, and how understanding cost behavior helps managers make better pricing, production, and investment decisions.',
       25
@@ -1437,14 +1433,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 7, Cost Accounting & Break-Even Analysis
   // ═══════════════════════════════════════════════════════════════
-  L(7,'Cost Accounting & Break-Even Analysis',50,[
+  L(7,'How Many Shirts Until You Win?',50,[
     // PHASE 1, HOOK
     hookOpener(
-      'Cost Accounting & Break-Even Analysis',
-      'In 2012, Tesla was burning through $50 million per quarter with zero profit. Elon Musk knew the Model S cost roughly $80,000 to build but sold for $95,000, a contribution margin of $15,000 per unit. At $200 million in fixed costs per year, Tesla needed to sell about 13,333 cars annually just to break even. They sold 22,477 in 2013 and posted their first quarterly profit. That break-even calculation, rooted in cost accounting, determined whether Tesla would become a trillion-dollar company or a footnote in automotive history. Every pricing decision, every product launch, every factory investment starts with one question: what does it actually cost?',
-      'By the end of this lesson, you\'ll understand fixed vs. variable costs, contribution margin, break-even analysis, and cost-volume-profit (CVP) relationships. You\'ll be able to calculate exactly how many units a business needs to sell to cover all costs, and how to use that knowledge for strategic pricing and production decisions.',
+      'How Many Shirts Until You Win?',
+      'You buy a $300 printer to make T-shirts. Each shirt costs you $5, and you sell it for $15. When do you stop losing money?',
+      'Learn how many you have to sell before you make a dime.',
       'A break-even chart showing total revenue and total costs intersecting at the break-even point, with loss zone shaded red and profit zone shaded green, annotated with Tesla Model S data',
-      { type: 'line', title: "Break-Even Analysis: Tesla Model S (2013)", points: [{ label: "0 units", value: "-$200M (fixed costs)", explain: 'Before a single car leaves the factory, Tesla is already $200 million down for the year. The lease and the salaries do not wait for a sale, so the line starts deep underground rather than at zero.' }, { label: "~13,333 units", value: "$0 (break-even)", explain: 'Each car drags the loss up by $15,000, so it takes 13,333 of them just to climb back to zero. Car number 13,333 earns Tesla nothing at all, it only finishes paying for the building.' }, { label: "22,477 units (actual)", value: "+$137M", explain: 'Only the 9,144 cars past break-even made money, and at $15,000 each that is about $137 million. Roughly 41 percent of the year\'s sales carried the entire profit, the other 59 percent paid rent.' }], trend: 'up', footer: "Fixed: $200M | Variable: $80K/car | Price: $95K | CM: $15K/car", sentiment: 'positive' }
+      { type: 'comparison', title: 'What One Shirt Gives You', rows: [{ label: 'You sell it for', value: '$15', explain: 'That’s what your friend pays.' }, { label: 'The shirt costs you', value: '$5', explain: 'You pay this every time.' }, { label: 'Left for the printer', value: '$10', explain: 'After 30 shirts, the printer’s paid off.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Ignoring cost structure', detail: 'MoviePass launched in 2017 charging $9.95/month for unlimited movie tickets, but each ticket cost MoviePass $12-15 from theaters. Their variable cost exceeded their price by $2-5 per ticket. Every new subscriber INCREASED losses. They burned through $40 million per month and filed for bankruptcy in 2020. They never even attempted a break-even analysis, if they had, they would have seen the business model was mathematically impossible.' },
@@ -1455,31 +1451,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Cost foundations',
-      'Fixed Costs, Variable Costs, and the Contribution Margin',
+      'Two Kinds of Costs',
       [
-        'Fixed costs stay the same whether you make 1 unit or 1 million: rent, salaries. Variable costs rise per unit: materials, shipping. Contribution margin is price minus variable cost: sell at $100, variable cost $60, margin $40.',
-      'Margin ratio is $40/$100 = 40%, so 40 cents of each revenue dollar covers fixed costs, then profit. Break-even units = fixed costs / margin: $200,000 / $40 = 5,000. Startups and Fortune 500 firms live by this.'
+        'Fixed costs stay the same, no matter how many you sell. Think of the printer. Variable costs come with each one you make, like the blank shirt.',
+        'Price minus variable cost is your contribution margin. When you’ve sold enough to cover your fixed costs, that’s your break-even point.',
       ],
       [
-        { term: 'Fixed Costs', definition: 'Costs that remain constant regardless of production volume. They must be paid even if the company produces nothing.', example: 'Tesla\'s factory lease, executive salaries, and equipment depreciation total roughly $200M/year whether they build 0 or 100,000 cars.' },
-        { term: 'Variable Costs', definition: 'Costs that change in direct proportion to production volume. Each additional unit produced adds a predictable variable cost.', example: 'Each Model S requires approximately $80,000 in batteries, aluminum, electronics, and labor. Double production = double variable costs.' },
-        { term: 'Contribution Margin', definition: 'Selling price minus variable cost per unit. The amount each sale contributes toward covering fixed costs and generating profit.', example: 'Model S sells for $95,000, variable cost $80,000. Contribution margin = $15,000 per car. Each car sold contributes $15K toward the $200M in fixed costs.' },
-        { term: 'Break-Even Point', definition: 'The volume of sales at which total revenue equals total costs (zero profit). Calculated as Fixed Costs divided by Contribution Margin per Unit.', example: 'Tesla break-even: $200,000,000 / $15,000 per car = 13,333 cars. Sell 13,334 and you\'re profitable. Sell 13,332 and you\'re losing money.' }
+        { term: 'Fixed Costs', definition: 'Costs that don’t change, even if you sell nothing.', example: 'Your phone plan costs $30, even if you never make a call.' },
+        { term: 'Variable Costs', definition: 'Costs that go up with each thing you make.', example: 'More pizzas means more cheese.' },
+        { term: 'Contribution Margin', definition: 'What each sale has left over to help pay your fixed costs.', example: 'You sell a $15 shirt that cost $5. That’s $10 toward the printer.' },
+        { term: 'Break-Even Point', definition: 'The number of sales where you’ve lost nothing and made nothing.', example: 'The printer was $300. At $10 a shirt, you break even at 30.' }
       ],
       'A cost structure diagram showing fixed costs as a flat horizontal bar at the bottom, variable costs stacking up proportionally with volume, and the contribution margin highlighted as the gap between price and variable cost per unit',
       undefined,
-      { type: 'stack', title: "Cost Structure Breakdown", segments: [{ label: "Variable Cost", value: "$80,000", percent: 84, color: "#ef4444", explain: '84 percent of the sticker price is spoken for before Tesla keeps a cent: batteries, aluminum, wiring, labor. Build a second car and this entire red block shows up again, at full size.' }, { label: "Contribution Margin", value: "$15,000", percent: 16, color: "#b862ed", explain: 'Only the top 16 percent of the price is free to do any work, and that $15,000 is not profit. It goes toward the $200 million of rent and salaries, and profit is whatever is left once 13,333 cars have each handed theirs over.' }], footer: "Break-Even = $200M / $15K per unit = 13,333 units", sentiment: 'positive' },
+      { type: 'flow', title: 'Find Your Break-Even', nodes: [{ label: 'Start with fixed costs', value: '$300 for the printer', sprite: 'bill', explain: 'You pay it before you sell a thing.' }, { label: 'What does each one give you?', value: '$15 minus $5 is $10', sprite: 'coin', explain: 'That goes toward the printer.' }, { label: 'Divide', value: '300 by 10', sprite: 'calculator', explain: 'How many $10s fit in $300?' }, { label: 'Sell that many', value: '30 shirts', sprite: 'target', explain: 'Shirt 31 is where you start making money.' }] },
       {
-        hint: 'Press either band of this price bar. The red block is everything a second car would cost you all over again, the purple sliver is the only part you get to keep.',
-        recap: 'The whole lesson sits in that purple sliver: $15,000 per car, times 13,333 cars, before one dollar counts as profit. Notice that the income statement you built in lesson 3 never splits costs this way. It reports cost of goods sold and operating expenses, not fixed and variable, so you have to re-sort the costs yourself before a break-even number means anything.',
+        recap: 'Divide what you pay no matter what by what each sale leaves you. That’s how many you need to sell.',
       }
     ),
     microCheck(
-      'A coffee shop has $10,000/month in fixed costs (rent, insurance, salaries). Each latte costs $1.50 in ingredients (variable cost) and sells for $5.00. What is the break-even point in lattes per month?',
-      ['2,000 lattes, dividing fixed costs ($10,000) by the $5.00 selling price instead of by the contribution margin', '2,857 lattes, Fixed costs ($10,000) divided by contribution margin ($5.00 - $1.50 = $3.50) equals 2,857 lattes', '6,667 lattes, dividing fixed costs ($10,000) by the $1.50 ingredient cost rather than the contribution margin', '10,000 lattes, setting break-even equal to the fixed costs in dollars instead of converting to a unit count'],
+      'A coffee shop pays $10,000 a month for rent and workers. A latte costs $1 to make, and sells for $5. How many lattes does it take to break even?',
+      ['2,000', '2,500', '10,000', '1,667'],
       1,
-      'Correct! Contribution margin per latte = $5.00 - $1.50 = $3.50. Break-even = $10,000 / $3.50 = 2,857 lattes per month. That\'s roughly 95 lattes per day, very achievable for a busy coffee shop.',
-      'The contribution margin per latte is selling price ($5.00) minus variable cost ($1.50) = $3.50. Each latte contributes $3.50 toward covering the $10,000 monthly fixed costs. Break-even = $10,000 / $3.50 = 2,857 lattes per month.'
+      'Each latte leaves $4. $10,000 divided by $4 is 2,500 lattes a month. That’s about 83 a day!',
+      'Each latte leaves $4. $10,000 divided by $4 is 2,500 lattes a month. That’s about 83 a day!'
     ),
     interactiveGraph(
       'Cost-volume-profit dynamics',
@@ -1560,20 +1555,20 @@ const lessons: PathwayLesson[] = [
       ['What is operating leverage?', 'The degree to which fixed costs dominate a company\'s cost structure. High operating leverage (software, airlines) means profits are highly sensitive to revenue changes, huge upside, but also huge downside risk.', { stat: 'A 10 percent revenue swing can double or erase an airline\'s profit', sprite: 'bolt' }],
       ['How did Tesla use break-even analysis?', 'Tesla calculated it needed to sell 13,333 Model S cars annually to cover $200M in fixed costs at a $15K contribution margin per car. They sold 22,477 in 2013, achieving their first profit.', { stat: '13,333 cars to break even, 22,477 actually sold', sprite: 'car' }]
     ]),
-    ds('Rank these cost accounting concepts from most fundamental to most advanced:', [
-      'Classify costs as fixed or variable',
-      'Calculate contribution margin per unit',
-      'Determine the break-even point',
-      'Compute margin of safety',
-      'Perform full CVP analysis with target profit',
-      'Evaluate operating leverage and sensitivity'
+    ds('Find out how many you need to sell. Put the steps in order.', [
+      'List everything you pay for',
+      'Split it into fixed and variable',
+      'Pick a price',
+      'Take the variable cost out of the price',
+      'Divide your fixed costs by that',
+      'Try to sell that many'
     ]),
-    sc('You\'re launching a subscription box service. Each box costs $22 to assemble and ship (variable cost). You plan to charge $30/month. Fixed costs are $50,000/month. An advisor says "charge $25 to get more subscribers faster." What do you do?', [
-      { label: 'Take the advice, more subscribers means faster growth, and you can raise prices later once you have market share', outcome: 'At $25, contribution margin = $25 - $22 = $3. Break-even = $50,000 / $3 = 16,667 subscribers. At $30, CM = $8, break-even = 6,250 subscribers. The advisor\'s pricing nearly triples your break-even point. Unless you\'re confident you can get 16,667+ subscribers, the lower price is far riskier.', correct: false },
-      { label: 'Calculate the break-even at both price points before deciding, the $5 difference in price creates a massive difference in break-even units and financial risk', outcome: 'Smart analysis. At $30: CM = $8, BEP = 6,250 subscribers. At $25: CM = $3, BEP = 16,667 subscribers. The $5 price cut drops CM by 62% and nearly triples the break-even point. You should only cut price if you\'re confident the lower price will generate at least 2.67x more subscribers.', correct: true },
-      { label: 'Ignore the advice, always charge the highest price the market will bear', outcome: 'Price maximization without considering demand is also dangerous. The optimal price balances contribution margin against volume. But the key insight is right: never change price without running the break-even math first.', correct: false }
+    sc('You sell snack boxes for $30. Each one costs you $22, and you pay $50,000 a month in rent and pay. A friend says, “Charge $25, and you’ll get way more people!” What do you do?', [
+      { label: 'Do it, because more people is always better', outcome: 'At $25, you only make $3 a box. You’d need 16,667 people just to break even.', correct: false },
+      { label: 'Work out both prices before you pick', outcome: 'Right. At $30, you need 6,250 people. At $25, you need 16,667. That’s a lot more people.', correct: true },
+      { label: 'Charge $100, so you make a lot on each box', outcome: 'You’d only need 642 people. But would anybody pay $100 for snacks?', correct: false }
     ]),
-    sl('If a product sells for $50 with a variable cost of $30 and fixed costs of $100,000, how many units must be sold to break even?', 2000, 8000, 5000, ' units'),
+    sl('Your printer costs $400. A shirt costs you $15, and you sell it for $25. How many shirts until you break even?', 10, 100, 40, ' shirts', 'Each shirt leaves you $10. $400 divided by $10 is 40 shirts.'),
     tf([
       { s: 'A company with negative contribution margin can become profitable by increasing volume', a: false },
       { s: 'Fixed costs per unit decrease as production volume increases', a: true },
@@ -1589,15 +1584,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('Netflix spent $17 billion on content in 2022. Once produced, the cost of streaming a show to one additional subscriber is essentially $0. What does this mean for Netflix\'s break-even analysis?',
+    q('Netflix spends billions making shows. But letting one more person watch costs almost nothing. What does that mean?',
       [
-        'Content costs are variable costs that rise with each new viewer, so the cost of the show grows every time another subscriber presses play on it',
-        'Content spending is essentially a massive fixed cost, once covered by sufficient subscribers, each additional subscriber contributes nearly 100% of their subscription fee to profit, creating extreme operating leverage',
-        'Netflix doesn\'t need break-even analysis because it is a technology company, and software firms are exempt from the cost-volume-profit math that manufacturers use',
-        'The break-even point is impossible to calculate for streaming companies, since their content costs change too unpredictably to model with a formula'
+        'Every new person costs it a whole lot of money',
+        'Past break-even, new sign-ups are nearly all profit',
+        'It can’t ever break even, no matter how many people sign up',
+        'It should try to get fewer people to sign up'
       ],
       1,
-      'Netflix\'s $17B content budget is largely a fixed cost, it\'s spent regardless of how many people watch. Streaming to one more person costs fractions of a penny (negligible variable cost). So the contribution margin per subscriber is nearly equal to the subscription price (~$15/month). This creates massive operating leverage: once subscriber count exceeds break-even, nearly every additional dollar goes to profit.'
+      'The show costs the same if 10 people watch or 10 million do. So more people is almost all good news.'
     ),
     simulationFinale(
       'CEO Challenge: Price the New Product',
@@ -1633,13 +1628,13 @@ const lessons: PathwayLesson[] = [
     ),
   
     // PHASE 5, CONSOLIDATE
-    summaryCards('Cost Accounting & Break-Even Analysis', [
+    summaryCards('How Many Shirts Until You Win?', [
       { takeaway: 'Every cost is either fixed (constant) or variable (changes with volume)', detail: 'Fixed costs must be paid regardless of output. Variable costs scale with production. Understanding which is which determines your entire pricing and production strategy.' },
       { takeaway: 'Contribution margin is the most critical number in business', detail: 'CM = Price - Variable Cost. If CM is positive, selling more helps. If CM is negative (MoviePass), selling more destroys value. No amount of growth fixes negative unit economics.' },
       { takeaway: 'Break-even analysis quantifies survival', detail: 'BEP = Fixed Costs / CM per unit. This tells you the minimum sales volume needed to avoid losses. Every product launch, price change, and investment should be evaluated against its impact on break-even.' }
     ]),
     whatsNext(
-      'Cost Accounting & Break-Even Analysis',
+      'How Many Shirts Until You Win?',
       'Auditing & Internal Controls',
       'You\'ll learn how auditors verify financial statements, why internal controls prevent fraud, and how the Sarbanes-Oxley Act transformed corporate accountability after Enron and WorldCom. Real cases from the Big Four and the PCAOB.',
       25
@@ -1665,14 +1660,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 8, Auditing & Internal Controls
   // ═══════════════════════════════════════════════════════════════
-  L(8,'Auditing & Internal Controls',50,[
+  L(8,'Who Checks the Homework?',50,[
     // PHASE 1, HOOK
     hookOpener(
-      'Auditing & Internal Controls',
-      'In 2001, Arthur Andersen, one of the "Big Five" accounting firms with 85,000 employees and $9.3 billion in revenue, was destroyed in weeks. Their crime: signing off on Enron\'s fraudulent financial statements and then shredding thousands of audit documents when the SEC came knocking. Arthur Andersen had audited Enron for 16 years and collected $52 million in fees in 2000 alone ($25M for auditing, $27M for consulting). The conflict of interest was fatal. The firm\'s conviction for obstruction of justice (later overturned by the Supreme Court) came too late, clients fled, and 85,000 people lost their jobs. From this wreckage, Congress passed the Sarbanes-Oxley Act (SOX) in 2002, creating the most sweeping reform of corporate auditing since the 1930s.',
-      'By the end of this lesson, you\'ll understand how audits work, the types of audit opinions, why internal controls matter, the role of the PCAOB, and how SOX changed corporate accountability forever. You\'ll see why auditors are the immune system of capitalism, and what happens when that immune system fails.',
+      'Who Checks the Homework?',
+      'Arthur Andersen checked Enron’s books, and said they were fine. They weren’t. It had 85,000 workers. A year later, it was basically gone.',
+      'Learn who checks a company’s numbers, and how they get fooled.',
       'A diagram showing the audit ecosystem: Big Four firms, PCAOB oversight, SOX requirements, and the flow from internal controls to external audit to investor confidence',
-      { type: 'flow', title: "The Audit Ecosystem After Sarbanes-Oxley", nodes: [{ label: "PCAOB, Public Company Accounting Oversight Board", color: "#b862ed", sprite: 'shield', explain: 'Before 2002 the audit firms were policed by their own trade group, so the only inspector was the industry itself. The PCAOB is an outside inspector, and it still finds deficiency rates of 20 to 40 percent, which is the referee needing a referee.' }, { label: "Big Four: Deloitte | PwC | EY | KPMG", color: "#60a5fa", sprite: 'briefcase', explain: 'There used to be eight of these firms, then five, and Andersen dying in 2002 left four. Nearly every large public company on earth now buys its audit from one of four vendors, so if one more collapses there is barely a market left to switch into.' }, { label: "Internal Controls (SOX 404)", color: "#fbbf24", sprite: 'lock', explain: 'This is the only box here that runs every day rather than once a year. Section 404 costs a smaller public company $1 to $2 million annually, and it is the only requirement here that gets audited twice: management asserts the controls work, then the auditor separately attests that the assertion is true. That second signature was expensive enough that Congress later exempted small filers from it.' }, { label: "Audit Opinion, Unqualified / Qualified / Adverse", color: "#10b981", sprite: 'arrow-split', explain: 'In practice this is not a four way choice. Almost every large filer collects the unqualified opinion, so the signal worth reading is not the verdict but the going concern paragraph an auditor can attach to it, which is the one place the auditor says out loud that it doubts the company lasts the year.' }, { label: "Investor Confidence & Market Integrity", color: "#10b981", sprite: 'handshake', explain: 'This is the one item nobody can buy directly. It is what is left over when the other four hold, and it shows up as cheaper capital, because investors accept a smaller return when they believe the filings. When it broke at Enron, $74 billion of shareholder value went with it.' }], footer: "Arthur Andersen: 85,000 employees, Destroyed 2002", sentiment: 'positive', sprite: 'network' }
+      { type: 'comparison', title: 'What Enron Paid Its Checker in 2000', rows: [{ label: 'To check the books', value: '$25 million', explain: 'That’s the normal job.' }, { label: 'To give it advice', value: '$27 million', explain: 'That’s extra, and it was even more.' }, { label: 'To say “this looks wrong”', value: 'It could lose it all', explain: 'Would you tell on your best customer?' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Failed auditing & controls', detail: 'Arthur Andersen earned $52 million from Enron in 2000, $27 million for consulting and $25 million for auditing. This created a massive conflict of interest: challenging Enron\'s accounting meant risking $52M in annual fees. When the SEC investigated, Andersen employees shredded thousands of documents. The firm was convicted, 85,000 people lost their jobs, and the "Big Five" became the "Big Four." Total damage: $74 billion in Enron shareholder value, plus Arthur Andersen\'s destruction.' },
@@ -1683,31 +1678,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The audit process',
-      'How Auditors Verify Financial Statements',
+      'A Checker From Outside',
       [
-        'An audit is an independent check of a company\'s financial statements against GAAP (Generally Accepted Accounting Principles) or IFRS (International Financial Reporting Standards). The company pays the external auditor, but the auditor reports to the board\'s audit committee, not management.',
-      'Auditors assess risk, test internal controls (the systems that catch errors and fraud), examine transactions, and confirm balances with banks and customers. Then they issue an opinion: unqualified (clean) is good, qualified flags one issue, adverse or disclaimer means run.'
+        'When outside people check a company’s books, it’s an external audit. At the end, they give an audit opinion: is it fair or not?',
+        'They can’t check every penny, so they look for mistakes big enough to matter. That’s materiality. They also test your internal controls, the rules that stop cheating.',
       ],
       [
-        { term: 'External Audit', definition: 'An independent examination of financial statements by a qualified accounting firm to verify they fairly represent the company\'s financial position under GAAP or IFRS.', example: 'Apple is audited annually by Ernst & Young (EY). EY\'s team spends thousands of hours examining Apple\'s $394 billion in revenue and $352 billion in assets to issue their opinion.' },
-        { term: 'Audit Opinion', definition: 'The auditor\'s formal conclusion about whether financial statements are fairly presented. Types: unqualified (clean), qualified, adverse, or disclaimer.', example: 'When Enron received an unqualified opinion from Arthur Andersen despite $38B in hidden debt, it proved the opinion was worthless, the auditor was compromised.' },
-        { term: 'Internal Controls', definition: 'Processes and procedures designed to prevent and detect errors, fraud, and misuse of assets. Includes segregation of duties, authorization levels, and reconciliation.', example: 'No single employee should be able to initiate, approve, and record a transaction. Segregation of duties requires at least two people, one to authorize payment, another to process it.' },
-        { term: 'Materiality', definition: 'The threshold above which a misstatement could influence an investor\'s decision. Auditors focus on material items, they don\'t verify every $50 receipt.', example: 'For a company with $10B revenue, a $500,000 misstatement might be immaterial (0.005%). A $50 million misstatement (0.5%) would likely be material and require correction.' }
+        { term: 'External Audit', definition: 'People from outside check that a company’s numbers are fair.', example: 'You don’t grade your own test. Your teacher does.' },
+        { term: 'Audit Opinion', definition: 'What the checkers decide, like a grade.', example: '“These books are fair” is a pass. “These books are wrong” is a big fail.' },
+        { term: 'Internal Controls', definition: 'Rules that make it hard for one person to cheat.', example: 'One person counts the cash, and somebody else locks the safe.' },
+        { term: 'Materiality', definition: 'How big a mistake has to be before it matters.', example: 'If Apple is off by $5, nobody cares. If you are, that’s your lunch.' }
       ],
       'A flowchart showing the audit process: risk assessment, internal controls testing, substantive testing, and opinion issuance, with the four types of audit opinions displayed',
       undefined,
-      { type: 'flow', title: "The Audit Process", nodes: [{ label: "Risk Assessment, Identify high-risk areas", color: "#ef4444", sprite: 'target', explain: 'The auditor does not open the books first, it decides where a lie would most likely be hiding. Andersen had already ranked Enron a maximum risk client, so the warning existed at step one and lost to $52 million in annual fees.' }, { label: "Internal Controls Testing", color: "#fbbf24", sprite: 'key', explain: 'This stage checks the plumbing, not the numbers: can one person create a vendor, approve the invoice and release the cash. If two people are required, a fraud now needs a partner, and partners eventually talk.' }, { label: "Substantive Testing, Examine transactions", color: "#60a5fa", sprite: 'receipt', explain: 'Real transactions get pulled here, but only a sample. On a $10 billion company materiality might sit near $50 million, so a $1 million theft is below the line the auditor was ever going to look at.' }, { label: "Audit Opinion", color: "#10b981", sprite: 'certificate', explain: 'All of that work compresses into one paragraph with four possible verdicts. Enron got the clean one while $38 billion of debt sat off the balance sheet, which is the proof that the paragraph is worth exactly as much as the independence behind it.' }], footer: "Auditors are the immune system of capitalism", sentiment: 'positive', sprite: 'funnel' },
+      { type: 'flow', title: 'Nobody Does It All Alone', nodes: [{ label: 'Someone asks for money', value: '“We need new laptops”', sprite: 'chat', explain: 'They can ask, but they can’t pay.' }, { label: 'Someone else says yes', value: 'Do we really need them?', sprite: 'check-badge', explain: 'That’s a second pair of eyes.' }, { label: 'A third person pays', value: 'Did the laptops come?', sprite: 'bill', explain: 'No laptops, no money.' }, { label: 'Someone checks later', value: 'Does it all match?', sprite: 'magnifier', explain: 'To steal, all of them would have to lie.' }] },
       {
-        hint: 'Press each stage of the audit to see what the auditor is actually hunting for there, and what walks straight past it.',
-        recap: 'An audit does not say a company is safe, it says the numbers were built by the rules. Enron collected a clean opinion with $38 billion of debt parked off the books, so the signature is worth only as much as the independence behind it. Every journal entry you learned to post in lesson 6 is trustworthy only if a second person had the power to refuse it.',
+        recap: 'A checker is only good if they aren’t scared to say no. So ask who checked the books, and who pays them.',
       }
     ),
     microCheck(
-      'A company receives a qualified audit opinion. What does this mean for investors?',
-      ['The company passed the audit with flying colors, a qualified opinion is the auditor\'s highest grade and a strong endorsement of the books', 'The financial statements are mostly fairly presented, but there is a specific issue or limitation that the auditor wants investors to be aware of, it\'s a yellow flag, not a green light', 'The company committed fraud, a qualified opinion is the auditor\'s formal declaration that the statements are deliberately falsified', 'The audit was not completed, a qualified opinion means the auditor ran out of time and could not finish examining the books'],
+      'The auditor says a company’s books are fair, “except for one thing.” What does that mean?',
+      ['It’s the best grade that a company can ever get', 'Mostly okay, but go look at that one thing', 'The company is about to go broke', 'The auditor ran out of time to finish the job'],
       1,
-      'Correct! A qualified opinion is a yellow flag. It says "these statements are mostly fair, EXCEPT for this specific issue." Investors should investigate what the exception is, it could be minor (a disagreement about one accounting policy) or significant (the company can\'t provide evidence for a major balance).',
-      'A qualified opinion means "fairly presented except for...", it\'s between a clean opinion and an adverse opinion. The auditor found a specific issue that doesn\'t make the whole set of statements unreliable, but investors should pay close attention to what the qualification is about.'
+      'It’s like getting a B, with a note from your teacher. Read the note!',
+      'It’s like getting a B, with a note from your teacher. Read the note!'
     ),
     interactiveGraph(
       'Audit quality metrics',
@@ -1788,20 +1782,20 @@ const lessons: PathwayLesson[] = [
       ['Who discovered the WorldCom fraud?', 'Internal auditor Cynthia Cooper and her team, working nights and weekends to secretly examine suspicious journal entries. The external auditors (Arthur Andersen) had missed the $11 billion fraud.', { stat: '$11B, found inside', sprite: 'lightbulb' }],
       ['What does SOX Section 404 require?', 'Management must annually assess and report on the effectiveness of internal controls over financial reporting, and the external auditor must independently evaluate those controls.', { stat: '2 sign-offs a year', sprite: 'calendar' }]
     ]),
-    ds('Order the audit process from start to finish:', [
-      'Engagement planning and risk assessment',
-      'Understand the client\'s internal controls',
-      'Test the operating effectiveness of controls',
-      'Perform substantive testing of account balances',
-      'Evaluate audit evidence and findings',
-      'Issue the audit opinion'
+    ds('How does an audit go? Put the steps in order.', [
+      'Think about what could go wrong',
+      'Look at the company’s own rules',
+      'Test if people follow them',
+      'Check real bills and bank accounts',
+      'Add up what you found',
+      'Give your opinion'
     ]),
-    sc('You\'re an audit partner at a Big Four firm. Your largest client (15% of your office\'s revenue) asks you to also provide management consulting services. SOX restricts this. The client threatens to switch firms. What do you do?', [
-      { label: 'Provide the consulting services, losing 15% of revenue would devastate your office, and you can manage the conflict of interest internally', outcome: 'This is exactly the Arthur Andersen mistake. SOX explicitly prohibits certain consulting services for audit clients because the conflict of interest is unmanageable. If the PCAOB discovers it, your firm faces sanctions, fines, and potential loss of public company audit rights. No single client is worth that risk.', correct: false },
-      { label: 'Decline the consulting engagement and explain that SOX independence rules exist precisely to prevent the conflicts that destroyed Arthur Andersen, offer to help them find a separate consulting firm', outcome: 'This is the only ethical and legal answer. SOX Section 201 prohibits audit firms from providing certain non-audit services to audit clients. The $52 million Andersen-Enron relationship proved why. Your audit opinion has value only because of your independence. Sacrifice independence, and the opinion is worthless.', correct: true },
-      { label: 'Accept the consulting work but assign different team members to avoid direct conflicts', outcome: 'SOX doesn\'t allow this workaround. The prohibited services apply to the firm as a whole, not just individual teams. The conflict exists at the institutional level, the firm has a financial incentive to keep the client happy, which compromises audit objectivity regardless of who does the work.', correct: false }
+    sc('You check the books for a big company. Now it wants to pay you extra for business advice. If you say no, it might leave. What do you do?', [
+      { label: 'Say yes, because you can’t lose that customer', outcome: 'That’s what Arthur Andersen did. It’s hard to say “you’re wrong” to someone who pays you twice.', correct: false },
+      { label: 'Say no, and help it find somebody else', outcome: 'Right. In the US, the law bans most of this now, thanks to Enron.', correct: true },
+      { label: 'Say yes, but have your coworkers do that part', outcome: 'It’s still your company getting paid twice. The law doesn’t let you dodge it that way.', correct: false }
     ]),
-    sl('Arthur Andersen earned how many millions in total fees from Enron in 2000 (auditing + consulting combined)?', 20, 80, 52, 'M dollars'),
+    sl('A company has 2,000 bills. You don’t have time for all of them, so you check 5%. How many is that?', 10, 500, 100, ' bills', '5% of 2,000 is 100. That’s why auditors pick the biggest and strangest ones first.'),
     tf([
       { s: 'An unqualified audit opinion guarantees a company is not committing fraud', a: false },
       { s: 'The PCAOB was created by the Sarbanes-Oxley Act of 2002', a: true },
@@ -1817,15 +1811,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('EY audited Wirecard for years and issued unqualified opinions. Meanwhile, $2.1 billion in cash didn\'t exist. What was the primary audit failure?',
+    q('Wirecard said it had $2 billion in the bank. Its auditor trusted the papers it was given. The money wasn’t real. What should the auditor have done?',
       [
-        'EY used incorrect GAAP standards, applying US accounting rules to a German company when it should have audited under IFRS instead',
-        'EY failed to independently verify cash balances, they relied on bank confirmations that were forged, instead of performing direct confirmation procedures or physical verification of the cash',
-        'Wirecard\'s fraud was too sophisticated to detect, no audit procedure available to EY could have uncovered a scheme this elaborate',
-        'German regulations prevented EY from thorough examination, local privacy law blocked the auditors from contacting the Philippine banks directly'
+        'Asked Wirecard to count all of it one more time',
+        'Asked the bank, not just Wirecard',
+        'Checked that every paper was signed',
+        'Waited to see if it was there next year'
       ],
       1,
-      'Cash confirmation is Auditing 101. The auditor must independently verify bank balances by sending confirmation requests directly to banks, not through the client. EY allegedly relied on documents provided by Wirecard or its intermediaries rather than confirming directly with Philippine banks. This basic procedural failure allowed $2.1 billion in fictitious cash to go undetected for years.'
+      'If you want to know what’s in the bank, ask the bank. Papers are easy to fake.'
     ),
     simulationFinale(
       'Audit Committee Chair: Evaluate the Audit',
@@ -1861,13 +1855,13 @@ const lessons: PathwayLesson[] = [
     ),
   
     // PHASE 5, CONSOLIDATE
-    summaryCards('Auditing & Internal Controls', [
+    summaryCards('Who Checks the Homework?', [
       { takeaway: 'Auditors are the immune system of capital markets, but they can fail', detail: 'External audits provide reasonable (not absolute) assurance that financial statements are fairly presented. Arthur Andersen, Wirecard, and Lehman Brothers all show that audits are only as good as the auditors\' independence and competence.' },
       { takeaway: 'Internal controls are the first line of defense against fraud', detail: 'Segregation of duties, authorization processes, and reconciliation catch problems before they become material. Cynthia Cooper\'s internal audit team caught the $11B WorldCom fraud that external auditors missed.' },
       { takeaway: 'SOX transformed corporate accountability after Enron', detail: 'CEO/CFO personal certification, PCAOB oversight, mandatory internal controls assessment, and audit partner rotation have significantly reduced major accounting scandals, but determined fraudsters can still slip through.' }
     ]),
     whatsNext(
-      'Auditing & Internal Controls',
+      'Who Checks the Homework?',
       'Forensic Accounting & Fraud Detection',
       'You\'ll learn the techniques forensic accountants use to detect and investigate financial fraud, Benford\'s Law, ratio analysis, red flag indicators, and the fraud triangle. Real cases from Enron, WorldCom, Tyco, and Wirecard.',
       25
@@ -1893,14 +1887,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 9, Forensic Accounting & Fraud Detection
   // ═══════════════════════════════════════════════════════════════
-  L(9,'Forensic Accounting & Fraud Detection',55,[
+  L(9,'He Knew in Five Minutes',55,[
     // PHASE 1, HOOK
     hookOpener(
-      'Forensic Accounting & Fraud Detection',
-      'In 2000, a financial analyst named Harry Markopolos submitted a detailed report to the SEC titled "The World\'s Largest Hedge Fund is a Fraud." He had used basic forensic accounting techniques to prove that Bernie Madoff\'s investment returns were mathematically impossible, Madoff claimed 10-12% annual returns with virtually no down months for over a decade. Markopolos showed that the options strategy Madoff claimed to use couldn\'t possibly generate those returns. The SEC ignored his report. FIVE TIMES. For NINE YEARS. When the $65 billion Ponzi scheme finally collapsed in 2008, it was the largest financial fraud in history. Forensic accountants had the tools to detect it all along, the system just wouldn\'t listen.',
-      'By the end of this lesson, you\'ll master the tools forensic accountants use to detect fraud: the Fraud Triangle, Benford\'s Law, ratio analysis, red flag indicators, and the data analytics techniques that can spot cooked books. You\'ll learn how fraudsters hide their tracks, and why double-entry bookkeeping means fraud always leaves a trail.',
+      'He Knew in Five Minutes',
+      'Harry Markopolos looked at Bernie Madoff’s fund, and says it took him five minutes to know it was fake. Nobody listened for years.',
+      'Learn the clues that give fake numbers away.',
       'A visualization of the Fraud Triangle (pressure, opportunity, rationalization) with famous fraud cases mapped to each element, alongside a Benford\'s Law digit distribution chart',
-      { type: 'flow', title: "The Fraud Triangle + Benford's Law", nodes: [{ label: "PRESSURE", color: "#ef4444", sprite: 'flame', explain: 'Look for this side in what a person owes, not in what they earn. A debt, a divorce, a bonus that only pays out at 15 percent growth. None of it appears in any account, which is exactly why the books never warn you that this side is loaded.' }, { label: "OPPORTUNITY", color: "#fbbf24", sprite: 'key', explain: 'One person who can both move the money and write the record of it has everything they need. Fraud does not take a genius, it takes a setup where nobody else ever reads the same page.' }, { label: "RATIONALIZE", color: "#B862ED", sprite: 'chat', explain: 'This is the side that lets fraud grow. The first excuse only has to cover 500 dollars, and once it holds, the same sentence stretches over the next 500 without anyone needing to rewrite it.' }, { label: "FRAUD", sprite: 'chain-break', explain: 'Donald Cressey built this triangle in 1953 out of interviews with convicted embezzlers in prison, and the surprise was how ordinary they were. Studies since keep landing in the same place: roughly 9 in 10 caught fraudsters have no prior record, so the person you are looking for is a trusted employee, not a criminal.' }, { label: "Benford's Law", sprite: 'bar-chart', explain: 'The strange part of this lesson: the first digits of real numbers are not shared out evenly. Invoice totals, populations, river lengths and street numbers all lean on 1 and thin out toward 9, and nobody arranges that.' }, { label: "30.1%", color: "#10b981", sprite: 'pie-slice', explain: 'Out of 1000 real invoices, about 301 start with a 1 and only 46 start with a 9. Hand over a fabricated set and the ones drop to roughly 111. That missing 190 is the entire detection.' }, { label: "Financial need", sprite: 'bill', explain: 'This is the employee scale version of pressure, and it is smaller than people expect. ACFE case data puts the typical internal fraud in the low six figures, not the millions, because the person is usually covering a real bill rather than building a fortune.' }, { label: "Madoff: investor expectations", sprite: 'crowd', explain: 'His pressure was not debt, it was a promise. He had told thousands of clients to expect 10 to 12 percent a year with almost no losing months, so one honest bad quarter would have ended the fund. The lie had to keep feeding itself.' }, { label: "Weak controls", sprite: 'crack', explain: 'Opportunity made specific, and it is never a broken safe. It is one person approving a payment and also writing the entry that records it. Lesson 8 called that a segregation of duties failure: cheapest thing to fix, most commonly skipped.' }, { label: "Enron: compliant auditor", sprite: 'handshake', explain: 'Arthur Andersen billed Enron about 25 million dollars a year for the audit and roughly another 27 million for consulting, so the firm hired to challenge the books earned more from keeping the client happy. An auditor who cannot afford to say no is not a control.' }], footer: "Harry Markopolos proved Madoff's fraud using basic forensic techniques. The SEC ignored him for 9 years.", sentiment: 'positive', sprite: 'magnifier' }
+      { type: 'comparison', title: 'What Gave It Away?', rows: [{ label: 'A normal fund', value: 'Good months, bad months', explain: 'Even the best ones lose money sometimes.' }, { label: 'Madoff’s fund', value: 'Up almost every month', explain: 'It went on like that for years. Nobody’s that good.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Undetected fraud', detail: 'Bernie Madoff ran a $65 billion Ponzi scheme for at least 17 years (1991-2008). He fabricated account statements showing consistent 10-12% returns while actually using new investor money to pay existing investors. At least 37,000 victims in 136 countries lost their life savings. Several victims committed suicide. The fraud was so large it could have been detected years earlier with basic forensic analysis, Harry Markopolos proved it was impossible using 8th-grade math. Cost to victims: incalculable.' },
@@ -1911,31 +1905,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Forensic techniques',
-      'The Fraud Triangle, Benford\'s Law, and Red Flag Analysis',
+      'Why People Cheat, and How It Shows',
       [
-        'The Fraud Triangle, from criminologist Donald Cressey, says fraud needs three things: pressure (debt, targets), opportunity (weak controls, no oversight) and rationalization ("I\'m just borrowing it"). Remove one and fraud gets much harder.',
-      'Benford\'s Law says real data starts with "1" about 30.1% of the time, "2" 17.6%, "3" 12.5%, down to "9" at 4.6%. Digits spread evenly, near 11% each, suggest made-up numbers.'
+        'People cheat when they need money, see a chance, and tell themselves it’s okay. That’s the fraud triangle. Hunting for it is forensic accounting.',
+        'Fake numbers leave red flags. In real lists, about 30% of numbers start with a 1. That’s Benford\'s law. Made-up ones usually don’t.',
       ],
       [
-        { term: 'Fraud Triangle', definition: 'A framework explaining why fraud occurs. Three elements: Pressure (financial need or incentive), Opportunity (ability to commit and conceal fraud due to weak controls), and Rationalization (self-justification).', example: 'Tyco CEO Dennis Kozlowski: Pressure (lavish lifestyle), Opportunity (dominated the board, weak oversight), Rationalization ("I built this company, I deserve this"). He stole $400M+ from shareholders.' },
-        { term: 'Benford\'s Law', definition: 'In naturally occurring datasets, the leading digit "1" appears ~30% of the time, "2" ~18%, decreasing to "9" at ~5%. Data that doesn\'t follow this pattern may be fabricated.', example: 'A forensic accountant analyzing expense reports finds that leading digits are uniformly distributed (each ~11%). Natural expenses would follow Benford\'s Law. Uniform distribution strongly suggests employees are fabricating round numbers.' },
-        { term: 'Red Flags', definition: 'Financial statement patterns that indicate potential fraud. Include revenue-cash flow divergence, receivable growth exceeding revenue growth, related-party transactions, and frequent accounting changes.', example: 'Enron: revenue grew while cash flow declined. WorldCom: $11B in expenses reclassified as assets. Satyam: 95% of cash balances were fictitious. All exhibited clear red flags in their published financial statements.' },
-        { term: 'Forensic Accounting', definition: 'The specialty of investigating financial records to detect fraud, quantify damages, and provide evidence for legal proceedings. Combines accounting, auditing, and investigative skills.', example: 'Harry Markopolos spent 9 years as a forensic analyst proving Madoff\'s returns were impossible. He showed the options strategy Madoff claimed couldn\'t generate the reported returns using basic math.' }
+        { term: 'Fraud Triangle', definition: 'Three things you see when people cheat: a need, a chance and an excuse.', example: '“I’m broke. Nobody’s looking. I’ll pay it back.”' },
+        { term: 'Benford\'s Law', definition: 'In real lists, more numbers start with 1 than with anything else.', example: 'Look at the populations of cities. Lots of them start with a 1, and very few start with a 9.' },
+        { term: 'Red Flags', definition: 'Signs that something’s off, so you should look closer.', example: 'Sales keep going up, but there’s never any cash.' },
+        { term: 'Forensic Accounting', definition: 'Being a detective, but for money.', example: 'You follow the cash, the way a detective follows footprints.' }
       ],
       'The Fraud Triangle with real case examples at each vertex, connected to a Benford\'s Law digit distribution chart and a red flag checklist showing warning signs from major fraud cases',
       undefined,
-      { type: 'flow', title: "Fraud Detection Toolkit", nodes: [{ label: "The Fraud Triangle", sprite: 'arrow-split', explain: 'Three sides, and all three have to show up at the same time. That is why the internal controls from lesson 8 matter so much: they cannot fix anyone\'s debts or anyone\'s excuses, but they knock out the middle side, and a triangle missing one side does not stand.' }, { label: "PRESSURE", color: "#ef4444", sprite: 'target', explain: 'This is the side the company does not control. A 15 percent growth target set by outside analysts is pressure whether or not sales cooperate, and Dennis Kozlowski\'s version of it was a lifestyle that cost more than his pay.' }, { label: "OPPORT.", color: "#fbbf24", sprite: 'lock', explain: 'The only side a firm can actually remove. Madoff had a 65 billion dollar fund audited by a three person shop, so nobody outside the building ever checked whether the assets existed, and that door stayed open for 17 years.' }, { label: "RATIONAL.", color: "#B862ED", sprite: 'trophy', explain: 'The sentence that lets an ordinary person start. It is almost never \'I am stealing\', it is \'I am borrowing until the quarter turns\', and the same sentence stretches over 400 dollars or over Kozlowski\'s 400 million without changing a word.' }, { label: "Key Red Flags", sprite: 'bolt', explain: 'No single flag here proves anything, and plenty of honest companies show one. What should stop you is several at once: Enron, WorldCom and Satyam each lit up more than one of these in statements anyone could download for free.' }, { label: "Benford's Law: Expected vs Fabricated Data", sprite: 'scale-tip', explain: 'Real data leans hard on small digits: 1 leads 30.1 percent of the time and 9 only 4.6. People inventing figures spread them near 11 percent each, because a made up number feels more random when the digits look evenly shared. The fairness is the tell.' }, { label: "Revenue > Cash Flow growth", sprite: 'wage-gap', explain: 'Sales booked but never collected. Lesson 5 showed that the cash flow statement is the one you cannot move with a journal entry, so when revenue climbs and cash does not, that gap is exactly the part of the profit that lives only on paper.' }, { label: "Receivables > Revenue growth", sprite: 'clock', explain: 'Enron\'s collection time went from 38 days to over 90 while revenue grew 151 percent. Customers do not suddenly take two and a half times longer to pay, so either the sales went to people who could not pay, or the sales were never real.' }, { label: "Related-party transactions", sprite: 'magnet', explain: 'A deal only counts as arm\'s length if the other side is free to say no. Enron\'s off books partnerships were run by its own finance chief, so the company was selling to itself and booking the difference as profit.' }, { label: "Frequent policy changes", sprite: 'calendar', explain: 'Watch the rules, not just the numbers. A company that changes depreciation lives, revenue timing and inventory method inside three years is not refining its accounting, it is shopping for whichever rule makes this quarter look best.' }], sentiment: 'positive', sprite: 'compass' },
+      { type: 'bars', title: 'What Real Numbers Start With', items: [{ label: '1', value: 30.1, displayValue: '30%', sprite: 'coin', explain: 'Almost a third of them!' }, { label: '2', value: 17.6, displayValue: '18%', sprite: 'coin', explain: 'Still a lot.' }, { label: '5', value: 7.9, displayValue: '8%', sprite: 'coin', explain: 'It keeps dropping.' }, { label: '9', value: 4.6, displayValue: '5%', sprite: 'coin', explain: 'People who make up numbers use way too many of these.' }], sentiment: 'positive' },
       {
-        hint: 'Press any side of the triangle, or any of the four red flags, to see the company that got caught by that one.',
-        recap: 'The triangle explains why fraud starts, the red flags are how you catch it, and every flag on that list is the same thing underneath: a gap between what a company says it earned and what the cash actually did. That is what the cash flow statement from lesson 5 is for. Profit is a claim until the cash turns up to back it.',
+        recap: 'Real life is messy. If the numbers are too perfect, or there’s never any cash, start asking questions.',
       }
     ),
     microCheck(
-      'A company reports steady 15% annual revenue growth for 10 years, but operating cash flow has been flat or declining for the last 3 years. What does the Fraud Triangle suggest about this situation?',
-      ['This is normal for a growing company, fast-expanding firms always show flat cash flow because they reinvest every dollar of profit back into growth', 'The divergence between revenue and cash flow creates OPPORTUNITY for fraud (management may be booking fictitious revenue to meet growth targets), and analyst expectations create PRESSURE (missing the 15% growth target would tank the stock)', 'The company just has slow-paying customers, a temporary collection delay that will reverse on its own once those customers settle their accounts', 'Revenue growth proves the company is healthy, ten straight years of rising sales is conclusive evidence that the books are accurate'],
+      'A company says its sales grew 15% every single year for ten years. But its cash hasn’t grown in three. What do you think?',
+      ['That’s normal when a company grows that fast', 'Something’s off, so look closer', 'It’s probably just saving up for something', 'Ten good years means it’s safe to buy'],
       1,
-      'Correct! Two elements of the Fraud Triangle are present: PRESSURE (15% growth expectations from Wall Street create enormous incentive to keep the streak alive) and OPPORTUNITY (declining cash flow means revenue is being recognized without corresponding cash collection, possibly through aggressive or fictitious bookings). Only rationalization remains needed for fraud to occur.',
-      'Revenue growing while cash flow declines means reported profits aren\'t converting to real money. This creates the perfect fraud environment: management faces PRESSURE to maintain growth expectations and has the OPPORTUNITY to book non-cash revenue. The Fraud Triangle is nearly complete, this is exactly the pattern seen at Enron, WorldCom, and Satyam before their frauds were discovered.'
+      'If people were really buying more, cash would be going up too. That’s a red flag.',
+      'If people were really buying more, cash would be going up too. That’s a red flag.'
     ),
     interactiveGraph(
       'Forensic ratio analysis',
@@ -2016,20 +2009,20 @@ const lessons: PathwayLesson[] = [
       ['What red flags indicate revenue fraud?', 'Revenue growing faster than cash flow, accounts receivable growing faster than revenue, unusual related-party transactions, frequent accounting policy changes, and returns that are "too good to be true" with no volatility.', { stat: 'Cash lags sales', sprite: 'chart-up' }],
       ['What was Madoff\'s Fraud Triangle?', 'Pressure: investor expectations for consistent returns. Opportunity: no independent oversight, a 3-person auditor (Friehling & Horowitz), self-custody of assets. Rationalization: likely "I\'ll trade my way back to real profits eventually."', { stat: '3-person auditor', sprite: 'vault' }]
     ]),
-    ds('Rank these fraud detection methods from most to least common (based on ACFE research):', [
-      'Tips and complaints from employees/others (43%)',
-      'Internal audit (15%)',
-      'Management review (12%)',
-      'Accident/by chance (6%)',
-      'External audit (4%)',
-      'Automated data monitoring/Benford\'s Law (3%)'
+    ds('Somebody might be stealing at work. What do you do, from first to last?', [
+      'You get a tip',
+      'Quietly save all the records',
+      'Compare the books with the bank',
+      'Follow where the money went',
+      'Talk to the person',
+      'Write up what you found'
     ]),
-    sc('You\'re analyzing a company for potential investment. Revenue has grown 40% per year for 3 years. Net income margins are 25%, double the industry average. But you notice the company\'s auditor is a tiny, unknown firm, not a Big Four. What do you do?', [
-      { label: 'Invest, the growth numbers are incredible, and smaller auditors can be just as good as the Big Four', outcome: 'This was the exact setup at Madoff (audited by a 3-person firm), Satyam (audited by PwC India, but the local engagement team was small), and dozens of other frauds. A high-growth company with above-industry margins audited by a tiny firm is a massive red flag. It doesn\'t prove fraud, but it demands extra due diligence before investing.', correct: false },
-      { label: 'The combination of exceptional growth, above-industry margins, and a small unknown auditor are three red flags that warrant deep forensic analysis before investing, examine cash flows, DSO trends, and Benford\'s Law on reported figures', outcome: 'Excellent forensic instinct. Any one factor alone might be explainable. But the combination, growth too good, margins too high, auditor too small, is the pattern seen in virtually every major fraud. Your next steps should be: verify cash flow supports reported profits, check if DSO is rising, run Benford\'s analysis, and research the auditor\'s track record.', correct: true },
-      { label: 'Invest a small amount and monitor quarterly results', outcome: 'Investing even a small amount in a potential fraud is still losing money. Madoff\'s victims included sophisticated investors who thought they were doing due diligence. The better approach: do the forensic analysis BEFORE investing any amount.', correct: false }
+    sc('A company grows 40% a year. It keeps twice as much of each dollar as its rivals do. And a tiny office nobody’s heard of checks its books. What do you do?', [
+      { label: 'Buy it, because those are amazing numbers', outcome: 'They’re amazing, all right. Madoff’s numbers were, too, and a tiny office checked his books.', correct: false },
+      { label: 'Dig deeper, since that’s three red flags', outcome: 'Right. One could be nothing. Three at once means you follow the cash before you buy.', correct: true },
+      { label: 'Buy just a little, and watch it for a while', outcome: 'If it’s fake, a little bit of it is worth nothing, too.', correct: false }
     ]),
-    sl('According to Benford\'s Law, approximately what percentage of leading digits in natural financial data should be the number 1?', 10, 50, 30, '%'),
+    sl('Out of 100 people caught stealing from work, how many get caught because somebody spoke up?', 5, 90, 43, ' people', 'It’s about 43, says a big 2024 study. That’s three times more than any other way. Speaking up works!'),
     tf([
       { s: 'Most fraudsters have prior criminal records before committing financial fraud', a: false },
       { s: 'Benford\'s Law states that all digits 1-9 appear equally as leading digits in natural data', a: false },
@@ -2045,15 +2038,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('The ACFE estimates organizations lose 5% of revenue to fraud annually ($4.7 trillion globally). External audits detect only 4% of fraud cases. What does this suggest about the role of audits in fraud prevention?',
+    q('You check 1,000 bills a worker sent in. Only 8% start with a 1, and lots of them start with a 9. What does that tell you?',
       [
-        'Audits are useless and should be eliminated, since they catch only 4% of fraud the entire external audit profession adds no value and should be replaced by automated software',
-        'Audits serve primarily as a DETERRENT and a financial statement verification tool, not as a fraud detection mechanism. Actual fraud detection relies more heavily on tips (43%), internal audit (15%), and management review (12%), this is why internal controls, whistleblower programs, and analytics are essential complements to external audits',
-        'Auditors should check every single transaction, examining all millions of entries would push the detection rate from 4% to nearly 100% and eliminate fraud entirely',
-        'The 5% estimate is probably wrong, fraud losses of $4.7 trillion are too large to be real, so the ACFE figure must be a significant overstatement'
+        'Nothing, since every number is just as likely',
+        'They could be made up, so check them',
+        'The worker must have bought a lot of expensive stuff',
+        'They’re fine, as long as they add up'
       ],
       1,
-      'External audits are designed to provide reasonable assurance that financial statements are fairly presented, not to detect all fraud. Their primary anti-fraud value is deterrence: knowing books will be examined discourages some fraud. But the data is clear: tips, internal audit, and management review catch far more fraud than external audits. This is why a comprehensive approach, strong internal controls, whistleblower hotlines, data analytics, AND external audit, is needed.'
+      'About 30% should start with a 1. It’s not proof, but it tells you where to look.'
     ),
     simulationFinale(
       'Forensic Investigator: Unravel the Fraud',
@@ -2089,13 +2082,13 @@ const lessons: PathwayLesson[] = [
     ),
   
     // PHASE 5, CONSOLIDATE
-    summaryCards('Forensic Accounting & Fraud Detection', [
+    summaryCards('He Knew in Five Minutes', [
       { takeaway: 'The Fraud Triangle explains why ordinary people commit fraud', detail: 'Pressure + Opportunity + Rationalization. Remove any element and fraud becomes much harder. Strong internal controls eliminate Opportunity, the element organizations can most directly control.' },
       { takeaway: 'Benford\'s Law and ratio analysis are powerful automated detection tools', detail: 'Natural financial data follows Benford\'s digit distribution. Revenue-cash flow divergence and receivable anomalies are the most reliable fraud red flags. These patterns appeared at Enron, WorldCom, Satyam, and Madoff.' },
       { takeaway: 'Fraud always leaves a trail in a double-entry system', detail: 'Every fake debit needs a fake credit. Over time, the imbalances compound. Follow the cash, not the profit: if profits are real, cash eventually follows. If cash never appears, the profits were likely fiction.' }
     ]),
     whatsNext(
-      'Forensic Accounting & Fraud Detection',
+      'He Knew in Five Minutes',
       'Applied Accounting Foundations Checkpoint',
       'You\'ll bring together everything from the entire Applied Accounting course, from double-entry bookkeeping to financial ratios, cost accounting, auditing, and forensic techniques, in a comprehensive capstone that tests your mastery through integrated scenarios and analysis.',
       30
@@ -2121,14 +2114,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 10, Applied Accounting Foundations Checkpoint
   // ═══════════════════════════════════════════════════════════════
-  L(10,'Applied Accounting Foundations Checkpoint',60,[
+  L(10,'Would You Buy This Company?',60,[
     // PHASE 1, HOOK
     hookOpener(
-      'Applied Accounting Foundations Checkpoint',
-      'You\'ve traveled from Luca Pacioli\'s 1494 double-entry system to modern forensic data analytics. You\'ve learned how the accounting equation governs every financial statement, how ratios diagnose corporate health, how cost accounting determines pricing and survival, how auditors verify financial truth, and how forensic techniques catch those who lie. Now it\'s time to prove mastery. In this capstone, you\'ll face integrated scenarios that require combining everything, because in the real world, accounting problems don\'t come neatly labeled as "debits and credits" or "break-even." They come as messy, ambiguous situations where you need ALL your tools simultaneously. Companies like Berkshire Hathaway thrive because their leaders integrate all aspects of accounting into every decision. Companies like Enron fail because they weaponize accounting knowledge to deceive rather than inform.',
-      'This capstone tests your integrated mastery of all Applied Accounting concepts: double-entry bookkeeping, financial ratios, cost accounting, auditing, and forensic analysis. You\'ll analyze complete company scenarios that require combining multiple frameworks to reach sound conclusions.',
+      'Would You Buy This Company?',
+      'Sales are up. Profit is up. The auditor says it’s fine. But the boss just sold almost half of their own shares. Hmm.',
+      'Use everything so far to check out one company.',
       'An integrated accounting framework showing how double-entry bookkeeping feeds into financial statements, which generate ratios, which are verified by auditors, and analyzed by forensic accountants, all connecting in a continuous cycle',
-      { type: 'flow', title: "The Integrated Accounting Framework", nodes: [{ label: "ACCOUNTING", color: "#B862ED", sprite: 'book', explain: 'This is one subject, not nine separate ones. The nine lessons behind you are really five tools reading the same set of books, and this lesson is where you stop using them one at a time.' }, { label: "Double-Entry", color: "#10b981", sprite: 'scales', explain: 'Lesson 6, and the oldest layer on this diagram by five centuries. It is also the only one that creates the numbers rather than reading them, so anything wrong here travels straight up into every ratio, audit and forensic test stacked above it.' }, { label: "Financial Ratios", color: "#60a5fa", sprite: 'pie-slice', explain: 'Lesson 2 turned raw totals into ratios so you could hold Apple and a corner shop to the same standard. Ratios add no new information, they just expose relationships the big round numbers were hiding.' }, { label: "Cost Accounting", color: "#fbbf24", sprite: 'price-tag', explain: 'Lesson 7. The other layers ask what already happened. This one asks whether the business model can work at all: if contribution margin per unit is negative, no sales volume ever reaches break-even.' }, { label: "Auditing & SOX", color: "#ef4444", sprite: 'shield', explain: 'Lesson 8. An audit does not certify that a company is healthy or honest, only that nothing tested fell outside the rules. Read a clean opinion as a floor, never as a guarantee.' }, { label: "Forensic Accounting", color: "#B862ED", sprite: 'magnifier', explain: 'Lesson 9. The first four layers ask whether the numbers follow the rules. This one starts by assuming somebody is lying and hunts for fingerprints: leading digits that break Benford, DSO drifting upward, profit that never turns into cash.' }, { label: "MASTERY", sprite: 'trophy', explain: 'Mastery here is not knowing five frameworks, it is knowing which framework a given lie was built to survive. Repo 105 was engineered to pass ratio analysis on the reporting date, so ratio analysis alone was never going to find it.' }, { label: "Debits = Credits", sprite: 'calculator', explain: 'The test double entry actually gives you, and notice what it checks: the amounts, never the account names. WorldCom debited PP&E instead of line expense and every entry still balanced perfectly, which is how $11 billion of costs turned into assets without the trial balance objecting once.' }, { label: "A = L + E", sprite: 'house', explain: 'Lesson 1\'s equation, and the reason a balance sheet has two sides. Every asset was paid for by either a lender or an owner, so hiding a liability forces you to hide an asset too. That forced symmetry is what makes off balance sheet tricks so much work to pull off.' }, { label: "ROE, Current, D/E", sprite: 'stock-ticker', explain: 'Three ratios from lesson 2 answering three different questions: is the owners\' money earning anything, can the company pay what is due this year, and how much of the company actually belongs to lenders.' }], footer: "MASTERY", sentiment: 'positive', sprite: 'network' }
+      { type: 'flow', title: 'Four Things to Check', nodes: [{ label: 'Do the books add up?', value: 'Own minus owe', sprite: 'scales', explain: 'This is the easiest one to fake, so don’t stop here.' }, { label: 'Is it healthy?', value: 'A few quick ratios', sprite: 'magnifier', explain: 'Can it pay its bills?' }, { label: 'Can it make money?', value: 'Is it past break-even?', sprite: 'target', explain: 'Each sale should leave something over.' }, { label: 'Is the cash real?', value: 'Does it match the profit?', sprite: 'stack-cash', explain: 'This is the hardest one to fake.' }] }
     ),
     stakesCard(
       { label: 'Fragmented accounting knowledge', detail: 'Lehman Brothers\' collapse in 2008 combined every accounting failure: aggressive revenue recognition (Repo 105 transactions that temporarily removed $50 billion from the balance sheet), inadequate internal controls (risk management overridden by executives), failed auditing (Ernst & Young signed off on the Repo 105 transactions), ratio deterioration visible for years (leverage ratio of 30:1), and forensic red flags ignored (cash flow divergence). No single framework would have caught everything, but integrated analysis made the problems obvious. The $600 billion bankruptcy destroyed global market confidence.' },
@@ -2139,31 +2132,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Capstone integration',
-      'Connecting Every Framework Into a Unified Analysis',
+      'Don’t Trust Just One Check',
       [
-        'Do not judge a company on one framework alone. Strong ratios can hide a broken cost structure or faked revenue. Layer the checks: statements, ratios, cost analysis, auditing, then forensic tests. Each layer catches what the others miss.',
-      'Test any real company with five questions: are the books balanced, what do the ratios say, is the business model viable, are controls strong enough to stop fraud, and do the numbers look fabricated? Any red flag means dig deeper.'
+        'One good number can fool you. So check a few ways, and see if they agree. That’s integrated analysis.',
+        'When profit turns into real cash, that’s good quality of earnings. When a company hides things, like Lehman did with repo 105, it’s lost its accounting integrity.',
       ],
       [
-        { term: 'Integrated Analysis', definition: 'The practice of simultaneously applying multiple accounting frameworks (double-entry, ratios, cost analysis, auditing, forensics) to evaluate a company. More powerful than any single framework alone.', example: 'Analyzing Enron through any single lens might miss the fraud. But integrated analysis reveals: ratio deterioration (DSO rising), cost anomalies (trading margins too consistent), audit failures (Arthur Andersen conflicted), and forensic red flags (revenue-cash flow divergence). Together: unmistakable fraud.' },
-        { term: 'Quality of Earnings', definition: 'A measure of how closely reported earnings reflect real economic performance. High-quality earnings convert to cash, are sustainable, and come from core operations. Low-quality earnings rely on accounting tricks, one-time gains, or aggressive recognition.', example: 'Apple: high-quality earnings, $110B net income closely tracks $110B+ operating cash flow. Enron: low-quality earnings, $979M net income with declining cash flow. Cash validates (or invalidates) reported profit.' },
-        { term: 'Repo 105', definition: 'An accounting trick used by Lehman Brothers to temporarily reclassify $50 billion in loans as "sales," removing them from the balance sheet just before reporting dates to reduce apparent leverage.', example: 'Lehman would sell securities under agreement to repurchase them days after the reporting date. During the reporting window, the balance sheet looked cleaner. Days later, the securities returned to the books. Legal under GAAP, but deliberately misleading.' },
-        { term: 'Accounting Integrity', definition: 'The commitment to reporting financial information honestly, conservatively, and in accordance with the substance (not just the letter) of accounting standards. The foundation of all financial trust.', example: 'Berkshire Hathaway: Buffett voluntarily reports economic results that sometimes look worse than GAAP requires, because he believes investors deserve conservative estimates. This integrity is why Berkshire has never faced a serious accounting scandal in 60+ years.' }
+        { term: 'Integrated Analysis', definition: 'Checking a company a few different ways, to see if they all agree.', example: 'A used car looks shiny. You still check the engine, and drive it.' },
+        { term: 'Quality of Earnings', definition: 'How much of the profit is real, and shows up as cash.', example: 'It says it made $40 million, and $38 million showed up in the bank. That’s good.' },
+        { term: 'Repo 105', definition: 'A trick that hid Lehman’s debt for a few days, right before its reports.', example: 'You ask a friend to hold your mess until your mom’s done checking your room.' },
+        { term: 'Accounting Integrity', definition: 'Telling the truth with your numbers, even when it hurts.', example: 'You tell your coach the ball was out, even though it was your point.' }
       ],
       'A multi-layered framework showing how double-entry bookkeeping feeds into financial statements, which generate ratios, which are stress-tested by cost analysis, verified by auditors, and scrutinized by forensic accountants, each layer building on and reinforcing the others',
       undefined,
-      { type: 'flow', title: "Integrated Analysis: Five Layers of Defense", nodes: [{ label: "Layer 1: Double-Entry Bookkeeping", color: "#10b981", sprite: 'receipt', explain: 'Start here because it is the cheapest check to run and the easiest one to pass. Lehman\'s books balanced to the penny every single quarter while $50 billion was being parked off the balance sheet, so a balanced ledger tells you the arithmetic works, not that the story is true.' }, { label: "Layer 2: Financial Ratio Analysis", color: "#60a5fa", sprite: 'bar-chart', explain: 'Ratios turn raw totals into comparisons, and comparisons are where lies get uncomfortable. GlobalTech\'s receivables grew 200 percent while revenue grew 70 percent, which means sales are being booked roughly three times faster than anyone is paying for them.' }, { label: "Layer 3: Cost Accounting", color: "#fbbf24", sprite: 'factory', explain: 'Layer 2 asks how the money moved. This layer asks whether the model can work at all. MoviePass had a negative contribution margin, so every new subscriber made the loss bigger and no amount of growth could ever reach break-even.' }, { label: "Layer 4: Auditing & Controls", color: "#ef4444", sprite: 'check-badge', explain: 'Ernst and Young issued clean opinions on Lehman right through the Repo 105 years. A clean opinion means nothing was proven wrong within the scope tested, which is a far smaller claim than most investors hear.' }, { label: "Layer 5: Forensic Analysis", color: "#B862ED", sprite: 'question', explain: 'The last layer hunts for patterns honest books do not produce: a profit to cash gap that widened from $20 million to $380 million in three years, leading digits that break Benford\'s distribution, a major customer who happens to be the CEO\'s brother-in-law.' }, { label: "Integrated verdict", sprite: 'arrow-split', explain: 'No single layer condemns GlobalTech on its own, and that is the point. One red flag is noise you can explain away. Four independent flags all pointing the same direction is why you walk away from the $500 million instead of negotiating the price down.' }, { label: "Are debits = credits? Does A = L + E? Are transactions properly recorded?", sprite: 'bill', explain: 'These are yes or no questions with exactly one right answer, so they are the fastest to run and the easiest to fake. Enron, WorldCom and Lehman all cleared this line without a scratch.' }, { label: "Liquidity, profitability, leverage, efficiency, what story do the ratios tell?", sprite: 'compass', explain: 'Lehman\'s 30 to 1 leverage means about 3 cents of owner money behind every dollar of assets, so a 3 percent fall in asset values erased the equity entirely. That number was printed publicly for years before anyone acted on it.' }, { label: "Is the business model viable? What are the break-even dynamics?", sprite: 'target', explain: 'A company can post a profit this quarter and still be structurally unable to break even at any volume. Ratios cannot answer this because ratios only describe quarters that already happened.' }, { label: "Are controls adequate? Is the audit opinion reliable? Any SOX concerns?", sprite: 'crack', explain: 'GlobalTech replaced a Big Four auditor with a mid-tier firm after a disagreement over accounting methodology, and then collected a clean opinion. Swapping out the firm that pushed back is perfectly legal, and it quietly removes the only outsiders paid to say no.' }], footer: "Fraud Triangle? Benford's violations? Red flags? Revenue-cash flow gap?", sentiment: 'positive', sprite: 'safety-net' },
+      { type: 'comparison', title: 'Two Companies, Same Profit (Example)', rows: [{ label: 'Company A', value: 'Made $40M, got $38M', explain: 'Almost all of it turned into cash.' }, { label: 'Company B', value: 'Made $40M, got $10M', explain: 'Where’s the other $30 million? Go find out.' }], sentiment: 'positive' },
       {
-        hint: 'Press each of the five layers to see what it catches and, more importantly, what it lets straight through.',
-        recap: 'The layers are stacked by how easy they are to fool. Balanced books prove almost nothing, and ratios can be dressed up for one reporting date, but the operating cash from lesson 5 either arrived in the account or it did not. That is why the $380 million gap between GlobalTech\'s reported profit and its actual cash outranks every clean number sitting above it.',
+        recap: 'Anybody can make one number look good. It’s really hard to fake all of them at the same time.',
       }
     ),
     microCheck(
-      'Lehman Brothers used "Repo 105" to temporarily move $50 billion off its balance sheet at quarter-end. Which accounting framework would have been MOST useful in detecting this trick?',
-      ['Cost accounting alone, calculating Lehman\'s break-even point would have revealed the $50 billion was missing from the balance sheet', 'Integrated analysis combining double-entry verification (repurchase agreements didn\'t match economic substance) with ratio analysis (leverage fluctuated between quarter-end and mid-quarter) and forensic techniques (cash flow patterns were inconsistent with reported asset levels)', 'Basic tax accounting alone, reviewing Lehman\'s tax filings would have exposed the quarter-end balance sheet manipulation', 'Single-entry bookkeeping analysis, tracking each cash movement on its own would have flagged the temporary asset transfers'],
+      'Lehman Brothers hid $50 billion of debt for a few days around each report. How could somebody have caught that?',
+      ['Look at the last day of the report, and stop there', 'Compare report day with the other days', 'Ask how many buildings the company owns', 'They couldn’t, since it was hidden too well'],
       1,
-      'Correct! No single framework would catch Repo 105 completely. You need double-entry analysis (the transactions reappear days later, substance differs from form), ratio analysis (leverage ratios swing wildly between reporting dates), and forensic cash flow analysis (cash movements don\'t support reported positions). Integration is the key.',
-      'Repo 105 was designed to fool observers using any single framework. Quarter-end ratios looked fine. But integrated analysis reveals: assets temporarily disappear and reappear (double-entry), leverage fluctuates unreasonably (ratios), and cash patterns are inconsistent (forensic). Each layer catches what the others miss.'
+      'If you clean your room only on the days your mom checks, she just has to walk in on a Tuesday.',
+      'If you clean your room only on the days your mom checks, she just has to walk in on a Tuesday.'
     ),
     interactiveGraph(
       'The complete picture',
@@ -2251,20 +2243,20 @@ const lessons: PathwayLesson[] = [
       ['What are the three elements of the Fraud Triangle?', 'Pressure (financial need), Opportunity (weak controls), Rationalization (self-justification). All three must be present for fraud. Organizations can most directly control Opportunity through internal controls.', { stat: 'All 3, or none', sprite: 'flame' }],
       ['What does "profit is an opinion, cash is a fact" mean?', 'Net income involves accounting estimates, recognition timing, and judgment. Cash flow is objective, either cash arrived or it didn\'t. When the two diverge significantly, trust the cash flow.', { stat: 'Cash is the fact', sprite: 'coin' }]
     ]),
-    ds('Rank these accounting analysis frameworks from foundational to advanced:', [
-      'Double-entry bookkeeping (debits, credits, T-accounts)',
-      'Financial statement preparation (balance sheet, income statement, cash flow)',
-      'Financial ratio analysis (liquidity, profitability, leverage)',
-      'Cost-volume-profit analysis (break-even, contribution margin)',
-      'Auditing and internal controls (SOX, PCAOB, audit opinions)',
-      'Forensic accounting and fraud detection (Fraud Triangle, Benford\'s Law)'
+    ds('A company looks too good. Find out the truth, step by step.', [
+      'Read how much profit it says it made',
+      'Look up how much cash came in',
+      'Notice that they don’t match',
+      'Find out which customers haven’t paid',
+      'Call them, and ask if they’re real',
+      'Decide if you still want to buy it'
     ]),
-    sc('You\'re reviewing a potential acquisition target. The company shows impressive 25% revenue growth, 18% net margins, and a clean audit opinion from a Big Four firm. However, your integrated analysis reveals: operating cash flow has been flat for 3 years, the CEO recently sold 40% of their shares, and two board members are family members of the CEO. What do you recommend?', [
-      { label: 'Proceed, the Big Four audit opinion validates the financial statements, and the growth numbers are excellent', outcome: 'A clean audit opinion is necessary but not sufficient. The flat cash flow despite growing revenue (forensic red flag), CEO insider selling (pressure/incentive red flag), and family board members (control weakness/opportunity red flag) create red flag convergence. Proceeding without deeper investigation could result in acquiring a company with fabricated growth.', correct: false },
-      { label: 'Pause the acquisition and conduct thorough due diligence: forensic analysis of cash flows, independent verification of major customers, Benford\'s analysis on revenue data, and assessment of board independence, the combination of flat cash flow, insider selling, and family governance creates dangerous red flag convergence', outcome: 'Perfect integrated analysis. You\'ve recognized that no single red flag is definitive, but the convergence of multiple independent indicators demands investigation. Revenue growth without cash flow growth suggests low earnings quality. CEO selling suggests lack of confidence. Family governance reduces oversight. Together, these paint a concerning picture that warrants forensic scrutiny before committing capital.', correct: true },
-      { label: 'Reduce the offer price by 20% to account for the risks', outcome: 'Price reduction doesn\'t mitigate fraud risk, you\'re potentially buying a company with fabricated revenue at a 20% discount. If the numbers are fake, no discount makes the deal worthwhile. You need to verify the numbers BEFORE negotiating price.', correct: false }
+    sc('You might buy a company. Sales grew 25%, and the auditor says it’s fine. But its cash hasn’t grown in 3 years, and the boss sold 40% of their own shares. What do you do?', [
+      { label: 'Buy it, because the auditor said it’s okay', outcome: 'Enron’s auditor said that, too. The cash and the boss are both telling you something.', correct: false },
+      { label: 'Wait, and find out where the cash went', outcome: 'Right. The person who knows the most is selling. Find out why before you pay a cent.', correct: true },
+      { label: 'Buy it, but ask them to take 20% off the price', outcome: '20% off of something fake is still fake.', correct: false }
     ]),
-    sl('Lehman Brothers\' leverage ratio before bankruptcy was approximately how many dollars of assets for every $1 of equity?', 10, 50, 30, ':1 leverage'),
+    sl('A company says it made $40 million. Only $10 million showed up as cash. How much of its profit turned into cash?', 5, 100, 25, '%', '10 out of 40 is 25%. In a healthy company, most of it turns into cash over time.'),
     tf([
       { s: 'A company can be profitable on the income statement but bankrupt from cash flow problems', a: true },
       { s: 'Integrated analysis means only using ratio analysis because ratios capture everything', a: false },
@@ -2280,15 +2272,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('Warren Buffett says he can evaluate a company in 15 minutes by reading its annual report. What is he actually doing?',
+    q('You only get to ask one question about a company. Which one tells you the most?',
       [
-        'Checking if the stock price has gone up, judging the company purely by how the market has rewarded the shares in recent months',
-        'Running an integrated analysis at expert speed: verifying accounting equation integrity through the balance sheet, computing key ratios mentally, assessing cost structure through margin trends, evaluating audit quality through the opinion and footnotes, and scanning for forensic red flags in the cash flow statement',
-        'Looking at the company\'s logo and marketing materials, forming an impression from how polished the brand and presentation appear',
-        'Only checking the earnings per share number, treating that single headline figure as the complete measure of company quality'
+        'Has its stock been going up this week?',
+        'Does its cash match its profit?',
+        'Does everybody at school know its name?',
+        'How many people work there right now?'
       ],
       1,
-      'Buffett\'s 15-minute evaluation is integrated analysis refined by 70+ years of practice. He looks at the balance sheet (double-entry/accounting equation), computes ROE and margins (ratios), evaluates the business model economics (cost structure), checks the auditor\'s report (audit quality), and compares cash flow to net income (forensic quality of earnings). Each layer takes seconds when you\'ve done it thousands of times.'
+      'It’s easy to say you made money. It’s a lot harder to fake what’s in the bank.'
     ),
     simulationFinale(
       'Chief Financial Analyst: The Final Evaluation',
@@ -2324,13 +2316,13 @@ const lessons: PathwayLesson[] = [
     ),
   
     // PHASE 5, CONSOLIDATE
-    summaryCards('Applied Accounting Foundations Checkpoint', [
+    summaryCards('Would You Buy This Company?', [
       { takeaway: 'Integrated analysis across all five frameworks is the gold standard', detail: 'Double-entry, ratios, cost analysis, auditing, and forensics each catch different problems. Enron, WorldCom, and Lehman all showed red flags in multiple layers years before collapse. No single framework is sufficient alone.' },
       { takeaway: '"Profit is an opinion, cash is a fact", the fundamental forensic principle', detail: 'When net income and operating cash flow diverge, trust the cash flow. Every major accounting fraud in history showed this divergence. High-quality earnings convert to cash. Low-quality earnings stay on paper.' },
       { takeaway: 'Accounting integrity is the foundation of all financial trust', detail: 'From Pacioli\'s double-entry system to modern forensic analytics, the purpose of accounting is the same: to tell the truth about financial position. Companies that embrace this (Berkshire) thrive. Companies that weaponize it (Enron) are destroyed.' }
     ]),
     whatsNext(
-      'Applied Accounting Foundations Checkpoint',
+      'Would You Buy This Company?',
       'Revenue Recognition & Accrual Accounting',
       'You have completed the foundations block. The course now continues into its advanced block, starting with revenue recognition, how and when a company is allowed to record revenue.',
       15
@@ -2356,14 +2348,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 11, Revenue Recognition & Accrual Accounting
   // ═══════════════════════════════════════════════════════════════
-  L(11,'Revenue Recognition & Accrual Accounting',45,[
+  L(11,'You Paid $120. They Earned $10.',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Revenue Recognition & Accrual Accounting',
-      'In 2016, Under Armour was growing revenue at 22% annually and Wall Street loved it. But behind the scenes, the company was pulling future sales into the current quarter by shipping extra inventory to retailers, a practice called "channel stuffing." By 2019, the SEC charged Under Armour with misleading investors by accelerating $408 million in revenue recognition. The lesson: WHEN you record revenue matters as much as HOW MUCH revenue you record. ASC 606, the current revenue recognition standard, was created specifically because companies kept gaming the timing of revenue.',
-      'By the end of this lesson, you\'ll master accrual accounting vs. cash accounting, the five-step ASC 606 revenue recognition model, and how companies manipulate recognition timing. You\'ll spot aggressive revenue practices that signal potential fraud.',
+      'You Paid $120. They Earned $10.',
+      'You pay $120 for a year of a game. How much did the game company earn from you today? It’s not $120.',
+      'Learn when a sale really counts, and how people cheat on it.',
       'A timeline showing the gap between when revenue is earned versus when cash is received, with accrual entries bridging the gap',
-      { type: 'flow', title: "Revenue Recognition Timeline", nodes: [{ label: "Contract Signed", color: "#B862ED", sprite: 'handshake', explain: 'A signature moves zero dollars. This is only step 1 of the five, so a company that signs a $2 million three year deal on December 31 still reports nothing from it that year.' }, { label: "Service Delivered", color: "#F59E0B", sprite: 'briefcase', explain: 'This box is where the money is actually earned. A builder halfway through a $10 million job has earned about $5 million of it, whatever the bank balance says.' }, { label: "Revenue Recognized (Accrual Basis)", color: "#10B981", sprite: 'book', explain: 'Accrual pins revenue to the delivery box, not the payment box. That is why revenue and cash on the same deal can sit months apart and both be correct.' }, { label: "Cash Received (Cash Basis)", color: "#3B82F6", sprite: 'coin', explain: 'Cash basis ignores every box before this one. That is how the same builder reports $0 in year 1 and $10 million in year 2 for work spread evenly across both.' }], footer: "Accrual basis recognizes earlier, cash basis waits for payment", sentiment: 'positive', sprite: 'clock' }
+      { type: 'flow', title: 'Your $120 for a Year of Gaming', nodes: [{ label: 'You pay today', value: '$120', sprite: 'credit-card', explain: 'They have your money. But they still owe you a year.' }, { label: 'January ends', value: 'They earned $10', sprite: 'calendar', explain: 'You got one month of the game.' }, { label: 'June ends', value: 'They earned $60', sprite: 'calendar', explain: 'That’s half the year.' }, { label: 'December ends', value: 'They earned $120', sprite: 'check-badge', explain: 'Now all of it counts.' }] }
     ),
     stakesCard(
       { label: 'Aggressive recognition', detail: 'Under Armour pulled $408M in future revenue into current quarters through channel stuffing, shipping excess inventory retailers hadn\'t ordered. Luckin Coffee fabricated $310M in revenue through fake transactions. Both faced SEC enforcement, stock collapses, and destroyed investor trust.' },
@@ -2374,27 +2366,27 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Accrual vs. cash',
-      'Two Ways to Count: Accrual Accounting vs. Cash Accounting',
+      'Paid Isn’t the Same as Earned',
       [
-        'Cash accounting records revenue when cash arrives. That distorts things: a builder finishing a $10 million project over 2 years shows $0 revenue in Year 1 and $10 million in Year 2.',
-      'Accrual accounting records revenue when earned and expenses when incurred, matched to that revenue: the matching principle. GAAP requires it for public companies. Accounts receivable is revenue earned but not yet collected; deferred revenue is cash collected before delivery.'
+        'Cash basis accounting counts money when you get it. Accrual accounting counts it when you’ve done the work. Big companies have to use that one.',
+        'Someone paid you early? You still owe them. That’s deferred revenue. And count each cost with the sale it helped make. That’s the matching principle.',
       ],
       [
-        { term: 'Accrual Accounting', definition: 'An accounting method that records revenue when earned and expenses when incurred, regardless of when cash changes hands. Required by GAAP for public companies.', example: 'A law firm completes $50,000 in legal work in December but won\'t be paid until January. Under accrual accounting, the $50,000 revenue is recorded in December when the work was performed.' },
-        { term: 'Cash Basis Accounting', definition: 'An accounting method that records transactions only when cash is received or paid. Simpler but can misrepresent economic reality. Used mainly by small businesses.', example: 'A freelancer receives $10,000 in January for work done in November and December. Under cash basis, all $10,000 is January revenue.' },
-        { term: 'Matching Principle', definition: 'The principle that expenses should be recognized in the same period as the revenue they helped generate, ensuring accurate period-by-period profitability.', example: 'A retailer buys $100,000 of inventory in October but sells it in November. The $100,000 COGS is recorded in November (when the revenue is earned), not October (when cash was spent).' },
-        { term: 'Deferred Revenue', definition: 'Cash received before the performance obligation is satisfied. It\'s a LIABILITY because the company owes goods or services. Also called Unearned Revenue.', example: 'Netflix collects $15.99/month upfront but recognizes revenue daily as it provides streaming access. On Day 1, the entire payment is a liability (deferred revenue).' }
+        { term: 'Accrual Accounting', definition: 'You count money when you’ve earned it, even if you got paid earlier or later.', example: 'You mow a lawn in May and get paid in June. You count it in May.' },
+        { term: 'Cash Basis Accounting', definition: 'You count money when it lands in your hand.', example: 'You mow a lawn in May and get paid in June. You count it in June.' },
+        { term: 'Matching Principle', definition: 'Put each cost in the same month as the sale it helped you make.', example: 'You buy cups in June for a party in July. Count the cups in July.' },
+        { term: 'Deferred Revenue', definition: 'Money you got early, for work you still owe somebody.', example: 'Your neighbor pays you $80 today for four mows. You haven’t mowed yet, so you owe them.' }
       ],
       'A split diagram comparing accrual vs. cash accounting timelines for the same set of transactions, showing how totals differ by period',
       undefined,
       AA11_TEACH1
     ),
     microCheck(
-      'A software company collects $120,000 on January 1 for a 12-month subscription. Under accrual accounting, how much revenue is recognized in January?',
-      ['$120,000, the full cash payment was received, so the entire amount counts as January revenue', '$0, the customer prepaid but the subscription has not finished, so no revenue is recognized until December', '$10,000, one month of the 12-month subscription has been delivered', '$60,000, recognizing half the prepayment upfront and spreading the rest across the remaining months'],
+      'A gym gets $360 from you on January 1, for a full year. How much did it earn in January?',
+      ['$360, because the cash is already in its bank', '$0, because the year isn’t over yet', '$30, for one month of the gym', '$180, since most people quit halfway through'],
       2,
-      'Correct! Under accrual accounting, revenue is recognized as the service is delivered. $120,000 / 12 months = $10,000 per month. On January 1, $110,000 is Deferred Revenue (liability) and only $10,000 is recognized as January revenue.',
-      'The full $120,000 was collected, but only 1/12th of the service has been provided. Accrual accounting recognizes $10,000 in January, with $110,000 sitting as Deferred Revenue, a liability representing services still owed.'
+      '$360 split over 12 months is $30. It still owes you 11 more months.',
+      '$360 split over 12 months is $30. It still owes you 11 more months.'
     ),
     interactiveGraph(
       'Revenue timing',
@@ -2423,21 +2415,20 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'The five-step model',
-      'ASC 606: The Universal Revenue Recognition Framework',
+      'Do What You Promised',
       [
-        'ASC 606 has five steps. Step 1: identify the contract, an enforceable agreement with approval, payment terms and probable collection. Step 2: identify performance obligations, distinct promises. A smartphone with a warranty and cloud storage has three.',
-      'Step 3: set the transaction price, including discounts, rebates, returns and interest beyond 12 months. Step 4: split it across the obligations. Step 5: recognize revenue at a point in time, like a delivery, or over time, like consulting.'
+        'What you promised to do is your performance obligation. The money counts once you’ve done it.',
+        'Sometimes you don’t know the full price yet, like when there’s a bonus or a refund. That’s variable consideration.',
       ],
       [
-        { term: 'Performance Obligation', definition: 'A promise in a contract to transfer a distinct good or service to the customer. Each obligation is accounted for separately under ASC 606.', example: 'Apple sells an iPhone with AppleCare+ and iCloud storage: three separate performance obligations, each recognized on its own schedule.' },
-        { term: 'Variable Consideration', definition: 'Transaction price elements that are uncertain, discounts, rebates, returns, performance bonuses. Must be estimated and included in revenue only to the extent it\'s "highly probable" the amount won\'t be reversed.', example: 'A pharma company sells drugs with a right of return. Expected returns of 5% reduce recognized revenue by 5% upfront.' }
+        { term: 'Performance Obligation', definition: 'The thing you promised to do for the customer.', example: 'You sell a phone with a year of music. That’s two promises: the phone and the music.' },
+        { term: 'Variable Consideration', definition: 'A part of the price that could still change.', example: '“I’ll pay you $20, plus $5 if you finish by noon.” That $5 is a maybe.' }
       ],
       'A five-step staircase diagram showing each ASC 606 step building on the previous one, with examples at each level',
       undefined,
       AA11_TEACH2,
       {
-        hint: 'Press any of the five steps and I will tell you which company blew that exact one, from Luckin at step 1 to Under Armour at step 5.',
-        recap: 'Revenue is not a payment, it is a promise that has been kept, and step 5 is the only place a dollar becomes revenue. Steps 1 through 4 exist to stop anyone jumping straight to it. When you cannot audit the steps from the outside, use the check from Lesson 9: if receivables are sprinting ahead of revenue, someone is booking a promise nobody has kept yet.',
+        recap: 'You’ve earned it when you’ve done the work, not when you get paid. If sales jump at the last minute, ask why.',
       }
     ),
     caseStudy(
@@ -2491,19 +2482,19 @@ const lessons: PathwayLesson[] = [
       ['What is deferred revenue?', 'Cash received before the performance obligation is satisfied, a liability. Netflix collects monthly fees upfront but recognizes revenue daily as streaming access is provided.', { stat: '$15.99 collected on day 1, about 53 cents earned a day', sprite: 'vault' }],
       ['How did Luckin Coffee fabricate revenue?', 'Manufactured $310M in fake transactions through related-party vending companies. No real customers, no real performance obligations, pure fabrication detected by comparing reported revenue to actual store traffic.', { stat: '$310M of sales, 0 real customers', sprite: 'receipt' }]
     ]),
-    ds('Rank these in order of when they occur in the ASC 606 revenue recognition process:', [
-      'Identify the contract with the customer',
-      'Identify the separate performance obligations',
-      'Determine the transaction price',
-      'Allocate the price to each performance obligation',
-      'Recognize revenue as each obligation is satisfied'
+    ds('You sell a phone with a year of music. When does it count?', [
+      'You and the customer agree',
+      'List what you promised: a phone and music',
+      'Set the price',
+      'Split the price between the two',
+      'Count each part when you deliver it'
     ]),
-    sc('You\'re the controller at a SaaS startup. The CEO wants to recognize the full $2M value of a new 3-year enterprise contract in Q4 to meet analyst targets. What do you do?', [
-      { label: 'Record the full $2M, the contract is signed and binding, so the revenue is secured', outcome: 'This violates ASC 606. A 3-year service contract has performance obligations spread over 36 months. Recognizing $2M immediately when only one month of service has been delivered is fraud, the exact pattern that destroyed Luckin Coffee. The correct amount is approximately $55,556 (1/36th) for the first month.', correct: false },
-      { label: 'Recognize only the portion of service delivered in Q4 (approximately $55,556/month), and report the full contract value as a pipeline metric in the management discussion', outcome: 'Perfect. You\'ve followed ASC 606 by recognizing revenue only as the performance obligation is satisfied, while still giving the CEO a way to communicate the business win to analysts through non-GAAP pipeline metrics. This protects the company from SEC enforcement while keeping investors informed.', correct: true },
-      { label: 'Recognize 1/3 ($667K) for the first year to compromise', outcome: 'ASC 606 doesn\'t allow "annual chunks" for monthly service delivery. Revenue must be recognized as performance obligations are satisfied, month by month for a monthly service. Recognizing a full year upfront is still aggressive and potentially fraudulent.', correct: false }
+    sc('It’s December 31. A customer just signed up for 3 years, for $36,000. Your boss wants to count all of it today, to hit the goal. What do you say?', [
+      { label: '“Sure, they signed, so nobody can back out now”', outcome: 'Signing isn’t doing. You haven’t given them a single day yet.', correct: false },
+      { label: '“No, we’ll count $1,000 a month as we go”', outcome: 'Right. $36,000 over 36 months is $1,000 each. Today, you’ve earned nothing.', correct: true },
+      { label: '“Let’s count a third of it, and meet in the middle”', outcome: 'That’s $12,000 for work you haven’t started. You can’t split the truth in half.', correct: false }
     ]),
-    sl('Under Armour channel-stuffed approximately how many millions in revenue according to SEC charges?', 100, 800, 408, 'M'),
+    sl('You pay $96 for a year of a music app. After 5 months, how much of that has the app earned?', 5, 95, 40, '$', '$96 over 12 months is $8 a month. After 5 months, that’s $40.'),
     tf([
       { s: 'Cash basis accounting is required by GAAP for public companies', a: false },
       { s: 'Deferred revenue is a liability on the balance sheet', a: true },
@@ -2519,15 +2510,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('A company\'s accounts receivable grew 150% while revenue grew only 30%. Using your forensic accounting knowledge, what does this likely indicate?',
+    q('Under Armour shipped $408 million of orders early, so this season would look better. The orders were real. So what’s the problem?',
       [
-        'The company is extending generous payment terms to attract customers, a deliberate sales strategy that fully explains why receivables outran revenue',
-        'Revenue is likely being recognized aggressively or fictitiously, genuine revenue growth should produce roughly proportional receivable growth. A 5:1 ratio of receivable-to-revenue growth is a classic fraud indicator seen at Enron and Under Armour.',
-        'The company is growing very quickly, and rapid expansion naturally pushes receivables far ahead of reported revenue',
-        'This is normal for a seasonal business, end-of-period sales swings routinely cause receivables to spike five times faster than revenue'
+        'There isn’t one, because all of the orders were real',
+        'Next season starts out with a hole in it',
+        'The stores didn’t get their shirts until it was too late',
+        'It should have charged the stores a lot more for them'
       ],
       1,
-      'Receivables growing 5x faster than revenue means the company is booking "sales" that aren\'t converting to cash. Either customers aren\'t paying (bad credit decisions) or the sales aren\'t real. This was the top red flag at Under Armour, Luckin Coffee, and Enron. Always compare receivable growth to revenue growth.'
+      'It borrowed sales from the future. The SEC said it never told investors, and it paid $9 million in 2021.'
     ),
     simulationFinale(
       'Revenue Recognition Auditor: Investigate the Red Flags',
@@ -2563,13 +2554,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Revenue Recognition & Accrual Accounting', [
+    summaryCards('You Paid $120. They Earned $10.', [
       { takeaway: 'Revenue is recognized when earned, not when cash arrives, that\'s accrual accounting', detail: 'GAAP requires accrual accounting for public companies. Revenue is recognized when performance obligations are satisfied under ASC 606. Cash collection is a separate event. The gap between the two creates receivables and deferred revenue.' },
       { takeaway: 'ASC 606\'s five-step model is both a recognition framework and a fraud detection tool', detail: 'Identify the contract, identify obligations, determine price, allocate price, recognize as satisfied. Every violation of this process is a red flag: premature recognition, fictitious obligations, inflated prices, or fabricated satisfaction.' },
       { takeaway: 'When receivables grow faster than revenue, trust the cash, not the income statement', detail: 'Under Armour ($408M channel stuffing), Luckin Coffee ($310M fabrication), and Enron all showed receivables growing much faster than revenue before collapse. This divergence is the single strongest indicator of revenue manipulation.' }
     ]),
     whatsNext(
-      'Revenue Recognition & Accrual Accounting',
+      'You Paid $120. They Earned $10.',
       'Inventory Accounting Methods',
       'Discover how FIFO, LIFO, and weighted average methods produce dramatically different profit numbers from identical inventory, and why Walmart and Costco use different methods for strategic advantage.',
       20
@@ -2595,14 +2586,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 12, Inventory Accounting Methods
   // ═══════════════════════════════════════════════════════════════
-  L(12,'Inventory Accounting Methods',45,[
+  L(12,'One Hoodie, Three Right Answers',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Inventory Accounting Methods',
-      'In 2022, Walmart reported $150.6 billion in inventory, enough to fill over 4,000 football fields. But here\'s what most investors miss: HOW Walmart counts that inventory dramatically changes its reported profit. Using LIFO (Last-In, First-Out), Walmart saved $2.4 billion in taxes over a decade compared to FIFO. Meanwhile, Costco uses FIFO and reports HIGHER profits on paper. Same products, same reality, different accounting methods, different bottom lines. The method a company chooses isn\'t just technical; it\'s strategic.',
-      'By the end of this lesson, you\'ll master FIFO, LIFO, and weighted average inventory methods, understand their impact on profits, taxes, and cash flow, and analyze why companies choose specific methods. You\'ll also learn about inventory write-downs and the lower-of-cost-or-market rule.',
+      'One Hoodie, Three Right Answers',
+      'You buy three hoodies to resell. They cost you $20, $30 and $40. You sell one for $60. So how much did you make?',
+      'Learn three ways to count your stuff, and how people cheat.',
       'A warehouse diagram showing identical goods flowing through FIFO, LIFO, and weighted average funnels, producing different cost of goods sold and profit figures',
-      { type: 'flow', title: "Same Inventory, Different Methods, Different Profits", nodes: [{ label: "FIFO", color: "#10b981", sprite: 'hourglass', explain: 'FIFO ships the January hammers first, the ones that cost $8 each. The cheapest costs leave the books and the expensive June ones stay behind in inventory.' }, { label: "Higher Profit", color: "#10b981", sprite: 'chart-up', explain: 'Same 150 hammers, same $2,250 of sales, and FIFO reports $950 of gross profit. Nothing about the business changed, only which price tags got expensed.' }, { label: "LIFO", color: "#ef4444", sprite: 'clock', explain: 'LIFO ships the June hammers first, the $12 ones. The most expensive costs leave the books, so COGS comes out at $1,700 instead of $1,300.' }, { label: "Lower Profit", color: "#ef4444", sprite: 'chart-down', explain: '$550 instead of $950. That $400 gap is exactly why Walmart picks LIFO: it is $400 of profit the tax bill never sees.' }, { label: "Weighted Avg", color: "#B862ED", sprite: 'scales', explain: 'Weighted average refuses to pick a batch. All 300 hammers get blended into one $10 cost, and every single sale is charged that same number.' }, { label: "Middle Profit", color: "#B862ED", sprite: 'bar-chart', explain: '$750 sits exactly between $950 and $550, and it always will. A blended cost is the middle of the three by construction, not by luck.' }, { label: "First-In, First-Out", sprite: 'funnel', explain: 'It describes the costs, not the hammers. The warehouse can ship whatever box is nearest; FIFO only decides which purchase price gets moved into COGS.' }, { label: "Oldest costs → COGS", sprite: 'calendar', explain: 'When prices are rising the oldest costs are the smallest, so COGS is low. Flip to falling prices and FIFO becomes the method that reports the least profit.' }, { label: "Last-In, First-Out", sprite: 'stack-cash', explain: 'You are taking off the top of the pile. It is also a US only option, so a LIFO company cannot be lined up directly against a foreign rival.' }, { label: "Newest costs → COGS", sprite: 'price-tag', explain: 'Newest costs are the biggest during inflation, so profit is low. Meanwhile the cheap January hammers sit on the balance sheet at $8 for years, long after $8 stopped being a real price.' }], footer: "Same industry, different strategies, different financial pictures", sentiment: 'positive', sprite: 'arrow-split' }
+      { type: 'comparison', title: 'Which Hoodie Did You Sell?', rows: [{ label: 'The first one you bought', value: 'You made $40', explain: '$60 minus $20.' }, { label: 'The average one', value: 'You made $30', explain: '$60 minus $30.' }, { label: 'The last one you bought', value: 'You made $20', explain: '$60 minus $40.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Inventory mismanagement', detail: 'Peloton ordered $1.7B in excess inventory during COVID, assuming demand would last forever. When demand crashed in 2022, Peloton wrote down $576M in excess bikes and treadmills. Stock fell 95% from its peak. Toshiba overstated inventory by $1.2B in a massive accounting scandal. Inventory is where billions hide, and are destroyed.' },
@@ -2613,27 +2604,27 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The three methods',
-      'FIFO, LIFO, and Weighted Average: Same Goods, Different Numbers',
+      'You Get to Pick',
       [
-        'Buy 100 hammers at $8 (January), 100 at $10 (March), 100 at $12 (June). Sell 150 in Q3 at $15 each: revenue $2,250. Cost of goods sold (COGS) is what those 150 cost, and the method decides it.',
-      'FIFO uses oldest costs: 100 @ $8 + 50 @ $10 = $1,300, profit $950. LIFO uses newest: 100 @ $12 + 50 @ $10 = $1,700, profit $550, $400 less. Weighted average: 300 hammers at $10, $1,500, profit $750.'
+        'Say you sold the oldest one, and that’s FIFO (First-In, first-out). Say it’s the newest, and that’s LIFO (Last-In, first-out). Or use the weighted average.',
+        'When prices go up, LIFO shows less profit, so you pay less tax. The gap between the two is the LIFO Reserve.',
       ],
       [
-        { term: 'FIFO (First-In, First-Out)', definition: 'Inventory method assuming the oldest items are sold first. Results in COGS reflecting older, usually lower costs, and ending inventory reflecting newer, higher costs.', example: 'A bakery using FIFO sells Monday\'s bread before Tuesday\'s. COGS reflects Monday\'s ingredient costs. Ending inventory is valued at Tuesday\'s (higher) prices.' },
-        { term: 'LIFO (Last-In, First-Out)', definition: 'Inventory method assuming the newest items are sold first. COGS reflects recent higher costs, reducing taxable income during inflation. Banned under IFRS; allowed under US GAAP.', example: 'Walmart uses LIFO: COGS reflects the most recent (higher) purchase prices, lowering reported profit and tax bill by hundreds of millions annually.' },
-        { term: 'Weighted Average', definition: 'Inventory method using the average cost of all available units. Smooths out price fluctuations. Most common in industries with interchangeable inventory.', example: 'A gas station mixing new and old fuel: average cost per gallon is used for COGS regardless of which gas was pumped first.' },
-        { term: 'LIFO Reserve', definition: 'The difference between inventory valued at FIFO and at LIFO. Reported in footnotes, it allows analysts to convert a LIFO company\'s numbers to FIFO for comparison.', example: 'Walmart\'s LIFO reserve of $2.4B means its inventory would be $2.4B higher (and past cumulative profits $2.4B higher) under FIFO.' }
+        { term: 'FIFO (First-In, First-Out)', definition: 'You count the oldest one as sold first.', example: 'It’s like milk at the store. The oldest one goes out first.' },
+        { term: 'LIFO (Last-In, First-Out)', definition: 'You count the newest one as sold first.', example: 'It’s like a stack of plates. You grab the one you put on last.' },
+        { term: 'Weighted Average', definition: 'You use the average price of everything you have.', example: 'Hoodies cost $20, $30 and $40. The average is $30.' },
+        { term: 'LIFO Reserve', definition: 'How much more your stuff is worth if you count it the FIFO way.', example: 'It’s worth $70 one way and $50 the other way. So the reserve is $20.' }
       ],
       'Three parallel flow diagrams showing identical inventory entering and being sold under FIFO, LIFO, and weighted average, with different COGS and profit results at each exit',
       undefined,
       AA12_TEACH1
     ),
     microCheck(
-      'During a period of rising prices, which inventory method produces the HIGHEST reported net income?',
-      ['LIFO, newest costs are highest, so profits look bigger', 'FIFO, oldest (lowest) costs go to COGS, resulting in lower COGS and higher gross profit', 'Weighted Average, it always produces the highest profit', 'All three methods produce identical net income'],
+      'Prices keep going up. You want your profit to look as big as it can. Which hoodie do you say you sold?',
+      ['The newest one, because it cost you the most', 'The oldest one, since it was the cheapest', 'The average one, because that’s the most fair', 'Any of them, because the profit’s always the same'],
       1,
-      'Correct! FIFO assigns the oldest, cheapest costs to COGS during inflation. Lower COGS = higher gross profit = higher net income. This is why Costco (FIFO) shows higher margins than Walmart (LIFO) even though both sell similar products, the accounting method creates the difference.',
-      'During inflation, FIFO sends old cheap costs to COGS (lower COGS = higher profit). LIFO sends new expensive costs to COGS (higher COGS = lower profit). Weighted average falls between them.'
+      'The oldest one cost $20, and you sold it for $60. That’s $40, the most you can show.',
+      'The oldest one cost $20, and you sold it for $60. That’s $40, the most you can show.'
     ),
     interactiveGraph(
       'Inventory method impact',
@@ -2662,21 +2653,20 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Inventory fraud & detection',
-      'How Companies Manipulate Inventory, And How to Catch Them',
+      'Stuff That Isn’t There',
       [
-        'Inventory fraud is the second most common financial statement fraud. Overstating inventory inflates assets and hides costs, double-boosting earnings. Toshiba overstated inventory by $1.2 billion. Phar-Mor, a discount retailer, inflated inventory by $500 million by moving phantom stock between stores.',
-      'To spot it: inventory growing faster than sales, turnover falling because goods sit longer, or margins far above rivals. The lower-of-cost-or-market (LCM) rule forces write-downs when market prices fall below cost. Peloton waited months, so its balance sheet misled investors.'
+        'Say you have more than you do, and you look richer. That’s inventory fraud.',
+        'If your stuff drops in price, you have to admit it, and write down the lower number. That’s lower-of-cost-or-market (LCM).',
       ],
       [
-        { term: 'Inventory Fraud', definition: 'Intentionally overstating inventory values on the balance sheet. Inflates assets and understates COGS, creating fictitious profits. The second most common financial statement fraud.', example: 'Toshiba overstated inventory by $1.2B over 7 years by ignoring obsolescence. When discovered, the CEO and six senior executives resigned.' },
-        { term: 'Lower-of-Cost-or-Market (LCM)', definition: 'Conservative accounting rule requiring inventory to be written down when market value falls below book cost. Losses are recognized immediately; gains are recognized only when realized through sale.', example: 'A retailer paid $100/unit for electronics now selling at $60/unit. LCM requires writing inventory down to $60 immediately, recording a $40/unit loss.' }
+        { term: 'Inventory Fraud', definition: 'Lying about how much stuff you have, or what it’s worth.', example: 'You tell a buyer you have 100 cards. You have 10, in a really big box.' },
+        { term: 'Lower-of-Cost-or-Market (LCM)', definition: 'Use what you paid or what it’s worth now, whichever is lower.', example: 'You paid $6 for a toy, and now it sells for $2. Write down $2.' }
       ],
       'A forensic detection flowchart showing how to identify inventory overstatement through ratio analysis and physical verification',
       undefined,
       AA12_TEACH2,
       {
-        hint: 'Press any of these four red flags and I will tell you what the number looked like on the page, and which company got caught by that exact one.',
-        recap: 'All four flags are really one flag: a cost that belongs in COGS is still sitting on the balance sheet as inventory. That is what makes inventory the second most common place to fake a statement, because parking $1 of cost in a warehouse adds $1 of profit without anyone inventing a fake sale. The 150 hammers are why it hides so well: the same $2,250 of sales can honestly report $950 or $550 of gross profit depending on the method, so a number anywhere in that band never looks obviously wrong. That is exactly the cover the fraud triangle from lesson 9 needs, and the reason LCM is written as a hard requirement rather than a judgement call.',
+        recap: 'You can count your stuff in different ways, as long as you say which one. But the stuff has to be there.',
       }
     ),
     caseStudy(
@@ -2730,17 +2720,17 @@ const lessons: PathwayLesson[] = [
       ['How did Toshiba commit inventory fraud?', 'Delayed recognizing inventory write-downs and understated manufacturing costs for 7 years, overstating inventory by $1.2B. The CEO\'s "challenge" culture pressured managers to hit targets.', { stat: '$1.2B overstated across 7 years', sprite: 'chain-break' }],
       ['Why is LIFO banned under IFRS?', 'IFRS considers LIFO unreliable because it values balance sheet inventory at outdated historical costs that don\'t reflect current economic reality. 140+ countries use IFRS and prohibit LIFO.', { stat: '140+ countries, LIFO not allowed', sprite: 'globe' }]
     ]),
-    ds('Rank inventory methods from HIGHEST to LOWEST reported profit during inflation:', [
-      'FIFO (First-In, First-Out), oldest cheap costs to COGS',
-      'Weighted Average, blended costs to COGS',
-      'LIFO (Last-In, First-Out), newest expensive costs to COGS'
+    ds('Prices are going up. Which shows the most profit? Go from most to least.', [
+      'Say you sold the oldest one',
+      'Use the average price',
+      'Say you sold the newest one'
     ]),
-    sc('You\'re the CFO of a retail chain. Inflation is running at 8%. Your CEO asks you to switch from LIFO to FIFO to boost reported earnings before an IPO. What do you do?', [
-      { label: 'Switch to FIFO, it will make earnings look better and help the IPO', outcome: 'Switching accounting methods right before an IPO to inflate earnings is a massive red flag that auditors and the SEC will scrutinize heavily. You must disclose the method change AND restate prior periods, making the artificial boost transparent. Sophisticated investors will see through this immediately and may question management integrity.', correct: false },
-      { label: 'Keep LIFO and clearly explain the tax benefits and cash flow advantages in the IPO prospectus, sophisticated investors prefer cash preservation over cosmetic earnings', outcome: 'Excellent decision. Institutional investors (who drive IPO success) understand LIFO vs. FIFO. They\'ll value the tax savings (real cash) more than cosmetically higher EPS. The LIFO reserve in footnotes lets them calculate FIFO-equivalent numbers if needed. Maintaining accounting consistency signals management integrity.', correct: true },
-      { label: 'Switch to weighted average as a compromise', outcome: 'Changing any accounting method before an IPO without genuine business reason invites SEC scrutiny. Method changes must be justified as providing more reliable financial information, "boosting earnings for an IPO" is not a valid justification. This could delay or derail the IPO entirely.', correct: false }
+    sc('You bought 50 fidget toys for $6 each. Now nobody wants them, and they only sell for $2. What do you write down?', [
+      { label: 'Keep them at $6, because that’s what you paid', outcome: 'It would look like you have $300 of toys. Nobody would give you that.', correct: false },
+      { label: 'Write down $2 each, and take the loss now', outcome: 'Right. They’re worth $100 now, not $300. It hurts, but it’s true.', correct: true },
+      { label: 'Don’t write anything down until they’re all gone', outcome: 'Until then, everybody thinks you have $200 more than you do.', correct: false }
     ]),
-    sl('Peloton wrote down approximately how many millions in excess inventory?', 200, 900, 576, 'M'),
+    sl('You buy 2 hoodies for $20 each, and 2 more for $30 each. On average, what did one cost you?', 10, 40, 25, '$', 'You spent $100 on 4 hoodies. That’s $25 each.'),
     tf([
       { s: 'LIFO is allowed under both US GAAP and IFRS', a: false },
       { s: 'FIFO produces the highest profit during inflation because oldest costs go to COGS', a: true },
@@ -2756,15 +2746,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('An analyst notices Company X\'s inventory grew 40% while revenue grew only 10%. Inventory turnover dropped from 6x to 4x. What should the analyst investigate?',
+    q('A store’s sales went up 10%. But the pile of stuff in the back went up 40%. What should you ask?',
       [
-        'Nothing, the company is building inventory for future growth',
-        'Potential inventory overstatement or obsolescence, inventory growing 4x faster than revenue with declining turnover suggests the company is either stockpiling unsellable goods or delaying necessary write-downs, similar to Toshiba\'s $1.2B fraud pattern',
-        'The company should switch to LIFO',
-        'This is normal seasonal variation'
+        'How it got such a great deal on all of that stuff',
+        'Is it real, and will anybody buy it?',
+        'When it’s going to open up some more stores',
+        'Why it isn’t buying even more of it right now'
       ],
       1,
-      'Inventory growing 4x faster than revenue is a classic red flag. Possible explanations: (1) Demand is weakening but purchasing hasn\'t adjusted (Peloton pattern), (2) Inventory is obsolete but management is delaying write-downs (Toshiba pattern), (3) Inventory values are deliberately inflated to reduce COGS and boost profits. The analyst should demand management explanation and compare to peer benchmarks.'
+      'It’s piling up four times faster than it sells. Either nobody wants it, or it isn’t there.'
     ),
     simulationFinale(
       'Inventory Analyst: Evaluate the Write-Down Decision',
@@ -2800,13 +2790,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Inventory Accounting Methods', [
+    summaryCards('One Hoodie, Three Right Answers', [
       { takeaway: 'FIFO, LIFO, and Weighted Average produce different profits from identical inventory, method choice is strategic', detail: 'During inflation: FIFO → highest profit (old cheap costs as COGS), LIFO → lowest profit (new expensive costs as COGS). Walmart chooses LIFO for tax savings; Costco chooses FIFO for higher reported margins. Same industry, different strategies.' },
       { takeaway: 'The LCM rule requires immediate write-downs when market value drops below cost', detail: 'Peloton\'s $576M write-down and Toshiba\'s $1.2B fraud both involved inventory valuation failures. Conservative accounting demands recognizing losses immediately. Delaying write-downs overstates assets and profits, and always makes the eventual reckoning worse.' },
       { takeaway: 'Inventory growing faster than revenue is one of the strongest fraud indicators', detail: 'When inventory turnover declines and inventory balances grow disproportionately to sales, either demand is weakening (and write-downs are needed) or inventory is being deliberately inflated to boost profits. Toshiba, Phar-Mor, and dozens of other frauds used this technique.' }
     ]),
     whatsNext(
-      'Inventory Accounting Methods',
+      'One Hoodie, Three Right Answers',
       'Depreciation & Asset Management',
       'Explore how companies like Boeing and Apple spread asset costs over time using straight-line, declining balance, and units-of-production depreciation, and why the method chosen can swing reported profits by millions.',
       20
@@ -2832,14 +2822,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 13, Depreciation & Asset Management
   // ═══════════════════════════════════════════════════════════════
-  L(13,'Depreciation & Asset Management',45,[
+  L(13,'How Google Made $3 Billion With a Guess',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Depreciation & Asset Management',
-      'When Delta Air Lines buys a Boeing 737 MAX for $120 million, it doesn\'t record a $120 million expense on Day 1. Instead, it spreads that cost over the plane\'s expected 25-year useful life, roughly $4.8 million per year. This is depreciation: the systematic allocation of an asset\'s cost over its useful life. But here\'s the strategic twist, Delta could choose accelerated depreciation and write off $24 million in Year 1. Same plane, same cost, but Year 1 profit swings by $19.2 million based solely on the depreciation method chosen.',
-      'By the end of this lesson, you\'ll master straight-line, declining balance, and units-of-production depreciation methods. You\'ll understand how companies like Apple, Boeing, and Hertz use depreciation strategically, and how manipulation of useful life estimates has been used to commit fraud.',
+      'How Google Made $3 Billion With a Guess',
+      'In 2023, Google’s parent company said its computers would last six years, not four. That one new guess added $3 billion to its profit.',
+      'Learn how to spread out a big cost, and spot the trick.',
       'A depreciation curve showing the same $120M asset declining under three different methods, straight-line as a steady slope, declining balance as a steep early curve, and units-of-production as a usage-driven staircase',
-      { type: 'line', title: "$120M Asset: Three Depreciation Methods", points: [{ label: "Straight-line yr 1", value: "$12M", explain: 'A tenth of the $120M plane, and the exact same $12M shows up again in year 5 and year 9. The plane does not know what year it is, this number is a division problem, not a measurement of wear.' }, { label: "Declining balance yr 1", value: "$24M", explain: 'Double the straight-line charge, so Year 1 profit lands $12M lower on the identical plane. Nothing is wearing out twice as fast, the write off is only pulled forward, and every later year has to be smaller to pay for it.' }, { label: "Units-of-production yr 1", value: "$9M", explain: 'The lowest of the three because it counts flights, not calendar months. Park the plane and this number falls toward zero, which is why the 2020 groundings hit airline depreciation and not just airline revenue.' }], trend: 'down', footer: "Same asset, same total cost, different timing = different profits", sentiment: 'positive' }
+      { type: 'comparison', title: 'A $1,200 Laptop (Example)', rows: [{ label: 'Say it lasts 4 years', value: '$300 a year', explain: '$1,200 split 4 ways.' }, { label: 'Say it lasts 6 years', value: '$200 a year', explain: 'Your profit looks $100 better each year, and it’s the same laptop.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Depreciation manipulation', detail: 'WorldCom capitalized $11 billion in operating expenses as assets, then depreciated them slowly, inflating annual profits by billions. Hertz inflated used car residual values by $700M, reducing depreciation expense and overstating earnings. Both ended in bankruptcy and criminal charges.' },
@@ -2850,28 +2840,27 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The three methods',
-      'Straight-Line, Declining Balance, and Units-of-Production',
+      'Spread Out the Cost',
       [
-        'Straight-Line Depreciation is the simplest: (Cost - Salvage Value) / Useful Life = Annual Expense. A $120M plane with $20M salvage and 25-year life: ($120M - $20M) / 25 = $4M per year. Equal expense every year, smooth impact on profits. Used by most companies for financial reporting because it\'s simple and predictable.',
-        'Declining Balance (usually Double-Declining Balance, or DDB) front-loads depreciation. The formula: (2 / Useful Life) × Book Value at Start of Year. Year 1: (2/25) × $120M = $9.6M. Year 2: (2/25) × $110.4M = $8.832M. Much higher early expense, rapidly declining. Used for tax purposes (MACRS in the US) because it defers taxes, higher expense now means lower taxable income now.',
-        'Units-of-Production ties depreciation to actual usage. (Cost - Salvage) / Total Expected Units × Units Produced. A printing press expected to produce 10 million pages: ($500K - $50K) / 10M = $0.045 per page. More pages printed = more depreciation. Used for assets whose wear is usage-dependent, not time-dependent, mining equipment, delivery trucks, manufacturing machines.'
+        'A laptop lasts for years, so you count a bit of its cost each year. If it’s the same every year, that’s straight-line depreciation.',
+        'Double-declining balance (DDB) counts more at the start. Units-of-production goes by how much you use it. What it’s worth at the end is its salvage (residual) value.',
       ],
       [
-        { term: 'Straight-Line Depreciation', definition: 'Equal depreciation expense each year: (Cost - Salvage Value) / Useful Life. The most common method for financial reporting due to its simplicity and predictability.', example: 'A $100,000 machine with $10,000 salvage and 10-year life: $9,000/year for 10 years. Same expense whether the machine runs 24/7 or sits idle.' },
-        { term: 'Double-Declining Balance (DDB)', definition: 'Accelerated method: (2 / Useful Life) × Beginning Book Value each year. Higher expense in early years, lower in later years. Common for tax reporting (MACRS).', example: 'A $100,000 asset, 5-year life: Year 1 = $40,000, Year 2 = $24,000, Year 3 = $14,400. 64% of cost depreciated in just 3 years vs. 60% for straight-line.' },
-        { term: 'Units-of-Production', definition: 'Depreciation based on actual usage: (Cost - Salvage) / Total Expected Units × Actual Units. Expense varies with production volume.', example: 'A truck expected to drive 200,000 miles, cost $80K, salvage $10K: $0.35/mile. 30,000 miles driven = $10,500 depreciation. 50,000 miles = $17,500.' },
-        { term: 'Salvage (Residual) Value', definition: 'The estimated value of an asset at the end of its useful life. Subtracted from cost before calculating depreciation. A key estimate that dramatically affects annual expense.', example: 'Delta estimates a 737 MAX has $20M salvage after 25 years. If they estimated $40M salvage, annual straight-line depreciation drops from $4M to $3.2M, boosting annual profit by $800K per plane.' }
+        { term: 'Straight-Line Depreciation', definition: 'You count the same amount of the cost every year.', example: 'A $600 bike lasts 5 years. That’s $120 a year.' },
+        { term: 'Double-Declining Balance (DDB)', definition: 'You count a lot in the first years, and less later on.', example: 'A new phone drops in price the most in its first year. This counts it that way.' },
+        { term: 'Units-of-Production', definition: 'You count the cost by how much you use the thing.', example: 'A $1,000 printer can print 10,000 pages. So each page costs 10 cents.' },
+        { term: 'Salvage (Residual) Value', definition: 'What you can sell it for when you’re done with it.', example: 'You use a $900 laptop for 4 years, then sell it for $100.' }
       ],
       'Three parallel depreciation schedules showing year-by-year expense for each method, with cumulative totals converging at the end of the asset life',
       undefined,
       AA13_TEACH1
     ),
     microCheck(
-      'A company buys equipment for $200,000 with $20,000 salvage value and a 10-year useful life. What is the annual straight-line depreciation expense?',
-      ['$20,000 per year', '$18,000 per year, ($200,000 cost - $20,000 salvage) / 10 years = $18,000 annual depreciation', '$200,000 in Year 1', '$10,000 per year'],
+      'You buy a $900 laptop. You’ll use it for 4 years, and then sell it for $100. How much does it cost you each year?',
+      ['$225', '$200', '$900', '$250'],
       1,
-      'Correct! Straight-line: (Cost - Salvage) / Useful Life = ($200,000 - $20,000) / 10 = $18,000 per year. The $20,000 salvage value is never depreciated, it represents the estimated value when the asset is retired or sold.',
-      'Straight-line depreciation formula: ($200,000 cost - $20,000 salvage value) / 10-year useful life = $18,000 per year. The salvage value is excluded because the asset is expected to retain that value.'
+      '$900 minus $100 is $800. Split that over 4 years, and it’s $200 a year.',
+      '$900 minus $100 is $800. Split that over 4 years, and it’s $200 a year.'
     ),
     interactiveGraph(
       'Depreciation impact',
@@ -2900,21 +2889,20 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Depreciation fraud & manipulation',
-      'When Estimates Become Weapons',
+      'A Small Guess, a Lot of Money',
       [
-        'Three estimates can be bent: useful life, salvage value, method. A longer life cuts yearly expense (Amazon: $3.9B). Higher salvage does the same (Hertz: $700M). Estimate changes need no restatement, so this hides well.',
-      'WorldCom\'s $11 billion fraud booked $100M of expenses as assets, depreciated over 5-10 years. At $10M yearly, quarterly profit jumped $90M. Watch for falling depreciation rates, or 7-year server lives when rivals use 3.'
+        'How long will it last? That’s just a guess, called a useful life estimate. A longer guess makes this year look better.',
+        'You can spread out a truck, but not a phone bill. Knowing which is which is capitalization vs. expensing.',
       ],
       [
-        { term: 'Capitalization vs. Expensing', definition: 'Capitalizing records a cost as an asset (depreciated over years). Expensing records it immediately on the income statement. Improper capitalization inflates current profits by spreading costs over future periods.', example: 'WorldCom capitalized $11B in line costs (should have been operating expenses). Instead of reducing profits immediately, the costs became "assets" depreciated over years, inflating profits by billions annually.' },
-        { term: 'Useful Life Estimate', definition: 'Management\'s estimate of how long an asset will be productively used. Longer life = lower annual depreciation = higher reported profits. A key judgment call auditors must scrutinize.', example: 'If Amazon had kept 3-year server lives instead of extending to 5 years, its 2022 operating expenses would have been $3.9B higher and profits $3.9B lower.' }
+        { term: 'Capitalization vs. Expensing', definition: 'Spreading a cost over years, or counting all of it now.', example: 'You spread out an oven, because you’ll use it for years. You count the pizza today.' },
+        { term: 'Useful Life Estimate', definition: 'Your best guess at how many years something will last.', example: 'You think your shoes will last a year. Your little brother’s last a month.' }
       ],
       'A comparison showing how capitalizing vs. expensing the same $100M cost produces dramatically different profit profiles over 5 years',
       undefined,
       AA13_TEACH2,
       {
-        hint: 'Press each row. The first two rows are the exact same $100M of phone line bills, the only thing that changes is which statement it gets written on.',
-        recap: 'Lesson 12 showed FIFO and LIFO shuffling reported profit while the goods on the shelf never moved. Depreciation is that same trick on a 25 year clock: pick the method, the useful life and the salvage value, and Year 1 profit on one $120M plane swings by $5.6M with no cash involved. The total over the asset\'s life is always cost minus salvage, so early dollars are borrowed from later years. WorldCom skipped the estimates entirely and lied about the label, booking $11 billion of expenses as assets.',
+        recap: 'Spreading out a big cost is fair. Just remember that “how long it lasts” is a guess, and a guess can be bent.',
       }
     ),
     caseStudy(
@@ -2968,17 +2956,17 @@ const lessons: PathwayLesson[] = [
       ['What was Hertz\'s depreciation fraud?', 'Inflated residual values of rental cars by $700M, lower depreciation expense created phantom profits. When cars were actually sold below book value, massive losses materialized.', { stat: '3 years restated', sprite: 'magnifier' }],
       ['Why is depreciation added back in cash flow?', 'Depreciation is a non-cash expense. It reduces net income but doesn\'t reduce cash. The cash flow statement adds it back to show actual cash generated from operations.', { stat: '$0 cash leaves', sprite: 'stack-cash' }]
     ]),
-    ds('Rank depreciation methods from HIGHEST to LOWEST Year 1 expense on a $100,000, 5-year asset:', [
-      'Double-Declining Balance: 2/5 × $100K = $40,000 Year 1 expense',
-      'Units-of-Production: varies with usage, but often moderate first year',
-      'Straight-Line: ($100K - salvage) / 5 = steady annual amount'
+    ds('A $1,000 laptop. Which counts the most in year 1? Most to least.', [
+      'Double-declining, over 4 years',
+      'Straight-line, over 4 years',
+      'Straight-line, over 10 years'
     ]),
-    sc('You\'re the CFO of a tech company. Amazon just extended server useful lives from 3 to 5 years. Your CTO says your servers also last longer now. The CEO wants to make the same change to boost earnings for the upcoming quarter. What do you recommend?', [
-      { label: 'Make the change immediately, Amazon did it, so it\'s clearly acceptable', outcome: 'Blindly copying another company\'s estimate change without independent analysis is dangerous. Amazon could justify the change based on specific hardware improvements and failure rate data. Your servers may have different reliability profiles. A change without supporting evidence invites auditor pushback and SEC scrutiny.', correct: false },
-      { label: 'Commission an independent hardware reliability study to support the change. If evidence confirms longer useful lives, implement the change at the start of next fiscal year with full disclosure.', outcome: 'Excellent approach. Evidence-based estimate changes are legitimate and appropriate. By: (1) gathering independent data (not just anecdotal CTO opinion), (2) timing the change at a natural transition (year-start, not mid-quarter), and (3) disclosing transparently, you\'ve made a defensible decision that improves financial accuracy.', correct: true },
-      { label: 'Refuse, changing useful life estimates always looks suspicious', outcome: 'Estimate changes aren\'t inherently suspicious, they\'re a normal part of accounting as business conditions evolve. Technology genuinely does improve, and useful lives should be updated when evidence warrants. The issue is whether the change is evidence-based and properly disclosed, not whether it should ever happen.', correct: false }
+    sc('It’s a bad year. Your boss says, “Let’s say our trucks last 12 years, not 6. Our profit will look great!” What do you do?', [
+      { label: 'Do it, because other companies do it all the time', outcome: 'If the trucks really die at 6, you’re just hiding a cost. It’ll catch up with you.', correct: false },
+      { label: 'Find out how long the trucks really last', outcome: 'Right. If it’s 12 years, say 12. If it isn’t, you can’t just wish it.', correct: true },
+      { label: 'Say no, because you can’t ever change a guess', outcome: 'You can change it when you learn something new. You just need proof.', correct: false }
     ]),
-    sl('Amazon saved approximately how many billions per year by extending server useful lives from 3 to 5 years?', 1, 8, 3.9, 'B'),
+    sl('You buy a $600 bike. It’ll last 5 years, and then it’s worth nothing. How much does it cost you a year?', 20, 300, 120, '$', '$600 over 5 years is $120 a year.'),
     tf([
       { s: 'Depreciation represents the actual decline in an asset\'s market value', a: false },
       { s: 'Total lifetime depreciation is the same regardless of method chosen', a: true },
@@ -2994,15 +2982,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('A company changes its depreciation useful life estimate from 5 years to 10 years, reducing annual depreciation by $50M. Revenue and operations are unchanged. What should an analyst conclude?',
+    q('A company sold the same amount as last year. But its profit jumped $50 million, because it said its machines would last 10 years, not 5. What do you think?',
       [
-        'The company\'s assets are lasting longer, this is good news',
-        'The $50M annual profit boost is entirely from an accounting change, not operational improvement. The analyst should strip out the depreciation estimate change to evaluate underlying performance. If the change lacks independent supporting evidence, it may signal earnings management.',
-        'Depreciation changes don\'t affect profits',
-        'This is standard practice and not noteworthy'
+        'It’s doing a lot better now, so it’s a great time to buy',
+        'It’s the same company, with a new guess',
+        'Its machines must have gotten a whole lot better',
+        'It must have found a way to pay its workers less'
       ],
       1,
-      'This is exactly what Amazon did ($3.9B scale). The critical question: is the change supported by evidence (genuine hardware improvement) or is it earnings management (boosting profits during a weak quarter)? Analysts must adjust for estimate changes to evaluate operational performance separately from accounting decisions.'
+      'Nothing real changed. Take out the $50 million, and you’ll see how it’s really doing.'
     ),
     simulationFinale(
       'Asset Manager: Navigate the Depreciation Decisions',
@@ -3038,13 +3026,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Depreciation & Asset Management', [
+    summaryCards('How Google Made $3 Billion With a Guess', [
       { takeaway: 'Depreciation is cost allocation, not valuation, same total, different timing', detail: 'Straight-line, DDB, and Units-of-Production produce identical lifetime depreciation. The difference is timing: accelerated methods front-load expense (saving taxes early), straight-line smooths it. Most companies use straight-line for books and accelerated for taxes.' },
       { takeaway: 'Single accounting estimates can swing profits by billions, Amazon\'s $3.9B proves it', detail: 'Useful life, salvage value, and method selection are management estimates with enormous impact. Amazon saved $3.9B/year by extending server lives 2 years. Hertz overstated earnings by $700M through inflated residual values. Every estimate change deserves scrutiny.' },
       { takeaway: 'Depreciation is non-cash, always check cash flow to see through the numbers', detail: 'Depreciation reduces reported income but doesn\'t reduce cash. A company with $50M profit and $30M depreciation generated $80M in operating cash (before other adjustments). EBITDA adds depreciation back to show pre-depreciation earnings, useful but can mask capital-intensity.' }
     ]),
     whatsNext(
-      'Depreciation & Asset Management',
+      'How Google Made $3 Billion With a Guess',
       'Accounts Receivable & Payable Management',
       'Learn how companies manage the timing of collections and payments, and why Accounts Receivable growing faster than revenue is the number one fraud indicator across all accounting forensics.',
       20
@@ -3070,14 +3058,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 14, Accounts Receivable & Payable Management
   // ═══════════════════════════════════════════════════════════════
-  L(14,'Accounts Receivable & Payable Management',45,[
+  L(14,'The Boss Who Was Riding a Tiger',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Accounts Receivable & Payable Management',
-      'In 2018, General Electric disclosed that it had overstated its insurance reserves by $15 billion, but GE\'s receivables problems were equally staggering. The company\'s power division had $20 billion in long-term receivables from equipment financing deals, many of which were uncollectible. Meanwhile, Apple sits on $60 billion in accounts payable, money it owes suppliers but strategically delays paying, earning float income and maintaining legendary cash efficiency. The gap between what you\'re owed and what you owe is where working capital management lives, and where billions are won or lost.',
-      'By the end of this lesson, you\'ll master accounts receivable aging, bad debt estimation, Days Sales Outstanding (DSO), payable management strategies, and the cash conversion cycle. You\'ll learn how companies manipulate receivables to inflate revenue and how to detect it.',
+      'The Boss Who Was Riding a Tiger',
+      'In 2009, the boss of a company named Satyam wrote a letter. About $1 billion of its cash was fake. It felt like “riding a tiger.”',
+      'Learn how to spot sales that nobody ever paid for.',
       'A cash conversion cycle diagram showing inventory days, receivable days, and payable days flowing into the net cash cycle',
-      { type: 'flow', title: "The Cash Conversion Cycle", nodes: [{ label: "Inventory", color: "#F59E0B", sprite: 'cart', explain: 'Cash leaves here first, to buy goods nobody has bought yet. At this point the company is down real money and holds nothing but stock on a shelf.' }, { label: "Receivables", color: "#10b981", sprite: 'bill', explain: 'The goods are gone and the cash has not arrived. This leg is the stretch where the company has handed over the product and owns only a promise.' }, { label: "Payables", color: "#B862ED", sprite: 'handshake', explain: 'This is the one leg running the other direction. Every day the company waits before paying a supplier is a day it is running on someone else\'s money for free.' }, { label: "Cash Cycle: 15 days", color: "#3B82F6", sprite: 'target', explain: 'Fifteen days is the gap the company has to cover out of its own pocket, every single cycle. Double the sales and you double that gap, which is how a profitable business runs out of cash.' }, { label: "30 days", sprite: 'factory', explain: 'Thirty days of goods sitting before a customer takes them away. Cut this to fifteen and the cash cycle drops to fifteen days too, one for one.' }, { label: "45 days", sprite: 'clock', explain: 'Forty five days of waiting after the product is already gone. This is the leg fraud inflates, because an invented customer never pays and the number just keeps climbing.' }, { label: "60 days", sprite: 'calendar', explain: 'Sixty days of supplier patience, and notice it is subtracted. The company is exposed for 75 days total, and suppliers quietly cover 60 of them.' }, { label: "30 + 45 - 60 = 15 days to fund", sprite: 'calculator', explain: 'Two legs cost time, one leg buys it back. Push payables past 75 days and this answer goes negative, meaning suppliers fund the entire cycle and the company never puts up a cent of its own.' }], footer: "Suppliers fund Apple\\'s operations for free", sentiment: 'positive', sprite: 'hourglass' }
+      { type: 'flow', title: 'Why You Can’t Get Off the Tiger', nodes: [{ label: 'Make up one sale', value: 'What a great month!', sprite: 'chart-up', explain: 'Nobody notices.' }, { label: 'Nobody pays for it', value: 'So make up the cash, too', sprite: 'stack-cash', explain: 'Now there are two lies.' }, { label: 'Next month comes', value: 'Make up even more', sprite: 'hourglass', explain: 'It has to look like you’re still growing.' }, { label: 'You can’t stop', value: 'The tiger’s hungry', sprite: 'crack', explain: 'If you get off, everybody finds out.' }] }
     ),
     stakesCard(
       { label: 'Receivables manipulation', detail: 'Satyam Computer fabricated $1 billion in receivables, invoices for customers that didn\'t exist. Autonomy inflated receivables by $700M before its $11B acquisition by HP, leading to the largest write-down in tech history. When receivables grow faster than revenue, fraud is often hiding underneath.' },
@@ -3088,27 +3076,27 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'RECEIVABLES & COLLECTION',
-      'Accounts Receivable: The Revenue You Haven\'t Collected Yet',
+      'Who Still Owes You?',
       [
-        'Accounts receivable (AR) is money customers owe you for goods already delivered. Sell $100,000 on 30-day credit and you record the revenue now, but cash arrives in 30 days. AR is only worth what customers actually pay.',
-      'Days sales outstanding (DSO), or (Accounts Receivable / Revenue) × Days in Period, shows collection speed. Rising DSO signals slow payers or fake sales: Under Armour\'s DSO doubled from 45 to 90 days during channel stuffing.'
+        'You did the work, but they haven’t paid. Days sales outstanding (DSO) is how long you wait. A list of who’s late, and how late, is an aging schedule.',
+        'Some never pay, so plan for it with an allowance for doubtful accounts. The cash conversion cycle is how long cash is stuck.',
       ],
       [
-        { term: 'Days Sales Outstanding (DSO)', definition: 'Measures average days to collect receivables: (AR / Revenue) × Days. Lower is better. Rising DSO signals collection problems or aggressive revenue recognition.', example: 'Company with $30M AR and $120M annual revenue: DSO = ($30M / $120M) × 365 = 91 days. If industry average is 45 days, this company is either extending very generous terms or booking dubious revenue.' },
-        { term: 'Allowance for Doubtful Accounts', definition: 'A contra-asset reducing AR to its expected collectible value. Represents management\'s estimate of receivables that will never be collected (bad debts).', example: 'If AR is $10M and management estimates 5% will go uncollected, the allowance is $500K. Net AR on the balance sheet: $9.5M. If actual bad debts are 10%, the allowance was understated by $500K.' },
-        { term: 'Aging Schedule', definition: 'A report categorizing receivables by how long they\'ve been outstanding (current, 30 days, 60 days, 90+ days). Older receivables have higher expected uncollectability rates.', example: 'Aging: $5M current (2% bad), $2M 30-day (5% bad), $1M 60-day (15% bad), $500K 90+ days (50% bad). Total allowance: $100K + $100K + $150K + $250K = $600K.' },
-        { term: 'Cash Conversion Cycle', definition: 'Days Inventory Outstanding + Days Sales Outstanding - Days Payable Outstanding. Measures how long it takes to convert inventory investment into cash. Negative = company gets paid before paying suppliers.', example: 'Amazon: 20 days inventory + 15 days receivables - 70 days payables = -35 day cash cycle. Amazon uses supplier money for 35 days before paying.' }
+        { term: 'Days Sales Outstanding (DSO)', definition: 'About how many days it takes for people to pay you.', example: 'You sell $10 a day, and people owe you $300. That’s 30 days.' },
+        { term: 'Allowance for Doubtful Accounts', definition: 'Money you don’t expect to ever get back.', example: 'You lent out $100, and you’re pretty sure $10 of it is gone.' },
+        { term: 'Aging Schedule', definition: 'A list of who owes you money, sorted by how late they are.', example: 'Sam is 2 days late. Alex is 3 months late. Worry about Alex.' },
+        { term: 'Cash Conversion Cycle', definition: 'How many days it takes for the cash you spend to come back to you.', example: 'You buy lemons Monday, and get paid Friday. Your cash was stuck for 4 days.' }
       ],
       'An aging schedule diagram showing receivable buckets from current to 90+ days, with bad debt percentages increasing for older buckets',
       undefined,
       AA14_TEACH1
     ),
     microCheck(
-      'A company has $50M in accounts receivable and $200M in annual revenue. What is its DSO?',
-      ['25 days', '91 days, DSO = ($50M / $200M) × 365 = 91.25 days', '50 days', '365 days'],
+      'You sell $10 of snacks a day. Your friends owe you $300. About how many days of sales is that?',
+      ['3 days', '30 days', '300 days', '10 days'],
       1,
-      'Correct! DSO = (AR / Revenue) × 365 = ($50M / $200M) × 365 = 91.25 days. This means the company waits about 3 months on average to collect payment, significantly above most industries\' 30-45 day average. This warrants investigation into credit quality and revenue recognition practices.',
-      'DSO = (Accounts Receivable / Annual Revenue) × 365 = ($50M / $200M) × 365 = 91.25 days. If terms are Net 30, a 91-day DSO suggests many customers are paying very late, or receivables include uncollectible amounts.'
+      '$300 divided by $10 a day is 30. You’re waiting about a month to get paid.',
+      '$300 divided by $10 a day is 30. You’re waiting about a month to get paid.'
     ),
     interactiveGraph(
       'Cash conversion cycle',
@@ -3137,21 +3125,20 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Receivables fraud',
-      'How Fake Receivables Inflate Revenue, And How to Catch Them',
+      'Customers Who Don’t Exist',
       [
-        'Fake revenue needs a fake receivable. Common tricks: invented customers, like Satyam\'s $1B in phantom receivables; channel stuffing, shipping goods nobody ordered; and bill-and-hold, selling goods that never leave your warehouse.',
-      ' Four checks: DSO above peers, a swelling 90+ day aging bucket, AR growing faster than revenue, and a doubtful-accounts allowance that ignores AR growth. HP\'s $8.8 billion Autonomy write-down hid $700M of receivable manipulation.'
+        'A made-up customer never pays. So what “they owe you” just keeps growing. Those are fictitious receivables.',
+        'With bill-and-hold, a company counts a sale, but the stuff never leaves its own building.',
       ],
       [
-        { term: 'Fictitious Receivables', definition: 'Invoices recorded for customers or transactions that don\'t exist. Creates phantom assets and revenue. The most blatant form of accounting fraud.', example: 'Satyam\'s chairman personally created fake bank statements and customer invoices, fabricating $1B in receivables from companies that had no business relationship with Satyam.' },
-        { term: 'Bill-and-Hold', definition: 'Recording revenue for goods that haven\'t been shipped, they remain in the seller\'s warehouse while the sale is booked. Violates ASC 606 unless very specific criteria are met.', example: 'Sunbeam booked "sales" of barbecue grills that stayed in Sunbeam\'s warehouse. Revenue was recorded, receivables were created, but no goods actually transferred to customers.' }
+        { term: 'Fictitious Receivables', definition: 'Money you say people owe you, for sales that never happened.', example: '“My friend in another state owes me $500.” What’s their name? “Uh…”' },
+        { term: 'Bill-and-Hold', definition: 'You count a sale now, but keep the stuff at your place.', example: 'You “sold” your bike to a friend. It’s still in your garage, and you still ride it.' }
       ],
       'A forensic detection flowchart showing DSO analysis, aging schedule review, and AR-to-revenue ratio as fraud indicators',
       undefined,
       AA14_TEACH2,
       {
-        hint: 'Press each of the four flags. Not one of them proves fraud on its own, so I will tell you what an honest company\'s number looks like on that same line.',
-        recap: 'A receivable is a sale you have already counted as revenue and cash you have not touched yet. Lesson 11 showed revenue getting recognized before the money moves, and this is where that promise sits afterwards, quietly aging. All four flags ask the same question in different words: is the pile of promises growing faster, and aging worse, than the selling that supposedly created it? At Satyam the honest answer was yes on every one, and $1 billion of the reported $1.1 billion turned out to be owed by nobody.',
+        recap: 'A sale isn’t finished until somebody pays. If what people owe grows a lot faster than sales, start asking who they are.',
       }
     ),
     caseStudy(
@@ -3205,18 +3192,18 @@ const lessons: PathwayLesson[] = [
       ['How did Satyam fabricate $1B in receivables?', 'Chairman Raju created fake invoices, fake bank statements, and 13,000 phantom employees. PwC failed to independently confirm bank balances and customer receivables.', { stat: '$1.04B of cash and receivables that did not exist', sprite: 'flame' }],
       ['What are "2/10 net 30" terms?', '2% discount if paid within 10 days, full amount due in 30 days. The 2% for 20 days equals 36.5% annualized, almost always worth taking.', { stat: 'Skipping it costs 36.5% a year', sprite: 'price-tag' }]
     ]),
-    ds('Rank these DSO trends from MOST concerning (top) to LEAST concerning (bottom):', [
-      'DSO doubled from 45 to 90 days while revenue grew 30% (AR growing much faster than sales)',
-      'DSO increased from 45 to 60 days with flat revenue (collection slowing)',
-      'DSO stable at 45 days with 20% revenue growth (proportional AR growth)',
-      'DSO decreased from 45 to 35 days (improving collection efficiency)'
+    ds('Customers used to pay in 45 days. Which is worst? Worst to best.', [
+      'Now they take 90 days',
+      'Now they take 60 days',
+      'They still take 45 days',
+      'Now they take 35 days'
     ]),
-    sc('You\'re the credit manager at a B2B manufacturer. Your largest customer (20% of revenue) is 90 days past due on a $2M invoice. The sales VP says "Don\'t push them, they\'re our biggest account." What do you do?', [
-      { label: 'Agree, losing a 20% customer would be devastating, so extend their credit and wait', outcome: 'Concentration risk + aging receivables = significant fraud risk. A customer that can\'t pay on time may be in financial distress. Extending credit without investigation increases exposure. If they default, you lose both the $2M receivable AND future revenue. The sales VP\'s incentive (commission) conflicts with the company\'s interest (cash collection).', correct: false },
-      { label: 'Investigate the customer\'s financial health, implement a payment plan, and reduce future credit limits until the $2M is collected. Simultaneously diversify the customer base to reduce concentration below 20%.', outcome: 'Balanced and professional. You\'ve: (1) Investigated rather than assumed, (2) Maintained the relationship with a payment plan, (3) Reduced future exposure, (4) Addressed the strategic concentration risk. This protects both the company and the customer relationship. If the customer is healthy, they\'ll respect the professionalism.', correct: true },
-      { label: 'Immediately cut off all credit and demand full payment, past due is unacceptable', outcome: 'While the urgency is appropriate, immediately cutting off a 20% customer is aggressive and may be unnecessary if they\'re temporarily cash-constrained. A measured approach (investigate, payment plan, reduced limits) achieves the same risk reduction without burning the relationship. Losing 20% of revenue is significant, but extending unlimited credit is equally dangerous.', correct: false }
+    sc('Your biggest customer is 90 days late on $2,000. Now they want to order more. Your friend says, “Don’t bug them!” What do you do?', [
+      { label: 'Send them more, so they stay happy with you', outcome: 'Now they owe you even more. A customer who never pays isn’t really a customer.', correct: false },
+      { label: 'Ask what’s wrong, and hold the new order', outcome: 'Right. Make a plan for the $2,000 first. Then you can sell them more.', correct: true },
+      { label: 'Never talk to them again, and forget the money', outcome: 'You’d lose the $2,000 and your biggest customer. Try talking first.', correct: false }
     ]),
-    sl('Satyam Computer fabricated approximately how many billions in fake cash and receivables?', 0.2, 2, 1, 'B'),
+    sl('You sell $20 of snacks a day. People owe you $500. About how many days are you waiting to get paid?', 5, 60, 25, ' days', '$500 divided by $20 a day is 25 days.'),
     tf([
       { s: 'Rising DSO is always a positive sign of growing sales', a: false },
       { s: 'Apple\'s negative cash conversion cycle means it collects cash before paying suppliers', a: true },
@@ -3232,15 +3219,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('A company\'s DSO increased from 40 to 85 days over two years while revenue grew 25%. The allowance for doubtful accounts stayed flat at 3% of AR. What is your assessment?',
+    q('A company’s sales went up 25%. But the money its customers owe it went up 125%. What’s the best guess?',
       [
-        'Normal growth pattern, DSO increases with expansion',
-        'Multiple red flags: DSO more than doubled (85 vs 40) while revenue grew only 25%, meaning AR is growing far faster than sales. The flat 3% allowance despite deteriorating collection suggests management is under-reserving to avoid income hits. Combined, these patterns indicate aggressive revenue recognition, deteriorating credit quality, or potential fabrication.',
-        'The allowance percentage is conservative enough',
-        'Revenue growth justifies the DSO increase'
+        'It has a lot of really nice, really patient customers',
+        'Some of those sales might not be real',
+        'It needs to find a bigger bank to hold its cash',
+        'Its customers are buying a lot more than they need'
       ],
       1,
-      'DSO doubling with modest revenue growth is one of the strongest fraud indicators. AR growth vastly outpacing revenue means cash isn\'t following the reported sales. A flat allowance percentage against deteriorating DSO compounds the problem: if customers are paying slower, the bad debt rate should INCREASE, not remain flat. This combined pattern appeared at Under Armour, Enron, and Satyam before their frauds were revealed.'
+      'If sales go up 25%, what people owe should go up about 25%, too. This is five times that.'
     ),
     simulationFinale(
       'Working Capital Analyst: Optimize the Cash Cycle',
@@ -3276,13 +3263,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Accounts Receivable & Payable Management', [
+    summaryCards('The Boss Who Was Riding a Tiger', [
       { takeaway: 'DSO growing faster than revenue is the #1 forensic fraud indicator', detail: 'Satyam ($1B fabricated), Under Armour ($408M channel-stuffed), and Enron all showed AR growing much faster than revenue before collapse. When cash doesn\'t follow reported revenue, something is fundamentally wrong.' },
       { takeaway: 'The cash conversion cycle measures real working capital efficiency', detail: 'DIO + DSO - DPO = days cash is trapped in operations. Apple and Amazon achieve negative CCCs, collecting from customers before paying suppliers. This self-funding growth model is the gold standard of working capital management.' },
       { takeaway: 'Working capital optimization has diminishing returns, balance beats extremes', detail: 'Aggressive payable stretching destroys supplier relationships. Expensive factoring destroys value. The best approach is systematic: faster collection, smart supplier terms, supply chain financing for smaller partners. Sustainable improvement beats brute-force metric manipulation.' }
     ]),
     whatsNext(
-      'Accounts Receivable & Payable Management',
+      'The Boss Who Was Riding a Tiger',
       'Payroll Accounting & Employee Benefits',
       'Discover how companies account for salaries, stock compensation, pension obligations, and the hidden $3.5 trillion in corporate pension liabilities that most investors overlook.',
       20
@@ -3308,14 +3295,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 15, Payroll Accounting & Employee Benefits
   // ═══════════════════════════════════════════════════════════════
-  L(15,'Payroll Accounting & Employee Benefits',45,[
+  L(15,'Your $50,000 Job Costs $70,000',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Payroll Accounting & Employee Benefits',
-      'In 2022, Apple paid $23 billion in employee compensation, but that\'s just the cash portion. Add stock-based compensation (SBC) and the total exceeds $30 billion. Meanwhile, GE\'s pension obligations totaled $77 billion, a liability so large it nearly sank the company. And here\'s the accounting twist: when Tesla granted Elon Musk a $56 billion stock option package, Tesla recorded ZERO cash expense while reporting billions in SBC expense on the income statement. Payroll accounting isn\'t just about cutting checks, it\'s where some of the largest, most complex, and most easily manipulated numbers in corporate finance live.',
-      'By the end of this lesson, you\'ll understand payroll accruals, employer tax obligations, stock-based compensation accounting, pension liabilities (defined benefit vs. defined contribution), and how companies use SBC to inflate adjusted earnings metrics.',
+      'Your $50,000 Job Costs $70,000',
+      'You get a job that pays $50,000. Your boss ends up spending about $70,000. You never see the other $20,000. Where did it go?',
+      'Learn what a worker really costs, and who pays when you retire.',
       'A breakdown showing employee total compensation: base salary, taxes, insurance, retirement, and stock compensation stacked into a total cost per employee',
-      { type: 'flow', title: "True Employee Cost: More Than Just Salary", nodes: [{ label: "Base Salary: $100,000 (56%)", color: "#10b981", sprite: 'paycheck', explain: 'The number on the offer letter is barely half the bill. The other 44 percent gets spent on you in taxes, insurance, retirement and shares that never touch your bank account, which is why your paycheck and your price tag are two different numbers.' }, { label: "Stock Compensation: $30,000 (17%)", color: "#B862ED", sprite: 'stock-ticker', explain: 'No cash leaves the building for this row, yet it is the second largest one. The company pays it by printing new shares, so the cost lands on existing shareholders as dilution instead of showing up as cash going out.' }, { label: "True Cost: $178,000 (1.78x salary)", color: "#94A3B8", sprite: 'calculator', explain: 'This is the number a hiring manager has to get approved, not the $100,000. It also explains layoffs: cutting one $100,000 job removes $178,000 of cost, so a headcount reduction is always bigger to the company than it looks from the salary line.' }, { label: "Health Insurance: $18,000 (10%)", sprite: 'first-aid', explain: 'That is $1,500 a month the employer pays before you have seen a single doctor. It is the exact same $18,000 as the retirement row, so covering your health for one year costs the company as much as funding your whole retirement package.' }, { label: "Employer Payroll Taxes: $12,000 (7%)", sprite: 'tax-form', explain: 'This is the employer half of FICA plus unemployment tax, sitting on top of the FICA already withheld from your paycheck. The government collects on the same wages twice, once from each side, and only your half ever appears on your payslip.' }, { label: "401(k) Match + Pension: $18,000 (10%)", sprite: 'piggy-bank', explain: 'Money set aside for a version of you that is 40 years away. The match is settled the year it is paid, but a pension promise keeps growing long after you stop working, and that difference is how one row like this becomes the $3.5 trillion liability this lesson reaches later.' }], sentiment: 'positive', sprite: 'briefcase' }
+      { type: 'bars', title: 'What a $50,000 Worker Costs (Example)', items: [{ label: 'Your pay', value: 50000, displayValue: '$50,000', sprite: 'paycheck', explain: 'This is the part you know about.' }, { label: 'Health insurance', value: 13700, displayValue: '$13,700', sprite: 'first-aid', explain: 'Your boss pays most of it.' }, { label: 'Payroll taxes', value: 3825, displayValue: '$3,825', sprite: 'tax-form', explain: 'That’s 7.65% of your pay.' }, { label: 'Retirement', value: 2500, displayValue: '$2,500', sprite: 'piggy-bank', explain: 'It’s extra money for when you’re old.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Compensation accounting failures', detail: 'GE\'s $77B pension shortfall required $15B in emergency funding that could have gone to operations. IBM froze its pension plan after unfunded liabilities reached $18B. Detroit went bankrupt largely due to $3.5B in unfunded pension and retiree healthcare obligations. Payroll liabilities are silent killers.' },
@@ -3326,26 +3313,26 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Payroll mechanics',
-      'The True Cost of Employment: Beyond the Paycheck',
+      'More Than a Paycheck',
       [
-        'Pay someone $100,000 in salary and the true cost is $130,000-$180,000. The extras: employer FICA payroll tax 7.65% (Social Security 6.2%, Medicare 1.45%), unemployment FUTA/SUTA 0.6-6%, workers\' comp 0.5-5%, health insurance $6,000-$24,000/year, and a 401k retirement match of 3-12%.',
-      'Wages are earned daily but paid biweekly, so at period end you accrue: debit Salary Expense, credit Salaries Payable. 10,000 workers at $200/day accrue $2 million daily. Payday entries also record withholdings, benefits and the employer\'s matching taxes.'
+        'You and your boss each pay 7.65% of your pay in FICA taxes. Add in health insurance and retirement, and that’s the employer total compensation cost.',
+        'You earn money every day, but payday’s on Friday. Until then, the company owes you. That’s a payroll accrual.',
       ],
       [
-        { term: 'FICA Taxes', definition: 'Federal Insurance Contributions Act, Social Security (6.2% up to wage base) and Medicare (1.45%, no cap). Both employee AND employer pay, so total FICA is 15.3% of wages, split 50/50.', example: 'Employee earning $100K: Employee pays $7,650 FICA, employer also pays $7,650 FICA. Total government receives: $15,300. The employer portion is an additional cost beyond salary.' },
-        { term: 'Payroll Accrual', definition: 'Recording wage expense for work performed but not yet paid at period-end. Ensures expenses are matched to the correct period under accrual accounting.', example: 'If pay period ends Friday but the month ends Wednesday, 3 days of wages must be accrued. 10,000 employees × $200/day × 3 days = $6M accrual: Dr. Salary Expense $6M, Cr. Salaries Payable $6M.' },
-        { term: 'Employer Total Compensation Cost', definition: 'The full cost of employing someone: salary + employer taxes + benefits + retirement contributions + stock compensation. Typically 1.3x to 1.8x the base salary.', example: 'A software engineer with $150K salary costs the employer ~$225K-$270K including employer FICA ($11.5K), health insurance ($18K), 401K match ($9K), stock comp ($30K+), and other benefits.' }
+        { term: 'FICA Taxes', definition: 'A tax on your pay that goes to Social Security and Medicare.', example: 'You earn $100. You pay $7.65, and your boss pays $7.65 too.' },
+        { term: 'Payroll Accrual', definition: 'Pay you’ve earned, but haven’t gotten yet.', example: 'It’s Wednesday. You’ve worked three days, and you haven’t been paid for them yet.' },
+        { term: 'Employer Total Compensation Cost', definition: 'Everything a company spends to have you work there.', example: 'It’s like a car. You pay for it, and then there’s gas, insurance and tires.' }
       ],
       'A stacked bar showing the breakdown of employer costs per employee: salary, taxes, insurance, retirement, and stock compensation',
       undefined,
       AA15_TEACH1
     ),
     microCheck(
-      'An employee earns $80,000/year. The employer pays 7.65% FICA match, $15,000 for health insurance, and 5% 401(k) match. What is the total annual cost to the employer?',
-      ['$80,000', '$105,120, Salary $80K + FICA match ($80K × 7.65% = $6,120) + Health $15K + 401K match ($80K × 5% = $4K) = $105,120', '$95,000', '$120,000'],
+      'You earn $40,000. Your boss also pays $3,060 in taxes and $10,000 for your health insurance. How much do you cost?',
+      ['$40,000', '$53,060', '$36,940', '$43,060'],
       1,
-      'Correct! Base salary: $80,000. Employer FICA: $80,000 × 7.65% = $6,120. Health insurance: $15,000. 401(k) match: $80,000 × 5% = $4,000. Total: $105,120-31.4% above the base salary. This is the true cost that appears across multiple expense lines in the income statement.',
-      'The true employer cost includes: $80K salary + $6,120 FICA taxes + $15K health insurance + $4K 401K match = $105,120. That\'s a 31.4% premium over the base salary.'
+      'Add them all up: $40,000 plus $3,060 plus $10,000 is $53,060.',
+      'Add them all up: $40,000 plus $3,060 plus $10,000 is $53,060.'
     ),
     interactiveGraph(
       'Stock-based compensation',
@@ -3374,22 +3361,21 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Pensions: the hidden liability',
-      'Defined Benefit vs. Defined Contribution, and the $3.5 Trillion Problem',
+      'Who Pays When You’re 80?',
       [
-        'A defined contribution plan, like a 401(k), pays a fixed employer amount and you take the investment risk: debit Pension Expense, credit Cash. A defined benefit plan promises a payout, say 60% of final salary for life.',
-      'The employer carries the risk, guessing lifespans, salaries, returns and healthcare costs. A 0.5% change in the discount rate, the assumed return, swings liabilities 5-10%. GE owes $77 billion, Boeing $62 billion, AT&T $48 billion, US total: $3.5 trillion.'
+        'With a defined benefit plan, or pension, your company promises to pay you for life. With a defined contribution plan, like a 401(k), it chips in now, and the rest is yours.',
+        'Funded status is what a pension has, minus what it promised.',
       ],
       [
-        { term: 'Defined Benefit Plan', definition: 'A pension plan promising a specified retirement benefit (e.g., percentage of final salary). The employer bears investment risk and must fund any shortfall. Creates massive, uncertain long-term liabilities.', example: 'GE promised employees 60% of final salary in retirement. With 200,000+ retirees living longer than expected and investment returns below assumptions, the obligation grew to $77B, $15B underfunded.' },
-        { term: 'Defined Contribution Plan', definition: 'A retirement plan where the employer contributes a fixed amount (e.g., 401(k) match). The employee bears investment risk. Accounting is simple: expense equals contribution.', example: 'Google matches 50% of 401(k) contributions up to IRS limits. Google\'s annual pension expense is simply the total matching contributions, no uncertain long-term liability.' },
-        { term: 'Funded Status', definition: 'The difference between pension plan assets (investments) and the pension benefit obligation (promised payments). Underfunded = liability exceeds assets. Appears on the balance sheet.', example: 'A pension with $50B in assets and $65B in obligations is $15B underfunded. This $15B appears as a long-term liability, a real claim on company resources.' }
+        { term: 'Defined Benefit Plan', definition: 'Your company promises you money every month after you retire.', example: 'You retire at 65, and get $2,000 a month until you die, even if you live to 100.' },
+        { term: 'Defined Contribution Plan', definition: 'You and your company put money in now. What it grows to is up to you.', example: 'You put in $100, and your boss adds $50. You pick how to invest it.' },
+        { term: 'Funded Status', definition: 'Does the pension have enough to keep its promises?', example: 'It has $80, and it promised $100. It’s $20 short.' }
       ],
       'A comparison diagram showing defined benefit (employer bears risk, complex accounting) vs. defined contribution (employee bears risk, simple accounting) structures',
       undefined,
       AA15_TEACH2,
       {
-        hint: 'Press each row. The top two are the two ways a company can promise you retirement money, and the bottom two are the size of the bill when the second way goes wrong.',
-        recap: 'A 401k match is an expense and a pension is a promise, and only one of those keeps growing after you stop paying it. Lesson 11 taught accrual accounting, recording a cost in the period the work happened instead of when the cash moves, and a pension is that same rule stretched across 40 years, which is why one assumed rate shifting 0.5 percent can swing the liability by billions.',
+        recap: 'A worker costs a lot more than their pay. And a pension is a promise, so somebody has to save up for it.',
       }
     ),
     caseStudy(
@@ -3443,19 +3429,19 @@ const lessons: PathwayLesson[] = [
       ['What is GE\'s pension problem?', 'GE promised defined benefit pensions that grew to $77B in obligations, $15B underfunded. Overly optimistic investment return assumptions masked the growing gap until emergency contributions were required.', { stat: '$77B owed, $15B short', sprite: 'factory' }],
       ['Defined benefit vs. defined contribution, what\'s the key difference?', 'Defined benefit: employer promises specific payments and bears all investment risk. Defined contribution (401k): employer contributes a fixed amount and the employee bears investment risk.', { stat: 'Under 15% still get a pension', sprite: 'arrow-split' }]
     ]),
-    ds('Rank these compensation accounting items from simplest to most complex:', [
-      'Cash salary payment, Debit Expense, Credit Cash',
-      'Payroll tax accrual, Debit Tax Expense, Credit Tax Payable',
-      '401(k) employer match, fixed contribution, known cost',
-      'Stock-based compensation, fair value estimation, dilution, non-cash',
-      'Defined benefit pension, actuarial assumptions, multi-decade obligations, investment risk'
+    ds('How does a pension work? Go from first to last.', [
+      'Your company promises to pay you for life',
+      'It saves up while you work',
+      'You retire',
+      'It pays you every month',
+      'You turn 100, and it’s still paying'
     ]),
-    sc('You\'re the CFO of a mid-size tech company. The CEO wants to switch from cash bonuses to RSUs to preserve cash. The $10M annual bonus pool would become $10M in stock grants. How does this affect the financial statements?', [
-      { label: 'No impact, the total compensation cost is the same either way ($10M)', outcome: 'Correct that both create $10M in expense. But the financial statement impact differs significantly: cash bonuses reduce the cash balance and appear in operating cash flow. RSUs create non-cash SBC expense, preserve $10M in cash, but dilute existing shareholders by $10M in equity. Cash flow improves; EPS is diluted. The CEO should understand both effects.', correct: false },
-      { label: 'Income statement: $10M expense either way (salary or SBC). Cash flow: operating cash flow IMPROVES by $10M because SBC is non-cash (added back in the cash flow statement). Balance sheet: cash is $10M higher, but equity dilution occurs as new shares are issued. The trade-off: better cash flow vs. shareholder dilution.', outcome: 'Comprehensive analysis. You\'ve captured all three financial statement impacts: income statement (neutral), cash flow (positive $10M), and balance sheet/dilution (negative). This is exactly the information the CEO needs to make an informed decision. The switch is advantageous if the company needs cash and shareholders can absorb the dilution.', correct: true },
-      { label: 'RSUs eliminate the $10M expense entirely since stock compensation is non-cash', outcome: 'Wrong. ASC 718 requires expensing SBC at fair value. The $10M in RSUs creates $10M in SBC expense on the income statement, identical to the cash bonus impact. The only difference is that SBC is non-cash, so cash flow improves. The expense doesn\'t disappear; it just becomes non-cash.', correct: false }
+    sc('You run a startup, and cash is low. You can give your team $10,000 in cash bonuses, or $10,000 of stock. What’s the difference?', [
+      { label: 'There isn’t one, because $10,000 is $10,000', outcome: 'It’s the same cost on paper. But with stock, the cash stays in your bank.', correct: false },
+      { label: 'Stock saves cash, but you own a bit less', outcome: 'Right. You keep the $10,000. But now the pizza’s cut into more slices.', correct: true },
+      { label: 'Stock is free, because you never pay any cash', outcome: 'It isn’t free. You gave away a piece of your company, and it still counts as a cost.', correct: false }
     ]),
-    sl('GE\'s total pension obligation reached approximately how many billions?', 30, 120, 77, 'B'),
+    sl('You make $20 an hour. Your boss also pays $8 an hour for your taxes and benefits. How much extra is that?', 5, 90, 40, '%', '$8 is 40% of $20. So you really cost $28 an hour.'),
     tf([
       { s: 'Stock-based compensation requires no expense recognition on the income statement', a: false },
       { s: 'Defined benefit pension plans create uncertain long-term liabilities for employers', a: true },
@@ -3471,15 +3457,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('Two tech companies each have $5B in revenue and $1B in GAAP profit. Company A has $200M in SBC; Company B has $800M. Non-GAAP profit: A = $1.2B, B = $1.8B. Which is truly more profitable?',
+    q('Two companies each made $1 billion. One says, “It’s $1.8 billion if you don’t count the stock we gave our workers.” What do you think?',
       [
-        'Company B, $1.8B adjusted is higher than $1.2B',
-        'Company A is more genuinely profitable, it compensates employees primarily with cash, creating the same $1B GAAP profit with less shareholder dilution. Company B relies heavily on stock compensation, which inflates cash flow but dilutes shareholders by $800M. On an apples-to-apples basis, Company A\'s $1B includes nearly all real costs while Company B\'s masks $800M in employee compensation costs.',
-        'They are equally profitable, both have $1B GAAP net income',
-        'Cannot be determined'
+        'It made way more than the other one, so go with that',
+        'Paying people is a real cost, so count it',
+        'Stock isn’t money, so it’s fine to leave that out',
+        'It must be hiding something a lot worse than that'
       ],
       1,
-      'GAAP treats both companies identically ($1B net income). But Company B\'s heavy SBC reliance means: (1) shareholders are diluted by $800M annually, (2) if stock price falls, employees may demand cash instead, increasing future costs, (3) the "adjusted" $1.8B ignores a massive real cost. Company A\'s lean SBC model means its $1B profit is higher quality, less dependent on stock price appreciation to compensate employees.'
+      'That’s like saying your lemonade is all profit, if you don’t count the lemons.'
     ),
     simulationFinale(
       'Compensation Analyst: Navigate the Pension Crisis',
@@ -3515,13 +3501,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Payroll Accounting & Employee Benefits', [
+    summaryCards('Your $50,000 Job Costs $70,000', [
       { takeaway: 'The true cost of an employee is 1.3-1.8x their salary, taxes, benefits, and SBC add up', detail: 'Employer FICA (7.65%), health insurance ($6K-$24K), retirement contributions (3-12%), and stock compensation can add 30-80% above base salary. Understanding total compensation cost is essential for both accounting accuracy and business planning.' },
       { takeaway: 'Stock-based compensation is a real cost, even though no cash leaves the company', detail: 'ASC 718 requires SBC expense on the income statement. Tech companies excluding $60B+ in SBC from "adjusted" earnings are ignoring the real cost of attracting talent. Buffett: "If options aren\'t compensation, what are they?"' },
       { takeaway: 'Defined benefit pensions are ticking time bombs when assumptions are too optimistic', detail: 'GE ($77B), Boeing ($62B), and Detroit ($3.5B) all faced pension crises driven by overly optimistic return assumptions. The shift from defined benefit to defined contribution transfers investment risk from employer to employee, but doesn\'t eliminate existing obligations.' }
     ]),
     whatsNext(
-      'Payroll Accounting & Employee Benefits',
+      'Your $50,000 Job Costs $70,000',
       'Tax Accounting Fundamentals',
       'Explore how companies legally minimize taxes through deferrals, credits, and international structures, and why Apple held $252 billion offshore while some companies pay zero federal tax.',
       20
@@ -3547,14 +3533,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 16, Tax Accounting Fundamentals
   // ═══════════════════════════════════════════════════════════════
-  L(16,'Tax Accounting Fundamentals',50,[
+  L(16,'A $50 Tax Bill on $1 Million',50,[
     // PHASE 1, HOOK
     hookOpener(
-      'Tax Accounting Fundamentals',
-      'In 2017, Apple held $252 billion in cash offshore, more than the GDP of 150 countries, specifically to avoid US repatriation taxes. Amazon paid $0 in federal income tax on $11.2 billion in profit in 2018. And when the Tax Cuts and Jobs Act (TCJA) slashed the corporate rate from 35% to 21% in 2017, companies recorded over $1 trillion in one-time tax benefits. Tax accounting isn\'t about compliance, it\'s about strategy. The difference between book income (GAAP) and taxable income (IRS) creates deferred tax assets and liabilities worth hundreds of billions across the S&P 500.',
-      'By the end of this lesson, you\'ll understand the difference between book and tax accounting, permanent and temporary differences, deferred tax assets and liabilities, effective tax rate analysis, and how companies legally minimize their tax burden through credits, accelerated depreciation, and international structures.',
+      'A $50 Tax Bill on $1 Million',
+      'In 2014, one of Apple’s companies in Ireland paid about $50 in tax for every $1 million it made. How’s that even possible?',
+      'Learn why a big company’s tax bill can be so small.',
       'A split view showing the same company\'s income under GAAP (book) and IRS (tax) rules, with deferred taxes bridging the gap',
-      { type: 'flow', title: "Book Income vs. Taxable Income", nodes: [{ label: "GAAP (Book)", color: "#10b981", sprite: 'book', explain: 'This is the version investors read. Same company, same twelve months, and it is about to report double the profit the IRS will see.' }, { label: "Income: $2B", color: "#10b981", sprite: 'chart-up', explain: '$10B of revenue minus $8B of expenses. This is the number that sets earnings per share and the number the CEO says out loud.' }, { label: "IRS (Tax)", color: "#ef4444", sprite: 'tax-form', explain: 'Same year, different rulebook. The IRS lets the company subtract more, so the profit it actually taxes shrinks.' }, { label: "Taxable: $1B", color: "#ef4444", sprite: 'chart-down', explain: 'Half of the $2B investors saw. At 21% that is $210M of tax this year instead of $420M, so $210M stays in the bank.' }, { label: "Difference: $1B → Deferred Tax Liability", color: "#B862ED", sprite: 'hourglass', explain: 'The $1B gap is not forgiven, it is postponed. The company books the future tax on it as a liability and pays it in later years.' }, { label: "Revenue: $10B", sprite: 'stack-cash', explain: '$10B on the book side. Revenue is almost never where the two sets of books split, so the interesting line is the one under it.' }, { label: "Expenses: $8B", sprite: 'receipt', explain: 'GAAP spreads a machine\'s cost evenly across its life, so only a slice of every asset the company owns is inside this $8B.' }, { label: "Revenue: $10B", sprite: 'bar-chart', explain: 'The identical $10B top line. Filing a tax return does not change what customers paid, only what the company gets to subtract.' }, { label: "Deductions: $9B", sprite: 'scale-tip', explain: '$1B more than the book expenses, and almost all of that extra dollar is equipment being written off faster than GAAP allows.' }], footer: "Taxes owed in the future when timing reverses", sentiment: 'positive', sprite: 'arrow-split' }
+      { type: 'comparison', title: 'The Tax on $1 Million in 2014', rows: [{ label: 'At the full US rate', value: '$350,000', explain: 'It was 35% back then. Now it’s 21%.' }, { label: 'Apple’s Irish company', value: 'About $50', explain: 'It had a special deal with Ireland.' }, { label: 'Ten years later', value: 'It lost in court', explain: 'Apple had to pay back about $14 billion.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Tax accounting mismanagement', detail: 'Caterpillar faced $2.5B in potential tax liability when the IRS challenged its Swiss subsidiary tax structure. Coca-Cola fought a $3.4B IRS assessment over transfer pricing. When tax strategies fail, the back taxes, penalties, and interest can be devastating, plus reputational damage from "not paying fair share" headlines.' },
@@ -3565,27 +3551,27 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Book vs. tax',
-      'Two Sets of Books: Why GAAP Income and Taxable Income Differ',
+      'Pay Now, or Pay Later',
       [
-        'US companies keep two sets of books: GAAP for investors, tax rules for the IRS. Depreciation, spreading an asset\'s cost over years, is even under GAAP but faster under tax law (MACRS). Same asset, different yearly expense.',
-      'Temporary differences reverse later: total tax is unchanged, only timing shifts. $200M of accelerated tax depreciation creates a deferred tax liability, tax owed later. Permanent differences never reverse: municipal bond interest stays untaxed, fines stay non-deductible.'
+        'Put off some tax, and you’ll owe it later. That’s a deferred tax liability (DTL). Pay some early, and it’s a deferred tax asset (DTA).',
+        'Some costs never count for taxes, like fines. That’s a permanent difference. The share you really pay is your effective tax rate.',
       ],
       [
-        { term: 'Deferred Tax Liability (DTL)', definition: 'Taxes that will be owed in the future when temporary differences reverse. Created when taxable income is currently LOWER than book income. Appears as a long-term liability on the balance sheet.', example: 'A company uses MACRS (5-year) for tax and straight-line (10-year) for books. In early years, tax depreciation exceeds book depreciation, creating lower taxable income and a DTL. The DTL reverses in later years when book depreciation exceeds tax depreciation.' },
-        { term: 'Deferred Tax Asset (DTA)', definition: 'Tax benefits the company will receive in the future. Created when taxable income is currently HIGHER than book income, or from tax loss carryforwards. Appears as an asset on the balance sheet.', example: 'A company with $100M in net operating loss carryforwards has a DTA of $21M ($100M × 21% tax rate). This represents future tax savings when the losses offset future taxable income.' },
-        { term: 'Effective Tax Rate', definition: 'Actual tax expense / Pre-tax book income. Reveals the real tax burden after all deductions, credits, and strategies. Can differ significantly from the statutory 21% corporate rate.', example: 'Amazon\'s effective rate was 0% on $11.2B profit in 2018, achieved through accelerated depreciation, R&D credits, stock compensation deductions, and loss carryforwards.' },
-        { term: 'Permanent Difference', definition: 'An item that affects book income OR taxable income but NEVER both. Never reverses. Causes the effective tax rate to differ from the statutory rate permanently.', example: 'Municipal bond interest: included in GAAP revenue but permanently tax-exempt. A company earning $10M in muni bond interest pays zero tax on it, reducing effective rate below 21%.' }
+        { term: 'Deferred Tax Liability (DTL)', definition: 'Tax you get to skip now, but have to pay later.', example: 'It’s like telling your mom you’ll clean your room tomorrow. You still have to do it.' },
+        { term: 'Deferred Tax Asset (DTA)', definition: 'Tax you’ve paid early, or a break you’ll get later.', example: 'You did next week’s chores already. Next week, you get to relax.' },
+        { term: 'Effective Tax Rate', definition: 'The part of your profit that really goes to taxes.', example: 'You make $100, and pay $12 in tax. Your rate is 12%.' },
+        { term: 'Permanent Difference', definition: 'Something that counts for your profit, but never for your taxes.', example: 'You pay a $100 speeding ticket. The tax office won’t give you a break for that.' }
       ],
       'A bridge chart showing how statutory rate (21%) is adjusted by permanent differences, tax credits, and international structures to reach the effective tax rate',
       undefined,
       AA16_TEACH1
     ),
     microCheck(
-      'A company has $500M in book income but only $400M in taxable income due to accelerated depreciation. At a 21% tax rate, what is the deferred tax liability created?',
-      ['$105M', '$84M', '$21M, the $100M temporary difference × 21% tax rate = $21M DTL, representing taxes that will be owed when depreciation timing reverses', '$100M'],
+      'A company tells investors it made $500. It tells the tax office $400, because it counted a machine early. Tax is 21%. How much tax did it put off?',
+      ['$105', '$84', '$21', '$79'],
       2,
-      'Correct! The temporary difference is $500M - $400M = $100M. This creates a DTL of $100M × 21% = $21M. The company pays only $84M in current taxes ($400M × 21%) instead of $105M ($500M × 21%), with the $21M DTL representing the deferred payment.',
-      'DTL = Temporary Difference × Tax Rate = ($500M - $400M) × 21% = $100M × 21% = $21M. This $21M is an interest-free loan from the government, the company saves $21M now and pays it in future years when the depreciation timing reverses.'
+      'The gap is $100, and 21% of that is $21. It still has to pay it, just later.',
+      'The gap is $100, and 21% of that is $21. It still has to pay it, just later.'
     ),
     interactiveGraph(
       'Effective tax rate',
@@ -3614,21 +3600,20 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'International tax',
-      'Transfer Pricing, Tax Havens, and the Global Minimum Tax',
+      'Move the Money',
       [
-        'Transfer pricing is what one subsidiary charges another. Apple\'s Irish unit collected royalties worldwide, so profits were taxed at Ireland\'s rate under 2%, not the US 35% then. From 2024, the OECD\'s global minimum tax, Pillar Two, sets 15%.',
-      'If a company\'s rate in a country falls below 15%, its home country collects the difference. Disputes are huge: Coca-Cola faces a $3.4B IRS assessment, Facebook settled $9B, and the EU ordered Apple to repay Ireland $14.3B.'
+        'One company can own others all over the world. What they charge each other is transfer pricing. It can push profit to low-tax places.',
+        'So many countries set a 15% floor, the global minimum tax (pillar two). US companies mostly got out.',
       ],
       [
-        { term: 'Transfer Pricing', definition: 'The price one subsidiary charges another for goods, services, or IP. Used legitimately for internal accounting but can be manipulated to shift profits to low-tax jurisdictions.', example: 'Apple\'s Irish subsidiary licenses IP to Apple entities worldwide. By charging high royalty rates, profits flow to Ireland (low tax) instead of the US (higher tax). The EU found this arrangement constituted illegal state aid.' },
-        { term: 'Global Minimum Tax (Pillar Two)', definition: 'OECD framework imposing a 15% minimum effective tax rate on multinationals with revenue above EUR 750M. If a subsidiary pays less than 15% in any country, the parent\'s home country collects the difference.', example: 'A US tech company with an Irish subsidiary paying 5% effective rate: under Pillar Two, the US would collect an additional 10% "top-up tax" to reach the 15% minimum.' }
+        { term: 'Transfer Pricing', definition: 'What one part of a company charges another part.', example: 'Your left pocket “sells” a pen to your right pocket for $90. Now your left pocket is rich.' },
+        { term: 'Global Minimum Tax (Pillar Two)', definition: 'A deal between countries that big companies should pay at least 15%.', example: 'An island charges 0%. So the company’s home country can collect the other 15%.' }
       ],
       'A world map showing profit flows from high-tax to low-tax jurisdictions, with the global minimum tax creating a floor',
       undefined,
       AA16_TEACH2,
       {
-        hint: 'Press each step in the chain. I will show you where the profit actually lands, how little tax it pays when it gets there, and what the 15% floor takes back.',
-        recap: 'One idea holds this lesson together: profit is not a single number, it depends on whose rulebook you use. In lesson 13 you saw that choosing a depreciation method changes reported profit. Here the company chooses both at once, straight line for investors and MACRS for the IRS, and the $100M gap becomes a $21M deferred tax liability, tax delayed rather than avoided. Permanent differences like muni interest are the ones that never come back, and since 2024 the 15% global floor sets how far any of this delaying can go.',
+        recap: 'Some companies pay less tax now and more later. Some move the money. So always ask why the tax bill is so small.',
       }
     ),
     caseStudy(
@@ -3682,19 +3667,19 @@ const lessons: PathwayLesson[] = [
       ['Why did Apple hold $252B offshore?', 'US 35% corporate rate made repatriation uneconomic. Irish subsidiaries achieved under 2% effective rate. TCJA (2017) imposed a one-time 15.5% repatriation tax, and Apple paid $38B to bring the cash home.', { stat: '$252B parked, $38B to unlock it', sprite: 'plane' }],
       ['What is transfer pricing?', 'The price charged between related subsidiaries. Used to shift profits to low-tax jurisdictions. Must be at arm\'s length. Coca-Cola faces $3.4B IRS dispute; Apple faces $14.3B EU state aid ruling.', { stat: '$3.4B and $14.3B still in dispute', sprite: 'handshake' }]
     ]),
-    ds('Rank these tax strategies from MOST to LEAST impactful for a large profitable tech company:', [
-      'NOL carryforwards, shield billions in profits from early-year losses',
-      'Accelerated depreciation (MACRS), defer billions in taxes on massive CapEx',
-      'R&D tax credits, dollar-for-dollar tax reduction on innovation spending',
-      'International structures, route profits through low-tax jurisdictions',
-      'Municipal bond investment, tax-exempt interest (relatively small amounts)'
+    ds('Find out what tax rate a company really pays. What comes first?', [
+      'Find its profit before tax',
+      'Find how much tax it paid',
+      'Divide the tax by the profit',
+      'Compare that to the normal rate',
+      'If it’s way lower, find out why'
     ]),
-    sc('You\'re the tax director at a multinational tech company. The CFO wants to create a new subsidiary in a 0% tax jurisdiction to hold IP rights and collect royalties from all other subsidiaries. This could save $500M in annual taxes. What do you recommend?', [
-      { label: 'Proceed, it\'s a standard international tax strategy used by Apple and Google', outcome: 'While these structures existed historically, the landscape has changed dramatically. The OECD Global Minimum Tax (Pillar Two, effective 2024) imposes a 15% floor, meaning a 0% jurisdiction triggers a 15% top-up tax in the home country. The $500M savings could shrink to near-zero, and the structure creates massive reputational risk if it becomes public. Post-2024, pure profit shifting to 0% jurisdictions is largely neutralized.', correct: false },
-      { label: 'Advise against the 0% structure, the Global Minimum Tax (Pillar Two) would impose a 15% top-up, largely eliminating the benefit. Instead, recommend legitimate strategies: maximize R&D credits, optimize depreciation timing, implement proper transfer pricing at arm\'s length rates, and consider locations with genuine business substance that offer rates at or near the 15% floor.', outcome: 'Excellent modern tax strategy. You\'ve recognized that the 2024 Global Minimum Tax fundamentally changed international tax planning. Pure profit-shifting to 0% jurisdictions now triggers top-up taxes. Legitimate strategies (R&D credits, proper depreciation, arm\'s-length transfer pricing) provide real savings without the regulatory and reputational risk.', correct: true },
-      { label: 'Set up the subsidiary but disclose it prominently in the financial statements for transparency', outcome: 'Disclosure doesn\'t solve the economic problem: Pillar Two top-up taxes would eliminate most of the $500M savings. You\'d have the complexity of an offshore structure, the reputational risk, and minimal tax benefit. Better to use that effort on legitimate domestic strategies (R&D credits, accelerated depreciation) that provide real savings without offshore complexity.', correct: false }
+    sc('You work for a big company in France. Your boss wants to move all its profit to an island with no tax. What do you say?', [
+      { label: '“Do it, lots of big companies used to do that”', outcome: 'They did. But now France can collect what’s missing, up to 15%.', correct: false },
+      { label: '“It won’t help much, because of the 15% floor”', outcome: 'Right. If the island charges 0%, France can collect the 15%.', correct: true },
+      { label: '“Do it, but let’s tell everybody about it first”', outcome: 'Being open is nice, but it doesn’t change the bill. France can still collect the 15%.', correct: false }
     ]),
-    sl('Apple held approximately how many billions offshore before the 2017 TCJA?', 100, 400, 252, 'B'),
+    sl('A company made $80 million, and paid $12 million in tax. What’s its real tax rate?', 1, 40, 15, '%', '12 divided by 80 is 0.15. That’s 15%.'),
     tf([
       { s: 'The US statutory corporate tax rate is 21% after the 2017 TCJA', a: true },
       { s: 'Deferred tax liabilities represent cash set aside for future tax payments', a: false },
@@ -3710,15 +3695,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('Company A has a 21% effective tax rate. Company B has a 10% rate. Both are profitable US manufacturers. What should an analyst investigate about Company B?',
+    q('Most companies like it pay about 21% in tax. This one pays 10%. What should you ask?',
       [
-        'Nothing, lower taxes are always better',
-        'Why the effective rate is 11 percentage points below statutory: Is it sustainable (R&D credits, accelerated depreciation on new facilities)? Is it one-time (NOL carryforward being exhausted)? Or is it aggressive international shifting that could be challenged by the IRS? The sustainability and risk profile of the low rate matters more than the rate itself.',
-        'Company B must be committing fraud',
-        'The rates aren\'t comparable'
+        'How to buy its stock before everybody else finds out',
+        'Why is it so low, and will it last?',
+        'If the people who work there pay enough tax',
+        'If it can get that down to zero by next year'
       ],
       1,
-      'An effective rate 11 points below statutory demands explanation. Benign causes: R&D credits from heavy innovation spending, accelerated depreciation on recent capital investment, or NOL carryforwards from prior losses. Concerning causes: aggressive transfer pricing, offshore structures facing Pillar Two challenges, or questionable deductions. The analyst should read the tax rate reconciliation in the 10-K footnotes.'
+      'Maybe it gets a break for inventing things. Or maybe it’s a trick that’s about to end.'
     ),
     simulationFinale(
       'Tax Strategy Advisor: Navigate the Complexities',
@@ -3754,13 +3739,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Tax Accounting Fundamentals', [
+    summaryCards('A $50 Tax Bill on $1 Million', [
       { takeaway: 'Book income and taxable income differ, the gap creates deferred tax assets and liabilities', detail: 'Temporary differences (depreciation timing) create DTAs/DTLs that reverse over time. Permanent differences (tax-exempt income, non-deductible expenses) never reverse. Understanding both is essential for forecasting tax payments and analyzing effective rates.' },
       { takeaway: 'Legal tax optimization is a core corporate competency, Amazon paid $0 on $11.2B in 2018', detail: 'Accelerated depreciation, R&D credits, SBC deductions, and NOL carryforwards can legally reduce effective rates to zero. These are Congress-designed incentives, not loopholes. The Global Minimum Tax (15% floor) is reshaping international strategies.' },
       { takeaway: 'The effective tax rate reveals strategy and risk, always compare to the 21% statutory rate', detail: 'A rate far below 21% may reflect legitimate credits and timing differences (sustainable) or aggressive international structures and questionable positions (risky). The tax footnote reconciliation in the 10-K is one of the most important disclosures in financial reporting.' }
     ]),
     whatsNext(
-      'Tax Accounting Fundamentals',
+      'A $50 Tax Bill on $1 Million',
       'Budgeting & Variance Analysis',
       'Learn how companies build budgets, measure performance against those budgets, and use variance analysis to identify where operations deviate from plan, the management accounting skill set that drives real business decisions.',
       20
@@ -3785,14 +3770,14 @@ const lessons: PathwayLesson[] = [
 
   // LESSON 17, Budgeting & Variance Analysis
   // ═══════════════════════════════════════════════════════════════
-  L(17,'Budgeting & Variance Analysis',50,[
+  L(17,'The $7 Million Opera House',50,[
     // PHASE 1, HOOK
     hookOpener(
-      'Budgeting & Variance Analysis',
-      'In 2022, Tesla originally budgeted $5.6 billion in capital expenditures but actually spent $7.2 billion, a $1.6 billion unfavorable variance driven by Gigafactory expansion. Meanwhile, Walmart operates on razor-thin 2.4% net margins, meaning a 1% budget overrun on $600B in expenses would wipe out $6 billion in profit. Netflix\'s 2011 Qwikster debacle, an unbudgeted brand split, cost the company 800,000 subscribers and $12 billion in market cap in a single quarter. Budgeting isn\'t just a planning exercise; it\'s the financial control system that separates companies that scale from companies that implode.',
-      'By the end of this lesson, you\'ll understand master budgets, static vs. flexible budgets, variance analysis (price, volume, mix, and efficiency variances), and how managers use variance reporting to identify operational problems before they become financial crises.',
+      'The $7 Million Opera House',
+      'Sydney’s Opera House was supposed to take 4 years and cost $7 million in Australian money. It took 14 years, and cost $102 million.',
+      'Learn how to make a plan, and find out what went wrong.',
       'A variance analysis dashboard showing budgeted vs. actual performance with favorable and unfavorable variances highlighted',
-      { type: 'flow', title: "Budget vs. Actual: Variance Dashboard", nodes: [{ label: "BUDGETED", color: "#B862ED", sprite: 'target', explain: 'Every number in this column was written before the year started, so it is a prediction, not a record. On its own it proves nothing.' }, { label: "Profit: $2.0M", color: "#B862ED", sprite: 'coin', explain: '$10.0M in minus $8.0M out. The plan promised 20 cents of profit per dollar of sales, and that is the number the board signed off on.' }, { label: "ACTUAL", color: "#10b981", sprite: 'receipt', explain: 'This column is what the accounting system actually recorded. Neither column means much alone: the whole lesson lives in the gap between them.' }, { label: "Profit: $2.3M", color: "#10b981", sprite: 'chart-up', explain: '$2.3M against a $2.0M plan is 15 percent more profit than promised. You still cannot tell from this number whether the sales team or the cost team earned it.' }, { label: "Revenue Variance: +$800K (Favorable)", color: "#F59E0B", sprite: 'arrow-split', explain: 'Sales beat the plan by $800K, or 8 percent. Favorable only means the number moved the way you wanted, not that anyone did it deliberately.' }, { label: "Net Profit Variance: +$300K Favorable", color: "#10b981", sprite: 'scale-tip', explain: 'Revenue beat by $800K but only $300K of it reached profit. The other $500K got eaten by extra spending on the way down the statement.' }, { label: "Revenue: $10.0M", sprite: 'bar-chart', explain: 'The entire budget hangs off this one forecast. Production, hiring and cash plans were all built assuming $10.0M walks in the door.' }, { label: "Expenses: $8.0M", sprite: 'bill', explain: '$8.0M of planned cost against $10.0M of planned revenue means 80 cents of every dollar was always going straight back out.' }, { label: "Revenue: $10.8M", sprite: 'rocket', explain: '$10.8M is $800K past plan. Before celebrating, ask whether it came from selling more units or charging more per unit, because those two lead to completely different next moves.' }, { label: "Expenses: $8.5M", sprite: 'stack-cash', explain: 'Costs ran $500K over. But if the extra revenue came from extra units, some of that $500K was supposed to happen, and comparing $8.5M to a frozen $8.0M plan cannot tell you how much.' }], footer: "But WHY did expenses overrun? That is where variance analysis begins.", sentiment: 'positive', sprite: 'magnifier' }
+      { type: 'bars', title: 'Sydney Opera House, in Australian Dollars', items: [{ label: 'The plan', value: 7, displayValue: '$7 million', sprite: 'compass', explain: 'That was the guess in 1957.' }, { label: 'What it cost', value: 102, displayValue: '$102 million', sprite: 'receipt', explain: 'That’s more than 14 times the plan.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Budget failures', detail: 'Boeing\'s 787 Dreamliner was originally budgeted at $5B; actual costs exceeded $32B, a 540% overrun that nearly bankrupted the division. The US government\'s Healthcare.gov was budgeted at $93.7M but cost $1.7B. Without variance analysis, overruns compound undetected until they become crises.' },
@@ -3803,26 +3788,26 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The master budget',
-      'Building the Financial Roadmap: From Sales Forecast to Pro Forma Statements',
+      'Make a Plan That Bends',
       [
-        'The master budget is one plan: sales drives production, materials, labor, overhead and expenses. The cash budget tracks timing. A company billing $10M in December may not collect until February, and profitable firms fail when cash runs out.',
-      'A static budget is fixed in advance. A flexible budget adjusts to actual volume. Budget $1M of materials for 10,000 units, then make 12,000: the static budget flags a $200K overspend, but flexible expects $1.2M.'
+        'A master budget is your whole plan. It starts with how much you’ll sell. A cash budget shows when the money comes in and goes out.',
+        'But what if you sell more than you planned? A flexible budget changes to match. Then you can see if you really overspent.',
       ],
       [
-        { term: 'Master Budget', definition: 'The comprehensive financial plan integrating all departmental budgets into pro forma financial statements. Starts with the sales forecast and cascades through production, purchasing, labor, overhead, and administrative budgets.', example: 'Amazon\'s annual budget process involves thousands of teams submitting operating plans that roll up into a company-wide master budget spanning $500B+ in anticipated revenue and expenses.' },
-        { term: 'Flexible Budget', definition: 'A budget that adjusts expected costs and revenues based on actual activity levels. Enables fair comparison by answering: "What SHOULD we have spent given what we actually produced?"', example: 'A factory budgeted $500K for materials at 5,000 units. Actual production was 6,000 units. Flexible budget: $600K (6,000 x $100/unit). Actual spend: $630K. True overspend: $30K, not $130K.' },
-        { term: 'Cash Budget', definition: 'A detailed schedule of expected cash inflows and outflows, used to ensure the company can meet all obligations. Typically prepared weekly or monthly. The most operationally critical budget component.', example: 'A startup projecting $2M in Q1 revenue but only $800K in Q1 cash collections (due to 60-day payment terms) needs the cash budget to reveal the $1.2M timing gap and arrange financing.' }
+        { term: 'Master Budget', definition: 'One big plan for everything you’ll sell and spend.', example: 'You plan a whole party: the people, the food, the music and the cost.' },
+        { term: 'Flexible Budget', definition: 'A plan that changes with how much you really sold or made.', example: 'You planned pizza for 8, and 10 came. So the plan goes from $40 to $50.' },
+        { term: 'Cash Budget', definition: 'A plan for when money comes in, and when it goes out.', example: 'Rent’s due on the 1st, but you get paid on the 5th. That’s a problem, so plan for it.' }
       ],
       'A flowchart showing how the sales budget cascades into production, materials, labor, overhead, and finally pro forma financial statements',
       undefined,
       AA17_TEACH1
     ),
     microCheck(
-      'A factory budgeted $400,000 for materials to produce 8,000 units. Actual production was 10,000 units and actual material cost was $520,000. What does the flexible budget show?',
-      ['$400,000, the original budget', '$500,000, the flexible budget adjusts to actual volume: 10,000 units x ($400,000/8,000 units) = $500,000 per unit rate x 10,000 = $500,000. The real overspend is $20,000, not $120,000.', '$520,000, whatever was actually spent', '$480,000'],
+      'You plan to spend $40 on pizza for 8 friends. But 10 friends come, and you spend $52. How much did you really go over?',
+      ['$12, because your plan was to spend $40', '$2, since 10 friends should cost $50', '$0, because more people came than you thought', '$10, because you had to feed two extra people'],
       1,
-      'The flexible budget recalculates expected cost at actual volume: $400K / 8K units = $50/unit. At 10K units: $50 x 10,000 = $500K. Actual was $520K, so the true unfavorable variance is $20K (spending/efficiency issue), not the $120K the static budget suggests (which mixes volume and efficiency effects).',
-      'Flexible budget = budgeted cost per unit x actual units. $400K / 8K = $50/unit. At 10K units: $500K. Actual $520K - Flexible $500K = $20K unfavorable efficiency variance.'
+      '$40 for 8 friends is $5 each. For 10 friends, that’s $50. You spent $52, so you’re $2 over.',
+      '$40 for 8 friends is $5 each. For 10 friends, that’s $50. You spent $52, so you’re $2 over.'
     ),
     interactiveGraph(
       'Variance analysis',
@@ -3851,30 +3836,29 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Advanced variance techniques',
-      'Sales Mix Variance, Overhead Variances, and Management by Exception',
+      'Look at the Big Stuff First',
       [
-        'Sales mix variance, the profit effect of selling a different product blend than planned: a $100 premium item earns 40% margin, a $50 basic item only 20%, so hitting revenue can still miss profit.',
-      'Overhead variance splits into spending, cost versus plan, and volume, output versus plan. Manage by exception: ignore a 0.5% variance on supplies, investigate a 15% materials variance, and any gap above $50K or 5%.'
+        'You sold as many as you planned, but mostly the cheap ones. That’s a sales mix variance.',
+        'You can’t chase every penny, so look at the biggest surprises first. That’s management by exception.',
       ],
       [
-        { term: 'Sales Mix Variance', definition: 'The profit impact of selling a different proportion of products than budgeted. Favorable when the mix shifts toward higher-margin products; unfavorable when it shifts toward lower-margin products.', example: 'Apple budgets 30% Pro models (high margin) and 70% standard iPhones. If actual mix is 25% Pro / 75% standard, the mix variance is unfavorable, same unit volume but lower blended margin.' },
-        { term: 'Management by Exception', definition: 'A control principle where managers investigate only variances exceeding a materiality threshold. Focuses scarce management attention on the issues that actually impact profitability.', example: 'A CFO reviews the monthly variance report: 47 line items within 2% of budget (ignore), 3 line items with 10%+ variances (investigate immediately). The 3 outliers get 100% of the attention.' }
+        { term: 'Sales Mix Variance', definition: 'How your profit changes when people buy different things than you planned.', example: 'You sold 100 drinks. But they were all water, not your $6 smoothies.' },
+        { term: 'Management by Exception', definition: 'You only look into the big surprises, and let the tiny ones go.', example: 'Your phone bill is $1 over? Skip it. It’s $90 over? Go find out why.' }
       ],
       'A variance waterfall chart showing how total profit variance decomposes into price, volume, mix, and efficiency components',
       undefined,
       AA17_TEACH2,
       {
-        hint: 'Press each of the four boxes. Every one is a different way the same budget miss can happen, and each sends you to a different person to ask about it.',
-        recap: 'The total variance is the least useful number on the report. Splitting it is the whole job: a price miss goes to purchasing, an efficiency miss goes to the plant floor, a mix miss goes to sales. Lesson 7 gave you cost per unit and the split between fixed and variable cost, and that split is exactly what lets you take a $500K overspend apart instead of arguing about it.',
+        recap: 'Make a plan, let it bend when things change, and then look at the biggest surprise first.',
       }
     ),
 
     // PHASE 3, PRACTICE
     fb('A flexible budget adjusts budgeted costs based on ___ levels, enabling fair comparison by answering: "What ___ we have spent given actual production?"', ['Revenue; would', 'Actual activity, it recalculates expected costs at the volume actually achieved; should', 'Last year\'s; did', 'Forecasted; could'], 1),
-    q('A company budgeted 5,000 units at $20/unit material cost. Actual: 5,500 units produced, $22/unit paid, 5,500 units of material used. What is the price variance?',
-      ['$10,000 Unfavorable', '$11,000 Unfavorable, Price variance = (Actual Price - Budget Price) x Actual Qty = ($22 - $20) x 5,500 = $11,000 Unfavorable. The company paid $2 more per unit than budgeted on 5,500 units.', '$10,000 Favorable', '$0, volume increased proportionally'],
+    q('You planned to buy 50 lemons for 50 cents each. You bought 50, but they cost 70 cents each. What went wrong?',
+      ['You used a lot more lemons than you planned to', 'The price went up, and it cost you $10', 'You didn’t sell as many cups as you wanted to', 'Nothing did, because you still bought 50 lemons'],
       1,
-      'Price variance isolates the cost of paying more (or less) than expected: ($22 - $20) x 5,500 units = $11,000 Unfavorable. This points to a purchasing issue, commodity prices rose, or the buyer accepted a worse price. Separately, volume variance would capture the impact of producing 500 more units than budgeted.'
+      'You paid 20 cents extra, 50 times. That’s $10.'
     ),
     tr('Budget & Variance Essentials', [
       ['What is a master budget?', 'The comprehensive financial plan starting with the sales forecast and cascading through production, materials, labor, overhead, and admin budgets into pro forma financial statements.', { stat: 'One sales forecast drives every budget below it', sprite: 'network' }],
@@ -3882,12 +3866,12 @@ const lessons: PathwayLesson[] = [
       ['What does a favorable price variance mean?', 'The company paid LESS per unit than budgeted. Price variance = (Actual Price - Budget Price) x Actual Qty. If negative, it is favorable, purchasing got a better deal.', { stat: '$2 saved per unit on 5,500 units is $11K favorable', sprite: 'price-tag' }],
       ['What is management by exception?', 'Investigating only variances above a materiality threshold (e.g., >5% or >$50K). Focuses scarce management attention on the issues that actually impact profitability.', { stat: '3 lines above threshold get 100% of the attention', sprite: 'stopwatch' }]
     ]),
-    ds('Rank the steps in building a master budget from FIRST to LAST:', [
-      'Sales budget, forecast units and revenue',
-      'Production budget, units needed to meet sales + ending inventory',
-      'Direct materials and labor budgets, inputs required for production',
-      'Overhead and SG&A budgets, indirect costs and administrative expenses',
-      'Pro forma income statement, balance sheet, and cash budget'
+    ds('You’re planning a bake sale. What do you figure out first?', [
+      'How many cookies you’ll sell',
+      'How many you need to bake',
+      'How much flour and sugar to buy',
+      'What it’ll all cost',
+      'How much you’ll make at the end'
     ]),
     tf([
       { s: 'A flexible budget adjusts budgeted costs to actual activity levels', a: true },
@@ -3902,17 +3886,17 @@ const lessons: PathwayLesson[] = [
       ['Volume Variance', 'Producing more or fewer units than planned, a demand/capacity issue'],
       ['Mix Variance', 'Selling a different proportion of high vs. low margin products than budgeted']
     ]),
-    pc('Budget Variance Decomposition', [
-      { prompt: 'Budgeted: 10,000 units at $8/unit material cost = $80,000 total. Actual: 11,000 units produced. What is the flexible budget for materials?', options: ['$80,000', '$88,000', '$85,000', '$90,000'], correct: 1 },
-      { prompt: 'Actual material cost: $9/unit for 11,000 units = $99,000. Flexible budget: $88,000. What is the total flexible budget variance?', options: ['$19,000 U', '$11,000 U', '$9,000 U', '$8,000 U'], correct: 1 },
-      { prompt: 'Price variance = ($9 - $8) x 11,000 = $11,000 U. So what is the efficiency variance? (Assume 1 unit of material per finished unit)', options: ['$8,000 U', '$0, no efficiency variance since 11,000 units used for 11,000 produced', '$11,000 U', '$3,000 U'], correct: 1 }
+    pc('Did You Blow the Budget?', [
+      { prompt: 'You plan to make 100 cups of lemonade for $2 each. That’s $200. Then you make 110. What should that cost?', options: ['$200', '$220', '$210', '$240'], correct: 1, explanation: '110 cups times $2 is $220.' },
+      { prompt: 'You really spent $275. How much did you go over?', options: ['$55', '$75', '$25', '$95'], correct: 0, explanation: '$275 minus $220 is $55.' },
+      { prompt: 'Each cup cost you $2.50, not $2. So where did the $55 come from?', options: ['Making 10 extra cups for people', 'Spilling some of it on the ground', 'Paying 50 cents more a cup', 'Somebody taking money from the jar'], correct: 2, explanation: '50 cents times 110 cups is $55. That’s all of it!' },
     ]),
 
     // PHASE 4, APPLY
-    sc('You\'re the plant manager. Monthly variance report shows: materials $15K unfavorable (price), labor $8K unfavorable (efficiency), overhead $3K favorable. Which do you investigate first?', [
-      { label: 'Overhead, it\'s the only favorable variance and might be unsustainable', outcome: 'A $3K favorable overhead variance is likely immaterial. The $15K materials price variance is 5x larger and points to a specific actionable issue (supplier pricing, commodity costs). Always prioritize by magnitude and actionability, management by exception.', correct: false },
-      { label: 'Materials price variance ($15K unfavorable), it is the largest variance and points to a specific root cause: either commodity prices rose or the purchasing team accepted worse terms. Investigate the cause and determine if it is temporary (spot price spike) or structural (permanent supplier price increase requiring renegotiation or supplier switching).', outcome: 'Correct. The $15K materials variance is the largest, most actionable item. You can identify the specific materials affected, compare to commodity indices, review purchasing contracts, and take corrective action. The $8K labor efficiency variance is worth investigating second, possible causes include overtime, undertrained workers, or equipment downtime.', correct: true },
-      { label: 'Labor efficiency, workers are the most important asset', outcome: 'The $8K labor variance matters but is half the magnitude of the $15K materials variance. In management by exception, investigate the largest variances first. After addressing materials pricing, labor efficiency should be the second priority.', correct: false }
+    sc('You run a pizza shop. This month, cheese cost $1,500 more than you planned. Pay was $800 over. The lights were $30 under. What do you look at first?', [
+      { label: 'The lights, because it’s the only good news', outcome: 'It’s $30. You’d save a lot more by finding cheaper cheese.', correct: false },
+      { label: 'The cheese, since it’s the biggest surprise', outcome: 'Right. Did the price go up, or is somebody putting on too much? Go find out.', correct: true },
+      { label: 'The pay, because your workers matter the most', outcome: 'They do! But the cheese is almost twice as big. Look at pay next.', correct: false }
     ]),
     simulationFinale(
       'Budget Director: Annual Planning Under Pressure',
@@ -3948,13 +3932,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Budgeting & Variance Analysis', [
+    summaryCards('The $7 Million Opera House', [
       { takeaway: 'The master budget starts with sales and cascades through production, materials, labor, overhead, and pro forma statements', detail: 'Every budget component depends on the sales forecast. An unrealistic revenue assumption poisons the entire planning cascade, production over-builds, hiring outpaces need, and cash projections show phantom liquidity.' },
       { takeaway: 'Flexible budgets enable fair performance evaluation by adjusting for actual volume', detail: 'Static budgets mix volume and efficiency effects, making it impossible to evaluate whether cost overruns reflect poor efficiency or simply higher-than-expected production. Flexible budgets isolate the real question: did we spend appropriately for what we produced?' },
       { takeaway: 'Variance analysis decomposes budget misses into actionable root causes, price, efficiency, volume, and mix', detail: 'Each variance type points to a different department and different corrective action. Price variances are a purchasing issue; efficiency variances are an operations issue; volume variances are a sales/demand issue; mix variances are a product strategy issue.' }
     ]),
     whatsNext(
-      'Budgeting & Variance Analysis',
+      'The $7 Million Opera House',
       'Consolidation & Group Accounting',
       'Learn how parent companies combine the financial statements of subsidiaries into consolidated reports, eliminating intercompany transactions, handling minority interests, and presenting a unified financial picture of complex corporate structures.',
       20
@@ -3979,14 +3963,14 @@ const lessons: PathwayLesson[] = [
 
   // LESSON 18, Consolidation & Group Accounting
   // ═══════════════════════════════════════════════════════════════
-  L(18,'Consolidation & Group Accounting',50,[
+  L(18,'Enron’s Star Wars Companies',50,[
     // PHASE 1, HOOK
     hookOpener(
-      'Consolidation & Group Accounting',
-      'Alphabet (Google\'s parent) owns over 200 subsidiaries across 50+ countries. When you read Alphabet\'s 10-K, you see ONE set of financial statements, but behind them are hundreds of separate legal entities whose books must be combined, intercompany transactions eliminated, and minority interests accounted for. In 2001, Enron used 3,000+ Special Purpose Entities (SPEs) to hide $38 billion in debt OFF the consolidated balance sheet, the accounting trick that enabled the largest corporate fraud in history. And when Berkshire Hathaway consolidates its 60+ subsidiaries, Warren Buffett must decide whether each entity is controlled (consolidated), significantly influenced (equity method), or merely invested in (fair value), each treatment dramatically changes the reported financials.',
-      'By the end of this lesson, you\'ll understand the consolidation process, intercompany elimination entries, minority (non-controlling) interests, the equity method vs. full consolidation, and how companies use (and abuse) off-balance-sheet structures.',
+      'Enron’s Star Wars Companies',
+      'Enron hid its debt in little companies that it set up. One was called JEDI. Another one was Chewco, named after Chewbacca.',
+      'Learn how a big company adds up all its smaller ones.',
       'A corporate tree showing a parent company with majority-owned subsidiaries consolidated, minority stakes on equity method, and off-balance-sheet SPEs',
-      { type: 'flow', title: "Consolidation: One Set of Books for a Corporate Empire", nodes: [{ label: "Parent Co.", color: "#B862ED", sprite: 'briefcase', explain: 'Only the parent files a 10-K. The 200 plus companies under Alphabet do not each mail you statements, so every number you read is the parent version of the whole group, and the parent is the one deciding where the edge of the company sits.' }, { label: "Sub A (100%)", color: "#10b981", sprite: 'factory', explain: 'Owning all of it is the easy case. Every dollar of revenue and every dollar of debt at Sub A moves straight into the parent totals and nothing is left over for outsiders, so no extra lines are needed anywhere.' }, { label: "Sub B (80%)", color: "#10b981", sprite: 'scale-tip', explain: '80 percent is well past the line where control begins, and control is the test, not ownership. The parent picks the board and directs the cash, so Sub B is treated as part of the group rather than as an investment the parent happens to hold.' }, { label: "Affiliate (30%)", color: "#F59E0B", sprite: 'handshake', explain: '30 percent can buy a board seat and a loud opinion, but it cannot force a decision. Accounting calls that significant influence, and it drops this stake into the 20 to 50 band, a completely different rulebook from the 80 percent box above it.' }, { label: "Full Consolidation", sprite: 'book', explain: 'Line by line means the cash of Sub A sits inside the cash of the parent and its debt sits inside the parent debt. In the numbers the subsidiary stops existing, even though it is still a separate legal company with its own contracts and its own tax return.' }, { label: "Consolidate + NCI 20%", sprite: 'scales', explain: 'Watch the subsidiary appear twice. All of Sub B goes into the totals, then the 20 percent belonging to outside shareholders is carved back out on its own line in equity and again in the profit split. Add, then subtract, because the parent runs the whole thing but owns four fifths of it.' }, { label: "Equity Method", sprite: 'dividend', explain: 'The affiliate shrinks to a single line: your share of its profit. Its sales, its payroll, and its borrowings never touch the group statements, so a 30 percent stake in a company loaded with debt leaves no trace of that debt on the balance sheet you learned to read in lesson 4.' }, { label: "Intercompany sales, loans, and dividends ELIMINATED on consolidation", sprite: 'chain-break', explain: 'This is the delete key. If one part of the group bills another 500 million dollars, no money entered from outside, and counting it would let a company grow revenue by selling to itself. Strike out the internal sales, loans, and dividends and only money from real customers is left.' }], footer: "Equity Method", sentiment: 'positive', sprite: 'network' }
+      { type: 'flow', title: 'Where Did the Debt Go?', nodes: [{ label: 'Enron borrows money', value: 'That looks bad', sprite: 'bill', explain: 'People don’t like a lot of debt.' }, { label: 'It sets up a little company', value: '“That’s not us!”', sprite: 'briefcase', explain: 'But Enron’s really running it.' }, { label: 'The debt goes there', value: 'Now nobody sees it', sprite: 'lock', explain: 'Enron’s own report looks great.' }, { label: 'It all comes back', value: 'Enron goes broke', sprite: 'crack', explain: 'You can’t hide it forever.' }] }
     ),
     stakesCard(
       { label: 'Consolidation failures', detail: 'Enron used 3,000+ SPEs kept off the consolidated balance sheet to hide $38B in debt and inflate profits. Investors saw clean financials while the actual enterprise was drowning in hidden leverage. When the SPEs were forced onto the balance sheet, Enron collapsed within weeks, the largest bankruptcy in US history at the time.' },
@@ -3997,27 +3981,26 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Consolidation basics',
-      'Combining Financial Statements: When Control Means Combination',
+      'One Family, One Report',
       [
-        'Consolidation is the process of combining a parent company\'s financial statements with those of its subsidiaries into one unified report. The key principle: if the parent controls the subsidiary (typically >50% ownership), the subsidiary\'s assets, liabilities, revenues, and expenses are added line-by-line to the parent\'s statements. The parent\'s investment account and the subsidiary\'s equity are eliminated to avoid double-counting.',
-        'Intercompany eliminations are critical. If Parent sells $10M of goods to Subsidiary, consolidated revenue would be inflated by $10M unless eliminated. The consolidated entity hasn\'t sold anything to the outside world, it just moved goods internally. All intercompany sales, loans, receivables/payables, and dividends must be removed. Without elimination, a company could inflate revenue simply by selling back and forth between subsidiaries.',
-        'The consolidation process: (1) Add parent + subsidiary assets, liabilities, revenue, expenses line by line. (2) Eliminate the parent\'s investment account against the subsidiary\'s equity. (3) Eliminate all intercompany transactions. (4) Recognize goodwill if the purchase price exceeded the subsidiary\'s net asset fair value. (5) Separate Non-Controlling Interest (NCI) if the parent owns less than 100%.'
+        'If a company owns more than half of another one, it adds in all of its numbers. That’s consolidation.',
+        'If they sell to each other, that doesn’t count. That’s intercompany elimination. And if it paid extra to buy the other one, that’s goodwill.',
       ],
       [
-        { term: 'Consolidation', definition: 'Combining financial statements of a parent and its controlled subsidiaries into one unified report. All intercompany transactions are eliminated so the consolidated statements reflect only external activity.', example: 'Alphabet consolidates Google, YouTube, Waymo, and 200+ other entities. Consolidated revenue shows only what customers pay, not internal transfers between Google and YouTube.' },
-        { term: 'Intercompany Elimination', definition: 'Removing transactions between related entities within the group to prevent double-counting. Includes sales, loans, dividends, and receivables/payables between parent and subsidiaries.', example: 'If Google Cloud charges YouTube $500M for hosting, consolidated statements eliminate this, it\'s just moving money between pockets. Only external revenue counts.' },
-        { term: 'Goodwill', definition: 'The excess of purchase price over the fair value of a subsidiary\'s identifiable net assets. Represents brand value, customer relationships, synergies, and other intangibles that justified paying a premium.', example: 'Microsoft bought LinkedIn for $26.2B. LinkedIn\'s net assets were ~$4B. Goodwill: $22.2B, representing LinkedIn\'s user base, brand, and expected synergies with Microsoft\'s enterprise products.' }
+        { term: 'Consolidation', definition: 'Adding a whole family of companies into one report.', example: 'Google, YouTube and Waymo all go in one report, because the same company owns them.' },
+        { term: 'Intercompany Elimination', definition: 'Taking out anything the family sold to itself.', example: 'You sell your sister a cookie for $1. Your family isn’t $1 richer.' },
+        { term: 'Goodwill', definition: 'The extra you paid for a company, above what its stuff is worth.', example: 'A bakery’s stuff is worth $50,000. You pay $90,000, because everybody loves it.' }
       ],
       'A before/after showing parent and subsidiary separate books vs. the consolidated result after eliminations',
       undefined,
       AA18_TEACH1
     ),
     microCheck(
-      'Parent owns 100% of Subsidiary. Parent reports $50M revenue (including $5M sale to Subsidiary). Subsidiary reports $20M revenue (all external). What is consolidated revenue?',
-      ['$70M, just add them', '$65M, eliminate the $5M intercompany sale: Parent external revenue ($45M) + Subsidiary external revenue ($20M) = $65M. The $5M internal transfer is not a real sale to the outside world.', '$50M, only the parent counts', '$75M'],
+      'Your mom’s bakery sells $50 of bread. But $5 of that went to your dad’s cafe. The cafe sells $20. How much did your family really sell?',
+      ['$70', '$65', '$75', '$45'],
       1,
-      'Consolidated revenue = Parent external ($50M - $5M intercompany = $45M) + Subsidiary external ($20M) = $65M. The $5M intercompany sale must be eliminated because consolidated statements should show only transactions with parties outside the group.',
-      'Intercompany elimination removes the $5M internal sale. Consolidated revenue: ($50M - $5M) + $20M = $65M. Only external sales count in consolidation.'
+      'Take out the $5 your family sold to itself. $45 plus $20 is $65.',
+      'Take out the $5 your family sold to itself. $45 plus $20 is $65.'
     ),
     interactiveGraph(
       'Equity method & NCI',
@@ -4046,30 +4029,29 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'OFF-BALANCE-SHEET & SPEs',
-      'The Dark Side of Consolidation: Enron\'s Lessons and Modern Risks',
+      'The Ones They Didn’t Mention',
       [
-        'Off balance sheet means keeping assets and debts out of the consolidated accounts. Operating leases before ASC 842, securitized receivables and Special Purpose Entities, separate companies set up for one job, were used this way.',
-      'Enron created over 3,000 SPEs with names like Raptor and LJM, holding its worst assets and debts. Just 3% outside equity kept them unconsolidated. CFO Andrew Fastow ran some himself. FIN 46R, now ASC 810, closed that loophole.'
+        'A special purpose entity (SPE) is a little company made to do one job. That’s fine, unless you use it to hide things.',
+        'If you’re really the one in charge, you have to count it. That’s a variable interest entity (VIE).',
       ],
       [
-        { term: 'Special Purpose Entity (SPE)', definition: 'A separate legal entity created for a specific purpose, often to isolate financial risk or hold specific assets. Can be used legitimately (securitization) or abusively (hiding debt from consolidated statements).', example: 'A bank creates an SPE to hold $1B in mortgages, selling securities backed by those mortgages. If structured properly, the SPE is off the bank\'s balance sheet. If the bank retains risk, the SPE must be consolidated.' },
-        { term: 'Variable Interest Entity (VIE)', definition: 'An entity where the primary beneficiary bears the majority of expected losses or receives the majority of expected returns, regardless of ownership percentage. Must be consolidated by the primary beneficiary under ASC 810.', example: 'Alibaba uses VIEs in China because foreign ownership of internet companies is restricted. Alibaba doesn\'t own the Chinese operating entities directly but consolidates them as VIEs because it bears the economic risks and rewards.' }
+        { term: 'Special Purpose Entity (SPE)', definition: 'A small company set up to do just one thing.', example: 'A movie studio sets up a company just to make one movie.' },
+        { term: 'Variable Interest Entity (VIE)', definition: 'A company you have to count, because you run it, even if you don’t own it.', example: 'The lemonade stand is in your friend’s name. But you run it, and you pay if it loses money.' }
       ],
       'A diagram showing how Enron used SPEs to move debt off-balance-sheet, contrasted with post-reform VIE consolidation requirements',
       undefined,
       AA18_TEACH2,
       {
-        hint: 'Press each stage of Enron\'s loophole to see how a 3 percent rule let 38 billion dollars of debt walk off the balance sheet.',
-        recap: 'Consolidation is one question asked over and over: who controls this. Cross 50 percent and the entire subsidiary is glued into your books while every sale the group made to itself is deleted; stay under it and the same business shrinks to a single line. Lesson 4 taught you to read a balance sheet. This lesson adds the harder half: read the footnotes for what the company decided was not part of the group at all.',
+        recap: 'Add up the whole family, and take out what they sold to each other. Then ask if anybody got left out.',
       }
     ),
 
     // PHASE 3, PRACTICE
-    fb('When a parent owns more than ___ of a subsidiary, it must ___ the subsidiary\'s financial statements, adding assets, liabilities, revenue, and expenses line by line.', ['20%; use equity method for', '50%, control is presumed, requiring full consolidation with intercompany; consolidate', '100%; consolidate', '10%; disclose'], 1),
-    q('Parent sells $8M of inventory to its 100%-owned Subsidiary. At year-end, Subsidiary still holds $3M of that inventory (unsold to external customers). What consolidation adjustments are needed?',
-      ['Eliminate $8M intercompany sale only', 'Eliminate the full $8M intercompany sale AND eliminate the unrealized intercompany profit on the $3M unsold inventory. If Parent\'s margin was 25%, unrealized profit = $3M x 25% = $750K, this profit hasn\'t been earned from the group\'s perspective because the goods haven\'t left the consolidated entity.', 'No adjustment needed, the sale was real', 'Eliminate $3M only'],
+    fb('If a company owns more than ___ of another one, it adds in all of its numbers.', ['a tenth', 'half', 'a quarter', 'a third'], 1),
+    q('You own two stores. Store A sells $8 of candy to Store B. Store B hasn’t sold any of it yet. How much did you really sell?',
+      ['$8, because Store B paid Store A for it', 'Nothing, since no customer bought any', '$16, because both of the stores were part of it', '$4, because you have to split it down the middle'],
       1,
-      'Two eliminations required: (1) Remove the $8M intercompany sale and corresponding COGS from consolidated income statement. (2) Remove unrealized profit on the $3M still in inventory, from the group\'s perspective, this profit hasn\'t been earned yet because the inventory is still within the group.'
+      'You just moved candy from one shelf to another. It counts when a customer buys it.'
     ),
     tr('Consolidation Essentials', [
       ['When do you consolidate vs. use the equity method?', 'Consolidate at >50% ownership (control): add line-by-line, eliminate intercompany. Equity method at 20-50% (significant influence): report share of earnings as one line. Fair value at <20%: report at market value with gains/losses.', { stat: '51% consolidates, 49% does not', sprite: 'ladder' }],
@@ -4077,12 +4059,12 @@ const lessons: PathwayLesson[] = [
       ['What did Enron do with SPEs?', 'Created 3,000+ entities to hold bad assets and debt off the consolidated balance sheet. Structured with minimum outside equity to avoid consolidation rules. Post-Enron, VIE rules require consolidation based on who bears economic risk, not ownership percentage.', { stat: '3,000+ shells, 3% outside equity each', sprite: 'flame' }],
       ['What is goodwill in consolidation?', 'The excess of purchase price over fair value of a subsidiary\'s net assets. Tested annually for impairment, if the subsidiary\'s value declines, goodwill is written down.', { stat: '$26.2B paid for about $4B of assets', sprite: 'price-tag' }]
     ]),
-    ds('Rank the consolidation steps in correct order:', [
-      'Combine parent and subsidiary financial statements line by line',
-      'Eliminate parent\'s investment account against subsidiary\'s equity',
-      'Eliminate all intercompany transactions (sales, loans, dividends)',
-      'Recognize goodwill (purchase price minus fair value of net assets)',
-      'Separate Non-Controlling Interest in equity and net income'
+    ds('A company buys 80% of a smaller one. What happens next, in order?', [
+      'It buys the smaller company',
+      'At the end of the year, both send in numbers',
+      'Add them all up',
+      'Take out what they sold to each other',
+      'Put out one report'
     ]),
     tf([
       { s: 'Intercompany sales must be eliminated in consolidated statements', a: true },
@@ -4099,10 +4081,10 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    sc('You\'re reviewing a company that reports $2B revenue. You discover it owns 51% of a subsidiary generating $1.5B in revenue. If ownership drops to 49%, what happens to reported financials?', [
-      { label: 'Nothing changes, 2% ownership difference is immaterial', outcome: 'The 2% difference crosses the control threshold. At 51%, the $1.5B is consolidated line-by-line. At 49%, the entire $1.5B in revenue disappears, replaced by a single "equity earnings" line of maybe $150M (its share of the sub\'s profit). Reported revenue drops from $2B to $500M + $150M equity income. Same economic reality, radically different financial presentation.', correct: false },
-      { label: 'Reported revenue drops dramatically, from $2B to roughly $500M plus an equity method income line. Consolidation includes 100% of the subsidiary\'s revenue at 51% ownership. Dropping to 49% removes all of the subsidiary\'s revenue and replaces it with a single equity earnings line. Investors must understand this threshold effect.', outcome: 'Exactly right. This threshold effect is one of the most important concepts in consolidation. Companies are aware of it, some structure deals to stay just above or below 50% specifically to control how financials appear. Analysts must read consolidation footnotes to understand what is and isn\'t included in the headline numbers.', correct: true },
-      { label: 'Revenue drops by 2% to reflect the ownership change', outcome: 'Revenue doesn\'t scale proportionally with ownership. It\'s binary: >50% = consolidate 100% of revenue; <=50% = zero subsidiary revenue on the income statement (replaced by equity method earnings). This all-or-nothing threshold is one of the most consequential in financial reporting.', correct: false }
+    sc('A company says it sold $2 billion. But $1.5 billion of that is from a smaller company it owns 51% of. Then it sells off 2%. What happens?', [
+      { label: 'Not much, because 2% is really, really tiny', outcome: 'It’s tiny. But 51% was more than half, and 49% isn’t. That changes everything.', correct: false },
+      { label: 'Its sales drop to about $500 million', outcome: 'Right. It doesn’t own more than half anymore, so it can’t count those sales.', correct: true },
+      { label: 'Its sales go down by about 2%, or maybe a bit less', outcome: 'It’s all or nothing. Own more than half, and you count 100%.', correct: false }
     ]),
     simulationFinale(
       'Group CFO: Navigating Consolidation Complexity',
@@ -4138,13 +4120,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Consolidation & Group Accounting', [
+    summaryCards('Enron’s Star Wars Companies', [
       { takeaway: 'Consolidation combines parent and subsidiary financials line-by-line, eliminating all intercompany transactions', detail: 'The result shows only external activity. Without elimination, companies could inflate revenue by trading between subsidiaries. Every intercompany sale, loan, dividend, and receivable/payable must be removed.' },
       { takeaway: 'The 50% ownership threshold triggers dramatically different financial presentation', detail: 'At 51% ownership, 100% of a subsidiary\'s revenue appears on the consolidated income statement. At 49%, that revenue vanishes, replaced by a single equity method earnings line. Same economics, radically different optics.' },
       { takeaway: 'Post-Enron reforms require VIE consolidation based on economic risk, not just ownership percentage', detail: 'Enron exploited the old rules by keeping SPEs at minimum outside equity. ASC 810 now requires consolidation when the company bears majority economic risk, closing the loophole that enabled the largest corporate fraud in history.' }
     ]),
     whatsNext(
-      'Consolidation & Group Accounting',
+      'Enron’s Star Wars Companies',
       'International Accounting Standards (IFRS vs GAAP)',
       'Explore the two major global accounting frameworks, US GAAP and IFRS, their key differences in revenue recognition, lease accounting, inventory, and financial instruments, and why convergence matters for global investors.',
       20
@@ -4169,14 +4151,14 @@ const lessons: PathwayLesson[] = [
 
   // LESSON 19, International Accounting Standards (IFRS vs GAAP)
   // ═══════════════════════════════════════════════════════════════
-  L(19,'International Accounting Standards (IFRS vs GAAP)',50,[
+  L(19,'It Won and Lost the Same Year',50,[
     // PHASE 1, HOOK
     hookOpener(
-      'International Accounting Standards (IFRS vs GAAP)',
-      'Over 140 countries use IFRS (International Financial Reporting Standards), but the world\'s largest capital market, the United States, uses its own system: US GAAP. When Daimler-Benz listed on the NYSE in 1993, converting from German standards to US GAAP turned a $370M profit into a $1B loss, same company, same year, different accounting rules. Today, a European company reporting under IFRS can capitalize development costs that a US company under GAAP must expense immediately, making the European firm appear more profitable and asset-rich. With $50 trillion+ in global equity markets split between these two frameworks, understanding their differences isn\'t academic, it\'s essential for anyone investing or operating across borders.',
-      'By the end of this lesson, you\'ll understand the key differences between IFRS and US GAAP in revenue recognition, lease accounting, inventory, R&D, and financial instruments, and how these differences affect financial analysis, cross-border comparisons, and global investment decisions.',
+      'It Won and Lost the Same Year',
+      'In 1993, the company that makes Mercedes made $370 million. But when it used US rules, it had lost $1 billion. How?',
+      'Learn how the rules can change the score.',
       'A world map split between IFRS countries and US GAAP, with key differences highlighted in a comparison table',
-      { type: 'comparison', title: "Two Accounting Worlds: IFRS vs. US GAAP", rows: [{ label: "IFRS", value: "140+ countries | Principles-based | LIFO prohibited", explain: '140 plus countries share one rulebook, so almost any foreign company you look up was written in this language, not the American one.' }, { label: "US GAAP", value: "United States | Rules-based | LIFO allowed", explain: 'One country against 140, and it still gets its own system, because that one country holds the largest stock market on earth.' }, { label: "Impact", value: "Daimler: $370M profit → $1B loss (same company, different rules)", explain: 'Same company, same year, same cars sold. The $1.37B swing between those two numbers came out of the rulebook, not out of the business.' }], footer: "Convergence efforts have narrowed but not eliminated differences", sentiment: 'positive' }
+      { type: 'comparison', title: 'Mercedes, in the Same Year', rows: [{ label: 'Using German rules', value: 'It made $370 million', explain: 'Hooray!' }, { label: 'Using US rules', value: 'It lost $1 billion', explain: 'It’s the same year, and the same cars.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Cross-border accounting confusion', detail: 'Daimler-Benz\'s 1993 NYSE listing revealed a $1.37B gap between German GAAP and US GAAP, profit vs. loss. Investors who didn\'t understand the accounting differences were misled. Even today, a European pharma company capitalizing $2B in R&D under IFRS appears more profitable than an identical US company expensing $2B under GAAP, confusing cross-border comparisons.' },
@@ -4187,30 +4169,29 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Principles vs. rules',
-      'IFRS: Principles-Based Flexibility vs. GAAP: Rules-Based Specificity',
+      'Two Rule Books',
       [
-        'IFRS is principles based: it sets broad rules and trusts judgment. US GAAP is rules based, with detailed instructions for nearly everything. IFRS runs about 2,500 pages, US GAAP over 25,000. Enron gamed GAAP\'s exact rules.',
-      'The IASB and FASB, the two standard setters, aligned big topics: revenue (IFRS 15 / ASC 606), leases (IFRS 16 / ASC 842), credit losses (IFRS 9 / ASC 326). Inventory and R&D rules still differ.'
+        'Over 140 countries use IFRS (international financial reporting standards). The US has its own rules, US GAAP (generally accepted accounting principles).',
+        'It’s like football and soccer. They’re both fair, but you can’t compare the scores. The rules are getting closer, though. That’s convergence.',
       ],
       [
-        { term: 'IFRS (International Financial Reporting Standards)', definition: 'The global accounting framework issued by the IASB, used by 140+ countries. Principles-based, emphasizing substance over form and requiring management judgment in application.', example: 'A European company deciding whether a complex arrangement is a lease applies IFRS 16 principles: does the contract convey the right to control an identified asset? Management uses judgment rather than following a specific checklist.' },
-        { term: 'US GAAP (Generally Accepted Accounting Principles)', definition: 'The US accounting framework maintained by FASB. Rules-based with over 25,000 pages of detailed guidance. Provides certainty but can enable bright-line gaming.', example: 'A US company classifying a lease follows specific ASC 842 criteria with bright-line tests for lease term, present value, and economic life. Less judgment, more predictability, but more opportunities for structuring around the rules.' },
-        { term: 'Convergence', definition: 'The ongoing effort by IASB and FASB to align IFRS and GAAP standards to improve global comparability. Major successes include revenue recognition and lease accounting. Full convergence remains unlikely.', example: 'Revenue recognition (IFRS 15 / ASC 606) uses the same 5-step model globally, one of the most successful convergence achievements. But inventory (LIFO allowed in GAAP, banned in IFRS) remains different.' }
+        { term: 'IFRS (International Financial Reporting Standards)', definition: 'The rules most of the world uses. They trust you to use good judgment.', example: '“Be home at a good time.” You have to figure out what that means.' },
+        { term: 'US GAAP (Generally Accepted Accounting Principles)', definition: 'The rules US companies use. There are a lot of them, and they’re very exact.', example: '“Be home by 9:00.” So you walk in at 8:59.' },
+        { term: 'Convergence', definition: 'When two sets of rules slowly become more alike.', example: 'Two friends keep changing their game rules, until they can finally play together.' }
       ],
       'A comparison showing IFRS principles (2,500 pages, judgment-heavy) vs. GAAP rules (25,000+ pages, specificity-heavy)',
       undefined,
       AA19_TEACH1,
       {
-        hint: 'Press each row. The top two are the rulebooks themselves, 2,500 pages against 25,000, and the bottom two show what each philosophy buys you and what it costs you when you read a filing.',
-        recap: 'The rulebook is not neutral scenery, it is part of the number. Daimler\'s $370M profit became a $1B loss with nothing about the business changing, so before you set a European filing next to an American one, undo the pieces you already know: the LIFO choice from lesson 12 and the R&D and impairment treatment that follows it.',
+        recap: 'Same company, different rules, different score. Before you compare two companies, check which rules they used.',
       }
     ),
     microCheck(
-      'Under IFRS, companies can capitalize development costs once technical feasibility is demonstrated. Under US GAAP (except software), all R&D must be expensed. A pharma company spends $500M on R&D. How does this difference affect the income statement?',
-      ['No difference', 'Under IFRS, a portion of the $500M can be capitalized (e.g., $200M in development phase), showing only $300M in expense and reporting the $200M as an intangible asset. Under US GAAP, the full $500M is expensed immediately. The IFRS company appears $200M more profitable with $200M more in assets, but the economic reality is identical.', 'US GAAP company appears more profitable', 'IFRS bans all R&D capitalization'],
+      'Two companies each spend $500 million on a new medicine. One counts it all today. The other spreads some of it out. Which one looks more profitable today?',
+      ['They look the same, because they spent the same', 'The one that spreads it out', 'The one that counts it all, because that’s stricter', 'Neither one, because new medicine never makes money'],
       1,
-      'Under IFRS, R&D in the development phase (after technical feasibility) can be capitalized. Under GAAP, all R&D is expensed (except internal-use software under ASC 350-40). A $200M capitalization means the IFRS company reports $200M less expense and $200M more in assets, a significant impact on cross-border comparisons.',
-      'IFRS allows capitalizing development costs (post-feasibility), reducing current expense and creating an intangible asset. US GAAP expenses all R&D immediately. The IFRS company shows higher profit and higher assets for identical spending.'
+      'It’s counting less of the cost today, so its profit looks bigger. It’ll count the rest later.',
+      'It’s counting less of the cost today, so its profit looks bigger. It’ll count the rest later.'
     ),
     interactiveGraph(
       'Key differences',
@@ -4239,14 +4220,14 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'CONVERGENCE & FUTURE',
-      'Where the Standards Agree, Where They Differ, and What\'s Next',
+      'What Still Doesn’t Match',
       [
-        'Both frameworks now match on revenue (ASC 606 / IFRS 15) with the same 5-step model, leases (ASC 842 / IFRS 16) on the balance sheet, and expected credit losses (ASC 326 / IFRS 9).',
-      'Differences remain: LIFO, an inventory method, is banned under IFRS; IFRS also allows asset revaluation and R&D capitalization. Two identical firms can report a $5B asset gap, so adjust P/E and EV/EBITDA before comparing.'
+        'Both now count a sale the same way. Those rules are ASC 606 / IFRS 15.',
+        'But if your building goes up in price, world rules let you write that down. That’s asset revaluation (IAS 16). In the US, you can’t.',
       ],
       [
-        { term: 'ASC 606 / IFRS 15', definition: 'The converged revenue recognition standard. Both use a 5-step model: identify contract, identify performance obligations, determine transaction price, allocate price, recognize revenue when obligations are satisfied. The most successful convergence achievement.', example: 'A US software company and a European software company both recognize SaaS revenue over the subscription period under the same 5-step model, making cross-border revenue comparisons relatively straightforward.' },
-        { term: 'Asset Revaluation (IAS 16)', definition: 'Under IFRS, companies can revalue property, plant, and equipment to fair value (upward), with gains going to Other Comprehensive Income. Prohibited under US GAAP, assets are carried at historical cost less depreciation.', example: 'A London-based real estate company revalues its buildings from $500M (historical cost) to $900M (current market). Under IFRS, assets increase by $400M. A comparable US company under GAAP keeps buildings at depreciated cost, potentially showing $300M. Same buildings, $600M difference.' }
+        { term: 'ASC 606 / IFRS 15', definition: 'Twin rules that say when a sale counts.', example: 'A phone sold in Texas and one sold in Paris get counted the same way.' },
+        { term: 'Asset Revaluation (IAS 16)', definition: 'Changing what something is worth in your books when its price changes.', example: 'You paid $100,000 for a shop, and it’s worth $300,000 now. In Germany, you can write down $300,000.' }
       ],
       'A convergence timeline showing which standards have been aligned (revenue, leases) and which remain different (inventory, R&D, impairment)',
       undefined,
@@ -4254,11 +4235,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 3, PRACTICE
-    fb('IFRS is ___ based with approximately 2,500 pages, while US GAAP is ___ based with over 25,000 pages of detailed guidance.', ['Rules; principles', 'Principles, emphasizing substance over form and requiring management judgment; rules', 'Identical; identical', 'Tax; financial'], 1),
-    q('A European pharma company under IFRS capitalizes $300M in development costs. An identical US company under GAAP expenses all $300M. How do financial metrics compare?',
-      ['They are identical', 'The IFRS company reports $300M higher assets (intangible), $300M lower expenses (current period), and therefore $300M higher current profit. However, the IFRS company will amortize the capitalized amount over its useful life, so future expenses will be higher. Same total expense over time, different timing, the IFRS company front-loads profitability.', 'The GAAP company appears more profitable', 'Neither approach affects profit'],
+    fb('World rules trust you to use good judgment. US rules give you ___.', ['almost no rules', 'lots of exact rules', 'the very same rules', 'only tax rules'], 1),
+    q('A company in France shows $300 million more profit than its twin in the US. They sell the same things. What do you check first?',
+      ['If people in France just like it a whole lot better', 'If they counted their costs the same way', 'If the French one has a much better boss', 'If the US one is about to go out of business'],
       1,
-      'IFRS capitalization creates a timing difference: current year profit is $300M higher (expense deferred), but future years show amortization expense. Total lifetime expense is identical. Analysts must adjust for this when comparing an IFRS pharma company to a GAAP peer.'
+      'It might just be the rules. If the French one spread out $300 million of costs, that’s the whole gap.'
     ),
     tr('IFRS vs. GAAP Key Differences', [
       ['Can companies use LIFO under IFRS?', 'No, IFRS prohibits LIFO. US GAAP allows it. In inflationary periods, LIFO reduces taxable income (and taxes), giving US companies a benefit unavailable to IFRS peers.', { stat: '0 of 140+ IFRS countries allow LIFO', sprite: 'tax-form' }],
@@ -4279,19 +4260,19 @@ const lessons: PathwayLesson[] = [
       ['Impairment reversal (IFRS)', 'Allows asset values to recover on the balance sheet'],
       ['Asset revaluation (IFRS)', 'Reports property at fair value instead of depreciated cost']
     ]),
-    ds('Rank these IFRS/GAAP differences from MOST to LEAST impact on cross-border comparison:', [
-      'R&D capitalization vs. expensing, $billions difference in reported assets and earnings for tech/pharma',
-      'LIFO vs. FIFO, $billions in cumulative inventory and COGS differences',
-      'Impairment reversal, allows IFRS assets to recover; GAAP write-downs are permanent',
-      'Asset revaluation, IFRS shows fair value; GAAP shows depreciated historical cost',
-      'Expense classification, nature vs. function presentation on income statement'
+    ds('Compare a US company with a German one. What do you do first?', [
+      'Get both of their reports',
+      'Check which rules each one used',
+      'Find costs they counted in different ways',
+      'Change one to match the other',
+      'Now compare their profits'
     ]),
 
     // PHASE 4, APPLY
-    sc('You\'re a global fund manager comparing a US tech company (GAAP) to a European tech company (IFRS). Both spend $1B on R&D. The European company capitalizes $400M. How do you make the comparison fair?', [
-      { label: 'Accept reported numbers, each company follows its own rules', outcome: 'Accepting unadjusted numbers means comparing a company that shows $600M in R&D expense to one that shows $1B, even though spending is identical. Your valuation metrics (P/E, operating margin) will systematically favor the IFRS company. Global fund managers who don\'t adjust for these differences make inferior investment decisions.', correct: false },
-      { label: 'Adjust the IFRS company\'s financials to GAAP-equivalent: add back $400M to R&D expense, remove $400M from intangible assets, and subtract the related amortization from prior capitalizations. This creates apples-to-apples comparison showing both companies at $1B R&D expense, enabling accurate P/E and margin comparisons.', outcome: 'Correct analytical approach. By adjusting to a common standard, you can compare operational performance without accounting method distortions. Many institutional investors maintain "shadow" adjustments in their models that convert key IFRS metrics to GAAP-equivalent (or vice versa) for cross-border portfolio decisions.', correct: true },
-      { label: 'Only invest in US companies to avoid IFRS complexity', outcome: 'Limiting your investable universe to one country is a massive competitive disadvantage. Over half of global market cap is outside the US. Understanding and adjusting for IFRS/GAAP differences is a core competency of global investing, not a reason to avoid international markets.', correct: false }
+    sc('Two companies each spent $1 billion on research. The US one counted all of it. The German one only counted $600 million so far. How do you compare them?', [
+      { label: 'Just go with the numbers they each gave you', outcome: 'You’d think the German one did $400 million better. It didn’t.', correct: false },
+      { label: 'Count all $1 billion for both of them', outcome: 'Right. Take $400 million off the German one’s profit. Now it’s a fair race.', correct: true },
+      { label: 'Only buy US companies, because it’s a lot easier', outcome: 'You’d miss most of the world, just to skip a bit of subtraction.', correct: false }
     ]),
     simulationFinale(
       'Global Analyst: Cross-Border Financial Comparison',
@@ -4327,13 +4308,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('International Accounting Standards (IFRS vs GAAP)', [
+    summaryCards('It Won and Lost the Same Year', [
       { takeaway: 'IFRS is principles-based (2,500 pages, judgment-heavy); US GAAP is rules-based (25,000+ pages, specificity-heavy)', detail: 'The philosophical difference drives practical outcomes: IFRS allows more flexibility (which can mean better representation or more manipulation), while GAAP provides more certainty (which can mean better comparability or more bright-line gaming).' },
       { takeaway: 'Key differences, LIFO, R&D capitalization, impairment reversal, and asset revaluation, can create billions in reporting gaps', detail: 'The same company under IFRS and GAAP can show materially different profit, assets, and margins. Global investors must adjust for these differences to make accurate cross-border comparisons.' },
       { takeaway: 'Convergence has aligned revenue recognition, leases, and credit losses, but major differences persist', detail: 'ASC 606/IFRS 15 (revenue) and ASC 842/IFRS 16 (leases) are now substantially similar. But inventory methods, R&D treatment, impairment models, and asset revaluation remain fundamentally different with no convergence in sight.' }
     ]),
     whatsNext(
-      'International Accounting Standards (IFRS vs GAAP)',
+      'It Won and Lost the Same Year',
       'Nonprofit & Government Accounting',
       'Explore how accounting works when the goal isn\'t profit, fund accounting, restricted vs. unrestricted net assets, government-wide vs. fund financial statements, and the unique accountability frameworks that govern $7+ trillion in US government and nonprofit spending.',
       20
@@ -4358,14 +4339,14 @@ const lessons: PathwayLesson[] = [
 
   // LESSON 20, Nonprofit & Government Accounting
   // ═══════════════════════════════════════════════════════════════
-  L(20,'Nonprofit & Government Accounting',50,[
+  L(20,'The $68 Billion Harvard Can’t Just Spend',50,[
     // PHASE 1, HOOK
     hookOpener(
-      'Nonprofit & Government Accounting',
-      'The US federal government spends over $6 trillion annually, more than the GDP of every country except China. Harvard\'s endowment ($50.7B) is larger than the GDP of 100+ countries. The American Red Cross collected $2.7B in donations after Hurricane Katrina, but congressional investigations revealed millions were misspent or unaccounted for. When the Pentagon failed its fifth consecutive audit in 2022, unable to account for $3.5 trillion in assets, it highlighted the unique challenge of government accounting: accountability without a profit motive. Nonprofit and government accounting isn\'t a simplified version of corporate accounting, it\'s an entirely different framework built around stewardship, fund restrictions, and public trust.',
-      'By the end of this lesson, you\'ll understand fund accounting, the distinction between restricted and unrestricted net assets, government-wide vs. fund financial statements (GASB standards), nonprofit financial reporting (FASB ASC 958), and the unique accountability frameworks that govern trillions in public and charitable spending.',
+      'The $68 Billion Harvard Can’t Just Spend',
+      'Harvard has $68 billion saved up. But about 80% of it came with rules, so Harvard can’t spend that however it wants. Whose rules?',
+      'Learn how money works when nobody’s trying to make a profit.',
       'A fund accounting diagram showing restricted, temporarily restricted, and unrestricted funds flowing into mission-specific programs',
-      { type: 'flow', title: "Fund Accounting: Money With Strings Attached", nodes: [{ label: "With donor", color: "#ef4444", sprite: 'gift' }, { label: "RESTRICTIONS", color: "#ef4444", sprite: 'lock' }, { label: "Without donor", color: "#F59E0B", sprite: 'wallet' }, { label: "RESTRICTIONS", color: "#F59E0B", sprite: 'key' }, { label: "ENDOWMENT", color: "#10b981", sprite: 'vault' }, { label: "(PERMANENT)", color: "#10b981", sprite: 'hourglass' }, { label: "No Profit Motive → Accountability = Primary Objective", color: "#B862ED", sprite: 'shield', explain: 'A company can point at profit and say it did well. A charity has no such number, so the only proof it can offer is showing exactly where every donor dollar landed.' }, { label: "$10M for scholarships", sprite: 'graduation-cap', explain: 'This $10M pays tuition and nothing else. If the roof leaks the same week, the school legally cannot touch a cent of it for repairs.' }, { label: "Must be used as directed", sprite: 'compass', explain: 'The instruction travels with the money forever. Spending it another way is not bad judgment, it is a breach the auditors have to report.' }, { label: "$5M general donations", sprite: 'stack-cash', explain: 'Half the size of the scholarship gift, and far more useful day to day. It is the only pot that can cover rent, salaries or that leaking roof.' }, { label: "Board decides allocation", sprite: 'arrow-split', explain: 'Nobody outside gets a vote on this $5M. That freedom is exactly why charities push so hard for unrestricted gifts.' }], footer: "Government accountability requires entirely different frameworks than corporate GAAP", sentiment: 'positive', sprite: 'funnel' }
+      { type: 'bars', title: 'Harvard’s Savings', items: [{ label: 'Money with rules', value: 80, displayValue: 'About 80%', sprite: 'lock', explain: 'Somebody said, “This is for scholarships.”' }, { label: 'Money with no rules', value: 20, displayValue: 'About 20%', sprite: 'wallet', explain: 'Harvard gets to decide.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Accountability failures', detail: 'The American Red Cross misspent millions after Hurricane Katrina, damaging donor trust. The Pentagon cannot pass a basic audit despite spending $800B+ annually. United Way\'s CEO was convicted of stealing $1.2M in donor funds. Without profit as a performance metric, accountability depends entirely on proper fund accounting and oversight.' },
@@ -4376,27 +4357,26 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Fund accounting',
-      'When Money Comes With Strings: Restricted vs. Unrestricted Resources',
+      'Money With Strings Attached',
       [
-        'Fund accounting is the foundation of nonprofit and government financial reporting. Unlike corporate accounting (one set of books tracking profit), fund accounting segregates resources into separate "funds" based on donor restrictions or legal requirements. Each fund is a self-balancing set of accounts, assets, liabilities, and fund balance, that must be tracked independently.',
-        'Nonprofit net assets (under FASB ASC 958) are classified into two categories: (1) Without donor restrictions, the board can use these resources however it sees fit. (2) With donor restrictions, donors specified how the money must be used (purpose restriction) or when (time restriction). A permanent endowment is the most restrictive: the principal can never be spent; only investment returns are available. Harvard\'s $50.7B endowment follows this model, the university spends about 5% of the endowment annually ($2.5B) while preserving the principal.',
-        'The key financial statements are different from corporate statements: nonprofits prepare a Statement of Activities (like an income statement but showing changes in net assets by restriction category), Statement of Financial Position (like a balance sheet but organized by restricted vs. unrestricted), and Statement of Functional Expenses (showing how spending breaks down between program services, management, and fundraising, the critical efficiency metric donors use).'
+        'You give a school $100 “for library books.” It can’t buy pizza with that. It’s in net assets with donor restrictions.',
+        'So each kind of money gets its own jar. That’s fund accounting. And the share that goes to the real work is the program expense ratio.',
       ],
       [
-        { term: 'Fund Accounting', definition: 'An accounting system that segregates resources into separate, self-balancing funds based on restrictions or designated purposes. Used by nonprofits and governments to demonstrate compliance with donor intent and legal requirements.', example: 'A university maintains separate funds for: unrestricted operations, scholarship endowment (restricted), building campaign (temporarily restricted), and federal research grants (restricted by granter).' },
-        { term: 'Net Assets With Donor Restrictions', definition: 'Resources that must be used for a specific purpose (purpose-restricted) or after a specific date (time-restricted). Includes permanent endowments where only income is spendable. Released from restriction when the condition is met.', example: 'A donor gives $5M to a hospital "for pediatric cancer research only." The $5M is restricted, it cannot be used for building maintenance, CEO salary, or any other purpose. When spent on qualifying research, it is released from restriction.' },
-        { term: 'Program Expense Ratio', definition: 'The percentage of total expenses spent directly on the organization\'s mission programs (vs. management and fundraising). A key metric used by Charity Navigator and donors to evaluate nonprofit efficiency.', example: 'Direct Relief spends 99% of expenses on programs, 0.5% on management, 0.5% on fundraising. The American Red Cross spends about 90% on programs. Poorly run charities may spend 50% or less on programs.' }
+        { term: 'Fund Accounting', definition: 'Keeping money in separate jars, by what it’s for.', example: 'You have one jar for a bike, and one for snacks. No borrowing!' },
+        { term: 'Net Assets With Donor Restrictions', definition: 'Money you can only use the way the giver said.', example: 'Grandma gives you $50 “for books.” You can’t spend it on games.' },
+        { term: 'Program Expense Ratio', definition: 'The part of a charity’s spending that goes to the real work.', example: 'A dog shelter spends $100. If $90 goes to the dogs, that’s 90%.' }
       ],
       'A flowchart showing how donations flow into restricted vs. unrestricted funds and then into program, management, and fundraising expenses',
       undefined,
       AA20_TEACH1
     ),
     microCheck(
-      'A nonprofit receives a $1M donation "for building a new library." In which net asset category is this recorded?',
-      ['Without donor restrictions, all donations are unrestricted', 'With donor restrictions, the donor specified the purpose (library construction). The $1M is purpose-restricted and cannot be used for any other activity. When the library is built and the funds are spent on construction, the restriction is released and the amount moves to "without donor restrictions" on the Statement of Activities.', 'As revenue, nonprofits don\'t have net assets', 'As a liability until the library is built'],
+      'Somebody gives your school $1 million “for a new gym.” Then the roof breaks. Can the school use the gym money to fix it?',
+      ['Yes, because the school knows what it needs the most', 'No, since that money is only for a gym', 'Yes, if it promises to put it back later on', 'No, because a school can’t ever fix its own roof'],
       1,
-      'Correct! The donation is purpose-restricted: the donor specified it must be used for library construction. It is recorded as an increase in "net assets with donor restrictions." When the library is actually built and the money is spent as directed, the restriction is satisfied and the amount is reclassified as a release from restriction.',
-      'Donor specified purpose = restricted. The $1M is reported in "net assets with donor restrictions" until the library is built, at which point the restriction is released.'
+      'The giver said what it’s for. The school has to ask them before it does anything else with it.',
+      'The giver said what it’s for. The school has to ask them before it does anything else with it.'
     ),
     interactiveGraph(
       'Government accounting',
@@ -4426,32 +4406,30 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Nonprofit financial analysis',
-      'Evaluating Organizations Without a Bottom Line',
+      'How to Check a Charity',
       [
-        'Nonprofit financial analysis replaces profitability metrics with accountability metrics. The program expense ratio (program expenses / total expenses) measures mission efficiency, top nonprofits exceed 85%. The fundraising efficiency ratio (fundraising expense / total contributions) measures cost-effectiveness of donor acquisition, top performers spend less than $0.10 per dollar raised. The working capital ratio (current assets / current liabilities) ensures the organization can meet near-term obligations.',
-        'Endowment spending policy is critical for universities and foundations. The standard "5% rule" (spending 5% of endowment value annually) aims to preserve purchasing power indefinitely: if the endowment earns 8% and inflation is 3%, the 5% spending leaves 3% for real growth. Harvard\'s $50.7B endowment at 5% spending = $2.5B annual budget contribution. But in market downturns, 5% of a declining base means less actual spending, creating painful budget cuts.',
-        'Form 990 is the public tax return that all nonprofits file with the IRS. It discloses revenues, expenses, officer compensation, top contractors, and program descriptions. Unlike corporate tax returns (private), Form 990 is publicly available, anyone can look up any nonprofit\'s finances on GuideStar/Candid. This transparency is the primary accountability mechanism for the $400B+ US nonprofit sector.'
+        'Look up a charity’s form 990. It’s free, and it shows where the money went. Good ones have a high program expense ratio.',
+        'A school with big savings might only spend 5% a year. That’s its endowment spending rate. The rest keeps growing.',
       ],
       [
-        { term: 'Program Expense Ratio', definition: 'Program expenses divided by total expenses. Measures what percentage of spending goes directly to the mission. Industry benchmark: >75% acceptable, >85% good, >90% excellent. Below 65% raises red flags.', example: 'Feeding America: 98% program ratio (almost every dollar feeds people). A poorly rated charity might spend 50% on fundraising galas and executive salaries, leaving only 50% for the mission.' },
-        { term: 'Form 990', definition: 'The annual information return filed by tax-exempt organizations with the IRS. Publicly available and discloses revenue, expenses, compensation, governance, and programs. The primary transparency tool for nonprofit accountability.', example: 'Anyone can search GuideStar for any US nonprofit\'s Form 990. Donors use it to verify that organizations spend responsibly before giving. Investigative journalists use it to uncover excessive executive compensation or program inefficiency.' },
-        { term: 'Endowment Spending Rate', definition: 'The percentage of endowment value distributed annually for operations. Typically 4-5% to balance current spending needs with long-term principal preservation. Too high a rate depletes the endowment; too low starves current programs.', example: 'Yale\'s endowment targets 5.25% spending. On a $41B endowment, that is $2.15B annually. If markets crash 20%, the endowment drops to $33B and 5.25% spending is only $1.73B, a $420M budget cut from market losses alone.' }
+        { term: 'Program Expense Ratio', definition: 'The part of a charity’s spending that goes to the real work.', example: 'A food bank spends $10. If $9 buys food, that’s 90%.' },
+        { term: 'Form 990', definition: 'A report most charities send to the IRS each year. Anybody can read it.', example: 'Want to know what the boss of a charity gets paid? It’s in there.' },
+        { term: 'Endowment Spending Rate', definition: 'How much of its savings a school or charity spends each year.', example: 'You have $100 saved, and you spend $5 a year. If it grows $8, you’ll never run out.' }
       ],
       'A dashboard showing nonprofit metrics: program expense ratio, fundraising efficiency, working capital ratio, and endowment growth',
       undefined,
       AA20_TEACH2,
       {
-        hint: 'Press any of the four metrics and I will turn it into dollars at a real charity.',
-        recap: 'A nonprofit has no bottom line, so these four numbers do the job profit does everywhere else: program expense ratio is the margin, and Form 990 puts it in public where anyone can check. The ratio work from lesson 2 still applies, you are just measuring whether the money went where donors were told it would, not whether anyone got rich.',
+        recap: 'If somebody says what their gift is for, that’s a promise. Before you give, look up where the money goes.',
       }
     ),
 
     // PHASE 3, PRACTICE
-    fb('Nonprofit net assets are classified as either "with donor ___" or "without donor ___," based on whether the donor specified how the money must be used.', ['Approval; approval', 'Restrictions, donors can restrict gifts by purpose (build a library), time (spend after 2025), or permanently (endowment principal); restrictions', 'Receipts; receipts', 'Permission; permission'], 1),
-    q('A city\'s General Fund shows $50M in property tax bills sent in November. Under modified accrual, how much revenue is recognized if 90% is expected to be collected by January 31 (within 60 days)?',
-      ['$50M, the bills were sent', '$45M, under modified accrual, revenue is recognized when measurable and available (collectible within 60 days of year-end). 90% of $50M = $45M is expected to be collected in time. The remaining $5M is deferred until collected.', '$0, cash hasn\'t been received yet', '$25M'],
+    fb('If a giver says what their money is for, it comes with ___.', ['a tax bill', 'strings attached', 'free pizza', 'a refund'], 1),
+    q('Charity A spends 90 cents of each dollar helping people. Charity B spends 40 cents. You give $50. How much more help do you get with Charity A?',
+      ['$5 more', '$25 more', '$45 more', '$50 more'],
       1,
-      'Modified accrual recognizes revenue when measurable and available. "Available" means collectible within 60 days of year-end. Since 90% ($45M) is expected within the 60-day window, $45M is recognized as current-year revenue. The $5M expected later is deferred.'
+      '90% of $50 is $45. 40% of $50 is $20. So that’s $25 more.'
     ),
     tr('Nonprofit & Government Accounting Essentials', [
       ['What is fund accounting?', 'An accounting system that segregates resources into separate funds based on donor restrictions or legal requirements. Each fund is self-balancing with its own assets, liabilities, and fund balance.', { stat: '14,000+ separate funds sit inside Harvard\'s endowment alone', sprite: 'piggy-bank' }],
@@ -4472,19 +4450,19 @@ const lessons: PathwayLesson[] = [
       ['Program Expense Ratio', 'Measure percentage of spending on mission vs. overhead'],
       ['Form 990', 'Public tax return providing nonprofit financial transparency']
     ]),
-    ds('Rank these government fund types from MOST general to MOST specific purpose:', [
-      'General Fund, unrestricted operating fund for all general services',
-      'Special Revenue Fund, restricted for specific purposes like road maintenance',
-      'Capital Projects Fund, for major construction and infrastructure projects',
-      'Debt Service Fund, specifically for bond principal and interest payments',
-      'Enterprise Fund, self-sustaining business-type activities like water utilities'
+    ds('You give $20 to a shelter for dog food. What happens to it?', [
+      'You say it’s for dog food',
+      'It goes in the dog food jar',
+      'The shelter buys dog food',
+      'It writes down what it spent',
+      'It shows everybody on its Form 990'
     ]),
 
     // PHASE 4, APPLY
-    sc('You\'re on the board of a nonprofit hospital. A donor gives $10M "for pediatric cancer research." The CEO wants to use $2M for general operating expenses because the hospital is facing a cash crunch. Can the board approve this?', [
-      { label: 'Yes, the board has discretion over all funds', outcome: 'Using restricted funds for unauthorized purposes violates donor intent and potentially constitutes fraud. Donors can sue for misuse of restricted gifts. The state attorney general can investigate. The organization risks losing tax-exempt status. Restricted means restricted, the board cannot override donor intent regardless of financial pressure.', correct: false },
-      { label: 'No, the $10M is donor-restricted for pediatric cancer research only. Using any portion for general operations violates the restriction, potentially constitutes breach of fiduciary duty, and could trigger donor lawsuits, AG investigation, and loss of tax-exempt status. The board should address the cash crunch through other means: unrestricted fundraising, a line of credit, or expense reductions.', outcome: 'Correct. Donor restrictions are legally binding. The board\'s fiduciary duty is to honor restrictions, not to redirect restricted funds based on operational convenience. The American Red Cross faced congressional investigation precisely because of perceived misuse of restricted Katrina funds.', correct: true },
-      { label: 'Use $2M now and repay the restricted fund later', outcome: '"Borrowing" from restricted funds is still a violation. There is no guarantee the fund will be repaid, and the practice masks the organization\'s true financial condition. This is how nonprofit financial scandals begin, small "temporary" diversions that become permanent.', correct: false }
+    sc('You help run a kids’ hospital. It got $10 million for cancer research. Now it’s short on cash, and the boss wants $2 million of that to pay bills. What do you say?', [
+      { label: '“Sure, because the hospital really needs it”', outcome: 'It isn’t the hospital’s to move. It could get sued, and nobody would trust it again.', correct: false },
+      { label: '“No, but let’s call the giver and ask”', outcome: 'Right. It’s up to the giver to change the rule. They might even help with the bills.', correct: true },
+      { label: '“OK, as long as we put it all back next year”', outcome: 'Borrowing it still breaks the promise. And what if there’s no money next year?', correct: false }
     ]),
     simulationFinale(
       'Nonprofit CFO: Stewardship Under Pressure',
@@ -4520,13 +4498,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Nonprofit & Government Accounting', [
+    summaryCards('The $68 Billion Harvard Can’t Just Spend', [
       { takeaway: 'Fund accounting segregates resources by restriction, donor-restricted funds cannot be redirected regardless of operational needs', detail: 'Nonprofit net assets are classified as "with donor restrictions" or "without donor restrictions." Violating restrictions can trigger donor lawsuits, AG investigation, and loss of tax-exempt status. The Red Cross Katrina controversy demonstrated the consequences.' },
       { takeaway: 'Government accounting uses dual-perspective reporting: government-wide (accrual) and fund-level (modified accrual)', detail: 'Government-wide statements show the full economic picture. Fund statements show current spendable resources. Together, they give legislators, citizens, and bond investors the information needed for oversight. The Pentagon\'s failure to pass audit shows how far some entities are from this ideal.' },
       { takeaway: 'Without profit as a metric, accountability depends on program expense ratios, Form 990 transparency, and proper fund tracking', detail: 'Top nonprofits spend 85%+ of expenses on mission programs. Form 990 provides public transparency. Endowment spending policies (typically 5%) balance current mission with long-term preservation. These mechanisms replace market discipline in the nonprofit world.' }
     ]),
     whatsNext(
-      'Nonprofit & Government Accounting',
+      'The $68 Billion Harvard Can’t Just Spend',
       'Managerial Accounting & Decision Making',
       'Learn how managers use internal accounting information, cost-volume-profit analysis, relevant costs, make-or-buy decisions, and transfer pricing, to make decisions that don\'t appear in external financial statements but drive operational performance.',
       20
@@ -4551,14 +4529,14 @@ const lessons: PathwayLesson[] = [
 
   // LESSON 21, Managerial Accounting & Decision Making
   // ═══════════════════════════════════════════════════════════════
-  L(21,'Managerial Accounting & Decision Making',55,[
+  L(21,'The $50 Seat on a $300 Flight',55,[
     // PHASE 1, HOOK
     hookOpener(
-      'Managerial Accounting & Decision Making',
-      'In 2013, Apple decided to manufacture the Mac Pro in Austin, Texas instead of China, a "make" decision that cost $1,000+ more per unit because specialized screws, machining, and supply chains weren\'t available domestically. Boeing\'s decision to outsource 787 Dreamliner components to 50+ suppliers across 10 countries saved $5B in upfront costs but caused $28B in delays and quality problems. Netflix\'s 2007 decision to invest $40M in streaming (when DVD rental was generating $1.2B in revenue) seemed irrational by traditional cost analysis, but the relevant cost was the future obsolescence of DVDs, not their current profitability. Managerial accounting provides the framework for these decisions: cost-volume-profit analysis, relevant cost identification, and make-or-buy analysis that determines whether companies thrive or die.',
-      'By the end of this lesson, you\'ll understand CVP analysis and break-even calculations, contribution margin, relevant vs. sunk costs in decision making, make-or-buy decisions, special order pricing, and how internal accounting information drives the operational decisions that external financial statements never show.',
+      'The $50 Seat on a $300 Flight',
+      'A plane’s about to leave with an empty seat. A ticket’s usually $300. Somebody offers $50. Should the airline take it?',
+      'Learn which costs matter when you decide, and which to ignore.',
       'A break-even chart showing fixed costs, variable costs, total revenue, and the break-even point where profit begins',
-      { type: 'flow', title: "Break-Even Analysis: Where Revenue Meets Total Cost", nodes: [{ label: "Break-Even", color: "#F59E0B", sprite: 'scales', explain: 'This is a crossing point, not a goal. Everything left of it is loss and everything right of it is profit, and the entire chart exists to pin down that one number.' }, { label: "Units Sold →", sprite: 'cart', explain: 'Volume is the only thing moving along this axis. Price and cost per unit are held still on purpose, so you can see what selling one more unit actually does.' }, { label: "Fixed Costs", sprite: 'bill', explain: 'This line is flat. Rent does not care whether you sold 10 units or 10,000, which is exactly why the first week of every month feels so brutal.' }, { label: "Total Cost", sprite: 'calculator', explain: 'Total cost never starts at zero. It starts up at the fixed cost line and climbs by the variable cost of each unit from there.' }, { label: "Revenue", sprite: 'stack-cash', explain: 'Revenue does start at zero, and it climbs steeper than total cost. The gap between the two slopes is the contribution margin, and it is what lets revenue catch up.' }], footer: "Profit zone", sentiment: 'positive', sprite: 'target' }
+      { type: 'comparison', title: 'One Empty Seat (Example)', rows: [{ label: 'Leave it empty', value: 'You get $0', explain: 'The plane’s leaving anyway.' }, { label: 'Sell it for $50', value: 'You’re $40 ahead', explain: 'One more person costs about $10 in snacks and fuel.' }, { label: 'The pilot and the plane', value: 'They don’t matter now', explain: 'You pay for them either way.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Decision-making failures', detail: 'Boeing outsourced 787 components to save $5B upfront, ignoring the relevant costs of coordination, quality control, and integration across 50+ suppliers. The result: $28B in delays, massive quality issues, and a program that may never recover its total investment. The sunk cost fallacy kept Boeing invested in the outsourcing strategy long after problems were apparent.' },
@@ -4569,26 +4547,26 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'CVP analysis',
-      'Cost-Volume-Profit: The Foundation of Every Business Decision',
+      'What Does One More Cost?',
       [
-        'Cost-volume-profit analysis, called CVP, shows how costs, volume and price change profit. Contribution margin is price minus variable cost per unit. Break-even is fixed costs divided by contribution margin: $1M of fixed costs and $50 margin means 20,000 units.',
-      'Below 20,000 units you lose money. Above 20,000, profit. High fixed costs mean high operating leverage: small sales swings move profit a lot. Airlines are extreme, one extra seat at $200 adds nearly $200 to profit.'
+        'Take your price, minus what one more costs you. That’s your contribution margin. When you’ve sold enough to cover the rest, that’s your break-even point.',
+        'A plane costs almost the same full or empty. So after break-even, each seat’s nearly all profit. That’s operating leverage.',
       ],
       [
-        { term: 'Contribution Margin', definition: 'Selling price per unit minus variable cost per unit. The amount each unit "contributes" toward covering fixed costs and generating profit. The most important number in managerial accounting.', example: 'A coffee shop sells lattes for $5.00. Variable costs (milk, cup, syrup, labor per cup): $1.50. Contribution margin: $3.50. Each latte contributes $3.50 toward covering rent, equipment, and salaries.' },
-        { term: 'Break-Even Point', definition: 'The volume at which total revenue equals total costs (profit = $0). Calculated as Fixed Costs / Contribution Margin per Unit. Below break-even: loss. Above: profit.', example: 'Fixed costs: $10,000/month (rent, equipment, salaries). CM per latte: $3.50. Break-even: $10,000 / $3.50 = 2,857 lattes/month. Below 2,857: the shop loses money. Above: every additional latte adds $3.50 to profit.' },
-        { term: 'Operating Leverage', definition: 'The degree to which a company\'s costs are fixed vs. variable. High operating leverage means small revenue changes create large profit swings. Measured as Contribution Margin / Operating Income.', example: 'An airline with $100M in revenue and $90M in mostly-fixed costs has $10M profit. A 10% revenue increase adds $10M in contribution margin (mostly variable-cost-free), doubling profit to $20M. But a 10% decline wipes out all profit.' }
+        { term: 'Contribution Margin', definition: 'What’s left from one sale after you pay to make it.', example: 'You sell a $15 shirt that cost you $5. That’s $10.' },
+        { term: 'Break-Even Point', definition: 'How many you need to sell so you don’t lose money.', example: 'Your printer was $300, and you make $10 a shirt. You need to sell 30.' },
+        { term: 'Operating Leverage', definition: 'When most of your costs are fixed, so a few more sales change your profit a lot.', example: 'A movie theater pays for the screen anyway. So ten more people is almost all profit.' }
       ],
       'A CVP chart showing fixed costs as a horizontal line, total costs as an upward-sloping line, revenue as a steeper line, and the break-even intersection',
       undefined,
       AA21_TEACH1
     ),
     microCheck(
-      'A product sells for $80 with $30 variable cost per unit. Fixed costs are $200,000. What is the break-even point in units?',
-      ['2,500 units', '4,000 units, Contribution margin = $80 - $30 = $50 per unit. Break-even = $200,000 / $50 = 4,000 units. At 4,000 units: Revenue ($320,000) = Variable costs ($120,000) + Fixed costs ($200,000). Each unit beyond 4,000 adds $50 directly to profit.', '6,667 units', '8,000 units'],
+      'You sell phone cases for $80. Each one costs you $30. Your rent is $2,000 a month. How many do you need to sell to break even?',
+      ['25', '40', '67', '100'],
       1,
-      'CM = $80 - $30 = $50/unit. Break-even = $200,000 / $50 = 4,000 units. At 4,000 units: $320K revenue - $120K variable - $200K fixed = $0 profit. Unit 4,001 contributes $50 to profit.',
-      'Break-even = Fixed Costs / Contribution Margin per Unit = $200,000 / ($80 - $30) = $200,000 / $50 = 4,000 units.'
+      'Each one leaves you $50. $2,000 divided by $50 is 40 cases.',
+      'Each one leaves you $50. $2,000 divided by $50 is 40 cases.'
     ),
     interactiveGraph(
       'Relevant costs',
@@ -4618,31 +4596,30 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Make-or-buy & special orders',
-      'Decision Frameworks That Drive Operational Strategy',
+      'Three Big Decisions',
       [
-        'Make or buy: compare your cost with a supplier\'s price. Variable $30 plus avoidable fixed $5 is $35, above a $32 quote, so buy. If that $5 stays and spare capacity is worth $0, internal cost is $30: make.',
-      'Special order: take it if price beats extra cost. Normal price $100, variable cost $60, a one-time 5,000-unit order at $70 adds $10 each, $50,000 total, if you have spare capacity. Closing a division only helps if its costs disappear.'
+        'Make it, or pay someone else to? That’s a make-or-buy decision. Someone wants a lot of them for less? That’s a special order.',
+        'Closing part of your business is segment discontinuation. Each time, only count the costs that would change.',
       ],
       [
-        { term: 'Make-or-Buy Decision', definition: 'Comparing the relevant costs of internal production against external purchase price. Relevant internal costs: variable manufacturing costs, avoidable fixed costs, and opportunity costs of capacity. Irrelevant: allocated overhead that doesn\'t change.', example: 'A car manufacturer considers outsourcing brake assemblies. Internal variable cost: $45/unit. Supplier price: $50/unit. Even though the supplier is more expensive, if internal capacity could be used for a product contributing $15/unit, the opportunity cost makes outsourcing cheaper ($50 vs. $45 + $15 = $60).' },
-        { term: 'Special Order', definition: 'A one-time order at below normal price. Accept if the price exceeds incremental cost AND spare capacity exists. If capacity is constrained, must include opportunity cost of displaced regular sales.', example: 'A hotel with 200 rooms normally charges $200/night with 80% occupancy (160 rooms). A tour group offers $120/night for 30 rooms. Variable cost: $40/room. Contribution: $80/room x 30 = $2,400. Accept, the hotel has 40 empty rooms (spare capacity).' },
-        { term: 'Segment Discontinuation', definition: 'Analysis of whether to close a division, product line, or store. Compare the contribution margin of the segment against its avoidable costs. If the segment covers its avoidable costs and contributes toward common fixed costs, closure makes the company worse off.', example: 'A store generates $500K revenue and $400K total costs. But $100K of those costs are allocated corporate overhead that continues regardless. Avoidable costs: $300K. Contribution: $200K above avoidable costs. Closing the store loses $200K in contribution.' }
+        { term: 'Make-or-Buy Decision', definition: 'Choosing between making something and paying somebody else to.', example: 'Do you bake the cake for $12, or buy one for $10?' },
+        { term: 'Special Order', definition: 'One big order, at a lower price than you usually charge.', example: 'A team wants 50 shirts for $8 each. They cost you $5. You make $150.' },
+        { term: 'Segment Discontinuation', definition: 'Shutting down one part of a business.', example: 'A store stops selling shoes, but it keeps selling hats.' }
       ],
       'A decision tree showing make-or-buy analysis with relevant costs on each branch',
       undefined,
       AA21_TEACH2,
       {
-        hint: 'Press each of the four boxes. Three of them are comparisons you actually sit down and run, and the fourth is the pile of numbers you are supposed to refuse to look at.',
-        recap: 'Lesson 7 taught you how to build the break-even number. This slide is about what to leave out of every number after it. Boeing\'s $15B and that $20 of overhead per unit both feel like money, and both are real money, but neither one changes depending on what you decide next. A cost only counts if it is in the future and if it comes out different under the two options. Everything else goes in the red box.',
+        recap: 'Before you decide, ask, “Which costs would change?” Forget the rest, even if you already spent a lot.',
       }
     ),
 
     // PHASE 3, PRACTICE
-    fb('The break-even point in units equals ___ divided by the ___ per unit.', ['Revenue; profit', 'Fixed costs, the total costs that don\'t change with volume; contribution margin', 'Total costs; selling price', 'Variable costs; fixed cost'], 1),
-    q('You spent $500K developing a product that now costs $25/unit variable to produce. A competitor offers to supply it for $22/unit. Should you outsource?',
-      ['No, we\'ve already invested $500K in development', 'Yes, the $500K development cost is sunk (cannot be recovered regardless of decision). The relevant comparison is $25/unit (internal variable cost) vs. $22/unit (external price). Outsourcing saves $3/unit. If you produce 50,000 units, that is $150,000 in savings. Any consideration of the $500K "investment" is the sunk cost fallacy.', 'Only if the competitor is reliable', 'Need more information about fixed costs'],
+    fb('To break even, divide your ___ by what you make on each sale.', ['total sales', 'fixed costs', 'taxes', 'best price'], 1),
+    q('You spent $500 learning to make T-shirts. Each one costs you $25 to make. A shop can make them for $22. What do you do?',
+      ['Keep making them, since you already spent the $500', 'Buy from the shop, and save $3 each', 'Do half of each, so you don’t waste all of the $500', 'Raise your price until you get your $500 back'],
       1,
-      'Classic sunk cost scenario. The $500K is gone regardless. The forward-looking comparison: $25 internal vs. $22 external = $3/unit savings. However, you should also consider qualitative factors: supplier reliability, quality control, lead times, and the opportunity cost of the freed internal capacity.'
+      'The $500 is gone either way. All that matters now is $25 or $22.'
     ),
     tr('Managerial Accounting Decision Tools', [
       ['What is contribution margin?', 'Selling price minus variable cost per unit. The amount each unit contributes toward covering fixed costs and generating profit. The foundation of CVP analysis.', { stat: '$5.00 price, $1.50 variable cost, $3.50 left over per latte', sprite: 'coin' }],
@@ -4650,10 +4627,10 @@ const lessons: PathwayLesson[] = [
       ['When should you accept a special order below normal price?', 'When the order price exceeds incremental (variable) cost AND the company has spare capacity. If capacity is full, include the opportunity cost of displaced regular customers.', { stat: '$120 a room, $40 to turn it over, $2,400 across 30 empty rooms', sprite: 'handshake' }],
       ['What costs are relevant in make-or-buy?', 'Future costs that differ between making and buying: variable production costs, avoidable fixed costs, and opportunity costs of capacity. Irrelevant: sunk costs, allocated overhead that continues regardless.', { stat: '$40 variable beats a $45 quote once you drop the $20 of overhead', sprite: 'funnel' }]
     ]),
-    pc('Break-Even and Profit Analysis', [
-      { prompt: 'Price: $120/unit. Variable cost: $45/unit. What is the contribution margin?', options: ['$75', '$45', '$120', '$165'], correct: 0 },
-      { prompt: 'Fixed costs: $300,000. Contribution margin: $75/unit. What is the break-even point?', options: ['2,500 units', '4,000 units', '6,667 units', '3,000 units'], correct: 1 },
-      { prompt: 'Target profit: $150,000. Fixed costs: $300,000. CM: $75/unit. How many units must be sold?', options: ['4,000 units', '6,000 units', '2,000 units', '8,000 units'], correct: 1 }
+    pc('Run a Snack Box Business', [
+      { prompt: 'You sell a box for $12. It costs you $4.50. What do you make on each one?', options: ['$7.50', '$4.50', '$12.00', '$16.50'], correct: 0, explanation: '$12 minus $4.50 is $7.50.' },
+      { prompt: 'Your rent is $300. How many boxes until you break even?', options: ['25', '30', '40', '67'], correct: 2, explanation: '$300 divided by $7.50 is 40 boxes.' },
+      { prompt: 'You want to make $150 on top of that. How many boxes do you need?', options: ['20', '60', '45', '100'], correct: 1, explanation: 'You need $450 in all. Divide that by $7.50, and it’s 60 boxes.' },
     ]),
     tf([
       { s: 'Sunk costs should be included in decision analysis because they represent real money spent', a: false },
@@ -4670,10 +4647,10 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    sc('A division reports a $2M "loss" after allocated corporate overhead of $3M. The division\'s revenue is $10M and its avoidable costs are $9M. Should you close the division?', [
-      { label: 'Yes, it\'s losing $2M per year', outcome: 'The $2M "loss" includes $3M in allocated corporate overhead that WON\'T disappear if the division closes. Avoidable costs: $9M. Revenue: $10M. The division contributes $1M above its avoidable costs, money that helps cover corporate overhead. Closing the division doesn\'t save $2M; it LOSES $1M in contribution margin. Total company profit drops by $1M.', correct: false },
-      { label: 'No, the division contributes $1M above its avoidable costs ($10M revenue - $9M avoidable costs = $1M contribution). The $3M in allocated corporate overhead continues regardless of closure. Closing the division would shift the $3M allocation to other divisions and reduce total company profit by $1M. The division should be kept open unless its avoidable costs can be reduced further.', outcome: 'Correct. This is one of the most common errors in segment analysis: concluding a segment is unprofitable based on allocated overhead. The relevant test: does the segment cover its avoidable costs and contribute toward common costs? At $1M contribution, this division is helping the company, not hurting it.', correct: true },
-      { label: 'Need more data, the allocated overhead might be avoidable', outcome: 'Good instinct to question the overhead allocation. But the problem states that the $3M is allocated corporate overhead, which by definition continues regardless. If some of the $3M were actually avoidable (e.g., a divisional manager who would be eliminated), that portion would reduce the contribution. But as stated, the full $3M is unavoidable, and the division should stay open.', correct: false }
+    sc('One part of a company brings in $10 million, and costs $9 million to run. It also gets a $3 million bill for the main office, so it “loses” $2 million. Do you close it?', [
+      { label: 'Yes, because it’s losing $2 million every year', outcome: 'The main office costs the same without it. You’d lose the $1 million it really brings in.', correct: false },
+      { label: 'No, since it really brings in $1 million', outcome: 'Right. That’s $10 million minus $9 million. The office bill won’t go away if you close it.', correct: true },
+      { label: 'Yes, but wait until the end of the year to do it', outcome: 'Waiting doesn’t fix the math. Closing it makes the company $1 million poorer each year.', correct: false }
     ]),
     simulationFinale(
       'Operations VP: Critical Make-or-Buy Decisions',
@@ -4709,13 +4686,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Managerial Accounting & Decision Making', [
+    summaryCards('The $50 Seat on a $300 Flight', [
       { takeaway: 'Contribution margin (Price - Variable Cost) drives all CVP analysis: break-even, target profit, and operating leverage', detail: 'Break-even = Fixed Costs / CM per unit. Every unit above break-even contributes its full margin to profit. High operating leverage (high fixed costs) amplifies both gains and losses from volume changes.' },
       { takeaway: 'Only relevant costs, future costs that differ between alternatives, should influence decisions; sunk costs are irrelevant', detail: 'The sunk cost fallacy (continuing because of past investment) and the allocated overhead fallacy (closing segments based on unavoidable overhead allocation) are the two most common and costly errors in business decision-making.' },
       { takeaway: 'Make-or-buy, special orders, and segment decisions all follow the same principle: compare relevant costs', detail: 'Make-or-buy: variable + avoidable fixed + opportunity cost vs. external price. Special orders: accept if price > incremental cost with spare capacity. Segments: keep if contribution exceeds avoidable costs, regardless of allocated overhead.' }
     ]),
     whatsNext(
-      'Managerial Accounting & Decision Making',
+      'The $50 Seat on a $300 Flight',
       'Advanced Financial Statement Analysis',
       'Master the analyst\'s toolkit: DuPont decomposition, quality of earnings analysis, cash flow forensics, and the red flags that signal financial manipulation, the skills that separate sophisticated investors from the crowd.',
       25
@@ -4740,14 +4717,14 @@ const lessons: PathwayLesson[] = [
 
   // LESSON 22, Advanced Financial Statement Analysis
   // ═══════════════════════════════════════════════════════════════
-  L(22,'Advanced Financial Statement Analysis',55,[
+  L(22,'The Students Who Caught Enron',55,[
     // PHASE 1, HOOK
     hookOpener(
-      'Advanced Financial Statement Analysis',
-      'In 2001, Enron reported $101 billion in revenue and a $1 billion profit, but its cash flow from operations was NEGATIVE. The divergence between accrual earnings and cash flow was the clearest red flag of fraud. In 2020, Wirecard, a $24 billion German fintech darling, collapsed when auditors discovered that $2.1 billion in reported cash simply didn\'t exist. Meanwhile, investors who understand DuPont analysis could have spotted that GE\'s 20%+ ROE was driven entirely by leverage (debt), not operational excellence, predicting the company\'s eventual crisis years before it hit. Advanced financial statement analysis isn\'t about reading numbers; it\'s about reading between the lines to find what companies are hiding.',
-      'By the end of this lesson, you\'ll master DuPont decomposition, quality of earnings analysis, cash flow forensics, Beneish M-Score for manipulation detection, and the specific red flags that identify financial fraud before it becomes headline news.',
+      'The Students Who Caught Enron',
+      'In 1998, six Cornell students checked Enron’s numbers, and said to sell it. Three years later, it was broke. What did they see?',
+      'Learn two tools that show what’s hiding behind a big number.',
       'A DuPont decomposition tree breaking ROE into profit margin, asset turnover, and financial leverage components',
-      { type: 'flow', title: "DuPont Analysis: Decomposing ROE Into Its Drivers", nodes: [{ label: "ROE = 20%", color: "#B862ED", sprite: 'chart-up', explain: 'Twenty cents of profit a year for every dollar the owners put in, and the number that bonuses, screens and shareholder letters all key off. That is exactly why it is worth taking apart: two companies can both print 20% and be nothing alike underneath.' }, { label: "Profit Margin", color: "#10b981", sprite: 'price-tag', explain: 'The share of each sales dollar that survives every cost, tax and interest payment. It is the lever you move by charging more or spending less, and it is the slowest of the three to change.' }, { label: "Asset Turnover", color: "#F59E0B", sprite: 'cart', explain: 'How many sales dollars each dollar of assets produces in a year. It is the volume term next to margin\'s price term: Walmart earns half the margin per sale that GE did and still keeps up, because it makes two and a half times as many sales per dollar of assets.' }, { label: "Equity Multiplier", color: "#ef4444", sprite: 'ladder', explain: 'The odd one out: you can raise it tomorrow without selling a single extra unit, just by borrowing. So an ROE climbing while margin sits still is usually a borrowing story, not a business story.' }, { label: "GE: 20% ROE masked by 4x leverage → eventual crisis", color: "#ef4444", sprite: 'crack', explain: 'Multiply it out: 0.05 x 1.0 x 4.0 = 0.20. Strip the leverage and the same company returns 5%, so three quarters of that headline came from debt. When earnings fell, the 4x scaled the fall exactly the way it had scaled the gain.' }, { label: "Return on Equity", sprite: 'target', explain: 'Write the three terms out and the middle pieces cancel: revenue over revenue, assets over assets, leaving net income over equity. So DuPont adds nothing to the total you met in lesson 2, it only tells you which of the three parts produced it.' }, { label: "5% (Net Inc / Rev)", sprite: 'receipt', explain: 'GE kept five cents on the dollar and paid the other ninety five out to suppliers, staff, lenders and the tax authority. At that thinness a three cent move in costs takes more than half the profit with it, so a mediocre year reads as a collapse.' }, { label: "1.0x (Rev / Assets)", sprite: 'stopwatch', explain: 'One full lap of the asset base per year. Part of what sat in that denominator was GE Capital\'s lending book, and a loan portfolio does not push out sales the way a turbine plant does, which is much of why this term stayed so low.' }, { label: "4.0x (Assets / Equity)", sprite: 'scale-tip', explain: 'Four dollars of assets sitting on one dollar of owner money, which means lenders funded the other three. Put it back into the accounting equation from lesson 1: if asset values drop 25%, the owners\' dollar is gone and the lenders own what is left.' }], footer: "High ROE from debt is fragile, any earnings decline is amplified", sentiment: 'positive', sprite: 'arrow-split' }
+      { type: 'comparison', title: 'What People Said About Enron in 1998', rows: [{ label: 'Lots of experts', value: '“Buy it!”', explain: 'They looked at how fast it was growing.' }, { label: 'Six students', value: '“Sell it.”', explain: 'They ran a test, and it said somebody might be playing with the numbers.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Analysis failures', detail: 'Investors who relied on Enron\'s reported $101B revenue missed that operating cash flow was negative, the clearest fraud indicator. Wirecard investors trusted $2.1B in "cash" that didn\'t exist because they never verified the quality of earnings. GE\'s 20% ROE looked impressive until DuPont analysis revealed it was 80% leverage, a house of cards that collapsed when earnings dipped.' },
@@ -4758,25 +4735,25 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'DuPont decomposition',
-      'Breaking ROE Into Profit Margin, Efficiency, and Leverage',
+      'Break the Number Apart',
       [
-        'DuPont analysis splits Return on Equity, profit as a share of owner money, into three parts: profit margin x asset turnover x equity multiplier, which measures leverage from debt. A 20% ROE can come from any mix.',
-      'Example: 5% margin, 1x turnover and 4x leverage give 20% ROE, but 75% of assets are debt funded, so leverage magnifies any earnings fall. The 5-factor version adds tax burden, interest burden and operating margin.'
+        'How much does a company make for each dollar its owners put in? DuPont analysis splits that in three: how much it keeps, how fast it sells, and how much it borrows.',
+        'If most of it comes from borrowing, it’s shaky. That’s quality of ROE.',
       ],
       [
-        { term: 'DuPont Analysis', definition: 'Decomposition of ROE into Profit Margin x Asset Turnover x Equity Multiplier. Reveals the sources and sustainability of returns. Named after the DuPont Corporation, which developed the framework in the 1920s.', example: 'Walmart: 2.5% margin x 2.5x turnover x 3.0x leverage = ~19% ROE. The low margin is offset by high turnover (selling massive volume on thin margins) and moderate leverage.' },
-        { term: 'Quality of ROE', definition: 'High-quality ROE is driven by profit margin and asset turnover (operational excellence). Low-quality ROE is driven primarily by financial leverage (debt). Leverage-driven ROE is fragile, it amplifies both gains and losses.', example: 'Apple: 25% margin x 1.2x turnover x 6x leverage = ~180% ROE. While leverage is high, the 25% margin provides a massive cushion. GE: 5% margin x 1.0x turnover x 4x leverage = 20% ROE, the thin margin provided no cushion when earnings declined.' }
+        { term: 'DuPont Analysis', definition: 'A way to see why a company does well: what it keeps, how fast it sells, or debt.', example: 'Your team won. Was it good defense, good offense, or a lucky call? You split it up to see.' },
+        { term: 'Quality of ROE', definition: 'Whether a company does well by itself, or just because it borrowed a lot.', example: 'Two kids got an A. One studied, and one copied. Who’ll pass the next test?' }
       ],
       'A decomposition tree showing how ROE breaks into three components, with arrows indicating which components drive different industries',
       undefined,
       AA22_TEACH1
     ),
     microCheck(
-      'Company A has 15% ROE: Margin 15%, Turnover 2.0x, Leverage 0.5x (very low debt). Company B has 15% ROE: Margin 3%, Turnover 1.0x, Leverage 5.0x. Which has higher quality ROE?',
-      ['Both are equal, 15% is 15%', 'Company A, its ROE comes from high margins and asset efficiency, not leverage. Company A\'s 0.5x leverage means minimal debt risk. Company B\'s 5.0x leverage means 80% of its assets are funded by debt. If Company B\'s earnings drop even slightly, the leverage amplifies the decline. Company A\'s ROE is sustainable; Company B\'s is fragile.', 'Company B, higher leverage means higher returns', 'Neither, ROE is a meaningless metric'],
+      'Two companies both make 15% for their owners. Company A has almost no debt. Company B borrowed a lot. Which 15% do you trust more?',
+      ['Company B’s, because it’s good at using debt', 'Company A’s, since it didn’t need debt', 'They’re the same, because 15% is always 15%', 'Neither one, because 15% is much too low'],
       1,
-      'Company A: 15% margin x 2.0x turnover x 0.5x leverage = 15% ROE driven by operations. Company B: 3% x 1.0x x 5.0x = 15% ROE driven by debt. If both see a 50% earnings decline, Company A\'s ROE drops to 7.5%. Company B\'s margin drops to 1.5% but leverage amplifies it differently depending on interest costs, potentially driving ROE negative.',
-      'ROE quality depends on source. Margin-driven ROE is sustainable and resilient. Leverage-driven ROE is fragile. DuPont analysis reveals the difference that a single ROE number hides.'
+      'Debt makes good years better, and bad years a lot worse. Company A got there by itself.',
+      'Debt makes good years better, and bad years a lot worse. Company A got there by itself.'
     ),
     interactiveGraph(
       'Quality of earnings',
@@ -4805,30 +4782,29 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Red flags & Beneish M-Score',
-      'Detecting Manipulation Before It Becomes Headline News',
+      'A Lie Detector for Numbers',
       [
-        'The Beneish M-Score uses 8 financial ratios to score the chance a company is faking earnings. Above -1.78 means likely manipulation. Red flags: a Big Four auditor swapped for a smaller firm, CFO exits, repeated one-time charges.',
-      'The biggest warning: management pushing non-GAAP numbers, figures that ignore real costs, while the audited GAAP loss hides in footnotes. WeWork\'s Community Adjusted EBITDA excluded rent and SBC, share based pay, before its collapse.'
+        'The beneish m-score checks eight things that tend to look weird when somebody’s cheating. It isn’t proof, but it tells you where to dig.',
+        'One of them is the days sales in receivables index (DSRI). Are customers taking longer to pay?',
       ],
       [
-        { term: 'Beneish M-Score', definition: 'A mathematical model using 8 financial ratios to detect earnings manipulation. Score above -1.78 indicates high probability of manipulation. Has detected or flagged many major frauds before public disclosure.', example: 'Enron\'s M-Score exceeded the -1.78 threshold in the years before its collapse. WorldCom, Tyco, and HealthSouth also showed elevated M-Scores. Academic research shows 76% accuracy in identifying manipulators.' },
-        { term: 'Days Sales in Receivables Index (DSRI)', definition: 'A Beneish M-Score component measuring whether receivables are growing faster than revenue. A rising DSRI suggests the company is either loosening credit terms or booking revenue that hasn\'t been collected, potential channel stuffing.', example: 'If revenue grew 10% but receivables grew 30%, DSRI is elevated. This could mean: (1) customers are paying more slowly (credit quality issue), (2) the company is recognizing revenue before cash collection (aggressive accounting), or (3) channel stuffing.' }
+        { term: 'Beneish M-Score', definition: 'A score that warns you when a company’s numbers look made up.', example: 'It’s like a smoke alarm. Maybe it’s a fire, or maybe it’s toast. Go look.' },
+        { term: 'Days Sales in Receivables Index (DSRI)', definition: 'It compares how long customers take to pay now with last year.', example: 'Last year, people took 30 days to pay. Now it’s 60. The index is 2, and that’s a warning.' }
       ],
       'A checklist-style dashboard showing the Beneish M-Score calculation and key red flag indicators',
       undefined,
       AA22_TEACH2,
       {
-        hint: 'All four flags are pressable. Open each one for the number that actually gave it away, starting with why -1.78 is the line.',
-        recap: 'The same 20% ROE can be built two completely different ways, and the number alone will not tell you which one you are holding. GE\'s came from a 5% margin propped up on 4x debt, and the cash flow statement you learned to read in lesson 5 is what settles the argument: when profit keeps arriving and cash does not, the profit is the part somebody chose.',
+        recap: 'Take a big number apart before you trust it. If the good news is mostly debt or unpaid sales, be careful.',
       }
     ),
 
     // PHASE 3, PRACTICE
-    fb('The DuPont formula decomposes ROE into three components: Net ___ x Asset ___ x Equity ___.', ['Income; Value; Ratio', 'Profit Margin (NI/Revenue), measuring pricing power and cost efficiency; Turnover (Revenue/Assets), measuring how efficiently assets generate sales; Multiplier (Assets/Equity), measuring financial leverage', 'Revenue; Cost; Debt', 'Sales; Depreciation; Ratio'], 1),
-    q('Company X: Net income $50M, Operating cash flow $10M, Total assets $500M. What is the accrual ratio and what does it suggest?',
-      ['10%, excellent earnings quality', '8%, concerning: ($50M - $10M) / $500M = 8%. A positive accrual ratio means earnings significantly exceed cash flow. The company reports $50M in profit but generates only $10M in cash, $40M in earnings are non-cash accruals. This divergence suggests aggressive accounting: premature revenue recognition, deferred expenses, or capitalized costs that should be expensed. Further investigation is warranted.', '-8%, high quality', '0%, perfectly balanced'],
+    fb('It’s how much you keep, times how fast you sell, times how much you ___.', ['advertise', 'borrow', 'save', 'travel'], 1),
+    q('A company says it made $50 million, but only $10 million in cash showed up. It owns $500 million of stuff. How big is the gap, next to what it owns?',
+      ['2%', '8%', '10%', '50%'],
       1,
-      'Accrual ratio: ($50M - $10M) / $500M = 8%. Positive and elevated, earnings far exceed cash generation. In the highest-quality companies, this ratio is near zero or negative (cash exceeds earnings). An 8% ratio puts this company in the concerning range, warranting investigation into WHY the gap exists.'
+      'The gap is $40 million. That’s 8% of $500 million. The closer to 0%, the better.'
     ),
     tr('Financial Statement Analysis Essentials', [
       ['What does DuPont analysis reveal?', 'How ROE is generated: profit margin (pricing/cost), asset turnover (efficiency), or equity multiplier (leverage). Same ROE can have very different quality depending on sources.', { stat: '5% x 1.0x x 4.0x = 20%', sprite: 'pie-slice' }],
@@ -4849,19 +4825,19 @@ const lessons: PathwayLesson[] = [
       ['Frequent auditor changes', 'Management may be shopping for a lenient auditor'],
       ['Recurring "one-time" charges', 'Ongoing costs being misclassified to inflate operating earnings']
     ]),
-    ds('Rank these earnings quality indicators from BEST to WORST quality:', [
-      'Operating cash flow exceeds net income by 20%+ (conservative accruals)',
-      'Operating cash flow roughly equals net income (balanced accruals)',
-      'Operating cash flow is 70% of net income (moderate accrual gap)',
-      'Operating cash flow is 30% of net income (large accrual gap, investigate)',
-      'Operating cash flow is negative while net income is positive (extreme red flag)'
+    ds('A company says it made $100. Which is the best sign? Best to worst.', [
+      '$120 of cash came in',
+      '$100 of cash came in',
+      '$70 of cash came in',
+      '$30 of cash came in',
+      'It lost cash'
     ]),
 
     // PHASE 4, APPLY
-    sc('You\'re analyzing a company with 25% ROE. DuPont shows: 4% margin, 1.2x turnover, 5.2x leverage. How do you assess this?', [
-      { label: '25% ROE is excellent, strong buy', outcome: 'Looking only at the headline ROE misses the critical story: 80%+ of assets are debt-funded (5.2x equity multiplier). The 4% margin provides minimal cushion. If revenue drops 5%, margin could go to 2%, and ROE drops to ~12%. If revenue drops 10% and interest costs rise, the company could report losses. This is low-quality, fragile ROE.', correct: false },
-      { label: 'The 25% ROE is driven primarily by leverage (5.2x multiplier), not operations. The 4% margin is thin, any revenue decline or cost increase compresses it. The 5.2x leverage means 81% of assets are debt-funded, amplifying both gains and losses. This is low-quality ROE: impressive in good times but fragile. Recommend caution and compare to peers\' DuPont decomposition.', outcome: 'Excellent analysis. You\'ve identified the leverage dependence, quantified the margin risk, and recognized the fragility. This is exactly how DuPont analysis prevents investors from being seduced by headline ROE numbers. GE\'s eventual crisis followed this exact pattern: impressive ROE masked by leverage.', correct: true },
-      { label: 'The leverage is fine, banks routinely operate at 10x+ leverage', outcome: 'Banks are regulated financial institutions with explicit leverage frameworks. Non-financial companies with 5.2x leverage and 4% margins are in a much more precarious position, they don\'t have deposit insurance, central bank backstops, or regulatory capital requirements. Comparing non-financial leverage to bank leverage is an apples-to-oranges error.', correct: false }
+    sc('A company makes 25% for its owners. But $4 of every $5 it has is borrowed, and it keeps just 4 cents of each sale. What do you think?', [
+      { label: 'Buy it, because 25% is a really great number', outcome: 'Take away the debt, and it only makes about 5%.', correct: false },
+      { label: 'Be careful, because most of that is debt', outcome: 'Right. Without the debt, it’s about 5%. One bad year could sink it.', correct: true },
+      { label: 'It’s fine, because banks borrow even more than that', outcome: 'Banks have special rules, and people who watch them. This company doesn’t.', correct: false }
     ]),
     simulationFinale(
       'Forensic Analyst: Investigating a Potential Fraud',
@@ -4897,13 +4873,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Advanced Financial Statement Analysis', [
+    summaryCards('The Students Who Caught Enron', [
       { takeaway: 'DuPont analysis decomposes ROE into margin, turnover, and leverage, revealing quality vs. fragility of returns', detail: 'The same 20% ROE can come from high margins (sustainable) or high leverage (fragile). GE\'s leverage-driven ROE masked fundamental weakness for years. Always decompose before concluding that high ROE equals good company.' },
       { takeaway: 'Quality of earnings is verified by comparing accrual income to operating cash flow, persistent divergence is the #1 fraud indicator', detail: 'The accrual ratio quantifies this gap. Enron, WorldCom, and Wirecard all showed earnings dramatically exceeding cash flow for extended periods. Research shows high-accrual companies underperform low-accrual companies by 5-10% annually.' },
       { takeaway: 'Red flags cluster: auditor changes, revenue policy changes, receivables growing faster than revenue, and declining cash conversion together signal high manipulation risk', detail: 'No single red flag is definitive, but clustering of multiple flags dramatically increases the probability of manipulation. The Beneish M-Score systematizes this analysis using 8 financial ratios with 76% accuracy in detecting manipulators.' }
     ]),
     whatsNext(
-      'Advanced Financial Statement Analysis',
+      'The Students Who Caught Enron',
       'Accounting Information Systems',
       'Explore how modern technology transforms accounting, from ERP systems and database architecture to AI-powered audit tools, blockchain ledgers, and the cybersecurity challenges of protecting financial data worth billions.',
       25
@@ -4928,14 +4904,14 @@ const lessons: PathwayLesson[] = [
 
   // LESSON 23, Accounting Information Systems
   // ═══════════════════════════════════════════════════════════════
-  L(23,'Accounting Information Systems',55,[
+  L(23,'How Hershey Missed Halloween',55,[
     // PHASE 1, HOOK
     hookOpener(
-      'Accounting Information Systems',
-      'SAP, the world\'s largest ERP provider, processes 77% of global transaction revenue, $46 trillion flows through SAP systems annually. When Hershey\'s botched its $112M SAP implementation in 1999, the company couldn\'t process Halloween orders, losing $150M in sales during its most critical quarter. Target\'s 2013 data breach exposed 40 million credit card numbers through a vulnerability in its accounting and POS systems, costing $292M in breach-related expenses. And when Maersk, the world\'s largest shipping company, was hit by the NotPetya cyberattack in 2017, its entire accounting infrastructure was destroyed, the company operated for 10 days using paper records while rebuilding 45,000 PCs and 4,000 servers. Accounting Information Systems are the digital nervous system of modern business, and when they fail, everything fails.',
-      'By the end of this lesson, you\'ll understand ERP systems and their role in financial reporting, database architecture for accounting data, internal controls in IT systems (SOX compliance), the emerging role of AI and blockchain in accounting, and the cybersecurity imperative for protecting financial data.',
+      'How Hershey Missed Halloween',
+      'In 1999, Hershey had plenty of candy for Halloween. But its new $112 million computer system couldn’t get it to the stores. What went wrong?',
+      'Learn how computers keep the books, and how it can go wrong.',
       'A system architecture diagram showing how ERP connects GL, AP, AR, payroll, and inventory into one integrated financial reporting system',
-      { type: 'flow', title: "ERP: The Digital Backbone of Modern Accounting", nodes: [{ label: "ERP system", color: "#B862ED", sprite: 'briefcase', explain: 'The box is a single shared database, not a program for accountants. Procurement, HR and the warehouse all write into the same tables, which is why the finance team never gets to pick this system on its own.' }, { label: "General Ledger", color: "#10b981", sprite: 'vault', explain: 'The GL is the same book of debits and credits you posted by hand in lesson 6, only a machine writes the entries. Everything else in this diagram eventually drains into it, which is why a bug anywhere surfaces here.' }, { label: "Accounts Pay", color: "#F59E0B", sprite: 'bill', explain: 'Money you owe suppliers, and the module a thief goes for first: create a fake vendor, approve the payment, pay yourself. That is exactly why segregation of duties from lesson 8 gets enforced here as role based access.' }, { label: "Accounts Rec", color: "#3B82F6", sprite: 'credit-card', explain: 'Money customers owe you, the balance you managed in lesson 14. In an ERP it is created the second the order is keyed in, so your receivables figure is minutes old instead of a week old.' }, { label: "Payroll", color: "#ef4444", sprite: 'paycheck', explain: 'Usually the biggest expense line in the whole system, and the one on the tightest deadlines: the taxes withheld in lesson 15 have to be remitted on a government clock, not on yours.' }, { label: "Inventory", color: "#94A3B8", sprite: 'factory', explain: 'Units on the shelf and what each one cost. It has to talk to the GL because the FIFO or weighted average choice from lesson 12 changes COGS the instant a unit ships.' }, { label: "(SAP, Oracle, NetSuite)", sprite: 'globe', explain: 'Three vendors, one job. A buyer here is not really picking software, they are picking who they are stuck with for 10 to 20 years, because moving a live chart of accounts to a rival system is close to starting over.' }, { label: "One transaction → automatically updates all affected modules", sprite: 'bolt', explain: 'This line is the entire promise. The payoff is not speed, it is that the numbers cannot disagree: one record exists, so receivables and the ledger cannot quietly drift apart the way two separate systems always do.' }, { label: "Hershey: $112M SAP failure → $150M in lost Halloween sales", sprite: 'chart-down', explain: 'Put the two numbers side by side: the damage was larger than the entire system that caused it. The software was the small part of the bill, which is the opposite of how people budget these projects.' }], footer: "Maersk: NotPetya destroyed all systems → 10 days on paper records", sentiment: 'positive', sprite: 'network' }
+      { type: 'flow', title: 'What Went Wrong at Hershey', nodes: [{ label: 'It bought a new system', value: '$112 million', sprite: 'network', explain: 'It would run the whole company.' }, { label: 'It was in a hurry', value: 'So it tested less', sprite: 'stopwatch', explain: 'That’s how bugs get through.' }, { label: 'It turned it on', value: 'Right before Halloween', sprite: 'calendar', explain: 'That’s the busiest time to sell candy.' }, { label: 'The orders got stuck', value: 'About $100 million of candy', sprite: 'chain-break', explain: 'The candy was there. The computer couldn’t send it.' }] }
     ),
     stakesCard(
       { label: 'AIS failures', detail: 'Hershey\'s botched $112M SAP implementation crashed during peak season, losing $150M in sales. Nike\'s failed i2 supply chain system caused $100M in inventory misallocation. The UK\'s National Health Service lost $12.7 billion on an abandoned IT system. When accounting systems fail, the financial damage exceeds the system cost by orders of magnitude.' },
@@ -4946,26 +4922,26 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'ERP systems',
-      'Enterprise Resource Planning: The Single Source of Financial Truth',
+      'One System for Everything',
       [
-        'An ERP, enterprise resource planning system, puts accounting, inventory, sales and HR in one database. One customer order updates inventory, the general ledger, receivables, the warehouse and revenue under ASC 606 rules.',
-      'SAP handles 77% of transaction revenue globally; Oracle ERP and NetSuite compete. Setup costs $500K to $500M+. The chart of accounts numbers every account: assets 1000-1999, liabilities 2000-2999, equity 3000-3999, revenue 4000-4999, expenses 5000-9999.'
+        'An ERP (enterprise resource planning) system runs a whole company from one place. You type something in once, and it updates everywhere. That’s integration.',
+        'Each kind of money gets its own number, like a locker. The list of them is the chart of accounts.',
       ],
       [
-        { term: 'ERP (Enterprise Resource Planning)', definition: 'An integrated software system that manages all business processes in a unified database. Ensures every transaction automatically updates all affected modules (GL, AP, AR, inventory, etc.) in real-time. The foundation of modern financial reporting.', example: 'When Amazon sells a product: ERP debits COGS and credits inventory, debits AR and credits revenue, updates warehouse management, and triggers revenue recognition rules, all from one transaction.' },
-        { term: 'Chart of Accounts', definition: 'The master list of all General Ledger accounts used to classify financial transactions. Organized by category (assets, liabilities, equity, revenue, expenses) with numeric codes. The structural foundation of the accounting system.', example: 'Account 1010: Cash. Account 1200: Accounts Receivable. Account 2010: Accounts Payable. Account 4010: Product Revenue. Account 5010: Cost of Goods Sold. Each transaction posts to at least two accounts (double-entry).' },
-        { term: 'Integration', definition: 'The connection between ERP modules ensuring that one transaction automatically updates all affected systems. Eliminates manual reconciliation, reduces errors, and provides real-time financial visibility.', example: 'An employee submits an expense report. The ERP: (1) posts the expense to the correct GL account, (2) creates an AP entry for reimbursement, (3) updates the department budget, (4) triggers approval workflow, all automated.' }
+        { term: 'ERP (Enterprise Resource Planning)', definition: 'One big system that runs a company’s orders, money, workers and stuff.', example: 'You order shoes. The same system tells the warehouse, sends the bill and counts the sale.' },
+        { term: 'Chart of Accounts', definition: 'A numbered list of every place money can go.', example: 'Cash is 1000, and rent is 5100. So nobody mixes them up.' },
+        { term: 'Integration', definition: 'When all the parts talk to each other, so you only type things in once.', example: 'You add a friend’s birthday on your phone, and it shows up on your laptop, too.' }
       ],
       'A system diagram showing how one sales transaction flows through the ERP to update GL, AR, inventory, and revenue recognition simultaneously',
       undefined,
       AA23_TEACH1
     ),
     microCheck(
-      'Hershey spent $112M implementing SAP and lost $150M in Halloween sales when it failed. What fundamental lesson does this illustrate about AIS implementation?',
-      ['ERP systems are too expensive for food companies', 'Timing and testing are critical, Hershey went live with SAP, Siebel CRM, and Manugistics supply chain simultaneously during its peak season with insufficient testing. The implementation risk exceeded the system cost. Best practice: go live during the slowest business period, implement modules in phases (not all at once), and conduct extensive parallel testing before cutting over from the old system.', 'Companies should avoid ERP systems entirely', 'SAP is an inferior product'],
+      'Hershey turned on its new system right before its busiest time of the year. What should it have done?',
+      ['Kept using paper, because computers always break', 'Picked a slow month, and tested it first', 'Bought an even more expensive computer system', 'Made a lot more candy, just to be safe'],
       1,
-      'Hershey\'s failure was implementation risk management, not technology failure. Going live with three new systems simultaneously during the busiest season, without adequate parallel testing, turned a manageable implementation into a crisis. The $112M system cost less than the $150M in lost sales, the failure was in execution, not in the decision to implement.',
-      'The lesson: ERP implementation risk management is as important as the system itself. Phase rollouts, off-peak timing, and parallel testing are non-negotiable best practices. Hershey violated all three.'
+      'If something breaks in a slow month, you’ve got time to fix it.',
+      'If something breaks in a slow month, you’ve got time to fix it.'
     ),
     interactiveGraph(
       'It controls & SOX',
@@ -4995,31 +4971,30 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Emerging tech in accounting',
-      'AI, Blockchain, RPA, and the Future of Financial Systems',
+      'Bots Doing the Boring Stuff',
       [
-        'Robotic process automation, RPA, uses software bots for repeat tasks like invoices and bank reconciliation. Deloitte estimates RPA cuts accounting process costs by 25-50%. A bot processes 1,000 invoices in minutes. Tools: UiPath, Automation Anywhere, Blue Prism.',
-      'Traditional audits sample 1-5% of transactions; AI can scan 100%, flagging odd journal entries. KPMG, EY, PwC and Deloitte use such tools. Blockchain adds a shared, permanent ledger, so triple-entry accounting lets both parties verify independently.'
+        'RPA (robotic process automation) is a bot that does boring jobs, like typing in bills. With AI in auditing, a computer can check every bill, not just some.',
+        'Blockchain / triple-entry accounting keeps an extra copy that nobody can secretly change.',
       ],
       [
-        { term: 'RPA (Robotic Process Automation)', definition: 'Software robots that automate repetitive, rules-based accounting tasks like invoice processing, reconciliation, and report generation. Reduces cost by 25-50% and errors by 90%+. Does not require system changes, bots interact with existing interfaces.', example: 'An RPA bot receives 500 vendor invoices daily, matches them to POs and receiving reports (3-way match), flags exceptions for human review, and posts approved invoices to AP. Processing time: minutes vs. a full-time employee\'s day.' },
-        { term: 'AI in Auditing', definition: 'Machine learning algorithms that analyze 100% of transactions (vs. 1-5% sampling) to detect anomalies, fraud indicators, and control weaknesses. Identifies patterns invisible to human auditors at the speed and scale of modern transaction volumes.', example: 'An AI audit tool flags: 50 journal entries posted on Sunday at 2 AM by a single user for round-dollar amounts, a pattern consistent with fraudulent entries. Traditional sampling would have a <5% chance of catching any of these.' },
-        { term: 'Blockchain / Triple-Entry Accounting', definition: 'A distributed, immutable ledger that records transactions verified by network consensus. Triple-entry adds a shared record that both counterparties and auditors can independently verify, potentially eliminating reconciliation and enabling continuous auditing.', example: 'Company A buys from Company B. Both record the transaction in their own ledgers (double-entry). A blockchain third entry is shared, immutable, and verifiable, if the entries don\'t match, the discrepancy is immediately visible to both parties and their auditors.' }
+        { term: 'RPA (Robotic Process Automation)', definition: 'A computer bot that does the same boring job over and over.', example: 'It copies 1,000 bills into the system while you eat lunch.' },
+        { term: 'AI in Auditing', definition: 'Using AI to look through every record, and point out the strange ones.', example: '“This bill came in at 3 a.m. on a Sunday, for exactly $9,999. Want to look?”' },
+        { term: 'Blockchain / Triple-Entry Accounting', definition: 'You have a copy, they have a copy, and there’s a third one you both can see.', example: 'It’s like two friends making a bet, with the whole class writing it down.' }
       ],
       'A timeline showing the evolution from manual ledgers to ERP to AI-powered continuous auditing and blockchain',
       undefined,
       AA23_TEACH2,
       {
-        hint: 'Press each of the four tiles. Every one of them names a job a person used to do by hand, and the number tells you how much of that job is left.',
-        recap: 'Notice that none of these four change a single accounting rule. Lesson 8 told you the audit works by sampling: the auditor tests a slice of transactions and trusts the rest to look the same. AI tests all of it, so what actually changes is the odds of a bad entry going unseen, not what counts as a debit.',
+        recap: 'One system can run a whole company, or stop it cold. Test it first, and turn it on when it’s quiet.',
       }
     ),
 
     // PHASE 3, PRACTICE
-    fb('An ERP system integrates all business processes into a ___ database, ensuring that one transaction automatically updates all affected ___ in real-time.', ['Separate; spreadsheets', 'Unified, eliminating data silos and manual reconciliation; modules (GL, AP, AR, inventory, payroll)', 'External; vendors', 'Cloud; websites'], 1),
-    q('SOX Section 404 requires assessment of Internal Controls over Financial Reporting. Why are IT controls specifically critical?',
-      ['IT controls are optional under SOX', 'Because virtually all financial transactions flow through IT systems. If IT general controls are weak (unauthorized access, untested changes, no backups), then every automated control and every number in the financial statements is unreliable. A compromised system produces compromised financials. SOX 404 recognizes that accounting integrity depends on the integrity of the systems that process accounting data.', 'IT controls only matter for tech companies', 'SOX only applies to private companies'],
+    fb('With an ERP, everybody in the company works from ___.', ['their own notebook', 'the same system', 'different apps', 'home'], 1),
+    q('At your company, anybody can log in and change any number. Why’s that so bad?',
+      ['The computer gets slow when lots of people log in', 'You can’t trust any number in it', 'Everybody’s going to forget their passwords', 'It costs too much to buy that many laptops'],
       1,
-      'IT controls are the foundation of financial reporting reliability. If anyone can modify the ERP without testing (weak change management) or access any function without restrictions (weak access control), then automated calculations, journal entries, and reports cannot be trusted. SOX 404 IT control testing ensures the digital infrastructure underlying financial reporting is reliable.'
+      'If anybody can change it, nobody knows what’s true. So only let people change what they need to.'
     ),
     tr('AIS & Technology Essentials', [
       ['What does an ERP system do?', 'Integrates all business processes (accounting, inventory, HR, procurement) into one database. One transaction automatically updates all modules. Eliminates data silos and manual reconciliation.', { stat: 'One entry, five modules updated', sprite: 'funnel' }],
@@ -5040,19 +5015,19 @@ const lessons: PathwayLesson[] = [
       ['AI in Auditing', 'Analyzes 100% of transactions to detect anomalies sampling would miss'],
       ['Blockchain', 'Immutable distributed ledger enabling triple-entry verification']
     ]),
-    ds('Rank these AIS implementation best practices from MOST to LEAST critical:', [
-      'Enforce segregation of duties through role-based access controls',
-      'Implement change management: test all system modifications before deployment',
-      'Maintain backup and disaster recovery procedures',
-      'Configure automated three-way matching for invoice processing',
-      'Generate standard financial reports with drill-down capability'
+    ds('Switch to a new system without a big mess. What comes first?', [
+      'Pick the new system',
+      'Test it with pretend orders',
+      'Turn on just one part',
+      'Run the old and new ones together',
+      'Turn off the old one'
     ]),
 
     // PHASE 4, APPLY
-    sc('Your company is implementing a new ERP system. The project manager wants to go live with all modules simultaneously during Q4 (your busiest quarter) to "get it done before year-end." What do you recommend?', [
-      { label: 'Agree, year-end is the best deadline for motivation', outcome: 'This is exactly what Hershey did, and lost $150M. Going live with all modules during peak season means any failure affects maximum revenue. If the GL module has issues, year-end financial reporting is at risk. If the inventory module fails, holiday orders can\'t be processed. The combination of maximum risk and maximum business impact is the worst possible approach.', correct: false },
-      { label: 'Strongly oppose. Recommend: (1) Phase the rollout, GL and financials first, then AP/AR, then inventory/supply chain. (2) Go live during Q1 or Q2 (slowest period). (3) Run the old and new systems in parallel for at least one month. (4) Conduct full integration testing with realistic transaction volumes before cutover. Hershey\'s $150M loss and Nike\'s $100M inventory disaster both resulted from big-bang implementations at the wrong time.', outcome: 'Best practice implementation planning. Phased rollouts reduce risk by isolating failures to individual modules. Off-peak timing minimizes business impact of any issues. Parallel running provides a fallback. And integration testing with realistic volumes prevents the "works in test, fails in production" problem that plagues ERP implementations.', correct: true },
-      { label: 'Hire more consultants to make the Q4 deadline work', outcome: 'More consultants don\'t reduce implementation risk, they can actually increase it through coordination complexity. The fundamental issue is timing and approach (big-bang vs. phased), not staffing. A phased Q1 rollout with the current team is lower risk than a big-bang Q4 rollout with double the consultants.', correct: false }
+    sc('It’s almost the holidays, your busiest time. Your boss wants to turn on the whole new system next week, “to get it over with.” What do you say?', [
+      { label: '“Let’s do it, a deadline helps people focus”', outcome: 'That’s what Hershey did. About $100 million of candy got stuck.', correct: false },
+      { label: '“Let’s wait until January, and go bit by bit”', outcome: 'Right. If it breaks in a slow month, you can fix it without losing customers.', correct: true },
+      { label: '“OK, but let’s hire a lot more people to help”', outcome: 'More people can’t find a bug that you never tested for.', correct: false }
     ]),
     simulationFinale(
       'CIO/Controller: Securing and Modernizing the Accounting System',
@@ -5088,13 +5063,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Accounting Information Systems', [
+    summaryCards('How Hershey Missed Halloween', [
       { takeaway: 'ERP systems integrate all business processes into one database, when they fail, everything fails', detail: 'SAP processes 77% of global transaction revenue. A single transaction automatically updates GL, AP, AR, inventory, and revenue recognition. But implementation risk is enormous: Hershey lost $150M from a botched go-live. Phased rollouts, off-peak timing, and parallel testing are non-negotiable.' },
       { takeaway: 'IT controls (access, change management, disaster recovery, SoD) are the foundation of financial reporting reliability', detail: 'SOX 404 requires annual assessment because financial reporting integrity depends on system integrity. Segregation of duties prevents fraud. Change management prevents corruption. Disaster recovery prevents total loss. Material weaknesses in any area undermine all reported numbers.' },
       { takeaway: 'AI enables 100% transaction analysis (replacing 1-5% sampling), while blockchain promises immutable records, but both are tools, not silver bullets', detail: 'AI transforms audit by detecting anomalies in millions of transactions. Blockchain ensures data wasn\'t altered but can\'t verify economic substance. RPA automates repetitive tasks at 25-50% cost reduction. The profession is being transformed, but technology complements human judgment, it doesn\'t replace it.' }
     ]),
     whatsNext(
-      'Accounting Information Systems',
+      'How Hershey Missed Halloween',
       'Ethics & Professional Standards in Accounting',
       'Explore the ethical foundations of the accounting profession, the AICPA Code of Conduct, independence requirements, whistleblower protections, and the moral dilemmas that accountants face when pressured to compromise integrity for corporate interests.',
       25
@@ -5119,14 +5094,14 @@ const lessons: PathwayLesson[] = [
 
   // LESSON 24, Ethics & Professional Standards in Accounting
   // ═══════════════════════════════════════════════════════════════
-  L(24,'Ethics & Professional Standards in Accounting',55,[
+  L(24,'She Did What Her Boss Told Her',55,[
     // PHASE 1, HOOK
     hookOpener(
-      'Ethics & Professional Standards in Accounting',
-      'Arthur Andersen, one of the "Big Five" accounting firms with 85,000 employees and a century-old reputation, was destroyed in months after shredding Enron audit documents. The firm\'s conviction was later overturned, but it didn\'t matter: the damage was done. 85,000 people lost their jobs because partners chose to protect a client over their professional duty. When Wirecard\'s CFO was arrested and its COO fled after $2.1 billion in cash was revealed as fictitious, EY, the auditor, faced existential questions about why it had issued clean opinions for years. And when WorldCom\'s internal auditor Cynthia Cooper discovered the $3.8 billion fraud, she faced threats, intimidation, and retaliation, but persisted because she understood that professional ethics aren\'t optional when they\'re inconvenient. They\'re MOST important when they\'re inconvenient.',
-      'By the end of this lesson, you\'ll understand the AICPA Code of Professional Conduct, auditor independence requirements, the ethical frameworks that guide professional judgment, whistleblower protections (SOX Section 301, Dodd-Frank), and the real-world moral dilemmas that accountants face when pressured to compromise integrity.',
+      'She Did What Her Boss Told Her',
+      'Betty Vinson was an accountant at WorldCom. Her bosses told her to hide $828 million in costs. She did it, and she went to prison.',
+      'Learn what to do when your boss asks you to lie.',
       'A balance scale showing professional duty and ethical standards on one side against client pressure, career risk, and financial incentives on the other',
-      { type: 'flow', title: "The Ethical Balance: Duty vs. Pressure", nodes: [{ label: "Professional duty", color: "#10b981", sprite: 'certificate', explain: 'Duty is the side of the scale with no money attached to it. It pays you nothing this quarter, which is exactly why it loses arguments in the room unless a written rule forces the question into the open.' }, { label: "Client pressure", color: "#ef4444", sprite: 'flame', explain: 'Pressure almost never arrives as a threat you could write down. It is a client mentioning they are rethinking the relationship, and you doing the maths on your own job before they finish the sentence.' }, { label: "Arthur Andersen: 85,000 jobs lost", color: "#F59E0B", sprite: 'chain-break', explain: 'A handful of partners on one engagement made the call and 85,000 people paid for it. Almost none of them had ever touched the Enron file, which is what makes this the loudest number in accounting.' }, { label: "Public interest", sprite: 'crowd', explain: 'This is the strange shape of the job: the company pays the auditor, but the work is done for strangers who might buy the stock. Every rule in this lesson exists to stop that split from quietly closing.' }, { label: "Independence", sprite: 'lock', explain: 'Independence has two halves and you have to pass both. Owning $1,000 of a client\'s stock probably changes nothing in your head, and it still disqualifies you, because a reader has no way to inspect your head.' }, { label: "Integrity & objectivity", sprite: 'compass', explain: 'Integrity is what you do on the parts of the file nobody will ever reread. Objectivity is narrower and easier to test: would the same evidence get the same answer if the client were somebody you disliked.' }, { label: "Audit fees at risk", sprite: 'paycheck', explain: 'Here is the number sitting under all the others. Andersen billed Enron $25 million to audit and $27 million to consult, so the client paid more for the advice than for the check on the advice. SOX later banned that pairing outright.' }], footer: "Chose client over duty → destroyed a century-old firm", sentiment: 'positive', sprite: 'scales' }
+      { type: 'comparison', title: 'What Happened to Them?', rows: [{ label: 'The big boss', value: '25 years in prison', explain: 'He ran the company.' }, { label: 'Betty Vinson', value: '5 months in prison', explain: 'She followed orders. She got less because she helped catch him.' }, { label: 'Cynthia Cooper', value: 'The cover of Time', explain: 'She’s the one who found it, and spoke up.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Ethics failures', detail: 'Arthur Andersen: shredded Enron documents, destroying the firm and 85,000 jobs. EY: issued clean Wirecard opinions while $2.1B in cash didn\'t exist. KPMG South Africa: partners jailed for corruption and audit failures at Gupta-linked companies. When auditors compromise independence, the entire financial system\'s credibility erodes.' },
@@ -5137,26 +5112,26 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Professional standards',
-      'The AICPA Code and the Principles That Govern the Profession',
+      'You Can’t Be on Their Side',
       [
-        'The AICPA Code of Professional Conduct sets six principles: (1) responsibilities, (2) the public interest, (3) integrity, (4) objectivity and independence, (5) due care, (6) scope and nature of services. Public trust comes before management\'s wishes.',
-      'Independence means being unbiased and looking unbiased: owning $1,000 of client stock breaks the look. SOX, the audit reform law, banned auditor consulting, what Arthur Andersen did for Enron. Its Section 301 lets audit committees, not CFOs, hire auditors.'
+        'If you check a company’s books, you can’t be on its side. That’s independence. You can’t even own its stock.',
+        'You have to do careful work, too. That’s due professional care. And you don’t answer to the boss. You answer to the audit committee.',
       ],
       [
-        { term: 'Independence', definition: 'The foundation of audit credibility. Independence in fact means mental objectivity. Independence in appearance means a reasonable observer would see no conflict. Both are required. Compromised independence destroys audit credibility and can destroy firms.', example: 'Arthur Andersen earned $25M in audit fees and $27M in consulting fees from Enron. The consulting revenue created financial dependence on the client, compromising independence in both fact and appearance. SOX now prohibits this dual relationship.' },
-        { term: 'Audit Committee', definition: 'A board committee comprising only independent directors that oversees external audit, internal audit, and financial reporting. Hires/fires the external auditor. Required by SOX for public companies. The structural protection for auditor independence.', example: 'After the CFO pressures the auditor to accept aggressive revenue recognition, the auditor escalates to the audit committee. The committee (independent of management) reviews the issue and supports the auditor\'s position. Without the committee, the auditor faces management pressure alone.' },
-        { term: 'Due Professional Care', definition: 'The requirement to maintain technical competence, exercise diligence, and apply professional skepticism. Auditors must question management representations and seek corroborating evidence rather than simply accepting what management tells them.', example: 'EY\'s Wirecard audit failure: accepting management\'s representations about $2.1B in bank balances without independently verifying with the banks (direct confirmation) was a failure of due professional care and professional skepticism.' }
+        { term: 'Independence', definition: 'You don’t get anything from the company, so you can be honest about it.', example: 'A referee can’t bet on the game.' },
+        { term: 'Audit Committee', definition: 'A few people on the company’s board who hire the checker. The boss isn’t one of them.', example: 'It’s like telling the principal, and not the kid you caught.' },
+        { term: 'Due Professional Care', definition: 'Doing the job as carefully as a good accountant would.', example: 'You check the math twice, even if it’s Friday and you want to go home.' }
       ],
       'An organizational chart showing the audit committee\'s independent oversight role between management, external auditors, and the board',
       undefined,
-      { type: 'flow', title: 'Who the Auditor Answers To', nodes: [{ label: 'Shareholders elect the board', color: '#A451E6', sprite: 'stock-ticker', explain: 'The chain starts with the people who own the company, not the people who run it. Whoever checks the books is hired by the owners, never by the staff being checked.' }, { label: 'Audit Committee (independent directors only)', color: '#3B82F6', sprite: 'check-badge', explain: 'Independent means these directors take no salary, no consulting fee and no side job from the company beyond the board seat. Seat one friend of the CFO here and the whole protection quietly stops working.' }, { label: 'Hires, pays, and fires the external auditor', color: '#F59E0B', sprite: 'key', explain: 'Follow the money. Whoever signs the audit fee check owns the auditor\'s attention, and SOX moved that signature off the CFO\'s desk and onto this committee. That one move is most of what auditor independence actually is.' }, { label: 'Auditor reports here, NOT to the CFO', color: '#10B981', sprite: 'arrow-split', explain: 'This is the escape hatch. When a CFO leans on the audit team over a revenue call, the team can walk straight past him into a room he does not control and does not pay.' }], footer: 'Structural independence: management cannot threaten the auditor\'s engagement', sentiment: 'positive', sprite: 'network' }
+      { type: 'flow', title: 'Who Do You Answer To?', nodes: [{ label: 'The owners', value: 'They pick a board', sprite: 'crowd', explain: 'It’s their company.' }, { label: 'The audit committee', value: 'It hires you', sprite: 'handshake', explain: 'Nobody on it works for the boss.' }, { label: 'You', value: 'You check the books', sprite: 'magnifier', explain: 'You tell the committee what you find.' }, { label: 'The boss', value: 'Can’t fire you', sprite: 'briefcase', explain: 'So you can tell the truth.' }] }
     ),
     microCheck(
-      'An auditor discovers that the CFO is pressuring the audit team to accept aggressive revenue recognition that the auditor believes violates ASC 606. What should the auditor do?',
-      ['Accept the CFO\'s judgment, management knows the business best', 'Escalate to the audit committee, the independent board committee that oversees the audit engagement. The auditor should document the disagreement, present the technical analysis to the committee, and if the issue isn\'t resolved, consider whether a modified audit opinion is necessary. The auditor reports to the audit committee, not to management. SOX specifically created this escalation path to protect auditor independence.', 'Resign from the engagement quietly', 'Accept it this year and challenge it next year'],
+      'You’re checking a company’s books. Its money boss says, “Just let this one slide.” You know it’s wrong. Who do you tell?',
+      ['Nobody, because they know the company better than you', 'The audit committee, since you answer to them', 'The money boss’s best friend, to keep it quiet', 'Your own family, and hope that it goes away'],
       1,
-      'The audit committee escalation path is specifically designed for this situation. The auditor documents the technical issue, presents it to the committee (which is independent of management), and the committee decides. If the company overrides the auditor on a material issue, the auditor may issue a qualified or adverse opinion, the most powerful tool for protecting investors.',
-      'Auditors report to the audit committee, not to management. When management pressures the auditor, escalation to the committee is the proper response. SOX created this independence mechanism specifically to prevent management from intimidating auditors.'
+      'They hired you, not the money boss. This is exactly what they’re there for.',
+      'They hired you, not the money boss. This is exactly what they’re there for.'
     ),
     interactiveGraph(
       'Whistleblower protections',
@@ -5185,30 +5160,29 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Ethical dilemmas in practice',
-      'When Theory Meets Reality: The Gray Areas That Define Careers',
+      'Bending the Rules, or Breaking Them?',
       [
-        'Most dilemmas are gray, not right versus wrong: an estimate that is aggressive but defensible, or a client threatening to fire you over a judgment call. You use professional judgment guided by the Code of Conduct.',
-      'Earnings management, using accounting judgment to hit targets, runs from legal to fraud. Closing a sale in Q4 not Q1: legal. Booking revenue for undelivered products: fraud. Career pressure invites small compromises, so keep what the AICPA calls professional skepticism.'
+        'Using timing or guesses to hit a goal is earnings management. Some of it’s legal. Making up a sale never is.',
+        'So ask for proof, even from people you like. That’s professional skepticism.',
       ],
       [
-        { term: 'Professional Skepticism', definition: 'A questioning mind and critical assessment of audit evidence. Not assuming management is dishonest, but not assuming honesty either. Requiring evidence rather than accepting representations. The mindset that prevents auditors from being deceived.', example: 'Management says: "This $500M receivable is fully collectible." Professional skepticism requires: Verify independently. Check the customer\'s payment history. Analyze the aging schedule. Assess industry conditions. Don\'t just accept the CFO\'s assurance.' },
-        { term: 'Earnings Management', definition: 'The use of accounting judgment and transaction timing to influence reported earnings. Ranges from legitimate (timing a sale within GAAP) to fraudulent (booking fictitious revenue). The ethical line: are you using judgment within GAAP to present reality, or distorting GAAP to misrepresent reality?', example: 'Legitimate: recognizing a pending sale on December 31 instead of January 2 (real transaction, timing discretion). Fraudulent: booking $100M from a customer who hasn\'t agreed to purchase. Channel stuffing falls in between, technically a sale, but economically misleading.' }
+        { term: 'Professional Skepticism', definition: 'You don’t just believe what you’re told. You ask to see it.', example: '“I did my homework.” “Great! Can I see it?”' },
+        { term: 'Earnings Management', definition: 'Using timing and guesses to make profit look the way you want.', example: 'You wait until January to buy new laptops, so that this year looks better.' }
       ],
       'A spectrum showing the continuum from conservative accounting through aggressive accounting to earnings management to outright fraud',
       undefined,
-      { type: 'comparison', title: 'The Earnings Continuum: Where Judgment Becomes Fraud', rows: [{ label: 'Conservative accounting', value: 'Estimates lean cautious, no GAAP violation', percent: 15, explain: 'It sits at 15 on the scale, not at zero. Even the cautious end is a choice: you picked the low corner of a legal range, which quietly parks some of this year\'s profit in a later year.' }, { label: 'Aggressive accounting', value: 'Estimates pushed to the edge of GAAP', percent: 50, explain: 'Halfway across and still nothing broken. That is the trap: an auditor who only asks whether it is GAAP gets the answer yes, so there is no objection to write down.' }, { label: 'Earnings management', value: 'Timing and judgment used to hit targets', percent: 75, explain: 'At 75 the number stops describing the business and starts describing the target. The same revenue timing rules from lesson 11 are the usual tool, only now the answer is chosen first and the reasoning is built backward.' }, { label: 'Outright fraud', value: 'Fictitious revenue, falsified records', percent: 100, explain: 'Nothing in the first three rows required a lie. This one does, and it is only 25 points from the row above. Most fraud cases start as one quarter somebody was certain they could earn back.' }], footer: 'The ethical line: using GAAP to present reality vs. distorting it', sentiment: 'negative' },
+      { type: 'comparison', title: 'Where’s the Line?', rows: [{ label: 'Making a careful guess', value: 'Fine', explain: 'You’d rather be safe.' }, { label: 'Picking the rosiest guess', value: 'It’s getting risky', explain: 'Could you explain it to a judge?' }, { label: 'Hiding a cost', value: 'Way over the line', explain: 'That’s what WorldCom did.' }, { label: 'Making up a sale', value: 'Way over the line', explain: 'That’s just lying.' }], sentiment: 'negative' },
       {
-        hint: 'Press each band of this continuum. Two of the four break no rule at all, and I want you to find exactly where the legal ones run out.',
-        recap: 'The line is not where the accounting gets harder, it is where the aim changes. Rows one and two use the same judgment you practiced on revenue timing back in lesson 11, pointed at reality. Row three points that identical judgment at a number somebody promised, and row four simply lies. Nobody wakes up at 100, they walk there from 50.',
+        recap: 'If you put your name on it, it’s yours. When something’s wrong, write it down, and tell someone higher up.',
       }
     ),
 
     // PHASE 3, PRACTICE
-    fb('Auditor independence has two dimensions: independence in ___ (actual objectivity) and independence in ___ (reasonable observer\'s perception).', ['Appearance; fact', 'Fact, the auditor is actually mentally objective and unbiased; appearance, a reasonable observer would perceive no conflict of interest', 'Mind; body', 'Theory; practice'], 1),
-    q('Arthur Andersen earned $25M in audit fees and $27M in consulting fees from Enron. Why did this dual relationship compromise independence?',
-      ['It didn\'t, audit and consulting are separate', 'The consulting revenue ($27M) exceeded audit fees ($25M), creating financial dependence on the client that compromised both independence in fact (economic incentive to keep Enron happy) and independence in appearance (a reasonable observer would question whether a firm earning $27M in consulting from a client would challenge that client\'s accounting). SOX subsequently prohibited external auditors from providing most consulting services to audit clients.', 'Andersen should have charged more for consulting', 'Only the audit fees mattered'],
+    fb('If you check the books, you have to be fair. You have to ___ fair, too.', ['vote', 'look', 'smell', 'get paid'], 1),
+    q('Enron paid its checker $25 million to check the books, and $27 million more for advice. Why was that a problem?',
+      ['It was way too much money for that kind of easy work', 'Saying no could cost it $52 million', 'The advice that it gave Enron wasn’t any good', 'Enron should’ve checked its own books for free'],
       1,
-      'When the auditor earns more from consulting than from the audit, the financial incentive shifts from maintaining audit quality (protecting the public) to maintaining the client relationship (protecting revenue). Andersen\'s partners knew that challenging Enron\'s accounting could cost $27M in consulting fees. SOX addressed this by prohibiting most auditor-provided consulting to audit clients.'
+      'It’s hard to be tough on somebody who pays you $52 million. So now, the law bans most of this.'
     ),
     tr('Ethics & Professional Standards Essentials', [
       ['What are the six AICPA principles?', 'Responsibilities, Public Interest, Integrity, Objectivity/Independence, Due Care, and Scope of Services. Together they establish that CPAs serve the public interest first, must remain independent, and must maintain professional competence and skepticism.', { stat: '6 principles, and public interest outranks the client', sprite: 'book' }],
@@ -5223,16 +5197,16 @@ const lessons: PathwayLesson[] = [
       { s: 'Earnings management is always illegal', a: false },
       { s: 'The audit committee must comprise only independent directors', a: true }
     ]),
-    m('Match the Ethical Concept to Its Protection', [
-      ['Audit Committee', 'Independent board oversight of auditor to prevent management intimidation'],
-      ['SOX Section 806', 'Criminal anti-retaliation protection for employees reporting fraud'],
-      ['Dodd-Frank Program', 'Financial incentive (10-30% of sanctions) for whistleblowers'],
-      ['Professional Skepticism', 'Questioning mindset requiring evidence over management assurances']
+    m('Match Each One to What It Means', [
+      ['Audit committee', 'The people a checker answers to'],
+      ['Independence', 'Not being on the company’s side'],
+      ['Whistleblower reward', 'Money for helping to catch a cheater'],
+      ['Professional skepticism', 'Asking to see the proof']
     ]),
-    sc('You\'re a senior auditor. The partner tells you to sign off on aggressive revenue recognition because "the client will fire us if we push back, and that\'s a $5M account." What do you do?', [
-      { label: 'Sign off, the partner has more experience and the client relationship matters', outcome: 'Signing off on known misstatements violates independence, integrity, and due care. If the revenue recognition is later found to be improper, YOU are personally liable (SOX Section 302/906). Audit partners have been jailed for exactly this, approving client accounting they knew was wrong. A $5M client isn\'t worth your CPA license, your freedom, or your professional reputation.', correct: false },
-      { label: 'Document your analysis showing why the revenue recognition violates ASC 606, present it to the partner in writing, and if the partner still insists, escalate to the firm\'s quality review partner and the engagement\'s audit committee contact. Your professional duty is to the investing public, not to the client or to the partner. If the firm won\'t support proper accounting, consider whether you can continue at the firm.', outcome: 'This is the ethically and professionally correct response. Documentation protects you. Written escalation creates a record. The quality review partner exists precisely for situations where engagement partners face client pressure. And the audit committee is the ultimate escalation path. Your CPA license requires you to prioritize the public interest over client retention.', correct: true },
-      { label: 'Quietly resign from the engagement without escalating', outcome: 'Quiet resignation doesn\'t protect the investing public, the aggressive revenue recognition remains in the financial statements, misleading investors. Professional ethics require you to take action (escalate), not just remove yourself from the problem. Walking away without escalating is abdication of professional responsibility.', correct: false }
+    sc('Your boss says, “Sign this, or the customer will fire us. That’s $5 million!” You know the numbers are wrong. What do you do?', [
+      { label: 'Sign it, because your boss knows more than you', outcome: 'Now your name’s on it. “My boss told me to” didn’t save Betty Vinson.', correct: false },
+      { label: 'Write down why it’s wrong, and go higher up', outcome: 'Right. Show your boss first. If they won’t listen, tell the people above them.', correct: true },
+      { label: 'Quit that same day, and don’t tell anybody why', outcome: 'You’re safe. But everybody who trusts those numbers still gets hurt.', correct: false }
     ]),
 
     // PHASE 4, APPLY
@@ -5270,13 +5244,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Ethics & Professional Standards in Accounting', [
+    summaryCards('She Did What Her Boss Told Her', [
       { takeaway: 'Independence is the cornerstone of audit credibility, compromised independence destroys firms and markets', detail: 'Arthur Andersen\'s destruction proved that economic dependence on a client (audit + consulting fees) fatally compromises independence. SOX now prohibits most auditor consulting and requires audit committee oversight. Both independence in fact and appearance must be maintained.' },
       { takeaway: 'Whistleblower protections (SOX anti-retaliation + Dodd-Frank financial incentives) have transformed fraud detection', detail: 'Tips from insiders are the #1 source of fraud detection. SOX provides legal protection. Dodd-Frank provides 10-30% of sanctions (over $2B awarded since 2011). Together they ensure that qualified insiders have both protection and incentive to report fraud.' },
       { takeaway: 'Professional ethics are most important when they\'re hardest, every major fraud involved professionals who knew and stayed silent', detail: 'The pressure to compromise is structural: audit partners face client loss, junior staff face career damage, CFOs face earnings targets. Resisting requires both personal courage and institutional support (audit committees, quality review, PCAOB oversight, whistleblower programs).' }
     ]),
     whatsNext(
-      'Ethics & Professional Standards in Accounting',
+      'She Did What Her Boss Told Her',
       'Applied Accounting Advanced Capstone',
       'Synthesize everything you\'ve learned across 24 lessons in a comprehensive capstone: multi-dimensional financial analysis, cross-border accounting challenges, system design, and ethical decision-making under pressure, proving your mastery of applied accounting.',
       25
@@ -5301,14 +5275,14 @@ const lessons: PathwayLesson[] = [
 
   // LESSON 25, Applied Accounting Advanced Capstone
   // ═══════════════════════════════════════════════════════════════
-  L(25,'Applied Accounting Advanced Capstone',60,[
+  L(25,'Would You Pay $500 Million for This?',60,[
     // PHASE 1, HOOK
     hookOpener(
-      'Applied Accounting Advanced Capstone',
-      'You\'ve journeyed from the fundamental accounting equation through double-entry bookkeeping, financial statements, ratio analysis, auditing, fraud detection, tax strategy, budgeting, consolidation, international standards, nonprofit accounting, managerial decision-making, financial statement forensics, information systems, and professional ethics. You\'ve studied Enron\'s $101B fraud, Apple\'s $252B offshore hoard, Boeing\'s $28B outsourcing disaster, and Wirecard\'s $2.1B in fictitious cash. Now it\'s time to synthesize everything into a comprehensive capstone that tests your ability to analyze, decide, and advise across the full spectrum of applied accounting. This isn\'t a review, it\'s a simulation of what professional accountants and financial analysts face every day: ambiguous situations requiring multi-dimensional judgment.',
-      'By the end of this capstone, you\'ll demonstrate mastery across all applied accounting domains: financial analysis, cross-border comparison, consolidation judgment, managerial decision-making, system evaluation, and ethical leadership, synthesizing 24 lessons into professional-grade accounting judgment.',
+      'Would You Pay $500 Million for This?',
+      'A company’s for sale for $500 million. Its sales are up 40%, and it says it’s making money. Would you buy it?',
+      'Use everything you’ve learned on one company.',
       'A comprehensive dashboard integrating all 24 lesson topics into one unified analytical framework',
-      { type: 'flow', title: "Applied Accounting: Complete Mastery", nodes: [{ label: "Financial Stmts", color: "#10b981", sprite: 'bar-chart', explain: 'Two words holding the accounting equation, double-entry, and three statements that all have to tie back to each other. If the balance sheet does not balance, none of the other five domains ever gets a turn.' }, { label: "Audit & Controls", color: "#B862ED", sprite: 'check-badge', explain: 'This domain decides whether the other five are reading real numbers. Andersen billed Enron $52 million in fees in 2000 and $27 million of that was consulting, so the firm checking the books had more riding on the relationship than on the opinion.' }, { label: "Specialized", color: "#F59E0B", sprite: 'globe', explain: 'The odd corners: leases, taxes, consolidation, IFRS versus GAAP. They read like edge cases right up to the moment a target parks $1.5 billion of debt in a structure nobody taught you to look for.' }, { label: "Management", color: "#3B82F6", sprite: 'factory', explain: 'Cost accounting, budgeting and CVP, the only domain aimed inward. Outsiders never see these numbers, which is how a company can look healthy to the market while its own break even math is quietly wrong.' }, { label: "Analysis & Tech", color: "#ef4444", sprite: 'calculator', explain: 'Ratios and forensics, plus the systems that produce the ledger underneath them. This is where an 18 percent ROE gets pulled apart into margin, turnover and leverage and stops being one flattering number.' }, { label: "Ethics", color: "#10b981", sprite: 'compass', explain: 'The one domain with no journal entry. The AICPA code puts the public interest above the client and above you, and SOX 806 had to attach criminal penalties to retaliation because acting on that principle was getting people fired.' }, { label: "CAPSTONE: SYNTHESIS", color: "#B862ED", sprite: 'network', explain: 'Nothing new is taught in this box. The whole test is whether you run all six domains on one company, instead of running the one domain you happen to be best at.' }, { label: "Multi-domain analysis, cross-border judgment, ethical leadership", sprite: 'target', explain: 'Three skills, and only the first one is technical. The second changes its answer depending on which national rulebook you open, and the third is the one you cannot demonstrate on paper at all.' }, { label: "24 Lessons → DuPont + CVP + IFRS/GAAP + Consolidation + Ethics", sprite: 'funnel', explain: 'The five tools named here are the ones that keep working outside their own lesson. DuPont and CVP are arithmetic you can run on anybody, IFRS/GAAP and consolidation are judgment calls, and ethics decides whether you report what the other four found.' }, { label: "Real companies: Enron, Apple, Boeing, Wirecard, GE, Amazon, Berkshire", sprite: 'newspaper', explain: 'Seven names and only two of them are frauds. The $252 billion Apple held offshore was legal under the rules as written, which is why the skill being tested is reading the statements, not spotting the villain.' }, { label: "Professional-grade judgment under ambiguity and pressure", sprite: 'question', explain: 'Ambiguity is the load bearing word. Nothing in 24 lessons tells you how many red flags is enough to walk away from a $500 million deal, and the case ahead will not hand you a threshold either.' }], footer: "Professional-grade judgment under ambiguity and pressure", sentiment: 'positive', sprite: 'graduation-cap' }
+      { type: 'flow', title: 'Ask These Four Things', nodes: [{ label: 'Is it mostly debt?', value: 'Take the number apart', sprite: 'scales', explain: 'Would it still look good without borrowing?' }, { label: 'Is the cash real?', value: 'Does it match the profit?', sprite: 'stack-cash', explain: 'This is the hardest thing to fake.' }, { label: 'Is anything missing?', value: 'What did they leave out?', sprite: 'magnifier', explain: 'Remember Enron’s Chewco.' }, { label: 'Do you trust them?', value: 'Who quit? Who’s selling?', sprite: 'crowd', explain: 'The people inside know first.' }] }
     ),
     stakesCard(
       { label: 'Why synthesis matters', detail: 'Real-world accounting doesn\'t come in single-topic problems. A CFO simultaneously manages consolidation across 20 countries, IFRS/GAAP translation, tax optimization, earnings quality, system integrity, and ethical obligations. Enron\'s collapse involved failures across EVERY domain: financial statements, auditing, consolidation (SPEs), tax, ethics, and systems. The capstone tests your ability to see the whole picture.' },
@@ -5319,25 +5293,25 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Integrated analysis',
-      'Bringing It All Together: The Multi-Domain Analytical Framework',
+      'Every Tool Sees One Thing',
       [
-        'Real analysis checks six things at once: financial statements, consolidation (what a parent company includes or leaves out), tax, budget versus actual, the accounting system and controls, and ethics.',
-      'Looking at one alone is the trap. Enron hid debt in SPEs. One firm\'s financials looked strong while an $8M vendor was owned by the CEO\'s brother-in-law. Also adjust for IFRS versus GAAP: IFRS capitalises R&D, LIFO understates US inventory.'
+        'One number can fool you. So check debt, cash, taxes, rules and people, all together. That’s multi-domain analysis.',
+        'If it’s in another country, it may use other rules. Fix the numbers so they match before you compare. That’s a cross-border adjustment.',
       ],
       [
-        { term: 'Multi-Domain Analysis', definition: 'Evaluating a company across all accounting dimensions simultaneously: financial statements, consolidation, tax, budgets, systems, and ethics. Identifies risks that single-dimension analysis misses. The standard for professional-grade work.', example: 'Enron passed single-dimension tests: strong revenue growth, positive net income, investment-grade credit. Multi-domain analysis revealed: negative operating cash flow (quality), 3,000 unconsolidated SPEs (consolidation), aggressive tax shelters (tax), and auditor conflicts (ethics). Any one flag was dismissible; together they screamed fraud.' },
-        { term: 'Cross-Border Adjustment', definition: 'Converting financial statements between IFRS and GAAP (or to a common basis) to enable accurate comparison. Adjusts for R&D capitalization, LIFO reserves, impairment differences, and asset revaluation, the differences that create billions in reporting gaps.', example: 'Comparing a US pharma company (GAAP) to a Swiss pharma company (IFRS): adjust for $2B in IFRS-capitalized R&D, convert LIFO to FIFO using the reserve, and commission independent appraisals where the IFRS company revalued assets upward.' }
+        { term: 'Multi-Domain Analysis', definition: 'Checking a company in many different ways at once.', example: 'A doctor checks your heart, your eyes and your ears. One test isn’t enough.' },
+        { term: 'Cross-Border Adjustment', definition: 'Changing the numbers so two companies from different countries can be compared.', example: 'One friend ran 5 miles, and one ran 8 kilometers. Change one, and it’s about a tie.' }
       ],
       'A comprehensive analytical dashboard connecting all 24 lesson topics into a unified evaluation framework',
       undefined,
-      { type: 'flow', title: 'The Six-Domain Analytical Sequence', nodes: [{ label: '1. DuPont decomposition (leverage risk)', color: '#A451E6', sprite: 'scale-tip', explain: 'Run this one first because it splits a single number into three. The acquisition target in this lesson posts 18 percent ROE, but a 3x equity multiplier is doing the lifting, so the return the business actually earns on its assets is closer to 6 percent. Borrowed money made it look three times better.' }, { label: '2. Quality of earnings (cash vs. accruals)', color: '#3B82F6', sprite: 'stack-cash', explain: 'Step 1 can be dressed up. Step 2 cannot. The target reports positive net income and negative operating cash flow at the same time, which means the profit exists on paper and nowhere in the bank. That exact gap showed up at Enron, WorldCom and Wirecard before all three.' }, { label: '3. Consolidation (hidden off-balance-sheet debt)', color: '#F59E0B', sprite: 'magnifier', explain: 'Debt you cannot see still has to be paid. GlobalTech is holding $1.5 billion of liabilities in VIEs that sit outside the balance sheet, and if ASC 810 pulls them in, the leverage you measured back in step 1 gets worse rather than better.' }, { label: '4. Tax + cross-border (IFRS/GAAP gaps)', color: '#EF4444', sprite: 'tax-form', explain: 'A 2 percent tax rate in Singapore is not a discount, it is a countdown. Pillar Two tops that rate up to 15 percent, and on $3 billion of subsidiary income the extra 13 points come to $390 million of new tax expense every year.' }, { label: '5. Systems + controls (can we trust the numbers?)', color: '#3B82F6', sprite: 'lock', explain: 'This step decides whether the first four meant anything. Three countries are still on legacy systems with material weaknesses, so every ratio you just computed came out of a ledger nobody has verified. Bad inputs do not get better by being divided.' }, { label: '6. Ethics (management integrity)', color: '#10B981', sprite: 'handshake', explain: 'The last check has no formula. The target dropped Deloitte for a regional firm right before a $500 million deal, and a company that changes auditors at that moment is telling you what the old auditor refused to sign.' }], footer: 'Enron passed every single-metric test and failed all six domains', sentiment: 'positive' }
+      { type: 'comparison', title: 'Look at More Than One Thing', rows: [{ label: 'It made a huge profit', value: 'Looks great!', explain: 'If you stop here, you’d buy it.' }, { label: 'Nobody’s paid it yet', value: 'Hmm', explain: 'So where’s the cash?' }, { label: 'It owes a ton of money', value: 'Uh oh', explain: 'That’s what’s holding the profit up.' }, { label: 'The money boss just quit', value: 'Big red flag', explain: 'Put it all together, and it’s scary.' }], sentiment: 'negative' }
     ),
     microCheck(
-      'A company shows 22% ROE, growing revenue, and positive net income. But operating cash flow has been negative for three consecutive years and receivables are growing twice as fast as revenue. What is your assessment?',
-      ['Strong company, ROE and revenue growth are excellent', 'Major red flags despite surface-level strength. Negative operating cash flow for three years means profits aren\'t generating cash, the #1 fraud indicator. Receivables growing 2x revenue growth suggests potential channel stuffing or aggressive revenue recognition. Decompose ROE via DuPont to check if it\'s leverage-driven. Calculate the Beneish M-Score. Verify quality of earnings through the accrual ratio. Surface-level metrics are misleading, forensic analysis is needed.', 'The cash flow will catch up eventually', 'Only the ROE matters for valuation'],
+      'A company makes 22% for its owners, and its sales are growing. But for three years, more cash went out than came in. What do you think?',
+      ['It’s a strong company, because 22% is really high', 'Its profit might not be real, so dig in', 'Its cash will catch up if you give it some time', 'It should go borrow some more to fix that'],
       1,
-      'Surface metrics (22% ROE, growing revenue) mask critical concerns. Negative cash flow + receivables outpacing revenue is the exact pattern seen in Enron, WorldCom, and Wirecard before their collapses. Multi-domain analysis reveals what single-metric analysis hides. This is why the capstone requires synthesizing all 24 lessons, real-world risks are multi-dimensional.',
-      'Three consecutive years of negative operating cash flow with positive net income is virtually diagnostic of earnings manipulation in a mature company. Receivables growing 2x revenue compounds the concern. DuPont + accrual ratio + Beneish M-Score would reveal the full picture.'
+      'If it’s really making money, some of it should show up. Three years is a long time to wait.',
+      'If it’s really making money, some of it should show up. Three years is a long time to wait.'
     ),
     interactiveGraph(
       'Capstone analysis',
@@ -5366,30 +5340,29 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'The professional accountant',
-      'Synthesis, Judgment, and the Responsibility That Comes With Knowledge',
+      'Put the Clues Together',
       [
-        'You have covered the whole path, from A = L + E through fraud detection, tax, consolidation, IFRS versus GAAP, forensics and ethics.',
-      ' Knowledge still needs judgment. Every company mixes different financials, industry pressures and management quality, so weigh the evidence, stay skeptical, and update your view when new facts arrive.'
+        'Seeing how the clues fit is synthesis. One bad sign could be nothing. Four of them tell a story.',
+        'No formula can decide for you. That’s where professional judgment comes in. And if you learn something new, change your mind.',
       ],
       [
-        { term: 'Professional Judgment', definition: 'The ability to weigh multiple analytical inputs, recognize ambiguity, and reach a sound conclusion using frameworks informed by knowledge and experience. The core competency that distinguishes professionals from technicians.', example: 'Two analysts look at the same company: one sees "20% ROE, buy." The other decomposes via DuPont, checks cash flow quality, evaluates consolidation, assesses tax sustainability, and concludes "20% ROE driven by leverage with declining earnings quality, avoid." Same data, different judgment.' },
-        { term: 'Synthesis', definition: 'The integration of multiple analytical domains into a coherent, comprehensive assessment. Requires understanding how financial statements, auditing, consolidation, tax, budgeting, systems, and ethics interact and reinforce or contradict each other.', example: 'A synthesized analysis: "This company has moderate ROE (14%) driven by margin (7%) not leverage (2x). Cash flow exceeds earnings by 20%. Consolidation is clean. Effective tax rate is sustainable at 17%. Systems passed SOX 404 with no material weaknesses. Management has no ethical red flags. Overall: high-quality, lower-risk company suitable for investment."' }
+        { term: 'Professional Judgment', definition: 'Weighing what you know, and making a fair call.', example: 'The ball was really close to the line. The referee still has to make a call.' },
+        { term: 'Synthesis', definition: 'Putting lots of small clues together into one big answer.', example: 'Crumbs, an empty jar, and your brother’s hiding. You know who ate the cookies.' }
       ],
       'A professional accountant\'s toolkit with all 24 lesson domains integrated into a comprehensive analytical dashboard',
       undefined,
-      { type: 'grid', title: 'Knowledge + Judgment + Integrity', items: [{ label: 'Technical Knowledge', value: 'Standards, ratios, and frameworks from 24 lessons', color: '#3B82F6', sprite: 'book', explain: 'This is the only piece a textbook can hand you: 24 lessons of standards and ratios. It is also the piece Andersen\'s partners had in full, with certifications on the wall, while Enron collapsed underneath them.' }, { label: 'Professional Judgment', value: 'Weighing ambiguous, multi-domain evidence', color: '#A451E6', sprite: 'scales', explain: 'Two analysts see the same 20 percent ROE. One buys. The other decomposes it, finds leverage instead of margin, checks cash flow, and walks away. The data was identical for both, so the entire difference was judgment.' }, { label: 'Ethical Integrity', value: 'The courage to act on what the analysis finds', color: '#10B981', sprite: 'shield', explain: 'Analysis you bury is worth zero. The mid-level accountant who flagged the $50 million of revenue on an unsigned contract had the knowledge and the judgment, and then got threatened by the CFO for using them. Integrity is the part that costs something.' }, { label: 'The Failure Mode', value: 'Knowledge without judgment or courage (Andersen)', color: '#EF4444', sprite: 'chain-break', explain: 'Andersen\'s people were not confused, they were quiet. Knowing the answer and saying nothing is how a firm of 85,000 staff, built over 89 years, was gone inside a single year.' }], footer: 'Every major fraud involved experts who knew and stayed silent', sentiment: 'positive' },
+      { type: 'comparison', title: 'How Worried Should You Be?', rows: [{ label: 'One bad sign', value: 'Ask about it', explain: 'There might be a good reason.' }, { label: 'Two bad signs', value: 'Slow down', explain: 'Get some proof first.' }, { label: 'Four bad signs', value: 'Walk away', explain: 'There are lots of other companies.' }], sentiment: 'negative' },
       {
-        hint: 'Press each of the four blocks. Three of them are what you need stacked together, and the fourth is what an expert becomes when one of the three goes missing.',
-        recap: 'One number never settles it. The acquisition target scored 18 percent ROE and 40 percent revenue growth and still failed four of the six domains, because the borrowed leverage, the missing cash, the receivables growing twice as fast as sales and the auditor swap each only appear when you run the checks in order. Lesson 24 gave you the ethics standard, and this is where you see it is the check that decides whether you ever act on the other five.',
+        recap: 'You can read a company now. Take the numbers apart, follow the cash, look for what’s missing, and trust what you find.',
       }
     ),
 
     // PHASE 3, PRACTICE
-    fb('Multi-domain analysis evaluates a company across six risk dimensions: ___ risk (DuPont), ___ risk (cash flow), hidden ___ risk (consolidation), regulatory risk (tax), operational risk (systems), and ___ risk (ethics).', ['Revenue; cost; asset; management', 'Leverage, from DuPont decomposition revealing debt dependence; earnings quality, from cash flow forensics verifying accrual earnings; liability, from consolidation analysis finding off-balance-sheet obligations; governance', 'Market; credit; default; legal', 'Income; expense; revenue; audit'], 1),
-    q('An analyst evaluates a company and finds: 25% ROE (4x leverage), operating cash flow at 30% of net income, $2B in unconsolidated VIEs, and the CFO was recently replaced without explanation. How many risk dimensions are flagged?',
-      ['One, only the ROE leverage is concerning', 'Four of six dimensions are flagged: (1) Leverage risk, 4x leverage in the DuPont decomposition. (2) Earnings quality risk, cash flow at only 30% of income suggests aggressive accruals. (3) Hidden liability risk, $2B in unconsolidated VIEs may be off-balance-sheet obligations. (4) Governance risk, unexplained CFO departure is a significant red flag. When 4 of 6 dimensions flag simultaneously, the risk is compounding and the position should be avoided or exited.', 'Two, leverage and cash flow', 'Zero, each metric has a benign explanation'],
+    fb('It’s easy to fake one number. It’s really hard to fake ___.', ['a nice office', 'all of them together', 'a big smile', 'a good story'], 1),
+    q('A company borrowed most of what it has. Its cash doesn’t match its profit. It left out some companies it runs. And its money boss just quit. How many bad signs is that?',
+      ['One, because only the debt is really a problem', 'Four, so this could be real trouble', 'Zero, because every company has some of these', 'Two, because people quit their jobs all the time'],
       1,
-      'Four flagged dimensions create compounding risk: leverage-driven ROE (fragile), low cash conversion (earnings quality concern), unconsolidated VIEs (hidden liabilities), and unexplained CFO departure (governance red flag). Each flag alone warrants investigation. Four together warrant avoidance. This is the multi-domain synthesis the capstone teaches.'
+      'Any one of them might be nothing. All four at once is how Enron looked.'
     ),
     tr('Capstone Synthesis Review', [
       ['What is the DuPont formula?', 'ROE = Net Profit Margin x Asset Turnover x Equity Multiplier. Reveals whether returns come from profitability (sustainable) or leverage (fragile).', { stat: 'One ROE, three drivers, only two are safe', sprite: 'calculator' }],
@@ -5410,17 +5383,17 @@ const lessons: PathwayLesson[] = [
       ['Consolidation Analysis', 'Hidden liability risk, off-balance-sheet obligations and SPEs'],
       ['Ethics Evaluation', 'Governance risk, management integrity and related party concerns']
     ]),
-    pc('Multi-Domain Risk Assessment', [
-      { prompt: 'Company ROE: 24%. DuPont: 4% margin x 1.5x turnover x 4.0x leverage. How much of the ROE comes from leverage?', options: ['25%', '66.7%', '50%', '75%'], correct: 3, explanation: 'Without leverage (a 1.0x multiplier) the ROE would be 4% x 1.5 = 6%. With 4x leverage it is 24%. Leverage contributes 18 of those 24 percentage points, so 75% of the ROE.' },
-      { prompt: 'Same company: Net income $200M but operating cash flow only $60M. Accrual ratio with $2B assets?', options: ['3%', '5%', '7%', '10%'], correct: 2, explanation: '($200M - $60M) / $2B = 7%. An elevated positive accrual ratio means reported earnings are running well ahead of the cash actually collected, which is an earnings-quality concern.' },
-      { prompt: 'The company also has $500M in unconsolidated VIEs and the CFO left without explanation. How many of 6 risk dimensions are flagged?', options: ['2', '3', '4', '5'], correct: 2, explanation: 'Four of the six fire: leverage risk from the DuPont breakdown, earnings-quality risk from the accrual ratio, hidden-liability risk from the unconsolidated VIEs, and governance risk from the unexplained CFO departure.' }
+    pc('Check the Company Yourself', [
+      { prompt: 'It makes 24% for its owners. Without debt, it would only make 6%. How much of that 24% comes from debt?', options: ['18%', '6%', '12%', '24%'], correct: 0, explanation: '24 minus 6 is 18. Most of it is debt.' },
+      { prompt: 'It says it made $200 million. Only $60 million came in as cash. How much is missing?', options: ['$60 million', '$260 million', '$140 million', '$120 million'], correct: 2, explanation: '$200 million minus $60 million is $140 million.' },
+      { prompt: 'So how much of its profit turned into cash?', options: ['70%', '30%', '60%', '14%'], correct: 1, explanation: '60 out of 200 is 30%. That’s a big warning.' },
     ]),
 
     // PHASE 4, APPLY
-    sc('You\'re the lead analyst evaluating a potential $500M acquisition target. The company reports 18% ROE, 40% revenue growth, and positive GAAP net income. Your forensic analysis reveals: DuPont shows 3x leverage, operating cash flow is negative, receivables grew 80% (vs. 40% revenue), and the auditor changed from Deloitte to a regional firm last year. Should you recommend the acquisition?', [
-      { label: 'Yes, 18% ROE and 40% growth are exceptional', outcome: 'Every forensic indicator screams risk: leverage-driven ROE, negative cash flow despite positive income, receivables dramatically outpacing revenue, and an auditor change from Big Four to regional. This exact pattern preceded Enron, WorldCom, and Wirecard. Recommending a $500M acquisition on surface metrics without addressing the forensic red flags could expose your fund to catastrophic loss.', correct: false },
-      { label: 'Do NOT recommend. Present the board with a comprehensive risk assessment: (1) Leverage risk, 3x multiplier means the 18% ROE is fragile. (2) Earnings quality, negative cash flow with positive income indicates potential manipulation. (3) Receivables growing 2x revenue, possible channel stuffing or premature recognition. (4) Auditor change from Deloitte to regional firm, suggests the prior auditor may have objected to aggressive policies. Combined risk: 4 of 6 dimensions flagged. No acquisition until these red flags are investigated and satisfactorily explained.', outcome: 'Professional-grade analysis synthesizing every capstone domain. You\'ve applied DuPont (leverage), cash flow forensics (quality), fraud indicators (receivables), and ethical red flags (auditor change). The multi-domain assessment correctly identifies compounding risk that surface metrics completely mask. This is the synthesis that 24 lessons have built toward.', correct: true },
-      { label: 'Acquire at a lower price, $300M instead of $500M', outcome: 'A discount doesn\'t solve the fundamental problem: if the company\'s earnings are manipulated, the true value might be zero (like Wirecard). Paying $300M for a potential fraud instead of $500M doesn\'t make it a good deal, it makes it a slightly smaller catastrophe. The analytical conclusion is clear: investigate the red flags before any acquisition discussion.', correct: false }
+    sc('Time to decide on that $500 million company. It owes a lot, and it’s losing cash. Sales grew 40%, but what customers owe it grew 80%. Do you buy it?', [
+      { label: 'Yes, because 40% growth is really hard to find', outcome: 'If those sales aren’t real, that’s 40% growth of nothing.', correct: false },
+      { label: 'No, and I’d tell my boss exactly why', outcome: 'Right. Show them the debt, the missing cash and the unpaid sales. You might have saved $500 million.', correct: true },
+      { label: 'Yes, but only if they drop it to $300 million', outcome: 'If the numbers are fake, how do you know it’s even worth $300 million?', correct: false }
     ]),
     simulationFinale(
       'Applied Accounting Capstone: The Complete Test',
@@ -5456,13 +5429,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Applied Accounting Advanced Capstone', [
+    summaryCards('Would You Pay $500 Million for This?', [
       { takeaway: 'Multi-domain analysis, DuPont, cash flow, consolidation, tax, systems, and ethics, reveals risks that any single metric misses', detail: 'Enron passed single-metric tests. Wirecard passed single-metric tests. GE passed single-metric tests. All failed multi-domain analysis. The capstone teaches the synthesis that separates professionals from technicians: evaluating all six risk dimensions simultaneously.' },
       { takeaway: 'Cross-border analysis requires IFRS/GAAP adjustment, without it, international comparisons are meaningless', detail: 'R&D capitalization can inflate IFRS margins by 10+ percentage points. LIFO can reduce US inventory values by billions. Asset revaluation creates billion-dollar balance sheet differences. The complete analyst adjusts for framework differences before drawing any comparative conclusion.' },
       { takeaway: 'Ethical courage is the ultimate accounting skill, knowledge without integrity is the most dangerous combination', detail: 'Arthur Andersen\'s partners had complete technical knowledge, they chose to compromise. Every major fraud involved competent professionals who knew and stayed silent. The capstone\'s hardest lesson: applied accounting mastery means nothing without the courage to apply it honestly, especially when it\'s career-threatening.' }
     ]),
     whatsNext(
-      'Applied Accounting Advanced Capstone',
+      'Would You Pay $500 Million for This?',
       'Quantitative Analysis',
       'Take your analytical foundation to the next level with quantitative methods: statistical analysis, regression modeling, probability distributions, Monte Carlo simulation, and the mathematical tools that power modern finance, building on the accounting mastery you\'ve achieved across 25 lessons.',
       25

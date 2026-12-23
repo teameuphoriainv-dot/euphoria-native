@@ -109,7 +109,7 @@ function Step({ h }: { h: H }) {
       <SpringPressable onPress={() => h.next && openLesson(h.courseId, h.next.num)} accessibilityLabel={`Continue ${h.next?.title ?? ''}`}>
         <View style={[s.stepHero, { backgroundColor: t.cardElevated, borderColor: t.border }]}>
           <View style={s.row}>
-            <LessonArt courseId={h.courseId} title={h.next?.title ?? ''} index={(h.next?.num ?? 1) - 1} size={56} />
+            <LessonArt courseId={h.courseId} num={h.next?.num ?? 1} size={56} />
             <View style={{ flex: 1 }}>
               <ThemedText type="small" themeColor="mutedForeground">{h.course?.title}</ThemedText>
               <ThemedText type="title" numberOfLines={2}>{h.next?.title ?? 'Course complete'}</ThemedText>
@@ -303,7 +303,7 @@ function Brilliant({ h }: { h: H }) {
         <ThemedText type="title" style={s.center} numberOfLines={2}>{h.course?.title}</ThemedText>
         <ThemedText type="label" style={[s.center, { color: h.accent, letterSpacing: 1.6 }]}>LESSON {h.next?.num ?? h.done}</ThemedText>
         <View style={s.brArt}>
-          <LessonArt courseId={h.courseId} title={h.next?.title ?? ''} index={(h.next?.num ?? 1) - 1} size={172} />
+          <LessonArt courseId={h.courseId} num={h.next?.num ?? 1} size={172} />
         </View>
       </View>
       <View style={[s.brCard, { borderColor: t.border }]}>

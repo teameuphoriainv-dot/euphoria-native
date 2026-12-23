@@ -25,22 +25,23 @@ import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { ChartCard, IdeaCard, TakeawayCard, TermCard } from '@/components/mobile-lesson/cards';
 import { DeckInteractive } from '@/components/mobile-lesson/deck-interactives';
+import { PictureCard } from '@/components/voxel/picture-card';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { CLIP_DRAWS_ATLAS } from '@/components/mobile-lesson/clickthrough/pixel-stage';
-import { SCENE_DRAWS_ATLAS } from '@/lib/mobile-lesson/parts/scene';
 import { STORY_HIDES_FLOAT } from '@/lib/mobile-lesson/parts/story';
 import { TOGGLE_HIDES_FLOAT } from '@/lib/mobile-lesson/parts/toggle';
 import { LEDGER_HIDES_FLOAT } from '@/lib/mobile-lesson/parts/ledger';
+import { ANSWER_DRAWS_ATLAS } from '@/lib/mobile-lesson/parts/answer';
+import { GRAPH_DRAWS_ATLAS } from '@/lib/mobile-lesson/parts/graph';
 import { VOXEL_DRAWS_ATLAS } from '@/lib/voxel-native/spec';
 import type { MobileCard, MobileDeck } from '@/lib/mobile-lesson/types';
 
 /**
  * Does this card draw its own Atlas?
  *
- * Prevents: two Atlases on one screen (CONSTITUTION 5.6, one mascot per screen). The scene part and
- * every Atlas clip mount an <Atlas> inside the card, and lesson.tsx floats its Ask-Atlas button over
- * every step, so without this the 14 scene decks and 11 clip decks each showed two (S2 and K0
- * reviews, 2026-09-22). lesson.tsx hides its button while this is true for the active card.
+ * Prevents: two Atlases on one screen (CONSTITUTION 5.6, one mascot per screen). A graph, a sum, a
+ * voxel piece and a build-up clip each mount an <Atlas> inside the card, and lesson.tsx floats its
+ * Ask-Atlas button over every step. lesson.tsx hides its button while this is true for the card.
  *
  * The native-lesson cards (story, toggle, ledger; src/lib/native-lessons) draw no Atlas, but their
  * stage and 48pt chips fill the card, so the floating Ask-Atlas button would sit on top of them.
@@ -49,13 +50,14 @@ import type { MobileCard, MobileDeck } from '@/lib/mobile-lesson/types';
 export function cardDrawsAtlas(card: MobileCard | undefined): boolean {
   if (card?.kind !== 'interactive') return false;
   const k = card.spec.kind;
-  if (k === 'scene') return SCENE_DRAWS_ATLAS;
-  if (k === 'stage' || k === 'predict' || k === 'build' || k === 'place') return CLIP_DRAWS_ATLAS;
-  // Native-lesson cards: see the note above. Kept after the clips (new-parts-placement-pin reads 600 chars).
+  if (k === 'build') return CLIP_DRAWS_ATLAS;
+  // Native-lesson cards: see the note above.
   if (k === 'story') return STORY_HIDES_FLOAT;
   if (k === 'toggle') return TOGGLE_HIDES_FLOAT;
   if (k === 'ledger') return LEDGER_HIDES_FLOAT;
   if (k === 'voxel') return VOXEL_DRAWS_ATLAS;
+  if (k === 'graph') return GRAPH_DRAWS_ATLAS;
+  if (k === 'answer') return ANSWER_DRAWS_ATLAS;
   return false;
 }
 
@@ -88,6 +90,7 @@ function CardBody({ card, onWorked }: { card: MobileCard; onWorked: () => void }
   if (card.kind === 'term') return <TermCard card={card} />;
   if (card.kind === 'chart') return <ChartCard card={card} />;
   if (card.kind === 'takeaway') return <TakeawayCard card={card} />;
+  if (card.kind === 'picture') return <PictureCard card={card} />;
   if (card.kind === 'interactive') return <DeckInteractive spec={card.spec} onWorked={onWorked} />;
   return null;
 }
@@ -145,10 +148,13 @@ export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onFooterHeight
   useEffect(() => () => onAtlasCard?.(false), [onAtlasCard]);
   // Same hand-back for the footer lane: the next step must not inherit this deck's lift.
   useEffect(() => () => onFooterHeight?.(0), [onFooterHeight]);
-  const onFooterLayout = useCallback(
-    (e: LayoutChangeEvent) => onFooterHeight?.(e.nativeEvent.layout.height),
-    [onFooterHeight],
-  );
+  /*
+   * What Atlas must clear is the main button. Back sits above it with the row to itself, so he waits
+   * beside Back: lifted over both, he stood on the last line of a long idea or a film's caption.
+   */
+  const [footerH, setFooterH] = useState(0);
+  const [backH, setBackH] = useState(0);
+  const onFooterLayout = useCallback((e: LayoutChangeEvent) => setFooterH(e.nativeEvent.layout.height), []);
 
   /*
    * Forward waits out the exit plus the blank beat; Back is a cut (no delay), the same rule the
@@ -179,6 +185,13 @@ export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onFooterHeight
   }, [index, onExit, setIndex]);
 
   const dots = useMemo(() => deck.cards.map((_, i) => i), [deck.cards]);
+  /*
+   * A deck of one card has nothing to count and nowhere of its own to go back to: the lesson's own
+   * chevron does that. The 70pt this frees is what lets a graph and its sliders fit an iPhone SE.
+   */
+  const alone = deck.cards.length === 1;
+  const hasBack = !alone && (index > 0 || !!onExit);
+  useEffect(() => { if (footerH) onFooterHeight?.(footerH - (hasBack && backH ? backH + FOOTER_GAP : 0)); }, [footerH, backH, hasBack, onFooterHeight]);
 
   // A deck with no cards cannot happen: scripts/mobile-deck-audit.mjs fails the build on one. The
   // guard exists so that if it ever did, the learner gets a step they can leave rather than a
@@ -194,13 +207,15 @@ export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onFooterHeight
   return (
     <View style={styles.shell}>
       <View style={styles.header}>
-        <ThemedText style={styles.label}>{deck.label}</ThemedText>
-        <View style={styles.dots} accessibilityRole="progressbar"
-          accessibilityLabel={`Card ${index + 1} of ${deck.cards.length}`}>
-          {dots.map((i) => (
-            <View key={i} style={[styles.dot, i === index && styles.dotOn, i < index && styles.dotDone]} />
-          ))}
-        </View>
+        {deck.label ? <ThemedText style={styles.label}>{deck.label}</ThemedText> : null}
+        {alone ? null : (
+          <View style={styles.dots} accessibilityRole="progressbar"
+            accessibilityLabel={`Card ${index + 1} of ${deck.cards.length}`}>
+            {dots.map((i) => (
+              <View key={i} style={[styles.dot, i === index && styles.dotOn, i < index && styles.dotDone]} />
+            ))}
+          </View>
+        )}
       </View>
 
       <View style={styles.stage}>
@@ -218,8 +233,10 @@ export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onFooterHeight
       </View>
 
       <View style={styles.footer} onLayout={onFooterLayout}>
-        {index > 0 || onExit ? (
-          <Button variant="ghost" label="Back" onPress={back} />
+        {hasBack ? (
+          <View onLayout={(e) => setBackH(e.nativeEvent.layout.height)}>
+            <Button variant="ghost" label="Back" onPress={back} />
+          </View>
         ) : null}
         <Button
           label={last ? 'Continue' : 'Got it'}
@@ -230,6 +247,8 @@ export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onFooterHeight
     </View>
   );
 }
+
+const FOOTER_GAP = 10;
 
 const styles = StyleSheet.create({
   shell: { flex: 1, justifyContent: 'space-between' },
@@ -245,5 +264,5 @@ const styles = StyleSheet.create({
   dotOn: { backgroundColor: LessonColors.accent, width: 22 },
   dotDone: { backgroundColor: LessonColors.primary },
   stage: { flex: 1 },
-  footer: { gap: 10, paddingHorizontal: 24, paddingBottom: 12 },
+  footer: { gap: FOOTER_GAP, paddingHorizontal: 24, paddingBottom: 12 },
 });

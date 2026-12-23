@@ -6,7 +6,7 @@
  *
  * WHY. curriculum/index.ts used to run deriveDeck over every heavy step of all 25 lessons the first
  * time anything loaded a course. Home and Learn call loadCourseLessons only for num, title and xp,
- * so they paid for 721 decks corpus-wide that they never showed. Measured in node, interpreter only
+ * so they paid for every deck corpus-wide that they never showed. Measured in node, interpreter only
  * (--no-opt --no-sparkplug --no-maglev, standing in for Hermes): Home's course load took about 65ms
  * for investing-fundamentals and for personal-finance, most of it decks for lessons the learner was
  * not opening. Nothing looked broken; it was just a slower Home on every cold start.
@@ -16,7 +16,8 @@
  *   2. Reading one lesson's steps derives exactly that lesson's heavy steps, once (memoized).
  *   3. Every lesson's steps are byte-identical (JSON) to the eager path: deriveDeck called directly
  *      on the raw lesson, the way mobile-deck-audit.mjs does it, then applyPlacement over the raw
- *      steps, and withShorterQuestions on the rest. Laziness must change WHEN the work happens, never WHAT the learner sees.
+ *      steps, and withShorterQuestions on the rest. A lesson a native or lab lesson replaces is
+ *      compared to that lesson instead, and reading it must derive nothing. Laziness must change WHEN the work happens, never WHAT the learner sees.
  *
  * THE COUNT DOES NOT TRUST THE MODULE UNDER TEST. A counter exported by index.ts would pass if
  * index.ts simply stopped counting. So a load hook wraps deriveDeck in derive.ts itself and counts
@@ -62,6 +63,10 @@ const { withVoxels } = await imported('src/lib/voxel-native/weave.ts');
  * rewrite falls back to the derived path and is compared like every other lesson.
  */
 const { nativeLessonKeys, nativeLessonStatus, loadNativeLesson } = await imported('src/lib/native-lessons/index.ts');
+const { cutSteps } = await imported('src/lib/pathway/story/cuts.ts');
+const { trimClosingRun } = await imported('src/lib/pathway/story/closingRun.ts');
+const { loadGraphs } = await imported('src/lib/lesson-graphs.ts');
+const { resolveLabLessons } = await imported('src/lib/lab-lessons/index.ts');
 const NATIVE_KEYS = new Set(nativeLessonKeys());
 
 const failures = [];
@@ -87,7 +92,8 @@ check(ownCount() === probe(), `deckDerivationCount() says ${ownCount()} but deri
 // ─── 2. One lesson's steps derive exactly that lesson, once ─────────────────
 const rawPF = await raw.loadCourseLessons('personal-finance');
 // A native lesson derives no deck (its steps are hand-written), so the target is the first DERIVED one.
-const target = rawPF.find((l) => !NATIVE_KEYS.has(`personal-finance:${l.num}`) && l.steps.filter(isHeavyStep).length > 0);
+const labPF = await resolveLabLessons('personal-finance');
+const target = rawPF.find((l) => !NATIVE_KEYS.has(`personal-finance:${l.num}`) && !labPF.has(l.num) && l.steps.filter(isHeavyStep).length > 0);
 const heavyInTarget = target.steps.filter(isHeavyStep).length;
 const nativeTarget = byCourse.get('personal-finance').find((l) => l.num === target.num);
 const before = probe();
@@ -116,29 +122,42 @@ if (typeof shorten === 'function') {
   for (const course of raw.COURSES) {
     const rawLessons = await raw.loadCourseLessons(course.id);
     const nativeLessons = byCourse.get(course.id);
+    const [graphs, labs] = await Promise.all([loadGraphs(course.id), resolveLabLessons(course.id)]);
     for (const rawLesson of rawLessons) {
       const key = `${course.id}:${rawLesson.num}`;
+      if (labs.has(rawLesson.num)) {
+        const lazy = nativeLessons.find((l) => l.num === rawLesson.num);
+        compared += 1;
+        const beforeLab = probe();
+        const steps = lazy?.steps;
+        check(probe() === beforeLab, `${key} is a lab lesson but reading its steps derived ${probe() - beforeLab} decks`);
+        if (JSON.stringify(steps) !== JSON.stringify(labs.get(rawLesson.num))) failures.push(`${key} lazy steps differ from its lab lesson`);
+        continue;
+      }
       if (NATIVE_KEYS.has(key) && (await nativeLessonStatus(key, rawLessons)).state === 'active') {
         const lazy = nativeLessons.find((l) => l.num === rawLesson.num);
         compared += 1;
         const beforeNative = probe();
         const steps = lazy?.steps;
         check(probe() === beforeNative, `${key} is a native lesson but reading its steps derived ${probe() - beforeNative} decks`);
-        if (JSON.stringify(steps) !== JSON.stringify(withVoxels((await loadNativeLesson(key))?.steps ?? [], course.id, rawLesson.num, true))) failures.push(`${key} lazy steps differ from its native lesson`);
+        // The voxel card goes in first, then the website's own cuts, as index.ts storySteps does.
+        const played = trimClosingRun(cutSteps(key, withVoxels((await loadNativeLesson(key))?.steps ?? [], course.id, rawLesson.num, true)).steps);
+        if (JSON.stringify(steps) !== JSON.stringify(played)) failures.push(`${key} lazy steps differ from its native lesson`);
         continue;
       }
-      // The eager path includes applyPlacement over the RAW steps, as index.ts does, or the 9
-      // lessons carrying a dial, lever or scene would differ for a reason that is not laziness.
+      // The eager path includes applyPlacement over the RAW steps and the website's recipe for the
+      // first graph, as index.ts does, or a lesson would differ for a reason that is not laziness.
       // Capped like the loader caps it (withCappedPractice, 2026-10-01): practice runs five screens on the phone.
       // App-only question fixes (question-fixes.ts, 2026-10-15) are applied first, as index.ts does, and
       // skip the shortener: a fixed question is written for the phone.
       // Voxel cards go in last (voxel-native/weave.ts), again as index.ts does.
+      const graphAt = rawLesson.steps.findIndex((s) => s.type === 'interactiveGraph');
       const eager = withVoxels(native.withCappedPractice(rawLesson.steps.map((step, index) => {
         const fixed = fixedStep(course.id, rawLesson.num, index, step);
         if (fixed) return fixed;
         if (!isHeavyStep(step)) return shorten(step);
         const id = stepId(course.id, rawLesson.num, index, step);
-        const deck = deriveDeck(step, id);
+        const deck = deriveDeck(step, id, index === graphAt ? graphs[rawLesson.num] : undefined);
         return deck ? applyPlacement(deck, id, rawLesson.steps) : step;
       })), course.id, rawLesson.num, false);
       const lazy = nativeLessons.find((l) => l.num === rawLesson.num);

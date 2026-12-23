@@ -841,9 +841,9 @@ export const lesson: NativeLesson = {
   key: 'personal-finance:1',
   // The raw courseIndex lesson this replaces. If the web lesson changes, the fingerprint stops matching, the app
   // falls back to the synced lesson and native-lesson-pin fails printing the new value.
-  source: { fingerprint: 'e1d66f82', title: 'Why Personal Finance Matters', reviewedAt: '2026-10-28' },
+  source: { fingerprint: 'fdf60099', title: 'Two Paychecks and a Flat Tire', reviewedAt: '2026-12-23' },
   num: 1,
-  title: 'Why Personal Finance Matters',
+  title: 'Two Paychecks and a Flat Tire',
   // The source lesson's xp, so the part shares and "Collect +30 XP" do not move.
   xp: 30,
   steps: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12],

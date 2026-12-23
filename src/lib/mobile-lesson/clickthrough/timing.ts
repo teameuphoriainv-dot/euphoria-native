@@ -1,15 +1,14 @@
 /**
- * Clickthrough timing: the measured constants every Atlas clip card shares, and the pure math on
- * them. One file so the four cards (stage, predict, build-up, place) run at one tempo and read as
- * one family, instead of four hand-tuned clocks drifting apart.
+ * Clickthrough timing: the measured constants the build-up clip and the story cards share, and the
+ * pure math on them. One file so they run at one tempo and read as one family.
  *
  * WHERE THE NUMBERS COME FROM (research2/design.md section 2.0, frames in research2/frames/). The
  * first tempo was measured off Brilliant: 280ms per element, 450ms gaps, 1.5s beats, 2.5s builds.
  * On device the diagrams were over in one to three seconds, before a teen had followed them, so
  * the owner ruled (2026-09-24) that the learn-part visuals run longer. Every diagram motion below
  * now runs at CLIP_TEMPO (2x) the measured value, keeping the measured ratios between them.
- * Responses to the learner's own taps (TOKEN_*) and the check bar (BAR_IN, XP_AFTER) keep the
- * measured speed: feedback on a tap must feel instant however slowly a diagram draws.
+ * The check bar (BAR_IN, XP_AFTER) keeps the measured speed: feedback on a tap must feel instant
+ * however slowly a diagram draws.
  *   DRAW 560: one element drawing in, `Duration.base` x CLIP_TEMPO.
  *   GAP 700: the pause after a beat's motion before autoplay moves on.
  *   BEAT_MAX 3500: the longest one beat's motion may run. Past that a stepper reads as a video
@@ -37,25 +36,15 @@ export const BEAT_MAX_MS = 3500;
 export const BAR_IN_MS = 180;
 export const XP_AFTER_MS = 450;
 
-/** Pictograph marks stamp in left to right this far apart (M1). */
+/** A tally's marks stamp in left to right this far apart. */
 export const STAMP_STAGGER_MS = 90;
 
-/** Predict (M2): the true bar starts this long after Check, then grows over DRAW x 2.5. */
-export const PREDICT_DELAY_MS = 300;
-export const PREDICT_GROW_MS = DRAW_MS * 2.5;
-
-/** Build-up (M3): a connector grows, then the node fills; piece k starts at k x BUILD_STEP_MS. */
+/** Build-up: a connector grows, then the node fills; piece k starts at k x BUILD_STEP_MS. */
 export const BUILD_CONNECTOR_MS = 400;
 export const BUILD_FILL_MS = DRAW_MS;
 export const BUILD_STEP_MS = DRAW_MS + 340;
 export const BUILD_MAX_PIECES = 5;
 export const BUILD_MAX_MS = 5000;
-
-/** Place (M4): a picked token lifts, a placed one travels, and verdicts land left to right. */
-export const TOKEN_LIFT_PT = 4;
-export const TOKEN_LIFT_MS = 120;
-export const TOKEN_MOVE_MS = 220;
-export const VERDICT_STAGGER_MS = 120;
 
 /** When piece k of a build starts. Piece 0 has no connector to grow. */
 export function buildStartMs(k: number): number {
@@ -72,29 +61,6 @@ export function buildTotalMs(n: number): number {
   if (n <= 0) return 0;
   if (n === 1) return BUILD_FILL_MS;
   return buildStartMs(n - 1) + BUILD_CONNECTOR_MS + BUILD_FILL_MS;
-}
-
-/** A pictograph row of `marks` marks: the stagger, then the last mark's own draw. */
-export function stampMotionMs(marks: number): number {
-  return Math.max(0, marks - 1) * STAMP_STAGGER_MS + DRAW_MS;
-}
-
-/**
- * Cells for a magnitude on a span of `spanCells`, against the largest magnitude on the diagram.
- *
- * Monotonic in `value` (a bigger authored value is never drawn shorter), and any positive value
- * gets at least one cell: rounding a small bar to zero would draw an authored figure as absent,
- * the same lie as drawing it wrong (CONSTITUTION 3.1).
- */
-export function cellsFor(value: number, max: number, spanCells: number): number {
-  if (!(value > 0) || !(max > 0) || spanCells <= 0) return 0;
-  const cells = Math.round((Math.min(value, max) / max) * spanCells);
-  return Math.max(1, Math.min(spanCells, cells));
-}
-
-/** The largest whole-cell span that fits `pt` points. */
-export function cellsIn(pt: number): number {
-  return Math.max(0, Math.floor(pt / CELL_PT));
 }
 
 /** A beat's motion, clamped to BEAT_MAX_MS so one slow beat cannot turn a stepper into a video. */

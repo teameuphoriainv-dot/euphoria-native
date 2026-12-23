@@ -136,7 +136,7 @@ export default function UpNext() {
               <ThemedText type="title" style={styles.lessonTitle}>{next.title}</ThemedText>
               <ThemedText type="small" themeColor="mutedForeground" style={styles.xp}>{`${String(next.xp)} XP`}</ThemedText>
             </View>
-            <LessonArt courseId={courseId} title={course?.title ?? next.title} index={0} size={48} />
+            <LessonArt courseId={courseId} num={next.num} size={48} />
           </View>
         </RiseIn>
       </View>

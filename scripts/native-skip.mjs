@@ -13,33 +13,17 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const { nativeLessonKeys, loadNativeLesson } = await import(pathToFileURL(join(ROOT, 'src/lib/native-lessons/index.ts')).href);
+const { nativeLessonKeys } = await import(pathToFileURL(join(ROOT, 'src/lib/native-lessons/index.ts')).href);
 const NATIVE = new Set(nativeLessonKeys());
+const { LAB_LOADERS } = await import(pathToFileURL(join(ROOT, 'src/lib/lab-lessons/index.ts')).href);
+const LAB = new Set(Object.keys(LAB_LOADERS));
 
 /** True when a native lesson replaces lesson `num` of `course`. */
 export const isNativeLesson = (course, num) => NATIVE.has(`${course}:${String(num)}`);
 
-/** True when `course:lesson:step` sits in a lesson a native lesson replaces. */
-export const isNativeKey = (key) => NATIVE.has(key.split(':').slice(0, 2).join(':'));
-
-/** The OK-line note for the keys a pin skipped, or '' when it skipped none. */
-export const nativeNote = (keys) => (keys.length ? ` Wrapped checks skipped (a native lesson replaces the lesson): ${keys.join(', ')}.` : '');
-
 /**
- * Registered SHORT native lessons (types.ts `shape: 'short'`, owner 2026-10-17) whose synced lesson had a
- * mastery challenge and which no longer do: 2 or 3 questions feed later warmups without a mastery test.
- * The corpus pins that count challenge coverage expect exactly these to move it, and name them.
+ * True when lesson `num` of `course` is replaced whole, by a native lesson or by one of the website's
+ * hands-on lab lessons (src/lib/lab-lessons, 2026-12-23). Its synced steps never reach the phone.
  */
-export async function shortLessonsDroppingChallenge() {
-  const R = await import(pathToFileURL(join(ROOT, 'src/lib/curriculum/courseIndex.ts')).href);
-  const { hasMasteryChallenge } = await import(pathToFileURL(join(ROOT, 'src/lib/mastery-challenge-model.ts')).href);
-  const out = [];
-  for (const key of NATIVE) {
-    const native = await loadNativeLesson(key);
-    if (native?.shape !== 'short') continue;
-    const [course, num] = key.split(':');
-    const raw = (await R.loadCourseLessons(course)).find((l) => l.num === Number(num));
-    if (hasMasteryChallenge(raw?.challenge) && !hasMasteryChallenge(native.challenge)) out.push(key);
-  }
-  return out;
-}
+export const isReplacedLesson = (course, num) => isNativeLesson(course, num) || LAB.has(`${course}:${String(num)}`);
+export const REPLACED_COUNT = new Set([...NATIVE, ...LAB]).size;

@@ -19,7 +19,8 @@ for (const course of COURSES) {
     }
   }
 }
-assert.equal(choices, 1307, 'choice-family corpus drifted');
+// 1,307 -> 921 on 2026-12-23: the website's rewrite of all 300 lessons asks fewer questions, one after each idea.
+assert.equal(choices, 921, 'choice-family corpus drifted');
 
 const if1Quiz = normalizeStep({
   type: 'quiz',
@@ -69,7 +70,7 @@ assert.match(runner, /choiceResponse\(norm, pick\)/, 'the runner must consume th
  * the runner. That component is still right for the three widget surfaces that use it (number-line,
  * drag-sort, true-false), but it was wrong for the choice family: the correction rendered in a
  * bubble underneath the question and its four options, and the authored explanations behind those
- * 1,307 questions run to a median of 285 characters with a maximum of 760. The Continue button was
+ * (then 1,307) questions ran to a median of 285 characters with a maximum of 760. The Continue button was
  * pushed off the bottom of the screen on a real device.
  *
  * So the assertion now pins the BEHAVIOUR rather than the component: a graded wrong answer reaches

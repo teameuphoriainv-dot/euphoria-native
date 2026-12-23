@@ -1,5 +1,5 @@
 /**
- * CLICKTHROUGH BUILD-UP PIN: the build-up card (design M3) shows only authored text, in authored
+ * CLICKTHROUGH BUILD-UP PIN: the build-up card shows only authored text, in authored
  * order, inside Hilbert's budget (BUILD_MAX_MS), refuses to build without every figure, and never passes an
  * authored hex to the renderer.
  *
@@ -24,19 +24,17 @@
  *   4. tierCells is monotonic in the authored percent (a bigger share is never a shorter tier).
  *   5. The hand-picked placements build non-null from the RAW loader (what applyPlacement hands a
  *      builder), in authored order, and the WRAPPED loader (what renders) has a `chart` card there
- *      for the card to take, or already renders the build card. personal-finance:10:2 (7 nodes)
- *      builds null, so the cap is real on shipped content.
+ *      for the card to take, or already renders the build card.
  *   6. The card source: useReducedMotion, no withSpring (data geometry never overshoots), pieces are
  *      buttons, the shared kit is used (useClipTimeline, ClipControls, AtlasCue, CellRect), and no
  *      hex literal or authored colour field is read.
  *
  * BREAK TESTS, watched failing before this shipped (CONSTITUTION 1.5):
  *   - BUILDUP_MAX_PIECES raised to 7 in buildup.ts: the duration assertion (3,180ms > 2,500ms) and
- *     the personal-finance:10:2 null check fail.
+ *     the 6-node refusal fail.
  *   - pieces sorted by label in buildFromVisual: the authored-order checks fail.
  */
 import { readFileSync } from 'node:fs';
-import { isNativeKey, nativeNote } from './native-skip.mjs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -147,9 +145,8 @@ check('every tier is at least 44pt', cells.every((c) => c * T.CELL_PT >= 44), ce
 
 // 5. Placements, raw and wrapped. Keys are `course:lessonNum:stepIndex`, the applyPlacement key.
 const PLACED = {
-  'investing-fundamentals:6:1': { mode: 'flow', labels: ['Investor buys ETF shares', 'ETF holds every stock in the index', 'Index tracks the market'] },
-  'personal-finance:13:1': { mode: 'flow', labels: ['Grants & scholarships', 'Subsidized federal', 'Unsubsidized federal', 'Private loans'] },
-  'corporate-finance:15:1': { mode: 'stack', labels: ['Secured Creditors', 'Unsecured Creditors', 'Preferred Stock', 'Common Stock'] },
+  'personal-finance:13:1': { mode: 'flow', labels: ['Grants and scholarships', 'Subsidized loans', 'Unsubsidized loans', 'Private loans'] },
+  'corporate-finance:15:1': { mode: 'flow', labels: ['Safe lenders', 'Other lenders', 'Special shares', 'Regular owners'] },
 };
 const at = async (loader, key) => {
   const [course, num, idx] = key.split(':');
@@ -157,7 +154,6 @@ const at = async (loader, key) => {
   return { lesson, step: lesson?.steps?.[Number(idx)] };
 };
 const status = [];
-const nativeSkipped = [];
 for (const [key, want] of Object.entries(PLACED)) {
   const { lesson, step } = await at(R, key);
   const spec = step ? B.buildBuildup(step, lesson.steps) : null;
@@ -170,7 +166,6 @@ for (const [key, want] of Object.entries(PLACED)) {
   check(`${key} carries no hex`, !HEX.test(JSON.stringify(spec)));
   check(`${key} build ends by BUILD_MAX_MS`, B.buildDurationMs(spec) <= T.BUILD_MAX_MS, String(B.buildDurationMs(spec)));
 
-  if (isNativeKey(key)) { nativeSkipped.push(key); continue; }
   const { step: deck } = await at(W, key);
   const kinds = (deck?.cards ?? []).map((c) => (c.kind === 'interactive' ? `interactive:${c.spec.kind}` : c.kind));
   const chart = deck?.cards?.find((c) => c.kind === 'chart');
@@ -181,13 +176,6 @@ for (const [key, want] of Object.entries(PLACED)) {
   if (chart && !placed) check(`${key} keeps the chart card's heading`, chart.title === spec.title, `${chart.title} vs ${spec.title}`);
   status.push(`${key} ${placed ? 'placed' : 'chart slot open'} (${spec.pieces.length} ${spec.mode}, ${B.buildDurationMs(spec)}ms)`);
 }
-{
-  const { lesson, step } = await at(R, 'personal-finance:10:1');
-  const n = step?.diagramVisual?.nodes?.length;
-  check('personal-finance:10:1 is the authored 7-node flow', n === 7, String(n));
-  check('personal-finance:10:1 builds null (over the cap)', B.buildBuildup(step, lesson?.steps) === null);
-}
-
 // 6. The card source.
 const card = readFileSync(join(ROOT, 'src/components/mobile-lesson/clickthrough/buildup-card.tsx'), 'utf8');
 const code = card.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
@@ -213,4 +201,4 @@ if (failures.length) {
   for (const x of failures) console.error(`  - ${x}`);
   process.exit(1);
 }
-console.log(`clickthrough-buildup-pin ok: ${refusals.length + 1} refusals, max build ${maxMs}ms <= ${T.BUILD_MAX_MS}ms, ${status.join('; ')}${nativeNote(nativeSkipped)}`);
+console.log(`clickthrough-buildup-pin ok: ${refusals.length + 1} refusals, max build ${maxMs}ms <= ${T.BUILD_MAX_MS}ms, ${status.join('; ')}`);

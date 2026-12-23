@@ -68,10 +68,17 @@ const BARE_SUPERLATIVE = new RegExp(
  * A period between two digits is a DECIMAL POINT, not a sentence end. Splitting on it cut
  * "sits closer to South Africa at 0.63 than to Denmark" down to "63 than to Denmark", which threw
  * away the "closer" that licenses the comparison and reported a clean sentence as broken.
+ *
+ * Nor does an aside end it: "richer, or poorer, than your parents" (global-economics, 2026-12-23) has its
+ * comparative inside the commas. Only an "or"/"and"/"but" aside right against the "than" counts, so
+ * "suitable investments, than those that pay" (a stripped "rather") is still caught.
  */
 function clauseBefore(text, idx) {
   const head = text.slice(0, idx).replace(/(\d)\.(\d)/g, '$1\u2024$2');
-  return head.split(/[,.;:!?()"]/).pop();
+  const parts = head.split(/[,.;:!?()"]/);
+  const last = parts.pop();
+  const aside = parts.pop();
+  return !last.trim() && /^\s*(?:or|and|but)\b/.test(aside ?? '') ? aside : last;
 }
 
 function violations(text) {
@@ -113,7 +120,7 @@ for (const course of COURSES) {
   for (const lesson of lessons) {
     (lesson.steps ?? []).forEach((step, i) => {
       if (!isHeavyStep(step)) return;
-      const id = stepId(course.id, lesson, i, step);
+      const id = stepId(course.id, lesson.num, i, step);
       let deck;
       try {
         deck = deriveDeck(step, id);
@@ -175,9 +182,12 @@ if (SELFTEST) {
     'This is a large position for a beginner to hold.',
     'Bonds carry less risk than equities over a single year.',
     'She would rather hold cash.',
+    'How easy it is to end up richer, or poorer, than your parents.',
   ]) {
     assert.equal(violations(ok).length, 0, `false positive on: ${ok}`);
   }
+  assert.equal(violations('Suitable investments, than those that pay the most.').length, 1, 'a stripped "rather" after a comma slips through');
+  assert.equal(violations('Pick a fund, or two, than one stock.').length, 1, 'an aside with no comparative slips through');
 
   console.log('[compress-meaning-pin] selftest ok — both bugs are detectable and clean prose passes');
 }

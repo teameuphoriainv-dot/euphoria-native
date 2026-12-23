@@ -904,9 +904,9 @@ export const lesson: NativeLesson = {
   key: 'risk-management:1',
   // The raw courseIndex lesson this replaces. If the web lesson changes, the fingerprint stops matching, the
   // app falls back to the synced lesson and native-lesson-pin fails printing the new value.
-  source: { fingerprint: 'f02fb852', title: 'What Is Risk?', reviewedAt: '2026-10-29' },
+  source: { fingerprint: 'ce9fdd11', title: 'What Could Go Wrong?', reviewedAt: '2026-12-23' },
   num: 1,
-  title: 'What Is Risk?',
+  title: 'What Could Go Wrong?',
   // The source lesson's xp, so the part shares and "Collect +30 XP" do not move.
   xp: 30,
   steps: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12],

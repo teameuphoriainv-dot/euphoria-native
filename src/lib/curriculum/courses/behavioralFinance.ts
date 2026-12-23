@@ -15,55 +15,55 @@ import type { PathwayLesson } from '../types';
 // ANIMATED VISUALS FOR BEHAVIORAL FINANCE TEACHING SLIDES
 // ═══════════════════════════════════════════════════════════════
 
-const BF11_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Where Anchoring Strikes', rows: [{ label: 'Negotiations', value: 'First offer becomes the anchor', explain: 'Galinsky and Mussweiler found the side that speaks first sets the range. Open at $120,000 and the whole meeting happens near $120,000. Let them open at $85,000 and you spend the meeting climbing, and almost nobody climbs the full $35,000.' }, { label: 'Real Estate', value: 'Listing price shifts appraisals 10-15%', explain: 'Northcraft and Neale gave appraisers the same house and different listing sheets. Trained professionals came back 10 to 15% apart. On a $400,000 house that is $40,000 of expert judgment bought by one number printed on a page.' }, { label: 'Retail', value: '"Was $200, Now $79" anchors value', explain: 'Nobody ever paid the $200. It is printed there so $79 feels like $121 handed back to you. J.C. Penney deleted those crossed-out numbers in 2012 and lost $4.3 billion in revenue without changing a single real price.' }], footer: 'The first number you see distorts every judgment', sentiment: 'positive' };
+const BF11_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Spot the Anchor', rows: [{ label: 'At a store', value: '"Was $200, now $79"', explain: 'The $200 is there to make $79 feel cheap.' }, { label: 'In a salary talk', value: 'Whoever goes first', explain: 'Everything after gets compared to that first number.' }, { label: 'Buying a house', value: 'The asking price', explain: 'Even trained experts guessed higher when the asking price was higher.' }], sentiment: 'negative' };
 
-const BF12_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Sunk Costs Trap Everyone', rows: [{ label: 'Investors', value: 'Hold losers 2x longer than winners', explain: 'Two times is the whole bias in one number. If losers and winners were judged the same way, the two holding times would match. They do not, and the only thing separating them is which one stings to sell.' }, { label: 'Nokia', value: '$8B Navteq bet, escalated to $10B+', explain: 'The extra $2 billion arrived after Google Maps had already won, so it bought no new advantage. What it bought was permission to keep not admitting the first $8 billion was gone.' }, { label: 'Quibi', value: '$1.75B spent, shut down in 6 months', explain: 'That is roughly $290 million a month. Quibi is the rare company that quit fast, and quitting fast is the only reason the number stopped at $1.75 billion instead of climbing like Nokia\'s did.' }], footer: 'The clean slate test: would I buy this today?', sentiment: 'positive' };
+const BF12_TEACH2: AnimatedVisual = { type: 'flow', title: 'The Clean Slate Test', nodes: [{ label: 'Picture it all as cash', value: 'Pretend you sold everything', sprite: 'coin', explain: 'Now nothing is "yours," so there is nothing to defend.' }, { label: 'Would you buy it back?', value: 'At today’s price', sprite: 'question', explain: 'Be honest. What you paid before isn’t allowed in the answer.' }, { label: 'Act on the answer', value: 'No? Then sell', sprite: 'check-badge', explain: 'Keeping it is the same as buying it again today.' }] };
 
-const BF13_TEACH2: AnimatedVisual = { type: 'grid', title: 'Three Defeats for Regret Aversion', items: [{ label: 'Pre-Commitment', value: 'Removes the decision point', color: '#A451E6', sprite: 'lock', explain: 'You cannot freeze at a decision that no longer exists. A standing order for $1,000 on the 1st gets decided once, and the next 359 months just execute without asking how you feel about the market.' }, { label: 'Reframing', value: 'Makes inaction cost vivid', color: '#3B82F6', sprite: 'lightbulb', explain: 'Swap the question from \'what if I buy and it drops 20 percent\' to \'what if I sit out a 50 percent run\'. Sarah\'s sit-out cost $2.2 million, and no crash in those 35 years was anywhere near that expensive.' }, { label: 'Satisficing', value: 'Cuts choice overload', color: '#10B981', sprite: 'funnel', explain: 'Six months comparing Vanguard against Fidelity while the market climbs 8 percent costs more than picking the slightly worse fund on day one. Write your minimum, take the first fund that clears it, stop reading.' }], footer: 'Imperfect action beats perfect inaction', sentiment: 'positive', sprite: 'compass' };
+const BF13_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Three Ways to Stop Waiting', rows: [{ label: 'Good enough wins', value: 'Take the first one that fits', explain: 'The best option and a good one are often almost the same.' }, { label: 'Make it automatic', value: 'Set it up once', explain: 'If it happens by itself, you can’t put it off.' }, { label: 'Count the wait', value: 'What did it cost?', explain: 'Seeing the number makes waiting feel less safe.' }], sentiment: 'positive' };
 
-const BF14_TEACH2: AnimatedVisual = { type: 'bars', title: 'Annual Loyalty Penalty (Default Audit)', items: [{ label: 'Advisor fees', value: 100, displayValue: '$4,750 a year', sprite: 'briefcase', explain: 'This bar is full height because 0.95% is charged on everything you own, not on anything the advisor actually does that year. On a 500,000 dollar pot that is 4,750 dollars, deducted automatically, from a choice you made once a decade ago.' }, { label: 'Bank rate', value: 18, displayValue: '$840 a year', sprite: 'bank', explain: 'Second tallest, and the cheapest one to fix. Moving 20,000 dollars of emergency cash from a 0.3% account to a 4.5% one is about 20 minutes of typing and roughly 840 dollars a year, which is 42 dollars a minute for your time.' }, { label: 'Insurance', value: 9, displayValue: '$300-600 a year', sprite: 'umbrella', explain: 'Smallest bar, sneakiest habit: insurance renews itself, so every year you skip getting quotes you are quietly re-buying it. On 2,000 dollars of yearly premiums, the 15 to 30% that switchers save is 300 to 600 dollars, and it is not a one off saving: it repeats for as long as you never look.' }], footer: 'One household, three untouched defaults: the yearly cost in dollars', sentiment: 'positive', sprite: 'receipt' };
+const BF14_TEACH2: AnimatedVisual = { type: 'comparison', title: 'What to Check Once a Year', rows: [{ label: 'Savings rate', value: 'Can it go up a little?', explain: 'Right after a raise is the easiest time.' }, { label: 'Your fund', value: 'Did you pick it?', explain: 'If your job picked it for you, look at what it earns.' }, { label: 'Insurance', value: 'Get two other prices', explain: 'People who switched saved 15 to 30% a year.' }, { label: 'Bank and fees', value: 'What do they cost you?', explain: 'Small fees come out quietly, every single month.' }], sentiment: 'positive' };
 
-const BF15_TEACH2: AnimatedVisual = { type: 'grid', title: 'Narrative Defense Framework', items: [{ label: 'Story vs Data', value: 'Write both, compare', color: '#A451E6', sprite: 'scales', explain: 'Put the two lists side by side on one page. Whatever the data list cannot justify about today\'s price is the exact amount the story is charging you.' }, { label: 'Newspaper Test', value: 'Would you still hold?', color: '#3B82F6', sprite: 'newspaper', explain: 'Imagine one ordinary bad headline tomorrow, say revenue misses by 5 percent. If that alone would make you sell, you were holding the story, not the company.' }, { label: 'Contrarian', value: 'Universal narrative = priced in', color: '#10B981', sprite: 'crowd', explain: 'If everyone you know can repeat the story, the buying it caused already happened. A universal narrative is not an edge you found, it is just today\'s quote explained back to you.' }], footer: 'Invest on data, not stories', sentiment: 'positive', sprite: 'shield' };
+const BF15_TEACH2: AnimatedVisual = { type: 'flow', title: 'Test a Hot Stock', nodes: [{ label: 'Say the story', value: 'In one sentence', sprite: 'question', explain: 'If you can’t say it simply, you don’t understand it yet.' }, { label: 'Write the numbers', value: 'Sales, profit and price', sprite: 'bar-chart', explain: 'Put them right next to the story.' }, { label: 'Picture bad news', value: 'Would you still hold it?', sprite: 'newspaper', explain: 'If one headline would make you run, you only liked the story.' }] };
 
-const BF16_TEACH2: AnimatedVisual = { type: 'flow', title: 'Inverted Attention Funnel', nodes: [{ label: '6,000+ stocks', value: 'Start with the whole market', sprite: 'bar-chart', explain: 'The same 6,000 as the funnel that failed you. Nothing has been cut before you look, so the starting pool is identical: only the filter changes.' }, { label: 'Quantitative screen', value: 'P/E, FCF yield, debt filters', sprite: 'magnifier', explain: 'P/E under 15, free cash flow yield over 6%, debt to equity under 0.5. A company reports those numbers whether or not a single reporter shows up.' }, { label: '50 ignored opportunities', value: 'Undervalued by neglect', sprite: 'gem', explain: 'About 50 names survive, roughly the same count you already recognize, so the reading is no heavier. Same size menu, chosen by profit instead of by coverage.' }], footer: 'Look where the crowd is not', sentiment: 'positive', sprite: 'compass' };
+const BF16_TEACH2: AnimatedVisual = { type: 'flow', title: 'Pick for Yourself', nodes: [{ label: '6,000 stocks', value: 'Start with all of them', sprite: 'crowd', explain: 'No headline gets to cut the list for you.' }, { label: 'Your filter', value: 'Price, debt and growth', sprite: 'magnifier', explain: 'Numbers don’t care how famous a company is.' }, { label: 'A short list', value: 'Now start reading', sprite: 'check-badge', explain: 'You may never have heard of most of them. That’s the point.' }] };
 
-const BF17_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Rules That Let Winners Run', rows: [{ label: 'Pre-set sell criteria', value: 'No reference to purchase price', explain: 'Write the sell rule on the day you buy, while you feel nothing about the position. If your purchase price appears nowhere in that rule, the 14.8 against 9.8 pull has nothing to grab onto later.' }, { label: '25% trailing stop', value: '$50 → $200 locks in 200%', explain: 'The stop climbs with the price instead of sitting at your cost. By the time the stock hits $200 the stop sits at $150, so you bank 200 percent. Selling at $60 for a tidy 20 percent would have handed away the other 233 percent.' }, { label: 'Clean slate test', value: 'Would I buy this today?', explain: 'Try it on a position you are up 80 percent on. If you would still buy it at the price today, then selling is a reaction to your own cost, not to anything the company did.' }], footer: 'Sell on thesis, never on purchase price', sentiment: 'positive' };
+const BF17_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Three Good Reasons to Sell', rows: [{ label: 'It got worse', value: 'Sales or profit fell', explain: 'The reason you bought it is gone.' }, { label: 'It got too pricey', value: 'Way above its worth', explain: 'Even a great company can cost too much.' }, { label: 'You found better', value: 'Move the money there', explain: 'You don’t need to dislike a stock to swap it.' }], sentiment: 'positive' };
 
-const BF18_TEACH2: AnimatedVisual = { type: 'grid', title: 'Real Pattern vs Random Noise', items: [{ label: 'Economic mechanism', value: 'Is there a logical reason?', color: '#A451E6', sprite: 'lightbulb', explain: 'Momentum passes this test: news spreads slowly, so a stock that jumped on good news keeps drifting up for a reason you can name. A roulette wheel has no mechanism at all, which is why 26 blacks said nothing about spin 27.' }, { label: 'Sample size', value: 'Enough data to trust?', color: '#3B82F6', sprite: 'bar-chart', explain: 'Three years of returns puts a top-decile manager at about a 55% chance of real skill, barely better than a coin flip. Confirming 2% alpha takes roughly 16 years, so nearly every track record you get shown is too short to carry a signal.' }, { label: 'Out-of-sample', value: 'Persists in other periods?', color: '#10B981', sprite: 'calendar', explain: 'This is the test the Bill Miller streak failed. Those 15 winning years ran through one stretch where value and financial stocks led, and when those factors flipped in 2008 the fund lost 55%.' }], footer: 'All three yes = possibly real; any no = noise', sentiment: 'positive', sprite: 'magnifier' };
+const BF18_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Is the Pattern Real?', rows: [{ label: 'Is there a reason?', value: 'Something causes it', explain: 'A coin has no reason to keep landing on heads.' }, { label: 'Is there enough time?', value: 'Many years, not a few', explain: 'Three good years can easily be luck.' }, { label: 'Does it work elsewhere?', value: 'Other times and places', explain: 'A real pattern shows up more than once.' }], sentiment: 'positive' };
 
-const BF19_TEACH1: AnimatedVisual = { type: 'bars', title: 'WTA/WTP Ratio: The Endowment Effect', items: [{ label: 'Willingness to Accept', value: 100, displayValue: '$7.12', sprite: 'gem', explain: 'This is what people demanded before they would hand the mug back. Nobody appraised it for them: they held it for a few minutes and the price in their head climbed to $7.12.' }, { label: 'Willingness to Pay', value: 40, displayValue: '$2.87', sprite: 'coin', explain: 'Same mug, same room, same afternoon. The people who were never handed one would go to $2.87, so simply holding the thing added $4.25 of value that exists nowhere but in the owner\'s head.' }], footer: 'Ownership inflates value by 2-3x', sentiment: 'negative', sprite: 'scale-tip' };
+const BF19_TEACH1: AnimatedVisual = { type: 'bars', title: 'The Same Mug', items: [{ label: 'Owners want', value: 7.12, displayValue: '$7.12', sprite: 'key', explain: 'They had only owned the mug for a few minutes.' }, { label: 'Buyers offer', value: 2.87, displayValue: '$2.87', sprite: 'coin', explain: 'To someone who doesn’t own it, it’s just a mug.' }], sentiment: 'negative' };
 
-const BF19_TEACH2: AnimatedVisual = { type: 'grid', title: 'Breaking the Ownership Spell', items: [{ label: 'Clean Slate Test', value: 'Would I buy each holding today?', color: '#A451E6', sprite: 'magnifier', explain: 'Run it one holding at a time, not on the portfolio as a whole. If you own 15 stocks and only 8 survive the question, the other 7 are in there because you already own them, which is not a reason.' }, { label: 'Systematic Rebalancing', value: 'Forced decision points', color: '#3B82F6', sprite: 'calendar', explain: 'The date decides, not your mood. A rule that says review in April and trim anything past 10 percent removes the moment where you get to say later, and later is where the endowment effect does all of its work.' }, { label: 'Tax-Loss Harvesting', value: 'Reframes loss as tax gain', color: '#10B981', sprite: 'tax-form', explain: 'Sell a position that is down $5,000 and at a 25 percent rate you get $1,250 back. The trade you kept putting off now arrives labelled as money collected instead of failure admitted, and that relabelling is the whole trick.' }], footer: 'Separate ownership from valuation', sentiment: 'positive', sprite: 'chain-break' };
+const BF19_TEACH2: AnimatedVisual = { type: 'flow', title: 'Break the Spell', nodes: [{ label: 'Turn it into cash', value: 'Just in your head', sprite: 'coin', explain: 'Pretend everything you own was sold this morning.' }, { label: 'Shop again', value: 'What would you buy?', sprite: 'magnifier', explain: 'Pick from everything, not only from what you had.' }, { label: 'Let the rest go', value: 'If it’s not on the list, sell', sprite: 'check-badge', explain: 'If you wouldn’t buy it, you’re keeping it out of habit.' }] };
 
-const BF20_TEACH1: AnimatedVisual = { type: 'grid', title: 'How Social Media Amplifies Bias', items: [{ label: 'Echo Chamber', value: 'Algorithm confirms your views', color: '#EF4444', sprite: 'network', explain: 'The feed is not neutral. It measures which posts you slow down on and sends more of those, so an opinion you half held on Monday can look like settled consensus by Friday.' }, { label: 'FOMO', value: 'Gain screenshots feel unbearable', color: '#F59E0B', sprite: 'magnet', explain: 'A screenshot is one person\'s best day, cropped. You end up comparing your entire account against somebody else\'s single luckiest trade, and of course you feel behind.' }, { label: 'Information Cascade', value: '10M viewers overnight', color: '#A451E6', sprite: 'globe', explain: 'Ten million viewers overnight is faster than anybody can read a 10-K. The buying pressure lands hours before a single person has checked whether the claim is even true.' }], footer: 'Engagement-optimized, not accuracy-optimized', sentiment: 'negative', sprite: 'newspaper' };
+const BF20_TEACH1: AnimatedVisual = { type: 'flow', title: 'How Hype Grows', nodes: [{ label: 'Someone wins big', value: 'And posts it', sprite: 'phone', explain: 'The people who lost don’t post anything.' }, { label: 'You see it all day', value: 'The app shows you more', sprite: 'bolt', explain: 'You looked at one, so now you get ten.' }, { label: 'Everyone piles in', value: 'And the price jumps', sprite: 'crowd', explain: 'The jump looks like proof, so even more people buy.' }] };
 
 const BF20_TEACH2: AnimatedVisual = { type: 'flow', title: 'The Meme Stock Cycle', nodes: [{ label: 'Discovery', value: 'Small group, real thesis', color: '#10B981' }, { label: 'Viral Spread', value: 'FOMO, price detaches', color: '#F59E0B' }, { label: 'Peak Euphoria', value: 'Most money enters here', color: '#EF4444' }, { label: 'Collapse', value: 'Late buyers lose 50-90%', color: '#EF4444' }], footer: 'Most buyers enter at peak euphoria', sentiment: 'negative' };
 
-const BF21_TEACH1: AnimatedVisual = { type: 'stack', title: 'MPT vs Behavioral Portfolio Theory', segments: [{ label: 'Mental Accounting', value: 'Money treated by purpose', percent: 34, color: '#A451E6' }, { label: 'Aspirational Layer', value: 'Small lottery allocation', percent: 33, color: '#F59E0B' }, { label: 'Safety-First', value: 'Downside weighted heavily', percent: 33, color: '#10B981' }], footer: 'The best portfolio is the one you stick with', sentiment: 'positive' };
+const BF21_TEACH1: AnimatedVisual = { type: 'comparison', title: 'The Same Crash, Two Plans', rows: [{ label: 'The perfect plan', value: 'It all drops, so you quit', explain: 'On paper it was the best. In real life nobody could stand it.' }, { label: 'The layered plan', value: 'Your safe part is fine', explain: 'You can see the safe money sitting there, so you stay calm.' }], sentiment: 'positive' };
 
-const BF21_TEACH2: AnimatedVisual = { type: 'flow', title: 'Designing Your Behavioral Portfolio', nodes: [{ label: 'Define Mental Accounts', value: 'Map goals to risk layers', sprite: 'arrow-split', explain: 'Naming the pot is the whole trick. The same 500 dollars behaves differently once one pile is labeled down payment and another is labeled fun money, because you will not raid a pot that already has a job.' }, { label: 'Size Aspirational Layer', value: '5-10% sweet spot', sprite: 'pie-slice', explain: 'Notice the floor is 5 percent, not zero. At zero the gambling urge does not disappear, it leaks into the core and you start calling risky bets long-term investing. Past 20 percent, one bad month takes your safety layer with it.' }, { label: 'Automate Contributions', value: 'Removes decision points', sprite: 'calendar', explain: 'This step removes the decision, not the temptation. If the transfer fires on the first of the month before you ever see the balance, there is no moment where safety money is one tap away from a meme stock.' }], footer: 'Automation enforces discipline', sentiment: 'positive', sprite: 'target' };
+const BF21_TEACH2: AnimatedVisual = { type: 'flow', title: 'Set It Up Once', nodes: [{ label: 'Name your goals', value: 'Home, retirement, fun', sprite: 'target', explain: 'Each goal gets its own pot of money.' }, { label: 'Cap the fun pot', value: '5 to 10%, no more', sprite: 'lock', explain: 'It’s big enough to enjoy, and small enough to lose.' }, { label: 'Make it automatic', value: 'Money moves by itself', sprite: 'clock', explain: 'You can’t skip a month that happens without you.' }] };
 
-const BF22_TEACH1: AnimatedVisual = { type: 'grid', title: 'Three Proven Debiasing Techniques', items: [{ label: 'Pre-Commitment', value: 'Set rules before you need them', color: '#A451E6', sprite: 'lock', explain: 'The rule has to be written in a calm week, because that is the only week your thinking brain is in charge. \'I do not sell on a single 5% down day\' costs you nothing to write and saves you everything to have.' }, { label: 'Decision Journal', value: 'Write rationale and exit plan', color: '#3B82F6', sprite: 'book', explain: 'The line that carries the weight is \'what would prove me wrong\'. Leave it out and every outcome reads as proof you were right, so the journal has to be written before the trade, not after it.' }, { label: 'Adversarial Thinking', value: 'Build the bear case first', color: '#10B981', sprite: 'bear', explain: 'Ten minutes is the entire price. That short bear case catches roughly 40% of the trades you were about to make on a good story instead of on evidence.' }], footer: 'Lock in rationality for when emotions take over', sentiment: 'positive', sprite: 'check-badge' };
+const BF22_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Three Tools, Three Traps', rows: [{ label: 'Set a rule early', value: 'Stops panic', explain: 'You decided on a calm day, so fear doesn’t get a vote.' }, { label: 'Keep a journal', value: 'Stops fake memories', explain: 'We all remember being smarter than we were.' }, { label: 'Argue against yourself', value: 'Stops one-sided thinking', explain: 'If you can’t name a single risk, you haven’t looked.' }], sentiment: 'positive' };
 
-const BF22_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Advanced Debiasing Tools', rows: [{ label: 'Reference Class Forecasting', value: '% of similar investments that succeed', explain: 'Your pick feels one of a kind, but it sits in a pile of near identical ones with a known record. If 15 of every 100 pre-revenue biotechs pay off, your story has to outweigh 85 failures, not just sound convincing.' }, { label: 'Outcome Tracking', value: 'Actual hit rate is 45-55%, not 70%', explain: 'That 20 point gap is not bad luck, it is memory quietly editing. You keep the calls you got right and lose the rest, so a written log is the only thing that can hand you your real number.' }, { label: 'Right Tool per Bias', value: 'Anchoring, FOMO, endowment each differ', explain: 'There is no one fix. Anchoring needs a second valuation done a different way, FOMO needs a 48 hour delay, and the endowment effect needs the clean slate test: would you buy this today, at this price, if you did not already own it?' }], footer: 'Match the technique to the bias', sentiment: 'positive' };
+const BF22_TEACH2: AnimatedVisual = { type: 'bars', title: 'How Often Are You Right?', items: [{ label: 'What people think', value: 70, displayValue: '70%', sprite: 'trophy', explain: 'We remember our wins and forget our losses.' }, { label: 'What the score says', value: 50, displayValue: 'About 50%', sprite: 'target', explain: 'That’s about the same as flipping a coin.' }], sentiment: 'negative' };
 
-const BF23_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Everyday Anchoring Tactics', rows: [{ label: 'Retail', value: '"Was $999, Now $499" fake anchor', explain: 'The $999 was never a real price, it exists to be crossed out. J.C. Penney deleted it and charged genuinely less, and revenue fell 25 percent, because shoppers were buying the $500 discount, not the item.' }, { label: 'Restaurant Menus', value: '$95 steak makes $35 salmon cheap', explain: 'Nobody is meant to order the $95 steak. It is on the menu so that $35 for a piece of fish reads as sensible, when on its own that $35 would have made you stop and think.' }, { label: 'Negotiations', value: 'First number = 15-20% advantage', explain: 'On an $80K job, 15 to 20 percent is $12,000 to $16,000 a year, decided by who says a number first. Lesson 11 showed anchors moving the price of a stock, this is the same trick moving your pay.' }], footer: 'The first number sets the frame', sentiment: 'negative' };
+const BF23_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Spot the Trick', rows: [{ label: 'In a store', value: '"Was $999, now $499"', explain: 'You compare it to $999. Ask what it’s worth to you instead.' }, { label: 'On a menu', value: 'A $95 steak on top', explain: 'It makes a $35 salmon feel like a bargain.' }, { label: 'In a job ad', value: '"$60K to $80K"', explain: 'Now every number you say gets compared to theirs.' }], sentiment: 'negative' };
 
-const BF23_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Framing Effects Across Life', rows: [{ label: 'Medical', value: '90% survival vs 10% mortality', explain: 'Same surgery, same odds, two sentences. 80 percent of patients agree to the survival version and 50 percent agree to the mortality version, so 30 people in every 100 change their answer on wording alone.' }, { label: 'Career', value: 'Sunk cost keeps you in bad jobs', explain: 'Those four years of law school are gone whether you stay or leave, so they belong in neither column of today\'s decision. Lesson 12 called this sunk cost in a losing stock, here it is holding a person in a job.' }, { label: 'Lifestyle', value: 'Loss aversion freezes life decisions', explain: 'Loss aversion, from lesson 19, makes a possible loss feel roughly twice as heavy as a gain of the same size, so doing nothing always feels like the safe option. Staying put is a choice too, it just never feels like one.' }], footer: 'Reframing changes the optimal choice', sentiment: 'positive' };
+const BF23_TEACH2: AnimatedVisual = { type: 'bars', title: 'Same Surgery, Two Ways to Say It', items: [{ label: '"90% survive"', value: 80, displayValue: '80% say yes', sprite: 'check-badge', explain: 'It sounds hopeful, so most people agree to it.' }, { label: '"10% die"', value: 50, displayValue: '50% say yes', sprite: 'question', explain: 'It’s the same fact. The scary word changed the answer.' }], sentiment: 'negative' };
 
-const BF24_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Market Anomalies & Their Behavioral Roots', rows: [{ label: 'Momentum', value: '8-12%/yr, underreaction to news', percent: 80, explain: 'Momentum pays the most because the mistake behind it is the slowest to correct. It takes people 3 to 12 months to finish believing good news they have already read.' }, { label: 'Value Premium', value: '4-5%/yr, overreaction to bad news', percent: 45, explain: 'Value pays about half of momentum and it comes from the opposite error. Momentum is people moving too slowly on good news, value is people slamming the brakes too hard on bad news.' }, { label: 'PEAD', value: '2-4% drift, anchoring to old data', percent: 25, explain: 'The smallest drift is the cleanest proof. The earnings beat is public on day one, yet the price keeps creeping for 60 to 90 days because investors are still stuck on the old estimate.' }], footer: 'Patterns that contradict efficient markets', sentiment: 'positive' };
+const BF24_TEACH1: AnimatedVisual = { type: 'flow', title: 'How Good News Gets Into a Price', nodes: [{ label: 'Good news comes out', value: 'Only some people notice', sprite: 'newspaper', explain: 'Many people are stuck on their old opinion.' }, { label: 'The price climbs a bit', value: 'More people believe it', sprite: 'bar-chart', explain: 'Each small climb makes a few more people look again.' }, { label: 'Everyone agrees', value: 'And the climb is over', sprite: 'crowd', explain: 'Once everybody has bought, there’s nobody left to push it up.' }] };
 
-const BF24_TEACH2: AnimatedVisual = { type: 'grid', title: 'Using Anomaly Knowledge', items: [{ label: 'Factor Tilting', value: 'Permanent value + momentum tilt', color: '#A451E6', sprite: 'scale-tip', explain: 'Permanent is the important word. You set the tilt once and never decide when to switch it on, which is how the extra 1 to 3 percent a year showed up over 30 years without a single timing call.' }, { label: 'Smart Beta ETFs', value: 'VTV, MTUM, LRGF exposure', color: '#3B82F6', sprite: 'stock-ticker', explain: 'VTV, MTUM and LRGF are three tickers you can buy in an ordinary brokerage account. Patterns that took researchers decades to document now cost you one trade to hold.' }, { label: 'Durable Premiums', value: 'Biases persist despite awareness', color: '#10B981', sprite: 'anchor', explain: 'This row is the reason the other two are worth anything. Most published patterns get traded flat within a few years, but you cannot publish anchoring and loss aversion out of a human brain.' }], footer: '1-3% annual outperformance, low extra risk', sentiment: 'positive', sprite: 'target' };
+const BF24_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Before You Try It', rows: [{ label: 'It can fail for years', value: 'Could you wait that long?', explain: 'Cheap stocks have trailed the market for years at a time.' }, { label: 'Others know it too', value: 'So the extra may shrink', explain: 'The more people use a trick, the less it pays.' }, { label: 'It isn’t free', value: 'Check the fund’s fee', explain: 'A high fee can eat all of the extra.' }], sentiment: 'negative' };
 
-const BF25_TEACH1: AnimatedVisual = { type: 'flow', title: 'The Unified Behavioral Framework', nodes: [{ label: 'Bias Recognition', value: 'Cognitive, emotional, social', sprite: 'magnifier', explain: 'Three doors, three different keys. A thinking error gets fixed by a checklist, a feeling error by a waiting rule, a following error by asking whether you would place this trade if nobody else were placing it.' }, { label: 'Market Impact', value: 'Momentum, value, bubbles', sprite: 'crowd', explain: 'Your biases do not stay inside your head. In lesson 4 a chain of six buyers ran a price from $20 to $483 while the business did not change at all, and only the first one of them had checked anything.' }, { label: 'Debiasing System', value: 'Rules, journals, BPT, factors', sprite: 'shield', explain: 'This is the only box on the row you control. Knowing about a bias cuts your errors by 10 to 15 percent, writing the protocol down cuts them by 50 to 70, so the pen is worth about four times the knowledge.' }, { label: 'Behavioral Alpha', value: '2.5-4.5% annual edge', sprite: 'gem', explain: 'This number beats the 1.5 to 3 on the opening card because it stacks two sources: about 1.5 from coaching yourself out of panic, another 1 to 3 from factor tilts. Every point of it comes from subtracting mistakes, none from adding better picks.' }], footer: 'Integrating 24 lessons into one system', sentiment: 'positive', sprite: 'compass' };
+const BF25_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Three Kinds of Traps', rows: [{ label: 'Thinking', value: 'Stuck on an old price', explain: 'Fix: write down your own number before you look at theirs.' }, { label: 'Feeling', value: 'Selling in a panic', explain: 'Fix: a rule you wrote on a calm day.' }, { label: 'Crowd', value: 'Buying because everyone is', explain: 'Fix: wait 48 hours, then check the facts.' }], footer: 'Each kind has its own fix', sentiment: 'positive' };
 
-const BF25_TEACH2: AnimatedVisual = { type: 'flow', title: 'Your Behavioral Finance Playbook', nodes: [{ label: 'Before Any Decision', value: '5-point checklist + journal', sprite: 'check-badge', explain: 'Thesis, valuation, bear case, position size, exit plan. A stock you found on your phone this morning usually fails one of the five inside ten seconds, which makes this the cheapest ten seconds in the course.' }, { label: 'Portfolio Construction', value: 'BPT layers + factor tilts', sprite: 'ladder', explain: 'The aspirational layer is capped at 5 to 10 percent for a reason: it gives the gambling urge a legal address, so the other 90 to 95 percent never has to argue with it. Lesson 21 built these layers.' }, { label: 'Ongoing Maintenance', value: 'Monthly review, clean slate test', sprite: 'calendar', explain: 'The clean slate test is one question, four times a year: would I buy this today at today\'s price? If the answer is no and you are holding only because of what you paid, that is the disposition effect from lesson 17 dressed up as patience.' }], footer: 'Build systems that intercept biases', sentiment: 'positive', sprite: 'book' };
+const BF25_TEACH2: AnimatedVisual = { type: 'flow', title: 'When to Do What', nodes: [{ label: 'Before you buy', value: 'Run your checklist', sprite: 'check-badge', explain: 'It takes a few minutes, and it catches most bad ideas.' }, { label: 'When you hear a hot tip', value: 'Wait 48 hours', sprite: 'hourglass', explain: 'Good ideas are still good in two days.' }, { label: 'Every three months', value: 'Would you buy it again?', sprite: 'clock', explain: 'If not, ask yourself why you still own it.' }] };
 
 const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 1, YOUR BRAIN VS. YOUR MONEY
   // ═══════════════════════════════════════════════════════════════
-  L(1,'Your Brain vs. Your Money',30,[
+  L(1,'Only 2 Left!',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -390,30 +390,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 2, COGNITIVE BIASES THAT DESTROY WEALTH
   // ═══════════════════════════════════════════════════════════════
-  L(2,'Cognitive Biases That Destroy Wealth',30,[
+  L(2,'Six Traps Hiding in Your Brain',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Cognitive Biases That Destroy Wealth',
-      'During the Dot-com bubble, investors poured $1.7 trillion into technology stocks trading at 100x earnings. When the bubble burst, $5 trillion in market value vanished in two years. The collapse wasn\'t caused by bad companies, it was caused by six cognitive biases operating simultaneously.',
-      'By the end of this lesson, you\'ll identify the six most dangerous cognitive biases for investors, confirmation bias, anchoring, recency bias, overconfidence, herd mentality, and the sunk cost fallacy, and recognize them in real market events.',
+      'Six Traps Hiding in Your Brain',
+      'A coin falls from $50 to $8. Your friend says it is cheap now. Cheap compared to what?',
+      'Spot six thinking traps that make smart people lose money.',
       'Timeline of the Dot-com bubble: NASDAQ from 1,000 to 5,048 to 1,114 (1995-2002)',
-      {
-        type: 'line',
-        title: 'NASDAQ Composite (1995-2002)',
-        points: [
-          { label: '1995', value: '1000', explain: 'Start here and hold this number, because every later figure is a multiple of it. The NASDAQ at 1,000 in 1995 was a normal index priced on normal earnings, and nothing in the six years that followed made those companies ten times better.' },
-          { label: '1998', value: '2000', explain: 'Doubling in three years is already a strong decade of returns paid out early. This is the point where people stopped calling it a good market and started calling it a new economy.' },
-          { label: 'Mar 2000 peak', value: '5048', explain: 'The index added 3,048 points in about two years, more than it had gained in its entire history before then. At this peak 107 NASDAQ companies carried a price-to-earnings ratio above 1,000, against a normal 15 to 20.' },
-          { label: 'Oct 2002 trough', value: '1114', explain: '1,114 sits barely above the 1995 starting point, so two and a half years of falling gave back almost seven years of gains. Anyone who bought at 5,048 waited until 2015 just to get their money back, fifteen years of nothing.' }
-        ],
-        trend: 'down',
-        footer: '$5 trillion in market value destroyed in two years',
-
-      sentiment: 'negative'}
+      { type: 'comparison', title: 'Is $8 a Good Price?', rows: [{ label: 'Next to $50', value: 'It looks cheap', explain: '$50 is just the first number you saw. It got stuck in your head.' }, { label: 'Next to what it earns', value: 'It earns nothing', explain: 'So $8 could still be way too much.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -465,46 +453,32 @@ const lessons: PathwayLesson[] = [
     // First Teaching Slide (Core Concept)
     teachingSlide(
       'The six wealth destroyers',
-      'Cognitive Biases Every Investor Must Know',
+      'Traps in Every Brain',
       [
-        'Confirmation bias means seeking only information that fits your belief: in the Dot-com bubble, investors ignored valuation warnings. Anchoring bias means judging by the first number you saw, so Bitcoin\'s $69,000 peak in November 2021 made $30,000 look cheap.',
-      'Recency bias assumes recent trends last forever. Overconfidence: 74% of fund managers think they pick stocks better than average. Herd mentality means buying because others buy. Sunk cost fallacy keeps you holding losers to avoid selling at a loss.'
+        'Your brain takes shortcuts. Anchoring bias means judging by the first number you saw. Confirmation bias means reading only what agrees with you.',
+        'Recency bias expects the latest trend to last. Herd mentality buys because others buy. Overconfidence bets too big. Sunk cost holds a loser because it already hurt.',
       ],
       [
-        { term: 'Confirmation Bias', definition: 'The tendency to search for, interpret, and recall information that confirms pre-existing beliefs while ignoring contradictory evidence.', example: 'A Tesla bull only follows pro-Tesla accounts, dismisses negative earnings reports, and interprets every piece of news as bullish.' },
-        { term: 'Anchoring Bias', definition: 'Over-reliance on the first piece of information encountered (the "anchor") when making subsequent judgments.', example: 'A stock that peaked at $200 and fell to $50 seems "cheap" to anchored investors, even if its fair value is $30.' },
-        { term: 'Recency Bias', definition: 'The tendency to overweight recent events and assume current trends will continue indefinitely into the future.', example: 'After 3 years of 20%+ stock returns, investors increase stock allocation because they expect the trend to continue, often just before a crash.' },
-        { term: 'Herd Mentality', definition: 'The tendency to follow the actions of a larger group, especially under uncertainty, regardless of whether those actions are rational.', example: 'GameStop rose from $20 to $483 in January 2021 as millions of Reddit users bought simultaneously, most having done zero fundamental analysis.' }
+        { term: 'Confirmation Bias', definition: 'Looking only for facts that agree with you, and skipping the ones that don’t.', example: 'You love a shoe brand, so you read the five-star reviews and scroll past the bad ones.' },
+        { term: 'Anchoring Bias', definition: 'Judging everything against the first number you saw, even when it no longer matters.', example: 'A hoodie was $90 and now it’s $45. It feels cheap, even if it was never worth $90.' },
+        { term: 'Recency Bias', definition: 'Expecting whatever just happened to keep happening.', example: 'It rained three days in a row, so you’re sure it will rain tomorrow.' },
+        { term: 'Herd Mentality', definition: 'Doing something because everyone else is doing it.', example: 'There’s a long line outside a restaurant, so you join it without checking the menu.' }
       ],
       'Grid of six bias icons: Confirmation (magnifying glass with checkmark), Anchoring (ship anchor with dollar sign), Recency (clock with upward arrow), Overconfidence (trophy with inflated head), Herd (group of sheep), Sunk Cost (money in drain).',
       undefined,
+      { type: 'comparison', title: 'What Each Trap Sounds Like', rows: [{ label: 'Anchoring', value: '“It used to be $50!”', explain: 'You’re stuck on the first number.' }, { label: 'Confirmation', value: '“See? I knew it.”', explain: 'You only read what agrees with you.' }, { label: 'Recency', value: '“It always goes up.”', explain: 'You think the last few weeks will go on forever.' }, { label: 'Herd', value: '“Everybody’s buying it.”', explain: 'You copy the crowd.' }, { label: 'Overconfidence', value: '“I can’t lose.”', explain: 'So you bet too much.' }, { label: 'Sunk cost', value: '“I’ve lost too much to quit.”', explain: 'That money’s gone either way.' }], sentiment: 'negative' },
       {
-        type: 'comparison',
-        title: 'The Six Wealth-Destroying Biases',
-        rows: [
-          { label: 'Confirmation', value: 'Seek only the information that agrees with you', explain: 'The Dot-com crowd did not lack information, they filtered it. Buffett said tech valuations were insane and got mocked for not understanding technology, so the one warning that turned out to be right was the exact one they threw away.' },
-          { label: 'Anchoring', value: 'Fixate on the first number you saw', explain: 'Bitcoin touched $69,000, and after that every lower price felt like a sale. Buyers at $50K, $40K and $30K all thought they were getting a discount, and it kept going to $16,000. Half off an anchor is not the same as cheap.' },
-          { label: 'Recency', value: 'Assume the recent trend lasts forever', explain: 'Three straight years of 30 percent gains rewired what people counted as normal. Nobody was pricing the year 2000 off a century of market history, they were pricing it off last month.' },
-          { label: 'Overconfidence', value: 'Believe you know more than the market', explain: '74 percent of fund managers say they beat the market, and over 15 years more than 90 percent lose to a plain index fund. Compare those two numbers and roughly two thirds of that group is wrong about itself, professionally.' },
-          { label: 'Herd', value: 'Buy because everyone else is buying', explain: 'GameStop went from $20 to $483 in 17 days, a 2,300 percent move, and almost none of those buyers had opened a financial statement. The reason to buy was that other people were buying, which is not a reason.' },
-          { label: 'Sunk Cost', value: 'Refuse to sell because of money already lost', explain: 'A stock down 80 percent feels impossible to sell because the loss seems to become real at the click. It was already real. The only live question is where your next dollar does the most work, and the answer never depends on what you paid.' }
-        ],
-        footer: 'These six explain most of investor underperformance',
-
-      sentiment: 'negative'},
-      {
-        hint: 'Each row names a move you make with real money, not a mood. Look for the two you already made this year, they are usually anchoring and recency.',
-        recap: 'These are not six separate flaws, they are one machine running in order: the herd starts the buying, confirmation feeds it, anchoring and recency set the price, overconfidence sizes the bet, and sunk cost keeps you in it while it falls. Lesson 1 measured the damage as a 4.61 percent gap per year between the S&P 500 and the average investor holding it. This lesson names the six moves that open the gap, and a bias you can name is one your slow brain gets a chance to catch.',
+        recap: 'All six traps work together. The crowd gets you in, and sunk cost keeps you in. If you can name a trap, you can stop it.',
       }
     ),
 
     // Step 4, Embedded Micro-Check (Application-based)
     microCheck(
-      'Bitcoin peaked at $69,000 in November 2021 and fell to $16,000 by late 2022. An investor thinks "$16,000 is incredibly cheap, it was $69,000!" and buys aggressively. Which cognitive bias is primarily driving this decision?',
-      ['Confirmation bias, they have been reading only the bullish Bitcoin commentary they agree with', 'Anchoring bias, they\'re fixated on the $69K price as their reference point', 'Recency bias, they expect the recent sharp decline to keep reversing back upward soon', 'Herd mentality, they are buying mainly because everyone in their feed is buying too'],
+      'Bitcoin fell from $69,000 to $16,000. An investor says "it was $69,000, so this is a steal!" and buys. Which trap is this?',
+      ['Confirmation bias: they only read good news', 'Anchoring bias: they judge by the old $69,000 price', 'Recency bias: they expect the fall to go on', 'Herd mentality: they buy it because their friends did'],
       1,
-      'Correct! Anchoring bias makes the investor use $69,000 as their reference point, so $16,000 feels like a 77% discount. But the relevant question isn\'t "how far has it fallen?", it\'s "what is it actually worth?" A stock that falls from $200 to $50 can still be overvalued at $50 if its intrinsic value is $20. Price-relative-to-past-peak is a classic anchor that has nothing to do with fundamental value.',
-      'Not quite. While multiple biases may be present, the primary bias here is anchoring, fixating on $69,000 as the reference point. The investor views $16,000 as "cheap" relative to $69K, but that\'s an arbitrary anchor. The correct question is "what is Bitcoin actually worth?" not "how far has it fallen from its peak?"'
+      'The old $69,000 price is just a number they remember. It says nothing about what Bitcoin is worth now. That is anchoring.',
+      'The old $69,000 price is just a number they remember. It says nothing about what Bitcoin is worth now. That is anchoring.'
     ),
 
     // Step 5, Second Teaching Slide (Interactive Graph)
@@ -602,24 +576,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop: Match bias to example
-    ds('Order these events to show how biases create a bubble-and-bust cycle:',[
-      'Recency bias: 3 years of strong returns convince investors the trend will continue forever',
-      'Herd mentality: media coverage attracts millions of new buyers who follow the crowd',
-      'Overconfidence: investors ignore valuation warnings and concentrate positions',
-      'Confirmation bias: echo chambers filter out all bearish analysis',
-      'The bubble pops: prices crash as reality overcomes narrative',
-      'Sunk cost fallacy: investors hold through 70-90% losses, refusing to accept the loss'
+    ds('Put the bubble in order, from first gains to final loss.',[
+      'Prices rise for 3 years, so people expect more',
+      'News spreads and crowds pile in',
+      'Buyers ignore warnings and bet bigger',
+      'They read only the good news',
+      'The bubble pops',
+      'Losers hold on, refusing to sell'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'ve been holding a tech stock for 2 years. It\'s down 65% from your purchase price. The company just reported declining revenue for the third consecutive quarter and lost its main competitive advantage. A friend says "don\'t sell, it\'ll come back." What should you do?',[
-      {label:'Hold, you can\'t sell at a 65% loss, and your friend agrees',outcome:'Classic sunk cost fallacy reinforced by confirmation bias (your friend agrees) and anchoring (fixating on your purchase price). The 65% is gone regardless. With declining revenue and no competitive advantage, the stock is more likely to fall further. Ask yourself: "Would I buy this stock today with fresh money?"',correct:false},
-      {label:'Evaluate the company\'s future prospects independent of your purchase price, if the business is deteriorating, sell and reallocate',outcome:'This is the rational, bias-aware approach. You\'re evaluating future prospects, not past losses. The sunk cost is irrelevant, the only question is where the stock goes from here. With declining revenue and lost competitive advantage, the evidence suggests further decline.',correct:true},
-      {label:'Buy more to "average down", the lower price makes it a better deal',outcome:'Averaging down on a fundamentally deteriorating business is anchoring bias compounded. A lower price isn\'t a better deal if the business is worth $0. Averaging down only makes sense if the fundamentals support recovery.',correct:false}
+    sc('Your stock is down 65%. Sales have dropped three quarters in a row. A friend says "don’t sell, it’ll come back." What do you do?',[
+      {label:'Hold. Selling now would lock in the loss',outcome:'The loss already happened. Holding a weak company to avoid feeling it is the sunk cost trap.',correct:false},
+      {label:'Ask if you would buy this company today',outcome:'That is the right test. What you paid is in the past. Only the future of the company matters.',correct:true},
+      {label:'Buy more, since the price is lower',outcome:'A lower price is not a better deal if the company is getting worse.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('What percentage of professional fund managers believe they are "above average" at stock picking (even though over 90% actually underperform index funds over 15 years)?',20,100,74,'%'),
+    sl('In one survey, 300 fund managers were asked if they’re better than average at their job. How many said yes?',20,100,74,'%','Only about half can be above average. Even experts are too sure of themselves.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -643,15 +617,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Your friend Derek has been investing in a cryptocurrency that\'s dropped from $50 to $8. He only reads the project\'s official blog and Reddit community (all bullish). He says: "It was $50, so $8 is a steal. Plus I\'ve already put in $20,000, I can\'t sell now. And everyone in the community says it\'s going to $100." Identify all the biases at work and explain what Derek should do.',
+    q('Derek’s coin fell from $50 to $8. He reads only its fan page, has $20,000 in, and says "I can’t sell now." What should he do?',
       [
-        'Derek is making sound decisions, because a tight community of holders who all agree on the thesis is exactly the kind of confirmation a careful investor should look for before committing more',
-        'Derek is exhibiting anchoring ($50 reference point), confirmation bias (only reading bullish sources), sunk cost fallacy ($20K already invested), and herd mentality (community consensus). He should seek disconfirming evidence, evaluate the project on fundamentals alone, and ask: "Would I invest $20K at $8 today with fresh money?"',
-        'Derek should buy more and average down aggressively, because at $8 the token is obviously a bargain and lowering his cost basis is the fastest way for him to climb back to break-even',
-        'Derek should keep holding, because an active and confident online community is usually right about an investment and their consensus is a reliable signal that the token will recover'
+        'Trust the fan page, since everyone there agrees',
+        'Ask if he would put new money in today',
+        'Buy more at $8 to lower his average price',
+        'Hold, because $50 shows what it is worth'
       ],
       1,
-      'Derek is caught in a quadruple bias trap. Anchoring: $50 is an arbitrary reference point with no bearing on current value. Confirmation bias: reading only bullish sources guarantees a distorted view. Sunk cost fallacy: the $20K is gone, it shouldn\'t factor into future decisions. Herd mentality: crypto communities are self-selecting echo chambers. Derek needs to: (1) actively seek bearish analysis, (2) evaluate the project\'s fundamentals as if he had zero position, (3) ask "would I invest fresh money at $8?" and (4) recognize that the community\'s consensus tells him nothing about value.'
+      '$50 is an anchor. The fan page is confirmation bias. The $20,000 is a sunk cost. Asking "would I buy today?" gets past all three.'
     ),
 
     // Step 18, Simulation Finale
@@ -693,7 +667,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Cognitive Biases That Destroy Wealth', [
+    summaryCards('Six Traps Hiding in Your Brain', [
       { takeaway: 'Six biases destroy more wealth than anything else', detail: 'Confirmation bias, anchoring, recency bias, overconfidence, herd mentality, and sunk cost fallacy are responsible for most investor underperformance. They operate automatically and affect everyone, regardless of intelligence.' },
       { takeaway: 'Biases compound during bubbles and crashes', detail: 'The Dot-com bubble and GameStop frenzy show how all six biases can operate simultaneously, creating feedback loops that drive prices to insane levels before catastrophic crashes. Every bubble looks obvious in hindsight.' },
       { takeaway: 'Build systems to counter biases', detail: 'Awareness alone doesn\'t prevent biases. Seek disconfirming evidence actively, use pre-commitment strategies, ask "would I buy this today with fresh money?" for existing positions, and size positions based on uncertainty, not conviction.' }
@@ -701,7 +675,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Cognitive Biases That Destroy Wealth',
+      'Six Traps Hiding in Your Brain',
       'Emotional Cycles of Investing',
       'You\'ll learn the predictable emotional cycle investors go through during bull and bear markets, how to recognize where you are in the cycle, and how to make decisions based on data rather than feelings.',
       25
@@ -731,28 +705,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 3, Emotional Cycles of Investing
   // ═══════════════════════════════════════════════════════════════
-  L(3,'Emotional Cycles of Investing',30,[
+  L(3,'The Scariest Day to Buy',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Emotional Cycles of Investing',
-      'The CNN Fear & Greed Index hit \'Extreme Fear\' (score: 2) on March 16, 2020. Investors who bought that day earned 75%+ returns in 12 months. Maximum fear = maximum opportunity.',
-      'By the end of this lesson, you\'ll map the full 13-stage investor emotion cycle from optimism through euphoria to capitulation and back, identify emotional triggers in real time, and use contrarian indicators like the Fear & Greed Index to turn collective panic into personal profit.',
+      'The Scariest Day to Buy',
+      'On March 16, 2020, stocks fell 12% in one day. People were terrified. If you bought that day, you were up 66% a year later.',
+      'See how your mood follows prices, and how to stop it from choosing for you.',
       'CNN Fear & Greed Index at extreme fear (score 2) on March 16, 2020, overlaid with S&P 500 recovery trajectory',
-      {
-        type: 'comparison',
-        title: 'Fear & Greed Index: March 16, 2020',
-        rows: [
-          { label: 'Index score that day', value: '2 out of 100, extreme fear', percent: 2, explain: 'Two out of a hundred. The scale bottoms out at zero, so that Monday sat almost exactly on the floor of the most fear anyone had ever measured. There was barely anybody left who still wanted to own stocks.' },
-          { label: 'What buyers saw', value: 'Headlines screaming economic collapse', explain: 'The people buying that day were reading the same collapse headlines as the people selling. Same information, opposite action, so what separated them was not knowledge. It was nerve.' },
-          { label: 'Return over the next 12 months', value: 'Up more than 75%', percent: 100, explain: 'The 2 and the 75% are the same fact told twice. The price was that low precisely because the mood was that bad, so the worst reading on the gauge bought you the best year.' }
-        ],
-        footer: 'Maximum fear marked the moment of maximum opportunity',
-
-      sentiment: 'negative'}
+      { type: 'bars', title: '$1,000 in the S&P 500', items: [{ label: 'March 16, 2020', value: 1000, displayValue: '$1,000', sprite: 'umbrella', explain: 'Everybody was scared, and most people wanted out.' }, { label: 'One year later', value: 1660, displayValue: '$1,660', sprite: 'chart-up', explain: 'It went up 66%. Nobody knew that it would.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -800,43 +764,32 @@ const lessons: PathwayLesson[] = [
     // First Teaching Slide (Core Concept)
     teachingSlide(
       'The emotion cycle',
-      'The 13-Stage Investor Emotion Cycle',
+      'The Ups and Downs of Feelings',
       [
-        'Emotions follow a cycle: optimism, excitement, euphoria. Euphoria is the point of maximum risk, since prices are highest. Then comes anxiety, denial, fear, desperation, panic and capitulation, meaning you sell everything and swear off investing.',
-      'Capitulation is maximum opportunity: prices are lowest and the sellers have sold. The CNN Fear & Greed Index hit 2 on March 16, 2020. Recovery brings depression, hope, relief, then optimism again. Buffett, Templeton and Marks bought then.'
+        'Investors’ moods move in a circle. Prices climb and people feel euphoria: they can’t lose. That is when risk is highest.',
+        'Then prices fall until people give up and sell: Capitulation. The Fear & Greed index scores the mood. A contrarian indicator says to lean the other way.',
       ],
       [
-        { term: 'Euphoria', definition: 'The peak emotional state where investors believe prices can only go up. Characterized by phrases like "this time is different" and extreme risk-taking.', example: 'In December 2017, Bitcoin hit $20,000. People quit jobs to day trade. Taxi drivers gave stock tips. Then it crashed 84%.' },
-        { term: 'Capitulation', definition: 'Investors give up and sell at any price to stop the pain. It marks the cycle\'s bottom and the best chance to buy.', example: 'March 2020: investors pulled $326 billion from equity funds, the largest outflow ever. Those who bought that week earned 75%+ in 12 months.' },
-        { term: 'Contrarian Indicator', definition: 'A gauge of crowd mood. When most people are euphoric, be careful. When most people panic, look for bargains.', example: 'The CNN Fear & Greed Index at 2 (extreme fear) on March 16, 2020 was the most profitable buy signal of the decade.' },
-        { term: 'Fear & Greed Index', definition: 'CNN\'s mood gauge blends 7 market signals into a 0 to 100 score. Extreme fear, 0 to 25, often signals a buying chance.', example: 'The index hit 2 on March 16, 2020 (extreme fear) and rose to 92 by November 2021 (extreme greed), mapping perfectly to the emotion cycle.' }
+        { term: 'Euphoria', definition: 'The happiest point, when people think prices can only go up. It is the riskiest time to buy.', example: 'Your cousin, your barber and your group chat are all telling you to buy the same thing.' },
+        { term: 'Capitulation', definition: 'The moment people give up and sell at any price. It often comes near the bottom.', example: 'Someone holds on through a long drop, then sells everything on the worst day because they can’t look anymore.' },
+        { term: 'Contrarian Indicator', definition: 'A sign that the crowd has gone too far one way, so the other way may be better.', example: 'When every single person says "you can’t lose," a careful buyer starts to worry.' },
+        { term: 'Fear & Greed Index', definition: 'CNN’s mood score from 0 to 100. Low means fear. High means greed.', example: 'It works like a thermometer. It tells you how people feel, and not what happens next.' }
       ],
       'Circular diagram showing all 13 emotional stages arranged clockwise: optimism → excitement → euphoria (peak risk) → anxiety → denial → fear → desperation → panic → capitulation (peak opportunity) → depression → hope → relief → back to optimism',
       undefined,
+      { type: 'flow', title: 'Round and Round We Go', nodes: [{ label: '“I can’t lose!”', value: 'Euphoria', sprite: 'rocket', explain: 'Prices are high, and this is when it’s riskiest.' }, { label: '“It’ll come back…”', value: 'Worry', sprite: 'chart-down', explain: 'Prices start to drop.' }, { label: '“Get me out!”', value: 'Capitulation', sprite: 'umbrella', explain: 'People give up and sell. It’s often close to the bottom.' }, { label: '“Maybe it’s okay”', value: 'Hope', sprite: 'seedling', explain: 'And then it starts all over.' }] },
       {
-        type: 'comparison',
-        title: 'The Investor Emotion Cycle',
-        rows: [
-          { label: 'Euphoria, the peak', value: '"This time is different", prices and risk are highest', explain: 'Price and risk peak on the same day, which is the whole trap. In March 2000 the NASDAQ hit 5,048 and Cisco traded at 196 times earnings, so stocks were most expensive at the exact moment they felt safest.' },
-          { label: 'Capitulation, the bottom', value: '"I will never invest again", selling pressure is exhausted', explain: 'That sentence marks a bottom because whoever says it has already sold. In March 2020 investors pulled $326 billion out of equity funds, and once that money is out there is nobody left to sell and push the price lower.' },
-          { label: 'Recovery: depression to hope to relief', value: 'Confidence slowly rebuilds, the cycle restarts', explain: 'This is the quiet row and the expensive one. Recovery begins during depression, so by the time news turns clearly good the S&P had already gained more than 65%. Waiting to feel comfortable costs you the cheap part.' }
-        ],
-        footer: 'Euphoria is maximum risk, capitulation is maximum opportunity',
-
-      sentiment: 'negative'},
-      {
-        hint: 'Press any of the three stages to hear what the crowd is doing there, and why the mood at each turn points the opposite way from the opportunity.',
-        recap: 'The cycle is not a story about other people. In lesson 1 you saw the average investor earn 5.04% a year while the index earned 9.65%, and this is where that 4.61 point gap gets made: buying near euphoria, selling near capitulation, a couple of times a decade. So use your own comfort as the gauge, because the safest feeling shows up at the top and the worst feeling shows up at the bottom.',
+        recap: 'Feeling safe is common near the top, and feeling sick is common near the bottom. Use your own mood as a warning light.',
       }
     ),
 
     // Step 4, Embedded Micro-Check (Application-based)
     microCheck(
-      'The CNN Fear & Greed Index is at 94 ("Extreme Greed"). Your portfolio is up 40% this year. Financial influencers are calling it "the new paradigm." Where are you in the emotion cycle, and what does a contrarian investor do?',
-      ['Excitement phase, so a contrarian investor adds more capital to ride the wave higher while it lasts', 'Euphoria phase, this is the point of maximum risk, a contrarian investor trims positions, rebalances, and raises cash', 'Relief phase, so a contrarian investor simply holds steady and maintains every current position unchanged', 'Hope phase, so a contrarian investor increases the stock allocation to capture the early recovery'],
+      'The Fear & Greed score is 94. Your account is up 40% and everyone online says "this time is different." What would a contrarian do?',
+      ['Put more money in while it is rising', 'Trim a little and keep some cash', 'Do nothing, since things are calm', 'Buy more stock to catch the recovery'],
       1,
-      'Correct! A Fear & Greed score of 94, 40% gains, and "new paradigm" talk are textbook euphoria indicators. Euphoria is the point of maximum financial risk. A contrarian investor recognizes that extreme greed readings have historically preceded significant pullbacks and responds by trimming winners, rebalancing to target allocations, and raising cash to deploy during the inevitable fear phase.',
-      'A Fear & Greed score of 94 with "new paradigm" narratives is textbook euphoria, the peak of the emotion cycle and the point of maximum risk. Every major crash in history was preceded by extreme greed readings. Contrarian investors use euphoria as a sell signal, not a buy signal.'
+      'A score of 94 means extreme greed. That is euphoria, the riskiest part of the circle, so a contrarian gets a little more careful.',
+      'A score of 94 means extreme greed. That is euphoria, the riskiest part of the circle, so a contrarian gets a little more careful.'
     ),
 
     // Step 5, Second Teaching Slide (Interactive Graph)
@@ -932,7 +885,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 11, Tap to Reveal
     tr('Emotional Cycle Facts',[
-      ['What happened to investors who bought when the Fear & Greed Index hit 2 in March 2020?','They earned 75%+ returns in 12 months. The S&P 500 bottomed within days of the extreme fear reading and staged the fastest recovery in market history, proving that maximum fear equals maximum opportunity.', { stat: '2 out of 100, then up 75%', sprite: 'chart-up' }],
+      ['What if you bought on March 16, 2020, when stocks fell 12% in a day?','You were up 66% a year later. But stocks fell for another week first, and nobody knew when they’d stop.', { stat: 'Down 12%, then up 66%', sprite: 'chart-up' }],
       ['How long did the dot-com emotional cycle last from start to finish?','Approximately 8 years, from the optimism of Netscape\'s 1995 IPO through euphoria in 1999-2000, capitulation in 2001-2002, and relief by 2003. The cycle always plays out; only the duration varies.', { stat: '8 years for all 13 stages', sprite: 'hourglass' }],
       ['Why does Warren Buffett say "be fearful when others are greedy and greedy when others are fearful"?','Because extreme crowd emotions create mispricing. During euphoria, assets are overpriced because everyone is buying. During capitulation, assets are underpriced because everyone is selling. Going against the crowd exploits these mispricings.', { stat: 'The crowd sets the price, not the value', sprite: 'crowd' }],
       ['What physiological changes occur in your brain during market panic?','The amygdala triggers cortisol release, increasing heart rate and narrowing focus to immediate threats. The nucleus accumbens deactivates, reducing risk appetite. Prefrontal cortex function is suppressed, degrading rational analysis. Your brain literally shifts into survival mode.', { stat: 'Cortisol up, judgment down', sprite: 'bolt' }],
@@ -941,23 +894,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop: Order the emotion cycle
-    ds('Put these emotional stages in the correct order of the investor emotion cycle:',[
-      'Optimism, "Things are getting better, this looks promising"',
-      'Euphoria, "I can\'t lose! This time is different! I\'m a genius!"',
-      'Fear, "This is more than a dip. Something is really wrong."',
-      'Capitulation, "Get me out at any price. I never want to invest again."',
-      'Hope, "Maybe the worst is over. Markets seem to be stabilizing."'
+    ds('Put these moods in order, starting as prices rise.',[
+      'Optimism: "This looks promising"',
+      'Euphoria: "I can’t lose!"',
+      'Fear: "Something is really wrong"',
+      'Capitulation: "Get me out at any price"',
+      'Hope: "Maybe the worst is over"'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('It\'s March 2020. The market has crashed 34% in 33 days. The VIX is at 82, the highest ever. The Fear & Greed Index reads 2. Headlines say "economic Armageddon." Your portfolio is down $150,000. Every fiber of your being screams "SELL." What do you do?',[
-      {label:'Sell everything, the world might actually be ending this time',outcome:'You locked in a $150,000 loss. The market bottomed within days and recovered 70%+ in 5 months. Your emotional response, though completely natural, turned a temporary paper loss into a permanent real loss. The Fear & Greed Index at 2 was screaming "buy," not "sell."',correct:false},
-      {label:'Recognize this as textbook capitulation, the Fear & Greed Index at 2, VIX at 82, and universal panic signal the point of maximum opportunity. Hold your positions and buy more if possible.',outcome:'You nailed it. Every contrarian indicator confirmed capitulation. You held through the pain and potentially added to your positions at generational lows. Within 12 months, your portfolio recovered and gained 75%+. Your emotional awareness turned other investors\' panic into your profit.',correct:true},
-      {label:'Move half to bonds, a compromise between fear and courage',outcome:'Better than selling everything, but still a System 1 concession. The half you moved to bonds missed the 70%+ recovery. When every capitulation indicator is screaming, half-measures cost you half the opportunity.',correct:false}
+    sc('It is March 2020. Stocks fell 34% in 33 days, and you are down $150,000. The Fear & Greed score is 2. What do you do?',[
+      {label:'Sell everything before it gets worse',outcome:'That turns a drop on paper into a real $150,000 loss, right before prices came back.',correct:false},
+      {label:'Stick to your plan and hold',outcome:'Hard, but right. A score of 2 means most people who want to sell already have.',correct:true},
+      {label:'Move half to bonds to feel better',outcome:'Better than selling it all, but that half misses the recovery.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('The VIX hit its all-time high during the March 2020 COVID crash. What was the peak VIX reading?',20,100,83,''),
+    sl('The VIX measures fear in the stock market. It’s usually around 20. How high did it close in March 2020?',20,100,83,'','It closed near 83 on March 16, 2020. That’s the highest close ever.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -972,7 +925,7 @@ const lessons: PathwayLesson[] = [
     m('Match the Emotion Cycle Concept',[
       ['Euphoria','Point of maximum risk, "this time is different" signals the top'],
       ['Capitulation','Point of maximum opportunity, exhaustion of selling pressure marks the bottom'],
-      ['VIX at 82.69','All-time high fear gauge reading on March 16, 2020, preceded 75%+ returns'],
+      ['VIX at 82.69','All-time high fear gauge reading on March 16, 2020, then up 66% in a year'],
       ['Fear & Greed Index at 2','Extreme fear reading that marked the COVID bottom, most reliable buy signal'],
       ['Contrarian investing','Buying when others are fearful and selling when others are greedy']
     ]),
@@ -982,15 +935,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Your friend Jake invested $100,000 in a crypto portfolio in November 2021 when Bitcoin was near $69,000. By June 2022, his portfolio was worth $25,000. He says: "I\'m done. Crypto is a scam. I\'m selling everything and never investing again." Using your knowledge of the emotion cycle, contrarian indicators, and historical patterns, what do you tell him?',
+    q('Jake put $100,000 in crypto near the top. Now it is worth $25,000, and he says "I’m done, never again." What do you tell him?',
       [
-        'He is exactly right, crypto has clearly proven worthless and the only sensible move now is to sell every coin he owns and walk away from the asset class for good',
-        'His "I\'m done, never investing again" language is textbook capitulation, the emotional bottom. While his pain is real, selling at capitulation has historically been the worst possible decision. He should review whether the long-term thesis still holds before making any emotion-driven choices.',
-        'He should immediately double his crypto position, because buying heavily during a period of maximum fear is the surest and fastest way for him to recover his losses',
-        'He should move every dollar he has into gold right now, since gold is the one safe place to hide while the crypto market continues to fall apart around him'
+        'Sell it all today, since crypto is finished',
+        'Check if the reason he bought is still true',
+        'Double his money in, since fear means buy',
+        'Move everything into gold where it is safe'
       ],
       1,
-      'Jake\'s language, "I\'m done," "never again," "it\'s a scam", is textbook capitulation. He bought during euphoria (November 2021, Fear & Greed at 92) and wants to sell during capitulation. This is the exact "buy high, sell low" pattern that destroys wealth. The correct approach: acknowledge the pain, recognize the emotion cycle stage, and evaluate the investment thesis rationally before making any decisions. If the thesis still holds, capitulation is the worst time to sell. If the thesis is broken, sell, but base that decision on analysis, not emotion.'
+      '"Never again" is the sound of capitulation. He may still decide to sell, but he should decide with facts, not with pain.'
     ),
 
     // Step 18, Simulation Finale
@@ -1040,7 +993,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Emotional Cycles of Investing', [
+    summaryCards('The Scariest Day to Buy', [
       { takeaway: 'Euphoria = maximum risk, capitulation = maximum opportunity', detail: 'The 13-stage emotion cycle is predictable and repeatable. Euphoria (everyone is buying, "this time is different") marks cycle peaks. Capitulation (everyone is selling, "I\'ll never invest again") marks cycle bottoms. Recognizing which stage you\'re in is the single most valuable investor skill.' },
       { takeaway: 'Contrarian indicators turn crowd emotion into profit', detail: 'The Fear & Greed Index, VIX, put/call ratio, and AAII survey quantify the emotion cycle. Extreme fear readings (Fear & Greed below 10, VIX above 40) have preceded positive 12-month returns nearly 100% of the time. Maximum fear = maximum opportunity.' },
       { takeaway: 'Build your plan during calm, execute during chaos', detail: 'You cannot make rational decisions during euphoria or capitulation, your brain is literally in a different operating mode. Write your plan during neutral markets: define what you\'ll buy during capitulation, what you\'ll sell during euphoria, and automate as much as possible.' }
@@ -1048,7 +1001,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Emotional Cycles of Investing',
+      'The Scariest Day to Buy',
       'Herd Behavior & Social Proof',
       'You\'ll discover why 75% of people give obviously wrong answers just because everyone else does, how information cascades fuel bubbles and crashes, and how Bernie Madoff\'s $65 billion Ponzi scheme survived for 17 years on the power of social proof alone.',
       30
@@ -1057,9 +1010,9 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
     // CHALLENGE ROUND, 5 Questions
     // ═══════════════════════════════════════════
-    cq('The CNN Fear & Greed Index hit 2 on March 16, 2020. Investors who bought the S&P 500 that day earned approximately what return over the next 12 months?',
-      ['10%','25%','75%+','The market continued falling'],
-      2,'The S&P 500 bottomed within days of the March 16 extreme fear reading. Over the next 12 months, it surged 75%+, making it one of the most profitable buy signals in market history. Extreme fear readings below 10 have preceded positive 12-month returns 100% of the time since the index was created.'),
+    cq('Stocks fell 12% on March 16, 2020. If you bought the S&P 500 that day, about how much were you up a year later?',
+      ['10%','25%','66%','Nothing, it kept falling'],
+      2,'It went from 2,386 to 3,963, which is up 66%. Nobody knew that would happen. Being scared doesn’t tell you what comes next.'),
     cq('During the dot-com bubble, the NASDAQ peaked at 5,048 in March 2000. Which emotional stage best describes investors at that exact moment?',
       ['Optimism, the rally was just getting started and most of the upside still lay ahead for patient buyers','Excitement, returns were accelerating but investors were still measured and aware of the real risks involved','Euphoria, "this time is different," day traders quitting jobs, 175x P/E ratios, and universal belief that prices could only go up','Fear, investors sensed the danger ahead and were already quietly pulling money out of technology stocks'],
       2,'March 2000 was peak euphoria: the NASDAQ at 175x earnings, Cisco at 196x earnings and briefly the most valuable company on Earth, novices quitting jobs to day-trade, and the phrase "this time is different" in constant use. Euphoria is characterized by the complete absence of fear, which is precisely what makes it the point of maximum risk.'),
@@ -1077,29 +1030,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 4, Herd Behavior & Social Proof
   // ═══════════════════════════════════════════════════════════════
-  L(4,'Herd Behavior & Social Proof',30,[
+  L(4,'They All Said the Wrong Answer',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Herd Behavior & Social Proof',
-      'In Solomon Asch\'s famous experiment, 75% of people gave an obviously wrong answer just because everyone else did. In markets, this conformity drives bubbles and crashes.',
-      'By the end of this lesson, you\'ll understand why humans instinctively follow the crowd, how information cascades create bubbles, why meme stocks and SPAC mania happen, how Bernie Madoff exploited social proof for 17 years, and when the "wisdom of crowds" turns into the "madness of crowds."',
+      'They All Said the Wrong Answer',
+      'In one famous test, people were asked which line was longer. 75% gave a clearly wrong answer because everyone else did.',
+      'Learn how crowds push prices up, and how to stay out.',
       'Asch conformity experiment: 75% of participants chose the obviously wrong line length when confederates all chose it first',
-      {
-        type: 'grid',
-        title: 'Asch Conformity Experiment',
-        items: [
-          { label: 'Alone, no group', value: '99% answer correctly', color: '#10B981', sprite: 'check-badge', explain: 'This is the control number, and it matters more than it looks. Alone, people get this right 99 times out of 100, so the task is not hard and nobody is confused about which line is longer. Every wrong answer in the rest of this grid was caused by the room, not by the question.' },
-          { label: 'Group all wrong', value: '75% conform at least once', color: '#EF4444', sprite: 'magnet', explain: 'Three quarters cracked at least once. Flip it: only 1 in 4 held their own answer every single time, on a question they could not get wrong by themselves. Lesson 1 called this the fast System 1 read, and here it is counting the room before it measures the lines.' },
-          { label: 'Conform on most trials', value: '32% of participants', color: '#F59E0B', sprite: 'scale-tip', explain: 'This is the harsher number. Nearly a third did not just slip once, they went with the group on most of the trials, so agreeing had become their default answer rather than their occasional mistake.' },
-          { label: 'One dissenter added', value: 'Conformity drops about 80%', color: '#10B981', sprite: 'chain-break', explain: 'One person, not a majority, saying the true answer out loud cut conformity by about four fifths. The crowd never had to be outvoted, it only had to stop looking unanimous. That is the cheapest defence in this entire lesson.' }
-        ],
-        footer: 'The line task was easy, the wrong answer was obvious',
-
-      sentiment: 'negative', sprite: 'crowd'}
+      { type: 'comparison', title: 'Which Line Is Longer?', rows: [{ label: 'You’re by yourself', value: 'You get it right', explain: 'Almost everybody does. It’s easy!' }, { label: 'The whole group gets it wrong', value: '75% go along with them', explain: 'They did it at least once, even though they could see the answer.' }, { label: 'One person says the right one', value: 'Way fewer go along', explain: 'You just need one friend.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -1144,46 +1086,32 @@ const lessons: PathwayLesson[] = [
     // First Teaching Slide (Core Concept)
     teachingSlide(
       'Herd psychology',
-      'Why Humans Follow the Crowd',
+      'Why We Follow the Crowd',
       [
-        'Copying the group once kept humans alive. In Solomon Asch\'s 1951 experiments, seven actors gave an obviously wrong answer about line lengths, and 75% of people agreed at least once, 32% on most trials.',
-      'An information cascade is people ignoring their own view to copy earlier buyers. GameStop ran from $20 to $483 in 15 trading days. Crowds of 1,000 guess an ox\'s weight well only when Reddit and CNBC aren\'t linking them.'
+        'We copy the group without noticing. That is Asch conformity, named after the line test. When a crowd’s choice feels like proof, it is called Social proof.',
+        'In an information cascade, each buyer copies the last, so nobody checks. The wisdom of crowds only works when people think for themselves.',
       ],
       [
-        { term: 'Asch Conformity', definition: 'The psychological phenomenon where individuals conform to a group\'s incorrect judgment even when the correct answer is obvious. Demonstrated in Solomon Asch\'s 1951 line experiment.', example: 'In one test, 75% of people gave a wrong answer about line lengths after everyone else did. Investors buy overpriced stocks the same way.' },
-        { term: 'Information Cascade', definition: 'People ignore what they know and copy what others do. Each copycat encourages the next, so prices can swing up or down fast.', example: 'GameStop rose from $20 to $483 in 15 trading days. Each buyer became proof for the next. No inside information, just copying.' },
-        { term: 'Social Proof', definition: 'People assume something is right because others are doing it. In investing, this pushes them to chase hot stocks, join bubbles, and ignore fraud.', example: 'Bernie Madoff\'s clients stayed invested despite impossible consistency because "everyone else trusted him", including banks, hedge funds, and Nobel laureates.' },
-        { term: 'Wisdom of Crowds', definition: 'The phenomenon where aggregated independent judgments outperform individual experts. Requires four conditions: diversity, independence, decentralization, and aggregation. Fails when independence is compromised.', example: 'Surowiecki found the average guess of 787 people about an ox\'s weight missed by 1 pound. Social media kills that independence and breeds mania.' }
+        { term: 'Asch Conformity', definition: 'Going along with a group even when you can see it is wrong.', example: 'Four friends say the answer is B. You had C, so you quietly erase it.' },
+        { term: 'Information Cascade', definition: 'A chain of people copying each other. Only the first one checked anything.', example: 'One person starts running, so everyone runs. Nobody knows what they’re running from.' },
+        { term: 'Social Proof', definition: 'Thinking something must be right because lots of people do it.', example: 'A video has a million likes, so you decide it’s good before you press play.' },
+        { term: 'Wisdom of Crowds', definition: 'A group’s average guess can be very good, but only if everyone guesses alone.', example: 'Guess the jelly beans in a jar. The average of everyone’s secret guesses is often very close.' }
       ],
       'Asch experiment diagram on the left showing confederates and subject. On the right, an information cascade diagram: arrows from person 1 to person 2 to person 3, each decision influencing the next, creating a snowball effect.',
       undefined,
+      { type: 'flow', title: 'How a Crowd Builds a Bubble', nodes: [{ label: 'First buyer', value: 'Did the homework', sprite: 'magnifier', explain: 'Only this person looked at the company. Everyone after is looking at people.' }, { label: 'Second buyer', value: 'Copied the first', sprite: 'cart', explain: 'They saw someone buy and took it as proof.' }, { label: 'The crowd', value: 'Copied each other', sprite: 'crowd', explain: 'Each new buyer makes the next one feel safer, even though nobody checked.' }, { label: 'The price', value: '$20 to $483', sprite: 'chart-up', explain: 'GameStop did this in 15 trading days. The company had not changed.' }], footer: 'Only the first buyer checked anything' },
       {
-        type: 'grid',
-        title: 'Information Cascade → Bubble',
-        items: [
-          { label: 'Buy', color: '#B862ED', sprite: 'seedling', explain: 'Buyer one actually read about the company. Nobody is watching yet, so this is the only purchase in the whole chain that carries real information.' },
-          { label: 'Buy', color: '#B862ED', sprite: 'chat', explain: 'Buyer two saw buyer one and copied. From this point on, every purchase is evidence about other people, not evidence about the business.' },
-          { label: 'BUY!', color: '#A451E6', sprite: 'newspaper', explain: 'The capital letter is the tell. The story has moved from the company to the crowd, and the people arriving now are checking screenshots instead of filings.' },
-          { label: 'BUY!!', color: '#EF4444', sprite: 'bolt', explain: 'GameStop covered this stretch in about 15 trading days, $20 to $483, with no new company news. Nothing changed except how many people were watching.' },
-          { label: 'FOMO', color: '#EF4444', sprite: 'flame', explain: 'Here the reason flips. People stop buying because it is cheap and start buying because it went up, which means the price is now its own argument.' },
-          { label: 'Bubble', color: '#EF4444', sprite: 'crack', explain: 'Five of these six buyers were copying, so the price is made of other people\'s buying and holds only while they keep buying. GameStop fell 88%, to $40.' }
-        ],
-        footer: 'Each buyer\\\'s decision becomes "proof" for the next → cascade',
-      
-      sentiment: 'negative', sprite: 'network'},
-      {
-        hint: 'Press each link in the chain, from the first quiet Buy through to the Bubble, and check who that buyer is actually copying at that point.',
-        recap: 'Six buyers, and only the first one knew anything about the company. The other five were reading each other, which is why the price could run from $20 to $483 while the business stayed exactly the same. Lesson 3 drew the euphoria and panic curve as one investor\'s mood swinging on its own. This lesson shows who really builds that curve: a chain of people where nobody after the first person checked. So the test before you follow is one question. Would you make this exact trade if nobody else were making it?',
+        recap: 'GameStop ran from $20 to $483 while the company stayed the same. Before you follow a crowd, ask: would I buy this if nobody else did?',
       }
     ),
 
     // Step 4, Embedded Micro-Check (Application-based)
     microCheck(
-      'GameStop stock is at $300 and climbing. Your three best friends all bought in and are posting screenshots of their gains on social media. You feel strong pressure to buy. Using the Asch conformity framework, what is happening and what should you do?',
-      ['This is social proof confirming GameStop is a good investment, so the right move is to buy in immediately', 'This is Asch conformity, your friends\' visible gains are creating social pressure to conform, just like Asch\'s confederates. You should analyze the fundamentals independently before any decision.', 'This is an information cascade, and a cascade this strong proves the stock will almost certainly keep climbing', 'Social proof from friends is always reliable here, because the people closest to you want you to win too'],
+      'GameStop is at $300. Three friends post their gains, and you feel you have to buy. What is going on?',
+      ['Proof that it has to be a really good investment', 'Pressure to copy the group, so check the facts', 'A sure sign that the price will keep rising', 'Good advice, since friends want you to win'],
       1,
-      'Correct! Your friends are functioning like Asch\'s confederates, their visible gains create powerful conformity pressure. But just as 75% of Asch\'s subjects gave wrong answers due to group pressure, following your friends into a $300 stock of a struggling retailer is conformity, not analysis. GameStop crashed 92% from its peak. Independent analysis, not social proof, is the only valid basis for investment decisions.',
-      'Your friends posting gains is textbook social proof creating Asch-style conformity pressure. The fact that three friends are buying doesn\'t make it a good investment, it makes it a popular one. In Asch\'s experiment, the group was unanimously wrong. GameStop crashed from $483 to $40, proving that social proof and fundamentals are completely different things.'
+      'Three friends buying makes a stock popular, not good. Just like the line test, the pull comes from the group, not the facts.',
+      'Three friends buying makes a stock popular, not good. Just like the line test, the pull comes from the group, not the facts.'
     ),
 
     // Step 5, Second Teaching Slide (Interactive Graph)
@@ -1285,23 +1213,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Put these stages of a social-proof-driven bubble in the correct order:',[
-      'Early adopters invest based on genuine analysis and earn strong returns',
-      'Their success becomes visible social proof, friends, media, and social platforms amplify the gains',
-      'New investors pile in based on social proof rather than fundamentals, creating an information cascade',
-      'Prices detach from fundamentals as herd behavior overwhelms rational valuation',
-      'The cascade reverses when a trigger event breaks confidence, and the same herd that bought now sells in unison'
+    ds('Put the crowd bubble in order.',[
+      'A few people do the homework and buy',
+      'They make money and others notice',
+      'New buyers copy them without checking',
+      'The price rises far above what it is worth',
+      'Bad news hits and everyone sells at once'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('Your entire social circle is investing in a new crypto token. Your three closest friends have all doubled their money. The token\'s subreddit has 500,000 members, all posting gains. You feel intense FOMO. The token has no revenue, no product, and no audited financials. What do you do?',[
-      {label:'Invest heavily, the social proof from friends, Reddit, and price gains is overwhelming',outcome:'You just experienced Asch conformity amplified by FOMO and an information cascade. The "social proof" was 500,000 people copying each other, not 500,000 independent analyses. When the cascade reverses, and without fundamentals, it will, you\'ll lose alongside the herd.',correct:false},
-      {label:'Recognize this as a textbook information cascade: strip away the social proof and evaluate independently. No revenue, no product, no audited financials = no investment, regardless of what your friends are doing.',outcome:'You identified every social proof mechanism, friends (Asch conformity), Reddit (information cascade), FOMO (emotional trigger), and made an independent evaluation. The absence of fundamentals means the price is sustained purely by the cascade, which can reverse instantly. Your friends may profit short-term, but the math ensures most late-arriving herd members will lose.',correct:true},
-      {label:'Invest a small amount to reduce your FOMO while limiting downside',outcome:'This is a compromise with social proof, not a rejection of it. The amount doesn\'t change the quality of the analysis: no revenue, no product, no financials. A small loss is still a loss driven by conformity rather than analysis.',correct:false}
+    sc('Your three best friends doubled their money in a new coin. It has no product, no sales, and nobody has checked its books. What do you do?',[
+      {label:'Buy a lot, since it already works for them',outcome:'Their gains are social proof. They tell you nothing about what happens to you next.',correct:false},
+      {label:'Skip it, since there is nothing to check',outcome:'Right. Take away the crowd, and there is no product, no sales and no proof.',correct:true},
+      {label:'Buy a little so you don’t feel left out',outcome:'A small bet costs less, but the reason is still the crowd.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('Bernie Madoff\'s Ponzi scheme lasted for how many years before being uncovered?',5,30,17,'years'),
+    sl('Bernie Madoff’s fake fund fooled smart people for years. How long did it last, at least?',5,30,17,'years','At least 17 years. Everyone thought someone else had checked.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -1326,15 +1254,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Your uncle has been investing with a fund manager for 8 years. The fund reports consistent 14% annual returns with almost no volatility, not a single down month. Your uncle\'s country club friends all invest with the same manager. When you express skepticism, your uncle says: "Every smart person I know is invested with him. He was even chairman of a financial exchange." Using your knowledge of herd behavior and Ponzi schemes, what should you advise?',
+    q('A fund says it made 14% every year for 8 years, with no bad months. Your uncle’s whole club is in it. What should worry you most?',
       [
-        'Your uncle is right, because the trust of so many smart investors plus the manager\'s former exchange chairmanship together provide all the validation anyone could reasonably need before investing',
-        'The impossibly consistent returns (14% with no down months) are the mathematical fingerprint of fraud. Real investments have volatility. The social proof, country club network, authority title, smart investors, mirrors Madoff exactly. Advise independent verification of the fund\'s returns through an external audit.',
-        'If the fund has delivered for eight straight years, it must be legitimate, since a fraud could never possibly survive that long without being caught and exposed',
-        'The country club endorsement is a dependable mark of quality, because a fund manager who serves an exclusive and trusted community would not risk that reputation on a fraud'
+        'The club is small, so few people can join',
+        'The results are too smooth to be real',
+        'The fund is only 8 years old',
+        'The return is too low for that much risk'
       ],
       1,
-      'This scenario mirrors the Madoff Ponzi scheme almost exactly: impossibly consistent returns, exclusive social networks, authority credentials, and unanimous social proof. Madoff reported 10-12% with almost no volatility for 17 years. The mathematical impossibility was obvious, but social proof prevented scrutiny for nearly two decades. The only defense is independent verification: request audited statements from a reputable third-party auditor and verify the fund\'s reported trades through an independent prime broker.'
+      'Real investments go up and down. Bernie Madoff’s fake fund looked just as smooth for years, and his friends trusted him too.'
     ),
 
     // Step 18, Simulation Finale
@@ -1384,7 +1312,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Herd Behavior & Social Proof', [
+    summaryCards('They All Said the Wrong Answer', [
       { takeaway: 'Social proof is the most powerful bias in investing', detail: '75% of people give wrong answers under social pressure (Asch). Madoff sustained a $65B fraud for 17 years through social proof. GameStop went from $20 to $483 on pure information cascade. The crowd\'s unanimity has zero correlation with correctness.' },
       { takeaway: 'Information cascades create and destroy wealth at unprecedented speed', detail: 'WallStreetBets grew 444% in two weeks. SPACs raised $83B in one year. The De-SPAC index then fell 75%. Social media has accelerated cascades from years to days, making independent analysis more important, and more difficult, than ever.' },
       { takeaway: 'Independent verification is your only defense', detail: 'Markopolos proved Madoff\'s fraud mathematically four times and was ignored because social proof outweighed math. The only protection against herd behavior is stripping away social proof and evaluating evidence independently, then having the courage to disagree with everyone if your analysis demands it.' }
@@ -1392,7 +1320,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Herd Behavior & Social Proof',
+      'They All Said the Wrong Answer',
       'Overconfidence & Illusion of Control',
       'You\'ll learn why the most active stock traders earn 6.5% less per year than the least active, how the Dunning-Kruger effect makes beginners dangerously confident, and how overconfidence turned Bill Hwang\'s $10 billion Archegos Capital into $0 in just two days.',
       30
@@ -1421,27 +1349,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 5, Overconfidence & Illusion of Control
   // ═══════════════════════════════════════════════════════════════
-  L(5,'Overconfidence & Illusion of Control',30,[
+  L(5,'The Busiest Traders Made the Least',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Overconfidence & Illusion of Control',
-      'Terrance Odean\'s UC Berkeley study found that the most active stock traders earned 6.5% less per year than the least active. Overconfident traders literally trade away their returns.',
-      'By the end of this lesson, you\'ll understand the Dunning-Kruger effect, the illusion of knowledge and control, the hot hand fallacy, hindsight bias, why active trading destroys wealth, and how Bill Hwang\'s overconfidence turned $10 billion into $0 in two days.',
+      'The Busiest Traders Made the Least',
+      'Researchers checked 66,465 accounts. The people who traded least made 18.5% a year. The busiest made 11.4%.',
+      'See how feeling too sure of yourself costs real money.',
       'Chart comparing annual returns of most active traders vs least active traders from Odean\'s UC Berkeley study',
-      {
-        type: 'bars',
-        title: 'Annual Return by Trading Frequency (Odean Study)',
-        items: [
-          { label: 'Least active traders', value: 100, displayValue: '18.5%', sprite: 'hourglass', explain: '18.5% a year from accounts that mostly sat still. Nobody in this group was researching harder than anyone else, they just left their picks alone and let the years do the work.' },
-          { label: 'Most active traders', value: 62, displayValue: '11.4%', sprite: 'flame', explain: '11.4% is not a crash, it is the same market and the same six years. Set against 18.5%, the busiest traders kept only about 62 cents of every dollar the quiet accounts earned, and they worked far harder for it.' }
-        ],
-        footer: 'A 6.5% gap from overtrading, 66,465 accounts studied',
-
-      sentiment: 'negative', sprite: 'chart-down'}
+      { type: 'bars', title: 'What They Made in a Year', items: [{ label: 'Traded the least', value: 18.5, displayValue: '18.5%', sprite: 'tree', explain: 'They mostly just sat there.' }, { label: 'Traded the most', value: 11.4, displayValue: '11.4%', sprite: 'stock-ticker', explain: 'Every trade cost them a little, and they made a lot of trades.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -1478,45 +1397,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'Overconfidence bias',
-      'The Most Dangerous Bias in Finance',
+      'Feeling Sure Isn’t Being Right',
       [
-        'Overconfidence means overrating your knowledge and predictions. Asked if they beat average, 74% of 300 fund managers said yes, though only 50% can. David Dunning and Justin Kruger showed in 1999 that beginners are the most sure.',
-      'Illusion of control means thinking you steer random outcomes. Terrance Odean studied 66,465 accounts from 1991 to 1996: the busiest traders earned 6.5% less yearly. Over 90% of active managers lose to index funds over 15 years.'
+        'Overconfidence bias means thinking you know more than you do. Beginners get it worst, because they can’t see what they’re missing. That is the Dunning-Kruger effect.',
+        'Illusion of control is feeling in charge of luck. The hot hand fallacy is thinking a lucky streak will last. Both make people trade too much.',
       ],
       [
-        { term: 'Overconfidence Bias', definition: 'The systematic tendency to overestimate one\'s knowledge, abilities, and prediction accuracy. Manifests as overestimation, overplacement, and overprecision.', example: '74% of fund managers believe they are above average, mathematically impossible. This overconfidence drives excess trading that costs investors 6.5% annually.' },
-        { term: 'Dunning-Kruger Effect', definition: 'Beginners overrate their skill because they cannot see what they are missing. Experts, who know how much they do not know, underrate themselves.', example: 'A new trader wins 3 trades and decides they are gifted. A veteran with decades of data says they might be slightly above average.' },
-        { term: 'Illusion of Control', definition: 'Believing you can control results that are random or beyond your reach. It leads to trading too much and taking bigger risks.', example: 'A trader who picks stocks believes her selections outperform, but a dart-throwing chimpanzee matched Wall Street analysts in a famous Wall Street Journal contest.' },
-        { term: 'Hot Hand Fallacy', definition: 'The mistaken belief that a person who has experienced success has a greater chance of further success in subsequent attempts. Confuses random streaks with skill.', example: 'A fund manager beats the market 3 years straight, so investors pile in for year 4. Studies show hot streaks are usually luck.' }
+        { term: 'Overconfidence Bias', definition: 'Being more sure of yourself than the facts support.', example: 'You’re so sure about the test that you don’t study. Then you see the first question.' },
+        { term: 'Dunning-Kruger Effect', definition: 'Beginners feel very sure because they don’t yet know what they’re missing.', example: 'After one guitar lesson you feel ready for a concert. After a year, you know how much is left to learn.' },
+        { term: 'Illusion of Control', definition: 'Feeling like you can steer something that is really up to chance.', example: 'Blowing on the dice before you roll them.' },
+        { term: 'Hot Hand Fallacy', definition: 'Believing a lucky streak makes the next win more likely.', example: 'You win three coin flips in a row and bet bigger, as if the coin likes you now.' }
       ],
       'Dunning-Kruger effect chart: confidence (y-axis) vs. competence (x-axis). Peak of "Mt. Stupid" at low competence, Valley of Despair in middle, Slope of Enlightenment leading to moderate confidence at high competence.',
       undefined,
+      { type: 'comparison', title: 'Who Feels the Most Sure?', rows: [{ label: 'You’ve done it twice', value: '“This is so easy!”', explain: 'You can’t see what you’re missing yet.' }, { label: 'You’ve done it for a year', value: '“Wait, this is hard.”', explain: 'Now you know what can go wrong.' }, { label: 'You’ve done it for ten years', value: '“I could be wrong.”', explain: 'So you’re careful, and you bet less.' }], sentiment: 'negative' },
       {
-        type: 'line',
-        title: 'Confidence vs. Competence: The Dunning-Kruger Curve',
-        points: [
-          { label: 'Novice (Mt. Stupid)', value: '95', explain: '95 is the highest confidence anywhere on this curve, and it sits at the far left where competence is near zero. The person most certain they have figured out the market is the one who has seen the fewest ways it can go wrong.' },
-          { label: 'Some experience', value: '35', explain: 'Confidence falls from 95 to 35 while actual skill is rising. That drop is what learning feels like from the inside: each new thing you learn shows you three more you did not know.' },
-          { label: 'Valley of Despair', value: '25', explain: '25 is the low point of the whole curve, and it is also the safest place on it. Nobody sitting at 25 puts 5x leverage on a hunch.' },
-          { label: 'Genuine expert', value: '60', explain: 'The expert lands at 60, a full 35 points below the beginner, with decades of evidence behind that number. Real skill never gives back the certainty you started with, it just makes your mistakes smaller and cheaper.' }
-        ],
-        trend: 'down',
-        footer: 'Beginners feel most certain, experts stay humble',
-
-      sentiment: 'negative'},
-      {
-        hint: 'Press each point along the curve. Watch what happens to the confidence number between the novice at 95 and the expert at 60.',
-        recap: 'The expert sits at 60, below the beginner at 95, so confidence measures how little you have seen, not how much you know. Lesson 4 warned you about following the crowd. This is the mirror image: trusting yourself so completely that you trade 250 times a year and end up keeping 62 cents of every dollar the quiet accounts earned.',
+        recap: 'On the chart, the beginner feels surer than the expert. Feeling certain is not the same as being right.',
       }
     ),
 
     // Step 4, Embedded Micro-Check (Application-based)
     microCheck(
-      'A new trader makes profitable trades 5 days in a row. She tells you: "I have a natural talent for trading. I\'m going to quit my job and trade full-time with 3x leverage." Using the Dunning-Kruger effect and the hot hand fallacy, what is happening?',
-      ['She is right, because five winning trades in a row is a clear and reliable signal that she has genuine trading skill', 'She\'s at the peak of "Mount Stupid" on the Dunning-Kruger curve: too inexperienced to know what she doesn\'t know. Her 5-day streak is the hot hand fallacy, confusing a random streak with skill. Adding leverage will amplify losses when the streak inevitably ends.', 'She should be a little cautious, but a five-day winning record is genuinely promising and worth building on carefully', 'The hot hand is real, and a streak this clean is solid proof of real underlying ability that should keep paying off'],
+      'A new trader wins 5 days in a row. She wants to quit her job and trade with borrowed money. What is happening?',
+      ['She has found a real talent, and should use it', 'She is mistaking a lucky streak for skill', 'She is being too careful with her money', 'She has enough proof after five wins'],
       1,
-      'Correct! She is at peak Dunning-Kruger: maximum confidence with minimum competence. Five days of data is statistically meaningless, a coin flip would produce 5 heads in a row 3% of the time. The hot hand fallacy makes her interpret randomness as skill. Adding leverage will turn her first inevitable losing streak into a catastrophic loss. Odean\'s study of 66,465 accounts proves that this overconfident, high-frequency approach earns 6.5% less per year.',
-      'Five profitable trades in a row is well within the range of random chance, it tells you nothing about skill. The Dunning-Kruger effect predicts that a novice with early success will be at peak confidence (Mount Stupid) with peak incompetence. The hot hand fallacy adds a layer of false pattern recognition. Quitting a job and adding leverage at this stage is statistically almost certain to end in catastrophic loss.'
+      'Five wins in a row can easily be luck. Borrowed money would make the next loss much bigger.',
+      'Five wins in a row can easily be luck. Borrowed money would make the next loss much bigger.'
     ),
 
     // Step 5, Second Teaching Slide (Interactive Graph)
@@ -1619,23 +1525,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Put these stages of the overconfidence destruction cycle in order:',[
-      'Early success, a few winning trades create initial confidence',
-      'Dunning-Kruger peak, the trader concludes they have genuine skill (Mount Stupid)',
-      'Risk escalation, the trader increases position size, leverage, and concentration',
-      'The inevitable adverse event, a market move exceeds the trader\'s overconfident expectations',
-      'Catastrophic loss, concentrated, leveraged positions amplify the loss beyond recovery'
+    ds('Put the overconfidence crash in order.',[
+      'A few early wins feel great',
+      'The trader decides it was skill',
+      'They bet bigger and borrow',
+      'The market moves the other way',
+      'One big loss wipes them out'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'ve beaten the S&P 500 for 3 consecutive years by picking individual stocks. A financial podcast invites you on to discuss your "proven strategy." Your confidence is at an all-time high. What should you be thinking?',[
-      {label:'I\'ve proven my skill, time to concentrate my portfolio and increase leverage to maximize returns',outcome:'This is the Archegos path. Bill Hwang was also confident after years of outperformance. Concentrating and leveraging at peak confidence is the single most destructive pattern in investing. Your 3-year streak has a ~12% probability of occurring by pure chance, it proves almost nothing about skill.',correct:false},
-      {label:'Three years is statistically meaningless. SPIVA shows no performance persistence. The Dunning-Kruger effect predicts I\'m most dangerous right now. I should maintain diversification, avoid leverage, and attribute my success to luck until 15+ years of data suggest otherwise.',outcome:'Intellectual humility at its finest. You recognized that 3 years of data provides insufficient statistical evidence to distinguish skill from luck. You identified the Dunning-Kruger risk (peak confidence at insufficient experience) and chose the safe path: maintain diversification, avoid leverage, and let decades of data, not a few years, determine whether you have genuine edge.',correct:true},
-      {label:'Share my strategy on the podcast, helping others is the right thing to do',outcome:'Sharing a 3-year strategy as if it\'s proven is spreading overconfidence. You\'d be creating hot hand fallacy expectations in listeners who then add risk based on your unproven approach. Responsible investing communication requires acknowledging the role of luck and the limitations of short track records.',correct:false}
+    sc('You beat the market 3 years in a row picking stocks. A podcast wants to hear your "proven strategy." What should you be thinking?',[
+      {label:'It clearly works, so I should start betting bigger',outcome:'Bill Hwang bet bigger too. He lost billions in days.',correct:false},
+      {label:'Three years could be luck, so stay spread out',outcome:'Right. It takes many more years to tell skill from luck.',correct:true},
+      {label:'I should teach it, since it is proven',outcome:'Three good years is not proof. You could pass your luck on as a rule.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('According to the SPIVA Scorecard, what percentage of large-cap active fund managers underperform the S&P 500 over 15 years?',50,100,92,'%'),
+    sl('Over 15 years, about how many big stock funds did worse than just owning the S&P 500?',50,100,92,'%','About 9 out of 10. And those managers get paid a lot to try.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -1660,15 +1566,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Your sister has been reading investing books for 3 months and subscribes to 5 financial newsletters. She says: "I feel so informed now, I understand the market much better than most people. I\'m going to actively manage my retirement account instead of keeping it in the target-date fund." Using the illusion of knowledge, Dunning-Kruger, and SPIVA data, what do you tell her?',
+    q('Your sister read investing books for 3 months. Now she wants to pick stocks for her retirement account. What is the best reply?',
       [
-        'She is right, because three months of focused reading and five newsletters genuinely give her a real informational edge over the typical hands-off investor',
-        'Paul Slovic\'s research shows that more information increases confidence but not accuracy. She\'s experiencing the illusion of knowledge: 3 months of reading has made her confident, not competent. Dunning-Kruger predicts she\'s at Mount Stupid. If 92% of professionals with decades of experience fail to beat index funds, her 3 months of newsletters provide zero genuine edge.',
-        'She should go ahead and actively manage her account for a year, then simply review the results and decide whether the approach is working for her',
-        'The five newsletters she subscribes to almost certainly contain reliable stock picks, so following their recommendations should give her account a real advantage'
+        'Go for it, since you know more than most now',
+        'Most experts lose to the index, so keep the fund',
+        'Try it for a year and see how it goes',
+        'Follow the newsletters, since experts usually pick well'
       ],
       1,
-      'Your sister is experiencing the perfect storm of overconfidence biases. Illusion of knowledge (Slovic): more information increased her confidence without increasing her accuracy. Dunning-Kruger: 3 months of self-education puts her at peak Mount Stupid, she knows enough to feel confident but not enough to know what she doesn\'t know. SPIVA: 92% of professionals fail over 15 years. The target-date fund she\'s abandoning will almost certainly outperform her active management, but overconfidence makes this mathematically obvious conclusion feel wrong.'
+      'About 92% of professional stock pickers fell behind the index over 15 years. Reading more makes people feel surer, not more accurate.'
     ),
 
     // Step 18, Simulation Finale
@@ -1718,7 +1624,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Overconfidence & Illusion of Control', [
+    summaryCards('The Busiest Traders Made the Least', [
       { takeaway: 'Overconfidence is the most expensive investing bias', detail: 'Odean\'s study of 66,465 accounts proved it: the most active (most overconfident) traders earned 6.5% less per year. Over 30 years, this gap destroys over $1 million on a $100,000 portfolio. Every trade is an implicit claim of superiority, and the data shows it\'s almost always wrong.' },
       { takeaway: 'The Dunning-Kruger effect makes beginners the most dangerous', detail: 'Novice traders at "Mount Stupid", maximum confidence with minimum competence, are most likely to use leverage, concentrate positions, and quit their jobs to trade. The result is predictable: catastrophic loss. Genuine expertise breeds humility, not confidence.' },
       { takeaway: '92% of professionals can\'t beat an index fund, amateurs have no chance', detail: 'The SPIVA Scorecard proves that active management is a losing game for professionals with every advantage. An overconfident amateur with a Robinhood account is not outsmarting Wall Street, she\'s paying a behavioral tax. The most profitable strategy is accepting this reality and indexing.' }
@@ -1726,7 +1632,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Overconfidence & Illusion of Control',
+      'The Busiest Traders Made the Least',
       'Mental Accounting & Framing Effects',
       'You\'ll discover how Richard Thaler\'s Nobel Prize-winning mental accounting research explains why we treat identical dollars differently based on arbitrary labels, and how casinos exploit the "house money effect" to make gamblers reckless with their own winnings.',
       30
@@ -1755,28 +1661,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 6, Mental Accounting & Framing Effects
   // ═══════════════════════════════════════════════════════════════
-  L(6,'Mental Accounting & Framing Effects',30,[
+  L(6,'Same $1,000, Different Feeling',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Mental Accounting & Framing Effects',
-      'Richard Thaler won the Nobel Prize for proving that people treat money differently based on arbitrary mental labels. A $1,000 tax refund gets spent freely, but earning $1,000 overtime feels \'hard-earned\' and gets saved, even though it\'s the same $1,000.',
-      'By the end of this lesson, you\'ll understand mental accounting, framing effects, the sunk cost fallacy, the house money effect, the endowment effect, status quo bias, default bias, and the pain of paying, and how each one silently drains your wealth.',
+      'Same $1,000, Different Feeling',
+      'You get a $1,000 tax refund and spend it. You earn $1,000 in overtime and save it. Why?',
+      'Catch the mental labels that quietly cost you money.',
       'Comparison of how the same $1,000 is treated differently depending on its mental label: tax refund (spent freely) vs overtime pay (saved carefully)',
-      {
-        type: 'comparison',
-        title: 'Same $1,000, Different Behavior',
-        rows: [
-          { label: 'Tax Refund', value: '"Free money!" | Spent freely | New TV, vacation, shopping | → $0 saved', explain: 'Zero saved out of a full $1,000, and the excuse is that it never felt like income. It was income: it was your own paycheck, held back all year and handed back late.' },
-          { label: 'Overtime Pay', value: '"Hard-earned" | Saved carefully | Emergency fund, retirement | → $1,000 saved', explain: 'The whole $1,000 survives on this row. The only thing added was the memory of the extra hours, and that memory is worth exactly a thousand dollars.' },
-          { label: 'SAME $1,000', value: 'Different mental label → different behavior | Richard Thaler, Nobel Prize 2017', explain: 'Both rows buy the same things at the same prices. So the entire gap between $0 saved and $1,000 saved is made of the label sitting at the front of the row.' }
-        ],
-        footer: 'Richard Thaler, Nobel Prize 2017',
-      
-      sentiment: 'negative'}
+      { type: 'comparison', title: 'It’s the Same $1,000', rows: [{ label: 'It’s a tax refund', value: 'You spend it', explain: 'It feels like free money. But it was yours all along!' }, { label: 'It’s from working late', value: 'You save it', explain: 'You remember how tired you were.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -1813,48 +1709,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'Mental accounting',
-      'Thaler\'s Nobel Prize-Winning Theory of Mental Buckets',
+      'Money in Imaginary Jars',
       [
-        'Richard Thaler\'s mental accounting theory, which helped earn him the 2017 Nobel Prize in Economics, describes how people categorize and evaluate financial transactions using a set of cognitive operations that violate basic economic principles. In standard economics, money is "fungible", a dollar is a dollar regardless of its source, destination, or label. But Thaler proved that humans mentally assign money to different accounts (rent, food, entertainment, savings) and treat each account as if it has a different value. This explains why people will drive across town to save $10 on a $15 calculator but not on a $500 jacket, the $10 "feels" bigger relative to the smaller purchase.',
-        'Framing effects, discovered by Daniel Kahneman and Amos Tversky, show that how a choice is presented dramatically changes decisions, even when the outcomes are identical. In their classic experiment, people were told a disease would kill 600 people. Option A: "200 people will be saved", 72% chose this. Option B: "400 people will die", only 22% chose this. Same outcome, different frame. In investing, framing effects are everywhere: a stock described as "down 50% from its high" feels worse than "up 100% from its low", even if they describe the exact same price. Framing is not trivial, it changes billion-dollar decisions.',
-        'The sunk cost fallacy is mental accounting\'s most destructive offspring. Sunk costs, money already spent that cannot be recovered, should be irrelevant to future decisions. But mental accounting keeps a running tab. An investor who bought a stock at $100 that drops to $50 holds it because "I can\'t sell at a loss", as if the stock knows or cares what they paid. The $100 is gone whether they sell or hold. The only rational question is: "At $50, would I buy this stock today?" If not, holding it is the sunk cost fallacy in action, you\'re throwing good time after bad money because your mental ledger can\'t accept closing the account at a loss.'
+        'Your mind puts money in little jars: rent, fun, savings, "free money." That is mental accounting. But any dollar can swap for any other. That is fungibility.',
+        'The framing effect means wording changes your choice. The sunk cost fallacy means sticking with a bad choice because you already paid for it.',
       ],
       [
-        { term: 'Mental Accounting', definition: 'The cognitive process of categorizing money into separate mental "accounts" based on source, intended use, or emotional significance, violating the economic principle of fungibility.', example: 'A $500 bonus gets spent on entertainment, but a $500 paycheck goes to bills. Same $500, different mental account, completely different behavior.' },
-        { term: 'Framing Effect', definition: 'People react differently to the same facts depending on how they are worded. "Saves 200" beats "kills 400" though both mean the same.', example: 'A fund that "returned 8%" sounds better than one that "trailed its benchmark by 2%". Same fund, same year.' },
-        { term: 'Sunk Cost Fallacy', definition: 'Sticking with something because of money or time you already spent and cannot get back, instead of judging only what happens next.', example: 'Holding a stock that fell from $100 to $50 because "I can\'t sell at a loss". That $50 loss is real either way.' },
-        { term: 'Fungibility', definition: 'Money is fungible, meaning interchangeable. A dollar earned, found, or refunded is worth the same and should be treated the same.', example: '$100 found on the street, a $100 tax refund, and $100 from overtime buy the same things. Most people spend them differently.' }
+        { term: 'Mental Accounting', definition: 'Treating money differently depending on where it came from or what jar you put it in.', example: 'You’d never spend your paycheck on a game, but birthday money feels like free money.' },
+        { term: 'Framing Effect', definition: 'The same fact feels different when it is worded differently.', example: '"90% fat free" sounds healthier than "10% fat." It’s the same yogurt.' },
+        { term: 'Sunk Cost Fallacy', definition: 'Sticking with something because of money you already spent and can’t get back.', example: 'The movie is terrible, but you stay to the end because you paid for the ticket.' },
+        { term: 'Fungibility', definition: 'Any dollar can swap for any other dollar. They are all worth the same.', example: 'The $20 from grandma and the $20 from work buy exactly the same pizza.' }
       ],
       'Flow diagram: $1,000 enters from different sources (paycheck, bonus, refund, gift) → mental accounting assigns different labels → different spending/saving behavior for identical amounts',
       undefined,
+      { type: 'comparison', title: 'Three Ways to Get $1,000', rows: [{ label: 'Tax refund', value: 'Feels free, so it gets spent', explain: 'It was your own pay all along. It just came back late.' }, { label: 'Bonus', value: 'Half fun, half saved', explain: 'It feels like a gift, so some of it goes to treats.' }, { label: 'Overtime', value: 'Feels earned, so it gets saved', explain: 'You remember the hours, so you are careful with it.' }], footer: 'All three buy exactly the same things', sentiment: 'negative' },
       {
-        type: 'grid',
-        title: 'Mental Accounting: Same Money, Different Treatment',
-        items: [
-          { label: '$1,000', color: '#F59E0B', sprite: 'stack-cash', explain: 'Start here: one amount, one set of prices. Nothing that happens further down changes what this $1,000 can buy, only what you allow yourself to do with it.' },
-          { label: 'Tax Refund', color: '#EF4444', sprite: 'tax-form', explain: 'A refund is the least surprising $1,000 you will ever receive, because it is money you already earned and overpaid. It is still the branch that empties fastest.' },
-          { label: 'Spent on luxury', color: '#EF4444', sprite: 'gem', explain: 'This branch ends at $0 kept. The full thousand leaves, and a year later the only thing to point at is a TV worth a fraction of what it cost.' },
-          { label: 'Bonus', color: '#B862ED', sprite: 'gift', explain: 'A bonus sits in the middle because it feels half earned and half lucky, so people split it down the middle too. Half of $1,000 is still $500 kept by accident.' },
-          { label: 'Mixed use', color: '#B862ED', sprite: 'pie-slice', explain: 'Splitting is what happens when the label is fuzzy. Notice the split was not decided by your goals, it was decided by where the money came from.' },
-          { label: 'Overtime Pay', color: '#10B981', sprite: 'paycheck', explain: 'Same $1,000, except you can name the hours it cost you. That is the only difference between this branch and the refund branch above it.' },
-          { label: 'Saved carefully', color: '#10B981', sprite: 'vault', explain: 'This branch keeps all $1,000. The money never changed between the three sources, your story about it did, and here that story is worth a thousand dollars.' }
-        ],
-        footer: 'Rational: all three are identical in value and should be treated equally',
-      
-      sentiment: 'negative', sprite: 'arrow-split'},
-      {
-        hint: 'Press each box to follow one $1,000 down its branch and see how much of it is still there at the end.',
-        recap: 'A thousand dollars buys the same things whether it arrives as a refund, a bonus or overtime, yet the label alone decides whether $0 or the full $1,000 survives. Lesson 2 showed biases that distort what you believe about a stock. Mental accounting is stranger: it distorts what you believe about money you already own and can count.',
+        recap: 'A refund, a bonus and overtime all spend the same. Only the label in your head is different.',
       }
     ),
 
     // Step 4, Embedded Micro-Check (Application-based)
     microCheck(
-      'You bought 100 shares of a tech stock at $150/share ($15,000 total). The stock drops to $80/share ($8,000 total). Your analysis now shows the company is in serious trouble with declining revenue and mounting debt. But you think: "I can\'t sell, I\'d lose $7,000." What bias is this, and what should you do?',
-      ['This is disciplined investing. Good investors hold through downturns and ignore short-term price swings, so you should stay patient and wait for the tech sector to rebound the way it always eventually does after a sell-off.', 'This is the sunk cost fallacy. The $7,000 loss exists whether you sell or hold. The rational question is: "Would I buy this stock at $80 today with fresh money?" Your analysis says the company is in trouble, so the answer is no. Sell and redeploy the $8,000 to better opportunities.', 'The loss is not real until you sell, so technically you have not lost anything yet. As long as you keep holding the shares, the $7,000 stays a paper loss and the smart move is to wait for the price to climb back to $150.', 'Buy 100 more shares at $80 to average your cost basis down to $115. That way the stock only needs to reach $115 instead of $150 to break even, which makes recovering your money far more realistic.'],
+      'You paid $15,000 for shares now worth $8,000. The company is in trouble. You think "I can’t sell, I’d lose $7,000." What is true?',
+      ['You haven’t lost anything until you sell', 'The $7,000 is already gone, so ask if you’d buy today', 'Good investors always hold through a drop', 'Buying more makes it easier to break even'],
       1,
-      'Correct! The sunk cost fallacy keeps the mental accounting ledger open, making you feel like selling "creates" the loss. But the $7,000 loss already exists, it\'s reflected in your $8,000 portfolio value whether you sell or not. The only rational framework is forward-looking: given the company\'s declining fundamentals, would you invest $8,000 in it today? If not, holding is just the sunk cost fallacy dressed up as patience.',
-      'The statement "I can\'t sell at a loss" is the sunk cost fallacy in its purest form. The $7,000 loss exists right now, selling doesn\'t create it, it acknowledges it. Your mental accounting system treats the $15,000 purchase price as a reference point, but the market doesn\'t care what you paid. The only relevant question: "Is this stock worth holding at $80 based on its future prospects?" Your own analysis says no.'
+      'Selling doesn’t cause the $7,000 loss. It already happened. The only question is where your $8,000 should be now.',
+      'Selling doesn’t cause the $7,000 loss. It already happened. The only question is where your $8,000 should be now.'
     ),
 
     // Step 5, Second Teaching Slide (Interactive Graph)
@@ -1958,23 +1838,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Put these stages of the casino house money effect in the correct order:',[
-      'Exchange cash for chips, reducing the pain of paying through abstraction',
-      'Win early, creating a "house money" mental account separate from your original stake',
-      'Increase bet sizes, taking risks with "house money" you would never take with your "real money"',
-      'Lose the winnings plus some principal, but mental accounting disguises the real loss',
-      'Leave feeling like you "played for free", when you actually lost real money'
+    ds('Put the casino "house money" trap in order.',[
+      'Swap cash for chips',
+      'Win early',
+      'Bet bigger, since it feels free',
+      'Lose the winnings and some of your own',
+      'Leave feeling like you played for free'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You invested $20,000 in a stock that has grown to $60,000. The stock is now significantly overvalued by every metric. But you think: "I\'ll just risk the $40,000 in gains, my original $20,000 is safe." What should you do?',[
-      {label:'Keep holding, you\'re only risking the "house money" (gains), not your original investment',outcome:'This is the house money effect in pure form. The $40,000 in gains is just as real and just as valuable as your original $20,000. If the stock drops 33%, you lose $20,000, whether that comes from "gains" or "principal" is a mental accounting illusion. Losing $20,000 in gains hurts your net worth identically to losing $20,000 in principal.',correct:false},
-      {label:'Recognize this as the house money effect. All $60,000 is equally your money. If the stock is overvalued, sell or trim regardless of which mental account the dollars came from. A dollar of gain has the same value as a dollar of principal.',outcome:'You defeated the house money effect by recognizing that all $60,000 is equally real, equally yours, and equally at risk. An overvalued stock should be trimmed based on forward-looking analysis, not held because "the gains aren\'t real money." This is fungibility in action, treating every dollar with equal respect regardless of its origin.',correct:true},
-      {label:'Sell only the $20,000 principal and let the gains ride, that way your "own money" is safe',outcome:'This is mental accounting creating an illusion of safety. After selling $20,000, you still have $40,000 in an overvalued stock. Those $40,000 are real money. If the stock drops 50%, you lose $20,000, real dollars from your real net worth. The "origin" of the remaining dollars is irrelevant to their value.',correct:false}
+    sc('You put $20,000 in a stock and it grew to $60,000. Now it looks overpriced. You think "I’m only risking the $40,000 I won." What do you do?',[
+      {label:'Keep it all in, since it is just winnings',outcome:'The $40,000 is as real as the $20,000. Losing it would hurt just as much.',correct:false},
+      {label:'Treat all $60,000 as yours, and trim',outcome:'Right. Every dollar is your money, whichever jar you put it in.',correct:true},
+      {label:'Take out $20,000 and let the rest ride',outcome:'That feels safe, but you still have $40,000 of your own in an overpriced stock.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('In Thaler\'s coffee mug experiment, owners demanded a median price that was approximately how many times higher than what buyers offered?',1,5,3,'x'),
+    sl('Half the students got a free mug. How many times more did they want for it than others would pay?',1,5,2,'x','About twice as much. It was the same mug, but now it was theirs.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -1999,15 +1879,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Your friend Tom has three financial situations: (1) He keeps $15,000 in a "rainy day fund" at 0.5% APY while carrying $12,000 in credit card debt at 21% APR. (2) He refuses to sell a stock that dropped from $80 to $30 because "I can\'t lock in a 62% loss." (3) He spent his entire $3,000 tax refund on a new TV because "it\'s free money from the government." Identify the mental accounting bias in each case.',
+    q('Tom has $15,000 in savings earning 0.5%, and $12,000 of card debt at 21%. He won’t touch the savings. What is that costing him?',
       [
-        'All three are rational decisions, keeping an emergency fund, holding through volatility, and enjoying a windfall',
-        'Case 1: Mental accounting, separate "savings" and "debt" categories cost him $2,460/year in unnecessary interest. Case 2: Sunk cost fallacy, the $50/share loss exists whether he sells or holds; the only question is future prospects. Case 3: Fungibility violation, the $3,000 tax refund has identical value to $3,000 in salary; treating it as "free money" led to consumption instead of optimal allocation.',
-        'Only the third case involves a bias; the first two are sound financial decisions',
-        'These are all framing effects, not mental accounting'
+        'Nothing, since savings and debt are separate',
+        'About $2,460 a year in extra interest',
+        'About $75 a year in lost interest',
+        'It saves him money by staying safe'
       ],
       1,
-      'Tom is a living textbook of mental accounting biases. Case 1: His mental ledger has separate "emergency" and "debt" accounts, costing him 20.5% annually on $12,000 ($2,460/year). Case 2: The sunk cost fallacy keeps his capital trapped, he should ask "Would I buy this at $30 today?" and sell if the answer is no. Case 3: The tax refund is not "free money", it\'s his own overpaid taxes being returned. Mental accounting labeled it as a windfall, triggering spending behavior he would never apply to his paycheck. In total, these three biases are likely costing Tom $5,000+ per year.'
+      'The debt costs 21% and the savings earn 0.5%. That gap of 20.5% on $12,000 is $2,460 a year, all because of two labels.'
     ),
 
     // Step 18, Simulation Finale
@@ -2057,7 +1937,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Mental Accounting & Framing Effects', [
+    summaryCards('Same $1,000, Different Feeling', [
       { takeaway: 'A dollar is a dollar regardless of its source', detail: 'Mental accounting assigns different values to identical dollars based on labels: "tax refund" = spending money, "salary" = saving money. This violates the principle of fungibility and costs thousands annually. Treat every dollar with equal respect and allocate it to its highest-value use.' },
       { takeaway: 'The sunk cost fallacy traps capital in losing positions', detail: '"I can\'t sell at a loss" is mental accounting at its most destructive. The loss already exists, selling acknowledges it; holding doesn\'t fix it. Always use the fresh money test: "Would I buy this stock today at this price?" If no, sell and redeploy.' },
       { takeaway: 'Use mental accounting biases FOR you, not against you', detail: 'Thaler\'s Save More Tomorrow proves that default bias, status quo bias, and framing effects can build wealth when the system is designed correctly. Auto-escalate retirement contributions, use auto-invest, and make the optimal choice the default. The same biases that drain wealth can build it.' }
@@ -2065,7 +1945,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Mental Accounting & Framing Effects',
+      'Same $1,000, Different Feeling',
       'Prospect Theory & Decision Making',
       'You\'ll dive deep into Kahneman and Tversky\'s Nobel Prize-winning Prospect Theory, the mathematical framework behind loss aversion, reference dependence, and probability weighting, and learn why it replaced 250 years of Expected Utility Theory as the gold standard for understanding financial decisions.',
       30
@@ -2094,28 +1974,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 7, Prospect Theory & Decision Making
   // ═══════════════════════════════════════════════════════════════
-  L(7,'Prospect Theory & Decision Making',30,[
+  L(7,'Why Losing Hurts So Much',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Prospect Theory & Decision Making',
-      'Kahneman and Tversky\'s 1979 paper "Prospect Theory: An Analysis of Decision Under Risk" has been cited 90,000+ times, making it the most influential paper in behavioral economics and the foundation of Kahneman\'s Nobel Prize.',
-      'By the end of this lesson, you\'ll understand the S-shaped value function, probability weighting, reference dependence, and the endowment effect, the mathematical framework that explains why humans are systematically irrational about gains, losses, and risk.',
+      'Why Losing Hurts So Much',
+      'Heads, you win $200. Tails, you lose $100. It’s a great bet, and most people still say no.',
+      'See how your brain weighs a loss against a win.',
       'S-shaped value function curve showing steeper slope for losses than gains, with reference point at the origin and probability weighting curve',
-      {
-        type: 'comparison',
-        title: 'How the Brain Scores a $100 Swing',
-        rows: [
-          { label: 'Gain of $100', value: 'Feels like +100 units of value', percent: 40, explain: 'Treat 100 units as the ruler: one dollar gained, one unit of good feeling. Every other row on this card gets measured against that, so the surprise is not in this row, it is in the one below.' },
-          { label: 'Loss of $100', value: 'Feels like -250 units of pain', percent: 100, explain: 'The same hundred dollars leaves your account, but the brain logs 250 units of pain. Those extra 150 units are invented, and they are what keeps people holding a stock that is already broken.' },
-          { label: 'Break-even point to accept a coin flip', value: 'Win $250 to risk $100', explain: 'This is the toll your brain charges for a fair coin flip. Not $101 of upside, $250. A bet has to be two and a half times in your favor before it merely feels level.' }
-        ],
-        footer: 'Losses hurt about 2.5x more than equal gains feel good',
-
-      sentiment: 'negative'}
+      { type: 'flow', title: 'Say Yes to This Bet 10 Times', nodes: [{ label: 'You win 5 times', value: 'You get $1,000', sprite: 'coin', explain: 'That’s $200 each time.' }, { label: 'You lose 5 times', value: 'You pay $500', sprite: 'crack', explain: 'That’s $100 each time.' }, { label: 'You add it up', value: 'You’re $500 ahead', sprite: 'stack-cash', explain: 'And most people still won’t flip it once.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -2156,44 +2026,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The framework',
-      'Prospect Theory: The S-Shaped Value Function',
+      'Losing Hurts More Than Winning Helps',
       [
-        'In 1979, Daniel Kahneman and Amos Tversky published "Prospect Theory: An Analysis of Decision Under Risk," fundamentally overturning the economic assumption that humans are rational utility maximizers. Their key insight was that people don\'t evaluate outcomes in absolute terms, they evaluate them relative to a reference point (usually the status quo). Gaining $100 when you have $1,000 feels different from gaining $100 when you have $10,000, even though the absolute gain is identical. This reference dependence is the foundation of all Prospect Theory predictions.',
-        'The value function is S-shaped: concave for gains (diminishing sensitivity, the jump from $0 to $100 feels bigger than $900 to $1,000) and convex for losses (also diminishing sensitivity, losing the first $100 hurts most). Critically, the loss curve is approximately 2.5 times steeper than the gain curve. This asymmetry, called loss aversion, means a 50/50 bet to win $100 or lose $100 is rejected by most people, even though it\'s mathematically fair. You need to offer roughly $250 in potential gains to make someone accept a potential $100 loss.',
-        'Probability weighting is the second revolution: people don\'t treat probabilities linearly. We overweight small probabilities (buying lottery tickets with 1-in-292-million odds) and underweight large probabilities (underinsuring against likely events). The certainty effect means that reducing risk from 95% to 100% feels enormously more valuable than reducing it from 50% to 55%, even though both are 5-percentage-point changes. This explains why people pay premiums for "guaranteed" returns that far exceed their actuarial value.'
+        'We judge money from a starting line, the reference point. Above it feels like winning.',
+        'Loss aversion means a loss hurts about 2.5 times as much as an equal win feels good. The value function draws that as a curve. Probability weighting makes tiny chances feel bigger than they are.',
       ],
       [
-        { term: 'Value Function', definition: 'The S-shaped curve showing how people subjectively evaluate gains and losses relative to a reference point, concave for gains, convex and steeper for losses.', example: 'Winning $500 feels good, but losing $500 feels 2.5x worse. The value function captures this asymmetry mathematically.' },
-        { term: 'Loss Aversion', definition: 'The finding that losses are felt approximately 2.5 times more intensely than equivalent gains, causing people to reject mathematically favorable bets.', example: 'Most people refuse a coin flip: win $100 on heads, lose $100 on tails. Losing $100 hurts more than winning $100 feels good.' },
-        { term: 'Reference Point', definition: 'The starting point you compare outcomes to: today\'s situation, what you paid, or what you expected. Move it and the same result feels different.', example: 'A stock at $80 feels like a gain if you paid $60 and a loss if you paid $100. Same $80, different reference point.' },
-        { term: 'Probability Weighting', definition: 'The systematic distortion of how people perceive probabilities, overweighting small probabilities and underweighting large ones compared to their objective values.', example: 'A 1% chance of winning $10,000 feels much bigger than 1%, hence lottery tickets. A 90% chance feels less sure than it is.' }
+        { term: 'Value Function', definition: 'A curve that shows how good or bad a win or loss feels.', example: 'Finding $20 makes you smile. Losing $20 can ruin your whole afternoon.' },
+        { term: 'Loss Aversion', definition: 'Losing $100 hurts about 2.5 times as much as winning $100 feels good.', example: 'You’d walk back a mile for a $50 bill you dropped. You wouldn’t walk a mile to earn one.' },
+        { term: 'Reference Point', definition: 'The starting line you compare to, like the price you paid.', example: 'A 90 on a test feels great if you expected 80, and awful if you expected 100.' },
+        { term: 'Probability Weighting', definition: 'Treating tiny chances as bigger than they are. It is why people buy lottery tickets.', example: 'You buy a lottery ticket, and by dinner you’ve already picked out the car.' }
       ],
       'S-shaped value function with reference point at origin. Gains curve is concave and flatter; losses curve is convex and steeper (2.5x). Probability weighting function shows overweighting of small probabilities and underweighting of large ones.',
       undefined,
+      { type: 'bars', title: 'How Big Does $100 Feel?', items: [{ label: 'You find $100', value: 100, displayValue: 'Nice!', sprite: 'gift', explain: 'You’re happy for a bit.' }, { label: 'You lose $100', value: 250, displayValue: 'About 2.5 times as big', sprite: 'crack', explain: 'You’re still mad about it at dinner.' }], sentiment: 'negative' },
       {
-        type: 'comparison',
-        title: 'The S-Shaped Value Function',
-        rows: [
-          { label: 'Reference point', value: 'The status quo, where gains and losses are measured from', explain: 'Zero on this curve is not zero dollars, it is wherever you happen to be standing. Move it from today\'s price to what you paid, and the identical holding flips from gain to loss without a single trade.' },
-          { label: 'Gains side: concave', value: 'First $100 of profit thrills you, the tenth $100 barely registers', explain: 'Concave means the curve flattens as it climbs. Your first $100 of profit buys most of the happiness on offer, and by the tenth $100 you are handing over the same money for almost none of it.' },
-          { label: 'Losses side: convex and 2.5x steeper', value: 'First $100 lost stings hard, the curve drops fast', explain: 'Steeper by 2.5 times means the loss arm falls two and a half units for every one unit the gain arm rises. That single ratio is the whole reason a fair 50/50 bet reads as a bad idea.' }
-        ],
-        footer: 'The kink at the reference point is loss aversion made visible',
-
-      sentiment: 'negative'},
-      {
-        hint: 'Press any of the three parts of this curve, the reference point in the middle, the flat gains arm, or the steep losses arm, and I will tell you what that shape does to a real decision.',
-        recap: 'One number carries this lesson: 2.5. A loss registers two and a half times harder than an equal gain, so a fair coin flip feels like a trap and a falling stock feels unsellable. Lesson 6 showed you that how a choice is worded changes the answer. This is the machinery underneath it: wording moves the reference point, and the reference point is the exact spot where the curve turns steep.',
+        recap: 'Remember 2.5. That is why a fair bet feels unfair, and why a falling stock is so hard to sell.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A coin flip offers you a 50% chance of winning $200 or a 50% chance of losing $100. The expected value is +$50. According to Prospect Theory, what do most people do?',
-      ['Accept eagerly, the expected value is positive', 'Reject the bet, because the pain of losing $100 (weighted 2.5x) exceeds the pleasure of gaining $200', 'Flip a mental coin to decide', 'Ask for more information before deciding'],
+      'A coin flip wins you $200 or loses you $100. On average you come out $50 ahead. What do most people do?',
+      ['Say yes, since they come out ahead on average', 'Say no, since losing $100 hurts more', 'Say yes, but only for small amounts', 'Say no, since the odds are unfair'],
       1,
-      'Correct! Even though the expected value is +$50, loss aversion makes the $100 loss feel like -$250 in subjective value while the $200 gain feels like +$200. The subjective expected value is actually negative (-$25), so most people reject this mathematically favorable bet. This is loss aversion in action, you need roughly a 2.5:1 gain-to-loss ratio just to make people indifferent.',
-      'Not quite. Loss aversion means the $100 loss is felt 2.5x more intensely than $100 in gains. So the subjective pain of losing $100 (~250 units of negative value) exceeds the subjective pleasure of gaining $200 (~200 units of positive value). Most people reject this bet despite its positive expected value of +$50.'
+      'Losing $100 feels like 250 points of pain. Winning $200 feels like 200 points of joy. The pain wins, so people pass on a good bet.',
+      'Losing $100 feels like 250 points of pain. Winning $200 feels like 200 points of joy. The pain wins, so people pass on a good bet.'
     ),
 
     // Step 5, Interactive Graph
@@ -2295,23 +2153,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order these concepts from most fundamental to most applied in Prospect Theory:',[
-      'Reference point, the baseline against which all outcomes are judged',
-      'Value function, the S-shaped curve mapping outcomes to subjective value',
-      'Loss aversion, the 2.5x asymmetry between gains and losses',
-      'Disposition effect, selling winners too early and holding losers too long',
-      'Pre-commitment strategies, building rules to override Prospect Theory biases'
+    ds('Build the idea in order, from the starting line to the fix.',[
+      'Pick a starting line, like the price you paid',
+      'Judge every change as a win or a loss',
+      'Feel losses about 2.5 times harder',
+      'Sell winners early and hold losers',
+      'Set rules ahead of time to stop it'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You own a stock that has dropped 40% from your purchase price. A thorough analysis shows the company\'s competitive position has permanently weakened. Your financial advisor recommends selling and reinvesting in a stronger company. What do you do?',[
-      {label:'Hold the stock, "I can\'t sell at a 40% loss, I need to wait for it to recover"',outcome:'This is the textbook disposition effect driven by loss aversion and the reflection effect. You\'re becoming risk-seeking in the loss domain, gambling on recovery rather than accepting a certain loss. Odean\'s research shows that held losers underperform by 3.4% annually. The $40 per $100 is already gone whether you sell or hold.',correct:false},
-      {label:'Sell and reinvest, apply the "would I buy this stock today at this price with fresh money?" test to override loss aversion',outcome:'Excellent. The "fresh money" test neutralizes the reference point bias. If you wouldn\'t buy this weakened company at today\'s price with new capital, holding it is irrational, you\'re just avoiding the pain of realizing the loss. Selling and reinvesting in a stronger company gives your remaining capital the best chance of recovery.',correct:true},
-      {label:'Buy more to lower your average cost basis',outcome:'This is "throwing good money after bad", compounding the original loss aversion with a new bias: anchoring to the original purchase price. If the company\'s competitive position has permanently weakened, buying more at $60 is just as bad as the original purchase at $100. Averaging down only makes sense when the fundamentals remain strong.',correct:false}
+    sc('Your stock is down 40%, and the company has lost its edge for good. A better company is for sale. What do you do?',[
+      {label:'Wait until it climbs back to what I paid',outcome:'The stock doesn’t know what you paid. You are waiting because losing hurts.',correct:false},
+      {label:'Ask "would I buy it today?" and switch',outcome:'Right. That question moves your starting line to today.',correct:true},
+      {label:'Buy more so my average price drops',outcome:'That puts more money into a company you know is weaker.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('According to Kahneman and Tversky\'s research, losses are felt approximately how many times more intensely than equivalent gains?',1,5,2.5,'x'),
+    sl('Losing $100 hurts. How many times stronger is that than the joy of winning $100?',1,5,2.5,'x','About 2.5 times. That’s why people hate to sell at a loss.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -2336,15 +2194,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A financial advisor frames two identical investment options differently. Option A: "This fund has a 90% chance of meeting your retirement goal." Option B: "This fund has a 10% chance of failing to meet your retirement goal." Prospect Theory predicts that most people will:',
+    q('Fund A says "90% chance of meeting your goal." Fund B says "10% chance of missing it." What do most people pick?',
       [
-        'Prefer Option A, because framing the same statistic as a 90% success rate (gain frame) feels better than a 10% failure rate (loss frame), even though they are mathematically identical',
-        'Be indifferent, 90% success and 10% failure are the same thing',
-        'Prefer Option B, because people like honest assessments',
-        'Ignore both and focus on fees'
+        'Fund A, because it sounds like a win',
+        'Either one, because they are the same',
+        'Fund B, because it sounds honest',
+        'Neither, because both are risky'
       ],
       0,
-      'This is a classic framing effect predicted by Prospect Theory. The reference point shifts based on whether the outcome is framed as a gain (90% success) or a loss (10% failure). Because losses loom larger than gains, the loss frame triggers disproportionate anxiety. Identical information produces different decisions based solely on presentation, which is why ethical financial advisors must be careful about framing.'
+      'The two funds are exactly the same. One is worded as a win and one as a loss, and losses feel worse.'
     ),
 
     // Step 18, Simulation Finale
@@ -2394,7 +2252,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Prospect Theory & Decision Making', [
+    summaryCards('Why Losing Hurts So Much', [
       { takeaway: 'Losses hurt 2.5x more than equivalent gains feel good', detail: 'The value function is S-shaped and asymmetric: steeper for losses than gains. This loss aversion explains why investors reject mathematically favorable bets, demand a 6-8% equity premium, sell winners too early, and hold losers too long. Terrance Odean showed the disposition effect costs the average investor 3.4% annually.' },
       { takeaway: 'Reference points determine whether identical outcomes feel like wins or losses', detail: 'A stock at $80 is a gain if your reference is $60 (purchase price) but a loss if your reference is $100 (recent high). The endowment effect means ownership itself shifts the reference point, you overvalue what you own by ~2x simply because selling feels like a loss. Framing effects can manipulate reference points to change decisions.' },
       { takeaway: 'Probability weighting distorts rational risk assessment', detail: 'People overweight small probabilities (buying lottery tickets and excessive insurance) and underweight large ones (undervaluing diversification). The certainty effect means the jump from 95% to 100% feels enormous while 50% to 55% feels trivial. This explains why "guaranteed" products command irrational premiums and why people simultaneously gamble and insure.' }
@@ -2402,7 +2260,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Prospect Theory & Decision Making',
+      'Why Losing Hurts So Much',
       'Nudge Theory & Choice Architecture',
       'You\'ll learn how Richard Thaler and Cass Sunstein\'s Nudge theory uses Prospect Theory insights to design better financial decisions, from auto-enrollment, which lifted UK workplace pension participation from 55% to 88%, to the Save More Tomorrow program that increased US savings rates by 300%.',
       25
@@ -2431,27 +2289,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 8, Nudge Theory & Choice Architecture
   // ═══════════════════════════════════════════════════════════════
-  L(8,'Nudge Theory & Choice Architecture',30,[
+  L(8,'One Little Box Changed Everything',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Nudge Theory & Choice Architecture',
-      'When the UK began auto-enrolling workers into workplace pensions in 2012, participation among eligible employees rose from 55% to 88% by 2021. Employers also had to start paying in, but the biggest change was the default: joining became something you had to refuse, not something you had to ask for. Nudge theory added £17 billion to UK pension savings.',
-      'By the end of this lesson, you\'ll understand how defaults, framing, and choice architecture can transform financial decisions without removing any options, the science of making good choices easy and bad choices hard.',
+      'One Little Box Changed Everything',
+      'The UK changed one box on a form. Workers saving for retirement jumped from 55% to 88%.',
+      'See how small changes to a choice change what people do.',
       'Bar chart comparing UK pension participation before and after auto-enrollment',
-      {
-        type: 'bars',
-        title: 'Auto-Enrollment Impact on Pension Participation',
-        items: [
-          { label: 'Opt-in (before)', value: 63, displayValue: '55%', sprite: 'hourglass', explain: 'In 2012, as auto-enrollment began, about 55 in 100 eligible UK employees were saving in a workplace pension, so nearly half were putting away nothing at work for the day they stop working. Nobody had banned them from saving. They just never started: a pension form is exactly the effortful System 2 work that Lesson 1 showed gets put off.' },
-          { label: 'Opt-out (after)', value: 100, displayValue: '88%', sprite: 'check-badge', explain: 'By 2021 the figure reached 88 in 100. Employers now had to pay in as well, but the bigger change was the form: joining went from something you had to ask for to something you had to refuse.' }
-        ],
-        footer: 'Eligible UK employees in a workplace pension, 2012 vs 2021 (DWP)',
-      
-      sentiment: 'negative', sprite: 'chart-up'}
+      { type: 'bars', title: 'Who Saved for Retirement in the UK?', items: [{ label: 'You had to sign up', value: 55, displayValue: '55%', sprite: 'tax-form', explain: 'Lots of people just never got around to it.' }, { label: 'You were already signed up', value: 88, displayValue: '88%', sprite: 'check-badge', explain: 'You could still say no. Hardly anybody did.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -2486,44 +2335,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The science',
-      'Nudge Theory: Making Good Choices Easy',
+      'A Little Push in the Right Direction',
       [
-        'Richard Thaler and Cass Sunstein\'s 2008 book "Nudge" showed a simple idea: change how choices are presented, and behavior improves. A nudge guides you without banning anything, like putting fruit at eye level in a cafeteria.',
-      'Defaults are the strongest nudge: people keep whatever is pre-selected. Opt-in organ donation, where you must sign up, averages 15-20% in the US. Opt-out Austria exceeds 99%, a 5x gap. In finance, auto-enrollment into retirement plans works best.'
+        'A nudge makes the good choice easier without banning the others, like putting fruit at eye level. Setting up choices this way is choice architecture.',
+        'The strongest nudge is the default effect: most people keep whatever is already picked. Steering people while leaving them free to choose is libertarian paternalism.',
       ],
       [
-        { term: 'Nudge', definition: 'A small change to how choices are presented that shifts behavior in a predictable way. No option is banned, and opting out stays easy.', example: 'Workers are signed up for a 401(k) retirement plan at 3% automatically. They can quit anytime, but participation jumped from 49% to 86%.' },
-        { term: 'Choice Architecture', definition: 'How a decision is set up: defaults, the order of options, how facts are worded, and feedback. No setup is neutral; every design nudges.', example: 'A retirement plan that lists funds from lowest to highest fee (rather than alphabetically) nudges employees toward lower-cost options without removing any choices.' },
-        { term: 'Libertarian Paternalism', definition: 'Guide people toward better choices, but keep every other option open. Nothing is removed. Only the default changes.', example: 'Auto-enrollment in pensions is paternalistic (the designer chose "save" as the default) but libertarian (any employee can opt out with one click or phone call).' },
-        { term: 'Default Effect', definition: 'People usually stick with whatever is already selected. Inertia, comfort with the status quo, and reading the default as advice keep them there.', example: 'Germany switched organ donation from opt-in to opt-out. Consent rose from 12% to 99.98%. Same choice, different default, opposite result.' }
+        { term: 'Nudge', definition: 'A small change that makes a good choice easier. Nothing gets banned.', example: 'The school puts apples by the register and moves the candy to the back.' },
+        { term: 'Choice Architecture', definition: 'How a choice is set up: what comes first, and what is already picked.', example: 'The first items on a menu get ordered more, just because they’re first.' },
+        { term: 'Libertarian Paternalism', definition: 'Pointing people to a good choice while leaving every other choice open.', example: 'Your job signs you up to save, and you can still opt out in two minutes.' },
+        { term: 'Default Effect', definition: 'Most people stick with whatever is already selected.', example: 'You’ve never changed your ringtone. It’s the one the phone came with.' }
       ],
       'Flow diagram: Choice Architecture Design → Default Selection → Framing of Options → Feedback Loop → Outcome. Shows how each design decision nudges behavior.',
       undefined,
+      { type: 'comparison', title: 'Is It a Nudge?', rows: [{ label: 'Fruit’s at eye level', value: 'Yes', explain: 'The cookies are still there, if you want one.' }, { label: 'The box is already checked', value: 'Yes', explain: 'You can uncheck it. Most people don’t.' }, { label: 'Cookies are banned', value: 'No', explain: 'A nudge always lets you choose.' }], sentiment: 'positive' },
       {
-        type: 'bars',
-        title: 'Default Effect: Opt-In vs Opt-Out Participation',
-        items: [
-          { label: 'US pensions (opt-in)', value: 49, displayValue: '49%', sprite: 'briefcase', explain: 'Fewer than half sign up, and that is with free employer match money sitting on the table. Nothing is stopping the other 51, they just never get around to the form.' },
-          { label: 'US pensions (opt-out)', value: 86, displayValue: '86%', sprite: 'paycheck', explain: 'Same workers, same plan, same one phone call to leave. Pre-ticking the box moved 37 out of every 100 eligible people into saving, which no pay raise or reminder email has ever come close to matching.' },
-          { label: 'Organ donation (opt-in)', value: 15, displayValue: '15%', sprite: 'first-aid', explain: 'Ask people in these countries and most say they approve of donating. Only 15 in 100 have actually registered, so the missing 85 are lost to paperwork, not to disagreement.' },
-          { label: 'Organ donation (opt-out)', value: 99, displayValue: '99%', sprite: 'magnet', explain: '99 against 15 is a gap of more than six times, and the two groups hold roughly the same private opinions. One line of wording on a form is doing all of that work.' }
-        ],
-        footer: 'No options removed, only the default changed',
-
-      sentiment: 'positive', sprite: 'arrow-split'},
-      {
-        hint: 'Press each of the four bars. Two of them are the exact same choice with the box already ticked for you, and I will tell you what that ticked box was worth.',
-        recap: 'Read the bars in pairs: 49 to 91 for pensions, 15 to 99 for organ donation. Nobody was persuaded, nothing was banned, only the pre-selected option flipped. Lesson 7 showed that giving something up hurts about twice as much as gaining the same thing, and a default quietly turns leaving into the losing move, so almost nobody leaves. That means whoever writes the form is making the decision for most people, so whenever you meet a pre-ticked box, ask who chose it and what they get from your staying.',
+        recap: 'Nothing was banned. Only the box that was already ticked changed. When you see a ticked box, ask who ticked it.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A company switches its 401(k) enrollment from opt-in to opt-out (auto-enrollment at 3%). Participation rises from 49% to 86%. An employee who was auto-enrolled can leave the plan with one phone call. Is this a nudge?',
-      ['No, because auto-enrollment forces employees into the plan against their will and removes their freedom to choose', 'Yes, it changes the default without removing any options, and the employee retains complete freedom to opt out', 'No, because a true nudge can only apply to small everyday choices, never to a major financial decision like retirement', 'It is only a nudge if the company also offers a matching contribution, since incentives are what define a nudge'],
+      'A company signs every new worker up for retirement savings. Anyone can leave with one phone call. Is that a nudge?',
+      ['No, because it forces workers to save', 'Yes, because they can still easily say no', 'No, because nudges are only for small things', 'Only if the company adds money too'],
       1,
-      'Correct! This is the textbook definition of a nudge: it alters behavior (participation jumps 42 percentage points) by changing the choice architecture (the default) without removing any options (employees can opt out with one call). The intervention exploits inertia and status quo bias, the same forces that previously kept people OUT of the plan now keep them IN.',
-      'Not quite. A nudge must meet three criteria: (1) it predictably changes behavior, (2) it doesn\'t forbid any options, and (3) the economic incentives don\'t significantly change. Auto-enrollment meets all three, participation rises dramatically, but every employee retains the freedom to opt out. This is libertarian paternalism in action.'
+      'A nudge changes what happens if you do nothing. It never takes a choice away. One phone call and you’re out, so it counts.',
+      'A nudge changes what happens if you do nothing. It never takes a choice away. One phone call and you’re out, so it counts.'
     ),
 
     // Step 5, Interactive Graph
@@ -2625,23 +2462,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order the steps to design an effective financial nudge from first to last:',[
-      'Identify the decision point where people\'s behavior diverges from their stated goals',
-      'Analyze the behavioral barriers (inertia, loss aversion, complexity, present bias)',
-      'Design the choice architecture with the optimal default and simplified options',
-      'Implement with full transparency and easy opt-out mechanisms',
-      'Measure outcomes and iterate, compare participation, savings rates, and opt-out rates'
+    ds('Design a money nudge, step by step.',[
+      'Find where people slip up',
+      'Work out what is stopping them',
+      'Make the good choice the default',
+      'Tell people, and make it easy to say no',
+      'Check if it worked, then improve it'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'re designing a new robo-advisor app. Research shows that users who check their portfolio daily trade 3x more and earn 2% less annually than those who check monthly. How do you apply nudge theory?',[
-      {label:'Add a pop-up warning every time users open the app saying "Frequent checking hurts returns"',outcome:'Warning pop-ups are annoying and often dismissed. Research shows that informational nudges alone are less effective than structural nudges (changing defaults). A pop-up is better than nothing but addresses the symptom (checking) rather than the architecture (what the app shows by default).',correct:false},
-      {label:'Default to showing long-term performance (1-year, 5-year) on the home screen instead of daily changes, reduce notification frequency to monthly, and make daily view accessible but not the default, designing the architecture to discourage myopic loss aversion while preserving the freedom to check anytime',outcome:'Perfect nudge design. You\'re applying Benartzi and Thaler\'s myopic loss aversion insight: less frequent checking reduces the subjective pain of loss aversion. By making the long-term view the default and monthly notifications the standard, you harness inertia to reduce harmful overtrading. The daily view remains available for anyone who wants it, preserving liberty while changing the architecture.',correct:true},
-      {label:'Remove the ability to check portfolios more than once per month',outcome:'This violates the core principle of nudge theory: freedom of choice must be preserved. Removing options is a mandate, not a nudge. Investors should always have access to their data, the nudge should be in what they see FIRST (default view) and how often they\'re prompted (notification frequency), not in restricting access.',correct:false}
+    sc('You’re building an investing app. People who check it every day trade more and earn 2% less a year. How do you nudge them?',[
+      {label:'Pop up a warning each time they open it',outcome:'People stop reading warnings after a few days.',correct:false},
+      {label:'Show the long-term view first, daily one tap away',outcome:'That is a nudge. The better view comes first, and nothing is taken away.',correct:true},
+      {label:'Block them from checking more than once a month',outcome:'That takes the choice away, so it isn’t a nudge.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('After UK auto-enrollment began in 2012, participation among eligible employees rose from 55% to approximately what percentage by 2021?',50,100,88,'%'),
+    sl('Britain began signing workers up to save for retirement. In 2012, 55% were saving. How many were by 2021?',50,100,88,'%','Nobody was forced. All they had to do was nothing.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -2666,15 +2503,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('A credit card company is required by law (CARD Act 2009) to include this statement: "If you make only the minimum payment, it will take 22 years and $10,500 in interest to pay off this $5,000 balance." Before this requirement, 40% of cardholders paid only the minimum. After, 10% more people paid above the minimum. What nudge principle is at work?',
+    q('Card bills now say "pay only the minimum and this $5,000 takes 22 years." More people started paying extra. Which nudge is this?',
       [
-        'Information framing and salience, making the true cost of minimum payments concrete and visible transforms an abstract financial decision into a vivid, emotionally compelling one',
-        'The default effect, the minimum payment is no longer the default',
-        'Anchoring, the $10,500 number anchors people to pay more',
-        'Loss aversion, people fear losing $10,500'
+        'Showing the real cost in plain words',
+        'Changing what is picked by default',
+        'Giving a reward to people who pay early',
+        'Banning very small payments'
       ],
       0,
-      'The CARD Act nudge works through information framing and salience. The minimum payment was always costly, but the cost was hidden in complex APR calculations that most people don\'t perform. By making the cost concrete ("22 years and $10,500"), the statement transforms an abstract concept into a vivid, emotionally salient number. This is a classic nudge: no options are removed, no prices change, but behavior shifts because the information is now presented in a way that the human brain can actually process.'
+      'The cost was always there, but hidden in the math. Putting "22 years" on the bill made it easy to see.'
     ),
 
     // Step 18, Simulation Finale
@@ -2724,7 +2561,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Nudge Theory & Choice Architecture', [
+    summaryCards('One Little Box Changed Everything', [
       { takeaway: 'Defaults are the most powerful behavioral intervention ever discovered', detail: 'Changing from opt-in to opt-out nearly doubles retirement plan participation (49% to 86% in a US 401(k) study, 55% to 88% for eligible UK employees). Organ donation, green energy adoption, and investment allocation all show the same pattern: people overwhelmingly stick with whatever is pre-selected. Since a default must exist, design it to help.' },
       { takeaway: 'Save More Tomorrow proves nudges can transform financial behavior at scale', detail: 'By auto-escalating contributions with pay raises, Thaler\'s SMarT program increased savings from 3.5% to 13.6% with 98% retention. It uses loss aversion (no decrease in take-home pay), present bias (future commitment), and inertia (auto-escalation is default). It directly inspired the Pension Protection Act of 2006 and Thaler\'s 2017 Nobel Prize.' },
       { takeaway: 'There is no neutral choice architecture, so design it intentionally', detail: 'Every decision environment has defaults, ordering, and framing. Listing funds alphabetically versus by fee, showing balances versus projected monthly income, setting the default contribution at 3% versus 6%, each design choice nudges behavior. The question is not whether to nudge, but whether to nudge deliberately toward better outcomes or accidentally toward worse ones.' }
@@ -2732,7 +2569,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Nudge Theory & Choice Architecture',
+      'One Little Box Changed Everything',
       'Building a Rational Investment Framework',
       'You\'ll learn how to build a complete system for rational investing, from pre-commitment strategies and investment policy statements to decision journals, checklist investing, and bias circuit breakers. Plus a case study on Charlie Munger\'s mental models framework at Berkshire Hathaway.',
       25
@@ -2761,30 +2598,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 9, Building a Rational Investment Framework
   // ═══════════════════════════════════════════════════════════════
-  L(9,'Building a Rational Investment Framework',30,[
+  L(9,'Rules You Write While You’re Calm',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Building a Rational Investment Framework',
-      'Atul Gawande\'s research showed that simple checklists reduced surgical deaths by 47%. Applied to investing, a pre-decision checklist can eliminate the behavioral mistakes that cost the average investor 3.4% per year.',
-      'By the end of this lesson, you\'ll build a complete rational investment framework, from pre-commitment strategies and investment policy statements to decision journals and bias circuit breakers, the system that turns behavioral knowledge into behavioral change.',
+      'Rules You Write While You’re Calm',
+      'Surgeons started using a simple checklist. Deaths after surgery fell by 47%. What could a checklist do for your money?',
+      'Build a short set of rules that protects you from yourself.',
       'Blueprint diagram showing interconnected components of a rational investment system: IPS, checklist, journal, circuit breakers, and accountability',
-      {
-        type: 'comparison',
-        title: 'Five Parts of a Rational Investment System',
-        rows: [
-          { label: 'Investment Policy Statement', value: 'Your written rules, signed before the storm', explain: 'You write this on a boring Tuesday when nothing is moving, and it only has a job on the single worst day of the year. That gap between when it is written and when it is used is the whole point of it.' },
-          { label: 'Pre-decision checklist', value: 'Forces System 2 to engage before every trade', explain: 'System 2 is the slow, effortful thinking from lesson 1, and it does not switch on by itself when money is moving. A checklist is a physical switch that turns it on before the order goes through.' },
-          { label: 'Decision journal', value: 'Separates decision quality from lucky outcomes', explain: 'The entry is written before you know the result, so hindsight cannot quietly rewrite it. That is what turns it into evidence about your process instead of a story about your wins.' },
-          { label: 'Bias circuit breakers', value: 'Auto-pause trades during extreme fear or greed', explain: 'Notice it pauses greed as well as fear. Almost everyone builds the fear brake and forgets the greed one, and the greed side is exactly where the buy at the top happens.' },
-          { label: 'Accountability partner', value: 'A person who challenges your blind spots', explain: 'The load-bearing word is challenges. Someone who agrees with you adds nothing here, because a blind spot feels exactly like clear vision from the inside.' }
-        ],
-        footer: 'Architecture replaces willpower',
-
-      sentiment: 'positive'}
+      { type: 'bars', title: 'Out of 1,000 People Who Had Surgery', items: [{ label: 'Before the checklist', value: 15, displayValue: '15 died', sprite: 'question', explain: 'Even great doctors forget things.' }, { label: 'With the checklist', value: 8, displayValue: '8 died', sprite: 'check-badge', explain: 'They had the same doctors, plus a piece of paper.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -2819,44 +2644,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The system',
-      'Pre-Commitment Strategies & Investment Policy Statements',
+      'Decide Before You’re Scared',
       [
-        'Odysseus knew the Sirens\' song would drive him mad, so he tied himself to the mast BEFORE he heard it. This is the oldest pre-commitment strategy in literature, and the foundation of rational investing. A pre-commitment is a decision made during calm, rational conditions that constrains your future behavior during emotional conditions. The Investment Policy Statement (IPS) is the investor\'s version of Odysseus\'s ropes: a written document specifying your investment objectives, risk tolerance, asset allocation, rebalancing rules, and specific conditions under which you will (and will not) make changes.',
-        'An effective IPS includes: (1) Investment objectives and time horizon, (2) Target asset allocation with permitted ranges (e.g., 60% stocks +/- 5%), (3) Rebalancing triggers (rebalance when any asset class drifts more than 5% from target), (4) Specific buy/sell criteria written in advance, (5) "Circuit breaker" rules (e.g., "I will not make any portfolio changes within 48 hours of a market drop exceeding 10%"), and (6) A list of behavioral biases with specific countermeasures. The IPS is signed and dated, creating a psychological contract with yourself.',
-        'Atul Gawande\'s 2009 book "The Checklist Manifesto" showed that simple checklists reduced surgical complications by 35% and deaths by 47% at hospitals worldwide. The principle applies directly to investing: a pre-decision checklist forces System 2 engagement before every trade. Mohnish Pabrai, a billionaire value investor, uses a 70-point checklist before every investment. Guy Spier, author of "The Education of a Value Investor," won\'t make investment decisions during market hours, he imposes a 24-hour cooling-off period to ensure System 1 emotions have subsided before committing capital.'
+        'A pre-commitment strategy is a choice you make while calm, to follow when you’re not. Your investment policy statement (IPS) is that list of rules on paper.',
+        'Checklist investing means answering the same questions before every trade. A cooling-off period makes you wait a day before you act.',
       ],
       [
-        { term: 'Pre-Commitment Strategy', definition: 'A decision made during calm, rational conditions that constrains future behavior during emotional conditions, like Odysseus tying himself to the mast before hearing the Sirens\' song.', example: 'Writing in your IPS: "I will not sell any position within 48 hours of a market decline exceeding 5%", a rule that prevents panic selling when loss aversion is at its peak.' },
-        { term: 'Investment Policy Statement (IPS)', definition: 'A formal written document specifying investment objectives, risk tolerance, asset allocation, rebalancing rules, buy/sell criteria, and behavioral countermeasures, created during calm conditions to guide decisions during emotional ones.', example: 'A signed IPS stating: "Target allocation 60/40 stocks/bonds, rebalance when any class drifts 5%+ from target, no individual stock exceeds 5% of portfolio, review annually in January."' },
-        { term: 'Checklist Investing', definition: 'Using a systematic pre-decision checklist before every investment to ensure all relevant factors have been analyzed and behavioral biases have been identified, inspired by Atul Gawande\'s research showing checklists reduced surgical deaths by 47%.', example: 'Mohnish Pabrai\'s 70-point investment checklist includes: "Am I anchored to the original thesis? Have I actively sought disconfirming evidence? Would I buy this at today\'s price with fresh money?"' },
-        { term: 'Cooling-Off Period', definition: 'A mandatory waiting period between deciding to make a trade and executing it, designed to allow System 2 rational analysis to override System 1 emotional impulses.', example: 'Guy Spier refuses to make investment decisions during market hours and imposes a 24-hour cooling-off period on all buy and sell decisions, ensuring no trade is driven by intraday emotions.' }
+        { term: 'Pre-Commitment Strategy', definition: 'A rule you set while calm, so you don’t have to decide while scared.', example: 'You put your alarm across the room, because you know what morning you is like.' },
+        { term: 'Investment Policy Statement (IPS)', definition: 'One page with your goal, your mix of stocks and bonds, and when you’ll change it.', example: 'It’s like a note from calm you to scared you: "Here’s what we agreed on."' },
+        { term: 'Checklist Investing', definition: 'Going through the same short list of questions before every trade.', example: 'Pilots have flown a thousand times, and they still read the checklist out loud.' },
+        { term: 'Cooling-Off Period', definition: 'A wait, like 24 hours, between wanting to trade and trading.', example: 'You leave the shoes in the cart overnight. In the morning, half the time, you don’t want them.' }
       ],
       'Blueprint showing the five components of a rational investment framework: IPS at the center, connected to Pre-Decision Checklist, Decision Journal, Cooling-Off Period, and Accountability Partner',
       undefined,
+      { type: 'comparison', title: 'Stocks Crash 20%', rows: [{ label: 'No rules', value: 'You panic and sell at the bottom', explain: 'Fear is loudest at the worst moment. With no plan, fear makes the choice.' }, { label: 'With rules', value: 'You wait 48 hours, then follow the list', explain: 'The rule was written on a calm day. All you have to do now is follow it.' }], footer: 'Same crash, different plan', sentiment: 'positive' },
       {
-        type: 'comparison',
-        title: 'Pre-Commitment: Rational Rules Written Before the Storm',
-        rows: [
-          { label: 'Without Pre-Commitment', value: 'Market crashes 20% | → Amygdala fires: SELL! | → Panic sell at bottom: −20% locked in', explain: 'Follow the arrows: the 20% drop is still only a number on a screen until the third box. Selling at the bottom is the step that converts a temporary 20% into a permanent one.' },
-          { label: 'With Pre-Commitment', value: 'Market crashes 20% | → IPS says: No trades for 48 hours | → Checklist: Rebalance per plan → +3% alpha', explain: 'Same 20% crash, opposite ending, and nothing here needed courage. A 48 hour wait plus a rule saying buy back to target turned the identical fall into 3% ahead.' },
-          { label: 'Gawande: Checklists cut surgical deaths by 47%', value: 'Applied to investing: systematic process eliminates 2-3% annual behavioral drag | Pabrai: 70-point checklist → 15%+ annualized returns over 20 years', explain: 'Those surgeons already knew every item on the list, and ticking the boxes anyway cut deaths 47%. The gain lives in the process, not the knowledge, and in investing that process is worth 2 to 3% a year.' }
-        ],
-        footer: 'Pabrai: 70-point checklist → 15%+ annualized returns over 20 years',
-      
-      sentiment: 'negative'},
-      {
-        hint: 'Press each row. The top two are the same 20% crash run twice, once with no rules written down and once with them.',
-        recap: 'Every lesson up to here named a bias. This is the one that changes what you actually do on the bad day, because the rules are written while you are calm and simply execute while you are not. Lesson 8 showed how choice architecture nudges other people into better defaults, and the move now is to be your own architect: a 48 hour rule and a drift trigger turn a 20% crash from a panic into a rebalance.',
+        recap: 'Write the rules on a calm day. On the scary day you don’t have to be brave. You just follow the page.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'Guy Spier, a successful value investor, refuses to make any investment decisions during market hours and imposes a 24-hour cooling-off period on all trades. Why?',
-      ['He believes trading after hours gets better prices, since orders placed when the market is closed avoid the heavy competition and crowding that pushes prices around during the busy trading day', 'The cooling-off period ensures System 2 rational analysis has time to override System 1 emotional reactions, preventing impulsive trades driven by intraday price movements, fear, or excitement', 'He thinks the 24-hour delay lets him gather more news and data, so that every trade is backed by the most complete and up-to-date information available about the company in question', 'He simply wants to copy Warren Buffett\'s daily routine, believing that imitating the schedule of a famous investor will somehow lead to the same kind of long-term investing success'],
+      'Guy Spier is a famous investor. He never trades while the market is open, and he waits 24 hours before any trade. Why?',
+      ['He gets better prices after the market closes', 'It gives fear and excitement time to fade', 'He needs a day to read more news', 'He is copying another famous investor'],
       1,
-      'Correct! The cooling-off period is a pre-commitment strategy that creates a temporal buffer between emotional stimulus (price movement) and response (trade). During market hours, System 1 reacts to every tick, a flash crash triggers panic, a surge triggers FOMO. The 24-hour delay ensures that any decision has survived the test of time: if you still want to make the trade tomorrow morning, it\'s more likely to be rational.',
-      'Not quite. The cooling-off period is a deliberate pre-commitment strategy. Market hours bombard System 1 with emotional stimuli (price drops trigger loss aversion, price spikes trigger FOMO). By waiting 24 hours, Spier ensures that System 2 has had time to evaluate the decision rationally. If the trade still makes sense after sleeping on it, it\'s more likely to be a genuine analytical conclusion rather than an emotional reaction.'
+      'Moving prices stir up fear and excitement. A day later the feeling is gone, and he can think clearly.',
+      'Moving prices stir up fear and excitement. A day later the feeling is gone, and he can think clearly.'
     ),
 
     // Step 5, Interactive Graph
@@ -2958,23 +2771,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order the rational investment framework components from foundation to execution:',[
-      'Investment Policy Statement, establish objectives, allocation, and rules during calm conditions',
-      'Pre-decision checklist, create a systematic review process inspired by Gawande\'s research',
-      'Bias circuit breakers, define automatic pause rules for emotional or volatile conditions',
-      'Decision journal, record every decision BEFORE outcomes are known to track process quality',
-      'Accountability partner, recruit a trusted challenger to review reasoning and enforce discipline'
+    ds('Build your system in order.',[
+      'Write your rules on a calm day',
+      'Make a checklist for every trade',
+      'Decide when you must stop and wait',
+      'Write down why you made each choice',
+      'Pick someone to check your thinking'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('The market has crashed 25% over three weeks. Your Investment Policy Statement says: "Rebalance when any asset class drifts more than 5% from target. No discretionary trades within 48 hours of a market move exceeding 5%." Stocks have drifted 8% below target. It\'s been 72 hours since the last major drop. What do you do?',[
-      {label:'Override the IPS and sell stocks to prevent further losses, the situation "feels" too dangerous to follow rules',outcome:'This is exactly the scenario the IPS was designed for. Loss aversion is making the 25% decline feel catastrophic, and your amygdala is screaming to sell. But overriding the IPS, the rules you wrote during calm, rational analysis, is the single most destructive action you can take. Historically, selling during a 25% crash and staying in cash costs 20-40% in missed recovery gains.',correct:false},
-      {label:'Follow the IPS: the 48-hour cooling-off period has passed, stocks are 8% below target (exceeding the 5% drift trigger), so execute the pre-committed rebalancing, buy stocks to restore target allocation',outcome:'Perfect execution of the rational framework. The IPS was written during calm conditions precisely for moments like this. The cooling-off period has passed (72 hours > 48 hours), the rebalancing trigger has been met (8% drift > 5% threshold), and the action is mechanical: buy stocks to restore the target. This is Odysseus following the pre-committed plan, not the Sirens\' song of panic.',correct:true},
-      {label:'Wait indefinitely until the market "feels" safe before rebalancing',outcome:'Waiting until the market "feels safe" defeats the purpose of the IPS. Markets feel safe at peaks (when stocks are expensive) and dangerous at bottoms (when stocks are cheap). Your emotional assessment of safety is inversely correlated with actual expected returns. The IPS removes this subjective judgment, the rebalancing criteria are met, so rebalance.',correct:false}
+    sc('Stocks fell 25%. Your rules say: wait 48 hours, then rebalance if stocks are 5% below target. It’s been 72 hours, and they’re 8% below. What do you do?',[
+      {label:'Break the rules and sell, since this feels different',outcome:'It always feels different. That feeling is exactly why you wrote the rules.',correct:false},
+      {label:'Follow the rules and buy back to your target',outcome:'Right. You decided this when you were calm. Now you just do it.',correct:true},
+      {label:'Wait until the market feels safe again',outcome:'By the time it feels safe, prices have usually already gone back up.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('According to DALBAR research, the average investor underperforms the S&P 500 by approximately how many percentage points per year due to behavioral mistakes?',1,8,4,'%'),
+    sl('From 1991 to 1996, the market made 17.9% a year. What did the people who traded the most make?',0,20,11.4,'%','Every trade cost them money. A simple waiting rule would have stopped a lot of them.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -2999,15 +2812,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('An investor made an excellent analytical decision to buy a stock at $50. The thesis was sound, the checklist was completed, the decision journal recorded the reasoning. Three months later, the stock is at $35, a 30% loss, due to an unforeseeable macroeconomic event. The investor says: "My process was terrible, I should have known this would happen." What error are they making?',
+    q('You did your homework and bought a stock at $50. A surprise event knocks it to $35. You say "my process was terrible." What is wrong with that?',
       [
-        'They\'re correctly identifying a process failure',
-        'They\'re "resulting", judging the quality of their decision by its outcome rather than its process. An unforeseeable event invalidating a sound thesis is bad luck, not bad process. If the checklist was completed, disconfirming evidence was sought, and the thesis was rational, the DECISION was good even though the OUTCOME was bad.',
-        'They should never invest in individual stocks',
-        'They need a better checklist'
+        'Nothing, since a loss means a bad choice',
+        'You’re judging the choice by how it turned out',
+        'Nobody should ever buy just one company’s stock',
+        'Your checklist was too short'
       ],
       1,
-      'This is the "resulting" error that Annie Duke warns about. The decision quality was high: the analysis was sound, the checklist was completed, the journal documented rational reasoning. The outcome was bad due to an unforeseeable event, which is exactly what "risk" means. Judging decisions by outcomes leads to abandoning good processes that got unlucky and reinforcing bad processes that got lucky. Over hundreds of decisions, good process always wins.'
+      'A good choice can still turn out badly. Nobody could see that event coming. Judge the thinking, not the luck.'
     ),
 
     // Step 18, Simulation Finale
@@ -3057,7 +2870,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Building a Rational Investment Framework', [
+    summaryCards('Rules You Write While You’re Calm', [
       { takeaway: 'Systems beat willpower, every time', detail: 'Kahneman studying biases for 45 years still falls for them. The solution isn\'t more knowledge, it\'s better architecture. An IPS, pre-decision checklist, decision journal, circuit breakers, and accountability partner create a system that makes rational decisions the DEFAULT. Gawande proved checklists reduce surgical deaths by 47%; the same principle eliminates 2-3% of annual behavioral drag in investing.' },
       { takeaway: 'Judge decisions by process quality, not outcomes', detail: 'Annie Duke\'s insight: a good process with bad luck beats a bad process with good luck over hundreds of decisions. The decision journal is the tool that separates process from outcome, recording reasoning, emotional state, and kill criteria BEFORE the result is known. After 50+ entries, systematic patterns emerge that are invisible in the moment.' },
       { takeaway: 'Pre-commitment is the Odysseus strategy for investing', detail: 'Rules written during calm conditions that bind behavior during emotional storms. The IPS is the investor\'s Odysseus contract: "I will not sell during the first 48 hours of any decline exceeding 5%." Automated investing is the ultimate pre-commitment, no human decision point means no bias. Charlie Munger\'s 58 years as Buffett\'s accountability partner shows the power of external rationality when internal processing is compromised.' }
@@ -3065,7 +2878,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Building a Rational Investment Framework',
+      'Rules You Write While You’re Calm',
       'Behavioral Finance Capstone',
       'You\'ll integrate everything from all 9 lessons into a comprehensive behavioral audit, building your personal bias profile, creating your behavioral investment plan, and applying all frameworks in a multi-stage simulation. Plus a case study on how Ray Dalio built Bridgewater\'s $150B fund on systematic bias reduction.',
       30
@@ -3094,34 +2907,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 10, Behavioral Finance Capstone
   // ═══════════════════════════════════════════════════════════════
-  L(10,'Behavioral Finance Capstone',50,[
+  L(10,'Put It All Together',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Behavioral Finance Capstone',
-      'Daniel Kahneman said: "I\'ve been studying biases for 45 years and I still fall for them." The goal isn\'t to eliminate biases, it\'s to build systems that make good decisions automatic, even when your emotions are screaming.',
-      'In this capstone, you\'ll integrate all 9 lessons into a comprehensive behavioral audit, build your personal bias profile, and navigate a multi-stage investment simulation that tests every framework you\'ve learned, from System 1 vs. System 2 through Prospect Theory, nudge design, and rational framework construction.',
+      'Put It All Together',
+      'Daniel Kahneman won a Nobel Prize for studying thinking traps. He still fell for them. So what actually works?',
+      'Find your own weak spot, and build a rule for it.',
       'Integrative dashboard showing all behavioral finance frameworks connected: dual systems, biases, emotional cycles, social dynamics, Prospect Theory, nudges, and rational framework',
-      {
-        type: 'comparison',
-        title: 'Behavioral Finance: Complete Framework',
-        rows: [
-          { label: 'System 1 vs System 2', value: 'Dual-process thinking', explain: 'Two systems, and only one of them costs you effort. Lesson 1 showed System 1 answering before you have decided to think, which is why the fast answer always arrives already feeling correct.' },
-          { label: 'Cognitive Biases', value: '6 wealth destroyers', explain: 'Six, not sixty. Lesson 2 cut the list on purpose, because a short list you can actually recall in a bad week beats a long one you can only recall in a calm one.' },
-          { label: 'Emotional Cycles', value: 'Euphoria → Despair', explain: 'That arrow is the whole trap. In lesson 3 the buying peaks at euphoria and the selling peaks at despair, so the cycle hands you the top and takes back the bottom, in that order.' },
-          { label: 'Social Dynamics', value: 'Herding & groupthink', explain: 'Herding is copying strangers, groupthink is copying the people at your own table. Lesson 4 showed the second one does more damage, because those people sound like they already checked.' },
-          { label: 'Market Psychology', value: 'Bubbles & crashes', explain: 'A bubble is not some separate market event. It is the emotional cycle from lesson 3 running in millions of people at the same time, with real money attached to every stage of it.' },
-          { label: 'Prospect Theory', value: 'Loss aversion 2.5x', explain: '2.5x means losing $1,000 hurts about as much as winning $2,500 feels good. Every hold-the-loser and sell-the-winner decision in lesson 7 falls out of that one lopsided number.' },
-          { label: 'Nudge Theory', value: 'Choice architecture', explain: 'Choice architecture is the part of the decision that was made before you showed up. Lesson 8\'s point is that whoever sets the default wins most of the time, so it should be you setting it.' },
-          { label: 'Rational Framework', value: 'IPS + Checklists', explain: 'Written on a quiet day, obeyed on a loud one. Lesson 9 built the IPS and the checklist so the decision is already finished before the emotion turns up to make it for you.' },
-          { label: 'Behavioral mastery', value: 'Build systems, not willpower | 9 lessons → 1 integrated framework', explain: 'Nine lessons compress into one line, and notice the word it leaves out. Motivation runs out by evening, while a system keeps working on the days you do not feel like being disciplined.' }
-        ],
-        footer: '9 lessons → 1 integrated framework',
-      
-      sentiment: 'negative'}
+      { type: 'comparison', title: 'How Do You Beat a Thinking Trap?', rows: [{ label: 'Try harder', value: 'It doesn’t work', explain: 'Even the expert kept falling for them.' }, { label: 'Make a rule first', value: 'It works', explain: 'The rule decides, so your mood can’t.' }, { label: 'Ask somebody else', value: 'It works', explain: 'It’s easy to spot somebody else’s mistake.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -3156,43 +2953,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Core Concept)
     teachingSlide(
       'The integration',
-      'Building Your Personal Bias Profile',
+      'Know Your Own Weak Spot',
       [
-        'A behavioral audit means checking which biases hit you hardest. Overconfident traders overtrade. Loss averse investors panic sell. Social conformists follow the herd. Find your profile first, because fixes only work when they are personal.',
-      'Ray Dalio ran Bridgewater Associates, the largest hedge fund ($150B+ AUM), on recorded meetings, best argument wins, and votes weighted by track record. Copy that: write a policy, checklist, journal, circuit breakers, and an accountability partner.'
+        'Start with a behavioral audit: which trap gets you most? Some people trade too much. Some panic. Some follow friends.',
+        'Then copy Ray Dalio’s hedge fund. Radical transparency means everything is recorded. Idea meritocracy means the best argument wins. Your behavioral investment plan can use the same rules.',
       ],
       [
-        { term: 'Behavioral Audit', definition: 'A systematic self-assessment of your personal susceptibility to specific cognitive biases, based on personality traits, past decision patterns, and risk tolerance, used to create targeted countermeasures rather than generic advice.', example: 'An audit revealing that you\'re highly susceptible to confirmation bias (you naturally seek confirming information) but relatively resistant to herd mentality (you\'re a natural contrarian) would produce very different countermeasures than the reverse profile.' },
-        { term: 'Radical Transparency', definition: 'Ray Dalio\'s principle of recording all meetings, documenting all decisions, and sharing all feedback openly, creating an organizational decision journal that prevents revisionist history and enables systematic process review.', example: 'At Bridgewater, every meeting is recorded and every employee has a "baseball card" tracking their decision accuracy. This transparency makes biases visible and accountable, eliminating the ability to rewrite history after a decision plays out.' },
-        { term: 'Idea Meritocracy', definition: 'A decision-making system where the best argument wins regardless of who makes it, designed to counter authority bias, groupthink, and hierarchy-driven conformity. Combines open debate with believability-weighted voting.', example: 'At Bridgewater, a 25-year-old analyst can challenge Ray Dalio\'s thesis if they have better evidence. Decisions are weighted by each person\'s track record on similar decisions, not by title or seniority.' },
-        { term: 'Behavioral Investment Plan', definition: 'A comprehensive personal plan integrating all behavioral finance frameworks: bias profile, emotional cycle protocols, social dynamics defenses, Prospect Theory awareness, nudge defaults, and the complete rational framework (IPS, checklist, journal, circuit breakers, accountability partner).', example: 'A complete plan stating: "I\'m highly loss-averse (bias profile), so my IPS includes a 72-hour circuit breaker during market declines >5%, my portfolio defaults to automated DCA, and my accountability partner is instructed to challenge any sell decision made within a week of a market decline."' }
+        { term: 'Behavioral Audit', definition: 'An honest look at which thinking traps you fall for most.', example: 'You look at your last ten trades and notice that most of your sales came on scary days.' },
+        { term: 'Radical Transparency', definition: 'Sharing and recording everything, so mistakes can’t hide.', example: 'A coach plays the game film for the whole team, including the coach’s own bad calls.' },
+        { term: 'Idea Meritocracy', definition: 'The best argument wins, no matter who said it.', example: 'The new kid finds a better route, so the whole group takes it.' },
+        { term: 'Behavioral Investment Plan', definition: 'Your weak spots, plus one rule to handle each of them.', example: '"I panic when prices drop. So I check my account once a month, on a Sunday."' }
       ],
       'Integrative diagram: Personal Bias Profile at center, connected to six framework modules (Dual Systems, Cognitive Biases, Emotional Cycles, Social Dynamics, Prospect Theory, Nudge Theory) feeding into the Rational Framework output',
       undefined,
+      { type: 'comparison', title: 'How One Giant Fund Fights Its Traps', rows: [{ label: 'Everything is recorded', value: 'Mistakes can’t hide', explain: 'If everyone can see a mistake, everyone can learn from it.' }, { label: 'Best argument wins', value: 'Even against the boss', explain: 'A new worker can tell the founder he is wrong, if the reasons are better.' }, { label: 'Votes depend on results', value: 'Been right before? Count more', explain: 'Being loud or confident doesn’t earn you a bigger vote.' }], sentiment: 'positive' },
       {
-        type: 'comparison',
-        title: 'Bridgewater: Systematic Bias Reduction at Scale',
-        rows: [
-          { label: 'Radical transparency', value: 'Every meeting recorded, every decision documented', explain: 'Recording every meeting is not about trust, it is about memory. Your account of why you bought something quietly edits itself the moment you learn how it turned out, and a tape does not let it.' },
-          { label: 'Idea meritocracy', value: 'The best argument wins regardless of job title', explain: 'Job title is the loudest anchor in any room. Strip it out and a 25 year old analyst with better evidence can beat the founder, which is the only way the strongest argument actually reaches the decision.' },
-          { label: 'Believability weighting', value: 'Votes count by each person\'s track record', explain: 'Someone wrong on 8 of their last 10 macro calls gets their vote shrunk on the eleventh, no matter how certain they sound. That is the fix for overconfidence: confidence stops buying influence, accuracy buys it.' }
-        ],
-        footer: 'The personal version: IPS, checklist, journal, circuit breakers, partner',
-
-      sentiment: 'positive'},
-      {
-        hint: 'Press each of Dalio\'s three rules to see which bias it was built to block.',
-        recap: 'Bridgewater does not run on smarter people, it runs on rules written down before the pressure arrives. Lesson 9 handed you the five pieces: policy, checklist, journal, circuit breakers, partner. This lesson is the reason they exist. The 4.6% DALBAR gap does not close because you can define loss aversion, it closes because a rule fires whether or not you remember anything.',
+        recap: 'You can’t think your way out of a trap in the moment. A rule still works when you forget everything you learned here.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'Ray Dalio\'s Bridgewater Associates uses "believability-weighted voting" where decisions are weighted by each person\'s track record on similar decisions. Which behavioral bias does this primarily counter?',
-      ['Loss aversion', 'Overconfidence, people with poor track records on specific decision types have their input weighted down, preventing confident-but-wrong individuals from dominating decisions', 'Anchoring bias', 'Endowment effect'],
+      'At Ray Dalio’s fund, your vote counts more if you’ve been right about that topic before. Which trap does that fight?',
+      ['Loss aversion', 'Overconfidence', 'Anchoring', 'Sunk cost'],
       1,
-      'Correct! Believability-weighted voting directly counters overconfidence by replacing subjective confidence with objective track records. An employee who is very confident about macroeconomic predictions but has been wrong 80% of the time on similar calls gets their vote weighted down, regardless of how persuasive or senior they are. This data-driven approach prevents the most common form of overconfidence: mistaking conviction for competence.',
-      'Not quite. Believability-weighted voting addresses overconfidence, the tendency to overestimate one\'s abilities. By weighting decisions according to each person\'s demonstrated accuracy on similar decisions, Bridgewater removes the correlation between confidence and influence. This forces decisions toward people who have proven track records, not toward those who are simply the most confident or articulate.'
+      'Someone can feel very sure and still be wrong. Weighing votes by track record keeps loud, wrong people from winning.',
+      'Someone can feel very sure and still be wrong. Weighing votes by track record keeps loud, wrong people from winning.'
     ),
 
     // Step 5, Interactive Graph
@@ -3294,23 +3080,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Order the behavioral finance concepts from most foundational to most applied:',[
-      'System 1 vs. System 2, the dual-process foundation of all behavioral errors',
-      'Cognitive biases, the specific systematic errors that emerge from System 1 dominance',
-      'Prospect Theory, the mathematical framework explaining loss aversion and probability weighting',
-      'Nudge theory, designing choice architecture to exploit biases for better outcomes',
-      'Rational investment framework, the complete system (IPS, checklist, journal, circuit breakers) that turns knowledge into action'
+    ds('Order these from the first idea to the final system.',[
+      'Your fast brain and your slow brain',
+      'The thinking traps that come from the fast one',
+      'Why losing hurts more than winning',
+      'Changing how choices are set up',
+      'Your own rules, checklist and journal'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'ve built your complete rational framework. A friend says: "I read one article about loss aversion and now I understand behavioral finance. I don\'t need all that IPS and checklist stuff, I can just override biases with willpower now that I know about them." What is the flaw in their reasoning?',[
-      {label:'They\'re correct, awareness is enough if you\'re smart',outcome:'This is overconfidence about the ability to override biases through willpower, the exact bias that Kahneman warns about. If the world\'s foremost expert on biases (Kahneman, 45 years of study) still falls for them, reading one article provides approximately zero protection. The reasoning itself is the bias in action.',correct:false},
-      {label:'They\'re confusing knowledge with systems. Knowing about biases is like knowing about optical illusions, it doesn\'t change your perception. Biases are hardwired and cannot be overridden by willpower in real-time emotional situations. Only SYSTEMS (IPS, checklists, circuit breakers, automation, accountability) bypass the biased perception by removing the human decision point or constraining it with pre-committed rules.',outcome:'Exactly. The optical illusion analogy is powerful: knowing the Muller-Lyer lines are equal length doesn\'t make them LOOK equal. Similarly, knowing about loss aversion doesn\'t make losses feel less painful during a crash. Systems work because they act on pre-committed rules rather than in-the-moment perception. This is the central lesson of the entire behavioral finance course.',correct:true},
-      {label:'One article isn\'t enough, they need to read at least five articles',outcome:'The issue isn\'t the volume of reading, it\'s the fundamental assumption that knowledge alone prevents biases. Even 45 years of expert study (Kahneman) doesn\'t prevent biases. The solution is architectural: systems, pre-commitments, checklists, and automation that bypass the biased human perception entirely.',correct:false}
+    sc('A friend says "I read about loss aversion, so I can beat it with willpower. I don’t need rules." What is wrong with that?',[
+      {label:'Nothing. Knowing about a trap is enough to beat it',outcome:'Kahneman knew more than anyone, and he still got fooled.',correct:false},
+      {label:'Knowing about a trap doesn’t switch it off',outcome:'Right. It’s like an optical illusion. You know the trick, and you still see it. Rules get around it.',correct:true},
+      {label:'One article isn’t enough. Read five',outcome:'More reading isn’t the fix. In the scary moment you need a rule, not a fact.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('Over a 40-year career, the DALBAR behavioral gap turns $100K into $702K instead of approximately how many million dollars (in millions)?',1,6,3.8,'$M'),
+    sl('$100,000 grows for 40 years. Bad habits leave you 5% a year, or $704,000. What would 9.5% a year give you?',1,6,3.8,'$M','About $3.8 million. A small gap each year turns into a giant one.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -3335,15 +3121,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('An investor with a complete rational framework (IPS, checklist, journal, circuit breakers, accountability partner) still loses money on a well-analyzed investment due to an unforeseeable global event. They say: "My framework failed." Is this correct?',
+    q('You followed all your rules. Then a surprise world event made you lose money. You say "my system failed." Did it?',
       [
-        'Yes, the investor is right. A complete framework should have anticipated the global event and warned against the investment, so the fact that it missed something this large means the framework genuinely failed and needs to be rebuilt.',
-        'No, the framework succeeded. It ensured the decision was made through a rigorous, rational process. Bad outcomes from good processes are called "risk", they\'re inevitable and expected. The journal documents that the process was sound, the checklist was completed, and the accountability partner approved. The framework doesn\'t guarantee good outcomes, it guarantees good decisions, which WIN over hundreds of repetitions.',
-        'The framework simply needs more checklist items. If the investor adds enough questions covering geopolitical and macro risks, a future version of the checklist would be able to catch events like this before they happen.',
-        'They should stop using the framework after this failure. A system that still allows a money-losing trade to slip through is not worth the effort, so the investor is better off trusting their own judgment instead.'
+        'Yes, a good system would have seen it coming',
+        'No, good choices can still lose sometimes',
+        'Yes, so go back to trusting your gut',
+        'It only needs a much longer checklist'
       ],
       1,
-      'This is the fundamental distinction between process quality and outcome quality. A rational framework doesn\'t eliminate risk, it eliminates BEHAVIORAL errors. An unforeseeable global event is precisely the kind of risk that cannot be avoided, only sized appropriately (which the IPS should ensure). The decision journal will show that the process was sound. Over hundreds of decisions, a good process with occasional bad luck will dramatically outperform a bad process with occasional good luck. Abandoning the framework after one bad outcome would itself be a behavioral error: "resulting."'
+      'Your rules can’t stop bad luck. They stop bad choices. Over hundreds of choices, that is what wins.'
     ),
 
     // Step 18, Simulation Finale
@@ -3393,7 +3179,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Behavioral Finance Capstone', [
+    summaryCards('Put It All Together', [
       { takeaway: 'The DALBAR gap is the price of being human, and behavioral architecture is the solution', detail: 'The average investor earns 5% while the market returns 10%, costing $3.1 million in lifetime wealth on a $100K investment over 40 years. This gap is caused by behavioral errors, not bad analysis. Bridgewater proved at $150B scale that systematic bias reduction generates consistent alpha. The personal equivalent, IPS, checklist, journal, circuit breakers, automation, accountability partner, is available to anyone.' },
       { takeaway: 'Systems beat willpower, this is the central lesson of behavioral finance', detail: 'Kahneman studied biases for 45 years and still falls for them. Knowledge is necessary but insufficient. The solution is architectural: build systems that make rational decisions the DEFAULT, even when emotions are at maximum intensity. Pre-commitment (IPS), forced analysis (checklist), process tracking (journal), automatic pauses (circuit breakers), removed decision points (automation), and external perspective (accountability partner).' },
       { takeaway: 'Every bias is also an opportunity, for those who build the right framework', detail: 'When others panic sell during crashes (loss aversion), your rebalancing trigger buys cheap stocks. When others chase bubbles (herd mentality), your IPS allocation limits prevent overexposure. When others overtrade (overconfidence), your checklist and cooling-off period maintain discipline. Behavioral alpha, the excess return from NOT making behavioral errors, is estimated at 2-4% annually. It is the most accessible, most persistent, and most underutilized source of investment alpha available.' }
@@ -3401,7 +3187,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Behavioral Finance Capstone',
+      'Put It All Together',
       'Anchoring Bias & Price Perception',
       'You\'ve built the complete behavioral framework. Now dive deeper into one of the most pervasive biases in finance, anchoring. You\'ll discover how arbitrary numbers hijack your valuation judgments, why the first price you see distorts every subsequent decision, and how retailers, real estate agents, and Wall Street analysts exploit anchoring to manipulate your perception of value.',
       25
@@ -3430,22 +3216,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 11, Anchoring Bias & Price Perception
   // ═══════════════════════════════════════════════════════════════
-  L(11,'Anchoring Bias & Price Perception',35,[
+  L(11,'The First Number Sticks',35,[
     hookOpener(
-      'Anchoring Bias & Price Perception',
-      'In a landmark experiment, Kahneman and Tversky spun a rigged roulette wheel landing on 10 or 65, then asked participants to estimate the percentage of African nations in the UN. Those who saw 65 guessed 45%; those who saw 10 guessed 25%. A completely random number shifted estimates by 80%.',
-      'By the end of this lesson, you\'ll understand how arbitrary reference points hijack your valuation judgments, why the first price you see distorts all subsequent analysis, and how to build systematic defenses against anchoring in investing, negotiation, and everyday purchases.',
+      'The First Number Sticks',
+      'A wheel lands on 65. People then guess a fact about Africa, and guess high. When it lands on 10, they guess low.',
+      'Stop old prices and first offers from steering you.',
       'Bar chart comparing UN estimates after seeing anchor of 10 vs 65 on the roulette wheel',
-      {
-        type: 'bars',
-        title: 'Anchoring Effect: Random Number → Estimate Shift',
-        items: [
-          { label: 'Anchor: 10', value: 56, displayValue: '25%', sprite: 'dice', explain: 'This is the group that watched the wheel stop on 10. Their median guess for African nations in the UN came out at 25%, and every one of them had just seen the wheel spun in front of them.' },
-          { label: 'Anchor: 65', value: 100, displayValue: '45%', sprite: 'magnet', explain: 'Same question, same setup, but this group watched the wheel stop on 65 instead of 10. Everyone saw it spun and took the number for pure chance, and it still pulled their estimates up with it.' }
-        ],
-        footer: 'Source: Tversky & Kahneman (1974)',
-      
-      sentiment: 'negative', sprite: 'anchor'}
+      { type: 'bars', title: 'What Did They Guess?', items: [{ label: 'The wheel hit 10', value: 25, displayValue: '25%', sprite: 'dice', explain: 'They saw a small number, so they guessed low.' }, { label: 'The wheel hit 65', value: 45, displayValue: '45%', sprite: 'dice', explain: 'They saw a big number, so they guessed high. It was just a wheel!' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -3477,38 +3254,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The basics',
-      'How Arbitrary Numbers Hijack Your Brain',
+      'How One Number Pulls You',
       [
-        'Anchoring bias means your first number sticks: Tversky and Kahneman showed in 1974 that a random roulette number between 10 and 65 shifted people\'s estimates of African UN membership by 80%.',
-      'Buy at $100, watch it fall to $70, and you wait for $100 even if the stock is now worth $60. A fall from $200 to $50 looks cheap; retailers use it too: was $200, now $79.'
+        'Anchoring bias means the first number you see pulls your guess toward it, even a random one. That first number is the anchor point.',
+        'You know to move away from it, but you don’t move far enough. That is insufficient adjustment. Stores use it: "was $200, now $79" is price anchoring.',
       ],
       [
-        { term: 'Anchoring Bias', definition: 'The cognitive tendency to rely too heavily on the first piece of information encountered when making subsequent judgments or decisions.', example: 'Seeing a stock\'s 52-week high of $150 makes the current price of $80 feel cheap, even if intrinsic value is $60.' },
-        { term: 'Anchor Point', definition: 'The initial reference value that disproportionately influences subsequent estimates and decisions, even when the anchor is arbitrary or irrelevant.', example: 'A home listed at $500K anchors buyers. Even if comparable sales suggest $400K, negotiations typically settle closer to the anchor.' },
-        { term: 'Insufficient Adjustment', definition: 'The tendency to adjust away from an anchor, but not far enough. People start at the anchor and move toward the correct answer but stop short, remaining biased toward the initial value.', example: 'Asked if the Mississippi River is longer or shorter than 5,000 miles (anchor), then asked to estimate its length, people guess ~3,000 miles. Actual: 2,320 miles. They adjusted from 5,000 but not enough.' },
-        { term: 'Price Anchoring', definition: 'A marketing and sales strategy that deliberately sets a high initial price to make subsequent prices feel reasonable by comparison.', example: 'A $999 "original price" crossed out next to a $399 "sale price" makes $399 feel like a bargain, even if the item\'s true value is $250.' }
+        { term: 'Anchoring Bias', definition: 'Letting the first number you see pull your judgment toward it.', example: 'You see a $900 phone first, and suddenly the $600 one feels cheap.' },
+        { term: 'Anchor Point', definition: 'The first number you see. Everything after gets compared to it.', example: 'You ask for a later bedtime by starting with midnight. Now 11 sounds reasonable.' },
+        { term: 'Insufficient Adjustment', definition: 'Moving away from the first number, but stopping too soon.', example: 'You know the seller’s price is too high, so you go lower, but not nearly low enough.' },
+        { term: 'Price Anchoring', definition: 'Showing a high price first so the real price looks like a deal.', example: 'The tag says "was $200" in red. The store hopes you look at that part first.' }
       ],
       'Diagram showing an anchor (heavy weight) attached to a chain pulling an estimate toward it, with arrows showing insufficient adjustment away from the anchor point.',
       undefined,
-      {
-        type: 'comparison',
-        title: 'Ariely\\\'s SS Number Anchoring Experiment',
-        rows: [
-          { label: 'Low SS Digits (00-19)', value: 'Avg Bid: $16', explain: 'These students wrote the last two digits of their own social security number at the top of the page, then bid on wine and chocolate. Digits under 20, and the average bid landed at $16.' },
-          { label: 'High SS Digits (80-99)', value: 'Avg Bid: $56', explain: 'Identical wine, identical chocolate, identical lecture hall. The only difference was two digits assigned to them at birth, and the bids came in $40 higher.' },
-          { label: '250% difference from irrelevant anchor', value: 'Small | 3.5x larger | Same products, same students, only the anchor differed', explain: 'Nobody in that hall believed their own social security digits meant anything, and the digits moved their money anyway. If an anchor everybody knows is meaningless can do this, a price a seller picks on purpose does far more.' }
-        ],
-        footer: 'Same products, same students, only the anchor differed',
-      
-      sentiment: 'negative'}
+      { type: 'comparison', title: 'A Test With Random Numbers', rows: [{ label: 'Low number first', value: 'Bid $16 on average', explain: 'These students wrote down a low number from their own ID, then bid on the same things.' }, { label: 'High number first', value: 'Bid $56 on average', explain: 'Same things for sale. Only the number they wrote first was different.' }], footer: 'The number meant nothing, and it still worked', sentiment: 'negative' }
     ),
 
     microCheck(
-      'You\'re looking at a stock that traded at $200 six months ago and is now at $80. Your first thought is "that\'s a 60% discount, it must be cheap." What anchoring error are you making?',
-      ['No error, a 60% drop means the stock is objectively cheap', 'You\'re anchoring to the $200 historical price, which is irrelevant to the stock\'s current intrinsic value. The stock could be overvalued at $80 if fundamentals deteriorated. "Cheap" should be defined by intrinsic value analysis, not by distance from a past price.', 'The stock is expensive because it dropped', 'You should wait for it to return to $200'],
+      'A stock was $200 six months ago. Now it’s $80. You think "that’s 60% off, it must be cheap." What went wrong?',
+      ['Nothing, since 60% off is always cheap', 'You’re comparing it to $200, not to what it’s worth', 'You should wait until it is $200 again', 'It must be a bad company now'],
       1,
-      'Correct! The $200 historical price is an anchor that makes $80 feel cheap by comparison. But the past price tells you nothing about future value. If the company lost a major contract and earnings fell 70%, the stock might be overvalued at $80. Always evaluate based on current fundamentals, not anchored to historical prices.',
-      'The $200 price is a classic anchor. A stock that falls from $200 to $80 is not automatically cheap, "cheap" means trading below intrinsic value, which requires fundamental analysis independent of the historical price. Many stocks that fall 60% continue falling because the fundamentals justify it.'
+      'Cheap means below what the company is worth. The old $200 price can’t tell you that.',
+      'Cheap means below what the company is worth. The old $200 price can’t tell you that.'
     ),
 
     interactiveGraph(
@@ -3541,21 +3308,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Advanced anchoring',
-      'Anchoring in Negotiations, Real Estate, and Retail',
+      'Where Anchors Hide',
       [
-        'Ask for $120,000 in a salary talk and the whole discussion circles $120,000; let the employer open at $85,000 and you are stuck near $85,000. Galinsky and Mussweiler (2001) found first offers win.',
-      'Northcraft and Neale (1987) found a high listing price pushed agent valuations 10-15% higher. Retail: compare at $299, our price $149. Limit 12 per customer lifts buying from 3.5 to 7; a $65 steak makes $32 pasta look fine.'
+        'In a salary talk, whoever says a number first sets the anchor. That is the first-offer advantage.',
+        'A house has a listing price anchor: a high asking price moved even expert guesses up by 10 to 15%.',
       ],
       [
-        { term: 'First-Offer Advantage', definition: 'The negotiation principle that whoever makes the first offer sets the anchor, gaining a systematic advantage because all subsequent counteroffers insufficiently adjust from that anchor.', example: 'Asking $120K salary anchors the negotiation there. Waiting for the employer to offer $85K anchors you $35K lower, even if both parties had the same fair value in mind.' },
-        { term: 'Listing Price Anchor', definition: 'The deliberate use of an inflated initial price in real estate or retail to make the actual selling price feel like a concession or bargain, regardless of the item\'s true market value.', example: 'A home listed at $500K anchors buyers. Even if comparable sales suggest $420K, final sale prices average $460K, splitting the difference toward the anchor.' }
+        { term: 'First-Offer Advantage', definition: 'The first person to name a number pulls the whole talk toward it.', example: 'You say you’d mow the lawn for $40. Now you’re both talking about 40, and not 15.' },
+        { term: 'Listing Price Anchor', definition: 'An asking price set high so the final price feels fair.', example: 'A car is listed high, so when the seller "drops" the price, you feel like you won.' }
       ],
       'Infographic showing three domains of anchoring: negotiations (first offer), real estate (listing price), and retail (strikethrough pricing), with arrows showing how each anchor shifts the final price upward.',
       undefined,
       BF11_TEACH2,
       {
-        hint: 'Press each of the three rows. Every one is a place where somebody else gets to say the first number out loud, and I will tell you what that number costs you there.',
-        recap: 'A number does not have to be true to move you, it only has to arrive first. A rigged 65 on a wheel moved strangers by 20 points, and a listing sheet moved trained appraisers by 10 to 15%. Lesson 2 named anchoring as one of the six wealth destroyers, but here is what separates it from the rest of that list: knowing about it does not switch it off, because the anchor loads your memory before you start thinking. So the defense is not willpower, it is order. Write your own number down before you look at theirs.',
+        recap: 'Knowing about anchors doesn’t turn them off. So change the order: write your own number down before you look at theirs.',
       }
     ),
 
@@ -3614,21 +3380,21 @@ const lessons: PathwayLesson[] = [
       ['How do round numbers create anchoring effects in stock markets?','Stocks cluster just below round numbers ($99.90) because $100 serves as a psychological anchor/resistance level. Traders anchor to round numbers for buy/sell decisions, creating measurable price patterns around $10, $50, $100, etc.', { stat: '$99.90, not $100', sprite: 'stock-ticker' }]
     ]),
 
-    ds('Put these anchoring defense strategies in optimal order:',[
-      'Research the asset independently, form your own estimate BEFORE seeing any prices or analyst targets',
-      'Identify the anchors, recognize listing prices, historical highs, analyst targets, and "original" prices as potential anchors',
-      'Generate counter-anchors, deliberately consider extreme alternative values to offset the initial anchor',
-      'Apply fundamental valuation, use DCF, comparable analysis, or asset-based methods independent of any anchor',
-      'Make the decision, buy, sell, or hold based on your independent valuation, not the anchored reference points'
+    ds('Protect yourself from an anchor, step by step.',[
+      'Write your own guess before seeing any price',
+      'Spot the anchors, like "was $200"',
+      'Picture a much higher and a much lower number',
+      'Work out what it is really worth',
+      'Decide using your number, not theirs'
     ]),
 
-    sc('A real estate agent shows you a house listed at $450,000. You love the property. The agent says: "This is below market, similar homes have sold for $500,000+." You feel pressure to make a strong offer. What do you do?',[
-      {label:'Offer $430,000, a small discount from the listing price seems reasonable',outcome:'You\'re anchored to the $450K listing price and the agent\'s $500K+ comparable anchor. Your offer of $430K stays within the seller\'s desired range. Without independent research, you have no idea if the property is worth $350K or $500K, you\'re just adjusting slightly from their anchor.',correct:false},
-      {label:'Before making any offer, research comparable sales yourself (Zillow, county records, recent closings). Form your own independent valuation without considering the listing price. If your research suggests $380K, offer based on YOUR anchor, not the seller\'s.',outcome:'Perfect de-anchoring strategy. By forming an independent estimate before engaging with the seller\'s anchor, you protect yourself from insufficient adjustment. If comparable sales support $380K, you know the $450K listing is an aggressive anchor designed to pull offers upward. Your data-driven offer reflects actual value.',correct:true},
-      {label:'Offer the full asking price to avoid losing the house in a competitive market',outcome:'Maximum anchoring effect: you\'ve accepted the seller\'s anchor as the "fair" price without any independent analysis. The listing price is chosen to maximize the seller\'s outcome, not to reflect fair market value. Offering asking price means the anchor worked exactly as designed.',correct:false}
+    sc('A house is listed at $450,000. The agent says "similar ones sold for $500,000." You love it. What do you do first?',[
+      {label:'Offer $430,000, just a bit under the asking price',outcome:'That feels like a deal only because $450,000 came first.',correct:false},
+      {label:'Look up real sales and pick my own number',outcome:'Right. Now your number is the anchor, not the seller’s.',correct:true},
+      {label:'Offer full price so I don’t lose it',outcome:'That takes the seller’s anchor as the truth without checking.',correct:false}
     ]),
 
-    sl('According to Northcraft & Neale\'s study, by what percentage did professional appraisers\' valuations differ based solely on different listing price anchors?',0,25,12,'%'),
+    sl('Experts priced the same house, but were shown different asking prices. How far apart were their guesses?',0,25,12,'%','About 12%, for the exact same house. The first number pulled them.'),
 
     tf([
       {s:'Anchoring only affects novices, experts are immune to irrelevant reference points',a:false},
@@ -3646,15 +3412,15 @@ const lessons: PathwayLesson[] = [
       ['52-Week High Anchor','Reduces merger premiums by 10-15%']
     ]),
 
-    q('Your investment club is discussing a stock. Before anyone speaks, the moderator mentions: "Analysts have a consensus price target of $85." The stock trades at $72. How does this information anchor the discussion, and what should you do?',
+    q('Your club is about to discuss a $72 stock. Someone opens with "experts say it’ll hit $85." What is the best next move?',
       [
-        'The $85 target is genuinely useful information. It implies about 18% upside from the $72 price, and since the analysts study the company closely, the group should treat the target as a reliable signal and buy.',
-        'The $85 analyst target now anchors the entire discussion. Every member will evaluate the stock relative to $85 rather than conducting independent analysis. McKinsey research shows analyst targets are accurate less than 30% of the time and are themselves anchored to the current price. You should ask the group to form independent valuations before sharing, or share your own pre-formed estimate to create a counter-anchor.',
-        'You should ignore the analyst target completely and just study the price chart instead, since chart patterns reveal where the stock is headed far better than any number an analyst publishes.',
-        'Since analyst targets are basically always wrong, the group should assume the stock is worth less than $72 and treat the published $85 figure as proof that the stock is actually overvalued.'
+        'Buy, since the experts all think it will rise',
+        'Have everyone write their own number first',
+        'Ignore the numbers and study the chart',
+        'Assume it is worth less than $72'
       ],
       1,
-      'The analyst target anchored the entire group discussion before it started. Now every member will unconsciously evaluate the stock relative to $85, and their "independent" analysis will cluster around that number (insufficient adjustment). The best defense is pre-commitment: everyone should submit written valuations before hearing any external anchors. This is why Bridgewater uses independent analysis before group discussion.'
+      'Once $85 is in the room, every guess drifts toward it. Writing guesses down first keeps them honest.'
     ),
 
     simulationFinale(
@@ -3690,14 +3456,14 @@ const lessons: PathwayLesson[] = [
       'Anchoring is everywhere: in stock prices, salary negotiations, real estate, and retail. The bias operates below conscious awareness and affects experts as much as novices. The universal defense is the same: form your own independent estimate BEFORE seeing any anchor. Whether you\'re valuing a stock, negotiating a salary, or buying a house, the person who sets the anchor controls the outcome. Make sure it\'s you.'
     ),
 
-    summaryCards('Anchoring Bias & Price Perception', [
+    summaryCards('The First Number Sticks', [
       { takeaway: 'Anchoring operates even when the anchor is completely irrelevant', detail: 'Kahneman & Tversky\'s roulette wheel and Ariely\'s SS number experiment prove that random, meaningless numbers shift financial decisions by 80-250%. In investing, this means historical prices, analyst targets, and 52-week highs distort your valuation even when you know they\'re irrelevant.' },
       { takeaway: 'Your purchase price is the most dangerous anchor in your portfolio', detail: 'The stock doesn\'t know what you paid. Every day you hold is a decision to "buy" at today\'s price. Evaluate based on intrinsic value vs. current price, never based on distance from your purchase price. This one shift eliminates the disposition effect and most holding-period errors.' },
       { takeaway: 'De-anchoring requires forming independent estimates BEFORE seeing anchors', detail: 'The only reliable defense is to generate your own valuation, salary target, or property estimate before exposure to any external reference point. Once you see an anchor, it\'s already influencing you, even if you try to ignore it. Pre-commitment to independent analysis is the anchor antidote.' }
     ]),
 
     whatsNext(
-      'Anchoring Bias & Price Perception',
+      'The First Number Sticks',
       'Sunk Cost Fallacy in Investing',
       'You\'ll discover why investors throw good money after bad, how the Concorde project wasted $2.8 billion because of sunk costs, and why the hardest words in investing are "I was wrong." Learn to evaluate every decision based on future value, not past spending.',
       25
@@ -3723,24 +3489,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 12, Sunk Cost Fallacy in Investing
   // ═══════════════════════════════════════════════════════════════
-  L(12,'Sunk Cost Fallacy in Investing',35,[
+  L(12,'Money You Can’t Get Back',35,[
     hookOpener(
-      'Sunk Cost Fallacy in Investing',
-      'The British and French governments spent $2.8 billion developing the Concorde supersonic jet despite knowing by 1969 that it would never be commercially viable. They continued for 27 more years because "we\'ve already invested too much to stop." The Concorde fallacy costs investors billions annually.',
-      'By the end of this lesson, you\'ll understand why past spending is irrelevant to future decisions, how sunk costs trap investors in losing positions, and how to build a decision framework that evaluates only forward-looking value.',
+      'Money You Can’t Get Back',
+      'By 1969, Britain and France knew the Concorde jet would lose money. They kept paying for it anyway. Why?',
+      'Learn the one question that frees you from a bad choice.',
       'Timeline showing escalating Concorde costs from 1962-1976 with projected vs actual commercial viability',
-      {
-        type: 'grid',
-        title: 'The Concorde Fallacy: Escalating Commitment',
-        items: [
-          { label: '1962', value: 'Project launched', color: '#3B82F6', sprite: 'rocket', explain: 'Starting was defensible. In 1962 nobody had built a supersonic airliner, so nobody could say for certain it would not sell. This is the one decision on the timeline that was not a mistake.' },
-          { label: '1969', value: 'Known to be unviable', color: '#F59E0B', sprite: 'magnifier', explain: 'This is the year that matters. Seven years in, the cost and demand numbers already said it would never pay for itself. Every pound spent after 1969 was a fresh choice, not a leftover mistake.' },
-          { label: '1976', value: 'First flight, still losing money', color: '#EF4444', sprite: 'chart-down', explain: 'Fourteen years after launch the first paying passengers boarded, and the plane still lost money on every seat. The engineering worked. The business never did, and 1969 had already said so.' },
-          { label: '2003', value: 'Retired after $2.8B spent', color: '#EF4444', sprite: 'hourglass', explain: 'Count from 1969, not 1962. Thirty four of the 41 years came after the answer was known, and roughly $2.1 billion of the $2.8 billion went out the door during them, which is the 75% in the footer.' }
-        ],
-        footer: '75% of the cost was spent after the project was known to fail',
-
-      sentiment: 'negative', sprite: 'plane'}
+      { type: 'comparison', title: 'Why Keep Paying?', rows: [{ label: '1962', value: 'The project starts', explain: 'Two countries agree to build a jet faster than sound.' }, { label: '1969', value: 'They know it will lose money', explain: 'Stopping here would have saved the rest of the bill.' }, { label: '2003', value: 'Retired after $2.8 billion', explain: 'The money already spent became the reason to spend more.' }], footer: '"We’ve already spent too much to stop"', sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -3772,39 +3527,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The basics',
-      'Why Past Spending Should Never Drive Future Decisions',
+      'The Past Is Already Paid For',
       [
-        'A sunk cost is money, time or effort already spent that you cannot get back. The sunk cost fallacy is carrying on with something just because you already paid, instead of judging future costs and benefits.',
-      'You buy a stock at $100 and it falls to $60. The $40 loss is gone either way. Ask only whether $60 is the best use of that money now. Holding to avoid admitting a mistake costs you more.'
+        'A sunk cost is money or time you can’t get back. The sunk cost fallacy is letting it decide what you do next. Putting in even more is escalation of commitment.',
+        'Prospective decision making looks only forward. What happens from here if I stay, and what if I switch?',
       ],
       [
-        { term: 'Sunk Cost', definition: 'A cost that has already been incurred and cannot be recovered, regardless of future actions. In economic theory, sunk costs should be ignored in all forward-looking decisions.', example: 'The $40 per share you\'ve already lost on a stock is a sunk cost, it\'s gone whether you sell or hold. Only the future trajectory of the stock should influence your decision.' },
-        { term: 'Sunk Cost Fallacy', definition: 'The irrational tendency to continue investing in something because of past costs, even when future prospects don\'t justify continued investment. Also called the "Concorde fallacy" or "escalation of commitment."', example: 'Continuing to fund a startup after 3 years of losses because "we\'ve already invested $500K", even though the market has clearly rejected the product.' },
-        { term: 'Escalation of Commitment', definition: 'The pattern of increasing investment in a failing course of action, often driven by sunk cost bias combined with overconfidence and ego protection. Each additional investment raises the psychological bar for quitting.', example: 'A trader doubles down on a losing position three times, investing $40K total to "recover" an initial $10K loss. The escalation turns a small loss into a catastrophic one.' },
-        { term: 'Prospective Decision Making', definition: 'The rational approach of basing decisions solely on expected future costs and benefits, ignoring past expenditures that cannot be recovered.', example: 'Asking "Would I buy this stock today at this price?" instead of "How much have I already lost?" converts every hold decision into a forward-looking buy decision.' }
+        { term: 'Sunk Cost', definition: 'Money or time that is already spent. Nothing you do now brings it back.', example: 'The $15 you paid for a movie ticket. Stay or leave, you don’t get it back.' },
+        { term: 'Sunk Cost Fallacy', definition: 'Carrying on just because you already paid.', example: 'You’re full, but you keep eating because you paid for the buffet.' },
+        { term: 'Escalation of Commitment', definition: 'Putting more and more into something that isn’t working.', example: 'You’ve waited 40 minutes for the bus, so you keep waiting, even though walking takes ten.' },
+        { term: 'Prospective Decision Making', definition: 'Choosing by what happens next, not by what you already spent.', example: 'You’re lost. The only useful question is which way to go from here.' }
       ],
       'Decision tree showing two paths from a losing position: (1) Sunk cost path that spirals downward with increasing losses, (2) Prospective path that exits early and reallocates capital to growing opportunities.',
       undefined,
-      {
-        type: 'grid',
-        title: 'Sunk Cost Decision Framework',
-        items: [
-          { label: 'Losing position', value: 'A stock down 40% from your cost', color: '#B862ED', sprite: 'crack', explain: 'Down 40% means the $10,000 you put in is now $6,000. That missing $4,000 is gone in every branch of every choice ahead of you, so it should not appear in the decision at all.' },
-          { label: 'Wrong question', value: '"How much have I lost already?"', color: '#EF4444', sprite: 'receipt', explain: 'This question has no answer that changes anything. Whatever number you land on, the stock does tomorrow exactly what it was already going to do.' },
-          { label: 'Right question', value: '"Would I buy it today with fresh money?"', color: '#3B82F6', sprite: 'price-tag', explain: 'Fresh money is the trick that breaks the spell. You already hold $6,000 of this stock, so choosing to hold is identical to spending $6,000 on it at today\'s price of $60.' },
-          { label: 'Rational outcome', value: 'Sell unless future value justifies holding', color: '#10B981', sprite: 'scales', explain: 'Selling here is the default, not a punishment for being wrong. Holding has to clear the same bar any brand new stock would have to clear to earn that $6,000.' }
-        ],
-        footer: 'Ignore the past, price only the future',
-
-      sentiment: 'positive', sprite: 'compass'}
+      { type: 'comparison', title: 'Two Questions to Ask', rows: [{ label: 'The wrong one', value: '"How much have I lost?"', explain: 'That number is already set. No choice you make can change it.' }, { label: 'The right one', value: '"Would I buy this today?"', explain: 'This one looks forward, at the only money you can still move.' }], sentiment: 'positive' }
     ),
 
     microCheck(
-      'You invested $15,000 in a startup 2 years ago. The company is failing, revenue is declining and the market has shifted. The founder asks for another $10,000 to "pivot." You think: "I\'ve already put in $15,000, if I don\'t invest more, I lose everything." Is this reasoning sound?',
-      ['Yes, the reasoning is sound. You need to invest the extra $10,000 to protect the $15,000 you already put in, because pulling out now would lock in the loss of your entire original stake.', 'No, the $15,000 is a sunk cost. The only rational question is: "Would I invest $10,000 in this company TODAY, starting fresh, knowing what I know now?" If the answer is no, the additional $10,000 is throwing good money after bad, regardless of the $15,000 already spent.', 'You should invest $5,000 as a sensible compromise, putting in enough to keep the pivot alive while limiting how much new money you risk on a company that is already struggling.', 'You should wait and see whether the pivot starts working before deciding, since committing more money only makes sense once there is clear evidence the new strategy can succeed.'],
+      'You put $15,000 into a startup that is failing. The founder asks for $10,000 more. You think "or I lose everything." Is that a good reason?',
+      ['Yes, it protects the $15,000 you already put in', 'No, ask if you’d put in $10,000 starting fresh', 'Partly, so give $5,000 to be safe', 'Yes, but only if you wait a while first'],
       1,
-      'Correct! The $15,000 is gone, it\'s a sunk cost that cannot be recovered regardless of your next decision. Investing $10,000 more doesn\'t "protect" the $15,000, it simply adds $10,000 of risk. The only rational analysis is forward-looking: is this startup worth $10,000 of new investment based on its current prospects? If not, walk away and deploy that $10,000 where it has better expected returns.',
-      'The $15,000 is a sunk cost, it\'s gone whether you invest more or not. The reasoning "I need to protect my investment" is the sunk cost fallacy: using past spending to justify future spending. The correct question is purely forward-looking: does this company deserve $10,000 of new capital based on its current situation? Past investment is irrelevant.'
+      'The $15,000 is gone either way. The $10,000 is a brand new choice, so judge it like one.',
+      'The $15,000 is gone either way. The $10,000 is a brand new choice, so judge it like one.'
     ),
 
     interactiveGraph(
@@ -3837,21 +3581,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Sunk costs in practice',
-      'How Sunk Costs Trap Investors, Businesses, and Governments',
+      'The Clean Slate Test',
       [
-        'Terrance Odean found investors hold losing stocks about twice as long as winners. Selling turns a paper loss, one that exists only on screen, into a real one, so people hold on and hope.',
-      'Nokia spent $8 billion on Navteq in 2007 and clung to it over Google Maps. Quibi burned $1.75 billion on a failed app. Use the clean slate test: would you buy this today at today\'s price? If not, sell.'
+        'People sell their winners and hang on to their losers. A paper loss vs. realized loss feels different, but the money is the same.',
+        'Try the clean slate test: if you had cash instead, would you buy this today? If not, sell.',
       ],
       [
-        { term: 'Clean Slate Test', definition: 'The decision-making tool of imagining you have no existing position and asking "Would I buy this today at this price?" If the answer is no, the current holding is driven by sunk cost bias rather than rational forward-looking analysis.', example: 'You hold a stock down 40%. The clean slate test: "If I had cash, would I buy this stock today?" If no, sell, your holding is driven by past losses, not future opportunity.' },
-        { term: 'Paper Loss vs. Realized Loss', definition: 'The psychological distinction between an unrealized loss (paper) and a realized loss (sold). Economically identical, the value is the same either way, but psychologically, realizing a loss triggers acute pain that investors avoid through continued holding.', example: 'A stock down $10,000 on paper feels like it "might come back." Selling makes the $10,000 loss "real" and permanent. But the $10,000 is gone either way, the only question is whether the remaining capital is optimally deployed.' }
+        { term: 'Clean Slate Test', definition: 'Pretend you own nothing. Would you buy this today, at this price?', example: 'You’d never buy that old jacket today. So why does it still get a hanger?' },
+        { term: 'Paper Loss vs. Realized Loss', definition: 'A paper loss is one you haven’t sold yet. It is just as real as one you have.', example: 'Your phone is worth less today, whether you sell it or keep it in your pocket.' }
       ],
       'Comparison diagram: left side shows capital trapped in losing positions with declining trajectory; right side shows capital reallocated to growing opportunities with upward trajectories. Arrow shows the "clean slate test" enabling the transition.',
       undefined,
       BF12_TEACH2,
       {
-        hint: 'Press each of the three rows. One is a crowd of ordinary people with a few thousand dollars, two are companies with billions on the table, and the same single sentence in the footer explains all three.',
-        recap: 'Money you already spent is a fact, not a reason. A stock down 40% is just $6,000 of yours sitting inside something you now believe is bad, and the only question that changes your future is whether you would put $6,000 there today. Lesson 7 showed that a loss hurts about two and a half times as much as an equal gain feels good, and that pain is exactly what makes holding feel safer than selling. It is not safer. It only delays a sentence that was written the day the price fell.',
+        recap: 'What you spent is a fact, not a reason. The only money you can still decide about is what is left.',
       }
     ),
 
@@ -3909,21 +3652,21 @@ const lessons: PathwayLesson[] = [
       ['What is the opportunity cost of the sunk cost fallacy?','Capital trapped in losing positions by sunk cost bias could be earning returns elsewhere. If $10,000 is stuck in a declining stock instead of a 10% index fund, the opportunity cost is $1,000/year in foregone returns. Over decades, these opportunity costs compound to massive wealth destruction.', { stat: '$1,000 a year', sprite: 'chart-up' }]
     ]),
 
-    ds('Put these steps of the sunk cost escape process in order:',[
-      'Recognize the emotional pull, notice when you\'re thinking "I\'ve already invested too much to stop"',
-      'Identify the sunk cost, separate past spending (unrecoverable) from future spending (still controllable)',
-      'Apply the clean slate test, "Would I buy/invest in this TODAY at this price, starting fresh?"',
-      'Evaluate opportunity cost, what returns could this capital earn if redeployed elsewhere?',
-      'Make the forward-looking decision, act based on future expected value, not past expenditures'
+    ds('Get out of a sunk cost trap, step by step.',[
+      'Notice "I’ve put in too much to stop"',
+      'Split what is gone from what is left',
+      'Ask: would I buy this today?',
+      'Think what else the money could do',
+      'Choose by what happens next'
     ]),
 
-    sc('You bought 500 shares of a biotech stock at $40/share ($20,000 total). The company\'s lead drug failed clinical trials and the stock is now at $12/share ($6,000 total). The company has two more drugs in early-stage development. Your loss is $14,000. What do you do?',[
-      {label:'Hold, I can\'t sell at a $14,000 loss. The other drugs in the pipeline might save the stock.',outcome:'This is sunk cost reasoning. The $14,000 loss exists whether you hold or sell. You\'re holding because selling makes the loss "real", but it\'s already real on your account statement. The question isn\'t whether you\'ve lost $14,000 (you have), it\'s whether the remaining $6,000 is best deployed in a biotech with two early-stage drugs.',correct:false},
-      {label:'Apply the clean slate test: "If I had $6,000 cash today, would I buy 500 shares of this biotech at $12?" The lead drug failed. Early-stage drugs have <10% approval rates. If the answer is no, sell, harvest the tax loss, and redeploy the $6,000 to an investment with better forward-looking prospects.',outcome:'Perfect application of prospective decision-making. You stripped away the sunk cost ($14K loss) and evaluated the remaining $6K as a new investment opportunity. Early-stage biotech drugs have extremely low success rates. The $6K is almost certainly better deployed elsewhere. The tax loss harvest is a bonus that partially offsets the sunk cost.',correct:true},
-      {label:'Average down, buy 500 more shares at $12 to lower your average cost to $26',outcome:'Averaging down without fundamental justification is sunk cost bias in disguise. You\'re increasing exposure to a company whose lead drug just failed, solely to lower an arbitrary average cost number. Your average cost is irrelevant to the stock\'s future value. You\'d be committing $6,000 MORE to a failing investment because of $14,000 already lost.',correct:false}
+    sc('You paid $20,000 for a drug company’s stock. Its main drug failed, and now you have $6,000. What do you do?',[
+      {label:'Hold on, since selling locks in the $14,000 loss',outcome:'The $14,000 is gone either way. Holding just hides it.',correct:false},
+      {label:'Ask if I’d put $6,000 in it today',outcome:'Right. That is the only choice left to make. If not, move the $6,000.',correct:true},
+      {label:'Buy more at $12 to lower my average',outcome:'That puts new money in because of old money.',correct:false}
     ]),
 
-    sl('According to Odean\'s research, investors hold losing stocks approximately how many times longer than winning stocks?',1,5,2,'x'),
+    sl('A study looked at 10,000 accounts. How likely were people to sell a winner, compared with a loser?',1,4,1.5,'x','About 1.5 times as likely. Selling a loser means admitting it was a mistake.'),
 
     tf([
       {s:'Sunk costs are recoverable if you hold the investment long enough',a:false},
@@ -3941,15 +3684,15 @@ const lessons: PathwayLesson[] = [
       ['Nokia/Navteq','$8.1B acquisition prevented strategic pivot']
     ]),
 
-    q('A company has spent $50 million developing a new product over 3 years. Market research now shows the product will generate only $20 million in lifetime revenue. The CEO says: "We\'ve spent $50 million, we can\'t just walk away. Let\'s spend $10 million more to improve it." What is the rational analysis?',
+    q('A company spent $50 million on a product. Another $10 million would bring in just $2 million more. The boss says "we can’t walk away now." What should they do?',
       [
-        'The CEO is right, walking away wastes $50 million',
-        'The $50 million is a sunk cost, it\'s gone regardless. The only rational question is: "Will the additional $10 million investment generate more than $10 million in incremental revenue?" If the improved product generates $25 million instead of $20 million, the $10 million investment returns $5 million in incremental value, which might be rational. But if the $10 million only improves revenue to $22 million, you\'re spending $10 million to gain $2 million. The $50 million in past spending is completely irrelevant to this calculation.',
-        'They should spend $20 million more to make it successful',
-        'The product will eventually succeed if they keep investing'
+        'Spend it, or the first $50 million is all wasted',
+        'Stop, since $10 million buys only $2 million',
+        'Spend $20 million more to be sure',
+        'Wait a year and then decide'
       ],
       1,
-      'The $50 million is a sunk cost. The decision tree is simple: Spend $10M more → get $X in incremental revenue. If incremental revenue > $10M, invest. If < $10M, don\'t. The $50M already spent does not change this math. The CEO\'s reasoning, "we can\'t waste $50M", is the Concorde fallacy. The $50M is already "wasted" whether they spend $10M more or not. The only question is whether the NEXT $10M generates positive returns.'
+      'The $50 million is gone in every case. Spending $10 million to get $2 million back loses another $8 million.'
     ),
 
     simulationFinale(
@@ -3985,14 +3728,14 @@ const lessons: PathwayLesson[] = [
       'The sunk cost fallacy is insidious because it makes irrational decisions feel responsible. "I can\'t waste my investment" sounds prudent, but it\'s the logic that kept the Concorde flying for 27 unprofitable years and Nokia investing in dying technology. The clean slate test is your shield: "Would I buy this today?" answers every hold-or-sell question without the distorting weight of past spending. Notice that the test doesn\'t always say sell, Position 2 showed that forward-looking analysis can support holding even at a loss. The key is that the DECISION is driven by future expected value, not by past sunk costs.'
     ),
 
-    summaryCards('Sunk Cost Fallacy in Investing', [
+    summaryCards('Money You Can’t Get Back', [
       { takeaway: 'Sunk costs are gone, they cannot be recovered regardless of future actions', detail: 'The $14,000 you\'ve lost on a stock is gone whether you sell or hold. The Concorde\'s $700M initial investment was gone whether they continued or stopped. Every forward-looking decision should ignore past expenditures entirely and evaluate only future costs vs. future benefits.' },
       { takeaway: 'The clean slate test defeats sunk cost bias', detail: '"Would I buy this at today\'s price, starting fresh?" This question strips away the emotional weight of past losses and converts every hold decision into a buy decision. If you wouldn\'t buy it today, you shouldn\'t hold it, regardless of what you paid.' },
       { takeaway: 'The true cost of sunk cost bias is opportunity cost', detail: 'Capital trapped in losing positions cannot compound elsewhere. $10,000 earning -5% in a declining stock vs. +10% in an index fund has a 15% annual opportunity cost, $1,500/year in destroyed wealth. Over decades, this compounds to catastrophic lifetime wealth destruction.' }
     ]),
 
     whatsNext(
-      'Sunk Cost Fallacy in Investing',
+      'Money You Can’t Get Back',
       'Regret Aversion & Decision Paralysis',
       'You\'ll discover why the fear of making a wrong decision causes investors to make no decision at all, the most expensive decision of all. Learn how anticipated regret distorts risk assessment and how to build a framework for decisive action under uncertainty.',
       25
@@ -4018,22 +3761,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 13, Regret Aversion & Decision Paralysis
   // ═══════════════════════════════════════════════════════════════
-  L(13,'Regret Aversion & Decision Paralysis',35,[
+  L(13,'The Cost of Waiting',35,[
     hookOpener(
-      'Regret Aversion & Decision Paralysis',
-      'A Columbia University study offered shoppers jam samples. When 24 varieties were displayed, only 3% purchased. When just 6 varieties were shown, 30% purchased. Too many choices creates paralysis, and in investing, paralysis costs thousands in foregone compound returns every year.',
-      'By the end of this lesson, you\'ll understand how anticipated regret distorts investment decisions, why the fear of being wrong prevents action, and how analysis paralysis costs more than making imperfect decisions.',
+      'The Cost of Waiting',
+      'A shop set out 24 kinds of jam, and 3% of people bought. With just 6 kinds, 30% bought.',
+      'See what "I’ll decide later" costs, and how to stop.',
       'Bar chart comparing 3% purchase rate with 24 choices vs 30% purchase rate with 6 choices',
-      {
-        type: 'bars',
-        title: 'The Paradox of Choice (Iyengar & Lepper)',
-        items: [
-          { label: '24 varieties', value: 10, displayValue: '3%', sprite: 'question', explain: 'Twenty four jars on the table and only 3 shoppers in 100 walked away with jam. Nobody stopped them from buying, they just could not finish comparing, so they bought nothing.' },
-          { label: '6 varieties', value: 100, displayValue: '30%', sprite: 'check-badge', explain: 'Cut the table down to six jars and 30 in 100 bought. Same jam, same store, ten times the buying rate, purely because there was less to weigh against.' }
-        ],
-        footer: 'Source: Iyengar & Lepper, Columbia (2000)',
-      
-      sentiment: 'negative', sprite: 'arrow-split'}
+      { type: 'bars', title: 'Who Bought Some Jam?', items: [{ label: 'They saw 24 kinds', value: 3, displayValue: '3%', sprite: 'question', explain: 'It was too hard to pick, so they walked away.' }, { label: 'They saw 6 kinds', value: 30, displayValue: '30%', sprite: 'cart', explain: 'It was easy to pick one.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -4059,34 +3793,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The basics',
-      'The Psychology of Anticipated Regret',
+      'Scared to Choose',
       [
-        'Regret aversion means avoiding a choice because you fear feeling wrong later. Zeelenberg and Pieters (2007) found it strongly predicts decision avoidance. Odd part: people regret bad actions more than bad inaction, so doing nothing feels safe.',
-      'Buy a stock that drops 20% and the regret stings. Skip investing for 10 years, losing hundreds of thousands to inflation, and you barely notice. Barry Schwartz showed more options breed anxiety, so money sits in cash.'
+        'Regret aversion means not choosing because you’re scared of being wrong. Omission bias makes it worse: a mistake from doing nothing barely stings, so doing nothing feels safe.',
+        'Too many options make it harder. That is the paradox of choice. Thinking so long that you never act is analysis paralysis.',
       ],
       [
-        { term: 'Regret Aversion', definition: 'The tendency to avoid decisions due to fear of experiencing regret if the outcome is negative. Leads to inaction, delayed investing, and suboptimal choices designed to minimize potential regret rather than maximize expected value.', example: 'Keeping $500,000 in a savings account for 10 years because "what if the market crashes right after I invest?" The guaranteed loss to inflation is invisible; the potential investment loss is vivid and regret-inducing.' },
-        { term: 'Omission Bias', definition: 'The tendency to feel more regret for bad outcomes from actions (commission) than from inactions (omission), even when inaction produces objectively worse outcomes.', example: 'An investor who buys a stock that drops 30% feels deep regret. An investor who stays in cash for a decade, missing 200% market gains, feels no regret, because they never acted.' },
-        { term: 'Analysis Paralysis', definition: 'The state of over-analyzing options to the point where no decision is made. Driven by regret aversion and the desire for certainty in an inherently uncertain environment.', example: 'Spending 6 months researching which index fund to buy, while the market rises 8%, because you can\'t decide between Vanguard and Fidelity (which perform nearly identically).' },
-        { term: 'Paradox of Choice', definition: 'Barry Schwartz\'s finding that too many options increase anxiety, decrease satisfaction, and often prevent decisions entirely. More choice ≠ better outcomes when choice overload triggers paralysis.', example: 'Iyengar\'s jam study: 24 jam varieties → 3% purchase rate. 6 varieties → 30% purchase rate. Fewer options led to 10x more decisions.' }
+        { term: 'Regret Aversion', definition: 'Putting off a choice because you’re afraid you’ll regret it.', example: 'You leave the test question blank, because a wrong answer would feel worse.' },
+        { term: 'Omission Bias', definition: 'Feeling worse about something you did than something you failed to do.', example: 'You feel bad for breaking a plate. You don’t feel bad for never fixing the shaky shelf.' },
+        { term: 'Analysis Paralysis', definition: 'Thinking about it for so long that you never act.', example: 'You scroll for an hour looking for a movie, then go to bed.' },
+        { term: 'Paradox of Choice', definition: 'More options can make people choose less, and feel worse about it.', example: 'With three ice cream flavors you pick fast. With thirty, you freeze.' }
       ],
       'Diagram showing regret aversion feedback loop: fear of wrong decision → analysis paralysis → no decision → guaranteed suboptimal outcome → rationalized as "being careful" → fear of wrong decision.',
       undefined,
-      {
-        type: 'metric',
-        title: 'The Regret Aversion Cycle',
-        value: 'Break the cycle: imperfect action beats perfect inaction',
-        footer: 'Suboptimal Outcome',
-      
-      sentiment: 'negative', sprite: 'chain-break'}
+      { type: 'flow', title: 'How Waiting Wins', nodes: [{ label: 'So many choices', value: '30 funds to pick from', sprite: 'question', explain: 'Every extra option is one more way to be wrong.' }, { label: 'What if I’m wrong?', value: 'It feels scary', sprite: 'scale-tip', explain: 'You picture the regret before you’ve even chosen.' }, { label: 'I’ll do it later', value: 'It feels safe', sprite: 'hourglass', explain: 'Waiting has a cost too. You just don’t get a bill for it.' }], footer: 'Doing nothing is a choice too' }
     ),
 
     microCheck(
-      'An investor has $100,000 in savings earning 1%. She knows she should invest but says: "I\'ll wait until after the next market correction, I\'d regret buying right before a crash." She\'s been waiting for 3 years. What bias is driving her behavior, and what has it cost?',
-      ['She\'s being prudent, timing the market is wise', 'Regret aversion and omission bias. She fears the regret of buying before a crash (action/commission) more than the cost of missing 3 years of returns (inaction/omission). If the market returned 10%/year, her paralysis cost $33,100 in foregone gains, far more than a typical correction would cost.', 'She should keep waiting for a better entry point', 'Her savings account is a good investment'],
+      'She has $100,000 earning 1% a year. She has waited 3 years for a crash before investing. The market made 10% a year. What did waiting cost?',
+      ['Nothing, since she never lost money', 'About $30,000 in growth she missed', 'About $3,000 in growth she missed', 'It saved her from a crash'],
       1,
-      'Correct! She\'s experiencing classic regret aversion with omission bias. The regret of "buying before a crash" (vivid, action-based) overwhelms the cost of "not investing for 3 years" (invisible, inaction-based). At 10%/year, 3 years of paralysis cost $33,100. Even if she invested and immediately faced a 20% crash, she\'d still be ahead within 2-3 years of recovery vs. 3 years of total inaction.',
-      'Three years of regret-aversion paralysis at 1% vs 10% returns has already cost ~$33,100 in foregone compound returns. The fear of one bad outcome (buying before a crash) has guaranteed a bad outcome (3 years of inflation erosion). This is the omission bias at work: inaction feels safe but is mathematically worse.'
+      'At 10% a year, $100,000 grows by $33,100 in 3 years. At 1% it grows by about $3,000. The gap is what waiting cost.',
+      'At 10% a year, $100,000 grows by $33,100 in 3 years. At 1% it grows by about $3,000. The gap is what waiting cost.'
     ),
 
     interactiveGraph(
@@ -4119,21 +3847,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Overcoming paralysis',
-      'Decision Frameworks That Defeat Regret Aversion',
+      'Pick Good Enough',
       [
-        'Beat regret with pre-commitment: decide before emotions hit. An investment policy statement, a written plan, says invest $X on the 1st of every month whatever markets do. Dollar-cost averaging, investing fixed amounts on schedule, removes the decision.',
-      'Also reframe: ask whether you would regret missing a 50% rise over 5 years. And satisfice, a term from Herbert Simon: pick a good enough low-cost index fund now instead of hunting forever for the best one.'
+        'Satisficing means picking the first option that is good enough, not hunting for the best one.',
+        'Pre-commitment means setting it up once, like investing on the 1st of every month. Then there is nothing left to decide.',
       ],
       [
-        { term: 'Pre-Commitment', definition: 'Making binding decisions in advance to remove the decision point from the moment of emotional influence. Includes automated investing, IPS rules, and dollar-cost averaging schedules.', example: 'Setting up automatic $1,000/month transfers to an index fund. The decision is made once, execution happens automatically, bypassing regret aversion every subsequent month.' },
-        { term: 'Satisficing', definition: 'Herbert Simon\'s decision strategy of choosing the first option that meets your minimum criteria, rather than exhaustively searching for the optimal choice. Produces faster, often better outcomes than maximizing.', example: 'Picking any low-cost S&P 500 index fund (all perform nearly identically) and investing immediately, rather than spending months comparing Vanguard, Fidelity, and Schwab to find the "best" one.' }
+        { term: 'Pre-Commitment', definition: 'Setting it up ahead of time so you don’t have to decide again.', example: 'You sign up for the race and tell everyone, so now you have to train.' },
+        { term: 'Satisficing', definition: 'Taking the first option that is good enough.', example: 'The first parking spot that’s close enough beats circling for the perfect one.' }
       ],
       'Three-column framework: (1) Pre-Commitment removes the decision point, (2) Reframing makes inaction costs vivid, (3) Satisficing reduces choice overload to simple criteria.',
       undefined,
       BF13_TEACH2,
       {
-        hint: 'Press each of the three defeats. They hit the paralysis at different moments: one before the decision arrives, one while you are staring at it, one by shrinking the menu you are staring at.',
-        recap: 'Regret aversion never actually loses you money, it just stops you making any, which is exactly why it hides. Sarah spent 35 years never being wrong and it cost her $2.2 million. Lesson 8 used choice architecture to nudge other people into better defaults. Here you aim it at yourself: a standing monthly order is a decision your frightened self does not get to reopen.',
+        recap: 'Waiting never shows up as a loss, so it hides. Set up a monthly amount once, and your nervous side doesn’t get a vote.',
       }
     ),
 
@@ -4191,21 +3918,21 @@ const lessons: PathwayLesson[] = [
       ['Why is omission bias so dangerous for long-term investors?','Omission bias makes inaction feel costless, you never "see" the $2.2M you didn\'t earn by not investing. But action-based losses are vivid and painful. This asymmetry means investors systematically underweight the cost of doing nothing, which is often the most expensive decision.', { stat: '$2.2M unseen', sprite: 'hourglass' }]
     ]),
 
-    ds('Put these steps for overcoming regret aversion in order:',[
-      'Acknowledge the bias, recognize that fear of regret, not rational analysis, is preventing action',
-      'Calculate the cost of inaction, make the opportunity cost of waiting vivid and concrete in dollar terms',
-      'Set satisficing criteria, define minimum requirements (e.g., low-cost index fund, under 0.1% expense ratio)',
-      'Choose the first option that meets criteria, stop seeking the "perfect" fund and pick "good enough"',
-      'Automate with pre-commitment, set up automatic monthly investments to remove future decision points'
+    ds('Stop waiting, step by step.',[
+      'Notice that fear is holding you back',
+      'Work out what waiting costs',
+      'Decide what "good enough" means',
+      'Pick the first one that fits',
+      'Make it automatic every month'
     ]),
 
-    sc('You have $80,000 to invest. You\'ve been researching for 4 months but can\'t decide between three index funds that all have expense ratios under 0.05%. Meanwhile, the market has risen 6%. What do you do?',[
-      {label:'Keep researching, the right fund choice is important and you need to be thorough',outcome:'Four months of analysis paralysis has already cost you approximately $4,800 in foregone returns (6% of $80K). The three funds you\'re comparing differ by hundredths of a percent in expense ratio, the performance difference over 30 years is less than $500. You\'ve lost $4,800 to save $500. This is maximizing behavior destroying wealth.',correct:false},
-      {label:'Pick any of the three funds RIGHT NOW (satisfice), invest the $80,000, and set up automatic monthly contributions going forward. The difference between the three funds is negligible, the cost of further delay is enormous.',outcome:'Perfect satisficing strategy. All three funds meet your criteria. The difference between them is trivial (< $500 over 30 years). The cost of further delay at 10%/year is ~$667/month. Investing today and automating future contributions captures compound returns while eliminating future decision points where regret aversion could strike again.',correct:true},
-      {label:'Invest $40,000 now and wait for a market correction to invest the rest',outcome:'This is regret aversion compromise, splitting the difference between action and inaction. Schwab\'s study shows immediate full investment outperforms partial investment strategies in the majority of historical periods. The $40K held back continues to earn cash rates while you wait for a correction that may not come for years.',correct:false}
+    sc('You have $80,000 to invest. Three cheap index funds look almost the same, and you’ve been comparing them for 4 months. What do you do?',[
+      {label:'Keep comparing, since the choice matters',outcome:'The market rose 6% while you compared. The funds are nearly the same.',correct:false},
+      {label:'Pick any one today and make it automatic',outcome:'Right. All three are good enough. Waiting costs more than picking the second best.',correct:true},
+      {label:'Put in half and wait for a drop',outcome:'Half of you is still waiting, and nobody knows when a drop will come.',correct:false}
     ]),
 
-    sl('According to Schwab\'s study, investing at the worst possible time every year for 20 years outperformed holding cash by approximately what percentage?',50,300,173,'%'),
+    sl('You invest $2,000 on the worst day of every year, for 20 years. How much more do you have than if you’d kept cash?',50,300,173,'%','About 173% more, in a study by Schwab. Even terrible timing beat waiting.'),
 
     tf([
       {s:'The cost of waiting in cash (regret aversion) is typically greater than the cost of imperfect market timing',a:true},
@@ -4223,15 +3950,15 @@ const lessons: PathwayLesson[] = [
       ['Cash Drag','1-2% annual return penalty from holding excess cash']
     ]),
 
-    q('An employee has been eligible for a 401(k) with 6% employer match for 3 years but hasn\'t enrolled because she can\'t decide between 30 fund options. She\'s forfeited approximately $18,000 in free employer matching. What combination of biases caused this, and what\'s the solution?',
+    q('Her job matches retirement savings, but she can’t choose between 30 funds. After 3 years she has missed $18,000 of free money. What is the best fix?',
       [
-        'She needs more financial education before investing',
-        'Regret aversion (fear of picking the wrong fund), the paradox of choice (30 options creating paralysis), and omission bias (not enrolling feels costless while it actually forfeited $18,000 in free money). The solution: satisfice by picking any target-date fund closest to her retirement year (a one-minute decision) and enroll TODAY. She can always change funds later, but she can never recover the $18,000 in forfeited matching.',
-        'She should ask her employer for fewer fund options',
-        'Her caution is justified given market uncertainty'
+        'Take a class on investing first',
+        'Pick a target-date fund and join today',
+        'Wait until there are fewer funds',
+        'Keep waiting, since markets are too risky now'
       ],
       1,
-      'This is a triple-bias tragedy: regret aversion (fear of wrong choice) + paradox of choice (30 options) + omission bias (inaction feels safe). The $18,000 in forfeited matching is guaranteed lost wealth from a decision that takes one minute, pick the target-date fund closest to your retirement year. The "wrong" target-date fund still captures employer matching. The "right" analysis that takes 3 years captures nothing.'
+      'A target-date fund is good enough, and picking it takes a minute. She can change funds later. She can’t get the missed match back.'
     ),
 
     simulationFinale(
@@ -4267,14 +3994,14 @@ const lessons: PathwayLesson[] = [
       'Regret aversion is unique among biases because it punishes inaction as much as action, but makes inaction feel safe. The omission bias hides the $2.2 million cost of "being careful." The paradox of choice turns an abundance of good options into paralysis. Hindsight bias creates false regret about decisions that were rational at the time. The antidotes are simple: pre-commit (automate), satisfice (pick good enough), and reframe (make inaction costs visible). Imperfect action in investing will almost always outperform perfect inaction.'
     ),
 
-    summaryCards('Regret Aversion & Decision Paralysis', [
+    summaryCards('The Cost of Waiting', [
       { takeaway: 'Imperfect action beats perfect inaction, the math is overwhelming', detail: 'Schwab\'s 20-year study: worst timer ($121K) beat cash holder ($44K) by 173%. The cost of waiting ($91K vs. immediate investing) was 5.7x the benefit of perfect timing ($16K). In investing, the biggest risk is not making a wrong decision, it\'s making no decision.' },
       { takeaway: 'Omission bias makes the most expensive decision feel free', detail: 'Not investing feels costless because you never "see" the money you didn\'t earn. But $100K in cash vs. invested over 20 years creates a $570K gap. The invisible cost of inaction dwarfs the visible cost of any single bad investment decision.' },
       { takeaway: 'Satisfice, pre-commit, and automate, the three antidotes to paralysis', detail: 'Pick the first fund that meets your criteria (satisfice). Set up automatic monthly investments (pre-commit). Remove future decision points where regret aversion can strike (automate). These three steps defeat analysis paralysis and capture decades of compound returns.' }
     ]),
 
     whatsNext(
-      'Regret Aversion & Decision Paralysis',
+      'The Cost of Waiting',
       'Status Quo Bias & Inertia',
       'You\'ll discover why investors stick with default options even when better alternatives exist, how inertia costs the average 401(k) participant $300,000+ over a career, and how understanding status quo bias can help you design better default choices for yourself.',
       25
@@ -4300,22 +4027,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 14, Status Quo Bias & Inertia
   // ═══════════════════════════════════════════════════════════════
-  L(14,'Status Quo Bias & Inertia',35,[
+  L(14,'Why We Never Change the Settings',35,[
     hookOpener(
-      'Status Quo Bias & Inertia',
-      'When Sweden launched its national premium pension in 2000, a nationwide ad campaign urged savers to pick their own funds, and 67% did. Once the campaign ended, new savers simply stayed in the default fund: after 2007, fewer than 2% chose for themselves. Same system, same freedom to choose. Default options control financial destiny.',
-      'By the end of this lesson, you\'ll understand how status quo bias traps investors in suboptimal portfolios, why changing from the default feels risky even when it\'s beneficial, and how to harness inertia to build wealth automatically.',
+      'Why We Never Change the Settings',
+      'Sweden let every new saver pick their own fund. Later on, fewer than 2 in 100 did. The rest took what they were given.',
+      'Find the settings that quietly cost you, and flip them.',
       'Bar chart comparing the share of Swedish savers left in the default pension fund: 33% at the 2000 launch vs 98% of new savers after 2007',
-      {
-        type: 'bars',
-        title: 'Default Power: Who Stays in the Default Fund',
-        items: [
-          { label: 'Launch, 2000', value: 34, displayValue: '33%', sprite: 'hourglass' },
-          { label: 'New savers, 2007+', value: 100, displayValue: '98%', sprite: 'magnet' }
-        ],
-        footer: 'Swedish premium pension (Cronqvist, Thaler & Yu 2018)',
-      
-      sentiment: 'negative', sprite: 'check-badge'}
+      { type: 'bars', title: 'Who Picked Their Own Fund?', items: [{ label: 'When it started, in 2000', value: 67, displayValue: '67 out of 100', sprite: 'compass', explain: 'There were ads everywhere, telling people to pick.' }, { label: 'New savers, by 2007', value: 2, displayValue: 'Only 2 out of 100', sprite: 'anchor', explain: 'They kept what they were given.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -4341,38 +4059,27 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The basics',
-      'Why We Stick With What We Have, Even When It Hurts',
+      'Stuck on the First Setting',
       [
-        'Status quo bias means preferring things as they are. Samuelson and Zeckhauser (1988) offered people a better portfolio, same risk, higher returns. Most kept the original. Loss aversion makes losing what you hold feel 2.5x worse than gaining.',
-      'That inertia leaves 401(k) money in default funds for decades. Thaler and Benartzi flipped it: employees pledged to save more from future raises. 78% joined, and saving rose from 3.5% to 13.6% over four pay increases.'
+        'Status quo bias means we like things how they are, even when a change would help. The default effect is sticking with whatever was picked for you.',
+        'You can use this for good. Save more tomorrow lets workers agree now to save more each time they get a raise. 78% said yes.',
       ],
       [
-        { term: 'Status Quo Bias', definition: 'The preference for the current state of affairs over change, even when the change would be beneficial. Driven by loss aversion, the endowment effect, and the cognitive effort required to evaluate alternatives.', example: 'Samuelson & Zeckhauser found that people randomly assigned a portfolio preferred to keep it, even when shown a better alternative. The current state FEELS right simply because it\'s current.' },
-        { term: 'Default Effect', definition: 'The powerful tendency for people to stick with pre-selected options. In 401(k) plans, the difference between opt-in and opt-out enrollment changes participation by 30-40 percentage points without changing the actual options available.', example: 'Companies that auto-enroll employees at 6% contribution with opt-out see 90%+ participation. Those requiring opt-in see 50-60%. Same plan, same employees, only the default changed.' },
-        { term: 'Save More Tomorrow', definition: 'Thaler and Benartzi\'s program that harnesses inertia by pre-committing employees to increase savings from future raises. Participation: 78%. Savings rate tripled from 3.5% to 13.6% because escalation was the default.', example: 'Instead of asking "Save 6% of your current salary" (painful now), asking "Save an extra 2% from your next raise" (painless future). Inertia keeps the escalation going automatically.' }
+        { term: 'Status Quo Bias', definition: 'Liking things the way they are, even when a change is better.', example: 'You sit in the same seat every day, and nobody ever assigned it to you.' },
+        { term: 'Default Effect', definition: 'Sticking with whatever was already selected.', example: 'The app came with notifications on, so you’ve been getting them for two years.' },
+        { term: 'Save More Tomorrow', definition: 'A plan where part of each future raise goes to savings on its own.', example: 'You promise a piece of your next raise. You never miss it, because you never had it.' }
       ],
       'Diagram showing two inertia paths: (1) Accidental inertia, default into money market fund, stays there for 30 years. (2) Designed inertia, default into target-date fund with auto-escalation, grows for 30 years.',
       undefined,
-      {
-        type: 'grid',
-        title: 'Save More Tomorrow: Harnessing Inertia',
-        items: [
-          { label: '3.5%', color: '#10B981', sprite: 'seedling', explain: 'Where every employee started. On a 50,000 dollar salary that is about 146 dollars a month, and without the program almost all of them would still be sitting on this number today.' },
-          { label: '5.5%', color: '#10B981', sprite: 'paycheck', explain: 'After the first raise, up 2 points. Take-home pay still went up that month, because the raise was bigger than the extra saving, so nobody had to feel poorer to get here.' },
-          { label: '9.4%', color: '#10B981', sprite: 'tree', explain: 'Partway through the escalation the rate has nearly tripled, and not one employee ever agreed to give up money that was already in their pocket.' },
-          { label: '13.6%', color: '#10B981', sprite: 'stack-cash', explain: 'By the last of the four pay raises the saving rate is 3.9 times the starting one. None of these jumps needed a fresh decision, because after the first signature, doing nothing was what kept the escalation running.' }
-        ],
-        footer: 'Inertia keeps escalation going automatically',
-      
-      sentiment: 'negative', sprite: 'ladder'}
+      { type: 'bars', title: 'Save More Tomorrow', items: [{ label: 'At the start', value: 3.5, displayValue: '3.5% saved', sprite: 'coin', explain: 'Most of these workers thought they couldn’t save more.' }, { label: 'After 4 raises', value: 13.6, displayValue: '13.6% saved', sprite: 'stack-cash', explain: 'The extra came out of raises, so their take-home pay never went down.' }], footer: 'They agreed once, then did nothing', sentiment: 'positive' }
     ),
 
     microCheck(
-      'A new employee is auto-enrolled in her company\'s 401(k) at a 3% contribution rate with a default money market fund. Two years later, she\'s still at 3% in the money market fund, earning 0.5%. A target-date fund would earn an estimated 8%. What bias explains this, and what has it cost?',
-      ['She made a rational choice to be conservative', 'Status quo bias and the default effect. She never actively chose the money market fund, it was the default, and inertia kept her there. Two years at 0.5% vs. 8% on her contributions has cost her significant returns. She\'s also under-saving at 3% when she could afford 6%+ and capture employer matching.', 'She should research more funds before switching', 'The money market fund is appropriate for her risk level'],
+      'Her job signed her up to save 3% in a fund earning 0.5%. Two years later nothing has changed, though a better fund earns about 8%. Why?',
+      ['She studied both funds and picked the safe one', 'It was already set, so she never changed it', 'She can’t switch funds after joining', 'The two funds pay about the same'],
       1,
-      'Correct! She never chose the money market fund, the default chose for her, and status quo bias kept her there. The default effect is so powerful that most employees never change their initial 401(k) settings. She\'s paying a 7.5% annual return gap (8% vs 0.5%) because switching requires active effort that inertia prevents. This is why smart companies auto-enroll into target-date funds, not money market funds.',
-      'This is the default effect at its most costly. She didn\'t choose the money market fund, she accepted the default, and inertia prevented change. The 7.5% annual return gap compounds dramatically over a career.'
+      'She never picked that fund. It was just there. That is the default effect, and it is costing her about 7.5% a year.',
+      'She never picked that fund. It was just there. That is the default effect, and it is costing her about 7.5% a year.'
     ),
 
     interactiveGraph(
@@ -4405,21 +4112,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Designing better defaults',
-      'How to Make Inertia Your Greatest Wealth-Building Ally',
+      'Check Your Settings Once a Year',
       [
-        'Set your defaults so doing nothing builds wealth: automatic contributions on payday, automatic rebalancing each quarter, automatic dividend reinvestment, automatic contribution increases. When the lazy choice is the smart choice, inertia works for you.',
-      'Once a year, audit every default: your 401(k) contribution rate, funds, bank interest, insurance, and advisor fees. Paying 1% where 0.03% buys the same thing is a loyalty penalty. UK regulators found switchers saved 15-30% a year.'
+        'A default audit is one hour a year spent checking your settings: savings rate, fund, bank, insurance and fees.',
+        'Staying put often costs you a loyalty penalty. People who switched insurance saved 15 to 30% a year.',
       ],
       [
-        { term: 'Default Audit', definition: 'An annual review of all financial default settings to ensure they remain optimal. Overcomes status quo bias by scheduling active evaluation of settings that inertia would otherwise freeze in place.', example: 'Discovering that your 401(k) is still at 3% contribution in a money market fund 5 years after enrollment, then switching to 10% in a target-date fund. The audit catches what inertia preserves.' },
-        { term: 'Loyalty Penalty', definition: 'The extra cost paid by long-term customers who don\'t switch providers, driven by status quo bias. Documented across banking, insurance, telecom, and energy, averaging 15-30% in excess costs.', example: 'Paying 1.2% annually for an advisor you chose 10 years ago, when comparable robo-advisors now charge 0.25%. The 0.95% difference on $500K is $4,750/year in loyalty penalty.' }
+        { term: 'Default Audit', definition: 'A yearly check of all the money settings you never look at.', example: 'One Sunday a year, you open every subscription and ask, "Do I still use this?"' },
+        { term: 'Loyalty Penalty', definition: 'The extra you pay for staying with the same company.', example: 'New customers get the good price. You’ve been there five years, and you pay more.' }
       ],
       'Checklist infographic showing the annual default audit: 401(k) rate, fund selection, advisor fees, bank rates, insurance, subscriptions, with estimated savings from switching each.',
       undefined,
       BF14_TEACH2,
       {
-        hint: 'Press each of the three bars to see what that default quietly charges you every year for doing nothing.',
-        recap: 'Inertia is not neutral. It has a direction, and if you did not choose it, somebody else did. Lesson 8 showed you choice architecture from the outside, as something designers do to other people. This is the same lever turned around on yourself: set the contribution, the fund and the account once, and the doing-nothing that currently costs 0.95% a year starts paying you instead.',
+        recap: 'Doing nothing always takes you somewhere. Pick good settings once, and doing nothing starts working for you.',
       }
     ),
 
@@ -4477,21 +4183,21 @@ const lessons: PathwayLesson[] = [
       ['What made Save More Tomorrow so successful?','It didn\'t fight inertia, it redirected it. By pre-committing employees to save more from FUTURE raises, the initial decision was painless (no immediate income reduction). Then inertia kept the escalation going automatically. 78% participated; savings tripled from 3.5% to 13.6%.', { stat: '3.5% to 13.6%', sprite: 'calendar' }]
     ]),
 
-    ds('Put these steps for a personal "default audit" in optimal order:',[
-      'List all financial defaults, 401(k) rate, fund selection, advisor fees, bank rates, insurance, subscriptions',
-      'Evaluate each default, is the current setting optimal, or has inertia preserved an outdated choice?',
-      'Research alternatives, for any suboptimal default, identify better options with specific numbers',
-      'Switch to optimal defaults, change contribution rates, funds, providers, or settings',
-      'Schedule the next audit, set a calendar reminder for 12 months to repeat the process'
+    ds('Do a yearly settings check, in order.',[
+      'List every setting: fund, bank, fees',
+      'Ask if each one is still good',
+      'Look for a better option',
+      'Switch the bad ones',
+      'Put next year’s check on the calendar'
     ]),
 
-    sc('You discover your 401(k) has been sitting in a money market fund earning 0.8% for 5 years since you were auto-enrolled. A target-date fund appropriate for your age would earn approximately 8%. Your balance is $35,000. What do you do?',[
-      {label:'Stay in the money market, it\'s safe and you haven\'t lost any money',outcome:'Status quo bias in action. You haven\'t "lost" money nominally, but you\'ve lost approximately $15,000 in foregone returns vs. the target-date fund over 5 years. Over the remaining 30 years of your career, this default will cost you $300,000+. "Safe" in this case means "guaranteed to underperform inflation."',correct:false},
-      {label:'Immediately switch to the age-appropriate target-date fund, increase your contribution rate to at least capture full employer matching, and enable auto-escalation. Then set a calendar reminder for an annual default audit.',outcome:'Comprehensive default override. You addressed all three status quo traps: wrong fund (money market → target-date), under-contribution (increase to capture match), and static rate (enable auto-escalation). The annual audit reminder ensures you never let inertia trap you again. This single action could add $300K+ to your retirement.',correct:true},
-      {label:'Switch to the target-date fund but keep your contribution rate the same, one change at a time',outcome:'Better than staying in the money market, but you\'re leaving money on the table. If you\'re below the employer match threshold, every month you delay is forfeited free money. The "one change at a time" approach is status quo bias compromising with rationality, but why make two decisions when you can make one comprehensive change today?',correct:false}
+    sc('Your $35,000 of retirement savings has sat for 5 years in a fund earning 0.8%. A fund made for your age earns about 8%. What do you do?',[
+      {label:'Leave it, since it hasn’t lost money',outcome:'It has missed years of growth. That is a loss you just can’t see.',correct:false},
+      {label:'Switch funds, raise my rate, and set a reminder',outcome:'Right. You fixed the fund, the rate and next year’s check in one go.',correct:true},
+      {label:'Switch the fund and leave the rest',outcome:'Better. But you may still be missing free money from your job.',correct:false}
     ]),
 
-    sl('According to Thaler & Benartzi\'s Save More Tomorrow program, what did the average savings rate increase to from an initial 3.5%?',3,20,13.6,'%'),
+    sl('Workers saved 3.5% of their pay. Then they agreed to save more with every raise. What did it reach?',3,20,13.6,'%','It took a little over 3 years, and their paychecks never got smaller.'),
 
     tf([
       {s:'Status quo bias keeps 76% of auto-enrolled 401(k) participants in their default fund indefinitely',a:true},
@@ -4509,15 +4215,15 @@ const lessons: PathwayLesson[] = [
       ['QDIA','Target-date funds replace money market as defaults']
     ]),
 
-    q('A company is deciding between two 401(k) default settings: (A) opt-in enrollment, money market fund default, or (B) auto-enrollment at 6% in a target-date fund with auto-escalation. Using the research on status quo bias, which option maximizes employee retirement wealth and why?',
+    q('A company picks how its retirement plan starts. Which setup leaves workers with the most money?',
       [
-        'Option A, employees should make their own choices',
-        'Option B, overwhelmingly. Auto-enrollment will increase participation from ~50% to ~86% (Madrian & Shea). 76% will stay in the target-date fund (much better than money market). Auto-escalation will triple average savings rates over time (Thaler & Benartzi). Combined, Option B will generate approximately $300,000-$500,000 more per employee over a career, because it harnesses status quo bias instead of fighting it.',
-        'Both options are equivalent, employees will optimize regardless',
-        'Option A is better because it respects employee autonomy'
+        'Workers must sign up, and pick a fund',
+        'Everyone starts at 6%, and it rises on its own',
+        'Workers sign up, then get put in a safe cash fund',
+        'It makes no difference in the end'
       ],
       1,
-      'The research is unambiguous: Option B generates dramatically more retirement wealth. Auto-enrollment captures 35%+ more participants. The target-date QDIA earns 7%+ more than money market. Auto-escalation triples contribution rates over time. The combined effect: $300K-$500K more per employee. Option A "respects autonomy" but delivers poverty-level retirement savings, because the majority of employees never overcome inertia to enroll.'
+      'Most people never touch the settings. So a good starting setup does the work, and anyone can still leave.'
     ),
 
     simulationFinale(
@@ -4553,14 +4259,14 @@ const lessons: PathwayLesson[] = [
       'Status quo bias is the most expensive invisible bias because it operates through INACTION. You don\'t feel the cost because you never made a "bad decision", you simply didn\'t make a good one. The antidote is the default audit: systematically evaluate every financial setting, not when you feel like it, but on a scheduled annual basis. The 2-3 hours spent on a default audit can unlock $5,000-$50,000+ per year in captured employer matching, reduced fees, higher interest, and better fund selection. Make the optimal choice the lazy choice, and let inertia build your wealth instead of destroying it.'
     ),
 
-    summaryCards('Status Quo Bias & Inertia', [
+    summaryCards('Why We Never Change the Settings', [
       { takeaway: 'Defaults are destiny, the pre-selected option becomes the permanent choice for 76% of people', detail: 'Auto-enrollment, auto-escalation, and fund defaults determine the retirement outcomes for the vast majority of employees. The single most impactful financial decision is often the default you accept without thinking, not the active choice you agonize over.' },
       { takeaway: 'Inertia can build wealth or destroy it, the difference is design', detail: 'Bad defaults (money market fund, 3% contribution, no escalation) compound into $300K+ losses. Good defaults (target-date fund, 6%+ contribution, auto-escalation) compound into $300K+ gains. The physics of inertia are identical, only the direction changes.' },
       { takeaway: 'An annual default audit is worth $5,000-$50,000+ per year', detail: '401(k) settings, advisor fees, bank rates, insurance, every financial product has a default that inertia preserves. Spending 2-3 hours annually evaluating and optimizing these defaults captures enormous value that status quo bias otherwise surrenders.' }
     ]),
 
     whatsNext(
-      'Status Quo Bias & Inertia',
+      'Why We Never Change the Settings',
       'Narrative Fallacy & Storytelling in Markets',
       'You\'ll discover why humans are hardwired to see stories in random data, how financial media constructs compelling narratives from noise, and why the best investment decisions ignore the story and follow the data.',
       25
@@ -4586,23 +4292,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 15, Narrative Fallacy & Storytelling in Markets
   // ═══════════════════════════════════════════════════════════════
-  L(15,'Narrative Fallacy & Storytelling in Markets',35,[
+  L(15,'The Story Comes After the Price',35,[
     hookOpener(
-      'Narrative Fallacy & Storytelling in Markets',
-      'After every market move, CNBC provides a compelling explanation: "Stocks fell on inflation fears" or "Markets rallied on strong earnings." But a 2019 study found that identical market movements on different days received completely opposite explanations, proving the narratives are created AFTER the fact to explain noise.',
-      'By the end of this lesson, you\'ll understand why your brain craves stories over statistics, how financial media manufactures narratives from random market noise, and why the most profitable investors ignore the story and follow the data.',
+      'The Story Comes After the Price',
+      '"Stocks fall on job fears." "Stocks fall on strong jobs." Same drop, opposite reasons. Who’s right?',
+      'Tell a good story apart from a good investment.',
       'Split panel showing identical 2% market drops with contradictory CNBC headlines on different days',
-      {
-        type: 'comparison',
-        title: 'Same Move, Different Story',
-        rows: [
-          { label: 'Monday: S&P -2%', value: '"Markets tumble on | recession fears as Fed | signals rate concerns"', explain: 'Read the cause it hands you: the Fed is nervous, so stocks fell 2 percent. Hold on to that, because Friday blames the opposite thing for the exact same number.' },
-          { label: 'Friday: S&P -2%', value: '"Stocks slide as strong | jobs data raises rate | hike expectations"', explain: 'Strong jobs data is good news about the economy, and it still got blamed for an identical 2 percent drop. Same number, opposite cause, both written after the close.' },
-          { label: 'Same 2% drop', value: 'Opposite "explanations" | The narrative is created AFTER the move | to satisfy your brain\\\'s need for a story | Hindsight narrative construction ≠ causal explanation', explain: 'The move was the same size both days, so at most one of these explanations can be true and probably neither is. The writer saw minus 2 percent first and went shopping for a reason second.' }
-        ],
-        footer: 'Hindsight narrative construction ≠ causal explanation',
-      
-      sentiment: 'negative'}
+      { type: 'comparison', title: 'Same Drop, Two Stories', rows: [{ label: 'Monday, down 2%', value: '"Fear of a slowdown"', explain: 'The price moved first. Then someone had to write a reason.' }, { label: 'Friday, down 2%', value: '"Jobs are too strong"', explain: 'The same size drop now gets the opposite reason.' }], footer: 'The story was written after the price moved', sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -4634,37 +4330,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The basics',
-      'Why Your Brain Writes Fiction About Random Data',
+      'Your Brain Makes Up Reasons',
       [
-        'Narrative fallacy, named by Nassim Nicholas Taleb in "The Black Swan," is your habit of inventing stories to explain events that are actually random. Pattern-spotting kept humans alive, but short-term market moves are mostly noise.',
-      'Media builds these stories after prices move: "Stocks rose on optimism about trade talks." Kahneman found detailed stories feel more likely than simple ones. A "revolutionary AI technology" stock feels better than a "diversified industrial company with 6% earnings growth".'
+        'Your brain hates "no reason," so it makes one up. That is the narrative fallacy. Making up the reason afterward is post-hoc rationalization.',
+        'Extra details make a story feel more likely, which is the conjunction fallacy. A story stock is one people buy for the story, not the numbers.',
       ],
       [
-        { term: 'Narrative Fallacy', definition: 'The tendency to construct stories and causal explanations for events that are random or too complex for simple narratives. Named by Nassim Taleb, our brains turn noise into signal through compelling but false stories.', example: 'After a 3% market drop, CNBC says "stocks fell on trade war fears." But if stocks had risen 3%, they\'d say "stocks climbed as investors shrugged off trade tensions." The narrative is retrofitted to the outcome.' },
-        { term: 'Post-Hoc Rationalization', definition: 'The act of creating an explanation AFTER an event occurs, then treating that explanation as though it was predictive. In markets, every price movement receives an "explanation" that was constructed after the fact.', example: 'Bitcoin drops 15% → "Investors fleeing crypto on regulatory concerns." Bitcoin rises 15% → "Institutional adoption drives crypto rally." Both narratives are constructed after the move, not before.' },
-        { term: 'Story Stock', definition: 'A stock whose valuation is driven primarily by a compelling narrative (disruptive technology, visionary CEO, market transformation) rather than by current earnings, cash flows, or fundamental metrics.', example: 'In 2021, Rivian IPO\'d at $150+ billion valuation with virtually zero revenue, because the narrative of "next Tesla" was worth more to investors than any financial data.' },
-        { term: 'Conjunction Fallacy', definition: 'Kahneman & Tversky\'s finding that people judge a detailed, story-rich scenario as MORE probable than a simple one, even when the detailed version is a strict subset (mathematically less likely).', example: '"A stock that uses AI to revolutionize healthcare and is led by a former Google engineer" feels more likely to succeed than "a profitable healthcare company", but the detailed version is mathematically less probable.' }
+        { term: 'Narrative Fallacy', definition: 'Making up a story to explain something that may just be random.', example: 'You wore green socks and won, so now they’re your lucky socks.' },
+        { term: 'Post-Hoc Rationalization', definition: 'Making up the reason after it already happened.', example: 'The market falls and the news says why by lunch. Yesterday, nobody could have told you.' },
+        { term: 'Story Stock', definition: 'A stock people buy because of an exciting story, not its sales or profits.', example: 'Everyone can tell you why it will change the world. Nobody can tell you what it earned.' },
+        { term: 'Conjunction Fallacy', definition: 'Thinking a detailed story is more likely than a simple one. It is really less likely.', example: '"It will rain" is always more likely than "it will rain and I’ll forget my umbrella."' }
       ],
       'Side-by-side comparison: left shows a financial news narrative with causal arrows and a compelling story; right shows the actual data, random walk with no clear pattern. The story was imposed on the noise.',
       undefined,
-      {
-        type: 'comparison',
-        title: 'Narrative vs. Reality in Markets',
-        rows: [
-          { label: 'The Narrative', value: '"Visionary CEO" | "Disruptive technology" | "Massive market opportunity" | "This changes everything" | Story drives price up 300%', explain: 'Four phrases, zero numbers, and they carried the price up 300 percent. That 300 percent is what the story alone was worth to buyers who never opened a filing.' },
-          { label: 'The Data', value: 'Revenue: $12M | Losses: -$200M/year | P/S ratio: 500x | Cash burn: 18 months | Fundamentals suggest 80% overvalued | When narrative and data diverge, data wins, eventually', explain: 'Do the division: 500 times sales on 12 million of revenue means the price already assumes revenue grows dozens of times over, while 18 months of cash says the company may not last long enough to try.' }
-        ],
-        footer: 'When narrative and data diverge, data wins, eventually',
-      
-      sentiment: 'negative'}
+      { type: 'comparison', title: 'The Story and the Numbers', rows: [{ label: 'The story', value: '"This changes everything"', explain: 'A great leader, a new idea, a huge market. None of these is a number.' }, { label: 'Sales', value: '$12 million a year', explain: 'This is what customers really pay.' }, { label: 'Losses', value: '$200 million a year', explain: 'It spends far more than it makes.' }, { label: 'Price', value: '500 times its sales', explain: 'You pay $500 for every $1 of sales.' }], footer: 'Check the numbers under the story', sentiment: 'negative' }
     ),
 
     microCheck(
-      'The S&P 500 drops 2.5% on a Tuesday. CNBC reports: "Stocks plunge as investors flee risk amid growing recession fears." The next day, the market rises 2.5%. CNBC reports: "Stocks rally as investors buy the dip, signaling confidence in economic resilience." What is the narrative fallacy at work here?',
-      ['Both reports are accurate analysis of investor motivations', 'Both narratives were constructed AFTER the price movement to satisfy the audience\'s need for a causal explanation. The reporters don\'t know why millions of individual trades occurred. They\'re imposing a story on noise. If Tuesday had been +2.5%, the "recession fears" narrative would have been replaced with "resilience." The market moved; the narrative was retrofitted.', 'Only one of the reports is accurate', 'Market movements always have clear causes'],
+      'Stocks drop 2.5% on Tuesday: "investors fear a slowdown." They rise 2.5% on Wednesday: "investors feel confident." What is going on?',
+      ['Both reasons are correct', 'Each reason was made up after the move', 'Only the first reason is correct', 'Lots of people changed their minds overnight'],
       1,
-      'Correct! Both narratives are post-hoc rationalizations. Financial media constructs compelling stories AFTER price movements because "the market moved randomly today due to the aggregate of millions of unrelated decisions" doesn\'t sell advertising. The narratives feel true because they activate your brain\'s pattern-recognition systems, but they\'re fiction imposed on noise.',
-      'Both narratives are retrofitted to the outcome. Financial media must explain every market movement, but most daily moves are noise without a single "cause." The narrative factory produces a story regardless of which direction the market moves, always sounding equally confident and authoritative.'
+      'Nobody knows why millions of people traded. The news has to say something, so it fits a reason to the move.',
+      'Nobody knows why millions of people traded. The news has to say something, so it fits a reason to the move.'
     ),
 
     interactiveGraph(
@@ -4697,21 +4384,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Narrative defense',
-      'How to Invest on Data, Not Stories',
+      'Two Quick Checks',
       [
-        'Split the story from the data. Write the narrative: visionary CEO, revolutionary technology, massive market. Then write the data: earnings, revenue growth, margins, valuation multiples, debt, cash flow. If the data cannot justify the price, you are buying a fantasy.',
-      'Apply the newspaper test: if "Company X misses revenue estimates by 5%" appears tomorrow, would you hold? Also watch universal stories, "AI will transform everything," "crypto is the future." When everyone believes, the story is already in the price.'
+        'Narrative vs. data analysis: write the story on one side and the numbers on the other. Do the numbers hold up the price?',
+        'Newspaper test: if bad news came out tomorrow, would you still want to own it?',
       ],
       [
-        { term: 'Narrative vs. Data Analysis', definition: 'The practice of separately evaluating the story (qualitative narrative) and the numbers (quantitative data) for any investment, then checking whether the data supports the narrative\'s implied valuation.', example: 'Narrative: "This company will disrupt a $500B market." Data: $12M revenue, -$200M annual losses, 18 months of cash. The data doesn\'t support the disruption narrative at a $50B valuation.' },
-        { term: 'Newspaper Test', definition: 'A thought experiment: if tomorrow\'s newspaper headline is negative about your investment, would you still hold? Tests whether conviction is based on durable data or fragile narrative.', example: 'If "CEO resigns unexpectedly" would cause you to panic sell, your thesis was built on the CEO narrative, not the company\'s fundamentals.' }
+        { term: 'Narrative vs. Data Analysis', definition: 'Looking at the story and the numbers separately, side by side.', example: 'The trailer looks amazing, so you check the reviews too.' },
+        { term: 'Newspaper Test', definition: 'Picture a bad headline about your stock. Would you still hold it?', example: '"Company loses its biggest customer." Does your stomach drop, or do you still like it?' }
       ],
       'Three-column defense framework: (1) Separate story from data, (2) Apply the newspaper test for narrative fragility, (3) Use contrarian narrative analysis to find mispricing.',
       undefined,
       BF15_TEACH2,
       {
-        hint: 'Press each of the three defenses to see what it makes you check before you buy.',
-        recap: 'All three defenses do one job: they force a number into a conversation that is running on adjectives. WeWork\'s story survived nine years, and a single filing showing 1.6 billion of losses ended it in weeks. The third defense is the herd from lesson 4 wearing a costume: once everyone can recite the story, everyone has already bought, so the story is the price and not the opportunity.',
+        recap: 'A story has no numbers in it. When everyone already knows the story, everyone has already bought, and the price shows it.',
       }
     ),
 
@@ -4769,21 +4455,21 @@ const lessons: PathwayLesson[] = [
       ['How does financial media contribute to the narrative fallacy?','Media constructs post-hoc explanations for every market movement: "stocks fell on inflation fears" or "markets rallied on earnings optimism." These explanations are created AFTER the move and would be different if the market had moved the opposite direction. Consuming these narratives creates false understanding and drives emotional trading.', { stat: 'Reason after', sprite: 'chat' }]
     ]),
 
-    ds('Put these steps for narrative-resistant investing in order:',[
-      'Identify the narrative, what is the compelling story driving interest in this investment?',
-      'Separate story from data, write down the narrative and the financial fundamentals separately',
-      'Check for narrative premium, is the valuation justified by data alone, or does it require the story to be true?',
-      'Apply the newspaper test, would a negative headline about this company change your thesis?',
-      'Assess narrative consensus, if "everyone" believes this story, it\'s likely fully priced in'
+    ds('Check a hot stock, step by step.',[
+      'Say the story in one line',
+      'Write the real numbers beside it',
+      'Ask if the numbers support the price',
+      'Picture a bad headline. Still in?',
+      'Ask if everyone already knows it'
     ]),
 
-    sc('You\'re watching CNBC and the host says: "Tech stocks surged 3% today as investors bet on AI transforming every industry. Our analysts say this is just the beginning, AI could add $15 trillion to the global economy." You feel a strong urge to buy tech stocks. What do you do?',[
-      {label:'Buy tech stocks immediately, the AI narrative is compelling and well-supported',outcome:'You\'re buying AFTER a 3% surge triggered by a narrative that\'s been widely known for months. The AI story has been priced into tech stocks for a long time. Buying on the day CNBC amplifies the narrative means you\'re likely buying at elevated prices driven by narrative momentum, not fundamental value. This is how retail investors consistently buy high.',correct:false},
-      {label:'Recognize the narrative fallacy: CNBC constructed a compelling story ("AI revolution") to explain a 3% move that could have been caused by any number of factors. Evaluate whether AI companies are fundamentally undervalued at CURRENT prices, not whether AI is exciting. If P/E ratios are 40x+ on AI narrative alone, the excitement is already priced in.',outcome:'Excellent narrative resistance. You separated the compelling story (AI will transform everything) from the investment question (are these stocks undervalued today?). CNBC\'s job is to create narratives that drive viewer engagement, not to provide investment advice. The AI story may be TRUE and the stocks may still be OVERVALUED, because the market already priced in the narrative.',correct:true},
-      {label:'Wait for AI stocks to pull back, then buy the dip',outcome:'This is still narrative-driven investing, you believe the AI story and are just trying to time entry. The question isn\'t when to buy AI stocks, it\'s whether their current valuations are justified by fundamentals. A 10% pullback on a 40x P/E stock is still overvalued relative to a 15x P/E boring industrial company.',correct:false}
+    sc('TV says "tech stocks jumped 3% today because AI will change everything. This is just the start!" You want to buy. What do you do?',[
+      {label:'Buy now, before it goes even higher',outcome:'The price already jumped. You’d be paying for a story everyone has heard.',correct:false},
+      {label:'Check the price without the story',outcome:'Right. AI may be huge, and the stock can still cost too much.',correct:true},
+      {label:'Wait for a small drop, then buy',outcome:'You’re still buying the story. You’re just waiting for a sale.',correct:false}
     ]),
 
-    sl('WeWork\'s valuation dropped from $47 billion to approximately what amount after its S-1 filing revealed the financial data?',0,50,8,'$ billion'),
+    sl('Investors said WeWork was worth $47 billion. Then it shared its real numbers. What was it worth soon after?',0,50,8,'$ billion','About $8 billion. The story was great. The numbers weren’t.'),
 
     tf([
       {s:'Daily financial news explanations for market movements are constructed after the fact and would change if the market had moved the opposite direction',a:true},
@@ -4801,15 +4487,15 @@ const lessons: PathwayLesson[] = [
       ['Conjunction Fallacy','Detailed stories feel more probable than simple ones']
     ]),
 
-    q('Warren Buffett famously said: "Be fearful when others are greedy, and greedy when others are fearful." Using narrative fallacy concepts, explain why this contrarian approach works.',
+    q('Warren Buffett used to say, be fearful when others are greedy, and greedy when others are fearful. Why does that work?',
       [
-        'Buffett has inside information that others don\'t',
-        'When "others are greedy," the bullish narrative has gone viral, everyone believes the story, which means it\'s fully priced in and assets are overvalued (narrative premium). When "others are fearful," the bearish narrative has gone viral, everyone believes the doom story, which means assets are undervalued (narrative discount). Buffett profits by recognizing that universal narratives create maximum mispricing in both directions. He buys data when others buy stories.',
-        'Buffett is always lucky with his timing',
-        'Contrarian investing is too risky for normal investors'
+        'He hears secrets that others don’t',
+        'Once everyone believes it, it’s in the price',
+        'He gets lucky with his timing each year',
+        'Scary stocks always go back up again'
       ],
       1,
-      'Buffett\'s approach is narrative contrarianism formalized. Universal greed = universal bullish narrative = maximum overvaluation = time to be cautious. Universal fear = universal bearish narrative = maximum undervaluation = time to buy. He doesn\'t react to stories, he reacts to the CONSENSUS of stories. When the narrative is universally believed, the mispricing is largest, and the contrarian position has the highest expected return.'
+      'If everyone is excited, everyone has bought, and prices are high. If everyone is scared, good companies can be cheap.'
     ),
 
     simulationFinale(
@@ -4845,14 +4531,14 @@ const lessons: PathwayLesson[] = [
       'The narrative fallacy is perhaps the most pervasive bias in investing because stories are the currency of human communication. We evolved to learn through narratives, bond through shared stories, and make sense of the world through cause-and-effect tales. But financial markets are too complex for simple stories. Daily price movements are noise explained by fiction. Company valuations are inflated by excitement and depressed by boredom. And the most profitable position is almost always opposite the consensus narrative. When the story is compelling, check the data. When the data is compelling, ignore the story.'
     ),
 
-    summaryCards('Narrative Fallacy & Storytelling in Markets', [
+    summaryCards('The Story Comes After the Price', [
       { takeaway: 'Financial narratives are constructed after events, not before them', detail: 'Daily market "explanations" are post-hoc rationalizations of noise. The same reporters would provide opposite explanations for opposite moves. Consuming these narratives creates false understanding and drives emotional trading. The most successful long-term investors explicitly ignore daily market stories.' },
       { takeaway: 'Compelling narratives create overvaluation, boring fundamentals create undervaluation', detail: 'Glamour stocks (best stories) underperform value stocks (boring stories) by 10-11% annually. WeWork\'s $47B narrative collapsed to $0. The more exciting the story, the higher the narrative premium you\'re paying, and the lower your expected returns.' },
       { takeaway: 'Universal narratives signal maximum mispricing, be a narrative contrarian', detail: 'When everyone believes the bullish story, assets are overvalued. When everyone believes the bearish story, assets are undervalued. Buffett\'s "fearful when greedy, greedy when fearful" is narrative contrarianism. The profit is in buying data when others are buying stories.' }
     ]),
 
     whatsNext(
-      'Narrative Fallacy & Storytelling in Markets',
+      'The Story Comes After the Price',
       'Attention Bias & Media Influence',
       'You\'ll discover how the media you consume determines the investments you consider, why attention-grabbing stocks consistently underperform ignored ones, and how to build an investment process that finds opportunities the crowd isn\'t looking at.',
       30
@@ -4878,22 +4564,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 16, Attention Bias & Media Influence
   // ═══════════════════════════════════════════════════════════════
-  L(16,'Attention Bias & Media Influence',40,[
+  L(16,'Why You Buy What You See',40,[
     hookOpener(
-      'Attention Bias & Media Influence',
-      'Brad Barber and Terrance Odean found that individual investors are net buyers of "attention-grabbing" stocks, those in the news, with extreme trading volume, or extreme returns. These attention-driven purchases underperform by an average of 1-2% over the following year.',
-      'By the end of this lesson, you\'ll understand how media exposure determines which stocks you buy, why attention-grabbing stocks systematically underperform, and how to build an investment process that looks where the crowd isn\'t looking.',
+      'Why You Buy What You See',
+      'There are over 6,000 stocks. You can probably name 100. How did you hear about those 100?',
+      'See how the news picks your stocks for you, and take back the choice.',
       'Chart of illustrative returns for attention-grabbing stocks vs. ignored stocks',
-      {
-        type: 'bars',
-        title: 'Attention Bias: Media Stocks vs. Ignored Stocks',
-        items: [
-          { label: 'In The News', value: 39, displayValue: '-1.2%', sprite: 'stock-ticker' },
-          { label: 'Under The Radar', value: 100, displayValue: '+3.1%', sprite: 'chart-up' }
-        ],
-        footer: 'Illustrative returns; buying pattern from Barber & Odean (2008)',
-      
-      sentiment: 'negative', sprite: 'magnet'}
+      { type: 'comparison', title: 'How Did You Hear About It?', rows: [{ label: 'It was on the news', value: 'So you looked it up', explain: 'So did everybody else who was watching.' }, { label: 'Your friend bought it', value: 'So you looked it up', explain: 'Now it feels like a good idea.' }, { label: 'It’s good, but boring', value: 'You’ve never heard of it', explain: 'And you’ll never know what you missed.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -4919,38 +4596,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The basics',
-      'How Media Exposure Controls Your Investment Menu',
+      'Loud Isn’t the Same as Good',
       [
-        'Attention bias means choosing what grabs your notice, not what fits best. Barber and Odean\'s 2008 study "All That Glitters" found investors are net buyers of stocks in the news, with unusual trading volume, or with extreme daily returns.',
-      'The bias hits buying, not selling: when selling you only look at stocks you own. Attention driven purchases underperformed by 1-2% over the next year. Ignored stocks stay cheap because no crowd inflated their prices.'
+        'Attention bias means picking what you noticed, not what fits best. Loud things stand out, which is the salience effect. Easy-to-remember things feel common, which is the availability heuristic.',
+        'Stocks in the news did 1 to 2% worse the next year. Quiet ones can be cheaper: the neglected stock effect.',
       ],
       [
-        { term: 'Attention Bias', definition: 'The tendency to overweight salient, recent, or attention-grabbing information in decisions while underweighting less visible but potentially more relevant information.', example: 'Buying Tesla because it\'s in the news daily, while ignoring a water utility company trading at 8x earnings that nobody has heard of.' },
-        { term: 'Salience Effect', definition: 'The cognitive tendency for prominent, easily recalled, or emotionally vivid information to disproportionately influence judgment. Recent news, extreme events, and media-featured stories are maximally salient.', example: 'After a plane crash, people dramatically overestimate flying risk (salient) while underestimating driving risk (not salient), even though driving is 100x more dangerous.' },
-        { term: 'Availability Heuristic', definition: 'Kahneman & Tversky\'s finding that people estimate the probability of events based on how easily examples come to mind, rather than actual statistical frequency. Media-covered stocks come to mind easily, making them feel like better investments.', example: 'You can name 5 tech stocks instantly (high availability) but struggle to name one water treatment company. Your portfolio reflects this availability bias.' },
-        { term: 'Neglected Stock Effect', definition: 'The documented tendency for stocks with low analyst coverage and media attention to outperform stocks with high coverage, because neglect creates undervaluation while attention creates overvaluation.', example: 'Small-cap stocks with zero analyst coverage have historically outperformed large-caps with 30+ analysts by 2-5% annually, the "neglected firm effect."' }
+        { term: 'Attention Bias', definition: 'Choosing from what caught your eye instead of from everything there is.', example: 'You pick from the songs on the front page, and never scroll down.' },
+        { term: 'Salience Effect', definition: 'Loud, bright or scary things get more of your attention than they should.', example: 'One loud kid makes the whole class seem loud.' },
+        { term: 'Availability Heuristic', definition: 'Thinking something is common because it is easy to remember.', example: 'After a shark movie, you’re scared to swim, even though almost nobody gets bitten.' },
+        { term: 'Neglected Stock Effect', definition: 'Stocks nobody talks about can be cheaper, because no crowd pushed them up.', example: 'The best tacos in town are at the place with no sign and no line.' }
       ],
       'Funnel diagram: 6,000+ stocks at top → media filter removes 95% → attention bias leaves only 50-100 stocks you\'ve heard of → your "investment universe" is a tiny, overpriced subset of the actual market.',
       undefined,
-      {
-        type: 'flow',
-        title: 'The Attention Funnel',
-        nodes: [
-          { label: '6,000+ listed stocks', value: 'The full investable market', color: '#3B82F6', sprite: 'factory', explain: 'Every one of these 6,000 is a real company you are allowed to buy today. Nothing blocks you from owning number 5,999 except that you have never heard its name.' },
-          { label: 'Media filter', value: 'News covers maybe 5% of them', color: '#F59E0B', sprite: 'newspaper', explain: '5% of 6,000 is about 300 companies. Every headline you will ever read is drawn from that same small pool, so 5,700 businesses never even get considered.' },
-          { label: '50-100 stocks you know', value: 'Your real investment menu', color: '#EF4444', sprite: 'star', explain: 'You are not picking from 6,000. You are picking from roughly 1 in 80 of them, and a stranger in a newsroom decided which 1.' },
-          { label: 'Attention premium', value: 'Crowded names underperform 1-2%/yr', color: '#EF4444', sprite: 'price-tag', explain: 'That 1 to 2% is not the company doing badly. It is the extra you paid because thousands of people bought the same name on the same day you saw it.' }
-        ],
-        footer: '99% of opportunities filtered out by attention', sprite: 'funnel'
-      }
+      { type: 'flow', title: 'How the News Picks for You', nodes: [{ label: '6,000 stocks', value: 'Everything you could buy', sprite: 'crowd', explain: 'Most of these companies never make the news at all.' }, { label: 'The news', value: 'Shows the loudest few', sprite: 'newspaper', explain: 'Big jumps, big crashes and famous names get the space.' }, { label: 'Your list', value: 'About 100 you can name', sprite: 'phone', explain: 'You think you chose from everything. You chose from what you saw.' }] }
     ),
 
     microCheck(
-      'A stock appears on CNBC\'s "Top Picks" list and jumps 8% that day on 5x normal volume. You feel a strong urge to buy. Using attention bias research, what is likely to happen to this stock over the next year?',
-      ['It will continue to outperform since it was recommended by experts', 'Barber & Odean\'s research predicts this attention-grabbing stock will underperform by 1-2% over the next year. The CNBC appearance triggered attention-driven buying from thousands of retail investors, pushing the price above fundamental value. The 8% jump represents attention premium, not fundamental value creation. As attention fades, the price will likely revert.', 'It will stay at the elevated price', 'CNBC recommendations have no effect on stock prices'],
+      'A stock is on TV as a "top pick" and jumps 8% that day. You want to buy. What does the research say about the next year?',
+      ['It usually keeps beating the market for a while', 'It usually does a bit worse than the market', 'It usually stays right where it is', 'TV has no effect on stock prices'],
       1,
-      'Correct! The CNBC feature is a textbook attention trigger: news coverage + extreme volume + extreme return. Barber & Odean showed that these attention-driven purchases systematically underperform. Thousands of retail investors simultaneously buying the same "attention stock" creates temporary overvaluation that reverts over the following year.',
-      'The attention-driven price spike is temporary. When many investors simultaneously buy the same stock because it\'s "in the news," they push the price above fundamental value. The attention fades, new investors stop arriving, and the price reverts to where fundamentals support it, typically 1-2% below the attention-inflated level.'
+      'Thousands of people saw it too, and their buying pushed the price up. When the attention fades, so does the extra price.',
+      'Thousands of people saw it too, and their buying pushed the price up. When the attention fades, so does the extra price.'
     ),
 
     interactiveGraph(
@@ -4983,21 +4650,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Building attention-resistant portfolios',
-      'How to Find Opportunities Where the Crowd Isn\'t Looking',
+      'Look Where Others Don’t',
       [
-        'The US has over 6,000 listed stocks. You can probably name 100-200, the ones the media covers. The other 5,800+ are invisible to you and to most retail investors, so no hype has inflated their prices.',
-      'Screen instead: start with every stock and filter by numbers. Try P/E, price divided by profit, below 15, free cash flow yield above 6%, debt-to-equity below 0.5, revenue growth above 5%. News readers trade more and earn less.'
+        'Quantitative screening starts with all 6,000 stocks and filters them by numbers, like profit and debt.',
+        'An information diet means less daily news. People who follow more news trade more, and earn less.',
       ],
       [
-        { term: 'Quantitative Screening', definition: 'The process of filtering stocks using fundamental financial criteria (P/E, cash flow, margins, growth) rather than media coverage or narrative appeal. Surfaces opportunities in the ignored corners of the market.', example: 'Screening for P/E < 12, FCF yield > 7%, and debt/equity < 0.5 reveals 50 companies you\'ve never heard of, and that\'s the point. They\'re undervalued because attention hasn\'t found them.' },
-        { term: 'Information Diet', definition: 'The deliberate practice of limiting financial news consumption to reduce attention bias, emotional trading triggers, and the illusion of being informed. Replace quantity with quality, quarterly reviews over daily news.', example: 'Buffett reads annual reports, not CNBC. He spends 80% of his day reading, but almost none of it is financial news. His information diet focuses on fundamentals, not headlines.' }
+        { term: 'Quantitative Screening', definition: 'Filtering every stock by numbers, so the news doesn’t choose for you.', example: 'You filter for "under $50, size 9, good reviews" before you look at any shoe.' },
+        { term: 'Information Diet', definition: 'Choosing to read less daily market news.', example: 'You check the news once a day, not every ten minutes.' }
       ],
       'Inverted funnel: start with 6,000+ stocks, apply quantitative criteria, filter to 50 ignored opportunities, then evaluate fundamentals. The opposite of the attention funnel.',
       undefined,
       BF16_TEACH2,
       {
-        hint: 'Press each of the three stages. The part worth noticing is that this funnel starts with the exact same 6,000 stocks as the one that handed you headlines.',
-        recap: 'Both funnels start at 6,000 and end near 50. The only thing that changes is who does the cutting: a newsroom, or a screen you wrote yourself. Attention-picked names have cost 1 to 2% a year while ignored ones paid 2 to 5% more, and that gap is a price difference, not a company difference. Lesson 15 showed how a good story bends your judgment. Attention decides which stories ever reach you.',
+        recap: 'Either the news narrows down 6,000 stocks for you, or you do it with your own filter. Make it yours.',
       }
     ),
 
@@ -5055,21 +4721,21 @@ const lessons: PathwayLesson[] = [
       ['Why does consuming more financial news lead to LOWER investment returns?','News consumption triggers attention bias (buy what you see), recency bias (overweight recent events), and emotional reactions (panic on fear, buy on excitement). These biases drive more frequent trading, which Odean proved costs 6.5% annually. Less news → less trading → better returns.', { stat: '6.5% a year lost to trading', sprite: 'chat' }]
     ]),
 
-    ds('Put these attention-resistant investing steps in order:',[
-      'Recognize your attention bubble, list your holdings and note which ones came from media versus screens',
-      'Limit financial news consumption, replace daily news with quarterly fundamental reviews',
-      'Build quantitative screens, define fundamental criteria (P/E, cash flow, growth) independent of media',
-      'Evaluate screened opportunities, research companies that pass your filter regardless of media coverage',
-      'Rebalance toward fundamentals, gradually shift from attention-driven holdings to fundamentally-selected ones'
+    ds('Take back your attention, step by step.',[
+      'Notice where you heard of each stock',
+      'Cut down on daily news',
+      'Write a filter using numbers',
+      'Research whatever passes the filter',
+      'Slowly swap hyped picks for good ones'
     ]),
 
-    sc('A stock you\'ve never heard of passes your fundamental screen: P/E of 10, free cash flow yield of 8%, growing revenue 7% annually, zero debt. A stock you saw featured on CNBC last week has a P/E of 35, negative free cash flow, but an exciting AI narrative. Which do you investigate further?',[
-      {label:'The CNBC-featured AI stock, the narrative is compelling and the media coverage validates the opportunity',outcome:'Attention bias at work. The CNBC stock grabbed your attention, but at P/E 35 with negative cash flow, you\'re paying a massive premium for the narrative. Barber & Odean predict this attention-driven purchase will underperform. The media coverage doesn\'t validate, it inflates.',correct:false},
-      {label:'The unknown screened stock, P/E of 10, 8% FCF yield, 7% growth, and zero debt are outstanding fundamentals. It\'s cheap BECAUSE nobody is paying attention to it (neglected firm effect). This is exactly the type of opportunity that attention-resistant investing discovers.',outcome:'Perfect attention-resistant investing. You chose the fundamentally superior stock that your screen surfaced, not the one that media surfaced. A P/E of 10 vs. 35 means you\'re paying 3.5x less for each dollar of earnings. The neglected firm effect predicts this ignored stock will outperform the attention-grabbing one by 2-5% annually.',correct:true},
-      {label:'Both, diversification means buying different types of stocks',outcome:'Not all diversification is equal. Buying one undervalued stock and one overvalued stock doesn\'t average to "good", it averages to "mediocre." The fundamental screen identified genuine value; the CNBC feature identified attention. Mixing the two dilutes the advantage of your screening process.',correct:false}
+    sc('Stock A is unknown: low price, growing sales, no debt. Stock B was on TV last week: high price, losing cash, exciting AI story. Which do you look into first?',[
+      {label:'Stock B, since experts are talking about it',outcome:'TV noticed it. That isn’t the same as it being good.',correct:false},
+      {label:'Stock A, since the numbers look better',outcome:'Right. It may be cheap because nobody is watching. Still check why.',correct:true},
+      {label:'Buy both, to spread the risk',outcome:'Adding an overpriced stock doesn’t make you safer.',correct:false}
     ]),
 
-    sl('According to the neglected firm effect, stocks with zero analyst coverage outperform those with 30+ analysts by approximately what range annually?',0,10,3,'%'),
+    sl('Stocks that were never in the news did better than the ones always in it. By how much a year?',0,10,3,'%','About 3% a year, in one study from 2009. Later studies found less, so don’t count on it.'),
 
     tf([
       {s:'Individual investors are net buyers of attention-grabbing stocks, which then underperform by 1-2%',a:true},
@@ -5087,15 +4753,15 @@ const lessons: PathwayLesson[] = [
       ['Quantitative Screening','Fundamental filters bypass attention bias']
     ]),
 
-    q('A colleague proudly says: "I read the Financial Times, watch CNBC for 2 hours daily, follow 50 finance accounts on Twitter, and subscribe to 8 investing newsletters. I\'m one of the most informed investors I know." Using attention bias research, is being "informed" actually helping his returns?',
+    q('A coworker watches market news 2 hours a day and follows 50 finance accounts. Is that helping his results?',
       [
-        'Yes, more information always leads to better investment decisions',
-        'Almost certainly not. His extreme media consumption is maximizing attention bias (he only considers stocks in the news), recency bias (recent headlines dominate his thinking), and emotional trading triggers (fear and excitement from daily coverage). Studies show investors who consume more news trade more frequently and earn lower returns. He\'s confusing feeling informed with being informed. Buffett reads annual reports, not daily headlines.',
-        'He should add more sources for even broader coverage',
-        'His information advantage will show in long-term returns'
+        'Yes, more news means better choices',
+        'Probably not, since news makes people trade more',
+        'Yes, but only if he adds more sources',
+        'It makes no difference either way'
       ],
       1,
-      'Maximum media consumption creates maximum attention bias, his investment universe is entirely defined by what the media covers. His "informed" feeling is the illusion of knowledge (Slovic: more information increases confidence, not accuracy). Every headline triggers potential buying or selling impulses. The most informed investors consume the LEAST daily news and the MOST fundamental analysis of specific companies.'
+      'He feels informed, but he only sees what is loud. More headlines mean more trades, and more trades usually mean less money.'
     ),
 
     simulationFinale(
@@ -5131,14 +4797,14 @@ const lessons: PathwayLesson[] = [
       'Attention bias is the gateway drug to every other investing mistake. It determines which stocks enter your consideration set, which means it determines everything that follows. If your "investment universe" is defined by CNBC, Reddit, and social gatherings, you\'re competing for the same overpriced stocks as millions of other attention-driven investors. The 1-2% underperformance from attention-driven buying compounds to enormous wealth destruction over decades. The antidote is systematic: build screens, limit news consumption, and accept that the most profitable investments are usually the ones nobody is talking about.'
     ),
 
-    summaryCards('Attention Bias & Media Influence', [
+    summaryCards('Why You Buy What You See', [
       { takeaway: 'Media exposure determines your investment menu, and it\'s an overpriced menu', detail: 'Of 6,000+ stocks, you\'ve heard of maybe 200. Attention bias means you only buy from this tiny, media-selected, overpriced subset. The other 5,800 stocks, many fundamentally superior, are invisible to you. Quantitative screens expand your universe to where value actually lives.' },
       { takeaway: 'Attention-grabbing stocks underperform; neglected stocks outperform', detail: 'Barber & Odean: attention purchases underperform by 1-2% annually. Neglected firm effect: ignored stocks outperform by 2-5% annually. The combined gap is 3-7% per year, a massive edge available to anyone willing to look where the crowd isn\'t looking.' },
       { takeaway: 'Less financial news = better investment returns', detail: 'Studies consistently show that more news consumption leads to more trading and lower returns. Replace daily CNBC with quarterly fundamental reviews. Buffett reads annual reports, not headlines. Your information diet is an investment decision, optimize it for returns, not for feeling informed.' }
     ]),
 
     whatsNext(
-      'Attention Bias & Media Influence',
+      'Why You Buy What You See',
       'Disposition Effect: Selling Winners Too Early',
       'You\'ll discover why investors consistently sell their best stocks too soon and hold their worst stocks too long, how the disposition effect reduces portfolio returns by 3-5% annually, and how to build a selling discipline that lets winners run.',
       30
@@ -5164,22 +4830,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 17, Disposition Effect: Selling Winners Too Early
   // ═══════════════════════════════════════════════════════════════
-  L(17,'Disposition Effect: Selling Winners Too Early',40,[
+  L(17,'Why We Sell the Good Ones',40,[
     hookOpener(
-      'Disposition Effect: Selling Winners Too Early',
-      'Terrance Odean\'s landmark 1998 study of 10,000 brokerage accounts found that investors are 50% more likely to sell a winning stock than a losing one. This "disposition effect" costs the average investor 3-5% annually, winners sold early go on to outperform losers held stubbornly by an average of 3.4% over the next year.',
-      'By the end of this lesson, you\'ll understand why your brain urges you to lock in gains and avoid realizing losses, how the disposition effect systematically destroys portfolio returns, and how to build selling rules that let winners run and cut losers short.',
+      'Why We Sell the Good Ones',
+      'You own two stocks. One is up, one is down, and you need cash. Most people sell the wrong one.',
+      'Learn when to sell, without looking at what you paid.',
       'Bar chart comparing probability of selling winners vs. losers from Odean 1998 study',
-      {
-        type: 'bars',
-        title: 'Disposition Effect: Selling Probability',
-        items: [
-          { label: 'Winners', value: 100, displayValue: '14.8%', sprite: 'chart-up', explain: 'This tall bar is the 14.8 percent. Out of every 100 winning positions people were sitting on, about 15 got sold. Selling a gain feels like collecting a prize, so the bar runs full height.' },
-          { label: 'Losers', value: 66, displayValue: '9.8%', sprite: 'chart-down', explain: 'The shorter bar is the losing positions, and at 66 percent of the first bar\'s height it stands for the 9.8 percent of losers sold. Same people, same months, and the losers got sold about two thirds as often as the winners.' }
-        ],
-        footer: 'Source: Odean (1998), 10,000 brokerage accounts',
-      
-      sentiment: 'negative', sprite: 'scale-tip'}
+      { type: 'comparison', title: 'You Need Cash. Which One Goes?', rows: [{ label: 'It’s up $500', value: '“Sell it! I won!”', explain: 'It feels great to be right.' }, { label: 'It’s down $500', value: '“I’ll wait for it.”', explain: 'If you sell it, you have to admit you were wrong.' }, { label: 'What you should ask', value: '“Which one’s better now?”', explain: 'It doesn’t matter what you paid.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -5213,38 +4870,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The basics',
-      'Why You Sell Your Best Stocks Too Soon',
+      'Cashing In Wins, Hiding From Losses',
       [
-        'Named by Shefrin and Statman (1985), the disposition effect means selling winners, stocks that gained, and holding losers. Odean (1998) studied 10,000 brokerage accounts: people were 50% likelier to sell a winner.',
-      'Those winners beat the losers by 3.4% over 12 months. Up 15%, you lock in. Down 30%, you hold and hope, because sliding to 40% hurts less than the first 10%. Tax bills also arrive sooner.'
+        'The disposition effect means selling winners too soon and keeping losers too long. People were 50% more likely to sell a winner.',
+        'You compare everything to what you paid: Reference point dependence. The prospect theory value function draws that feeling. Selling a loser can even cut taxes: Tax-loss harvesting.',
       ],
       [
-        { term: 'Disposition Effect', definition: 'The tendency to sell winning investments too early and hold losing investments too long. Named by Shefrin & Statman (1985), empirically proven by Odean (1998).', example: 'Selling a stock up 15% to "lock in gains" while holding a stock down 40% because "it might come back." The winner sold outperforms the loser held by 3.4% over the next year.' },
-        { term: 'Prospect Theory Value Function', definition: 'Kahneman & Tversky\'s S-shaped function showing that gains have diminishing marginal value (concave) while losses show diminishing marginal pain (convex), driving risk aversion in gains and risk seeking in losses.', example: 'The jump from $0 to +$1,000 feels great. The jump from +$9,000 to +$10,000 feels much less significant. This is why you want to "lock in" gains before the feeling fades.' },
-        { term: 'Reference Point Dependence', definition: 'The tendency to evaluate outcomes relative to a reference point (usually purchase price) rather than in absolute terms. Gains and losses are defined relative to this anchor.', example: 'A stock at $80 that you bought at $60 feels like a "winner." The same stock at $80 bought at $100 feels like a "loser." The stock\'s intrinsic value hasn\'t changed, only your reference point.' },
-        { term: 'Tax-Loss Harvesting', definition: 'The rational strategy of selling losing positions to realize capital losses that offset capital gains, reducing tax liability. The exact opposite of what the disposition effect causes investors to do.', example: 'Selling a stock down 20% to capture the tax loss, while holding a winner to defer the capital gains tax. Disposition-effect investors do the reverse, paying MORE taxes.' }
+        { term: 'Disposition Effect', definition: 'Selling winners too early and holding losers too long.', example: 'You brag about the stock you sold for a win, and never mention the one you’re still stuck with.' },
+        { term: 'Prospect Theory Value Function', definition: 'The curve that shows how strongly a win or a loss is felt.', example: 'Going from $0 to $100 is exciting. Going from $900 to $1,000 is just nice.' },
+        { term: 'Reference Point Dependence', definition: 'Judging a stock by the price you paid instead of what it’s worth now.', example: 'You won’t sell your bike for $80 because you paid $200. The buyer doesn’t care what you paid.' },
+        { term: 'Tax-Loss Harvesting', definition: 'Selling something at a loss so you owe less tax.', example: 'You made money on one stock and lost on another. Selling both can shrink the tax.' }
       ],
       'S-shaped prospect theory value function showing concavity in gains (diminishing pleasure) and convexity in losses (diminishing pain), with a steeper slope for losses than gains.',
       undefined,
-      {
-        type: 'comparison',
-        title: 'Disposition Effect: What Odean Found in 10,000 Accounts',
-        rows: [
-          { label: 'Proportion of gains realized (winners sold)', value: '14.8%', percent: 100, explain: 'Nobody was asked what they did. Odean counted 10,000 real accounts, and roughly 15 of every 100 winners on hand were sold off in the period.' },
-          { label: 'Proportion of losses realized (losers sold)', value: '9.8%', percent: 66, explain: 'Put 14.8 over 9.8 and you get about 1.5. That is where the famous number comes from: a winner was 50 percent likelier to be sold than a loser, in the same accounts, in the same week.' },
-          { label: 'Return gap, sold winners vs held losers', value: '3.4% over the next 12 months', explain: 'The stocks people sold went on to beat the stocks people kept by 3.4 percent over the next year. So the trade was wrong twice: the better company left the portfolio, and the worse one stayed and charged 3.4 percent for the privilege.' }
-        ],
-        footer: 'Investors sell their best stocks and keep their worst',
-
-      sentiment: 'negative'}
+      { type: 'bars', title: 'Which Stocks Did People Sell?', items: [{ label: 'Of their winners', value: 14.8, displayValue: '14.8% sold', sprite: 'trophy', explain: 'Selling a winner feels great, so people do it more.' }, { label: 'Of their losers', value: 9.8, displayValue: '9.8% sold', sprite: 'chain-break', explain: 'Selling a loser means admitting you were wrong, so people wait.' }], sentiment: 'negative' }
     ),
 
     microCheck(
-      'You bought Stock A at $50, now at $65 (up 30%). You bought Stock B at $80, now at $55 (down 31%). You need to raise cash by selling one. Which does the disposition effect predict you\'ll sell, and what does research say you SHOULD do?',
-      ['Sell Stock B (the loser), disposition effect says sell losers', 'The disposition effect predicts you\'ll sell Stock A (the winner) to lock in your 30% gain, while holding Stock B hoping it recovers. But research says you should do the opposite: evaluate which stock has better forward prospects regardless of purchase price, and consider selling Stock B to harvest the tax loss.', 'Sell whichever has lower volume', 'Hold both and borrow the cash instead'],
+      'Stock A is up 30%. Stock B is down 31%. You must sell one. What do most people do, and what should they do?',
+      ['Sell B, and that is always the right one', 'Sell A, but they should compare both futures', 'Sell whichever one trades the least each day', 'Sell neither, and borrow the cash instead'],
       1,
-      'Correct! The disposition effect predicts selling the winner (pleasure of locking in gains) and holding the loser (pain avoidance of realizing losses). Odean proved this costs 3.4% in subsequent returns. The rational approach ignores purchase price entirely and evaluates forward-looking fundamentals plus tax efficiency.',
-      'The disposition effect specifically predicts selling winners and holding losers. Your purchase price is irrelevant to a stock\'s future returns, it\'s just a psychological anchor. Odean found that sold winners outperform held losers by 3.4%, proving this bias is extremely costly.'
+      'Selling the winner feels good. But what you paid says nothing about what comes next. Compare the two from today.',
+      'Selling the winner feels good. But what you paid says nothing about what comes next. Compare the two from today.'
     ),
 
     interactiveGraph(
@@ -5277,21 +4924,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Overcoming the disposition effect',
-      'Rules That Force You to Let Winners Run',
+      'Set the Rule Before You Buy',
       [
-        'Decide sell rules before you buy: sell if revenue growth falls below 5% for two quarters, or if the P/E, price divided by earnings, tops 40. Ask: would you buy this today? Purchase price is irrelevant.',
-      'A 25% trailing stop sells only if the stock falls 25% from its high. Rise from $50 to $200 and the stop at $150 still locks a 200% gain, versus selling at $60 for 20% and missing 233%.'
+        'Pre-commitment means deciding when you’ll sell before you even buy.',
+        'A trailing stop sells only if the price drops a set amount from its highest point. Winners keep running until they really turn.',
       ],
       [
-        { term: 'Pre-Commitment', definition: 'Establishing specific sell criteria at the time of purchase, before emotions are engaged. Written rules override emotional impulses when the disposition effect strikes.', example: 'At purchase: "I will sell if quarterly revenue growth drops below 5% OR if P/E exceeds 35." This removes purchase price from the sell decision entirely.' },
-        { term: 'Trailing Stop', definition: 'An order that sells a stock if it drops a specified percentage from its highest price since purchase. Lets winners run while providing mechanical downside protection.', example: 'A 25% trailing stop on a stock that rises from $50 to $200 triggers a sell at $150, locking in 200% instead of the 20% gain the disposition effect would have accepted.' }
+        { term: 'Pre-Commitment', definition: 'Writing down your selling rule before you buy.', example: '"I’ll sell if sales drop two years in a row." You write that down before you buy.' },
+        { term: 'Trailing Stop', definition: 'An order to sell if the price falls a set amount from its highest point.', example: 'It’s like a net that follows you up the ladder, and never moves back down.' }
       ],
       'Decision tree: "Should I sell?" → "Is my original thesis still valid?" → If YES: hold regardless of gain size. If NO: sell regardless of loss size. Purchase price appears nowhere in the tree.',
       undefined,
       BF17_TEACH2,
       {
-        hint: 'Press each of the three rules. Every one of them is built to do the same job: keep the price you paid out of the decision to sell.',
-        recap: 'The disposition effect is the prospect theory curve from lesson 7 showing up in a brokerage statement. The curve flattens on the way up, so a gain feels finished and you cash it. It flattens on the way down, so another 10 percent of loss feels survivable and you wait. Odean measured what that does: 14.8 percent of winners sold against 9.8 percent of losers, and the winners you let go beat the losers you kept by 3.4 percent. The fix is not more willpower in the moment, it is a sell rule written before you own the stock, with your purchase price left out of it.',
+        recap: 'Your brain wants to cash in wins and hide from losses. Write the selling rule first, and leave the price you paid out of it.',
       }
     ),
 
@@ -5328,12 +4974,12 @@ const lessons: PathwayLesson[] = [
       ]
     ),
 
-    fb('Odean\'s 1998 study found that investors are approximately ___% more likely to sell a winning stock than a losing stock.',['50','10','25','75'],0),
+    fb('In a study of 10,000 accounts, people were about ___% more likely to sell a winner than a loser.',['50','10','25','75'],0),
 
-    q('You own a stock that has tripled from your purchase price. Your friend says "take some off the table, you can\'t go broke taking a profit." Using disposition effect research, evaluate this advice.',
-      ['It\'s good advice, locking in a 200% gain is prudent risk management', 'This is the disposition effect rationalized as wisdom. Your purchase price and the gain percentage are irrelevant to the stock\'s future returns. The only valid sell criteria are: (1) Has the fundamental thesis changed? (2) Is the stock now overvalued relative to future earnings? (3) Is there a better use for the capital? If the answers are no, no, and no, hold. Selling because the gain is "big enough" is exactly the behavior that cost investors the remaining 4,700x of Amazon\'s return.', 'You should sell half to "de-risk" the position', 'A triple is a clear sell signal in any market'],
+    q('Your stock tripled. A friend says "sell some, you can’t go broke taking a profit." What is the best way to decide?',
+      ['Sell, since a 200% gain is already big enough', 'Ask if the company is still worth its price', 'Sell half, so you feel safe', 'Sell, since nothing triples twice'],
       1,
-      'The friend\'s advice is the disposition effect disguised as common sense. Your gain percentage tells you nothing about the stock\'s future. Amazon tripled many times, selling at any triple would have truncated massive future returns. Evaluate forward fundamentals, not backward gains. The question is never "how much have I made?" but "what will this stock do from HERE?"'
+      'How much you’re up says nothing about what is next. Sell if the company got worse, the price got silly, or you found something better.'
     ),
 
     tr('Disposition Effect Research',[
@@ -5343,18 +4989,18 @@ const lessons: PathwayLesson[] = [
       ['What is the best counter to the disposition effect?','Pre-commitment: write sell rules at purchase time based on fundamentals (revenue growth thresholds, valuation limits, thesis invalidation), never based on gain/loss percentage. Your purchase price should appear nowhere in your sell decision.', { stat: 'Rules first', sprite: 'lock' }]
     ]),
 
-    ds('Order these disposition-effect countermeasures from first to last:',[
-      'Write fundamental sell criteria at the time of purchase (thesis invalidation, valuation ceiling, growth floor)',
-      'Set up trailing stops to mechanize holding winners (e.g., 25% trailing stop)',
-      'When tempted to sell a winner, ask: "Would I buy this stock at today\'s price with today\'s fundamentals?"',
-      'If the answer is yes, hold regardless of gain size, the gain is irrelevant to forward returns',
-      'Review held losers with the same test, sell any position you wouldn\'t buy today at today\'s price'
+    ds('Set up a good selling habit, in order.',[
+      'Write your selling rule when you buy',
+      'Set a trailing stop',
+      'Want to sell? Ask "would I buy it today?"',
+      'If yes, keep it',
+      'Ask the same thing about your losers'
     ]),
 
-    sc('Your stock has risen 80% in 6 months. Your instinct is screaming "sell and lock in gains." The company just reported 40% revenue growth, raised guidance, and announced a major new product. What do you do?',[
-      {label:'Sell immediately, 80% in 6 months is incredible and you should lock it in',outcome:'This is the disposition effect in its purest form. The 80% gain is triggering prospect theory\'s diminishing marginal utility of gains. But the fundamentals (40% growth, raised guidance, new product) suggest the thesis is accelerating, not completing. Selling here is how investors missed Amazon\'s 4,800x return.',correct:false},
-      {label:'Hold, the fundamental thesis is strengthening, not weakening. Revenue growth of 40%, raised guidance, and a new product are BUY signals, not sell signals. Your 80% gain is irrelevant to forward returns. Evaluate the stock at today\'s price with today\'s fundamentals, if you\'d buy it here, holding is the same decision.',outcome:'Perfect disposition-effect resistance. You separated the emotional urge (lock in gains) from the rational analysis (thesis is strengthening). The gain size is noise, the signal is fundamentals. Accelerating growth, raised guidance, and new products suggest the best returns may still be ahead.',correct:true},
-      {label:'Sell half to "de-risk" while keeping upside exposure',outcome:'Selling half is a disposition-effect compromise. You\'re still letting the gain percentage drive a sell decision rather than fundamentals. If the thesis is strong enough to hold half, it\'s strong enough to hold all. The "de-risk" framing is loss aversion disguised as prudence.',correct:false}
+    sc('Your stock is up 80% in 6 months. Sales just grew 40%, and a new product is out. You really want to sell. What do you do?',[
+      {label:'Sell it now, and lock in the win',outcome:'The company is getting better, not worse. Only the size of your gain says sell.',correct:false},
+      {label:'Hold, if I’d buy it again today',outcome:'Right. Judge the company from here, not how far it has come.',correct:true},
+      {label:'Sell half to feel safer',outcome:'That treats a feeling, not a problem with the company.',correct:false}
     ]),
 
     tf([
@@ -5405,14 +5051,14 @@ const lessons: PathwayLesson[] = [
       'The disposition effect is one of the most expensive behavioral biases because it systematically removes wealth-creating positions from your portfolio while preserving wealth-destroying ones. The fix is simple in concept but difficult in practice: evaluate every position on forward fundamentals, never on gain/loss relative to purchase price. Your portfolio is a garden, let the flowers grow and pull the weeds, not the reverse.'
     ),
 
-    summaryCards('Disposition Effect: Selling Winners Too Early', [
+    summaryCards('Why We Sell the Good Ones', [
       { takeaway: 'You sell winners 50% more often than losers, and it costs you 3.4% annually', detail: 'Odean\'s study of 10,000 accounts proved the disposition effect is universal among individual investors. The winners you sell go on to outperform the losers you hold. You\'re systematically removing your best stocks and keeping your worst.' },
       { takeaway: 'Just 4% of stocks drive ALL market returns, selling winners early removes them', detail: 'Bessembinder showed that 86 stocks out of 26,000 accounted for half of all wealth creation. Every time the disposition effect causes you to sell a winner, you risk cutting off one of these rare compounders. Amazon sold at 58x would have gone on to return 4,800x.' },
       { takeaway: 'Pre-commitment rules and trailing stops mechanize what emotions prevent', detail: 'Write sell criteria at purchase time based on fundamentals, not gain percentages. Use trailing stops to let winners run. Ask "would I buy this today?" for every position. Your purchase price should appear nowhere in your sell decision.' }
     ]),
 
     whatsNext(
-      'Disposition Effect: Selling Winners Too Early',
+      'Why We Sell the Good Ones',
       'Gambler\'s Fallacy & Hot Hand Bias',
       'You\'ll explore why humans see patterns in randomness, how the gambler\'s fallacy causes investors to fight trends while the hot hand bias causes them to chase streaks, and how to distinguish genuine momentum from statistical noise.',
       30
@@ -5438,23 +5084,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 18, Gambler's Fallacy & Hot Hand Bias
   // ═══════════════════════════════════════════════════════════════
-  L(18,'Gambler\'s Fallacy & Hot Hand Bias',40,[
+  L(18,'Is It a Streak or Just Luck?',40,[
     hookOpener(
-      'Gambler\'s Fallacy & Hot Hand Bias',
-      'On August 18, 1913, at the Monte Carlo Casino, the roulette ball landed on black 26 times in a row. Gamblers lost millions betting on red, convinced it was "due." The probability of black on the 27th spin? Still 48.6%. Investors make the exact same error, expecting random streaks to reverse or continue based on pattern-seeking instincts.',
-      'By the end of this lesson, you\'ll understand why your brain insists on finding patterns in randomness, how the gambler\'s fallacy and hot hand bias create opposite but equally costly errors, and how to evaluate whether a streak represents genuine skill or statistical noise.',
+      'Is It a Streak or Just Luck?',
+      'In 1913, a roulette ball landed on black 26 times in a row. People lost millions betting that red was "due."',
+      'Tell a real pattern from a lucky run.',
       'Roulette wheel illustration showing 26 consecutive blacks with probability annotations',
-      {
-        type: 'comparison',
-        title: 'Monte Carlo Fallacy, August 18, 1913',
-        rows: [
-          { label: '26 blacks in a row', value: 'Gamblers bet millions on red, sure it was "due"', explain: 'A run of 26 blacks comes up about once in 137 million tries, so it genuinely was astonishing. The mistake was treating a rare thing that had already happened as a wheel that now owed the room red.' },
-          { label: 'Odds of black on spin 27', value: 'Still 48.6%, the wheel has no memory', explain: '48.6% is the exact number it was before the streak began: one green zero sits on the Monte Carlo wheel alongside 18 reds and 18 blacks, and 18 out of 37 is 48.6%. Twenty six spins moved the odds for spin 27 by zero.' },
-          { label: 'What actually drove the losses', value: 'A pattern read into pure randomness', explain: 'The millions did not vanish to bad luck on one spin. They went to a rule the gamblers invented that night: bet bigger every spin, because red felt more overdue than it had a minute earlier.' }
-        ],
-        footer: 'Each spin is independent, no streak changes the next one',
-
-      sentiment: 'negative'}
+      { type: 'comparison', title: 'Black, 26 Times in a Row', rows: [{ label: 'What everybody thought', value: '“Red’s due!”', explain: 'So they bet millions on it.' }, { label: 'The real chance of red', value: 'A bit under half', explain: 'It’s the same on every spin.' }, { label: 'What the wheel remembers', value: 'Nothing', explain: 'It’s a wheel.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -5490,38 +5126,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The basics',
-      'Two Sides of the Same Coin: Expecting Reversal vs. Expecting Continuation',
+      'Two Ways to Misread a Streak',
       [
-        'The gambler\'s fallacy is believing a streak makes the opposite outcome likelier. After 26 blacks in roulette, gamblers bet red. Investors avoid a stock up 5 years straight. Random spins have no memory.',
-      'Hot hand bias expects streaks to continue: a manager beats the market 3 years running, so money floods in. Carhart (1997) found the best funds repeat under 25%. Gilovich, Vallone and Tversky (1985) showed basketball streaks were random.'
+        'Gambler\'s fallacy says a streak has to end. Hot hand bias says it has to go on. Both forget the independence of events: the wheel has no memory.',
+        'Also, extreme results tend to be followed by normal ones. That is regression to the mean.',
       ],
       [
-        { term: 'Gambler\'s Fallacy', definition: 'The mistaken belief that past outcomes of independent random events affect future probabilities. After a streak of one outcome, the opposite is perceived as "due." Named after the Monte Carlo Casino incident of 1913.', example: 'After 5 consecutive down days in the market, believing "it has to bounce tomorrow", when in reality, each day\'s return is largely independent of previous days.' },
-        { term: 'Hot Hand Bias', definition: 'The mistaken belief that a streak of success indicates genuine skill or a pattern that will continue, when the streak is consistent with random variation. Drives performance-chasing in mutual funds.', example: 'Investing in a fund manager who beat the market 3 years running, even though Carhart (1997) shows top-quartile persistence is essentially random, less than 25% repeat.' },
-        { term: 'Independence of Events', definition: 'The statistical property where the outcome of one event does not affect the probability of subsequent events. Coin flips, roulette spins, and short-term stock returns are approximately independent.', example: 'The probability of heads after 10 consecutive heads is still 50%. The coin has no memory. Similarly, the probability of an up day after 5 up days is approximately the same as after 5 down days.' },
-        { term: 'Regression to the Mean', definition: 'The statistical tendency for extreme outcomes to be followed by more average outcomes, NOT because of any corrective force, but because extreme results typically involve both skill/fundamentals AND luck, and the luck component doesn\'t persist.', example: 'A fund returning 40% in year 1 likely had skill + luck. In year 2, skill persists but luck is random, so the return regresses toward the mean. This isn\'t the "market correcting", it\'s luck randomizing.' }
+        { term: 'Gambler\'s Fallacy', definition: 'Thinking something is "due" because it hasn’t happened in a while.', example: 'Five tails in a row, so heads must be next. The coin doesn’t know that.' },
+        { term: 'Hot Hand Bias', definition: 'Thinking a lucky streak means the next win is more likely.', example: 'A friend guesses three songs in a row, so you let them pick your lottery numbers.' },
+        { term: 'Independence of Events', definition: 'What happened last time doesn’t change the next time.', example: 'Your last coin flip has no idea what your next one will be.' },
+        { term: 'Regression to the Mean', definition: 'After a very good or very bad result, the next one is usually more normal.', example: 'You bowl the best game of your life. Next week is probably a normal one.' }
       ],
       'Diagram showing two investors looking at the same 5-day winning streak: Gambler\'s Fallacy investor says "sell, reversal is due!" while Hot Hand investor says "buy more, the streak will continue!" Both are wrong because the streak is random.',
       undefined,
-      {
-        type: 'comparison',
-        title: 'Same Streak, Two Biases',
-        rows: [
-          { label: 'Gambler\\\'s Fallacy', value: '"Correction is due!" | Action: SELL', explain: 'Selling here is a trade placed on the streak alone. After five up days the chance of a sixth is still about 53%, the same as any other day, so this is a bet on a snapback that the numbers never promised.' },
-          { label: 'Hot Hand Bias', value: '"Streak will continue!" | Action: BUY MORE', explain: 'Buying more here walks into the Carhart result: fewer than 25% of top-quartile funds stay top-quartile the next year. A three year hot record is closer to a coin flip than to a signal you can pay for.' },
-          { label: 'Reality: Tomorrow is ~independent', value: 'Action: Evaluate fundamentals, ignore the streak | Both biases see patterns in randomness', explain: 'Look at what just happened: one streak, two confident investors, opposite trades. When the same input can justify buying and selling, it is not information, it is noise wearing a story.' }
-        ],
-        footer: 'Both biases see patterns in randomness',
-      
-      sentiment: 'negative'}
+      { type: 'comparison', title: 'Same Streak, Two Mistakes', rows: [{ label: '"It’s due to turn!"', value: 'So they sell', explain: 'This is the gambler’s fallacy. A coin doesn’t owe you a tails.' }, { label: '"It’s on a roll!"', value: 'So they buy more', explain: 'This is hot hand bias. A run of luck doesn’t make the next flip lucky.' }, { label: 'What is true', value: 'Tomorrow doesn’t remember', explain: 'Ignore the streak and look at the company.' }], footer: 'Both see a pattern that isn’t there', sentiment: 'negative' }
     ),
 
     microCheck(
-      'A stock has fallen for 7 consecutive trading days. Your colleague says "it has to bounce, 7 down days in a row can\'t continue." A different colleague says "it\'s in freefall, sell before it drops more." Which bias is each exhibiting?',
-      ['First colleague: hot hand bias; Second colleague: gambler\'s fallacy', 'First colleague: gambler\'s fallacy (expecting reversal after a streak); Second colleague: hot hand bias inverted, they\'re extrapolating the streak forward, expecting the decline to continue. Neither is evaluating fundamentals, both are using the 7-day pattern as their signal.', 'Both are exhibiting the gambler\'s fallacy', 'Neither has a bias, 7 down days IS meaningful'],
+      'A stock fell 7 days in a row. Ana says "it has to bounce." Ben says "it will keep falling." Who is right?',
+      ['Ana, because it is due for a bounce', 'Neither, since both only look at the streak', 'Ben, because the trend is clear', 'Both, since the price could really go either way'],
       1,
-      'Correct! The first colleague exhibits the gambler\'s fallacy: "7 down days means an up day is due." The second exhibits streak extrapolation (hot hand applied to declines): "7 down days means more down days ahead." Neither is evaluating the actual company. The correct response: ignore the streak and evaluate whether the fundamentals justify the current price.',
-      'The first colleague believes the streak must reverse (gambler\'s fallacy, the stock is "due" for a bounce). The second believes the streak will continue (extrapolation/momentum bias). Both are using a random-looking price pattern rather than fundamental analysis. Seven down days tells you nothing about day eight without understanding WHY the stock fell.'
+      'Seven days tells you almost nothing about day eight. Ana has the gambler’s fallacy, and Ben thinks the streak will roll on.',
+      'Seven days tells you almost nothing about day eight. Ana has the gambler’s fallacy, and Ben thinks the streak will roll on.'
     ),
 
     interactiveGraph(
@@ -5554,21 +5180,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Practical framework',
-      'Distinguishing Real Patterns from Random Noise',
+      'Three Questions for Any Pattern',
       [
-        'Real patterns need a reason. Momentum, where rising stocks keep rising, has one: news spreads slowly. Roulette spins do not. 3 years of fund returns is noise, 20 years may hold signal. For managers, ignore records under 10 years.',
-      'Base rates, the normal odds, help: the best funds repeat about 22%, an up day after 5 up days stays near 53%, and momentum over 12 months runs 55 to 60%. Vanguard found low fees beat past returns.'
+        'Is there a reason for it? Are there enough years? Does it work at other times too? Momentum factor passes: good news spreads slowly, so rising stocks often keep rising.',
+        'Then check the base rate: how often does this normally happen?',
       ],
       [
-        { term: 'Base Rate', definition: 'The prior probability of an event occurring without any additional information. Using base rates prevents both the gambler\'s fallacy (overweighting streaks as reversal signals) and hot hand bias (overweighting streaks as continuation signals).', example: 'Base rate of top-quartile fund repeating: ~22%. Base rate of up day after 5 up days: ~53% (same as any day). Knowing the base rate stops you from over-interpreting streaks.' },
-        { term: 'Momentum Factor', definition: 'The documented tendency for stocks with high returns over the past 3-12 months to continue outperforming over the next 3-12 months. One of the few genuine patterns in financial data, explained by under-reaction to news and gradual information diffusion.', example: 'Jegadeesh & Titman (1993): buying past 12-month winners and selling past 12-month losers generated 12% annual returns. This is a real pattern with economic mechanisms, not hot hand bias.' }
+        { term: 'Base Rate', definition: 'How often something normally happens, before you add any story.', example: 'Before you bet on your band making it big, ask how many bands ever do.' },
+        { term: 'Momentum Factor', definition: 'Stocks that rose over the past year often keep rising for a while.', example: 'A song climbing the charts often keeps climbing for a few more weeks.' }
       ],
       'Decision tree: "Is this a real pattern?" → Check: (1) Economic mechanism? (2) Sufficient sample size? (3) Out-of-sample validation? → If all three YES: possibly real. If any NO: likely noise.',
       undefined,
       BF18_TEACH2,
       {
-        hint: 'Press each of the three tests. They are what momentum survives and a roulette streak does not.',
-        recap: 'The streak in both boxes is identical, only the story you hang on it changes, and that story is what you end up trading. System 1, from lesson 1, is built to find patterns fast, so it hands you a reversal or a continuation before you have checked anything. Make a run earn its place first: name the mechanism, count the years, and see whether it holds in a period it did not come from.',
+        recap: 'The streak is the same either way. Only the story you add is different. Ask for a reason and enough years before you trust it.',
       }
     ),
 
@@ -5583,18 +5208,18 @@ const lessons: PathwayLesson[] = [
       'The Miller streak teaches that even seemingly impossible patterns can be explained by factor exposure plus luck. A 15-year streak that appeared to prove skill was largely a leveraged bet on value and financials during a period those factors dominated. When the factors reversed, so did the streak, catastrophically. The investors who lost the most were those who chased the pattern (hot hand bias) rather than analyzing the underlying strategy. Always ask: "What factors are driving this streak?" rather than "Will this streak continue?"'
     ),
 
-    fb('According to Carhart (1997), top-quartile mutual funds have less than a ___% chance of remaining in the top quartile the following year.',['25','50','75','10'],0),
+    fb('Out of the best mutual funds in one year, fewer than ___% are still among the best the next year.',['25','50','75','10'],0),
 
-    pc('Skill vs. Luck Calculator',[
-      {prompt:'A fund manager beats the market by 3% for 3 consecutive years. What percentage of this outperformance is likely attributable to luck vs. skill? (Hint: with typical 15% volatility, signal-to-noise ratio for 3 years is very low)',options:['90% skill, 10% luck','50% skill, 50% luck','Approximately 15-25% skill, 75-85% luck, with only 3 years of data and 15% annual volatility, the noise overwhelms the signal','100% skill, 3 years proves it'],correct:2},
-      {prompt:'How many years of consecutive outperformance would you need to be 95% confident this manager has genuine skill of 2%/year? (Assume 15% annual tracking error)',options:['3 years','5 years','10 years','Approximately 16 years, the formula is (1.96 x tracking_error / alpha)^2'],correct:3},
-      {prompt:'Given that you need 16 years to confirm 2% alpha, what should drive your fund selection instead of past performance?',options:['Media recommendations','Fees, Vanguard research shows low-cost funds outperform high-cost funds in every time period, regardless of past performance. This is because fees are the only persistent, predictable factor in fund returns.','The most recent 1-year return','Star ratings from financial magazines'],correct:1}
+    pc('Was It Skill, or Luck?',[
+      {prompt:'A fund manager beat the market by 3% a year for 3 years. In a normal year, results swing by 15% either way. What does that prove?',options:['He is almost surely very skilled','It is half skill and half luck','Almost nothing, since luck can do this','He will win again next year'],correct:2},
+      {prompt:'Say he really is 2% better each year, with the same 15% swings. How many years until you can be 95% sure?',options:['About 3 years','About 10 years','About 50 years','Over 200 years'],correct:3},
+      {prompt:'So past results can’t tell you much. What should you look at when you pick a fund?',options:['What the news is recommending','How low its fees are','How it did last year','How many stars it has'],correct:1}
     ]),
 
-    sc('Your colleague says: "The market has been up 8 days in a row. I\'m going to short it, it HAS to pull back." Evaluate this reasoning.',[
-      {label:'He\'s right, 8 up days makes a pullback nearly certain',outcome:'This IS the gambler\'s fallacy. Each day\'s return is approximately independent of previous days. The probability of an up day after 8 up days is approximately the same as the base rate: ~53%. The market doesn\'t know it\'s been up 8 days. Shorting based solely on a streak is gambling, not investing.',correct:false},
-      {label:'He\'s exhibiting the gambler\'s fallacy. Market returns are approximately independent day to day. The probability of day 9 being up is ~53%, the same as any other day. The 8-day streak provides zero information about tomorrow. If he wants to short, he needs a fundamental reason (overvaluation, deteriorating earnings, etc.), not a pattern in random data.',outcome:'Correct identification and response. The market has no memory of its 8-day streak. Shorting purely based on "reversion" from a streak is the gambler\'s fallacy, the same error Monte Carlo gamblers made in 1913. The antidote: evaluate fundamentals and base rates, not streaks.',correct:true},
-      {label:'He should wait for 10 up days to be more certain of the reversal',outcome:'Waiting for a longer streak doesn\'t help, it deepens the gambler\'s fallacy. Whether 8 or 10 or 26 (like Monte Carlo), each subsequent day is approximately independent. No streak length makes the next outcome predictable. This reasoning is the exact path Monte Carlo gamblers took, waiting for the streak to get "long enough" to bet against it.',correct:false}
+    sc('A friend says "the market is up 8 days in a row. I’m betting against it, since it has to drop." What do you say?',[
+      {label:'He is right, since 8 days is a lot',outcome:'That is the gambler’s fallacy. Day nine doesn’t know about the other eight.',correct:false},
+      {label:'The streak tells us nothing about tomorrow',outcome:'Right. The odds of an up day are about 53%, just like any other day.',correct:true},
+      {label:'He should wait for 10 days to be sure',outcome:'A longer streak doesn’t make a drop more likely.',correct:false}
     ]),
 
     tf([
@@ -5613,12 +5238,12 @@ const lessons: PathwayLesson[] = [
       ['Carhart 1997','Fund performance persistence is essentially random']
     ]),
 
-    ds('Order these steps for evaluating whether a streak is meaningful:',[
-      'Identify the streak, what is the pattern you\'re observing?',
-      'Check the base rate, how likely is this outcome WITHOUT the streak?',
-      'Look for an economic mechanism, WHY would this pattern exist?',
-      'Assess sample size, is there enough data to distinguish signal from noise?',
-      'Verify out-of-sample, does the pattern hold in different time periods and markets?'
+    ds('Test a pattern, step by step.',[
+      'Spot the pattern',
+      'Ask how often it happens anyway',
+      'Look for a real reason behind it',
+      'Check there are enough years',
+      'See if it works at other times too'
     ]),
 
     simulationFinale(
@@ -5654,14 +5279,14 @@ const lessons: PathwayLesson[] = [
       'The gambler\'s fallacy and hot hand bias are the Scylla and Charybdis of pattern recognition. One expects reversal; the other expects continuation; both are wrong when applied to random data. The escape: base rates, sample size requirements, and the three-part test (mechanism + sample + validation) that separates genuine patterns from noise. In practice, this means ignoring daily price streaks, never chasing fund manager track records, and using low fees as the primary fund selection criterion.'
     ),
 
-    summaryCards('Gambler\'s Fallacy & Hot Hand Bias', [
+    summaryCards('Is It a Streak or Just Luck?', [
       { takeaway: 'Random events have no memory, streaks don\'t predict reversals or continuations', detail: 'After 26 blacks in roulette, the next spin is still 48.6% black. After 5 up days in the market, the next day is still ~53% likely to be up. Your brain sees patterns in randomness because pattern detection was essential for survival, but it\'s destructive for investing.' },
       { takeaway: 'Mutual fund performance doesn\'t persist, top funds are yesterday\'s news', detail: 'Carhart (1997): top-quartile persistence is <25%. S&P Persistence Scorecard: only 1.1% remain top-quartile after 5 years. You need 16 years to confirm 2% alpha. Select funds by fees, not track records.' },
       { takeaway: 'Not all patterns are noise, use the mechanism + sample + validation test', detail: 'Stock momentum (12-month) is genuine, it has economic mechanisms, massive samples, and global validation. Manager hot streaks are noise, they lack persistence, mechanism, and validation. The framework separates real signals from cognitive artifacts.' }
     ]),
 
     whatsNext(
-      'Gambler\'s Fallacy & Hot Hand Bias',
+      'Is It a Streak or Just Luck?',
       'Endowment Effect & Loss Aversion',
       'You\'ll explore why you overvalue things simply because you own them, how the endowment effect causes investors to demand 2-3x more to sell a stock than they\'d pay to buy it, and how ownership distorts rational valuation.',
       30
@@ -5687,22 +5312,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 19, Endowment Effect & Loss Aversion
   // ═══════════════════════════════════════════════════════════════
-  L(19,'Endowment Effect & Loss Aversion',40,[
+  L(19,'It’s Mine, So It’s Worth More',40,[
     hookOpener(
-      'Endowment Effect & Loss Aversion',
-      'In a famous experiment, participants given a coffee mug demanded $7.12 to sell it, while those without one would only pay $2.87 to buy it. The same mug, 2.5x price gap, simply because of ownership.',
-      'By the end of this lesson, you\'ll understand why owning something makes you overvalue it by 2-3x, how the endowment effect traps investors in losing positions, and how to build frameworks that separate ownership from valuation.',
+      'It’s Mine, So It’s Worth More',
+      'People were given a mug and asked for $7.12 to sell it. People without one offered $2.87. Same mug.',
+      'Stop loving a stock just because you own it.',
       'Bar chart showing WTA vs WTP gap from Kahneman endowment experiment',
-      {
-        type: 'bars',
-        title: 'Endowment Effect: Same Mug, Different Values',
-        items: [
-          { label: 'Selling Price', value: 100, displayValue: '$7.12', sprite: 'magnet' },
-          { label: 'Buying Price', value: 40, displayValue: '$2.87', sprite: 'wallet' }
-        ],
-        footer: 'Source: Kahneman, Knetsch & Thaler (1990)',
-      
-      sentiment: 'negative', sprite: 'price-tag'}
+      { type: 'comparison', title: 'Two People, One Mug', rows: [{ label: 'You don’t have one', value: '“It’s just a mug.”', explain: 'You’d pay about $3 for it.' }, { label: 'You’ve had it for a minute', value: '“But it’s MY mug!”', explain: 'Now you want about $7 for it.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Endowment-Trapped Investor', detail: 'Holds losing stocks because "I already own it", demanding a higher price to sell than they\'d ever pay to buy. Portfolio becomes a museum of past decisions rather than a rational allocation of capital.' },
@@ -5727,26 +5343,26 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'The science', 'Why Ownership Changes Value',
+      'The science', 'Mine Feels Better',
       [
-        'Richard Thaler documented the endowment effect in 1980: people want much more to sell something they own than they would pay to buy it. In experiments by Kahneman, Knetsch, and Thaler, the ask-to-pay ratio is 2-3x.',
-      'The cause is loss aversion: losses hurt 2-2.5x more than equal gains feel good. Selling feels like a loss, so you hold losers too long, demand silly prices for winners, and own what you happen to have.'
+        'The endowment effect means you value something more because it’s yours. The WTA/WTP ratio measures it: the seller’s price divided by the buyer’s price, usually 2 to 3.',
+        'Letting go feels like losing. So people keep what they have, which is status quo bias.',
       ],
       [
-        { term: 'Endowment Effect', definition: 'The tendency to overvalue things you own relative to things you don\'t, typically by 2-3x.', example: 'Demanding $50 to sell a stock you wouldn\'t pay more than $20 to buy today.' },
-        { term: 'WTA/WTP Ratio', definition: 'Willingness to Accept (selling price) divided by Willingness to Pay (buying price). Rational = 1.0, typical = 2.0-3.0.', example: 'Mug experiment: WTA $7.12 / WTP $2.87 = 2.48x ratio.' },
-        { term: 'Status Quo Bias', definition: 'The preference for the current state of affairs, making any change feel like a loss.', example: 'Keeping a poor-performing fund because switching feels risky even when better options exist.' }
+        { term: 'Endowment Effect', definition: 'Thinking something is worth more just because you own it.', example: 'You wouldn’t pay $5 for that old T-shirt at a yard sale. But you won’t sell yours for $20.' },
+        { term: 'WTA/WTP Ratio', definition: 'What owners ask for, divided by what buyers will pay. A fair answer is 1.', example: 'You want $30 for your old game, and your friend offers $10. That’s a ratio of 3.' },
+        { term: 'Status Quo Bias', definition: 'Keeping things as they are because change feels like losing.', example: 'You keep the phone plan you have, because switching feels like a hassle.' }
       ],
       'Diagram showing how ownership shifts the reference point, making selling feel like a loss',
       undefined,
       BF19_TEACH1
     ),
     microCheck(
-      'You bought Stock A at $80. It\'s now $60. You wouldn\'t buy it today at $60. What should you do?',
-      ['Hold, it might recover to your purchase price', 'Sell, if you wouldn\'t buy it today, you shouldn\'t own it', 'Buy more to average down', 'Wait for a sign from the market'],
+      'You bought a stock at $80. It’s $60 now, and you wouldn’t buy it today. What should you do?',
+      ['Hold on to it until it gets back up to $80', 'Sell it, since you wouldn’t choose it now', 'Buy more so your average drops', 'Wait for a sign from the market'],
       1,
-      'Correct! The "would I buy this today?" test cuts through the endowment effect. Your purchase price is irrelevant, only current value vs. alternatives matters.',
-      'Your purchase price is a sunk cost. If you wouldn\'t buy the stock today at $60, the only reason you\'re holding is the endowment effect. Sell and deploy that $60 into your best current opportunity.'
+      'If you wouldn’t buy it today, you’re only keeping it because it’s yours. Move the $60 somewhere you’d choose now.',
+      'If you wouldn’t buy it today, you’re only keeping it because it’s yours. Move the $60 somewhere you’d choose now.'
     ),
     interactiveGraph(
       'Ownership bias', 'The Portfolio Drag of the Endowment Effect',
@@ -5773,21 +5389,20 @@ const lessons: PathwayLesson[] = [
       ]
     ),
     teachingSlide(
-      'DEBIASING', 'Breaking the Ownership Spell',
+      'DEBIASING', 'Pretend You Own Nothing',
       [
-        'Try the clean slate test: imagine you woke up holding cash instead of your portfolio, the set of stocks you own. Which would you buy today? Anything not on that list is held out of habit, not analysis.',
-      ' Rules force decisions: rebalance quarterly, trim positions above 10% weight, review everything yearly. Tax-loss harvesting, selling losers to cut your tax bill, also reframes the loss of selling as a gain.'
+        'The clean slate test: picture all your stocks as cash. Which ones would you buy again today?',
+        'Tax-loss harvesting helps too. Selling a loser can lower your taxes, so it feels less like losing.',
       ],
       [
-        { term: 'Clean Slate Test', definition: 'Imagining your portfolio as cash and deciding what you\'d buy today, reveals endowment-driven holdings.', example: 'If you own 15 stocks but would only buy 8 of them today, 7 are endowment holdings.' },
-        { term: 'Tax-Loss Harvesting', definition: 'Selling losing investments to offset capital gains taxes, turning realized losses into tax savings.', example: 'Selling a stock down $5,000 saves $1,250 in taxes (at 25% rate) while eliminating an endowment trap.' }
+        { term: 'Clean Slate Test', definition: 'Pretend it’s all cash. What would you buy again today?', example: 'Empty the whole closet onto the bed. Only put back what you’d buy again.' },
+        { term: 'Tax-Loss Harvesting', definition: 'Selling something at a loss so you owe less tax.', example: 'You made money on one stock and lost on another. Selling both can shrink the tax.' }
       ],
       'Flowchart showing the clean slate test decision process',
       undefined,
       BF19_TEACH2,
       {
-        hint: 'Press each of the three cures to see how it takes the sell decision out of your hands, since your hands are the problem.',
-        recap: 'The number to hold on to is 2.5x, and notice what changed to produce it: not the mug, only who was holding it. That is prospect theory from lesson 7 in different clothes, your reference point quietly moved to include whatever you own, so letting go registers as a loss rather than a swap. This is why the clean slate test works. It asks what a share of this is worth today, a question your purchase price has no part in answering.',
+        recap: 'The mug never changed. Only who was holding it changed. Ask what you would pay for it today.',
       }
     ),
     caseStudy(
@@ -5800,10 +5415,10 @@ const lessons: PathwayLesson[] = [
       ],
       'Kodak\'s failure wasn\'t about technology, they invented digital photography. It was about the endowment effect: they were so attached to their existing film business that they couldn\'t bring themselves to destroy it, even when the alternative was being destroyed by competitors.'
     ),
-    fb('The endowment effect causes a typical WTA/WTP ratio of ___.', ['0.5x', '1.0x', '2.0-3.0x', '10x'], 2),
-    q('Why does tax-loss harvesting help overcome the endowment effect?',
-      ['It makes stocks cheaper', 'It reframes selling losers as gaining tax savings, turning a "loss" into a "gain"', 'Tax rules force you to sell', 'It eliminates loss aversion entirely'],
-      1, 'Tax-loss harvesting cleverly reframes the narrative: instead of "I\'m selling at a loss" (painful), it becomes "I\'m claiming a tax benefit" (gain). This reframing makes the endowment effect easier to overcome.'),
+    fb('Owners usually ask for about ___ what buyers are willing to pay.', ['half', 'the same as', 'two times', '10 times'], 2),
+    q('Selling a loser can lower your taxes. Why does knowing that make it easier to sell?',
+      ['It makes the stock cheaper to sell', 'It turns a loss into a small win', 'The tax rules force you to sell', 'It stops losses from ever hurting'],
+      1, 'Now you’re not just losing something. You’re getting something back, and that feels much better.'),
     tf([
       { s: 'The endowment effect typically causes a 2-3x gap between selling and buying prices', a: true },
       { s: 'Professional fund managers are immune to the endowment effect', a: false },
@@ -5811,24 +5426,24 @@ const lessons: PathwayLesson[] = [
       { s: 'Systematic rebalancing helps reduce the endowment effect', a: true },
       { s: 'Your purchase price is relevant to whether you should hold a stock', a: false }
     ]),
-    m('Endowment Effect Concepts', [
-      ['WTA/WTP Ratio', 'Selling price ÷ buying price, typically 2-3x'],
-      ['Clean Slate Test', 'Would I buy this today if I held cash?'],
-      ['Endowment Effect', 'Overvaluing things you own by 2-3x'],
-      ['Loss Aversion', 'Losses hurt 2-2.5x more than equivalent gains'],
-      ['Opportunity Cost', 'Return missed by holding suboptimal investments']
+    m('Match Each One to What It Means', [
+      ['WTA/WTP Ratio', 'Seller’s price divided by buyer’s price'],
+      ['Clean Slate Test', 'Would I buy this again today?'],
+      ['Endowment Effect', 'It’s mine, so it feels worth more'],
+      ['Loss Aversion', 'Losing hurts more than winning feels good'],
+      ['Opportunity Cost', 'What your money could have earned elsewhere']
     ]),
-    sc('You own Stock X, down 30% from your purchase. Fundamentals have deteriorated. A better opportunity exists. What do you do?', [
-      { label: 'Hold Stock X, it might recover and I don\'t want to lock in a loss', outcome: 'This is the endowment effect in action. You\'re holding a deteriorating stock because selling feels like admitting failure. Meanwhile, the better opportunity compounds without you.', correct: false },
-      { label: 'Apply the clean slate test: I wouldn\'t buy X today, so sell and redeploy to the better opportunity', outcome: 'Correct! The clean slate test cuts through ownership bias. Your purchase price is irrelevant, only current fundamentals and alternative opportunities matter.', correct: true },
-      { label: 'Buy more to average down, lower your cost basis', outcome: 'Averaging down on deteriorating fundamentals is doubling your endowment trap. You\'re adding more capital to a stock you wouldn\'t buy fresh.', correct: false }
+    sc('Your stock is down 30%, and the company is getting weaker. You’ve found a better one. What do you do?', [
+      { label: 'Hold, so I don’t lock in a loss', outcome: 'You’re holding it because it’s yours, not because it’s good.', correct: false },
+      { label: 'Ask if I’d buy it today, then switch', outcome: 'Right. You wouldn’t, so the money belongs in the better one.', correct: true },
+      { label: 'Buy more to lower my average', outcome: 'That puts more money into the weaker company.', correct: false }
     ]),
-    summaryCards('Endowment Effect & Loss Aversion', [
+    summaryCards('It’s Mine, So It’s Worth More', [
       { takeaway: 'Ownership inflates perceived value by 2-3x', detail: 'The WTA/WTP gap means you\'ll demand $7 to sell something you\'d only pay $3 to buy. In investing, this creates systematic portfolio drag.' },
       { takeaway: 'The clean slate test is your best debiasing tool', detail: 'Ask "Would I buy this today?", any stock you wouldn\'t buy today is being held by the endowment effect, not rational analysis.' },
       { takeaway: 'Systematic rules override ownership bias', detail: 'Quarterly rebalancing, position size limits, and tax-loss harvesting create forced decision points that prevent the endowment effect from accumulating.' }
     ]),
-    whatsNext('Endowment Effect & Loss Aversion', 'Social Media & Modern Market Psychology', 'You\'ll explore how social media platforms amplify every behavioral bias we\'ve studied, from attention cascades and FOMO to echo chambers and viral misinformation, and how the meme stock era reveals the collision of behavioral finance with technology.', 30)
+    whatsNext('It’s Mine, So It’s Worth More', 'Social Media & Modern Market Psychology', 'You\'ll explore how social media platforms amplify every behavioral bias we\'ve studied, from attention cascades and FOMO to echo chambers and viral misinformation, and how the meme stock era reveals the collision of behavioral finance with technology.', 30)
   ],[
     cq('Kahneman\'s mug experiment found a WTA/WTP ratio of approximately:',
       ['0.5x, sellers wanted less than buyers', '1.0x, equal valuations', '2.5x, sellers demanded 2.5 times what buyers would pay', '10x, massive gap'],
@@ -5850,24 +5465,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 20, Social Media & Modern Market Psychology
   // ═══════════════════════════════════════════════════════════════
-  L(20,'Social Media & Modern Market Psychology',40,[
+  L(20,'When Your Feed Picks Stocks',40,[
     hookOpener(
-      'Social Media & Modern Market Psychology',
-      'In January 2021, WallStreetBets grew from 1.8 million to 9.8 million members in a single week. GameStop surged 1,600%. The average r/WallStreetBets user lost $1,400, but the top 1% made millions. Social media didn\'t change human psychology; it weaponized it.',
-      'By the end of this lesson, you\'ll understand how social media platforms amplify every behavioral bias, from FOMO and herd behavior to confirmation bias and attention cascades, and how to invest rationally in the age of viral finance.',
+      'When Your Feed Picks Stocks',
+      'In one week of 2021, a stock forum grew from 1.8 million to 9.8 million people. GameStop shot up 1,600%.',
+      'Learn one simple rule that beats the hype.',
       'Timeline of WallStreetBets membership growth vs. GameStop price in January 2021',
-      {
-        type: 'grid',
-        title: 'WallStreetBets: Viral Finance Explosion',
-        items: [
-          { label: 'Members before', value: '1.8 million', color: '#3B82F6', sprite: 'chat', explain: '1.8 million people were already in that forum before any of this went viral. Hold that number, because everything that follows is people who arrived because of a post, not because of research.' },
-          { label: 'Members one week later', value: '9.8 million', color: '#F59E0B', sprite: 'flame', explain: 'Eight million new members in seven days means more than four of every five people in the room had been there under a week when the price peaked.' },
-          { label: 'GameStop surge', value: 'Up 1,600%', color: '#EF4444', sprite: 'rocket', explain: 'The price went up seventeen times over with no new stores, no new products and no new earnings. The only thing that actually changed was how many people were talking about it.' },
-          { label: 'Average user', value: 'Lost $1,400', color: '#EF4444', sprite: 'piggy-crack', explain: 'Read those two rows together: the stock rose 1,600% and the typical member still finished down $1,400, because most of them bought after the run rather than before it.' }
-        ],
-        footer: 'The top 1% made millions, most members did not',
-
-      sentiment: 'negative', sprite: 'stock-ticker'}
+      { type: 'bars', title: 'One Forum, One Week', items: [{ label: 'Before', value: 1.8, displayValue: '1.8 million', sprite: 'phone', explain: 'A busy place, but most people had never heard of it.' }, { label: 'A week later', value: 9.8, displayValue: '9.8 million', sprite: 'crowd', explain: 'Most of these people showed up after the price had already jumped.' }], footer: 'Most people arrived late', sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Social Media-Driven Investor', detail: 'Gets stock ideas from TikTok, buys based on Reddit hype, panic-sells on Twitter crashes. Every bias we\'ve studied is amplified 100x by algorithmic feeds designed to maximize engagement, not returns.' },
@@ -5892,26 +5496,26 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'The amplifiers', 'How Social Media Supercharges Every Bias',
+      'The amplifiers', 'How Your Feed Tricks You',
       [
-        'Social media amplifies old biases at high speed. Confirmation bias, seeing only what agrees with you, grows in echo chambers. Herd behavior kicks in when thousands buy at once. FOMO, fear of missing out, spikes when gains fill your feed.',
-      'Algorithms chase clicks and time-on-app, not accuracy, so extreme predictions spread furthest. A single post can reach 10 million people overnight, creating buying pressure in hours, before anyone verifies the thesis.'
+        'Apps show you more of what you like, so you hear one side. That is an echo chamber. Seeing other people’s wins gives you FOMO (fear of missing out).',
+        'Then everyone copies everyone, an information cascade, and a post can reach 10 million people overnight.',
       ],
       [
-        { term: 'Echo Chamber', definition: 'An environment where you\'re only exposed to opinions that confirm your existing beliefs, reinforced by algorithmic content selection.', example: 'A crypto Twitter feed that only shows bullish takes, bearish voices are unfollowed or suppressed by the algorithm.' },
-        { term: 'FOMO (Fear of Missing Out)', definition: 'The anxiety that others are profiting from an opportunity you\'re missing, driving irrational buying at elevated prices.', example: 'Seeing "I turned $1,000 into $50,000 on DOGE" posts and rushing to buy Dogecoin at its peak.' },
-        { term: 'Information Cascade', definition: 'When people follow the actions of others regardless of their own private information, creating self-reinforcing momentum.', example: 'Buying GME because "everyone on Reddit is buying", not because of fundamental analysis.' }
+        { term: 'Echo Chamber', definition: 'A place where you only hear people who agree with you.', example: 'You ask a room full of fans if their team is good.' },
+        { term: 'FOMO (Fear of Missing Out)', definition: 'The worry that everyone else is winning without you.', example: 'Everyone’s posting from the concert, and now you wish you’d bought a ticket.' },
+        { term: 'Information Cascade', definition: 'People copying each other until nobody is checking the facts.', example: 'A rumor goes around school. Everyone heard it from someone, and nobody saw it happen.' }
       ],
       'Diagram showing the social media amplification cycle: post → engagement → algorithm boost → more viewers → more buying → price increase → more posts',
       undefined,
       BF20_TEACH1
     ),
     microCheck(
-      'Why is the most viral financial content on social media systematically the most dangerous?',
-      ['Social media companies deliberately promote bad advice', 'Algorithms optimize for engagement, not accuracy, extreme predictions and emotional content go viral, while nuanced analysis doesn\'t', 'Viral content is always wrong', 'Only inexperienced investors use social media'],
+      'Why is the most viral money advice often the worst?',
+      ['Apps want people to lose their money', 'Apps push what gets clicks, not what’s true', 'Viral posts are always false', 'Only beginners use social media'],
       1,
-      'Correct! The algorithm\'s objective function is engagement (clicks, shares, time), not truth. A headline saying "NVDA will 10x" gets 100x more engagement than "NVDA is fairly valued with moderate upside." This creates a systematic bias toward extreme, emotionally-charged, and often wrong content.',
-      'Engagement-optimized ≠ accuracy-optimized. The incentive structure of social media platforms guarantees that the most visible financial content is also the most sensational and least reliable.'
+      'Big, wild claims get the most clicks, so they spread the furthest. Careful advice is boring, so you never see it.',
+      'Big, wild claims get the most clicks, so they spread the furthest. Careful advice is boring, so you never see it.'
     ),
     interactiveGraph(
       'Viral finance', 'The Anatomy of a Meme Stock Cycle',
@@ -5934,27 +5538,20 @@ const lessons: PathwayLesson[] = [
       ]
     ),
     teachingSlide(
-      'DEFENSE', 'Investing Rationally in the Social Media Age',
+      'DEFENSE', 'Wait 48 Hours',
       [
-        'Rule 1: never buy within 48 hours of seeing a viral stock post. Emotion fades and research happens. If only urgency made it appealing, that was FOMO. Rule 2: treat social media as ideas, not analysis.',
-      'A Reddit post should trigger research, not a trade: read the 10-K, the company\'s annual report, and check the balance sheet. Rule 3: curate your feed. Follow verified analysts and long-term investors, not hype accounts posting gain screenshots.'
+        'The 48-Hour rule: see a hot stock post, then wait two days. If you still like it, start researching.',
+        'Remember survivorship bias: winners post their screenshots. Losers stay quiet.',
       ],
       [
-        { term: '48-Hour Rule', definition: 'Wait 48 hours before acting on any social media stock tip, let emotions fade and research replace impulse.', example: 'Seeing a viral SPAC post, waiting 48 hours, then realizing the company has no revenue eliminates the FOMO-driven purchase.' },
-        { term: 'Survivorship Bias', definition: 'Seeing only the winners and not the far more numerous losers, creating a distorted picture of likely outcomes.', example: 'Reddit shows 10 gain screenshots for every 1,000 users who lost money, you never see the losses.' }
+        { term: '48-Hour Rule', definition: 'Wait 48 hours before you act on any stock post.', example: 'You write the angry text, save it, and read it again on Thursday.' },
+        { term: 'Survivorship Bias', definition: 'You see the winners because the losers don’t post.', example: 'You only hear from the kid who got famous, and not the thousands who tried.' }
       ],
       'Decision tree showing social media investment filtering: See post → Wait 48h → Independent research → Verify claims → Only then consider a position',
       undefined,
-      { type: 'flow', title: 'The 48-hour filter', nodes: [
-        { label: 'See a viral post', sprite: 'phone', explain: 'This is the only free step in the chain. Seeing the post costs you nothing, so the post is not the problem. The cost starts the moment you let it become an order.' },
-        { label: 'Wait 48 hours', value: 'Let the emotion fade', sprite: 'hourglass', explain: '48 hours is picked to outlast the feeling, not the opportunity. If a company is worth owning for years, two days barely moves the price, and if two days kills the appeal, the appeal was urgency.' },
-        { label: 'Read the 10-K yourself', sprite: 'book', explain: 'The 10-K is the version executives sign under legal penalty for lying. The viral post carries no penalty at all if it turns out to be wrong, which is why one costs more to write than the other.' },
-        { label: 'Verify every claim', sprite: 'check-badge', explain: 'Take the three loudest numbers in the post and find each one in an actual filing. Most viral theses lose at least one of the three right here, and one missing number is enough to stop.' },
-        { label: 'Only then size a position', sprite: 'scales', explain: 'Size comes last on purpose. By this point the question is how much, not whether, so the excitement never gets a say in the dollar amount.' },
-      ], footer: 'Social media is idea generation, never analysis.', sprite: 'funnel' },
+      { type: 'flow', title: 'The 48-Hour Rule', nodes: [{ label: 'See a hot post', value: 'You feel the rush', sprite: 'phone', explain: 'That rush is the point of the post. It isn’t a reason to buy.' }, { label: 'Wait 48 hours', value: 'Let the feeling fade', sprite: 'hourglass', explain: 'If the idea is good, it will still be good in two days.' }, { label: 'Check the facts', value: 'Read the company’s report', sprite: 'magnifier', explain: 'Look at real sales, real profit and real debt.' }, { label: 'Then decide', value: 'Buy it or skip it', sprite: 'check-badge', explain: 'Most of the time you’ll skip it, and that is fine.' }], footer: 'A post is an idea, not a reason' },
       {
-        hint: 'Press each step of the filter. The order is the whole trick: waiting comes before reading, and sizing comes dead last.',
-        recap: 'The 48 hours are not for research, they are for the feeling to stop making the decision, which is why the wait sits before the reading and not after it. In lesson 4 the herd was the people standing around you. Here the same herd is delivered to your pocket by a system that gets paid when you keep scrolling, so social proof reaches you first and fastest. Put the filing between the post and the order, and social proof never gets to be your last input.',
+        recap: 'The 48 hours aren’t for homework. They’re for the feeling to go away, so that you decide and not your feed.',
       },
     ),
     misconceptions(
@@ -5965,25 +5562,25 @@ const lessons: PathwayLesson[] = [
         { myth: '"I can spot the next meme stock early and get out before the crash"', truth: 'Research shows 80-90% of meme stock traders enter during Phase 3 (peak euphoria) and lose money. The belief that "I\'ll be different" is overconfidence bias.', explanation: 'You can\'t time the exit because the crash happens faster than the rally. Social media accelerates both the rise and the fall.' }
       ]
     ),
-    fb('The most effective defense against social media FOMO is the ___-hour rule.', ['4', '24', '48', '72'], 2),
-    tr('Social Media Bias Amplifiers', [
-      ['Confirmation Bias', 'Algorithms show you only views that match your existing beliefs', { stat: '1 lingering scroll = 1 vote for more of the same', sprite: 'lock' }],
-      ['Herd Behavior', 'Seeing thousands buying creates irresistible social proof pressure', { stat: '8 million new members in 7 days', sprite: 'crowd' }],
-      ['FOMO', 'Real-time gain screenshots make missing out feel unbearable', { stat: '1,600% is the number the screenshots showed', sprite: 'bolt' }],
-      ['Survivorship Bias', 'Only winners post, the 99% who lost stay silent', { stat: '10 gain posts for every 1,000 who lost', sprite: 'trophy' }],
-      ['Attention Cascade', 'Viral posts → buying → price up → more posts → more buying', { stat: '10 million viewers overnight', sprite: 'bank-run' }]
+    fb('After you see a hot stock post, wait ___ hours before you do anything.', ['4', '24', '48', '72'], 2),
+    tr('How Does Your Phone Trick You?', [
+      ['Confirmation Bias', 'Your feed shows you more of what you already agree with', { stat: 'You only hear one side', sprite: 'lock' }],
+      ['Herd Behavior', 'If thousands are buying, it feels safe to buy too', { stat: '8 million new members in 7 days', sprite: 'crowd' }],
+      ['FOMO', 'Other people’s wins make sitting still feel awful', { stat: 'GameStop was up 1,600%', sprite: 'bolt' }],
+      ['Survivorship Bias', 'Winners post their screenshots, and losers stay quiet', { stat: 'You never see the losses', sprite: 'trophy' }],
+      ['Attention Cascade', 'Posts bring buyers, buyers push the price up, and that brings more posts', { stat: '10 million people overnight', sprite: 'bank-run' }]
     ]),
-    sc('You see a viral TikTok about a stock that\'s up 200% in a week. Your friend just bought some and is excited. What do you do?', [
-      { label: 'Buy immediately, I don\'t want to miss the next GameStop', outcome: 'Classic FOMO. A stock up 200% in a week is likely in Phase 3 (peak euphoria). The overwhelming majority of buyers at this stage lose money. The social proof from your friend is herd behavior, not analysis.', correct: false },
-      { label: 'Apply the 48-hour rule, then do independent fundamental research before deciding', outcome: 'Perfect response. The 48-hour cooling period lets FOMO fade. Independent research (10-K, balance sheet, competitive analysis) reveals whether there\'s a real thesis or just social media hype.', correct: true },
-      { label: 'Short the stock, it\'s obviously a bubble', outcome: 'Dangerous! Meme stocks can stay irrational longer than you can stay solvent. Shorting a viral stock with unlimited upside potential can produce catastrophic losses.', correct: false }
+    sc('A viral video shows a stock up 200% in a week. Your friend just bought it. What do you do?', [
+      { label: 'Buy some now, before I miss it', outcome: 'After a 200% jump, you’d be one of the late ones. That is FOMO talking.', correct: false },
+      { label: 'Wait 48 hours, then check it', outcome: 'Right. If it’s still a good idea in two days, the facts will show it.', correct: true },
+      { label: 'Bet that it will crash', outcome: 'Very risky. A hyped stock can keep climbing for longer than you can hold on.', correct: false }
     ]),
-    summaryCards('Social Media & Modern Market Psychology', [
+    summaryCards('When Your Feed Picks Stocks', [
       { takeaway: 'Social media amplifies every bias at unprecedented speed', detail: 'Algorithms optimize for engagement, not accuracy. Viral financial content is systematically more extreme, more emotional, and more dangerous than nuanced analysis.' },
       { takeaway: 'The 48-hour rule is your best defense against FOMO', detail: 'Never trade within 48 hours of seeing viral content. If the opportunity is still compelling after research, it might be real. If the urgency has faded, it was FOMO.' },
       { takeaway: 'Treat social media as idea generation, never as analysis', detail: 'A viral post can surface an interesting thesis. But it should trigger research, read the 10-K, check fundamentals, verify claims independently before considering any trade.' }
     ]),
-    whatsNext('Social Media & Modern Market Psychology', 'Behavioral Portfolio Theory', 'You\'ll move from individual biases to portfolio-level behavioral analysis, how mental accounting, layered goals, and aspirational thinking shape real-world portfolio construction.', 30)
+    whatsNext('When Your Feed Picks Stocks', 'Behavioral Portfolio Theory', 'You\'ll move from individual biases to portfolio-level behavioral analysis, how mental accounting, layered goals, and aspirational thinking shape real-world portfolio construction.', 30)
   ],[
     cq('During the January 2021 meme stock episode, the average WallStreetBets user:',
       ['Made $10,000+', 'Broke even', 'Lost approximately $1,400', 'Lost their entire investment'],
@@ -6005,23 +5602,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 21, Behavioral Portfolio Theory
   // ═══════════════════════════════════════════════════════════════
-  L(21,'Behavioral Portfolio Theory',45,[
+  L(21,'A Plan You Can Stick To',45,[
     hookOpener(
-      'Behavioral Portfolio Theory',
-      'Harry Markowitz, who won the Nobel Prize for Modern Portfolio Theory, admitted he allocated his own retirement savings 50/50 between stocks and bonds, ignoring his own model entirely. Even the inventor of optimal portfolio theory defaults to behavioral shortcuts.',
-      'By the end of this lesson, you\'ll understand how real investors build portfolios using mental layers, aspirational goals, and safety-first thinking, and how Behavioral Portfolio Theory bridges the gap between optimal math and actual human behavior.',
+      'A Plan You Can Stick To',
+      'Harry Markowitz won a Nobel Prize for the math of perfect portfolios. He split his own savings 50/50.',
+      'Build a plan in layers that you won’t quit in a crash.',
       'Pyramid showing BPT portfolio layers: safety, income, growth, aspirational',
-      {
-        type: 'flow',
-        title: 'Behavioral Portfolio Theory: Mental Layers',
-        nodes: [
-          { label: 'Safety (Bonds, Cash)', color: '#10B981', sprite: 'shield', explain: 'This bottom layer runs 30 to 40 percent of the money, and its job is not return. It is there so that when the market drops 30 percent you already know rent and groceries are covered, and you do not sell the rest at the bottom.' },
-          { label: 'Income (Dividends)', color: '#3B82F6', sprite: 'dividend', explain: '20 to 30 percent sits here for cash that arrives on a schedule. A dividend is worth the same as selling an identical slice of stock, but it feels like getting paid instead of shrinking, so people leave the rest of the pile alone.' },
-          { label: 'Growth (Stocks)', color: '#B862ED', sprite: 'chart-up', explain: '25 to 35 percent, and this is the only layer where the textbook math really runs the show. The layers above and below it exist mostly to stop you from touching this one for 20 years.' },
-          { label: 'Aspirational (Lottery)', color: '#F59E0B', sprite: 'dice', explain: 'The smallest layer on the pyramid, 5 to 10 percent, is the one doing the most behavioral work. It gives the urge to swing for the fences somewhere legal to go, which is why the other 90 percent gets to stay boring.' }
-        ],
-        footer: 'Real investors build layered portfolios, not efficient frontiers', sprite: 'ladder'
-      }
+      { type: 'comparison', title: 'Money in Layers', rows: [{ label: 'Safety', value: 'Cash and bonds', explain: 'This keeps you calm. It’s there when everything else is falling.' }, { label: 'Income', value: 'Stocks that pay you', explain: 'Regular payments make it easier to stay put.' }, { label: 'Growth', value: 'Index funds', explain: 'This is the part that builds wealth over many years.' }, { label: 'Fun', value: 'A few big bets', explain: 'Keep it small. It stops you from gambling with the rest.' }], footer: 'Each layer has one job', sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'MPT-Only Approach', detail: 'Pure Modern Portfolio Theory assumes investors optimize a single utility function across all assets. In practice, nobody does this, leading to confusion when real portfolios don\'t match textbook optimal allocations.' },
@@ -6050,26 +5637,26 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'The theory', 'From Markowitz to Shefrin & Statman',
+      'The theory', 'Perfect Plans Get Abandoned',
       [
-        'Modern Portfolio Theory (MPT) says to hold one portfolio balancing risk and return. Shefrin and Statman (2000) found real investors instead build a pyramid: separate layers, each with its own risk level and purpose.',
-      'Behavioral Portfolio Theory adds three layers: mental accounting, where each pot of money has a job; a small aspirational slice for lottery style bets; and safety first, protecting the downside. The best portfolio is the one you stick with.'
+        'The perfect plan on paper is useless if you quit it in a crash. So real people use layers.',
+        'Mental accounting gives each pot of money a job. Safety-first means the basics are covered before you take risks. A small aspirational layer is for big dreams.',
       ],
       [
-        { term: 'Mental Accounting', definition: 'Treating money differently based on its source, purpose, or mental label, violating the economic principle that money is fungible.', example: 'Keeping emergency savings in a low-yield account while carrying credit card debt, the "emergency" label prevents rational optimization.' },
-        { term: 'Aspirational Layer', definition: 'A small portfolio allocation to high-risk, high-reward investments that satisfies the desire for transformative upside.', example: '5% allocated to speculative growth stocks or crypto, allowing rational management of the other 95%.' },
-        { term: 'Safety-First', definition: 'Prioritizing downside protection over upside optimization, ensuring basic needs are met before pursuing growth.', example: 'Keeping 6 months expenses in bonds/cash before investing in stocks, even if MPT says 100% equities is optimal for your age.' }
+        { term: 'Mental Accounting', definition: 'Giving each pot of money its own job.', example: 'One jar for the trip, one for gifts. You don’t touch the trip jar for pizza.' },
+        { term: 'Aspirational Layer', definition: 'A small slice for big, risky bets, so you leave the rest alone.', example: 'You put a few dollars on a long shot, and it’s fine if it never pays off.' },
+        { term: 'Safety-First', definition: 'Cover what you need before you take risks.', example: 'You buy the helmet before you buy the skateboard.' }
       ],
       'Comparison of MPT (one efficient frontier) vs BPT (layered pyramid) portfolio construction',
       undefined,
       BF21_TEACH1
     ),
     microCheck(
-      'Why does the BPT portfolio often outperform the MPT portfolio in practice, despite being "suboptimal" mathematically?',
-      ['BPT has higher expected returns', 'Investors actually stick with BPT portfolios through market crises because they\'re psychologically comfortable, while MPT portfolios are abandoned during drawdowns', 'BPT uses better stocks', 'MPT is mathematically wrong'],
+      'The layered plan isn’t perfect math. Why does it often beat the "perfect" one in real life?',
+      ['It picks better stocks every year', 'People keep it when markets crash', 'It takes much bigger risks', 'The perfect math is wrong'],
       1,
-      'Correct! The best portfolio is the one you follow. BPT portfolios match how humans think about money, with safety layers providing psychological comfort during crises, while MPT portfolios feel abstract and are frequently abandoned during drawdowns.',
-      'MPT is mathematically optimal but psychologically fragile. BPT is mathematically suboptimal but psychologically robust. Since investor behavior matters more than mathematical optimization, BPT portfolios produce better real-world outcomes.'
+      'A plan only works if you keep it. Layers help people stay calm, so they don’t sell at the worst time.',
+      'A plan only works if you keep it. Layers help people stay calm, so they don’t sell at the worst time.'
     ),
     interactiveGraph(
       'Portfolio layers', 'Building a BPT Portfolio',
@@ -6096,47 +5683,46 @@ const lessons: PathwayLesson[] = [
       ]
     ),
     teachingSlide(
-      'Practical application', 'Designing Your Behavioral Portfolio',
+      'Practical application', 'Build Your Layers',
       [
-        'Step 1: name your mental accounts, the separate pots you invest for: emergency fund, retirement, a home down payment, fun money. Each goal gets its own risk layer, which makes you less likely to interfere.',
-      'Step 2: size the aspirational layer at 5-10%. At 0% you take too much risk in the core; at 20%+ speculation threatens you. Step 3: automate contributions, so you cannot buy a meme stock with safety money.'
+        'Goal-based investing matches each goal to its own pot. Keep the fun pot to 5 to 10%. Then make it all automatic.',
+        'The extra money you make just by behaving well is called behavioral alpha.',
       ],
       [
-        { term: 'Goal-Based Investing', definition: 'Matching specific investments to specific financial goals rather than managing one unified portfolio.', example: 'Emergency fund → HYSA, retirement → index funds, vacation → short-term bond fund.' },
-        { term: 'Behavioral Alpha', definition: 'The excess return generated not from better investment selection but from better investor behavior, staying the course, avoiding panic sales, maintaining discipline.', example: 'Vanguard estimates behavioral coaching adds 1.5% annually, more than most active managers generate.' }
+        { term: 'Goal-Based Investing', definition: 'Giving each goal its own money and its own level of risk.', example: 'Money for next summer sits somewhere safe. Money for age 60 can ride the ups and downs.' },
+        { term: 'Behavioral Alpha', definition: 'The extra you earn by staying calm, not by picking better stocks.', example: 'Two friends own the same fund. One panics and sells. The other does nothing and ends up ahead.' }
       ],
       'Flowchart: Goals → Mental Accounts → Risk Layers → Automation → Behavioral Discipline',
       undefined,
       BF21_TEACH2,
       {
-        hint: 'Press each of the three steps in order. The first one names the pots, the second decides how big the risky slice is allowed to get, and the third takes the monthly decision out of your hands entirely.',
-        recap: 'The number to hold onto is 5 to 10 percent. That tiny aspirational slice is what buys discipline in the other 90 percent, because the urge to gamble goes somewhere whether you plan for it or not. Lesson 6 treated mental accounting as a bug in your thinking. Behavioral Portfolio Theory keeps the bug and gives every pot a job instead, and that is why people stay in these portfolios through a crash while the mathematically perfect one gets abandoned.',
+        recap: 'Give the gambler in you 5 to 10%, and it will leave the rest alone. The best plan is the one you keep.',
       }
     ),
-    fb('The aspirational layer in a BPT portfolio should be ___ of the total portfolio.', ['0%', '5-10%', '25-30%', '50%+'], 1),
-    q('Harry Markowitz allocated his own retirement 50/50 stocks/bonds. Why is this significant?',
-      ['He was a bad investor', 'Even the inventor of optimal portfolio theory used behavioral shortcuts, proving that MPT is psychologically difficult to follow', 'He was secretly a behavioral finance researcher', '50/50 is actually the MPT-optimal allocation'],
-      1, 'If the Nobel laureate who invented mean-variance optimization can\'t follow his own model, it demonstrates that mathematical optimality and psychological sustainability are different things. BPT acknowledges this gap.'),
-    m('BPT Portfolio Layers', [
-      ['Safety Layer', 'Cash, bonds, protects against catastrophe and enables staying invested'],
-      ['Income Layer', 'Dividends, REITs, provides psychological comfort of regular cash flow'],
-      ['Growth Layer', 'Index funds, equities, long-term wealth building, MPT-optimized'],
-      ['Aspirational Layer', '5-10% speculation, satisfies upside desire without contaminating core'],
-      ['Behavioral Alpha', '1.5% annual value from better behavior, not better stock picks']
+    fb('Keep the big-dreams layer to about ___ of your money.', ['0%', '5-10%', '25-30%', '50%+'], 1),
+    q('The man who invented the "perfect" portfolio split his own money 50/50. What does that tell you?',
+      ['He was not a good investor', 'A plan you can live with beats a perfect one', 'Splitting it 50/50 is the perfect mix for everyone', 'His prize-winning math was wrong'],
+      1, 'He knew the math better than anyone, and he still chose a plan that let him sleep at night.'),
+    m('Match Each Pile of Money to Its Job', [
+      ['Safety Layer', 'Cash and bonds that keep you calm'],
+      ['Income Layer', 'Regular payments from what you own'],
+      ['Growth Layer', 'Index funds that build wealth over years'],
+      ['Aspirational Layer', 'A small slice for big, risky bets'],
+      ['Behavioral Alpha', 'Extra money from staying calm']
     ]),
     tf([
-      { s: 'BPT portfolios are mathematically optimal', a: false },
-      { s: 'The aspirational layer prevents gambling from contaminating the core portfolio', a: true },
-      { s: 'Real investors build layered portfolios, not efficient frontier portfolios', a: true },
-      { s: 'Mental accounting is always irrational and should be eliminated', a: false },
-      { s: 'Vanguard estimates behavioral coaching adds 1.5% annually', a: true }
+      { s: 'The layered plan is perfect math', a: false },
+      { s: 'A small fun layer helps protect the rest of your money', a: true },
+      { s: 'Real people tend to invest in layers', a: true },
+      { s: 'Giving money separate jobs is always a mistake', a: false },
+      { s: 'Vanguard says good coaching adds about 1.5% a year', a: true }
     ]),
-    summaryCards('Behavioral Portfolio Theory', [
+    summaryCards('A Plan You Can Stick To', [
       { takeaway: 'Real investors build layered pyramids, not efficient frontiers', detail: 'BPT acknowledges that humans think in mental accounts (safety, income, growth, aspirational) and designs portfolios that work WITH this tendency rather than against it.' },
       { takeaway: 'The 5-10% aspirational layer is psychologically essential', detail: 'Without a designated speculation zone, the gambling impulse contaminates the core portfolio. A small aspirational layer satisfies the desire for upside while protecting the plan.' },
       { takeaway: 'The best portfolio is the one you actually stick with', detail: 'BPT portfolios have 40-50% lower abandonment rates than pure MPT portfolios. Behavioral alpha (1.5%/yr) exceeds most active management alpha.' }
     ]),
-    whatsNext('Behavioral Portfolio Theory', 'Debiasing Techniques & Cognitive Tools', 'You\'ll learn systematic techniques for neutralizing cognitive biases, from pre-commitment strategies and decision journals to checklist protocols and adversarial thinking.', 30)
+    whatsNext('A Plan You Can Stick To', 'Debiasing Techniques & Cognitive Tools', 'You\'ll learn systematic techniques for neutralizing cognitive biases, from pre-commitment strategies and decision journals to checklist protocols and adversarial thinking.', 30)
   ],[
     cq('Harry Markowitz\'s Nobel-winning MPT model recommends:',
       ['50/50 stocks and bonds', 'A single mean-variance optimized portfolio on the efficient frontier', 'Mental accounting with separate layers', 'Only buying index funds'],
@@ -6158,23 +5744,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 22, Debiasing Techniques & Cognitive Tools
   // ═══════════════════════════════════════════════════════════════
-  L(22,'Debiasing Techniques & Cognitive Tools',45,[
+  L(22,'Five Tools That Beat Your Brain',45,[
     hookOpener(
-      'Debiasing Techniques & Cognitive Tools',
-      'Atul Gawande\'s surgical checklist reduced hospital deaths by 47%. When applied to investing, systematic checklists and debiasing protocols reduce behavioral errors by 50-70%. You can\'t eliminate biases, but you can build systems that override them.',
-      'By the end of this lesson, you\'ll have a toolkit of proven debiasing techniques, from pre-commitment strategies and decision journals to adversarial thinking and systematic checklists, that convert behavioral finance knowledge into practical results.',
+      'Five Tools That Beat Your Brain',
+      'You can’t delete a thinking trap. You can only catch it. Here are five tools that do.',
+      'Pick the right tool for each trap.',
       'Before/after chart showing the impact of debiasing protocols on investment decisions',
-      {
-        type: 'comparison',
-        title: 'Debiasing Impact: Before vs After Protocols',
-        rows: [
-          { label: 'Decision errors without protocols', value: 'Baseline rate, about 23%', percent: 100, explain: 'About one decision in four goes wrong, and this is the rate for people who can already name anchoring, FOMO and the disposition effect. Knowing where the trap is does not move your feet around it.' },
-          { label: 'Decision errors with checklists and journals', value: 'Cut to about 8%', percent: 35, explain: 'Same investor, same brain, same biases. A written checklist is the only thing that changed, and roughly two of every three errors stopped happening.' },
-          { label: 'Gawande surgical checklist benchmark', value: '47% fewer deaths', explain: 'Nobody learned a new operation for that 47%. Surgeons simply stopped skipping steps they already knew, which is exactly what a pre-trade checklist does for a buy you are excited about.' }
-        ],
-        footer: 'You cannot delete biases, but you can intercept them',
-
-      sentiment: 'positive'}
+      { type: 'flow', title: 'Catch the Trap', nodes: [{ label: 'You feel it', value: '"Sell! Buy! Now!"', sprite: 'bolt', explain: 'The first feeling is fast and loud. It’s often wrong about money.' }, { label: 'A tool stops you', value: 'A rule, a list or a wait', sprite: 'shield', explain: 'You set it up earlier, on a calm day.' }, { label: 'You choose', value: 'With a clear head', sprite: 'check-badge', explain: 'Now your slow, careful brain gets a turn.' }], footer: 'The tool works even when you’re scared' }
     ),
     stakesCard(
       { label: 'Bias-Aware But Process-Free', detail: 'Knows about anchoring, FOMO, and the disposition effect, but has no systematic way to override them in the heat of the moment. Knowledge without process is like knowing about gravity but still jumping off cliffs.' },
@@ -6199,26 +5775,26 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'The toolkit', 'Five Proven Debiasing Techniques',
+      'The toolkit', 'Tools You Use Before You Buy',
       [
-        'Technique 1, pre-commitment: set rules before you need them. "I will not sell during any single-day drop greater than 5%." "I will rebalance quarterly regardless of market conditions." You are rational when calm, so lock that in.',
-      'Technique 2, a decision journal: before every trade, write what you are buying or selling, why, what would prove you wrong, and your exit plan. Technique 3, adversarial thinking: spend 10 minutes arguing against the investment.'
+        'Pre-commitment: set rules ahead of time, like "I won’t sell on a day it drops 5%." Decision journal: write why you’re buying, and what would prove you wrong.',
+        'Adversarial thinking: spend 10 minutes arguing against your own idea. If it survives, it may be good.',
       ],
       [
-        { term: 'Pre-Commitment', definition: 'Setting rules during calm, rational moments that bind your behavior during emotional, irrational moments.', example: '"If my portfolio drops 20%, I will buy more, not sell", written and signed before any crash occurs.' },
-        { term: 'Decision Journal', definition: 'A written record of every investment decision including rationale, expected outcome, and what would prove you wrong.', example: 'Before buying AAPL: "Buying because of services revenue growth. Wrong if services growth drops below 10%. Exit if P/E exceeds 35."' },
-        { term: 'Adversarial Thinking', definition: 'Deliberately constructing the strongest possible argument against your preferred position to combat confirmation bias.', example: 'Before buying TSLA: spend 10 minutes writing the best bear case, competition, margin pressure, valuation, execution risk.' }
+        { term: 'Pre-Commitment', definition: 'A rule you set on a calm day for a scary day.', example: 'You pick your snack before you’re hungry, because hungry you makes bad choices.' },
+        { term: 'Decision Journal', definition: 'A notebook of what you bought, why, and what would prove you wrong.', example: '"Bought because sales are growing. I’m wrong if they shrink." Now you can’t fool yourself later.' },
+        { term: 'Adversarial Thinking', definition: 'Arguing against your own idea on purpose.', example: 'You ask your most stubborn friend to tell you why your plan won’t work.' }
       ],
       'Flowchart: Calm → Set Rules → Market Crisis → Rules Activate → Rational Decision Despite Emotional State',
       undefined,
       BF22_TEACH1
     ),
     microCheck(
-      'Why is pre-commitment more effective than "trying to stay rational" during a market crash?',
-      ['Pre-commitment uses bigger words', 'During crises, the amygdala overrides the prefrontal cortex, willpower fails, but pre-set rules don\'t require willpower to execute', 'It\'s not more effective, willpower is enough', 'Pre-commitment only works for professional investors'],
+      'In a crash, why does a rule you set earlier beat "I’ll just stay calm"?',
+      ['Rules sound more serious', 'A rule still works when you’re scared', 'Staying calm works just as well', 'Rules only work for experts'],
       1,
-      'Correct! During market panics, the emotional brain (amygdala) hijacks decision-making. No amount of willpower can consistently override this. Pre-commitment works because the rules are set during calm moments and execute mechanically, they don\'t require willpower in the moment.',
-      'Willpower is a finite resource that depletes under stress. Pre-commitment removes willpower from the equation: the decision is already made. You\'re just following instructions from your past rational self.'
+      'When you’re scared, willpower runs out. A rule is already decided, so all you have to do is follow it.',
+      'When you’re scared, willpower runs out. A rule is already decided, so all you have to do is follow it.'
     ),
     interactiveGraph(
       'Checklist power', 'The Investment Checklist Protocol',
@@ -6240,50 +5816,49 @@ const lessons: PathwayLesson[] = [
       ]
     ),
     teachingSlide(
-      'Advanced tools', 'Reference Class Forecasting & Outcome Tracking',
+      'Advanced tools', 'Two Tools That Use Numbers',
       [
-        'Technique 4, reference class forecasting: ask what percentage of similar stocks beat the market historically. If 80% of speculative small-caps underperform over 5 years, you need strong evidence yours sits in the 20%.',
-      ' Technique 5, outcome tracking: compare your predictions to results. Most investors think they are right 70% of the time but are right 45-55%. Match the tool to the bias: FOMO, the 48-hour rule; confirmation, adversarial thinking.'
+        'Reference class forecasting asks how things like this usually turn out. That number is the base rate.',
+        'Outcome tracking keeps score. Many people think they’re right 70% of the time. The real number is closer to 50%.',
       ],
       [
-        { term: 'Reference Class Forecasting', definition: 'Estimating the probability of an outcome by looking at the historical success rate of similar situations.', example: 'Before investing in a pre-revenue biotech: "What % of pre-revenue biotechs generate positive returns over 5 years?" Answer: ~15%.' },
-        { term: 'Base Rate', definition: 'The fundamental probability of an outcome occurring in a given category, before considering specific details.', example: 'Base rate of actively managed funds beating the index over 15 years: 10%. Your fund needs extraordinary evidence to justify buying it.' }
+        { term: 'Reference Class Forecasting', definition: 'Looking at how similar things turned out before you guess.', example: 'Your last three projects took two weeks each. So this one won’t take a weekend.' },
+        { term: 'Base Rate', definition: 'How often something like this normally works.', example: 'Most new restaurants struggle. Start there, before you fall in love with the menu.' }
       ],
       'Matrix mapping each cognitive bias to its specific debiasing technique',
       undefined,
       BF22_TEACH2,
       {
-        hint: 'Press each of the three advanced tools to see the number it is built to fight, including the hit rate you believe you have next to the one you actually have.',
-        recap: 'The whole lesson is one swap: knowing about a bias leaves you making errors 23% of the time, and a written rule takes the same person to 8%. Lesson 5 showed you how sure of your own calls you feel, and outcome tracking is the only tool that will ever hand you the real number, which lands nearer 45 to 55%.',
+        recap: 'Knowing your traps isn’t enough. Write the rule, keep the score, and let the tools catch what you miss.',
       }
     ),
-    ds('Order these debiasing steps for a new investment decision:', [
-      'State your thesis in one sentence',
-      'Check the base rate: what % of similar investments succeed?',
-      'Build the strongest bear case (adversarial thinking)',
-      'Define your exit conditions before buying',
-      'Size the position according to conviction and risk',
-      'Write all of the above in your decision journal',
-      'Set pre-commitment rules for sell triggers'
+    ds('Use every tool on one new idea, in order.', [
+      'Say your idea in one sentence',
+      'Check how often ideas like it work',
+      'Argue against it for 10 minutes',
+      'Decide when you’d get out',
+      'Choose how much to put in',
+      'Write it all in your journal',
+      'Set your selling rule'
     ]),
-    sc('Market drops 15% in a week. You\'re feeling panicked. How do you respond?', [
-      { label: 'Sell everything, this could get much worse', outcome: 'Panic selling locks in losses. Historically, 15% drops recover within 12-18 months. Your emotional brain is overriding your rational analysis.', correct: false },
-      { label: 'Check your pre-commitment rules. If they say "don\'t sell during drops >5%," follow the rules', outcome: 'Perfect! Pre-commitment exists exactly for this moment. Your past rational self set these rules knowing your future emotional self would panic. Trust the system.', correct: true },
-      { label: 'Ignore it and hope for the best', outcome: 'Passive hope isn\'t a strategy. The correct response is active adherence to pre-set rules, which might include rebalancing into the dip.', correct: false }
+    sc('The market drops 15% in a week, and you feel sick. What do you do?', [
+      { label: 'Sell it all before it gets worse', outcome: 'Fear is choosing for you, and it locks in the loss.', correct: false },
+      { label: 'Open my rules and do what they say', outcome: 'Right. This is the day you wrote them for.', correct: true },
+      { label: 'Look away, and hope it gets better soon', outcome: 'Hoping isn’t a plan. You may even need to rebalance.', correct: false }
     ]),
-    tr('The Debiasing Toolkit', [
-      ['Pre-Commitment', 'Set rules when calm; follow them when emotional', { stat: '23% error rate falls to 8%', sprite: 'safety-net' }],
-      ['Decision Journal', 'Write thesis, bear case, exit plan before every trade', { stat: 'Worth 1 to 3% a year in returns', sprite: 'magnifier' }],
-      ['Adversarial Thinking', '10 minutes building the strongest case against your position', { stat: '10 minutes catches 40% of story trades', sprite: 'scales' }],
-      ['Reference Class Forecasting', 'Check base rates before assuming you\'re the exception', { stat: 'Only 15% of pre-revenue biotechs pay off', sprite: 'bar-chart' }],
-      ['Outcome Tracking', 'Measure your actual hit rate vs. perceived hit rate', { stat: 'Feels like 70%, logs say 45 to 55%', sprite: 'target' }]
+    tr('Tools That Keep You Honest', [
+      ['Pre-Commitment', 'Set the rule on a calm day, then follow it on a scary one', { stat: 'Beats: panic', sprite: 'safety-net' }],
+      ['Decision Journal', 'Write what you bought, why, and what would prove you wrong', { stat: 'Beats: a bad memory', sprite: 'magnifier' }],
+      ['Adversarial Thinking', 'Spend 10 minutes arguing against your own idea', { stat: 'Beats: only seeing one side', sprite: 'scales' }],
+      ['Reference Class Forecasting', 'Check how often ideas like yours really work', { stat: 'Beats: "this time is different"', sprite: 'bar-chart' }],
+      ['Outcome Tracking', 'Count how often you were really right', { stat: 'Beats: overconfidence', sprite: 'target' }]
     ]),
-    summaryCards('Debiasing Techniques & Cognitive Tools', [
+    summaryCards('Five Tools That Beat Your Brain', [
       { takeaway: 'Knowledge without process is useless, build systematic protocols', detail: 'Checklists reduce investing errors by 50-70%. A pre-trade checklist, decision journal, and pre-commitment rules convert behavioral knowledge into behavioral change.' },
       { takeaway: 'Pre-commitment is the most powerful debiasing technique', detail: 'Set rules during calm moments that bind your behavior during crises. You can\'t panic-sell if your rules explicitly prohibit it, and you agreed to follow them in advance.' },
       { takeaway: 'Match the debiasing tool to the specific bias', detail: 'Anchoring → multiple valuation methods. FOMO → 48-hour rule. Confirmation → adversarial thinking. Endowment → clean slate test. Each bias has a specific countermeasure.' }
     ]),
-    whatsNext('Debiasing Techniques & Cognitive Tools', 'Behavioral Economics in Everyday Life', 'You\'ll see how the biases and debiasing techniques we\'ve studied apply beyond investing, from career decisions and health choices to negotiations, relationships, and public policy.', 30)
+    whatsNext('Five Tools That Beat Your Brain', 'Behavioral Economics in Everyday Life', 'You\'ll see how the biases and debiasing techniques we\'ve studied apply beyond investing, from career decisions and health choices to negotiations, relationships, and public policy.', 30)
   ],[
     cq('Atul Gawande\'s surgical checklist reduced hospital deaths by:',
       ['5%', '15%', '47%', '90%'],
@@ -6305,22 +5880,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 23, Behavioral Economics in Everyday Life
   // ═══════════════════════════════════════════════════════════════
-  L(23,'Behavioral Economics in Everyday Life',45,[
+  L(23,'The Tricks Around You Every Day',45,[
     hookOpener(
-      'Behavioral Economics in Everyday Life',
-      'When a large US company switched its 401(k) to automatic enrollment (opt-out instead of opt-in), 86% of new hires ended up in the plan, against 49% of colleagues who still had to sign up themselves. No financial incentive changed. No education campaign. Just one word in the default setting, and 37 more people in every 100 were saving for retirement.',
-      'By the end of this lesson, you\'ll see how anchoring, framing, default effects, and nudge theory shape decisions far beyond investing, from the grocery store to the doctor\'s office to the voting booth.',
+      'The Tricks Around You Every Day',
+      'A menu has a $95 steak nobody orders. It’s there so the $35 salmon looks like a good deal.',
+      'Spot the tricks in stores, menus and job offers.',
       'Bar chart comparing pension opt-in vs. opt-out enrollment rates',
-      {
-        type: 'bars',
-        title: 'Default Effect: Pension Enrollment',
-        items: [
-          { label: 'Opt-In', value: 57, displayValue: '49%', sprite: 'tax-form', explain: 'Opt-in put a form between workers and free employer money, and about half of them never crossed it. Those 51 people in every 100 did not refuse the plan, they just never got round to the paperwork.' },
-          { label: 'Opt-Out', value: 100, displayValue: '86%', sprite: 'piggy-bank', explain: 'Same plan, same employer match, same company. The only edit was making enrolment the thing you have to cancel rather than the thing you have to request, and the bar grew by about three quarters.' }
-        ],
-        footer: 'Same plan, same benefits, only the default changed',
-      
-      sentiment: 'negative', sprite: 'check-badge'}
+      { type: 'comparison', title: 'How a Menu Tricks You', rows: [{ label: 'The salmon’s $35', value: '“That’s a lot!”', explain: 'You’ve got nothing to compare it to.' }, { label: 'It’s next to a $95 steak', value: '“What a deal!”', explain: 'The price of the salmon didn’t change. You did.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Behaviorally Unaware', detail: 'Falls for pricing anchors at stores, chooses poorly framed health options, sticks with bad default subscriptions, and makes career decisions based on sunk cost fallacy. Loses thousands annually to behavioral blind spots in everyday life.' },
@@ -6345,26 +5911,26 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'Everyday anchoring', 'How Stores, Restaurants & Negotiations Use Your Biases',
+      'Everyday anchoring', 'The First Price Tricks You',
       [
-        'Anchoring means the first price you see sets what feels normal. A crossed out $999 makes $499 feel like a bargain. J.C. Penney scrapped fake sales in 2012 and lost 25% of revenue.',
-      'Menus use it too: a $95 steak makes $35 salmon look fair, and a $200 wine makes $60 seem cheap. In pay talks, naming the first number gives a 15-20% edge, so a $60K-$80K posting anchors you at $60K.'
+        'Anchor pricing shows a high price first. Next to a crossed-out $999, $499 feels cheap. The decoy effect adds a bad option so another one looks better.',
+        'In a pay talk, first-mover anchoring means whoever says a number first pulls the answer toward it.',
       ],
       [
-        { term: 'Anchor Pricing', definition: 'Setting a high reference price to make the actual price feel like a bargain by comparison.', example: '"Was $999, now $499!", the $999 anchor makes $499 feel like a 50% savings even if the product is worth $300.' },
-        { term: 'Decoy Effect', definition: 'Adding an inferior option to make another option look better by comparison.', example: 'Small popcorn $4, Large $8, Medium $7.50. The medium (decoy) makes the large look like a much better deal.' },
-        { term: 'First-Mover Anchoring', definition: 'The negotiation advantage gained by stating the first number, which becomes the reference point.', example: 'Asking for $95K salary anchors the negotiation higher than waiting for the employer to offer $70K.' }
+        { term: 'Anchor Pricing', definition: 'Showing a high price first so the real one feels like a deal.', example: 'The $95 steak is there to make the $35 salmon look like a deal.' },
+        { term: 'Decoy Effect', definition: 'Adding a worse option so another one looks good.', example: 'Small popcorn $4, medium $7, large $7.50. The medium is only there to sell the large.' },
+        { term: 'First-Mover Anchoring', definition: 'Saying a number first so everyone starts from it.', example: 'You say "I was thinking $25 an hour" before they say 15.' }
       ],
       'Side-by-side menu comparison showing how strategic item placement shifts orders toward higher-margin dishes',
       undefined,
       BF23_TEACH1
     ),
     microCheck(
-      'J.C. Penney eliminated fake "sale" prices and switched to honest everyday low pricing. What happened?',
-      ['Revenue increased because customers appreciated the honesty', 'Revenue dropped 25%, customers preferred the anchoring illusion of "deals" over genuinely lower prices', 'Nothing changed', 'Customers didn\'t notice the change'],
+      'The store J.C. Penney stopped fake "sales" and just charged fair prices. What happened?',
+      ['Sales went up, since people like honest prices', 'Sales fell 25%, since people missed the "deals"', 'Nothing changed at all', 'Shoppers never noticed the new prices'],
       1,
-      'Correct! Customers are so anchored on "original prices" that removing them destroyed the perceived value. The lesson: anchoring is so powerful that people prefer a fake $999 → $499 "deal" over a genuine $450 everyday price.',
-      'This is one of the most dramatic demonstrations of anchoring in business history. CEO Ron Johnson (from Apple) assumed customers wanted honest pricing. They didn\'t, they wanted the psychological satisfaction of a "deal."'
+      'The prices were fair, but there was nothing crossed out to compare them to. It no longer felt like a deal.',
+      'The prices were fair, but there was nothing crossed out to compare them to. It no longer felt like a deal.'
     ),
     interactiveGraph(
       'Defaults rule', 'The Hidden Power of Default Settings',
@@ -6387,21 +5953,20 @@ const lessons: PathwayLesson[] = [
       ]
     ),
     teachingSlide(
-      'Framing your life', 'How Framing Effects Shape Health, Career & Relationships',
+      'Framing your life', 'Same Fact, Different Words',
       [
-        'Framing means the same fact sounds different depending on wording. Told a surgery has a 90% survival rate, 80% of patients agree. Told it has a 10% mortality rate, only 50% agree. Doctors react the same way.',
-      'Sunk cost fallacy is letting past spending decide your future: 4 years of law school traps people. Loss aversion, feeling losses harder than gains, keeps them in bad jobs or relationships. Ask instead: would you choose this today?'
+        'The framing effect: "90% survive" gets more yeses than "10% die." It’s the same surgery.',
+        'The sunk cost fallacy isn’t only about money. It can keep people in the wrong job for years.',
       ],
       [
-        { term: 'Framing Effect', definition: 'The way information is presented (framed) dramatically changes the decision, even when the underlying facts are identical.', example: '"90% survival rate" and "10% mortality rate" produce completely different surgical decisions, same data, different frame.' },
-        { term: 'Sunk Cost Fallacy', definition: 'Continuing an activity because of previously invested resources rather than future value.', example: '"I\'ve been at this company 10 years" is sunk cost reasoning, the question is whether the next 10 years there are your best option.' }
+        { term: 'Framing Effect', definition: 'The same fact gets a different answer when it’s worded differently.', example: '"9 out of 10 people pass" feels very different from "1 in 10 fails."' },
+        { term: 'Sunk Cost Fallacy', definition: 'Staying with something because of the time or money already spent.', example: 'You keep watching a show you stopped liking, because you’re already on season four.' }
       ],
       'Decision matrix showing how reframing changes the optimal choice in health, career, and financial decisions',
       undefined,
       BF23_TEACH2,
       {
-        hint: 'Press any of the three rows, medical, career or lifestyle, and I will show you what the wording is quietly doing to the decision underneath it.',
-        recap: 'In all three rows the facts stayed exactly the same and only the sentence changed, and people changed their answer anyway: 30 patients in every 100 flipped between 90 percent survival and 10 percent mortality. That is the framing you met in lesson 6 and the loss aversion from lesson 19, now aimed at your surgery, your job and your next big move. Before any decision that matters, write the same choice out the opposite way round and check that you still pick the same side.',
+        recap: 'Before a big choice, say it the other way around. If your answer flips, the words were choosing for you.',
       }
     ),
     misconceptions(
@@ -6412,23 +5977,23 @@ const lessons: PathwayLesson[] = [
         { myth: '"If I know about a bias, I\'m immune to it"', truth: 'Meta-analyses show that bias awareness reduces susceptibility by only 10-15%. Systematic processes (checklists, pre-commitment, defaults) reduce it by 50-70%.', explanation: 'Biases operate in System 1 (automatic processing). Knowing about them engages System 2 (deliberate thinking), but System 1 is faster and more powerful. You need external systems, not just internal knowledge.' }
       ]
     ),
-    fb('Changing organ donation from opt-in to opt-out increases participation from ~15% to ___.', ['25%', '50%', '75%', '90%+'], 3),
-    q('A job posting says "$60K-$80K." Using anchoring knowledge, what should you do in the negotiation?',
-      ['Accept whatever they offer within the range', 'Ask for $80K, the top of their range', 'State your own anchor first at $95K, shifting the negotiation above their frame', 'Wait for them to make the first offer'],
-      2, 'First-mover anchoring gives a 15-20% advantage. By stating $95K before they anchor you at $60K-$80K, you shift the entire negotiation upward. The final number will likely be higher than if you had negotiated within their frame.'),
+    fb('When organ donation is the default, and people must opt out, sign-ups go from about 15% to ___.', ['25%', '50%', '75%', '90%+'], 3),
+    q('A job ad says "$60K to $80K." What is the smartest move in the pay talk?',
+      ['Take whatever they offer first', 'Ask for $80K, since that’s the top of the range', 'Say your own fair number first, like $95K', 'Wait for them to say a number'],
+      2, 'Whoever goes first sets the anchor. Pick a number you can back up, so the talk starts from yours and not from $60K.'),
     tf([
-      { s: 'Professional real estate appraisers are immune to anchoring', a: false },
-      { s: 'Opt-in and opt-out are both forms of nudging, there\'s no neutral default', a: true },
-      { s: 'Knowing about a bias makes you completely immune to it', a: false },
-      { s: 'The sunk cost fallacy can keep people in bad careers and relationships', a: true },
-      { s: '"90% survival rate" and "10% mortality rate" produce the same medical decisions', a: false }
+      { s: 'Trained house appraisers can’t be fooled by an asking price', a: false },
+      { s: 'Every form has a default, so every form nudges you', a: true },
+      { s: 'Once you know about a trap, it can’t fool you', a: false },
+      { s: 'Sunk costs can keep people in the wrong job', a: true },
+      { s: '"90% survive" and "10% die" get the same answer from patients', a: false }
     ]),
-    summaryCards('Behavioral Economics in Everyday Life', [
+    summaryCards('The Tricks Around You Every Day', [
       { takeaway: 'Anchoring controls pricing, menus, negotiations, and salary discussions', detail: 'The first number mentioned becomes the reference point. In salary negotiations, stating your anchor first gives a 15-20% advantage over waiting for the employer\'s offer.' },
       { takeaway: 'Default effects are the most powerful behavioral force', detail: 'Switching a 401(k) from opt-in to opt-out took participation from 49% to 86% (Madrian and Shea). Audit your own default settings, subscriptions, contributions, app permissions, annually.' },
       { takeaway: 'Framing changes decisions even when facts don\'t change', detail: '"90% survival" vs "10% mortality" produces completely different medical choices. Recognize when information is framed to push you toward a specific decision, and deliberately reframe.' }
     ]),
-    whatsNext('Behavioral Economics in Everyday Life', 'Market Anomalies & Behavioral Explanations', 'You\'ll explore the market anomalies that traditional finance can\'t explain, from the January effect and momentum to the value premium and post-earnings drift, and how behavioral finance provides the missing explanations.', 30)
+    whatsNext('The Tricks Around You Every Day', 'Market Anomalies & Behavioral Explanations', 'You\'ll explore the market anomalies that traditional finance can\'t explain, from the January effect and momentum to the value premium and post-earnings drift, and how behavioral finance provides the missing explanations.', 30)
   ],[
     cq('When a large US company switched its 401(k) from opt-in to opt-out enrollment, participation:',
       ['Stayed the same', 'Dropped slightly', 'Jumped from 49% to 86%', 'Required new legislation'],
@@ -6450,24 +6015,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 24, Market Anomalies & Behavioral Explanations
   // ═══════════════════════════════════════════════════════════════
-  L(24,'Market Anomalies & Behavioral Explanations',45,[
+  L(24,'Patterns That Shouldn’t Exist',45,[
     hookOpener(
-      'Market Anomalies & Behavioral Explanations',
-      'The "January effect" has boosted small-cap returns by an average of 3-5% every January since 1926. The "momentum effect" generates 8-12% annual returns by buying winners and selling losers. Traditional finance says these shouldn\'t exist. Behavioral finance explains why they do.',
-      'By the end of this lesson, you\'ll understand the major market anomalies that defy efficient market theory, the behavioral biases that create them, and whether you can profit from anomalies, or if knowing about them causes them to disappear.',
+      'Patterns That Shouldn’t Exist',
+      'If everyone were perfectly logical, no simple trick could beat the market. A few simple tricks have. Why?',
+      'Learn where these patterns come from, and if they last.',
       'Chart showing major market anomalies and their average annual alpha',
-      {
-        type: 'comparison',
-        title: 'Market Anomalies: Annual Alpha',
-        rows: [
-          { label: 'Momentum effect', value: '8-12% per year', percent: 100, explain: 'Eight to twelve percent a year, and the only research required is a list of what already went up. No annual reports, no forecasts, just last year\'s winners held a while longer.' },
-          { label: 'Value premium', value: '4-5% per year', percent: 45, explain: 'Four to five points looks small next to the row above it, but it is the most stubborn number on the chart. Buying the cheap unloved stocks has paid this since 1926 and it is still positive.' },
-          { label: 'January effect (small caps)', value: '3-5% per year', percent: 40, explain: 'Three to five percent, and every bit of it lands inside one month out of twelve. The other eleven months contribute nothing, because the whole edge is the hangover from December tax selling.' },
-          { label: 'Low volatility anomaly', value: '2-3% per year', percent: 25, explain: 'The smallest number is the strangest one. The boring low swing stocks beat the exciting ones by 2 to 3 points, which is the textbook rule that more risk pays more running backwards.' }
-        ],
-        footer: 'Patterns efficient market theory says should not exist',
-
-      sentiment: 'positive'}
+      { type: 'comparison', title: 'Three Famous Patterns', rows: [{ label: 'Momentum', value: 'Rising stocks keep rising', explain: 'People are slow to believe good news, so the price climbs bit by bit.' }, { label: 'Value', value: 'Cheap stocks do better', explain: 'People run too far from bad news, so some good companies get cheap.' }, { label: 'After good earnings', value: 'Prices drift up for weeks', explain: 'People hang on to their old guess, so it takes weeks to catch up.' }], footer: 'All three come from how people think', sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Efficient Market Believer', detail: 'Assumes all anomalies are either measurement errors or will disappear once published. Ignores persistent patterns that have generated alpha for decades. Misses opportunities that behavioral finance explains and traditional finance denies.' },
@@ -6492,26 +6046,26 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'The anomalies', 'Patterns That Shouldn\'t Exist',
+      'The anomalies', 'Why Some Patterns Exist',
       [
-        'Momentum: stocks up over the past 6-12 months keep winning for 3-12 more, 8-12% yearly (Jegadeesh and Titman, 1993). Value: cheap stocks with low price ratios (P/E, P/B) beat pricey ones by 4-5% (Fama and French, 1992).',
-      'Post-earnings announcement drift: stocks that beat earnings forecasts keep rising 2-4% for 60-90 days (Bernard and Thomas, 1989). All three come from slow reactions: investors anchor to old views, underreact to news, and overreact to bad news.'
+        'A market anomaly is a pattern that shouldn’t be there if prices were always right. Momentum is one: stocks that rose lately often keep rising.',
+        'The extra return you get from a pattern is its factor premium. Once everyone knows about it, it can shrink. That is alpha decay.',
       ],
       [
-        { term: 'Market Anomaly', definition: 'A persistent pattern of returns that contradicts the Efficient Market Hypothesis, prices should already reflect all information.', example: 'The January effect shouldn\'t exist if markets are efficient, yet small caps have outperformed in January for 100 years.' },
-        { term: 'Factor Premium', definition: 'The excess return earned by exposure to a specific risk factor or behavioral pattern.', example: 'The "value factor" earns 4-5% annual premium by buying cheap stocks and selling expensive ones.' },
-        { term: 'Alpha Decay', definition: 'The diminishing returns of a strategy as more investors exploit it.', example: 'The January effect was 5%+ in the 1980s but has shrunk to 1-2% as more traders front-run it.' }
+        { term: 'Market Anomaly', definition: 'A pattern in prices that shouldn’t be there if everyone were logical.', example: 'If a store ran the same sale every Tuesday, you’d expect everyone to notice. Sometimes they don’t.' },
+        { term: 'Factor Premium', definition: 'The extra return that came from following one pattern.', example: 'It’s the extra you got for putting up with something other people didn’t want to.' },
+        { term: 'Alpha Decay', definition: 'A trick working less well as more people use it.', example: 'You find a secret shortcut to school. Then everyone finds it, and now it has traffic.' }
       ],
       'Timeline showing discovery of major anomalies: January (1976), Value (1992), Momentum (1993), PEAD (1989), Low Volatility (2006)',
       undefined,
       BF24_TEACH1
     ),
     microCheck(
-      'The momentum effect generates returns because:',
-      ['Stocks have memories', 'Investors underreact to new information, confirmation bias causes slow price adjustment as good news about winners is gradually incorporated', 'Momentum traders push prices up artificially', 'The effect doesn\'t actually exist'],
+      'Why do rising stocks often keep rising for a while?',
+      ['Stocks like to keep doing what they did before', 'People are slow to react to good news', 'The government pushes them higher', 'It’s a myth, and it never happens'],
       1,
-      'Correct! Momentum reflects behavioral underreaction. When a company reports strong earnings, investors anchored to old expectations adjust slowly. It takes 3-12 months for the full information to be reflected in the price, creating a window for momentum strategies.',
-      'If markets were perfectly efficient, new information would be instantly and fully incorporated into prices. Behavioral biases (anchoring, confirmation bias, conservatism) cause prices to adjust gradually, creating momentum profits.'
+      'People hold on to their old opinion. So good news gets into the price a little at a time, not all at once.',
+      'People hold on to their old opinion. So good news gets into the price a little at a time, not all at once.'
     ),
     interactiveGraph(
       'Anomaly persistence', 'Do Anomalies Survive After Discovery?',
@@ -6533,47 +6087,46 @@ const lessons: PathwayLesson[] = [
       ]
     ),
     teachingSlide(
-      'Practical implications', 'How to Use Anomaly Knowledge',
+      'Practical implications', 'How People Use This',
       [
-        'Factor tilting means permanently leaning your portfolio toward proven traits like value and momentum instead of timing them. A slight tilt has beaten plain market-cap weighting by 1-3% a year over 30+ years, with little extra risk.',
-      'ETFs, funds you buy like a stock, make this easy: value funds VTV and VLUE, momentum fund MTUM, multi-factor fund LRGF. These patterns last because human psychology does: loss aversion and anchoring do not vanish once a study names them.'
+        'Factor tilting means leaning a little toward patterns like value and momentum, and staying there for years.',
+        'Smart beta funds do it for you with simple rules. It can still trail the market for years at a time.',
       ],
       [
-        { term: 'Factor Tilting', definition: 'Permanently overweighting portfolio exposure to specific return factors (value, momentum, quality) rather than timing them.', example: 'Allocating 30% to value ETFs and 10% to momentum ETFs tilts toward behavioral anomalies without market timing.' },
-        { term: 'Smart Beta', definition: 'Index-based strategies that weight stocks by factors (value, momentum, volatility) instead of market capitalization.', example: 'A value-weighted S&P 500 ETF overweights cheap stocks and underweights expensive ones, capturing the value premium passively.' }
+        { term: 'Factor Tilting', definition: 'Leaning your mix a little toward one pattern, and leaving it there.', example: 'You still eat a normal dinner. You just take a little extra of the vegetables.' },
+        { term: 'Smart Beta', definition: 'Funds that pick stocks using simple rules instead of size.', example: 'It’s a playlist built by a rule, like "only songs under three minutes," and not by a DJ.' }
       ],
       'Portfolio comparison: market-cap weighted vs factor-tilted over 30 years',
       undefined,
       BF24_TEACH2,
       {
-        hint: 'Press each of the three boxes. They run left to right from the one decision you make, to the tickers that make it, to the reason it keeps paying after everyone knows about it.',
-        recap: 'Every number in this lesson is somebody else\'s slow brain, priced. PEAD says it plainest: the earnings beat is public on day one and the stock still drifts for 60 to 90 days because investors are welded to the old estimate, the anchoring you met in lesson 11. That is also why a value and momentum tilt survives being published. The paper changed what you know, it did not change what everyone else feels.',
+        recap: 'These patterns come from slow, scared or excited people. A research paper can tell you about them. It can’t change how people feel.',
       }
     ),
-    fb('The momentum effect was first documented by ___ in 1993.', ['Fama and French', 'Kahneman and Tversky', 'Jegadeesh and Titman', 'Warren Buffett'], 2),
-    m('Anomalies & Their Behavioral Explanations', [
-      ['Momentum', 'Underreaction to new information due to anchoring and confirmation bias'],
-      ['Value Premium', 'Overreaction to recent bad news creates cheap stocks that mean-revert'],
-      ['January Effect', 'Tax-loss selling in December creates buying opportunities in January'],
-      ['PEAD', 'Anchoring to prior earnings expectations causes slow price adjustment'],
-      ['Low Volatility', 'Lottery preference causes investors to overpay for exciting high-vol stocks']
+    fb('Momentum was first shown in a famous 1993 study by ___.', ['Fama and French', 'Kahneman and Tversky', 'Jegadeesh and Titman', 'Warren Buffett'], 2),
+    m('Match the Odd Thing to Its Reason', [
+      ['Momentum', 'People are slow to believe good news'],
+      ['Value Premium', 'People run too far from bad news'],
+      ['January Effect', 'People sell losers in December for taxes'],
+      ['PEAD', 'People cling to old profit guesses'],
+      ['Low Volatility', 'People overpay for exciting stocks']
     ]),
-    q('An anomaly is most likely to persist if it\'s driven by:',
-      ['A statistical artifact from data mining', 'A deep behavioral bias like loss aversion that doesn\'t change with awareness', 'A temporary regulatory loophole', 'Media coverage'],
-      1, 'Deep behavioral biases are hardwired through evolution. Loss aversion, anchoring, and herd behavior don\'t disappear because an academic paper documents them. Anomalies rooted in these biases are the most durable.'),
+    q('Which kind of pattern is most likely to last?',
+      ['One found by testing random numbers', 'One that comes from how people feel', 'One that comes from a legal loophole', 'One that is popular in the news'],
+      1, 'Loopholes close and random patterns vanish. But people will always hate losing, even after they read about it.'),
     tf([
-      { s: 'The momentum effect has been documented in markets dating back to the 1800s', a: true },
-      { s: 'All market anomalies disappear once they\'re published', a: false },
-      { s: 'Factor ETFs allow passive exposure to behavioral anomalies', a: true },
-      { s: 'The value premium has been completely arbitraged away', a: false },
-      { s: 'PEAD occurs because investors fully adjust to earnings surprises instantly', a: false }
+      { s: 'Momentum has shown up in markets as far back as the 1800s', a: true },
+      { s: 'Every pattern disappears once people read about it', a: false },
+      { s: 'Some funds follow these patterns for you', a: true },
+      { s: 'The value pattern is completely gone', a: false },
+      { s: 'After surprise profits, prices adjust fully right away', a: false }
     ]),
-    summaryCards('Market Anomalies & Behavioral Explanations', [
+    summaryCards('Patterns That Shouldn’t Exist', [
       { takeaway: 'Major anomalies persist because they\'re rooted in deep behavioral biases', detail: 'Momentum (underreaction), value (overreaction), and PEAD (anchoring) are driven by psychological patterns that don\'t change with awareness. They may compress but are unlikely to disappear.' },
       { takeaway: 'Factor tilting captures anomaly premiums without active trading', detail: 'Value and momentum ETFs provide systematic exposure to behavioral anomalies. A slight portfolio tilt has generated 1-3% annual outperformance over 30+ years.' },
       { takeaway: 'The persistence test: behavioral > institutional > statistical', detail: 'Anomalies driven by hardwired biases persist longest. Those driven by institutional constraints persist until rules change. Statistical artifacts from data mining disappear once published.' }
     ]),
-    whatsNext('Market Anomalies & Behavioral Explanations', 'Behavioral Finance Advanced Capstone', 'The final lesson integrates everything you\'ve learned across 24 lessons, from individual biases to portfolio theory to market anomalies, into a comprehensive behavioral finance framework you\'ll use for the rest of your investing life.', 35)
+    whatsNext('Patterns That Shouldn’t Exist', 'Behavioral Finance Advanced Capstone', 'The final lesson integrates everything you\'ve learned across 24 lessons, from individual biases to portfolio theory to market anomalies, into a comprehensive behavioral finance framework you\'ll use for the rest of your investing life.', 35)
   ],[
     cq('The momentum effect generates 8-12% annual returns because:',
       ['Stock prices are random', 'Investors underreact to new information due to anchoring and confirmation bias, causing prices to adjust gradually over 3-12 months', 'Momentum traders manipulate prices', 'It\'s a statistical artifact that doesn\'t really exist'],
@@ -6595,24 +6148,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 25, Behavioral Finance Advanced Capstone
   // ═══════════════════════════════════════════════════════════════
-  L(25,'Behavioral Finance Advanced Capstone',50,[
+  L(25,'Your System for Life',50,[
     hookOpener(
-      'Behavioral Finance Advanced Capstone',
-      'Warren Buffett has said: "Investing is not a game where the person with the 160 IQ beats the person with the 130 IQ. Once you have ordinary intelligence, what you need is the temperament to control the urges that get other people into trouble." This course has been about building that temperament.',
-      'In this capstone, you\'ll synthesize all 24 lessons into a unified behavioral finance framework, integrating individual biases, portfolio theory, market anomalies, and debiasing tools into a system that makes you a fundamentally better investor and decision-maker.',
+      'Your System for Life',
+      'Warren Buffett liked to say you don’t need to be a genius to invest well. So what do you need?',
+      'Turn the whole course into one short routine.',
       'Diagram showing the complete behavioral finance framework: biases → portfolio impact → market anomalies → debiasing → behavioral alpha',
-      {
-        type: 'comparison',
-        title: 'Behavioral Finance: The Complete Framework',
-        rows: [
-          { label: 'Bias recognition', value: 'Cognitive, emotional, and social biases mapped', explain: 'Three buckets, not one long list of flaws. Anchoring is a thinking error, loss aversion is a feeling error, herding is a following error, and the bucket you put it in decides which tool you reach for.' },
-          { label: 'Market impact', value: 'Momentum, value, and bubbles explained', explain: 'These are your own errors with a price tag on them. Enough people reacting too slowly makes momentum, enough reacting too hard makes the value premium, and enough copying each other makes a bubble. Lesson 24 was that argument in full.' },
-          { label: 'Debiasing system', value: 'Rules, journals, BPT layers, factor tilts', explain: 'Notice that not one of these four asks you to be calm. That is the whole design. A 48 hour rule works the same on the worst morning of the year as it does on a quiet Tuesday.' },
-          { label: 'Behavioral alpha', value: '1.5-3% extra return per year', explain: '1.5 to 3 points is more than the average professional manager clears after fees, and it comes out of a hole lesson 1 already measured: 4.61 points a year between the index and the people who owned it.' }
-        ],
-        footer: 'Twenty-four lessons synthesized into one system',
-
-      sentiment: 'positive'}
+      { type: 'flow', title: 'Everything in Three Steps', nodes: [{ label: 'Spot the trap', value: 'Name what you feel', sprite: 'magnifier', explain: 'Fear, excitement, or an old price stuck in your head. Naming it slows it down.' }, { label: 'Use a rule', value: 'Follow your list', sprite: 'shield', explain: 'You wrote it on a calm day. Today you only have to follow it.' }, { label: 'Keep score', value: 'Write it down', sprite: 'target', explain: 'Your journal shows which traps still get you.' }], footer: 'Calm beats clever' }
     ),
     stakesCard(
       { label: 'Bias-Unaware Investor', detail: 'Makes decisions using intuition and emotion. Falls for every bias we\'ve studied. Loses 3-5% annually to behavioral errors, equivalent to $500,000+ in lost wealth over a 30-year investing career on a moderate portfolio.' },
@@ -6637,25 +6179,25 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'The unified framework', 'Integrating 24 Lessons Into One System',
+      'The unified framework', 'The Whole Course on One Page',
       [
-        'Layer 1, bias recognition: the 15+ biases you have studied split three ways. Cognitive ones like anchoring warp how you process information. Emotional ones like loss aversion warp how you feel. Social ones like herding warp how you follow others.',
-      'Layer 2, market impact: underreaction creates momentum, overreaction creates the value premium, herding creates bubbles and crashes. Layer 3, debiasing: pre-commitment rules, decision journals, adversarial thinking, BPT portfolios that stack goals in layers, and factor tilting.'
+        'Every trap fits in one of three groups, called a bias taxonomy. Thinking traps, like anchoring. Feeling traps, like fear of losing. Crowd traps, like copying others.',
+        'You don’t need to beat everyone. The extra money you make from fewer mistakes is behavioral alpha.',
       ],
       [
-        { term: 'Behavioral Alpha', definition: 'Excess returns generated not by picking better investments but by making fewer behavioral errors than other investors.', example: 'Vanguard estimates behavioral coaching adds 1.5%/year. Factor tilting adds 1-3%/year. Combined: 2.5-4.5% annual behavioral alpha.' },
-        { term: 'Bias Taxonomy', definition: 'The classification of biases into cognitive (thinking errors), emotional (feeling errors), and social (influence errors).', example: 'Anchoring = cognitive. Loss aversion = emotional. Herd behavior = social. Different debiasing tools for each.' }
+        { term: 'Behavioral Alpha', definition: 'Extra money from making fewer mistakes, not from picking better stocks.', example: 'The best driver isn’t the fastest one. It’s the one who never crashes.' },
+        { term: 'Bias Taxonomy', definition: 'Sorting traps into three groups: thinking, feeling and crowd.', example: 'It’s like sorting laundry. Once you know the pile, you know how to wash it.' }
       ],
       'Three-layer framework: Recognition → Market Impact → Debiasing System → Behavioral Alpha',
       undefined,
       BF25_TEACH1
     ),
     microCheck(
-      'Behavioral alpha comes from:',
-      ['Picking stocks that go up', 'Making fewer behavioral errors than other investors, systematically avoiding the biases that destroy 3-5% of returns annually', 'Having more money to invest', 'Using leverage'],
+      'Where does behavioral alpha come from?',
+      ['Picking stocks that go up', 'Making fewer mistakes than others', 'Starting with more money', 'Borrowing money so you can invest more'],
       1,
-      'Correct! Behavioral alpha is the excess return from better behavior, not better stock selection. While most investors lose 3-5% annually to biases, a systematic debiasing framework captures 1.5-3% of that gap, making behavior your biggest competitive advantage.',
-      'The insight: you don\'t need to be smarter or have better information. You just need to make fewer mistakes. The behavioral finance framework converts psychology knowledge into a systematic edge.'
+      'You don’t need better information or a bigger brain. You need fewer panics, fewer trades and fewer hot tips.',
+      'You don’t need better information or a bigger brain. You need fewer panics, fewer trades and fewer hot tips.'
     ),
     interactiveGraph(
       'Lifetime impact', 'The Compounding Value of Behavioral Alpha',
@@ -6682,20 +6224,19 @@ const lessons: PathwayLesson[] = [
       ]
     ),
     teachingSlide(
-      'Your behavioral finance playbook', 'The System You\'ll Use for Life',
+      'Your behavioral finance playbook', 'Your Whole Routine',
       [
-        'Before any investment, run the 5-point checklist: thesis, valuation, bear case, position size, exit plan. Journal it, check base rates (how often similar bets succeed), wait 48 hours on social media ideas, and ask: information or emotion?',
-      'Layer your portfolio: safety, income, growth, aspirational. Cap aspirational at 5% to 10%, tilt toward value and momentum, automate contributions. Quarterly, ask if you would buy each holding today. You cannot delete biases, only build systems that catch them.'
+        'Put it together, and you have your own behavioral finance system.',
+        'Before you buy: run your checklist. For hot tips: wait 48 hours. Every three months: ask if you’d buy each one again today.',
       ],
       [
-        { term: 'Behavioral Finance System', definition: 'An integrated framework of bias recognition, debiasing protocols, BPT construction, and factor tilting that generates behavioral alpha.', example: 'Checklist + journal + pre-commitment + BPT portfolio + factor tilts = 1.5-3% annual behavioral alpha.' }
+        { term: 'Behavioral Finance System', definition: 'Your rules, checklist and journal, all working together.', example: 'Seat belt, mirrors, signal. You don’t think about it anymore, and it keeps you safe.' }
       ],
       'Complete behavioral finance system diagram: input filtering → decision protocols → portfolio structure → ongoing maintenance → behavioral alpha',
       undefined,
       BF25_TEACH2,
       {
-        hint: 'Press each of the three boxes. They run in order across a lifetime: one thing you do before you buy, one thing you do to how the money sits, one thing you do every quarter after.',
-        recap: 'Read the three boxes as a clock rather than a list: ten seconds before you buy, one afternoon setting the layers, one question every quarter forever. Lesson 1 measured the hole this fills, 4.61 points a year between the index and the people holding it, and not one of those points is closed by knowing more. You will never delete a bias, so the whole course comes down to this: write the rule while you are calm, and let it fire while you are not.',
+        recap: 'You’ll never delete the traps. Write the rules while you’re calm, and let them work when you’re not.',
       }
     ),
     simulationFinale(
@@ -6729,14 +6270,14 @@ const lessons: PathwayLesson[] = [
       'A behaviorally disciplined investor uses the 48-hour rule to defuse FOMO, the clean slate test to evaluate holdings rationally, factor tilting for passive alpha, and decision journals for ongoing self-awareness. Most importantly, they recognize that bias management is a PRACTICE, not a destination. Even mastery of behavioral finance doesn\'t make you immune; it makes you equipped.',
       'The ultimate lesson of behavioral finance: you will never eliminate your biases. You can only build systems that are stronger than your impulses. The checklist, the journal, the pre-commitment rules, the BPT layers, these are not optional accessories. They ARE the investment strategy. Behavior is alpha.'
     ),
-    summaryCards('Behavioral Finance Advanced Capstone', [
+    summaryCards('Your System for Life', [
       { takeaway: 'Behavioral alpha (1.5-3%/year) is the largest accessible edge for individual investors', detail: 'Active managers generate -0.5% to +0.5% alpha after fees. Behavioral alpha from systematic debiasing is 3-6x larger and available to anyone willing to build the system.' },
       { takeaway: 'The system matters more than knowledge', detail: 'Bias awareness reduces errors by 10-15%. Systematic protocols (checklists, journals, pre-commitment) reduce errors by 50-70%. Build the system, not just the knowledge.' },
       { takeaway: 'Behavior management is a practice, not a destination', detail: 'You will never be "done" with behavioral finance. Monthly journal reviews, quarterly clean slate tests, annual rule updates, the system requires ongoing maintenance, just like your portfolio.' },
       { takeaway: 'Biases create market anomalies that generate factor premiums', detail: 'Momentum (underreaction) and value (overreaction) premiums are driven by persistent biases. Factor tilting captures these premiums passively, converting collective behavioral errors into your personal alpha.' },
       { takeaway: 'Warren Buffett was right: temperament beats intelligence', detail: 'IQ above 120 doesn\'t predict investing success. Behavioral discipline does. This course gave you the tools, the lifelong practice of using them is what will set you apart.' }
     ]),
-    whatsNext('Behavioral Finance Advanced Capstone', 'Applied Accounting', 'Congratulations, you\'ve completed the Behavioral Finance course! Next up: master the language of business with Applied Accounting, financial statements, journal entries, ratios, auditing, and the quantitative backbone of every investment decision.', 35)
+    whatsNext('Your System for Life', 'Applied Accounting', 'Congratulations, you\'ve completed the Behavioral Finance course! Next up: master the language of business with Applied Accounting, financial statements, journal entries, ratios, auditing, and the quantitative backbone of every investment decision.', 35)
   ],[
     cq('Behavioral alpha is defined as:',
       ['Returns from picking the right stocks', 'Excess returns generated by making fewer behavioral errors than other investors, estimated at 1.5-3% annually', 'Returns from leverage', 'Returns from insider information'],

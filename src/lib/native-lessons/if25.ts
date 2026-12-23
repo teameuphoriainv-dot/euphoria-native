@@ -1029,9 +1029,9 @@ export const lesson: NativeLesson = {
   // The raw courseIndex lesson this replaces (checked 2026-10-17: f26d71c7, xp 50). If the web lesson
   // changes, the fingerprint stops matching, the app falls back to the synced lesson and native-lesson-pin
   // fails printing the new value.
-  source: { fingerprint: 'f26d71c7', title: 'Paper Trading: Evaluate & Graduate', reviewedAt: '2026-10-17' },
+  source: { fingerprint: 'c65f023c', title: 'Good Choice, or Good Luck?', reviewedAt: '2026-12-23' },
   num: 25,
-  title: 'Paper Trading: Evaluate & Graduate',
+  title: 'Good Choice, or Good Luck?',
   xp: 50,
   steps: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14],
   challenge,

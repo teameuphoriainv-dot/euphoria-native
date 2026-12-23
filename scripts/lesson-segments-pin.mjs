@@ -25,8 +25,6 @@
 import assert from 'node:assert/strict';
 
 import { COURSES, loadCourseLessons } from '../src/lib/curriculum/index.ts';
-import { loadCourseLessons as loadRawLessons } from '../src/lib/curriculum/courseIndex.ts';
-import { loadNativeLesson, nativeLessonKeys } from '../src/lib/native-lessons/index.ts';
 import { expandSteps } from '../src/lib/lesson-steps.ts';
 import { hasMasteryChallenge } from '../src/lib/mastery-challenge-model.ts';
 import {
@@ -55,8 +53,8 @@ const sizeOf = (s) => Math.max(0, s.last - s.first + 1);
  * `--selftest` exited 1. A check that is green on a change to the owner's decision is the shape
  * CONSTITUTION 1.5 is about, so the weights are pinned in whichever lane runs.
  *
- * The corpus lane also pins that these two shapes are the only two that exist, so this table plus
- * that assertion fixes the payout of all 300 lessons.
+ * The corpus lane also pins that these two shapes and the one part lesson, which pays everything at the
+ * end, are the only ones that exist, so this table plus that assertion fixes the payout of all 300.
  */
 const XP_SHARE_TABLE = {
   25: [[10, 5, 10], [10, 15]],
@@ -90,6 +88,30 @@ function assertXpShareTable() {
   assert.deepEqual(segmentXpShares(Number.NaN, ['learn', 'practice']), [0, 0]);
 }
 
+/** Every way a lesson that plays as one part can be wrong. */
+function onePartFindings(key, { types, hasChallenge, xp }, segs) {
+  const out = [];
+  const [only] = segs;
+  if (!only) return out;
+  const total = types.length;
+  if (hasChallenge) out.push(`${key}: one part, but the mastery challenge needs a practice to belong to`);
+  if (types.some((t) => t === 'keyTermsCards' || PRACTICE_TYPES.has(t))) out.push(`${key}: one part, but it has a vocab or practice screen to split at`);
+  if (only.kind !== 'learn') out.push(`${key}: the only part is ${String(only.kind)}, not learn`);
+  if (only.first !== 1 || only.last !== total) out.push(`${key}: the only part covers screens ${String(only.first)}..${String(only.last)} of ${String(total)}`);
+  if (segmentXpShares(xp, [only.kind]).join() !== String(xp)) out.push(`${key}: the only part does not pay the whole ${String(xp)} XP`);
+  for (let idx = 1; idx <= total; idx += 1) {
+    if (segmentEndingAt(segs, idx) !== null) out.push(`${key}: a part card would fire at screen ${String(idx)} of a one part lesson`);
+    if (legacyDoneKinds(segs, idx).length) out.push(`${key}: a legacy pointer at screen ${String(idx)} marked the only part done`);
+    if (segmentEntry(segs, [], idx).screen !== idx) out.push(`${key}: a saved pointer at screen ${String(idx)} was not restored`);
+  }
+  if (segmentEntry(segs, [], 0).screen !== 0) out.push(`${key}: a fresh open does not land on the warmup`);
+  if (segmentedProgress(segs, total, 'complete').join() !== '1') out.push(`${key}: the bar is not full on a finished lesson`);
+  return out;
+}
+
+/** Screens that are practice wherever they sit: any one of them gives a lesson its second part. */
+const PRACTICE_TYPES = new Set(['quiz', 'fillBlank', 'trueFalse', 'dragSort', 'scenario', 'slider', 'match', 'buildIt', 'progressiveCalc', 'calculator', 'decisionTree', 'tapReveal']);
+
 /**
  * Every way one lesson's split can be wrong, as a list of strings.
  *
@@ -101,14 +123,21 @@ function findingsFor(key, { types, hasChallenge, xp }, segs) {
   const total = types.length;
   const kinds = segs.map((s) => s.kind);
 
-  // 1. Shape. Two or three parts, always in this order, and Learn always has something in it.
-  if (segs.length < 2 || segs.length > 3) {
-    out.push(`${key}: split into ${String(segs.length)} parts, expected 2 or 3`);
+  /*
+   * 1. Shape. One, two or three parts, always in this order, and Learn always has something in it.
+   *
+   * ONE PART IS ALLOWED SINCE 2026-12-23, and only for a lesson with nothing to split off: every screen
+   * is teaching or a check on it, and no four-question round follows. The website's rewrite made two
+   * kinds: its hands-on lab lessons, which ask as they go, and courses whose last screen is a graph with
+   * its own question. lesson.tsx plays those straight through with no part card (`segments.length > 1`),
+   * so what has to hold is that the one part is the whole lesson and pays the whole lesson.
+   */
+  if (segs.length < 1 || segs.length > 3) {
+    out.push(`${key}: split into ${String(segs.length)} parts, expected 1 to 3`);
   }
-  // Stop here rather than indexing segs[1] below. Dropping the challenge-only practice leaves
-  // 15 lessons with a single part, and a pin that dies on a TypeError names the crash instead of
-  // naming the lesson that lost a part.
-  if (segs.length < 2) return out;
+  // Stop here rather than indexing segs[1] below: a pin that dies on a TypeError names the crash
+  // instead of naming the lesson that lost a part.
+  if (segs.length < 2) return [...out, ...onePartFindings(key, { types, hasChallenge, xp }, segs)];
   if (kinds[0] !== 'learn') out.push(`${key}: first part is ${String(kinds[0])}, not learn`);
   if (kinds[kinds.length - 1] !== 'practice') {
     out.push(`${key}: last part is ${String(kinds[kinds.length - 1])}, not practice`);
@@ -254,30 +283,11 @@ function findingsFor(key, { types, hasChallenge, xp }, segs) {
   return out;
 }
 
-/*
- * SHORT NATIVE LESSONS (owner, 2026-10-17). A plain lesson after a story can be rebuilt as a native
- * lesson with shape 'short' (native-lessons/types.ts): no vocab, so it splits learn+practice, and 2 or
- * 3 challenge questions, so no mastery test. Each one moves the pinned counts below by a known amount,
- * reviewed when that lesson was registered. So the counts are pinned for the SYNCED corpus and every
- * registered short lesson's move is applied on top and printed by name. Anything else that moves them
- * is still a change to read. Pure, so the selftest can hand it moves.
- */
-export function expectedCorpus(base, moves) {
-  const out = { ...base };
-  for (const m of moves) {
-    out[m.from] -= 1;
-    out[m.to] += 1;
-    if (m.lostChallenge) out.withChallenge -= 1;
-  }
-  return out;
-}
-
 function selftest() {
-  // Short native lessons: no move keeps the synced counts; a three-part lesson made short moves one
-  // lesson from three parts to two and, without its mastery test, one off the challenge count.
-  const base = { 'learn+vocab+practice': 186, 'learn+practice': 114, withChallenge: 295 };
-  assert.deepEqual(expectedCorpus(base, []), base);
-  assert.deepEqual(expectedCorpus(base, [{ key: 'x:5', from: 'learn+vocab+practice', to: 'learn+practice', lostChallenge: true }]), { 'learn+vocab+practice': 185, 'learn+practice': 115, withChallenge: 294 });
+  const onePart = { types: ['hookOpener', 'mobileDeck', 'microCheck', 'mobileDeck'], hasChallenge: false, xp: 30 };
+  const cleanOne = findingsFor('x:0', onePart, segmentsOf(onePart.types, onePart.hasChallenge));
+  if (cleanOne.length) throw new Error(`selftest: a sound one part lesson was flagged: ${cleanOne.join('; ')}`);
+
   const threePart = {
     types: ['hookOpener', 'mobileDeck', 'keyTermsCards', 'quiz', 'fillBlank'],
     hasChallenge: true,
@@ -331,6 +341,10 @@ function selftest() {
       { kind: 'learn', first: 1, last: 2, challenge: false },
       { kind: 'vocab', first: 3, last: 3, challenge: true },
     ], 'last part is vocab, not practice'],
+    ['a practice screen swallowed by learn', twoPart, [{ kind: 'learn', first: 1, last: 4, challenge: false }], 'to split at'],
+    ['one part with a mastery challenge', { ...onePart, hasChallenge: true }, [{ kind: 'learn', first: 1, last: 4, challenge: true }], 'needs a practice to belong to'],
+    ['one part that stops short', onePart, [{ kind: 'learn', first: 1, last: 3, challenge: false }], 'covers screens 1..3 of 4'],
+    ['no parts at all', onePart, [], 'split into 0 parts'],
     ['four parts', threePart, [
       { kind: 'learn', first: 1, last: 1, challenge: false },
       { kind: 'learn', first: 2, last: 2, challenge: false },
@@ -379,8 +393,8 @@ if (process.argv.includes('--selftest')) {
 
 const findings = [];
 const shapes = new Map();
-const challengeOnly = [];
 const oneScreenPractice = [];
+const onePart = [];
 let lessons = 0;
 let withChallenge = 0;
 let maxNonFinalShare = 0;
@@ -389,13 +403,7 @@ const learnSizes = [];
 const practiceSizes = [];
 const xpValues = new Set();
 
-// Registered short native lessons, by key (see expectedCorpus).
-const SHORT = new Set();
-for (const k of nativeLessonKeys()) if ((await loadNativeLesson(k))?.shape === 'short') SHORT.add(k);
-const moves = [];
-
 for (const course of COURSES) {
-  const raw = SHORT.size ? await loadRawLessons(course.id) : [];
   for (const lesson of await loadCourseLessons(course.id)) {
     lessons += 1;
     const key = `${course.id}:${String(lesson.num)}`;
@@ -408,15 +416,13 @@ for (const course of COURSES) {
 
     const shape = segs.map((s) => s.kind).join('+');
     shapes.set(shape, (shapes.get(shape) ?? 0) + 1);
-    if (SHORT.has(key)) {
-      const r = raw.find((l) => l.num === lesson.num);
-      const rHas = hasMasteryChallenge(r?.challenge);
-      const from = segmentsOf(expandSteps(r?.steps ?? []).map((st) => st?.type ?? ''), rHas).map((x) => x.kind).join('+');
-      if (shape !== 'learn+practice') findings.push(`${key} is a short native lesson but splits ${shape}, not learn+practice`);
-      else if (from !== shape || rHas !== hasChallenge) moves.push({ key, from, to: shape, lostChallenge: rHas && !hasChallenge });
+    if (segs.length === 1) {
+      onePart.push(key);
+      learnSizes.push(sizeOf(segs[0]));
+      xpValues.add(lesson.xp);
+      continue;
     }
     const practice = segs[segs.length - 1];
-    if (sizeOf(practice) === 0) challengeOnly.push(key);
     if (sizeOf(practice) === 1) oneScreenPractice.push(key);
     learnSizes.push(sizeOf(segs[0]));
     practiceSizes.push(sizeOf(practice));
@@ -438,29 +444,30 @@ if (findings.length) {
 
 assert.equal(lessons, 300, 'the corpus changed size; re-read this file before re-pinning it');
 /*
- * MEASURED 22 Sep 2026, not chosen. 186 lessons carry a keyTermsCards screen and split three ways;
- * the other 114 split at their first non-reading step. If these move, a curriculum sync has
- * changed how lessons are shaped, and the XP shares, the part cards and every persisted
- * `done: ['learn']` record for an in-progress lesson change meaning with it. That is a change to
- * read, not a number to bump.
+ * MEASURED 23 Dec 2026, after the website rewrote all 300 lessons and its hands-on lab lessons came to
+ * the phone. Three parts: the 21 long story lessons, which teach words with Atlas's word quiz. Two: 258.
+ * One: 21, named below. (22 Sep 2026: 186 three part and 114 two part lessons; the rewrite put the words
+ * a lesson needs inside its cards, so the separate vocab screen went from most lessons.) If these move, a
+ * curriculum sync has changed how lessons are shaped, and the XP shares, the part cards and every
+ * persisted `done: ['learn']` record for an in-progress lesson change meaning with it. That is a change
+ * to read, not a number to bump.
  */
-const want = expectedCorpus({ 'learn+vocab+practice': 186, 'learn+practice': 114, withChallenge: 295 }, moves);
-assert.equal(shapes.get('learn+vocab+practice'), want['learn+vocab+practice'], 'the number of three part lessons moved');
-assert.equal(shapes.get('learn+practice'), want['learn+practice'], 'the number of two part lessons moved');
-assert.equal(shapes.size, 2, 'a new lesson shape appeared');
-assert.equal(withChallenge, want.withChallenge, 'the mastery challenge coverage moved; the challenge-only parts depend on it');
-if (moves.length) console.log(`[lesson-segments-pin] ${String(moves.length)} lesson(s) reshaped by a short native lesson: ${moves.map((m) => `${m.key} ${m.from} -> ${m.to}${m.lostChallenge ? ', no mastery test' : ''}`).join('; ')}`);
+assert.equal(shapes.get('learn+vocab+practice'), 21, 'the number of three part lessons moved');
+assert.equal(shapes.get('learn+practice'), 258, 'the number of two part lessons moved');
+assert.equal(shapes.get('learn'), 21, 'the number of one part lessons moved');
+assert.equal(shapes.size, 3, 'a new lesson shape appeared');
+assert.equal(withChallenge, 0, 'the mastery challenge is back in a lesson; it belongs to the last part, so re-read the split');
 
 /*
- * The 16 lessons whose entire practice IS the mastery challenge, by name. A lesson that joins or
- * leaves this list has had content added or removed, and its learner sees a different second half.
- * Named rather than counted so the failure says which lesson.
+ * The lessons with no practice part, by name. A lesson that joins or leaves this list has had content
+ * added or removed, and its learner gets a different second half. Named rather than counted so the
+ * failure says which lesson. Six are lab lessons that ask as they go; the rest teach, check, then end on
+ * a graph whose question is their practice.
  */
 assert.deepEqual(
-  challengeOnly.sort(),
+  onePart.sort(),
   [
     'behavioral-finance:25',
-    'corporate-finance:4',
     'financial-analytics:14',
     'financial-analytics:15',
     'financial-analytics:16',
@@ -474,13 +481,19 @@ assert.deepEqual(
     'financial-analytics:24',
     'financial-analytics:25',
     'global-economics:25',
+    'personal-finance:10',
+    'personal-finance:15',
+    'personal-finance:2',
+    'personal-finance:3',
+    'personal-finance:4',
+    'personal-finance:8',
     'risk-management:25',
   ],
-  'the set of lessons whose practice is only the mastery challenge changed',
+  'the set of lessons that play as one part changed',
 );
 assert.deepEqual(
   oneScreenPractice.sort(),
-  ['business-strategy:25', 'corporate-finance:10', 'corporate-finance:5', 'corporate-finance:9'],
+  ['business-strategy:25', 'corporate-finance:10', 'corporate-finance:9', 'personal-finance:9'],
   'the set of lessons with a one screen practice changed',
 );
 
@@ -519,8 +532,8 @@ assert.ok(maxNonFinalShare < 30, `a part pays ${String(maxNonFinalShare)} XP, wh
 
 const median = (v) => [...v].sort((a, b) => a - b)[v.length >> 1];
 console.log(
-  `[lesson-segments-pin] ok: ${String(lessons)} lessons, ${String(shapes.get('learn+vocab+practice'))} three part and ${String(shapes.get('learn+practice'))} two part, ` +
+  `[lesson-segments-pin] ok: ${String(lessons)} lessons, ${String(shapes.get('learn+vocab+practice'))} three part, ${String(shapes.get('learn+practice'))} two part, ${String(onePart.length)} one part, ` +
     `learn ${String(Math.min(...learnSizes))}..${String(Math.max(...learnSizes))} (median ${String(median(learnSizes))}) screens, ` +
     `practice ${String(Math.min(...practiceSizes))}..${String(Math.max(...practiceSizes))} (median ${String(median(practiceSizes))}) screens, ` +
-    `${String(challengeOnly.length)} challenge-only, part payouts ${String(minShare)}..${String(maxNonFinalShare)} XP`,
+    `part payouts ${String(minShare)}..${String(maxNonFinalShare)} XP`,
 );

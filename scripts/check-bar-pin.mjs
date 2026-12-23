@@ -11,10 +11,11 @@
 // way that change quietly goes wrong:
 //
 //   1. LAYOUT, on the WRAPPED loader (src/lib/curriculum/index.ts, what the app renders; the raw
-//      loader's options are longer and would pick the wrong layout). The Rule of 72 fillBlank
-//      ('9','6','12','15', investingFundamentals.ts:855) is a 2x2 grid; the $10,000-at-10%
-//      microCheck (:800) keeps the stack; the 4% rule progressiveCalc prompts
-//      (personalFinance.ts:2663-2666) are grids; the accessibility text sizes fall back to stack.
+//      loader's options are longer and would pick the wrong layout). The $50,000-a-year microCheck
+//      (personal-finance 23, four dollar figures) is a 2x2 grid; the $10,000-at-10% microCheck keeps
+//      the stack; the 4% rule progressiveCalc prompts are grids; the accessibility text sizes fall
+//      back to stack. (Until 2026-12-23 the first of these was the Rule of 72 fillBlank, which the
+//      website's rewrite of all 300 lessons took out.)
 //   2. COLOUR. A first miss never paints `destructive`. Checked in the tone table AND in the
 //      component source, so a hardcoded LessonColors.destructive in the bar is caught too.
 //   3. MOTION. The bar has no spring (it is UI, not a character or a reward; AGENTS.md), slides with
@@ -71,20 +72,20 @@ const inv = await choicesIn('investing-fundamentals');
 const pf = await choicesIn('personal-finance');
 const find = (list, re) => list.find((c) => re.test(c.prompt));
 
-const rule72 = find(inv, /Rule of 72 says that at 8% annual return/);
-check(rule72, 'the Rule of 72 fillBlank (investingFundamentals.ts:855) is missing from the wrapped loader; this pin has drifted');
-if (rule72) {
-  check([...rule72.options].sort().join(',') === '12,15,6,9', `Rule of 72 options changed: ${JSON.stringify(rule72.options)}`);
-  check(L.pickAnswerLayout(rule72.options) === 'grid', `Rule of 72 (${rule72.at}) must be a 2x2 grid, got ${L.pickAnswerLayout(rule72.options)}`);
-  check(L.pickAnswerLayout(rule72.options, 2) === 'stack', 'Rule of 72 at an accessibility text size must fall back to the stack');
+const enough = find(pf, /You spend \$50,000 a year/);
+check(enough, 'the $50,000-a-year microCheck (personal-finance 23) is missing from the wrapped loader; this pin has drifted');
+if (enough) {
+  check([...enough.options].sort().join(' ') === '$1,000,000 $1,250,000 $500,000 $750,000', `the $50,000-a-year options changed: ${JSON.stringify(enough.options)}`);
+  check(L.pickAnswerLayout(enough.options) === 'grid', `the $50,000-a-year question (${enough.at}) must be a 2x2 grid, got ${L.pickAnswerLayout(enough.options)}`);
+  check(L.pickAnswerLayout(enough.options, 2) === 'stack', 'the $50,000-a-year question at an accessibility text size must fall back to the stack');
 }
 
 const doubled = find(inv, /After 7 years, your money has doubled to \$20,000/);
-check(doubled, 'the $10,000-at-10% microCheck (investingFundamentals.ts:800) is missing from the wrapped loader; this pin has drifted');
+check(doubled, 'the $10,000-at-10% microCheck (investing-fundamentals 3) is missing from the wrapped loader; this pin has drifted');
 if (doubled) check(L.pickAnswerLayout(doubled.options) === 'stack', `${doubled.at} has long options and must stay stacked, got ${L.pickAnswerLayout(doubled.options)}`);
 
 const fourPct = find(pf, /4% rule, a \$1\.2M portfolio/);
-check(fourPct, 'the 4% rule progressiveCalc prompt (personalFinance.ts:2663-2666) is missing from the wrapped loader; this pin has drifted');
+check(fourPct, 'the 4% rule progressiveCalc prompt (personal-finance 10) is missing from the wrapped loader; this pin has drifted');
 if (fourPct) {
   check(L.pickAnswerLayout(fourPct.options) === 'grid', `4% rule (${fourPct.at}) ${JSON.stringify(fourPct.options)} must be a 2x2 grid, got ${L.pickAnswerLayout(fourPct.options)}`);
 }
@@ -208,7 +209,7 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  `check-bar-pin: OK. Rule of 72 ${rule72?.at} grid, ${doubled?.at} stack, 4% rule ${fourPct?.at} grid; ` +
+  `check-bar-pin: OK. $50,000 a year ${enough?.at} grid, ${doubled?.at} stack, 4% rule ${fourPct?.at} grid; ` +
     `investing-fundamentals + personal-finance choices: ${tally.row} row, ${tally.grid} grid, ${tally.stack} stack of ${all.length}; ` +
     `first miss amber, no spring, first try only${UNIT_ONLY ? ' (integration skipped)' : '; lesson.tsx integrated'}.`,
 );

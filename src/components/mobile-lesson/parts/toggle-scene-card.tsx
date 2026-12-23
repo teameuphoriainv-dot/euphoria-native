@@ -114,7 +114,7 @@ export function ToggleSceneCard({ spec, onWorked }: { spec: ToggleSpec; onWorked
     if (caption) AccessibilityInfo.announceForAccessibility(caption);
   }, [sel, setSel, setSeen, spec.states]);
 
-  const { ref: scrollRef, overflows, onLayout: onScrollLayout, onContentSizeChange } = useOverflowHint();
+  const { ref: scrollRef, overflows, tight, onLayout: onScrollLayout, onContentSizeChange } = useOverflowHint();
   const [width, setWidth] = useState(0);
   const onLayout = useCallback((e: LayoutChangeEvent) => {
     const w = e.nativeEvent.layout.width;
@@ -129,7 +129,7 @@ export function ToggleSceneCard({ spec, onWorked }: { spec: ToggleSpec; onWorked
     <ScrollView
       ref={scrollRef}
       style={styles.scroll}
-      contentContainerStyle={styles.wrap}
+      contentContainerStyle={[styles.wrap, tight && styles.tight]}
       showsVerticalScrollIndicator={overflows}
       indicatorStyle="white"
       onLayout={onScrollLayout}
@@ -203,6 +203,7 @@ export function ToggleSceneCard({ spec, onWorked }: { spec: ToggleSpec; onWorked
 const styles = StyleSheet.create({
   scroll: { flex: 1, width: '100%' },
   wrap: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: STAGE_BLEED, paddingVertical: 6 },
+  tight: { gap: 4, paddingVertical: 0 },
   title: { ...LessonTypography.heading, color: LessonColors.text, textAlign: 'center' },
   stageBox: { alignItems: 'center', justifyContent: 'center' },
   /*

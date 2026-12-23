@@ -8,8 +8,7 @@
 //   node --import ./scripts/ts-resolve-hooks.mjs scripts/mobile-deck-audit.mjs --stale
 //
 // WHY THIS EXISTS. On iOS every `teachingSlide` and every `interactiveGraph` is replaced by a deck
-// of cards derived from it. That is 721 of the 4,050 steps in the corpus, and they hold essentially
-// all of the prose in the product. If the deriver returns an empty deck, or a card with no text, or
+// of cards derived from it, and those steps hold most of the prose in the product. If the deriver returns an empty deck, or a card with no text, or
 // asks for a piece of art that does not exist, the learner reaches a blank frame mid-lesson in a
 // paid app. Sampling a few lessons cannot find that, so this runs the ACTUAL deriver over every
 // lesson the app itself loads.
@@ -21,6 +20,7 @@
 //
 // --over-budget prints the queue for src/lib/mobile-lesson/overrides.ts, worst first.
 // ============================================================================
+import { isReplacedLesson, REPLACED_COUNT } from './native-skip.mjs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -34,6 +34,8 @@ const { overrideKeys } = await imported('src/lib/mobile-lesson/overrides.ts');
 const { applyPlacement } = await imported('src/lib/mobile-lesson/parts/placements.ts');
 const { ARCHETYPES, isArchetype } = await imported('src/lib/mobile-lesson/archetypes.ts');
 const { CARD_BUDGET, DECK_MIN_CARDS, DECK_MAX_CARDS } = await imported('src/lib/mobile-lesson/types.ts');
+const { loadGraphs } = await imported('src/lib/lesson-graphs.ts');
+const { textOf: graphText } = await imported('src/lib/mobile-lesson/parts/graph.ts');
 const { BUDGET_GRACE } = await imported('src/lib/mobile-lesson/compress.ts');
 const { visualIsRenderable } = await imported('src/lib/lesson-steps.ts');
 
@@ -87,20 +89,11 @@ function cardText(card) {
   if (card.kind === 'chart') return card.title ?? '';
   if (card.kind === 'interactive') {
     const s = card.spec;
-    if (s.kind === 'timeline') return [s.prompt, ...s.moments.map((m) => m.label)].join(' ');
-    if (s.kind === 'reveal') return `${s.prompt} ${s.hidden}`;
-    // The placed parts. A scene has no verdict, so the fallthrough below would read it as its
-    // prompt alone and never notice a scene whose captions all came back empty.
-    if (s.kind === 'scene') return [s.prompt, ...s.beats.map((b) => b.caption)].join(' ');
-    if (s.kind === 'dial') return [s.prompt, ...s.inputs.map((i) => i.label), s.goal ?? '', s.verdict].join(' ').trim();
-    if (s.kind === 'lever') return `${s.prompt} ${s.note} ${s.verdict}`;
-    // The Atlas clips have a title and no prompt, so the fallthrough read them as "undefined " and
-    // could never call one empty. Every label and caption, as the clip shows them across its beats.
-    if (s.kind === 'stage') return [s.title, ...s.items.flatMap((i) => [i.label, i.display, i.caption])].join(' ');
-    if (s.kind === 'predict') return [s.title, s.anchor.label, s.anchor.display, s.target.label, s.target.display, s.target.caption].join(' ');
+    if (s.kind === 'graph') return [s.title, ...graphText(s)].join(' ');
+    // The clip has a title and no prompt. Every label and caption, as it shows them across its beats.
     if (s.kind === 'build') return [s.title, ...s.pieces.flatMap((p) => [p.label, p.caption])].join(' ');
-    if (s.kind === 'place') return [s.title, ...s.slots.flatMap((p) => [p.label, p.caption])].join(' ');
-    return `${s.prompt} ${s.verdict ?? ''}`;
+    // A kind with no line here reads as empty, so it fails instead of passing unread.
+    return '';
   }
   return '';
 }
@@ -130,8 +123,8 @@ if (process.argv.includes('--selftest')) {
 
   ok(cardText({ kind: 'idea', title: 'T', body: '' }) === 'T', 'cardText should survive an empty body');
   ok(cardText({ kind: 'term', term: 'X', plain: 'Y' }) === 'X Y', 'cardText should read a term card');
-  ok(cardText({ kind: 'interactive', spec: { kind: 'scene', prompt: 'P', beats: [{ caption: 'C' }] } }) === 'P C',
-    'cardText should read a scene\'s captions, not only its prompt');
+  ok(cardText({ kind: 'interactive', spec: { kind: 'somethingNew', prompt: 'P' } }) === '',
+    'an interactive kind this audit cannot read must count as empty, so it fails');
   ok(cardText({ kind: 'interactive', spec: { kind: 'build', title: 'T', pieces: [{ label: 'L', caption: 'C' }] } }) === 'T L C',
     'cardText should read a clip\'s title, labels and captions, not print "undefined"');
   ok(bodyBudget({ kind: 'chart' }) === 0, 'a chart card has no body budget');
@@ -173,17 +166,23 @@ function repeatedText(deck) {
 const stats = {
   heavy: 0, decks: 0, cards: 0, sourceChars: 0, deckChars: 0,
   byCardKind: new Map(), byInteractive: new Map(), bySize: new Map(), byArchetype: new Map(),
-  /** Distinct card sequences. Three of these across 721 decks is what "boring" measured as. */
+  /** Distinct card sequences, printed so a change of shape is seen. */
   byShape: new Map(),
   /** Decks that put the same sprite on more than one card. */
   repeatedArt: 0,
+  /** Graph steps that came out as words, because no recipe was found. */
+  wordsOnly: 0,
 };
 const failures = [];
 const overBudget = [];
 const positions = new Map();
 
 for (const course of COURSES) {
+  const graphs = await loadGraphs(course.id);
   for (const lesson of await loadCourseLessons(course.id)) {
+    if (isReplacedLesson(course.id, lesson.num)) continue;
+    // One recipe a lesson, for its first graph, exactly as curriculum/index.ts hands it over.
+    const graphAt = lesson.steps.findIndex((x) => x.type === 'interactiveGraph');
     lesson.steps.forEach((step, index) => {
       if (!isHeavyStep(step)) return;
       stats.heavy += 1;
@@ -193,9 +192,8 @@ for (const course of COURSES) {
 
       let deck;
       try {
-        // applyPlacement too, over the RAW steps, exactly as curriculum/index.ts does: without it
-        // this audit checked 9 decks the app no longer shows and counted 0 dials, levers and scenes.
-        deck = deriveDeck(step, id);
+        // applyPlacement too, over the RAW steps, exactly as curriculum/index.ts does.
+        deck = deriveDeck(step, id, index === graphAt ? graphs[lesson.num] : undefined);
         if (deck) deck = applyPlacement(deck, id, lesson.steps);
       } catch (err) {
         failures.push(`${id} THREW: ${err.message}`);
@@ -203,6 +201,7 @@ for (const course of COURSES) {
       }
       if (!deck) { failures.push(`${id} produced NO deck`); return; }
       stats.decks += 1;
+      if (step.type === 'interactiveGraph' && !deck.cards.some((c) => c.spec?.kind === 'graph')) stats.wordsOnly += 1;
 
       if (deck.cards.length < DECK_MIN_CARDS) failures.push(`${id} has only ${deck.cards.length} card(s)`);
       if (deck.cards.length > DECK_MAX_CARDS) failures.push(`${id} has ${deck.cards.length} cards, over the cap`);
@@ -225,8 +224,7 @@ for (const course of COURSES) {
         failures.push(`${id} shows the same art on more than one card`);
       }
       /*
-       * A takeaway is the last word or it is not a takeaway. `arrange()` holds it out of the
-       * running order for this reason, and an earlier version did not, which put "remember this"
+       * A takeaway is the last word or it is not a takeaway. An early version put "remember this"
        * ahead of the chart it was summarising on 115 decks.
        */
       const takeawayAt = deck.cards.findIndex((c) => c.kind === 'takeaway');
@@ -284,14 +282,16 @@ const stale = overrideKeys().filter((k) => !live.has(k));
 const pct = (n, d) => (d ? `${Math.round((n / d) * 100)}%` : 'n/a');
 
 /*
- * VARIETY, PINNED, because it regresses silently.
- * Before `arrange()` existed there were 3 distinct card sequences across all 721 decks and the most
- * common one was 40% of them. Both numbers are the thing a learner experiences as sameness.
+ * ONE ORDER, PINNED. This audit used to demand at least 8 card sequences and none over 35% of decks,
+ * because 721 decks of cut-down slides all read alike and shuffling them hid it. Since 2026-12-23 the
+ * slides are written as a ladder and the app keeps the website's order: say it, show it, sum it up.
+ * What must hold now is that order, and that a graph step is a graph and nothing else.
  */
-const MIN_DECK_SHAPES = 8;
-const MAX_SHARE_ONE_SHAPE = 0.35;
+const ORDER = ['idea', 'chart', 'interactive', 'takeaway'];
+const rankOf = (kind) => (kind === 'interactive' ? 1 : ORDER.indexOf(kind) - (kind === 'takeaway' ? 1 : 0));
 
 console.log('MOBILE DECK AUDIT');
+console.log(`  lessons skipped      ${REPLACED_COUNT} (a native or lab lesson plays instead of the synced one)`);
 console.log(`  heavy steps          ${stats.heavy}`);
 console.log(`  decks derived        ${stats.decks}`);
 console.log(`  cards total          ${stats.cards}`);
@@ -299,11 +299,7 @@ console.log(`  cards per deck       ${[...stats.bySize].sort((a, b) => a[0] - b[
 console.log(`  card kinds           ${[...stats.byCardKind].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}:${v}`).join('  ')}`);
 console.log(`  interactives         ${[...stats.byInteractive].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}:${v}`).join('  ')}`);
 console.log(`  archetypes used      ${stats.byArchetype.size}/${ARCHETYPES.length}`);
-console.log(`  distinct deck shapes ${stats.byShape.size}   (floor ${MIN_DECK_SHAPES})`);
-{
-  const top = [...stats.byShape].sort((a, b) => b[1] - a[1])[0];
-  console.log(`  most common shape    ${pct(top[1], stats.decks)} ${top[0]}   (cap ${Math.round(MAX_SHARE_ONE_SHAPE * 100)}%)`);
-}
+console.log(`  deck shapes          ${[...stats.byShape].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}:${v}`).join('  ')}`);
 console.log(`  decks repeating art  ${stats.repeatedArt}   (limit 0)`);
 console.log(`  sprite kit           ${KIT_IDS.size} sprites, every scene id checked against real art`);
 console.log(`  authored chars       ${stats.sourceChars}`);
@@ -327,15 +323,11 @@ if (SHOW_STALE && stale.length) {
   for (const k of stale) console.log(`  ${k}`);
 }
 
-{
-  const top = [...stats.byShape].sort((a, b) => b[1] - a[1])[0];
-  if (stats.byShape.size < MIN_DECK_SHAPES) {
-    failures.push(`only ${stats.byShape.size} distinct deck shapes, floor is ${MIN_DECK_SHAPES}`);
-  }
-  if (top && top[1] / stats.decks > MAX_SHARE_ONE_SHAPE) {
-    failures.push(`one deck shape is ${pct(top[1], stats.decks)} of all decks, cap is ${Math.round(MAX_SHARE_ONE_SHAPE * 100)}%`);
-  }
+for (const [shape, n] of stats.byShape) {
+  const ranks = shape.split(',').map(rankOf);
+  if (ranks.some((r, i) => r < 0 || (i > 0 && r < ranks[i - 1]))) failures.push(`${n} deck(s) run "${shape}": words first, then the picture, then the takeaway`);
 }
+if (stats.wordsOnly) failures.push(`${stats.wordsOnly} graph step(s) reached the phone without the website's graph`);
 
 if (failures.length) {
   console.error(`\nFAILURES (${failures.length}):`);

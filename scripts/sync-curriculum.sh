@@ -79,9 +79,20 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-WEB_ROOT="${1:-$HOME/euphoriaweb-current}"
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 NATIVE_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+# The website repo: the one named on the command line, else the first of the usual places that has the
+# wanted commit (beside this repo, or the old spot in the home folder).
+WEB_ROOT="${1:-}"
+if [ -z "$WEB_ROOT" ]; then
+  for candidate in "$HOME/euphoriaweb-current" "$NATIVE_ROOT/../euphoriaweb-master" "$NATIVE_ROOT/../euphoriaweb"; do
+    if git -C "$candidate" rev-parse --verify "${WEB_REF:-HEAD}^{commit}" >/dev/null 2>&1; then
+      WEB_ROOT=$(CDPATH= cd -- "$candidate" && pwd)
+      break
+    fi
+  done
+  WEB_ROOT="${WEB_ROOT:-$HOME/euphoriaweb-current}"
+fi
 
 LIVE_DEST="$NATIVE_ROOT/src/lib/curriculum"
 TEMP_DEST=""
@@ -404,8 +415,9 @@ const idx = require(path.join(BUILD_DIR, 'courseIndex.js'));
   const IF_ID = 'investing-fundamentals';
   const inv = await idx.loadCourseLessons(IF_ID);
   if (inv.length !== 25) problems.push(`${IF_ID}: expected 25 lessons, got ${inv.length}`);
-  if (!inv[0] || inv[0].title !== 'Introduction to Investing') {
-    problems.push(`${IF_ID}: lesson 1 title is "${inv[0] && inv[0].title}", expected "Introduction to Investing"`);
+  const FIRST = 'Why $100 Shrinks in a Drawer';
+  if (!inv[0] || inv[0].title !== FIRST) {
+    problems.push(`${IF_ID}: lesson 1 title is "${inv[0] && inv[0].title}", expected "${FIRST}"`);
   }
 
   if (problems.length) {
@@ -457,7 +469,7 @@ const idx = require(path.join(BUILD_DIR, 'courseIndex.js'));
     console.log('    ' + String(counts[t]).padStart(6) + '  ' + t);
   }
   console.log('');
-  console.log(`  smoke check   : OK  (${IF_ID} -> 25 lessons, lesson 1 "Introduction to Investing")`);
+  console.log(`  smoke check   : OK  (${IF_ID} -> 25 lessons, lesson 1 "${FIRST}")`);
   console.log(`  totals        : ${idx.COURSES.length} courses / ${lessonTotal} lessons / ${stepTotal} steps / ${sorted.length} step types`);
 })().catch((e) => {
   console.error('\n  SYNC FAILED while evaluating curriculum data:\n');

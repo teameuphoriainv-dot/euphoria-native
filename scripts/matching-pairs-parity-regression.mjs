@@ -63,7 +63,8 @@ for (const course of COURSES) {
   }
 }
 
-assert.equal(rawMatchCount, 201, 'the exact 4,050-step production corpus match count changed');
+// 201 -> 25 on 2026-12-23: the website's rewrite of all 300 lessons dropped the matching screens that only re-tested vocabulary.
+assert.equal(rawMatchCount, 25, 'the authored match count changed');
 assert.equal(normalizedMatchCount, rawMatchCount, 'a matching source step bypasses the shared native renderer');
 
 console.log(`matching-pairs parity regression ok — ${normalizedMatchCount} matching screens inherit the two-miss Skip escape`);

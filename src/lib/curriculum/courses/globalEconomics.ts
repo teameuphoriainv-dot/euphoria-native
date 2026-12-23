@@ -22,76 +22,76 @@ const GE1_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Economically L
 const GE1_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The Two Branches of Economics', nodes: [{ label: 'Scarcity', value: 'The fundamental problem', color: '#EF4444', sprite: 'hourglass', explain: 'There is never enough of anything to cover what everyone wants, so every yes is also a no. This is not a stage you grow out of once you have money: the United States runs into it at 27 trillion dollars exactly the way you run into it at 20.' }, { label: 'Microeconomics', value: 'Individual decisions, markets, prices', color: '#A451E6', sprite: 'price-tag', explain: 'Zoom all the way in until you are looking at one price tag. Apple asking 999 dollars for an iPhone is a micro question: what one buyer will pay, what one seller will accept, and what each of them gives up to do it.' }, { label: 'Macroeconomics', value: 'GDP, inflation, unemployment, policy', color: '#3B82F6', sprite: 'bar-chart', explain: 'Zoom all the way out and you are watching every price at once. The 9.1 percent inflation of June 2022 was not one shop raising a tag, it was a whole country\'s prices moving together, the fastest they had moved in 40 years.' }], footer: 'Every choice carries an opportunity cost', sentiment: 'positive' };
 
 // ─── LESSON 2 (Supply and Demand) ───
-const GE2_HOOK: AnimatedVisual = { type: 'bars', title: 'Supply & Demand Explains Every Price', items: [{ label: 'Oil Apr 2020', value: 10, displayValue: '−$37/bbl', sprite: 'chart-down', explain: 'Negative 37 dollars means the seller handed over the barrel and 37 dollars on top of it. Storage tanks were full, so owning oil for one more day cost more than the oil was worth.' }, { label: 'Used Cars 2021', value: 90, displayValue: '+45%', sprite: 'car', explain: 'A used car is supposed to lose value every year it ages. In 2021 a three year old car sold for more than it fetched the year before, because chip shortages meant almost no new ones were rolling off the line.' }, { label: 'Wheat 2022', value: 100, displayValue: '+100%', sprite: 'food', explain: 'Wheat went from 7 to 14 dollars a bushel in a matter of weeks. Nobody got twice as hungry. Russia and Ukraine grow 30 percent of the world\'s wheat and both stopped shipping it.' }], footer: 'One model explains every dramatic price move', sentiment: 'negative' };
+const GE2_HOOK: AnimatedVisual = { type: 'comparison', title: 'Three Wild Prices', rows: [{ label: 'Oil, April 2020', value: 'Below zero', explain: 'Nobody was driving, and the storage tanks were full.' }, { label: 'Used cars, 2021', value: 'Up 45%', explain: 'Factories couldn’t get parts for new cars, so everyone wanted old ones.' }, { label: 'Wheat, early 2022', value: 'Shot up', explain: 'A war cut off two of the world’s biggest sellers.' }], sentiment: 'negative' };
 const GE2_STAKES_WITHOUT: AnimatedVisual = { type: 'flow', title: 'Doesn\'t Understand Markets', nodes: [{ label: 'Gas spikes', value: 'Shocked', sprite: 'flame' }, { label: 'Surge pricing', value: 'Overpays', sprite: 'phone' }, { label: 'Salary', value: 'Can\'t explain it', sprite: 'paycheck' }], footer: 'Blindsided by every price movement', sentiment: 'negative' };
 const GE2_STAKES_WITH: AnimatedVisual = { type: 'flow', title: 'Understands Supply & Demand', nodes: [{ label: 'Price moves', value: 'Predicted', sprite: 'stock-ticker' }, { label: 'Asset value', value: 'Evaluated', sprite: 'magnifier' }, { label: 'Policy effects', value: 'Anticipated', sprite: 'bank' }], footer: 'Thinks like an economist', sentiment: 'positive' };
-const GE2_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'How Supply and Demand Set Prices', nodes: [{ label: 'Demand', value: 'Price up → quantity demanded down', color: '#3B82F6', sprite: 'cart', explain: 'When gas hit 5 dollars a gallon in 2022, Americans drove 3.4 percent fewer miles. No law was passed and no one announced a plan. The price alone talked millions of people out of trips they would otherwise have taken.' }, { label: 'Supply', value: 'Price up → quantity supplied up', color: '#10B981', sprite: 'factory', explain: 'Oil at 130 dollars a barrel got US producers to drill 50 percent more wells. The oil underground had not changed at all. What changed is that hard, expensive drilling suddenly paid, so people who had walked away came back.' }, { label: 'Equilibrium', value: 'Where the curves cross = market price', color: '#A451E6', sprite: 'scales', explain: 'Equilibrium is not the fair price or the right price. It is the only price where the coffee shop has no unsold cups and no line out the door. Set it 2 dollars too high and cups sit there. Set it 2 dollars too low and people queue.' }], footer: 'Shifts in curves predict price changes before they happen', sentiment: 'positive' };
+const GE2_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'What Happens When Everyone Wants One', nodes: [{ label: 'More people want it', value: 'But there are only so many', sprite: 'crowd', explain: 'Think of a new game console on launch day.' }, { label: 'It sells out', value: 'Some people go without', sprite: 'receipt', explain: 'That’s called a shortage.' }, { label: 'The price goes up', value: 'Sellers can ask for more', sprite: 'price-tag', explain: 'Some buyers drop out, so there’s enough for the rest.' }, { label: 'Sellers make more', value: 'And things calm down', sprite: 'factory', explain: 'The higher price is a signal: make more of these.' }] };
 
 // ─── LESSON 11 (Labor Markets & Employment) ───
-const GE11_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Three Types of Unemployment', rows: [{ label: 'Frictional', value: 'Between jobs, healthy, normal', explain: 'This is the kind you want. Someone who quits an $80K job to chase a $100K one counts as unemployed for those three months, exactly like a laid off worker, even though they are moving up.' }, { label: 'Structural', value: 'Skills mismatch, needs retraining', explain: 'The jobs exist and the workers exist, they just do not fit each other. Cutting interest rates does nothing here, which is why this kind lasts years while frictional lasts weeks.' }, { label: 'Cyclical', value: 'Caused by recessions', explain: 'This is the 20.5 million from April 2020. Those roles were not obsolete, spending simply stopped, so when customers came back most of the jobs came back with them.' }], footer: 'Natural rate of unemployment ≈ 4%', sentiment: 'positive' };
-const GE11_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'Three Forces Reshaping Work', items: [{ label: 'Gig Economy', value: '59M Americans (36% of workforce)', color: '#A451E6', sprite: 'car', explain: '36 percent means more than one worker in three. Almost none of them get an employer health plan, paid sick days, or unemployment checks when the app goes quiet, because a contractor is not an employee.' }, { label: 'Remote Work', value: '6% (2019) → 28% (2024)', color: '#3B82F6', sprite: 'house', explain: 'Going from 6 to 28 is close to a five fold jump in five years. It happened because 2020 forced every office to run the experiment at once instead of debating it for another decade.' }, { label: 'AI Automation', value: '30% of work hours by 2030', color: '#F59E0B', sprite: 'bolt', explain: '30 percent of hours is not 30 percent of jobs. It is roughly a day and a half of a five day week getting handed off, which changes what you do at work more than whether you work.' }], footer: 'Automation eliminates tasks, not entire jobs', sentiment: 'positive', sprite: 'briefcase' };
+const GE11_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Three Ways to Be Out of Work', rows: [{ label: 'Between jobs', value: 'Short and normal', explain: 'You left one and you’re looking for the next.' }, { label: 'Wrong skills', value: 'Long and hard', explain: 'The jobs that are open need something you don’t know yet.' }, { label: 'Bad economy', value: 'It hits everyone', explain: 'Companies stop hiring until things pick up again.' }], sentiment: 'positive' };
+const GE11_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Three Things Changing Work', rows: [{ label: 'Gig work', value: 'You choose your hours', explain: 'But there’s no steady paycheck, and no paid days off.' }, { label: 'Working from home', value: 'You can live anywhere', explain: 'But now you compete with people from anywhere, too.' }, { label: 'Smart machines', value: 'They do the boring parts', explain: 'The skills that are left are worth more.' }], sentiment: 'positive' };
 
 // ─── LESSON 12 (Income Inequality & Wealth Distribution) ───
-const GE12_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Gini Coefficient: Inequality Across Nations', rows: [{ label: 'Denmark', value: '0.28', percent: 28, explain: '0.28 does not mean Danes all earn the same. It means that once taxes and transfers are counted, the distance between a nurse and a lawyer there is a little over half the distance you find in the United States.' }, { label: 'Germany', value: '0.32', percent: 32, explain: 'Germany is a full market economy with its own billionaires in it and still lands at 0.32. That is the number to remember the next time somebody tells you a gap the size of the American one is simply what capitalism produces.' }, { label: 'United Kingdom', value: '0.35', percent: 35, explain: '0.35 is the widest gap on this chart outside the United States, and it is still 0.14 below the U.S. So the American number is not some shared English speaking pattern. It stands on its own.' }, { label: 'United States', value: '0.49', percent: 49, explain: '0.49 sits closer to South Africa at 0.63 than to Denmark at 0.28. On a scale where 0 is everyone holding an identical share and 1 is one person holding all of it, the U.S. lands almost exactly at the halfway mark.' }], footer: 'The U.S. is the most unequal developed nation', sentiment: 'negative' };
-const GE12_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'Three Levers to Reduce Inequality', items: [{ label: 'Education', value: 'Equalizes skills at the source', color: '#10B981', sprite: 'graduation-cap', explain: 'Heckman followed children into adulthood and found a dollar spent on early schooling came back as $7 to $12 in earnings, health and lower crime costs. No tax change returns anything close, because this lever raises what a person can earn before any money is moved around.' }, { label: 'Progressive Tax', value: 'Top rate 37% (was 91% in 1960)', color: '#A451E6', sprite: 'ladder', explain: 'The top rate was 91% in 1960 and the 1950s were the fastest growing decade the country ever had. That does not prove 91% caused the growth, but it does end the claim that a high top rate automatically stalls an economy.' }, { label: 'Transfers', value: 'EITC lifts 5.6M out of poverty/yr', color: '#3B82F6', sprite: 'safety-net', explain: 'The bottom 20% averages $16K in market income and $31K after transfers, so nearly half of what that group lives on arrives through programs like the EITC and SNAP. Measure inequality before transfers and you are describing a country that does not exist.' }], footer: 'Each lever has real trade-offs', sentiment: 'positive', sprite: 'wage-gap' };
+const GE12_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'The Gap in Four Countries', items: [{ label: 'Denmark', value: 0.28, displayValue: '0.28', sprite: 'crowd', explain: 'High taxes and a lot of free services keep the gap smaller.' }, { label: 'Germany', value: 0.32, displayValue: '0.32', sprite: 'crowd', explain: 'It has free college and strong worker groups.' }, { label: 'United Kingdom', value: 0.35, displayValue: '0.35', sprite: 'crowd', explain: 'It sits somewhere in the middle.' }, { label: 'United States', value: 0.41, displayValue: 'About 0.41', sprite: 'crowd', explain: 'It’s one of the biggest gaps among rich countries.' }], sentiment: 'negative' };
+const GE12_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'What Each One Does', rows: [{ label: 'Better schools', value: 'Slow, but it lasts', explain: 'It takes years before it shows up in a paycheck.' }, { label: 'Higher taxes at the top', value: 'Fast, but argued about', explain: 'Some people say it slows down new businesses.' }, { label: 'Money to workers', value: 'Helps right away', explain: 'It lifts about 5.6 million people out of poverty a year.' }], sentiment: 'positive' };
 
 // ─── LESSON 13 (Economic Indicators & Leading Signals) ───
-const GE13_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'The Economy\'s Three Vital Signs', items: [{ label: 'GDP', value: '~$28.3T, growing ~2.5%', color: '#A451E6', sprite: 'factory', explain: 'The 28.3 trillion is the whole year of output, but the 2.5 percent is the part that tells you anything. Two quarters of that number going negative is the definition of a recession, so a country can be enormous and shrinking at the same time.' }, { label: 'Unemployment', value: 'U-3: 3.7% | U-6: 7.1%', color: '#3B82F6', sprite: 'briefcase', explain: 'Both of these describe the same month. U-6 adds the people working part time who want full time and the people who quit looking, and it comes out at nearly double, so about half the trouble in the labor market never reaches the headline.' }, { label: 'Inflation', value: 'CPI 3.1% | Fed targets 2%', color: '#F59E0B', sprite: 'inflation', explain: 'A 1.1 point miss sounds like a rounding error. At 2 percent prices double in about 35 years, at 3.1 percent they double in about 23, so that small gap quietly costs you 12 years of buying power.' }], footer: 'Together they give a real-time picture of economic health', sentiment: 'positive', sprite: 'first-aid' };
-const GE13_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'The Yield Curve: Normal vs. Inverted', rows: [{ label: 'Normal curve', value: '2yr 3% < 10yr 4.5%, confidence', explain: 'Locking your money up for ten years instead of two earns you an extra 1.5 points. That premium is pure payment for waiting, and it is what the curve looks like when nobody is worried about anything.' }, { label: 'Inverted curve', value: '2yr 5% > 10yr 4%, recession fear', explain: 'Same two bonds, prices swapped. Lenders now accept 1 point less to tie money up for a decade, which only makes sense if they expect rates to be far lower by then, and rates get cut when the economy is in trouble.' }, { label: 'Track record', value: 'Preceded every recession since 1955', explain: 'Seventy years, every recession, one false alarm in 1966. The weakness is not accuracy, it is timing: the warning lands anywhere from 6 to 24 months early, so being right can still mean sitting in cash for two years.' }], footer: 'Inverted for a record 793 days starting July 2022', sentiment: 'negative' };
+const GE13_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'What Each One Tells You', rows: [{ label: 'How much we make', value: 'GDP', explain: 'It comes out four times a year, so it’s always a little old.' }, { label: 'Who needs work', value: 'Unemployment', explain: 'It comes out every month, on a Friday.' }, { label: 'What things cost', value: 'CPI and core PCE', explain: 'The Fed watches these before it moves its rate.' }], sentiment: 'positive' };
+const GE13_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Normal or Flipped?', rows: [{ label: 'Normal', value: '2 years pays less', explain: 'You get paid extra for waiting longer.' }, { label: 'Flipped', value: '2 years pays more', explain: 'People rush to lock in long loans before rates drop.' }, { label: 'How good is it?', value: 'Good, not perfect', explain: 'It lit up in 2022, and two years later there was still no recession.' }], sentiment: 'negative' };
 
 // ─── LESSON 14 (Central Banks Around the World) ───
-const GE14_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'How the World\'s Major Central Banks Differ', rows: [{ label: 'Federal Reserve', value: 'Dual mandate: jobs + prices', explain: 'Two jobs means the Fed gets pulled two ways at the same meeting. Cutting rates to protect jobs feeds inflation, hiking to crush inflation costs jobs, so every decision is a trade between the two halves of the mandate.' }, { label: 'ECB', value: 'Single mandate: price stability, 20 nations', explain: 'One job on paper is the harder setup, not the easier one. The rate that cools German prices can push Greece into recession, and the ECB has no separate dial for Greece.' }, { label: 'Bank of Japan', value: 'Fought deflation 30 years, negative rates', explain: 'Thirty years is longer than most people reading this have been alive. Japan\'s problem was prices falling instead of rising, so it spent three decades doing the exact opposite of what the Fed did in 2022.' }, { label: 'PBoC', value: 'Not independent, follows Party directives', explain: 'Every other bank on this list can tell its own government no. The PBoC cannot, so China\'s rate is a political decision first and an economic one second.' }], footer: 'Different mandates create global policy divergence', sentiment: 'positive' };
-const GE14_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'Unconventional Monetary Tools', nodes: [{ label: 'QE', value: 'Buy bonds with new money', color: '#A451E6', sprite: 'stack-cash', explain: 'The money is not taken from anywhere. It is created and swapped for bonds, which is how the Fed\'s balance sheet went from 900 billion to 9 trillion, a tenfold jump in 14 years.' }, { label: 'Negative Rates', value: 'Charge banks for deposits', color: '#3B82F6', sprite: 'piggy-crack', explain: 'Normally a bank earns interest for parking cash at the central bank. The ECB flipped it to minus 0.5 percent so banks paid for the privilege, and even then lending barely rose and bank profits fell.' }, { label: 'Yield Curve Control', value: 'Target bond yields directly', color: '#F59E0B', sprite: 'lock', explain: 'QE buys a set amount of bonds. Yield curve control buys whatever it takes to pin the 10 year at 0 percent, which is a blank cheque, and it is how the BoJ ended up owning more than half of Japan\'s government bonds.' }], footer: 'The BoJ used all three, and owns 50%+ of Japanese govt bonds', sentiment: 'negative' };
+const GE14_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'Why the Yen Fell', nodes: [{ label: 'Japan pays 0%', value: 'America pays over 5%', sprite: 'scale-tip', explain: 'Your money earns nothing in one place, and plenty in the other.' }, { label: 'People sell yen', value: 'And buy dollars', sprite: 'arrow-split', explain: 'Everyone wants to go where the interest is.' }, { label: 'The yen drops', value: 'About 30%', sprite: 'chart-down', explain: 'It’s supply and demand. Lots of sellers, few buyers.' }] };
+const GE14_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'Tools for When You Hit Zero', nodes: [{ label: 'Buy bonds', value: 'Make long loans cheaper', sprite: 'stack-cash', explain: 'America did this in 2008 and again in 2020.' }, { label: 'Go below zero', value: 'Charge banks for saving', sprite: 'chart-down', explain: 'Europe and Japan tried it. It didn’t help much.' }, { label: 'Pick a rate', value: 'And defend it', sprite: 'shield', explain: 'Japan did this from 2016 to 2024.' }] };
 
 // ─── LESSON 15 (Trade Wars & Tariffs) ───
-const GE15_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'What a Tariff Actually Does', nodes: [{ label: 'Tariff imposed', value: 'Tax on imported goods', color: '#EF4444', sprite: 'shield', explain: 'A tariff is always sold as protection for a domestic industry, and that really is what it aims at. But the word tax is doing the actual work in that sentence. Nothing changes inside the Chinese factory, only what it costs an American to bring the box through customs.' }, { label: 'Importer pays', value: 'Domestic company pays the tax', color: '#F59E0B', sprite: 'briefcase', explain: 'The check is written by the American company standing at the port, and it goes to US Customs. On a 100 dollar shipment at 25 percent, the Chinese seller still receives exactly 100 dollars. The extra 25 never leaves the United States.' }, { label: 'Consumer pays', value: '$831/household/yr (Fed study)', color: '#EF4444', sprite: 'bill', explain: '831 dollars a year is about 16 dollars a week, and it never arrives as a line item. It shows up as a washing machine that costs 100 more, a bicycle that costs 40 more, a phone case that costs 2 more. That is why almost nobody who paid it noticed paying it.' }], footer: 'Tariffs are paid by the importing country, not the exporter', sentiment: 'negative', sprite: 'tax-form' };
-const GE15_DIAGRAM2: AnimatedVisual = { type: 'line', title: 'Global Average Tariffs: 1930-2024', points: [{ label: '1930', value: '20%+ (Smoot-Hawley)', explain: 'Over 1,000 economists signed a public letter begging Hoover to veto this bill. He signed it. Twenty five countries retaliated, world trade fell 65 percent by 1934, and US unemployment went from 8 percent to 25 percent.' }, { label: '1947', value: '22% (GATT begins)', explain: 'Seventeen years later the rate is still 22 percent, which tells you how sticky a tariff is once it is on. GATT was 23 countries agreeing to walk the number down together, because cutting alone just means you open your market while everyone else keeps theirs shut.' }, { label: '2017', value: '3% (WTO era)', explain: 'Going from 22 percent to 3 took seventy years of negotiation, one product category at a time. Over that same stretch world output grew roughly tenfold and the share of people in extreme poverty fell from about 60 percent to under 10.' }, { label: '2024', value: '19% on China goods', explain: 'This last point is not the world average, it is the US rate on China alone, and it moved from 3 to 19 in six years. Seventy years of careful cutting on the left of this line, six years of raising on the right.' }], trend: 'down', footer: 'Smoot-Hawley collapsed global trade 65% and deepened the Depression', sentiment: 'negative' };
+const GE15_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Who Wins and Who Loses?', rows: [{ label: 'American steel makers', value: 'They win', explain: 'Foreign steel costs more, so theirs looks cheap.' }, { label: 'American car makers', value: 'They lose', explain: 'They buy steel, and now it costs more.' }, { label: 'American farmers', value: 'They lose', explain: 'China stopped buying a lot of their soybeans.' }, { label: 'You', value: 'You pay more', explain: 'A little bit, on a lot of things.' }], sentiment: 'negative' };
+const GE15_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'How High Were Tariffs Around the World?', rows: [{ label: '1947', value: 'About 22%', explain: 'Countries were still fighting over trade.' }, { label: '2017', value: 'About 3%', explain: 'Seventy years of deals brought them way down.' }, { label: 'Since 2018', value: 'Going up again', explain: 'America and China started taxing each other.' }], sentiment: 'positive' };
 
 // ─── LESSON 16 (Economic Sanctions & Geopolitics) ───
-const GE16_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The Sanctions Toolkit (Escalating Severity)', nodes: [{ label: 'Asset Freezes', value: 'Target individuals', color: '#F59E0B', sprite: 'lock', explain: 'This rung names people, not countries. A yacht gets impounded and a few hundred named accounts stop working, while the economy those people live in keeps running normally.' }, { label: 'Trade Restrictions', value: 'Block exports/imports', color: '#F59E0B', sprite: 'cart', explain: 'Export bans target what a country cannot build for itself. Russia\'s technology imports fell about 70 percent, and you cannot keep making guided missiles out of parts scavenged from washing machines.' }, { label: 'SWIFT Cutoff', value: 'Cut from global payments', color: '#EF4444', sprite: 'network', explain: 'One network links more than 11,000 banks in 200 countries, so cutting a bank out of it is closer to disconnecting a phone line than to a raid. Nothing is seized and nothing can move.' }, { label: 'Reserve Freeze', value: '$300B of Russia frozen', color: '#EF4444', sprite: 'bank', explain: 'This sits at the top of the ladder because it hits the savings a country set aside for a crisis. Russia had $640B put away and found out that $300B of it was only spendable with the permission of the people it was fighting.' }], footer: 'Dollar dominance makes U.S. sanctions uniquely powerful', sentiment: 'negative', sprite: 'ladder' };
-const GE16_DIAGRAM2: AnimatedVisual = { type: 'line', title: 'USD Share of Global Reserves', points: [{ label: '2000', value: '72%', explain: 'In 2000, almost three of every four reserve dollars on earth were literally dollars. That number is the whole weapon: freezing a country\'s reserves only bites if its reserves are parked in your currency to begin with.' }, { label: '2024', value: '58%', explain: 'Fourteen points in 24 years is about half a point a year, which is slow enough to ignore in any single year. But 14 points of a roughly $12 trillion reserve pile is close to $1.7 trillion that has already walked over to euros, yen, gold and yuan.' }], trend: 'down', footer: 'Weaponizing the dollar accelerates de-dollarization', sentiment: 'negative' };
+const GE16_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'From Small to Huge', nodes: [{ label: 'Freeze some people', value: 'Their bank accounts', sprite: 'lock', explain: 'Usually leaders and very rich people.' }, { label: 'Stop some trade', value: 'No chips, no machines', sprite: 'chain-break', explain: 'It hurts slowly, because machines wear out.' }, { label: 'Cut off banks', value: 'No easy way to pay', sprite: 'bank', explain: 'It’s hard to buy anything from abroad.' }, { label: 'Freeze savings', value: '$300 billion', sprite: 'vault', explain: 'This is the biggest one ever used on a large country.' }] };
+const GE16_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'How Much of the World’s Savings Are in Dollars?', rows: [{ label: 'In 2000', value: '72%', explain: 'The dollar was the king of money.' }, { label: 'In 2024', value: '58%', explain: 'It’s still first by far, but it’s slipping.' }, { label: 'Gold', value: 'Selling fast', explain: 'Central banks bought a lot more of it after 2022. Nobody can freeze a gold bar in your own vault.' }], sentiment: 'positive' };
 
 // ─── LESSON 17 (Commodity Markets & Natural Resources) ───
-const GE17_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'The Physical Economy: Four Pillars', items: [{ label: 'Oil', value: '~100M barrels/day, OPEC+ controls 40%', color: '#A451E6', sprite: 'handshake', explain: 'A hundred million barrels a day is about 1,200 barrels every second. OPEC+ decides what happens to roughly 40 of every 100 of them, which is why one meeting in Vienna moves the price on the sign at your gas station.' }, { label: 'Gold', value: 'Safe haven, $2,400+/oz in 2024', color: '#F59E0B', sprite: 'vault', explain: 'Gold pays no interest, no rent and no dividend, so the only reason to hold it is doubt about everything that does pay. Central banks bought over 1,000 tonnes a year after 2022, and that steady buying is most of the story behind 2,400 dollars.' }, { label: 'Food', value: 'Weather + geopolitics drive prices', color: '#10B981', sprite: 'seedling', explain: 'Nobody eats less because a war started, so demand for food barely moves. Almost the entire price swing comes from the supply side, a drought or a closed port, which is how wheat added 60 percent in a few weeks.' }, { label: 'Critical Minerals', value: 'Lithium demand to grow 40x by 2040', color: '#3B82F6', sprite: 'magnet', explain: 'Forty times is not a market growing, it is a market being built from scratch. A new mine takes 10 to 15 years from discovery to first output, so most of that demand arrives long before the supply can.' }], footer: 'China refines 60% of lithium, 70% of cobalt, 90% of rare earths', sentiment: 'positive', sprite: 'factory' };
-const GE17_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'The Resource Curse', rows: [{ label: 'Nigeria', value: '$800B oil since 1960-40% in poverty', explain: 'Sixty years of oil, 800 billion dollars, and four in ten Nigerians still live in extreme poverty. The money did arrive. It left again as imports and private fortunes while the naira stayed too strong for farms or factories to sell anything abroad.' }, { label: 'Venezuela', value: 'Largest oil reserves, economic collapse', explain: 'Venezuela has more proven oil in the ground than Saudi Arabia, and income per person still fell about 75 percent between 2013 and 2023. Reserves are not wealth. They only become wealth once something reliable turns them into roads and schools.' }, { label: 'Norway', value: 'Oil saved in $1.6T sovereign fund', explain: 'Norway made one rule that changed everything: the oil money is invested outside Norway, and the budget may spend only about 3 percent of the fund a year. Keeping it abroad stops it bidding up the krone, so firms with nothing to do with oil can still sell abroad.' }, { label: 'Botswana', value: 'Diamond revenue → education + democracy', explain: 'Botswana was among the poorest countries on earth in 1966, then put diamond revenue into schools and courts rather than into spending. Same kind of windfall as Nigeria, different rules, and about four times Nigeria\'s income per person today.' }], footer: 'Resource wealth is a blessing only with strong institutions', sentiment: 'negative' };
+const GE17_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'What Moves Each Price?', rows: [{ label: 'Oil', value: 'A club of sellers', explain: 'They can pump less and make it more expensive.' }, { label: 'Food', value: 'Weather and war', explain: 'One bad harvest can change prices everywhere.' }, { label: 'Gold', value: 'Fear', explain: 'People buy it when they’re worried about everything else.' }, { label: 'Battery metals', value: 'Who cleans them', explain: 'China refines about 60% of the world’s lithium.' }], sentiment: 'positive' };
+const GE17_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Same Treasure, Different Endings', rows: [{ label: 'Norway', value: 'Saved its oil money', explain: 'Its savings are now worth more than $1.5 trillion.' }, { label: 'Botswana', value: 'Spent on schools', explain: 'It used diamond money to teach its kids.' }, { label: 'Venezuela', value: 'Spent it all', explain: 'It has more oil than anyone, and its economy still collapsed.' }], sentiment: 'positive' };
 
 // ─── LESSON 18 (The Economics of Climate Change) ───
-const GE18_DIAGRAM: AnimatedVisual = { type: 'metric', title: 'Climate: The World\'s Largest Market Failure', value: '$7 Trillion/yr', detail: 'Global fossil fuel subsidies including unpriced externalities, 7% of global GDP', footer: 'Carbon pricing makes emitters pay the social cost of pollution', sentiment: 'negative', sprite: 'price-tag' };
-const GE18_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'Three Pillars of Climate Policy', nodes: [{ label: 'Carbon Pricing', value: 'Correct the externality', color: '#A451E6', sprite: 'tax-form', explain: 'Put $50 on a ton of CO2 and coal power costs about $25 more per MWh overnight, which is enough to lose to solar on price. Nobody had to ban coal, they just stopped hiding the bill.' }, { label: 'Clean Investment', value: 'Build the alternatives', color: '#10B981', sprite: 'seedling', explain: 'A price signal does nothing if there is nothing to switch to. That is why $1.8 trillion went into clean energy in 2024, more than fossil fuels pulled in, so the cheaper option actually exists when the price pushes people toward it.' }, { label: 'Just Transition', value: 'Support affected workers', color: '#F59E0B', sprite: 'safety-net', explain: '1.7 million Americans work in fossil fuels. If those 1.7 million pay the whole cost while the benefit is spread across 8 billion people, they organize and vote the policy out. Retraining money is what keeps the other two pillars standing.' }], footer: 'Spending 1-2% of GDP now prevents 5-20% losses later', sentiment: 'positive', sprite: 'scales' };
+const GE18_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'The Same Coal, Two Price Tags', rows: [{ label: 'What the buyer pays', value: 'Digging and shipping', explain: 'This is all that shows up on the price tag.' }, { label: 'What it really costs', value: 'All that, plus the damage', explain: 'Add the doctor bills, the storms and the dirty air.' }, { label: 'The gap', value: 'About $7 trillion a year', explain: 'That’s the IMF’s estimate for the whole world. Most of it is damage nobody pays for.' }], sentiment: 'negative' };
+const GE18_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'How a Price Changes Things', nodes: [{ label: 'Pollution costs money', value: 'Dirty power gets pricier', sprite: 'price-tag', explain: 'Now it’s on the bill.' }, { label: 'Clean power wins', value: 'It’s the cheaper choice', sprite: 'lightbulb', explain: 'Companies switch to save money.' }, { label: 'The money comes back', value: 'To families and workers', sprite: 'handshake', explain: 'Some places send it back to people. Others use it to build clean power.' }] };
 
 // ─── LESSON 19 (Digital Economy & Platform Economics) ───
-const GE19_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The Platform Flywheel', nodes: [{ label: 'More Users', value: 'Network effects', color: '#A451E6', sprite: 'crowd', explain: 'The first person on a social network has nobody to talk to. Add a second and there is one connection, add a tenth and there are 45. Every person who joins hands a small gift to everyone already inside, which is why growth keeps pulling in more growth.' }, { label: 'More Data', value: 'Zero marginal cost to serve', color: '#3B82F6', sprite: 'bar-chart', explain: 'Your search costs Google a fraction of a cent, so it is happy to take all 8.5 billion of them a day. When serving one more person is nearly free, you collect the query even when nobody paid, because the query itself is the thing worth having.' }, { label: 'Better Product', value: 'Improves with scale', color: '#10B981', sprite: 'star', explain: 'This is the step that makes the loop hard to break. A rival can copy Google\'s code in a weekend. It cannot copy 25 years of records of which link people clicked next after a bad first answer.' }, { label: 'Winner-Take-All', value: 'Google: 92% of search', color: '#F59E0B', sprite: 'target', explain: '92 percent is not a market with a leader, it is one option and some footnotes. Microsoft has spent more than fifteen years and tens of billions on Bing and still holds single digits, because the loop above was already spinning before Bing showed up.' }], footer: 'Network effects + zero marginal cost create natural monopolies', sentiment: 'positive', sprite: 'rocket' };
-const GE19_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Big Tech Antitrust Approaches', rows: [{ label: 'United States', value: 'Case-by-case litigation (DOJ vs. Google)', explain: 'The US waits for the harm, then sues. The DOJ filed against Google in 2020 and did not get a ruling until 2024, four years in which Google kept paying Apple about 20 billion a year for the default search slot. The court moves slower than the thing it is chasing.' }, { label: 'European Union', value: 'Proactive rules, Digital Markets Act', explain: 'The EU flipped the order: write the rules first, name the gatekeepers in advance, ban the behaviour before anyone gets hurt. The fine ceiling is 10 percent of global revenue, and Apple\'s revenue is about 391 billion, so that ceiling is roughly 39 billion dollars.' }, { label: 'China', value: 'State-directed platform control', explain: 'China never argues about consumer harm at all. Regulators fined Alibaba 2.8 billion dollars in 2021 and pulled Ant Group\'s record IPO two days before it was due to list. Far faster than a court, and aimed at political control rather than at competition.' }], footer: 'Regulating monopoly power without destroying consumer benefits', sentiment: 'positive' };
+const GE19_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Bakery or App?', rows: [{ label: 'One more customer', value: 'Costs the baker flour', explain: 'The app pays close to nothing.' }, { label: 'Twice the customers', value: 'Twice the work', explain: 'The app hardly notices.' }, { label: 'A new rival opens', value: 'Some people switch', explain: 'With an app, your friends would all have to move with you.' }], sentiment: 'positive' };
+const GE19_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Three Ways to Handle Giants', rows: [{ label: 'America', value: 'Goes to court', explain: 'It’s one company at a time, and it takes years.' }, { label: 'Europe', value: 'Makes rules first', explain: 'The biggest apps have to follow a special list.' }, { label: 'China', value: 'The government steps in', explain: 'Leaders can tell a company what to do.' }], sentiment: 'positive' };
 
 // ─── LESSON 20 (Debt, Deficits & Sovereign Risk) ───
-const GE20_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Debt-to-GDP: The Metric That Matters', rows: [{ label: 'Germany', value: '64%', explain: '64 percent is the low end of the rich world, and it is written into German law: the debt brake caps the structural deficit at 0.35 percent of GDP. That unused room is why Germany could commit 100 billion euros to defense in a single weekend in 2022.' }, { label: 'United States', value: '123%', explain: 'Above 100 percent means the debt is now larger than one full year of everything the country produces. Read across the row: the United States is not near Germany here, it is sitting next to Italy.' }, { label: 'Italy', value: '140%', explain: 'Italy owes 140 percent in a currency it cannot print. Greece went under at 127 percent for exactly that reason, so Italy carries a smaller number and a larger risk than the United States does at 123.' }, { label: 'Japan', value: '264%', explain: 'Japan owes more than double the American ratio and pays less to carry it. About 90 percent of that debt is owed to Japanese savers who are not going to flee, and the Bank of Japan held rates near zero for decades. Who holds the debt beats how big it is.' }], footer: 'Japan sustains 264% because debt is held domestically at near-zero rates', sentiment: 'negative' };
-const GE20_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'The Great Debt Debate', nodes: [{ label: 'Fiscal Hawks', value: 'Austerity, balance the budget', color: '#EF4444', sprite: 'piggy-bank', explain: 'Greece ran this experiment: spending cut 30 percent, pensions cut 40 percent. The debt ratio went up anyway, because GDP fell 25 percent, faster than the debt did. Cutting shrinks the bottom of the ratio too.' }, { label: 'Keynesians', value: 'Counter-cyclical deficits', color: '#3B82F6', sprite: 'safety-net', explain: 'Counter-cyclical means borrow hard in the bad years and pay it down in the good ones. The United States borrowed 5 trillion in 2020 and output was back above its pre-pandemic level in about 18 months. The paying-down half almost never happens.' }, { label: 'MMT', value: 'Spend until inflation constrains', color: '#F59E0B', sprite: 'inflation', explain: 'A government that prints its own currency can always make the payment, so MMT says the real ceiling is inflation, not the debt number. In 2022 that ceiling showed up as 9.1 percent. Critics call it the refutation, MMT calls it the signal working exactly as described.' }], footer: 'The constraint is inflation, not the raw debt number', sentiment: 'positive', sprite: 'scales' };
+const GE20_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Why Japan Is Okay and Greece Wasn’t', rows: [{ label: 'Who do you owe?', value: 'Japan owes itself', explain: 'Greece owed people in other countries, and they left fast.' }, { label: 'Can you print it?', value: 'Japan prints yen', explain: 'Greece uses the euro, and can’t print it.' }, { label: 'What’s the interest?', value: 'Japan paid almost none', explain: 'Greece had to pay more and more, until it couldn’t.' }], sentiment: 'positive' };
+const GE20_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Three Ways to See It', rows: [{ label: 'Cut now', value: 'Debt is dangerous', explain: 'They point to Greece.' }, { label: 'Spend in bad times', value: 'Then pay it back', explain: 'They point to 2020, when the slump lasted two months.' }, { label: 'Spend until prices rise', value: 'Debt isn’t the limit', explain: 'They point to Japan.' }], sentiment: 'positive' };
 
 // ─── LESSON 21 (Economic Bubbles & Financial Crises) ───
-const GE21_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The Minsky Cycle: Anatomy of Every Bubble', nodes: [{ label: 'Displacement', value: 'New tech or policy', color: '#10B981', sprite: 'lightbulb', explain: 'Something real always starts it. The internet was real, and so was bundling mortgages into tradable securities. Bubbles do not grow out of nothing, which is exactly why the early buyers sound so convincing.' }, { label: 'Boom', value: 'Early investors profit', color: '#3B82F6', sprite: 'bull', explain: 'The first people in make money and then tell everyone. Their gains become the evidence the next wave uses instead of doing any maths of its own, which is how a boom recruits.' }, { label: 'Euphoria', value: 'Leverage, "this time is different"', color: '#F59E0B', sprite: 'rocket', explain: 'This is where borrowed money arrives. Price stops being checked against earnings or rent and gets checked against the price last month, and by 2006 US homes sat 70 percent above their long term trend.' }, { label: 'Panic', value: 'Forced selling, crash', color: '#EF4444', sprite: 'bear', explain: 'Almost nobody chooses to sell here. Lenders want their money back, so borrowers sell whatever they can, which drives prices lower, which triggers the next round of demands. That loop is why crashes are far faster than booms.' }], footer: 'Leverage amplifies both the boom and the bust', sentiment: 'negative', sprite: 'hourglass' };
-const GE21_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'Five Bubble Warning Signs', items: [{ label: 'Parabolic Prices', value: 'Rising faster than fundamentals', color: '#EF4444', sprite: 'chart-up', explain: 'Ask what the thing actually earns. US homes rose 124 percent from 1997 to 2006 while rents and wages crawled, so nearly all of that extra price was paid for nothing anyone could collect.' }, { label: 'Leverage Explosion', value: 'Borrowing to invest surges', color: '#EF4444', sprite: 'scale-tip', explain: 'Leverage is what separates a bad year from a wipeout. Put 5 percent down and a 10 percent price fall does not cost you 10 percent, it costs you twice everything you put in, and you still owe the bank.' }, { label: 'Narrative Dominance', value: '"This time is different"', color: '#F59E0B', sprite: 'newspaper', explain: 'Reinhart and Rogoff read 800 years of financial crises and found this one sentence in front of every one of them. It is a tell because it is what people reach for once they have stopped comparing price to value.' }, { label: 'Amateur Frenzy', value: 'Everyone gives stock tips', color: '#F59E0B', sprite: 'crowd', explain: 'The problem is not that beginners are foolish. It is that they are the last buyers left, and once everyone who could buy has bought, there is nobody standing behind you willing to pay more.' }], footer: 'Markets mean-revert, what goes up too far comes down', sentiment: 'negative', sprite: 'flame' };
+const GE21_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The Life of a Bubble', nodes: [{ label: 'Something new', value: 'And it’s really good', sprite: 'lightbulb', explain: 'The internet was real. So were houses.' }, { label: 'Early people win', value: 'Everybody hears about it', sprite: 'chart-up', explain: 'Your cousin won’t stop talking about it.' }, { label: 'Everyone borrows', value: '"It only goes up!"', sprite: 'rocket', explain: 'This is the most dangerous part, and it feels the safest.' }, { label: 'Someone has to sell', value: 'Then everyone does', sprite: 'chart-down', explain: 'Selling makes the price fall, so more people have to sell.' }] };
+const GE21_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Four Warning Signs', rows: [{ label: 'The price', value: 'Goes straight up', explain: 'Nothing about the thing itself changed that much.' }, { label: 'The money', value: 'Is borrowed', explain: 'People bet with cash they don’t have.' }, { label: 'The story', value: '"This time is different"', explain: 'People have said that in every single bubble.' }, { label: 'The crowd', value: 'Everyone’s an expert', explain: 'When strangers give you stock tips, slow down.' }], sentiment: 'negative' };
 
 // ─── LESSON 22 (Behavioral Economics in Policy) ───
-const GE22_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'How Your Brain Tricks You', items: [{ label: 'Loss Aversion', value: 'Losses hurt ~2x more than gains', color: '#EF4444', sprite: 'scale-tip', explain: 'Two to one is the exchange rate your brain uses without ever asking you. It is why someone sits on a stock that is down 40 percent for years: while you hold it the loss is only on paper, and selling is the moment it turns real.' }, { label: 'Present Bias', value: 'Overvalue immediate rewards', color: '#F59E0B', sprite: 'hourglass', explain: 'Offered 100 dollars today or 120 in a month, most people take the 100. Waiting four weeks for 20 percent works out to roughly 240 percent a year, so they are turning down a return no investment will ever hand them.' }, { label: 'Anchoring', value: 'First number shapes judgment', color: '#3B82F6', sprite: 'anchor', explain: 'The first number does its damage even when you know it is arbitrary. A shirt tagged at 200 and sold at 120 feels like 80 dollars saved, though nothing about the shirt ever said it was worth 200.' }, { label: 'Default Bias', value: 'Only 10-20% change defaults', color: '#A451E6', sprite: 'check-badge', explain: 'Only 10 to 20 people in every 100 ever touch a preset, so whoever writes the default is quietly deciding for the other 80 to 90. That is a lot of power sitting inside one checkbox nobody reads.' }], footer: 'These biases are predictable, and can be designed around', sentiment: 'positive', sprite: 'lightbulb' };
-const GE22_DIAGRAM2: AnimatedVisual = { type: 'bars', title: 'Nudges That Work: 401(k) Auto-Enrollment', items: [{ label: 'Opt-in (default off)', value: 40, displayValue: '40% enrolled', sprite: 'funnel', explain: 'The missing 60 did not decide against saving. Most of them meant to sign up and never got to the form, so present bias cost them decades of compounding over one piece of paper.' }, { label: 'Opt-out (default on)', value: 90, displayValue: '90% enrolled', sprite: 'stack-cash', explain: 'Nothing changed about the plan, the fees or the employer match. The only edit was which box arrived already ticked, and that moved 50 workers in every 100 into a retirement account.' }], footer: 'Same choice, different default, trillions added to retirement savings', sentiment: 'positive', sprite: 'target' };
+const GE22_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'How to Use Each One for Good', rows: [{ label: 'We hate losing', value: 'Show what they’ll lose', explain: '"Skip this and you lose $300 a year" works better than "gain $300."' }, { label: 'We want it now', value: 'Ask them to commit early', explain: 'People will gladly promise to save next year’s raise.' }, { label: 'We leave it alone', value: 'Start with the good choice', explain: 'That’s the checkbox trick.' }], sentiment: 'positive' };
+const GE22_DIAGRAM2: AnimatedVisual = { type: 'bars', title: 'Who Joins the Savings Plan at Work?', items: [{ label: 'You have to sign up', value: 40, displayValue: 'About 40%', sprite: 'question', explain: 'Many people mean to, and never get around to it.' }, { label: 'You’re already in', value: 90, displayValue: 'About 90%', sprite: 'check-badge', explain: 'You can leave any time. Almost nobody does.' }], sentiment: 'positive' };
 
 // ─── LESSON 23 (The Future of Money: CBDCs & Digital Currency) ───
-const GE23_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Three Forms of Money', rows: [{ label: 'Fiat Money', value: 'Government-backed, stable, centralized', explain: 'There is nothing behind a dollar except the belief that the next person will take it. That belief has now held for over 50 years since 1971, longer than the final version of the gold standard ever managed.' }, { label: 'Cryptocurrency', value: 'Decentralized, volatile, capped supply', explain: 'The capped supply and the volatility are the same fact. Nobody can print more Bitcoin when demand jumps, so every shock has to come out in price instead: $69K in 2021, $16K in 2022, $73K in 2024.' }, { label: 'CBDC', value: 'Government-backed, digital, programmable', explain: 'Stare at the word programmable. Money that carries rules could expire if you do not spend it, or refuse to buy certain things, or charge you a negative rate for holding it. A $20 bill cannot do any of that, and that gap is the whole political fight.' }], footer: 'TerraUSD collapse proved "stable" needs real reserves', sentiment: 'positive' };
-const GE23_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'The Monetary Landscape of 2035', nodes: [{ label: 'CBDCs', value: 'Primary money in most countries', color: '#A451E6', sprite: 'bank', explain: 'Read this as the default, not the only option. 130 central banks are building one, and if they land, the money in your phone comes straight from the institution that sets interest rates, with no commercial bank standing in the middle. That is a wiring change, not just a new app.' }, { label: 'Cash', value: 'Under 5% of transactions', color: '#94A3B8', sprite: 'bill', explain: 'Sweden, South Korea and the UK are already under 15 percent, so 5 is that same slide continuing, not a wild guess. Cash does not vanish at 5 percent, it just stops being the thing shops and buses plan around, which is when being cash-only starts to lock you out.' }, { label: 'Bitcoin', value: 'Speculative store of value', color: '#F59E0B', sprite: 'gem', explain: 'Look at where Bitcoin is not on this map: it is not the payments layer. Fifteen years in, it settles a rounding error of world trade, so the job left for it is the one gold does, sit still and be scarce. A $1.3 trillion asset almost nobody spends.' }, { label: 'Stablecoins', value: 'Bridge to traditional finance', color: '#3B82F6', sprite: 'network', explain: 'Stablecoins hold about $150 billion against Bitcoin\'s $1.3 trillion, so they are roughly a ninth the size, yet far more dollars move through them. A bridge is judged by traffic, not by how heavy it is.' }], footer: 'The biggest question is political: inclusion vs. surveillance', sentiment: 'positive', sprite: 'globe' };
+const GE23_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Three Kinds of Digital Money', rows: [{ label: 'Bitcoin', value: 'Nobody’s in charge', explain: 'Its price jumps around. It hit $69,000 in 2021 and $16,000 a year later.' }, { label: 'Stablecoin', value: 'A company’s in charge', explain: 'It’s steady, as long as the company really has the dollars.' }, { label: 'CBDC', value: 'The government’s in charge', explain: 'It’s steady too. But the government might see what you buy.' }], sentiment: 'positive' };
+const GE23_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'What People Still Argue About', rows: [{ label: 'Will cash go away?', value: 'It’s shrinking', explain: 'Phones are easier. But cash works when the power is out.' }, { label: 'Who can see it?', value: 'That’s the big fight', explain: 'Digital money can stop crooks. It can also spy on you.' }, { label: 'Who gets left out?', value: 'It could be fewer people', explain: 'You need a phone to use it, but not a bank.' }], sentiment: 'negative' };
 
 // ─── LESSON 24 (Development Economics & Poverty) ───
-const GE24_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Institutions Determine Wealth: Korea vs. Ghana', rows: [{ label: 'Both in 1960', value: 'GDP/capita ~$155-183', explain: 'Read it carefully: Ghana was the richer of the two, 183 against Korea\'s 155. Whatever happened next did not start from a head start.' }, { label: 'South Korea 2024', value: '$35,000, inclusive institutions', explain: '35,000 from 155 is a 226 fold rise in 64 years, and Korea has no oil, no diamonds and almost no farmland. What it built instead was schools, courts and property rights.' }, { label: 'Ghana 2024', value: '$2,300, extractive governance', explain: 'Ghana did grow, 183 to 2,300, so it is not that it stood still. Korea simply moved 15 times further in the same 64 years, and the difference is the speed.' }], footer: 'Institutions, not resources, are the primary driver of prosperity', sentiment: 'positive' };
-const GE24_DIAGRAM2: AnimatedVisual = { type: 'bars', title: 'What Works: Cost-Effectiveness of Aid', items: [{ label: 'Deworming', value: 100, displayValue: '6,500x return', sprite: 'first-aid', explain: 'Fifty cents buys 3,269 dollars of lifetime earnings. One dollar covers two children, and nothing else on this chart comes close to that ratio.' }, { label: 'Bed Nets', value: 80, displayValue: 'Prevents malaria', sprite: 'shield', explain: 'Two dollars a net, against a disease that kills 600,000 people a year. This bar sits just under deworming mostly because a net wears out and a pill does not.' }, { label: 'Cash Transfers', value: 65, displayValue: '+38% earnings', sprite: 'coin', explain: 'GiveDirectly handed families 1,000 dollars, and four years later earnings were up 38% with zero rise in alcohol or tobacco. People bought what they already knew they needed.' }, { label: 'Microfinance', value: 25, displayValue: 'Modest effects', sprite: 'handshake', explain: 'A quarter the height of deworming, because six separate trials found modest effects rather than transformation. At 30 to 50% interest a loan can leave the borrower behind where they started.' }], footer: 'Evidence-based aid transforms lives; bureaucratic aid often fails', sentiment: 'positive', sprite: 'scales' };
+const GE24_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'Under $200 a Year Each in 1960. Now Look.', items: [{ label: 'Ghana today', value: 2300, displayValue: 'About $2,300', sprite: 'seedling', explain: 'It had years of military takeovers and shaky rules.' }, { label: 'South Korea today', value: 35000, displayValue: 'About $35,000', sprite: 'graduation-cap', explain: 'It put schools first, then built things to sell to the world.' }], sentiment: 'positive' };
+const GE24_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Small Things That Help a Lot', rows: [{ label: 'Bed nets', value: 'About $2 each', explain: 'They stop mosquitoes that carry malaria.' }, { label: 'Cash', value: 'Straight to families', explain: 'Most spend it on food, tools and a better roof.' }, { label: 'Pills for worms', value: 'About 50 cents a kid', explain: 'In Kenya, kids who got them earned more as adults. Experts still argue about how much.' }], sentiment: 'positive' };
 
 // ─── LESSON 25 (Global Economics Advanced Capstone) ───
-const GE25_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'How Professional Economists Analyze Problems', nodes: [{ label: 'Identify Shock', value: 'What changed?', color: '#A451E6', sprite: 'bolt', explain: 'Name the one thing that changed, in a single sentence. In 2022 it was 40 percent of Europe\'s gas supply walking out the door. If you cannot say the shock that plainly, you are not analyzing yet, you are still reacting.' }, { label: 'Trace Transmission', value: 'How does it propagate?', color: '#3B82F6', sprite: 'arrow-split', explain: 'The gas never stayed in the gas market. It became electricity bills, then factory costs, then the price of bread, then an ECB rate decision. One shock crossed four markets in under a year, and only the first one had gas in its name.' }, { label: 'Find Feedback Loops', value: 'Amplify or dampen?', color: '#10B981', sprite: 'flame', explain: 'Panic buying was the loop. Buyers rushed in because prices were rising, and prices rose because buyers rushed in. That slice of the 800 percent spike was caused by fear, not by a single missing cubic meter of gas.' }, { label: 'Assess Trade-offs', value: 'Who wins and who loses?', color: '#F59E0B', sprite: 'scale-tip', explain: 'The ECB could cut inflation or protect jobs, not both in the same quarter. There is no free option on this step, only a bill and a decision about who is handed it.' }], footer: 'No single framework captures a complex crisis', sentiment: 'positive', sprite: 'compass' };
-const GE25_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'Seven Principles of the Economist\'s Toolkit', items: [{ label: 'Scarcity', value: 'Forces trade-offs', color: '#A451E6', sprite: 'gem', explain: 'Every yes is also a no. The $500 billion gas find in this lesson cannot be both locked away for 2060 and spent on roads in 2027, so the argument is never about whether to give something up, only about what.' }, { label: 'Incentives', value: 'Drive all behavior', color: '#3B82F6', sprite: 'paycheck', explain: 'People do not follow rules, they follow payoffs. Cap rents by law and landlords quietly stop building apartments, which is the exact opposite of what the law was written to do.' }, { label: 'Markets', value: 'Powerful but imperfect', color: '#10B981', sprite: 'crowd', explain: 'Markets price millions of things faster than any committee could, and they still miss anything nobody gets billed for. Carbon is the biggest miss: everyone breathes the cost, no one pays it.' }, { label: 'Institutions', value: 'Matter most for prosperity', color: '#F59E0B', sprite: 'shield', explain: 'Norway and Nigeria both struck oil. Norway turned it into a $1.6 trillion fund, Nigeria still has 63 percent of its people in poverty. Same rock underground, different rules above it.' }], footer: 'Plus: unintended consequences, human irrationality, and data over ideology', sentiment: 'positive', sprite: 'book' };
+const GE25_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'Your Four Questions', nodes: [{ label: 'What changed?', value: 'Find the first push', sprite: 'magnifier', explain: 'Usually it’s one thing: a war, a rule, an invention.' }, { label: 'Who’s next?', value: 'Follow the money', sprite: 'arrow-split', explain: 'Who pays more now? Who gets paid more?' }, { label: 'And then what?', value: 'Keep going', sprite: 'network', explain: 'People change what they do, and that changes things again.' }, { label: 'Compared to what?', value: 'Be fair', sprite: 'scales', explain: 'Bad might still be better than what would have happened.' }] };
+const GE25_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Four Things to Remember', rows: [{ label: 'Everything costs something', value: 'Even free things', explain: 'You gave up whatever else you could have done.' }, { label: 'Prices send messages', value: 'So listen to them', explain: 'A high price says: make more of this.' }, { label: 'Rules matter', value: 'More than treasure', explain: 'Remember South Korea.' }, { label: 'People are people', value: 'Not calculators', explain: 'We follow crowds, and we hate losing.' }], sentiment: 'positive' };
 
 const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 1, WHAT IS ECONOMICS?
   // ═══════════════════════════════════════════════════════════════
-  L(1,'What Is Economics?',30,[
+  L(1,'You Can’t Have It All',30,[
     hookOpener(
       'What Is Economics?',
       'Every single day, 8 billion people make billions of economic decisions, what to buy, where to work, how much to save. Economics is the study of these choices, and understanding it gives you a massive advantage in navigating the modern world.',
@@ -339,11 +339,11 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 2, SUPPLY AND DEMAND
   // ═══════════════════════════════════════════════════════════════
-  L(2,'Supply and Demand',30,[
+  L(2,'Why Prices Move',30,[
     hookOpener(
-      'Supply and Demand',
-      'In April 2020, oil prices went negative for the first time in history, producers were PAYING people to take oil off their hands. In 2021, used car prices jumped 45% in a single year. Both events are perfectly explained by one model: supply and demand.',
-      'By the end of this lesson, you\'ll understand how supply and demand determine every price in the economy, what causes prices to change, and how to predict price movements using the most powerful model in economics.',
+      'Why Prices Move',
+      'In April 2020, some sellers paid people $37 a barrel to take their oil away. How can a price go below zero?',
+      'Learn the two forces behind every price you’ll ever see.',
       'Classic supply and demand graph with two curves crossing at the equilibrium point, with arrows showing price and quantity adjustments',
       GE2_HOOK
     ),
@@ -367,32 +367,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The model',
-      'How Supply and Demand Set Every Price',
+      'Buyers and Sellers Meet in the Middle',
       [
-        'Demand links price to how much buyers want: when price rises, they buy less. Supply links price to how much producers make: when price rises, they make more. Where the two meet is equilibrium, the market price.',
-      'Adam Smith called this self correcting pull the invisible hand in 1776. In 2021, COVID cut car production while stimulus checks lifted buying power, so used car prices rose 45% in 12 months.'
+        'When a price goes up, people buy less. That’s the law of demand. But sellers want to make more. That’s the law of supply.',
+        'They meet at the equilibrium, the price where nothing is left over and nobody goes without. Price elasticity tells you how much people care when the price changes.',
       ],
       [
-        { term: 'Law of Demand', definition: 'As price increases, quantity demanded decreases (all else equal). Consumers buy less when things cost more.', example: 'When gas hit $5/gallon in 2022, Americans drove 3.4% fewer miles (FHWA data). When it dropped to $3, driving increased.' },
-        { term: 'Law of Supply', definition: 'As price increases, quantity supplied increases (all else equal). Higher prices incentivize more production.', example: 'When oil hit $130/barrel in 2022, U.S. producers drilled 50% more wells. When it fell to $70, drilling slowed.' },
-        { term: 'Equilibrium', definition: 'The price where quantity supplied equals quantity demanded, the natural market-clearing price with no shortage or surplus.', example: 'If coffee equilibrium is $4/cup: at $6, shops have unsold inventory (surplus). At $2, lines out the door (shortage).' },
-        { term: 'Price Elasticity', definition: 'How sensitive demand is to price changes. Elastic: demand changes a lot (luxury goods). Inelastic: demand barely changes (necessities).', example: 'Insulin demand is extremely inelastic, diabetics need it regardless of price. Netflix demand is elastic, cancel if price rises.' }
+        { term: 'Law of Demand', definition: 'When something costs more, people buy less of it.', example: 'At $1 you’d buy three cookies. At $6, you’d share one.' },
+        { term: 'Law of Supply', definition: 'When something sells for more, people make more of it.', example: 'If shoveling snow paid $100 a driveway, the whole block would be outside.' },
+        { term: 'Equilibrium', definition: 'The price where sellers sell everything they made and buyers get everything they want.', example: 'You bring 20 cupcakes to a bake sale, and at $2 each the last one sells right at the end.' },
+        { term: 'Price Elasticity', definition: 'How much buyers react to a new price. For candy, a lot. For medicine, barely at all.', example: 'If gas goes up, you still drive to work. If movie tickets go up, you stay home.' }
       ],
       'Supply curve sloping upward (more supply at higher prices), demand curve sloping downward (less demand at higher prices), crossing at equilibrium point. Arrows showing surplus above equilibrium and shortage below.',
       undefined,
       GE2_DIAGRAM,
       {
-        hint: 'Press each of the three nodes. Two of them are forces pulling in opposite directions, and the third is not a force at all: it is just the price where the pulling stops.',
-        recap: 'The price of a thing is not a fact about the thing. Oil is one of the most useful substances on Earth and it still traded at negative 37 dollars, while a diamond you cannot eat, burn or drink stays expensive. Price only reports where buyers and sellers ran out of disagreement. Lesson 1 defined economics as the study of scarcity, and the market price is what scarcity looks like once someone writes a number on it.',
+        recap: 'A price isn’t a grade for how good something is. It’s just the spot where buyers and sellers stopped arguing.',
       }
     ),
 
     microCheck(
-      'In 2022, Russia\'s invasion of Ukraine disrupted global wheat exports. Both countries combined produce 30% of the world\'s wheat. Simultaneously, drought reduced harvests in the U.S. and India. What happened to wheat prices and why?',
-      ['Prices fell because people simply chose to eat less bread that year', 'Prices rose because supply dropped dramatically while demand stayed constant, classic supply shock', 'Prices stayed the same because efficient markets quickly cancel out any disruption', 'Prices fell because demand shifted entirely to rice and away from wheat products'],
+      'In 2022, a war stopped a lot of the world’s wheat from being sold. People still needed bread. What happened to the price of wheat?',
+      ['It fell, because people stopped eating bread', 'It rose, because there was less to go around', 'It stayed the same, since bread is basic', 'It fell, because people ate rice'],
       1,
-      'Correct! Losing 30% of global wheat supply (Ukraine + Russia) plus drought (U.S. + India) shifted the supply curve sharply left. Demand for wheat (a staple food) is inelastic, people need bread regardless. The result: wheat futures prices doubled from $7 to $14/bushel in weeks. This is supply and demand in its purest form.',
-      'When supply drops sharply and demand stays constant (because wheat is a necessity), prices must rise. The supply curve shifted left (less available at every price), while the demand curve barely moved (inelastic, people need food). Wheat prices doubled in weeks, triggering food crises in countries dependent on Ukrainian exports.'
+      'Less wheat, same number of hungry people. When supply drops and demand doesn’t, the price climbs.',
+      'Less wheat, same number of hungry people. When supply drops and demand doesn’t, the price climbs.'
     ),
 
     interactiveGraph(
@@ -469,22 +468,22 @@ const lessons: PathwayLesson[] = [
       ['Why did avocado prices triple from 2000-2020?','Demand shifted right (health food trend, 500% consumption increase) faster than supply could expand (avocado trees take 5 years to mature).', { stat: '+500% eaten, 2000 to 2020', sprite: 'seedling' }]
     ]),
 
-    ds('Order the events in a demand increase scenario:',[
-      'Consumer income rises or preferences shift toward a product',
-      'Demand curve shifts right, more consumers want the product at every price',
-      'At the old price, quantity demanded now exceeds quantity supplied (shortage)',
-      'Sellers notice shortages and raise prices',
-      'Higher prices incentivize producers to supply more (movement along supply curve)',
-      'New equilibrium forms at a higher price and higher quantity'
+    ds('Everyone suddenly wants the same shoes. What happens, in order?',[
+      'More people want the shoes',
+      'Stores get more buyers at the same price',
+      'The shoes sell out',
+      'Sellers raise the price',
+      'Factories make more shoes',
+      'The price settles at a new level'
     ]),
 
-    sc('You own a food truck. A competing food truck on your street closes permanently. What happens to your business and why?',[
-      {label:'Nothing changes, your food is the same quality',outcome:'Your food didn\'t change, but supply in the market decreased. With one fewer competitor, some of their customers will come to you. Demand for YOUR truck increases.',correct:false},
-      {label:'Your demand increases and you can slightly raise prices, fewer substitutes means less price sensitivity',outcome:'Exactly. With one fewer substitute, your demand curve shifts right AND becomes more inelastic. You can serve more customers and charge slightly more without losing business. This is why monopolies are so profitable, no substitutes at all.',correct:true},
-      {label:'You should lower prices to capture their customers',outcome:'When a competitor exits, you don\'t need to lower prices, their customers are already looking for alternatives. Lowering prices would sacrifice margin unnecessarily. The supply reduction has already shifted demand toward you.',correct:false}
+    sc('You run a food truck. The only other truck on your street closes for good. What happens to you?',[
+      {label:'Nothing, since my food is the same',outcome:'Your food didn’t change, but your street did. Hungry people have one less choice.',correct:false},
+      {label:'I get more customers, and can charge a bit more',outcome:'Right. With fewer places to go, more people come to you, and they care less about a small price change.',correct:true},
+      {label:'I should cut my prices to win them over',outcome:'You don’t need to. They’re already walking your way.',correct:false}
     ]),
 
-    sl('When oil went negative in April 2020, the price reached -$___/barrel.',0,50,37,'$'),
+    sl('In April 2020, oil sellers paid people to take it. How much per barrel?',0,50,37,'$'),
 
     tf([
       {s:'Companies can set any price they want regardless of supply and demand',a:false},
@@ -502,15 +501,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('A city implements rent control, capping rent increases at 2% per year in a market where rents had been rising 8% annually. Using supply and demand, predict the long-term consequences.',
+    q('A city says rents can’t go up more than 2% a year. What usually happens after many years?',
       [
-        'Rents stabilize and everyone benefits, because the cap simply freezes prices where they are without any side effects',
-        'Short-term: current renters save money. Long-term: landlords reduce maintenance, convert to condos, stop building rental units, supply drops 10-15%, making the shortage WORSE for future renters',
-        'No effect, since landlords will quietly comply with the cap without changing how they invest',
-        'Rents will fall well below the cap because landlords will compete fiercely for tenants'
+        'Nothing changes for anyone',
+        'Current renters save, but fewer homes get rented',
+        'Rents keep falling for everybody who lives in the city',
+        'Landlords rush to build lots of new homes'
       ],
       1,
-      'The Stanford rent control study (2019) found exactly this in San Francisco. Rent control reduced rental supply by 15% over 10 years. Current tenants saved money (short-term win), but landlords responded rationally to the incentive: reduced investment in rental housing. The total rental stock shrank, and market-rate rents for uncontrolled units rose even faster. Price ceilings below equilibrium always create shortages, this is an economic law.'
+      'A Stanford study in San Francisco found this. Renters who stayed saved money, but owners took about 15% of those homes off the rental market.'
     ),
 
     simulationFinale(
@@ -554,14 +553,14 @@ const lessons: PathwayLesson[] = [
       'Supply and demand isn\'t just a textbook model, it\'s a real-time prediction tool. Every price movement in every market can be explained by shifts in supply, demand, or both. The analysts and investors who understand this framework outperform those who rely on headlines and gut feelings. When you see a market event, always ask: what happened to supply? What happened to demand? The answer tells you where prices are going.'
     ),
 
-    summaryCards('Supply and Demand', [
+    summaryCards('Why Prices Move', [
       { takeaway: 'The most powerful model in economics', detail: 'Supply and demand determines every price: gasoline, housing, salaries, concert tickets, even oil going negative. Where the curves cross is the equilibrium price, the market\'s natural balance point.' },
       { takeaway: 'Shifts vs. movements', detail: 'Price changes cause movement ALONG curves. Non-price factors (income, technology, population, costs) SHIFT entire curves. Understanding shifts lets you predict prices before they move.' },
       { takeaway: 'Price controls always backfire', detail: 'Rent control reduces housing supply by 15% (Stanford). Price floors create surpluses. Price ceilings create shortages. Supply and demand is a law, policies that fight it produce unintended consequences.' }
     ]),
 
     whatsNext(
-      'Supply and Demand',
+      'Why Prices Move',
       'The Federal Reserve & Monetary Policy',
       'You\'ll learn how the Federal Reserve controls interest rates, manages inflation, and influences every corner of the economy, from your mortgage rate to the stock market.',
       25
@@ -587,14 +586,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 3, THE FEDERAL RESERVE & MONETARY POLICY
   // ═══════════════════════════════════════════════════════════════
-  L(3,'The Federal Reserve & Monetary Policy',30,[
+  L(3,'The Fed: Who Sets the Price of Money?',30,[
     // PHASE 1, HOOK
     hookOpener(
-      'The Federal Reserve & Monetary Policy',
-      'In March 2022, the Federal Reserve began the most aggressive rate-hiking cycle in 40 years, raising interest rates from near 0% to 5.5% in just 16 months. Mortgage rates doubled. Credit card rates hit record highs. The stock market lost $9 trillion in value. One institution made a decision, and 330 million Americans felt it in their wallets.',
-      'By the end of this lesson, you\'ll understand what the Federal Reserve is, how it controls interest rates and the money supply, why it raised rates so aggressively in 2022-2023, and how every Fed decision directly affects your mortgage, car loan, savings account, and investment portfolio.',
+      'The Fed: Who Sets the Price of Money?',
+      'In 2022, twelve people in a room changed one number. Soon, a new house cost $900 a month more. What was the number?',
+      'See how one decision reaches your loan, your job and your savings.',
       'Timeline chart showing the federal funds rate rising from near 0% in early 2022 to 5.5% by mid-2023, with markers for key economic events along the way',
-      { type: 'line', title: 'Federal Funds Rate: 2020-2024', points: [{ label: '2020', value: '0.25%', explain: '0.25% is not a normal setting, it is the emergency one. Money was close to free for two straight years, which is the only reason a 3% mortgage felt like an ordinary offer in 2021.' }, { label: 'Mar 2022', value: '0.5%', explain: 'The first move was a single quarter point, and inflation was already above 8%. Borrowing still paid: money cost 0.5% a year while prices climbed 16 times faster than that.' }, { label: 'Late 2022', value: '4.5%', explain: 'Four percentage points in nine months. The Fed normally moves 0.25 at a time, so this stretch had to contain four separate 0.75 hikes, the largest since 1994.' }, { label: '2023', value: '5.5%', explain: '5.5% is 22 times the 0.25% this line started at, reached in 16 months. On $1,000 of savings that is the difference between earning $2.50 a year and earning $55.' }], trend: 'up', sentiment: 'positive' }
+      { type: 'comparison', title: 'What That One Number Did', rows: [{ label: 'The Fed’s rate', value: 'Near 0% to 5.5%', explain: 'It took only 16 months. That’s fast.' }, { label: 'A home loan', value: 'About 3% to 7.8%', explain: 'Banks charge you more when their own money costs more.' }, { label: 'On a $300,000 loan', value: '$900 more a month', explain: 'It’s the same house, with the same kitchen.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -609,23 +608,22 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The institution',
-      'What Is the Federal Reserve?',
+      'The Fed Has Two Jobs',
       [
-        'The Federal Reserve, or Fed, is the central bank of the United States, created in 1913. It is a system of 12 regional banks plus a Board of Governors. Jerome Powell has chaired it since 2018.',
-      'Congress gave the Fed two goals: maximum employment and stable prices, or 2% inflation. They clash: rate hikes cool inflation but cost jobs. Its rate setting committee, the FOMC, meets 8 times yearly, steering mortgage and credit card rates.'
+        'The Federal Reserve, or Fed, is America’s central bank. Its dual mandate is two jobs: keep prices calm and people working.',
+        'Eight times a year, a group called the FOMC votes on the Federal funds rate. Raise it and loans cost more, so people spend less. Cut it and they spend more.',
       ],
       [
-        { term: 'Federal Reserve', definition: 'The central bank of the United States, responsible for monetary policy, banking supervision, and financial stability. Created in 1913.', example: 'The Fed raised rates 11 times in 2022-2023, from 0-0.25% to 5.25-5.50%, to combat the highest inflation in 40 years.' },
-        { term: 'Dual Mandate', definition: 'The Fed\'s two congressionally assigned goals: maximum employment and stable prices (2% inflation target).', example: 'In 2022, inflation was 9.1% (way above 2%) while unemployment was 3.6% (very low). The Fed prioritized fighting inflation by raising rates aggressively.' },
-        { term: 'FOMC', definition: 'The Federal Open Market Committee sets the federal funds rate 8 times a year. Its 12 members: 7 board governors, 5 regional bank presidents.', example: 'Every FOMC meeting moves markets. In June 2022, the FOMC raised rates by 0.75%, the largest single hike since 1994.' },
-        { term: 'Federal Funds Rate', definition: 'The interest rate banks charge each other for overnight loans. The Fed\'s primary policy tool that influences all other interest rates in the economy.', example: 'The fed funds rate went from 0% to 5.5%. 30-year mortgages rose from 3.0% to 7.8%, adding $900 a month on a $300K home.' }
+        { term: 'Federal Reserve', definition: 'America’s central bank. It isn’t a bank you can walk into. It’s the bank that banks use.', example: 'Think of a thermostat for the economy. Too hot, turn it down. Too cold, turn it up.' },
+        { term: 'Dual Mandate', definition: 'The Fed’s two jobs: steady prices, and jobs for people who want them.', example: 'It’s like being told to drive fast and use less gas. Sometimes you can’t do both.' },
+        { term: 'FOMC', definition: 'The 12 people who vote on the rate. They meet eight times a year.', example: 'They vote, then the whole world reads their one-page note for hints.' },
+        { term: 'Federal Funds Rate', definition: 'What banks pay to borrow from each other overnight. Other loan rates tend to follow it.', example: 'The Fed raises it, and a few weeks later your credit card charges more.' }
       ],
       'Organizational diagram showing the Fed structure: Board of Governors at the top, 12 regional Federal Reserve Banks below, the FOMC in the center, and arrows flowing down to interest rates, banks, and the broader economy',
       undefined,
-      { type: 'comparison', title: 'Board of Governors', rows: [{ label: 'FOMC (12 members)', value: 'Federal Funds Rate', explain: 'Twelve people vote, one number comes out, and that number sets what borrowing costs 330 million Americans. Seven of the twelve are governors on 14-year terms, longer than any president can serve, which is precisely why they can vote for a rate the White House hates.' }], sentiment: 'positive' },
+      { type: 'flow', title: 'How a Rate Hike Travels', nodes: [{ label: 'The Fed raises its rate', value: 'Banks pay more to borrow', sprite: 'bank', explain: 'Nothing has happened to you yet.' }, { label: 'Banks charge you more', value: 'Homes, cars, credit cards', sprite: 'credit-card', explain: 'New loans get more expensive.' }, { label: 'People buy less', value: 'Big plans get put off', sprite: 'cart', explain: 'Fewer people are shopping for houses and cars.' }, { label: 'Prices calm down', value: 'It takes a year or more', sprite: 'price-tag', explain: 'Stores can’t keep raising prices when there are fewer buyers.' }] },
       {
-        hint: 'Press the FOMC row to meet the twelve people who vote on the one number behind your mortgage rate.',
-        recap: 'Lesson 2 said a higher price cools demand. The federal funds rate is the price of money itself, so when this committee moved it from 0.25% to 5.5%, every loan in the country got more expensive at once and demand cooled everywhere at once. That is the whole mechanism: twelve votes, one number, and inflation down from 9.1% to 3.2%.',
+        recap: 'The Fed sets the price of borrowing. When money costs more, everybody slows down at the same time.',
       }
     ),
 
@@ -658,11 +656,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'In 2022, inflation hit 9.1% while unemployment was 3.6%. Given the Fed\'s dual mandate (maximum employment + stable prices), which mandate should it prioritize and why?',
-      ['Maximum employment, push to drive unemployment even lower than 3.6%', 'Stable prices, inflation at 9.1% is a crisis while 3.6% unemployment is historically strong, so fight inflation aggressively', 'Neither, the Fed should stand aside and let markets correct both problems on their own', 'Both equally, raising rates very slowly so the economy feels no disruption at all'],
+      'In 2022, prices were rising 9.1% a year, but almost everyone who wanted a job had one. What should the Fed fix first?',
+      ['Jobs, since even more people should be working', 'Prices, because jobs are already doing fine', 'Neither one, just wait and see', 'Both at once, very slowly'],
       1,
-      'Correct! With unemployment at 3.6% (well below the natural rate of ~4-5%), the employment mandate was already satisfied. Inflation at 9.1% was 4.5x the 2% target, a genuine emergency. The Fed could focus almost entirely on price stability without worrying about causing mass unemployment. This is exactly what it did: 11 rate hikes in 16 months.',
-      'The dual mandate requires balancing employment and inflation. When unemployment is already very low (3.6%), there\'s room to raise rates aggressively without creating a jobs crisis. Inflation at 9.1% was the clear emergency, 4.5x the 2% target and the highest since 1981. The Fed correctly prioritized price stability.'
+      'One job was going great and the other was on fire. So the Fed raised rates to cool prices down.',
+      'One job was going great and the other was on fire. So the Fed raised rates to cool prices down.'
     ),
 
     caseStudy(
@@ -711,10 +709,10 @@ const lessons: PathwayLesson[] = [
     // PHASE 3, PRACTICE (8 steps)
     fb('The Fed\'s two goals are maximum ___ and stable prices.',['employment','GDP growth','export volume','tax revenue'],0),
 
-    q('The Fed raised rates from 0% to 5.5% in 2022-2023. What happened to the average 30-year mortgage rate?',
-      ['It stayed at 3% because mortgages are separate from the Fed', 'It roughly doubled, rising from about 3% to nearly 7.8%', 'It fell because rate hikes help borrowers', 'It went to 5.5%, exactly matching the Fed rate'],
+    q('The Fed’s rate went from near 0% to 5.5%. What happened to the usual 30-year home loan?',
+      ['It stayed near 3% the whole time', 'It went from about 3% to 7.8%', 'It got cheaper', 'It landed on exactly 5.5%'],
       1,
-      'Mortgage rates closely follow the federal funds rate but also reflect bond market conditions and risk premiums. When the Fed raised from 0% to 5.5%, 30-year mortgage rates surged from about 3% to 7.8%, adding roughly $900/month to the payment on a $300,000 home. This is how Fed policy directly hits your wallet.'
+      'Home loans follow the Fed, but they don’t copy it. They usually sit a bit higher.'
     ),
 
     tr('Fed Tools & Their Effects',[
@@ -724,26 +722,24 @@ const lessons: PathwayLesson[] = [
       ['How long do rate changes take to work?','Monetary policy operates with a 12-18 month lag. A rate hike today fully affects the economy 1-1.5 years later. This delay makes the Fed\'s job extremely difficult, it\'s driving while looking in the rearview mirror.', { stat: '12 to 18 months', sprite: 'clock' }]
     ]),
 
-    ds('Order the transmission of a Fed rate hike through the economy:',[
-      'FOMC votes to raise the federal funds rate',
-      'Banks raise their prime lending rate to match',
-      'Mortgage rates, auto loan rates, and credit card rates increase',
-      'Consumers and businesses borrow less due to higher costs',
-      'Spending and investment slow across the economy',
-      'Reduced demand puts downward pressure on inflation (12-18 month lag)'
+    ds('The Fed raises its rate. What happens, in order?',[
+      'The Fed votes to raise its rate',
+      'Banks raise their own rates',
+      'Home and car loans cost more',
+      'People borrow less',
+      'People and companies spend less',
+      'Prices stop rising so fast'
     ]),
 
-    bi('Build the Fed\'s Response', 'The year is 2022. Inflation is 9.1%, unemployment is 3.6%, and the economy is overheating. Build the correct Fed response.', [
-      { label: 'Rate direction', options: ['Cut rates', 'Raise rates', 'Hold rates steady'], correct: 1 },
-      { label: 'Rate hike size', options: ['Small (25 bps)', 'Medium (50 bps)', 'Large (75 bps)'], correct: 2 },
-      { label: 'Balance sheet action', options: ['Buy more bonds (QE)', 'Start reducing bonds (QT)', 'Do nothing'], correct: 1 },
-      { label: 'Communication tone', options: ['Dovish, reassure markets', 'Hawkish, signal more hikes coming', 'Neutral, give no guidance'], correct: 1 }
+    bi('You Run the Fed', 'Make the call.', [
+      { label: 'It’s 2022, and prices are rising 9.1% a year. Which way should the rate go?', options: ['Down', 'Up', 'Stay the same'], correct: 1, why: 'Up. That makes borrowing cost more, so people spend less.' },
+      { label: 'How big should each step be?', options: ['A tiny 0.25%', 'A medium 0.5%', 'A big 0.75%'], correct: 2, why: 'The Fed took four 0.75% steps in a row that year. It was in a hurry.' },
     ]),
 
-    sc('You\'re buying your first home. The Fed just started raising rates and your mortgage broker offers you a choice: a 3.5% fixed rate or a 2.5% adjustable rate that resets annually. What do you choose?',[
-      { label: 'Take the 2.5% adjustable rate, it\'s cheaper now', outcome: 'The adjustable rate starts lower, but when the Fed raised rates to 5.5%, your mortgage rate jumped to 7%+ within two years. Your monthly payment increased by $800+. Adjustable rates are a gamble on the Fed\'s future decisions.', correct: false },
-      { label: 'Lock in the 3.5% fixed rate, the Fed is signaling aggressive hikes ahead', outcome: 'Smart move. By locking in a fixed rate before the hiking cycle, you\'re protected no matter how high rates go. Those who locked in at 3-3.5% in early 2022 saved $900/month compared to those who bought at 7%+ rates later. Understanding Fed signals = financial advantage.', correct: true },
-      { label: 'Wait to buy until rates come back down', outcome: 'Waiting can work, but rates stayed elevated for over two years. Meanwhile, in many markets, home prices continued rising. "Timing the market" is difficult, the 3.5% fixed rate was a historically excellent deal that might not return for years.', correct: false }
+    sc('You’re buying a home, and the Fed just started raising rates. You can pick a loan that stays at 3.5%, or one that starts at 2.5% and changes every year.',[
+      { label: 'The 2.5% one, since it’s cheaper today', outcome: 'It’s cheaper this year. Then rates climb, and your payment climbs with them.', correct: false },
+      { label: 'The 3.5% one that never changes', outcome: 'Right. Rates can go up all they want, and your payment stays the same.', correct: true },
+      { label: 'Wait until rates come back down', outcome: 'You might wait for years, and home prices can keep rising while you do.', correct: false }
     ]),
 
     tf([
@@ -796,7 +792,7 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('The Federal Reserve & Monetary Policy', [
+    summaryCards('The Fed: Who Sets the Price of Money?', [
       { takeaway: 'The Fed controls the most important price in the economy', detail: 'The federal funds rate influences every interest rate: mortgages, auto loans, credit cards, savings accounts. When the Fed moves, your wallet feels it within months.' },
       { takeaway: 'The dual mandate creates constant tension', detail: 'Maximum employment vs. stable prices often conflict. Fighting inflation (raising rates) can hurt jobs. Boosting employment (cutting rates) can fuel inflation. The Fed navigates this trade-off at every meeting.' },
       { takeaway: 'QE and QT are the Fed\'s heavy artillery', detail: 'When normal rate cuts aren\'t enough, the Fed buys bonds (QE) to flood the system with money. The reverse, QT, removes money. The Fed\'s balance sheet went from $900B to $8.9T through these programs.' },
@@ -805,7 +801,7 @@ const lessons: PathwayLesson[] = [
     ]),
 
     whatsNext(
-      'The Federal Reserve & Monetary Policy',
+      'The Fed: Who Sets the Price of Money?',
       'GDP: Measuring the Economy',
       'You\'ll learn how GDP measures the total output of an economy, the formula behind it (C + I + G + (X-M)), the difference between nominal and real GDP, what GDP per capita reveals about living standards, and why two consecutive quarters of declining GDP signals a recession.',
       25
@@ -831,14 +827,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 4, GDP: MEASURING THE ECONOMY
   // ═══════════════════════════════════════════════════════════════
-  L(4,'GDP: Measuring the Economy',30,[
+  L(4,'GDP: How Big Is an Economy?',30,[
     // PHASE 1, HOOK
     hookOpener(
-      'GDP: Measuring the Economy',
-      'In 2000, China\'s GDP was $1.2 trillion, smaller than Italy\'s. By 2023, it had exploded to $17.9 trillion, making China the world\'s second-largest economy. Meanwhile, the U.S. GDP hit $27.4 trillion. These numbers aren\'t just statistics, they determine which countries lead the world, which currencies dominate, and where opportunity flows.',
-      'By the end of this lesson, you\'ll understand what GDP measures, the formula that defines it (C + I + G + (X-M)), the difference between nominal and real GDP, why GDP per capita matters more than total GDP for measuring living standards, what GDP misses, and how to recognize a recession.',
+      'GDP: How Big Is an Economy?',
+      'India’s economy is about four times bigger than Switzerland’s. So why is the average Swiss person so much richer?',
+      'Learn what GDP counts, and the trick that makes it useful.',
       'Bar chart comparing GDP of the world\'s largest economies with growth trajectories',
-      { type: 'bars', title: 'World\'s Largest Economies by GDP (2023, Trillions USD)', items: [{ label: 'U.S.', value: 99, displayValue: '$27.4T', sprite: 'trophy', explain: 'This bar is the yardstick: every other bar on the chart is drawn as a fraction of it. The $27.4 trillion behind it is close to a quarter of everything the world produced in 2023, so one country sets the scale for the whole chart.' }, { label: 'China', value: 64, displayValue: '$17.9T', sprite: 'factory', explain: 'China\'s bar reaches about two thirds of the American one, and the space between them is the real story. That gap is $9.5 trillion, bigger than Germany, Japan or India\'s entire economy, so second place here is still a long way from first.' }, { label: 'Germany', value: 15, displayValue: '$4.2T', sprite: 'car', explain: 'Germany makes about one sixth of what the U.S. does, and an unusually large share of it leaves the country. Exports run close to half of German GDP against about 11 percent for the U.S., so trade moves this bar in a way it never moves the American one.' }, { label: 'Japan', value: 14, displayValue: '$4.1T', sprite: 'chart-down', explain: 'Japan held second place on this chart until China passed it in 2010, and it has now slipped behind Germany too. Its output has been roughly flat for a decade while everyone else grew, which is what a shrinking working-age population does to this number.' }, { label: 'India', value: 12, displayValue: '$3.3T', sprite: 'chart-up', explain: 'India has more people than China and produces less than a fifth as much. Spread across 1.4 billion people that is roughly $2,600 each, which is how the fifth biggest economy on the planet ranks around 140th in output per person.' }], footer: 'China grew 15x in 23 years', sentiment: 'positive' }
+      { type: 'bars', title: 'Economies in 2023', items: [{ label: 'United States', value: 27.4, displayValue: '$27.4 trillion', sprite: 'factory', explain: 'It’s about a quarter of everything the whole world makes.' }, { label: 'China', value: 17.9, displayValue: '$17.9 trillion', sprite: 'factory', explain: 'In 2000 it was only $1.2 trillion.' }, { label: 'Germany', value: 4.2, displayValue: '$4.2 trillion', sprite: 'factory', explain: 'Germany has far fewer people, so this is a lot for each of them.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -853,23 +849,22 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The formula',
-      'GDP = C + I + G + (X - M)',
+      'Add Up Everything Made in a Year',
       [
-        'Gross domestic product, GDP, is the value of finished goods and services made in a country. U.S. GDP hit $27.4 trillion in 2023. C, consumer spending like Netflix, is 68%; I, business investment, 18%; G, government spending, 17%.',
-      'Net exports, X - M, is exports minus imports, negative since the 1970s. GDP counts only final goods: $2 wheat sold as $5 bread counts as $5, not $7. Toyota\'s plant in Kentucky counts for the U.S., not Japan.'
+        'GDP (gross domestic product) is the price of everything a country makes in one year. A Toyota built in Kentucky counts for America.',
+        'Add four things: Consumer spending (c), business investment (i), government spending, and net exports (x-m). To compare people’s lives, divide by how many people live there.',
       ],
       [
-        { term: 'GDP (Gross Domestic Product)', definition: 'The total market value of all final goods and services produced within a country\'s borders in a given period. The primary measure of economic output.', example: 'U.S. GDP was ~$27.4 trillion in 2023. China\'s was ~$17.9 trillion. Together, these two economies produce about 43% of global GDP.' },
-        { term: 'Consumer Spending (C)', definition: 'Household expenditures on goods and services, the largest component of GDP, representing about 68% of U.S. output.', example: 'Americans spent roughly $18.6 trillion on consumption in 2023: housing, healthcare, food, transportation, entertainment, and services.' },
-        { term: 'Business Investment (I)', definition: 'Spending by firms on capital goods (factories, equipment, technology) and residential construction. About 18% of U.S. GDP.', example: 'U.S. business investment was ~$4.9 trillion in 2023, including tech infrastructure, manufacturing plants, commercial real estate, and software.' },
-        { term: 'Net Exports (X-M)', definition: 'Exports minus imports. Positive = trade surplus (exports > imports). Negative = trade deficit (imports > exports).', example: 'The U.S. had a trade deficit of ~$773 billion in 2023: it imported $773B more in goods and services than it exported.' }
+        { term: 'GDP (Gross Domestic Product)', definition: 'The value of everything made inside a country in one year.', example: 'A town that makes 100 pizzas at $10 has a GDP of $1,000.' },
+        { term: 'Consumer Spending (C)', definition: 'What regular people buy. In America, it’s about two thirds of GDP.', example: 'Your haircut, your lunch and your phone bill all count.' },
+        { term: 'Business Investment (I)', definition: 'What companies spend on things like factories, machines and new homes.', example: 'The pizza shop buys a second oven.' },
+        { term: 'Net Exports (X-M)', definition: 'What a country sells to others, minus what it buys from them.', example: 'You sell $5 of lemonade next door, and buy $8 of cookies back. That’s minus $3.' }
       ],
       'Pie chart showing GDP components: Consumer Spending 68%, Business Investment 18%, Government Spending 17%, Net Exports -3%',
       undefined,
-      { type: 'stack', title: 'U.S. GDP Components (2023): $27.4 Trillion', total: '$27.4T', segments: [{ label: 'Consumer Spending (C)', value: '~$18.6T', percent: 68, color: '#A451E6', explain: 'Two thirds of the largest economy on earth is just people buying things. Cut household spending by a tenth and $1.9 trillion vanishes from GDP, which is more than the entire economy of Australia.' }, { label: 'Business Investment (I)', value: '~$4.9T', percent: 18, color: '#B862ED', explain: 'Every factory, server farm, drill rig and new house built in a year comes to $4.9 trillion, about a quarter of what shoppers spend. It is small but twitchy: investment is the piece that collapses first when a downturn starts.' }, { label: 'Government Spending (G)', value: '~$4.7T', percent: 17, color: '#10B981', explain: 'Federal, state and city budgets together buy slightly less than businesses invest. Notice what is not in this $4.7 trillion: Social Security and unemployment checks are left out, because G counts only what government buys, not money it hands to someone else to spend.' }, { label: 'Net Exports drag (X-M)', value: '-$773B', percent: -3, color: '#EF4444', explain: 'The one band with a minus sign. America bought $773 billion more from abroad than it sold, and that gets subtracted at the end, so if trade had simply balanced the headline would have read $28.2 trillion instead of $27.4 trillion.' }], footer: 'GDP = C + I + G + (X-M). Net exports subtract because the U.S. imports more than it sells abroad.', sentiment: 'positive' },
+      { type: 'bars', title: 'What America’s $27.4 Trillion Is Made Of', items: [{ label: 'People shopping', value: 18.6, displayValue: '$18.6 trillion', sprite: 'cart', explain: 'Groceries, rent, movies, doctor visits. It’s the biggest part by far.' }, { label: 'Companies building', value: 4.9, displayValue: '$4.9 trillion', sprite: 'factory', explain: 'New machines, offices and homes.' }, { label: 'Government', value: 4.7, displayValue: '$4.7 trillion', sprite: 'bank', explain: 'Roads, schools and the military.' }, { label: 'Trade with others', value: 0.77, displayValue: 'Minus $773 billion', sprite: 'globe', explain: 'America buys more from the world than it sells, so this part takes away.' }], sentiment: 'positive' },
       {
-        hint: 'Press each band of the $27.4 trillion stack. Three of them add and one of them subtracts, and the one that subtracts is the smallest band on the chart.',
-        recap: 'GDP is not one number, it is four added together: $18.6 trillion of household buying, $4.9 trillion of business investment, $4.7 trillion of government purchases, minus a $773 billion trade gap. Consumers alone are two thirds of it, so when the Fed from lesson 3 raises rates to cool the economy, what it is really doing is trying to get you to buy less.',
+        recap: 'GDP tells you how big the pie is. Divide it by the people, and you find out how big each slice is.',
       }
     ),
 
@@ -886,11 +881,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'A Toyota factory in Georgetown, Kentucky produces 500,000 vehicles per year worth $15 billion. A Ford factory in Cologne, Germany produces 200,000 vehicles worth $6 billion. Which country\'s GDP do these contribute to?',
-      ['Toyota to Japan\'s GDP, Ford to U.S. GDP (based on company headquarters)', 'Toyota to U.S. GDP, Ford to Germany\'s GDP (based on where production happens)', 'Both count toward U.S. GDP, since the finished vehicles are sold to American buyers', 'Neither counts, because GDP excludes car manufacturing from its measurements'],
+      'Toyota is a Japanese company, but it builds cars in Kentucky. Ford is American, but it builds cars in Germany. Whose GDP gets what?',
+      ['Toyota’s go to Japan, and Ford’s go to America', 'Toyota’s go to America, and Ford’s go to Germany', 'They both go to America', 'Cars don’t count in GDP'],
       1,
-      'Correct! GDP measures production within borders, not by company nationality. Toyota\'s Kentucky factory adds to U.S. GDP because the production happens in the United States. Ford\'s Cologne factory adds to Germany\'s GDP because that\'s where those vehicles are produced. This distinction is crucial for understanding GDP accurately.',
-      'GDP is about geography, not company ownership. The "D" in GDP stands for "Domestic", within a country\'s borders. Toyota\'s Kentucky output counts as U.S. production. Ford\'s German output counts as German production. This is why foreign direct investment matters so much for host countries.'
+      'The D stands for "domestic," which means inside the country. It’s about where, and not who owns it.',
+      'The D stands for "domestic," which means inside the country. It’s about where, and not who owns it.'
     ),
 
     interactiveGraph(
@@ -954,10 +949,10 @@ const lessons: PathwayLesson[] = [
     // PHASE 3, PRACTICE (8 steps)
     fb('GDP is calculated as C + I + G + (X - ___).', ['M', 'P', 'T', 'R'], 0),
 
-    q('The U.S. economy\'s nominal GDP grew 7% in a year where inflation was 4%. What was the approximate real GDP growth?',
-      ['7%, because inflation has no bearing on the real growth figure', 'About 3%, you subtract inflation from nominal growth to get real growth', '11%, you add the inflation rate to the nominal growth rate', '4%, real growth is always equal to the inflation rate itself'],
+    q('A country’s GDP grew 7%, but prices rose 4%. How much more did it really make?',
+      ['The full 7% more', 'About 3% more', '11% more', '4% more'],
       1,
-      'Real GDP growth strips out inflation to show actual production increases. If nominal GDP grew 7% and inflation was 4%, approximately 4 percentage points of that "growth" was just higher prices. Real growth was about 3%. This distinction is critical, nominal growth can look impressive while the economy barely expands in real terms.'
+      'Part of the 7% was just higher prices. Take away 4%, and about 3% is real.'
     ),
 
     tr('GDP Components & Concepts',[
@@ -967,24 +962,23 @@ const lessons: PathwayLesson[] = [
       ['What defines a recession?', 'Two consecutive quarters of declining real GDP. The COVID recession was the sharpest on record: GDP fell 31.4% annualized in Q2 2020. Recessions also feature rising unemployment, falling investment, and reduced consumer spending.', { stat: '-31.4%', sprite: 'calendar' }]
     ]),
 
-    ds('Order the GDP components from largest to smallest share of U.S. GDP:',[
-      'Consumer Spending (C), approximately 68%',
-      'Business Investment (I), approximately 18%',
-      'Government Spending (G), approximately 17%',
-      'Net Exports (X-M), approximately -3% (trade deficit)'
+    ds('Put the parts of America’s GDP in order, biggest first.',[
+      'People shopping (about 68%)',
+      'Companies building (about 18%)',
+      'Government (about 17%)',
+      'Trade with others (about minus 3%)'
     ]),
 
-    bi('Construct the GDP Formula', 'Build the correct GDP equation by selecting the right component for each slot.', [
-      { label: 'Largest component (~68%)', options: ['Government Spending', 'Consumer Spending', 'Net Exports'], correct: 1 },
-      { label: 'Second component (~18%)', options: ['Business Investment', 'Net Exports', 'Consumer Spending'], correct: 0 },
-      { label: 'Third component (~17%)', options: ['Net Exports', 'Consumer Spending', 'Government Spending'], correct: 2 },
-      { label: 'Fourth component (can be negative)', options: ['Consumer Spending', 'Business Investment', 'Net Exports (Exports - Imports)'], correct: 2 }
+    bi('Which Part Is It?', 'Tap where each one goes.', [
+      { label: 'You buy a pizza. Which part of GDP is that?', options: ['Government spending', 'Consumer spending', 'Net exports'], correct: 1, why: 'You’re the consumer, so it’s C.' },
+      { label: 'A bakery buys a new oven. Which part?', options: ['Business investment', 'Net exports', 'Consumer spending'], correct: 0, why: 'It’s a company buying something to make more stuff, so it’s I.' },
+      { label: 'A shop in Ohio sells guitars to Japan. Which part goes up?', options: ['Consumer spending', 'Business investment', 'Net exports'], correct: 2, why: 'Selling to another country adds to the X in X-M.' }
     ]),
 
-    sc('You\'re an economic advisor. The President points out that Country A has $2 trillion GDP and Country B has $500 billion GDP, and says "Country A is clearly more prosperous." What do you advise?',[
-      { label: 'You\'re correct, Mr. President, bigger GDP means more prosperity', outcome: 'Total GDP only measures the size of the economy, not living standards. If Country A has 1 billion people ($2,000/capita) and Country B has 5 million people ($100,000/capita), Country B\'s citizens live far better. Size isn\'t prosperity.', correct: false },
-      { label: 'We need GDP per capita to compare prosperity. If Country A has 800 million people ($2,500/capita) and Country B has 5 million ($100,000/capita), Country B\'s citizens are far more prosperous', outcome: 'Exactly right. India\'s GDP ($3.7T) is larger than Switzerland\'s ($884B), but Swiss GDP per capita ($103K) is 40x India\'s ($2,600). Per capita is the only meaningful comparison for living standards. This is basic economics that many policymakers get wrong.', correct: true },
-      { label: 'GDP doesn\'t matter, we should look at happiness instead', outcome: 'GDP per capita isn\'t perfect, but it\'s the most reliable single indicator of living standards. Countries with higher GDP per capita consistently have better healthcare, education, and life expectancy. You can acknowledge GDP\'s limitations while still using it as the best available measure.', correct: false }
+    sc('Country A makes $2 trillion a year. Country B makes $500 billion. The president says, "So people in A are better off." What do you say?',[
+      { label: 'Yes, a bigger GDP means richer people', outcome: 'Not always. A pizza cut into a thousand slices doesn’t feed anyone much.', correct: false },
+      { label: 'First tell me how many people live there', outcome: 'Right. With 800 million people, A makes $2,500 each. With 5 million, B makes $100,000 each.', correct: true },
+      { label: 'GDP doesn’t matter, so ask who’s happier', outcome: 'Happiness matters too. But GDP per person still tells you a lot about daily life.', correct: false }
     ]),
 
     tf([
@@ -1037,7 +1031,7 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('GDP: Measuring the Economy', [
+    summaryCards('GDP: How Big Is an Economy?', [
       { takeaway: 'GDP = C + I + G + (X-M), the economy\'s scoreboard', detail: 'Consumer spending (68%) dominates U.S. GDP. Business investment (18%), government spending (17%), and net exports (-3%) complete the picture. Everything produced within borders counts.' },
       { takeaway: 'Real GDP vs. Nominal GDP is critical', detail: 'Nominal GDP includes inflation, making growth look better than it is. Real GDP strips out inflation to show actual output changes. If nominal growth is 7% and inflation is 4%, real growth is only about 3%.' },
       { takeaway: 'GDP per capita reveals living standards', detail: 'China\'s GDP is 20x Switzerland\'s, but Swiss per capita GDP ($103K) is 8x China\'s ($12.7K). Per capita is the only meaningful way to compare prosperity across countries.' },
@@ -1046,7 +1040,7 @@ const lessons: PathwayLesson[] = [
     ]),
 
     whatsNext(
-      'GDP: Measuring the Economy',
+      'GDP: How Big Is an Economy?',
       'Inflation & Deflation',
       'Discover how rising and falling prices affect your money, why central banks target 2% inflation, and how to protect your purchasing power.',
       15
@@ -1071,13 +1065,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 5, INFLATION & DEFLATION
   // ═══════════════════════════════════════════════════════════════
-  L(5,'Inflation & Deflation',35,[
+  L(5,'Inflation: Why Your Money Shrinks',35,[
     hookOpener(
-      'Inflation & Deflation',
-      'In November 2008, Zimbabwe printed a 100-trillion-dollar bill, and it couldn\'t buy a loaf of bread. In June 2022, U.S. inflation hit 9.1%, the highest in 40 years, and the price of eggs doubled in 12 months. Meanwhile, Japan spent 30 years fighting the opposite problem: prices that refused to rise. Inflation is the silent force that determines whether your money gains or loses value every single day.',
-      'By the end of this lesson, you\'ll understand how inflation is measured (CPI), why central banks target 2%, what causes hyperinflation, why deflation can be even more dangerous, and how to protect your purchasing power with real returns and TIPS.',
+      'Inflation: Why Your Money Shrinks',
+      'In 2009, Zimbabwe printed a 100 trillion dollar bill. It could barely buy a loaf of bread. What went wrong?',
+      'Learn why prices rise, and how to keep up with them.',
       'Animated line chart showing the purchasing power of $1 declining from 1960 to today, with steep drops during the 1970s and 2022 inflation spikes',
-      { type: 'line', title: 'Purchasing Power of $1 (1960-2024)', points: [{ label: '1960', value: '$1.00', explain: 'This is the baseline: one 1960 dollar buying one 1960 dollar of goods. Every other point on this line is measured against this one, so the chart is not saying money got worse, it is saying prices moved and the dollar stayed the same size.' }, { label: '1980', value: '$0.35', explain: 'Sixty five cents gone in twenty years, and most of that damage lands in the 1970s alone. Somebody who held cash through that decade watched two thirds of their buying power disappear without a single dollar leaving the account.' }, { label: '2020', value: '$0.13', explain: 'Forty more years only took another 22 cents, because inflation sat near 2% for most of them. Slow still wins in the end: your grandparents\' dollar now buys about a candy bar.' }, { label: '2024', value: '$0.10', explain: 'Three cents vanished in four years, which is roughly what the entire 2000s decade managed. That compressed drop is what a single 9.1% year in 2022 looks like on a chart.' }], trend: 'down', sentiment: 'negative' }
+      { type: 'comparison', title: 'Three Countries, Three Problems', rows: [{ label: 'Zimbabwe', value: 'Prices went wild', explain: 'The government printed so much money that it stopped being worth anything.' }, { label: 'America, 2022', value: 'Up 9.1% in a year', explain: 'That was the fastest in 40 years.' }, { label: 'Japan, for decades', value: 'Prices barely moved', explain: 'It sounds nice, but people waited to buy, and companies stopped growing.' }], sentiment: 'negative' }
     ),
   
     stakesCard(
@@ -1091,32 +1085,31 @@ const lessons: PathwayLesson[] = [
   
     teachingSlide(
       'The basics',
-      'What Is Inflation and How Is It Measured?',
+      'One Big Shopping Cart',
       [
-        'Inflation is a rise in average prices: at 4%, $100 of goods costs $104 next year. The U.S. Bureau of Labor Statistics\' Consumer Price Index (CPI) tracks ~80,000 items in 8 groups: housing 33%, transport 17%, food 14%, medical 9%.',
-      'If that basket cost $260 last year and $270 now, inflation is about 3.8%. Core CPI drops volatile food and energy prices. Central banks target 2% inflation, not 0%: deflation, falling prices, damaged Japan during its Lost Decades.'
+        'Inflation means rising prices. To measure it, the government prices a giant pretend cart every month. That’s the consumer price index (CPI).',
+        'Core inflation skips food and gas, which jump around. The 2% inflation target is the Fed’s goal. Real vs. nominal asks: did you gain, or did prices?',
       ],
       [
-        { term: 'Consumer Price Index (CPI)', definition: 'A measure of the average change in prices paid by consumers for a basket of ~80,000 goods and services. The primary U.S. inflation gauge.', example: 'CPI rose 9.1% year-over-year in June 2022, meaning the average American\'s cost of living jumped $3,500-$5,000 that year.' },
-        { term: 'Core Inflation', definition: 'CPI excluding volatile food and energy prices. Shows the underlying trend. The Fed watches this number most closely.', example: 'In 2022, headline CPI hit 9.1% but core was 5.9%. The gap showed that energy prices (gas at $5/gallon) were driving much of the spike.' },
-        { term: 'Real vs. Nominal', definition: 'Nominal values aren\'t adjusted for inflation. Real values are. Real = Nominal minus Inflation. Always think in real terms.', example: 'A 5% raise sounds great, but if inflation is 6%, your real raise is -1%. You can buy LESS than before despite a higher salary.' },
-        { term: '2% Inflation Target', definition: 'The rate most central banks aim for, high enough to lubricate the economy, low enough to preserve purchasing power.', example: 'At 2% inflation, prices double every 36 years. At 10%, they double every 7 years. The difference is enormous over a lifetime.' }
+        { term: 'Consumer Price Index (CPI)', definition: 'The price of a giant pretend shopping cart, checked every month.', example: 'The cart cost $260 last year and $270 now. That’s about 4% inflation.' },
+        { term: 'Core Inflation', definition: 'The same cart without food and gas, which jump around a lot.', example: 'A storm makes oranges expensive for a month. Core inflation ignores that.' },
+        { term: 'Real vs. Nominal', definition: 'Nominal is the number on your paycheck. Real is what it can buy.', example: 'You get a 4% raise, but everything costs 4% more. You can buy exactly what you bought before.' },
+        { term: '2% Inflation Target', definition: 'The slow, steady rise the Fed wants. Not zero, and not fast.', example: 'A $5 sandwich costs $5.10 next year. You’d hardly notice.' }
       ],
       'Diagram showing a shopping cart with CPI basket categories: Housing (33%), Transportation (17%), Food (14%), Medical (9%), and Others. Arrows showing how CPI is calculated by comparing basket costs month-over-month.',
       undefined,
-      { type: 'grid', title: 'What the CPI Basket Tracks (Category Weights)', items: [{ label: 'Housing 33%', value: 'Rent, utilities, furnishings', color: '#A451E6', sprite: 'house', explain: 'One dollar in three inside the CPI is rent, power and furniture. So if rent alone rises 6% and every other category holds perfectly flat, the headline inflation number still moves about 2%.' }, { label: 'Transport 17%', value: 'Gas, vehicles, insurance', color: '#B862ED', sprite: 'car', explain: 'Gas lives in this slice, which is why inflation headlines swing with the pump price. It is also the jumpiest category, and it is the first thing core CPI throws out to see the real trend.' }, { label: 'Food 14%', value: 'Groceries and dining out', color: '#10B981', sprite: 'food', explain: 'Food is only 14 cents of the CPI dollar, yet it is the price you check every week. That mismatch is why inflation almost always feels worse than the number the government reports.' }, { label: 'Medical 9%', value: 'Doctors, drugs, insurance', color: '#F59E0B', sprite: 'first-aid', explain: '9% is the average household\'s share, not yours. For a family with a sick parent medical can be half the budget, so a calm national CPI can sit right next to a household that is drowning.' }, { label: 'Other 27%', value: 'Apparel, education, recreation', color: '#94A3B8', sprite: 'cart', explain: 'Clothes, tuition and fun together outweigh food and medical combined. More than a quarter of the inflation number comes from spending almost nobody bothers to track.' }], footer: 'Housing alone drives a third of the inflation number', sentiment: 'positive' },
+      { type: 'bars', title: 'What’s in the Cart?', items: [{ label: 'Housing', value: 33, displayValue: '33%', sprite: 'house', explain: 'Rent is the biggest thing most people pay for.' }, { label: 'Getting around', value: 17, displayValue: '17%', sprite: 'car', explain: 'Gas, cars and car insurance.' }, { label: 'Food', value: 14, displayValue: '14%', sprite: 'food', explain: 'Groceries and eating out.' }, { label: 'Medical', value: 9, displayValue: '9%', sprite: 'first-aid', explain: 'Doctors, medicine and insurance.' }], sentiment: 'positive' },
       {
-        hint: 'Press any category in the basket and I will tell you how far that one slice can drag the whole inflation number by itself.',
-        recap: 'Inflation is not a price, it is a weighted average of a basket, and housing carries a third of the weight. Hold that next to lesson 3: when the Fed says it is defending 2%, most of what it is actually wrestling with is the cost of a place to live.',
+        recap: 'Inflation isn’t one price going up. It’s the whole cart. If your pay grows slower than the cart, you got a pay cut.',
       }
     ),
   
     microCheck(
-      'Your employer gives you a 4% raise. Inflation is running at 5.5%. What happened to your REAL purchasing power?',
-      ['It increased by 4%, the full size of the raise on your paycheck', 'It stayed exactly the same, since a raise always cancels out inflation', 'It decreased by about 1.5%, you can buy less than before', 'It increased by 9.5%, the raise and the inflation rate added together'],
+      'You get a 4% raise, but prices went up 5.5%. What happened to you?',
+      ['You can buy 4% more than before', 'You can buy the same as before', 'You can buy about 1.5% less', 'You can buy 9.5% more'],
       2,
-      'Correct! Real return = Nominal - Inflation. 4% raise minus 5.5% inflation = -1.5% in real terms. Despite the raise, you can buy LESS than you could before. This is why understanding real vs. nominal is critical, a "raise" during high inflation can actually be a pay cut.',
-      'Real purchasing power = Nominal raise - Inflation. 4% - 5.5% = -1.5%. You got a pay CUT in real terms. Always think in real (inflation-adjusted) terms, not nominal (face value) terms. If inflation is 5.5%, you need at least a 5.5% raise just to break even.'
+      '4 minus 5.5 is minus 1.5. The paycheck got bigger, but it buys less.',
+      '4 minus 5.5 is minus 1.5. The paycheck got bigger, but it buys less.'
     ),
   
     interactiveGraph(
@@ -1206,22 +1199,22 @@ const lessons: PathwayLesson[] = [
       ['What caused 1970s U.S. inflation?','The OPEC oil embargo (1973), the Iranian Revolution (1979), expansionary fiscal policy, and the Fed being too slow to act. Inflation peaked at 14.8% in March 1980.', { stat: '14.8% peak in March 1980', sprite: 'bolt' }]
     ]),
   
-    ds('Order these events in the 2022 U.S. inflation timeline from first to last:',[
-      'COVID-19 shuts down the global economy (March 2020)',
-      'Government injects ~$5 trillion in stimulus (2020-2021)',
-      'Supply chains remain broken, ships stuck at ports',
-      'Russia invades Ukraine, energy prices spike (Feb 2022)',
-      'CPI hits 9.1%, highest in 40 years (June 2022)',
-      'Fed raises rates from 0% to 5.5% (2022-2023)'
+    ds('How did prices take off in 2022? Put it in order.',[
+      'COVID shuts everything down',
+      'The government sends out trillions',
+      'Ships and parts get stuck',
+      'A war makes energy expensive',
+      'Inflation hits 9.1%',
+      'The Fed raises its rate'
     ]),
   
-    sc('You just graduated college and have $10,000 to save. Inflation is running at 5%. Where do you put it?',[
-      {label:'Regular savings account (0.01% APY), it\'s safe',outcome:'Safe from bank failure, but inflation eats 5% per year. After 5 years, your $10,000 has the purchasing power of ~$7,700. The "safety" is an illusion, you\'re guaranteed to lose real wealth.',correct:false},
-      {label:'A mix of TIPS (inflation-protected bonds), I-bonds, and a broad stock index fund',outcome:'TIPS and I-bonds guarantee you beat inflation. The index fund historically returns 7-10% nominal (4-7% real). This diversified approach protects your purchasing power while growing wealth. I-bonds paid 9.62% in 2022 when inflation was raging.',correct:true},
-      {label:'Crypto, it\'s an "inflation hedge"',outcome:'Bitcoin dropped 65% in 2022 while inflation hit 9.1%. It proved to be a terrible short-term inflation hedge. While it may have long-term value, it\'s far too volatile to reliably protect purchasing power.',correct:false}
+    sc('You have $10,000 to save, and prices are rising 5% a year. Where does it go?',[
+      {label:'A regular bank account that pays 0.01%',outcome:'The number stays the same, but it buys less every year. After 5 years, you’ve lost over a fifth of it.',correct:false},
+      {label:'Inflation bonds, plus an index fund',outcome:'Right. The bonds rise when prices do, and the fund has a chance to grow faster.',correct:true},
+      {label:'All of it in crypto',outcome:'In 2022, when prices rose 9.1%, Bitcoin fell about 65%. It didn’t protect anyone.',correct:false}
     ]),
   
-    sl('At 2% annual inflation, how many years does it take for prices to approximately double?',10,72,36,'years'),
+    sl('Prices rise 2% a year. How many years until they double?',10,72,36,'years'),
   
     tf([
       {s:'A little inflation (2%) is considered healthy for the economy',a:true},
@@ -1240,15 +1233,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('Between 2020-2022, the U.S. money supply (M2) increased by 40% while supply chains were severely disrupted. Using the quantity theory of money (MV = PQ), what would an economist predict?',
+    q('In 2020 and 2021, there was a lot more money around, and fewer things to buy. What happens next?',
       [
-        'Prices would stay stable, since printing money carefully has no effect on the price level',
-        'Significant inflation, more money (M) chasing fewer goods (Q) means prices (P) must rise substantially',
-        'Deflation, because adding more money to an economy always pushes prices down',
-        'No effect at all, since the money supply and the price level are unrelated'
+        'Prices stay the same',
+        'Prices go up',
+        'Prices go down',
+        'Money and prices aren’t connected'
       ],
       1,
-      'MV = PQ: if M (money supply) rises 40% and Q (quantity of goods) falls due to supply disruptions, P (prices) must rise significantly. This is exactly what happened, CPI hit 9.1% in June 2022. The 2020-2022 period was a real-time demonstration of the quantity theory of money: flood the economy with money while reducing production, and you get inflation.'
+      'More money chasing fewer things. If everyone at an auction got extra cash, every price would go up.'
     ),
   
     simulationFinale(
@@ -1284,14 +1277,14 @@ const lessons: PathwayLesson[] = [
       'Fighting inflation requires three qualities: (1) Aggressive early action to prevent expectations from becoming unanchored, (2) Independence from political pressure, the Fed must act on data, not popularity, and (3) Patience, monetary policy works with 12-18 month lags, so you must resist the urge to reverse course too early. Paul Volcker\'s painful but successful fight against 1970s inflation remains the gold standard for central banking.'
     ),
   
-    summaryCards('Inflation & Deflation', [
+    summaryCards('Inflation: Why Your Money Shrinks', [
       { takeaway: 'Inflation erodes purchasing power, always think in real terms', detail: 'A 5% raise during 6% inflation is a 1% pay CUT. CPI measures the pain: 9.1% in June 2022 meant the average family spent $5,200 more for the same lifestyle. Real return = Nominal - Inflation.' },
       { takeaway: 'Hyperinflation destroys economies; deflation traps them', detail: 'Zimbabwe\'s 79.6 billion% inflation wiped out savings overnight. Japan\'s 30-year deflation froze economic growth. The 2% target threads the needle between these catastrophic extremes.' },
       { takeaway: 'Protect yourself: TIPS, I-bonds, stocks, and inflation-aware investing', detail: 'Cash in a 0.01% savings account loses 3-5% real value per year. TIPS guarantee real returns above inflation. Stocks have returned ~7% real over the long run. Understanding inflation is the first step to preserving your wealth.' }
     ]),
   
     whatsNext(
-      'Inflation & Deflation',
+      'Inflation: Why Your Money Shrinks',
       'International Trade & Globalization',
       'You\'ll discover how comparative advantage makes countries richer through trade, why the U.S.-China trade war reshaped the global economy, and how your iPhone contains parts from 43 different countries.',
       25
@@ -1317,13 +1310,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 6, INTERNATIONAL TRADE & GLOBALIZATION
   // ═══════════════════════════════════════════════════════════════
-  L(6,'International Trade & Globalization',35,[
+  L(6,'Why Countries Trade',35,[
     hookOpener(
-      'International Trade & Globalization',
-      'Your iPhone contains parts from 43 different countries. The screen glass comes from Japan, the processor is designed in the U.S. and manufactured in Taiwan, the battery minerals come from Congo and Chile, and it\'s assembled in China. No single country could build an iPhone alone, global trade makes it possible, and it costs you $999 instead of an estimated $12,000 if made entirely in the U.S.',
-      'By the end of this lesson, you\'ll understand comparative advantage, trade surpluses and deficits, tariffs, free trade agreements, and how the U.S.-China trade war and global supply chain disruptions reshaped the world economy.',
+      'Why Countries Trade',
+      'America can make clothes faster than Vietnam can. So why does it buy its clothes from Vietnam anyway?',
+      'Learn the simple idea that makes trade good for both sides.',
       'World map showing the iPhone supply chain: arrows connecting 43 countries to a central iPhone icon, with each arrow labeled with the component it supplies',
-      { type: 'flow', title: 'iPhone Global Supply Chain: 43 Countries', nodes: [{ label: 'Japan Display', value: '', color: '#10B981', sprite: 'phone', explain: 'Japan sells the screen and nothing else. That is comparative advantage in one node: a country does not need to be able to build a phone to get paid for one, it only needs to be the cheapest place on earth to make one piece of it.' }, { label: 'Taiwan Chips', value: '', color: '#B862ED', sprite: 'bolt', explain: 'The processor is designed in the U.S. and cut in Taiwan, and Taiwan alone produces roughly 65 percent of the world\'s chips. So the map has 43 countries on it, and the single hardest part sits on one island.' }, { label: 'Congo Cobalt', value: '', color: '#F59E0B', sprite: 'gem', explain: 'Cobalt is dug out of the ground, so Congo is in this chain for a reason no policy can undo: the mineral is there and not somewhere else. A chip plant can be rebuilt in Arizona, a cobalt deposit cannot.' }, { label: 'China Assembly', value: '', color: '#EF4444', sprite: 'factory', explain: 'Assembly is the step the label names and one of the steps that adds the least value per hour. That is why Made in China is misleading: China puts the pieces together, it does not make most of them.' }, { label: '+39 more countries', value: '', color: '#94A3B8', sprite: 'network', explain: 'Four countries get named and 39 do not, so the tail is most of the map. Each one supplies something too small to headline, and any single one of them stopping is enough to hold up the whole phone.' }], footer: 'countries' }
+      { type: 'flow', title: 'Who Makes Your iPhone?', nodes: [{ label: 'Designed in America', value: 'The ideas and the software', sprite: 'lightbulb', explain: 'This is the part America is best at.' }, { label: 'Chips from Taiwan', value: 'The hardest part to make', sprite: 'calculator', explain: 'Very few places on Earth can do this.' }, { label: 'Screens from Asia', value: 'Japan and South Korea', sprite: 'phone', explain: 'They’ve been making screens for decades.' }, { label: 'Put together in China', value: 'Parts from 43 countries', sprite: 'factory', explain: 'No single country makes the whole phone.' }] }
     ),
   
     stakesCard(
@@ -1337,32 +1330,31 @@ const lessons: PathwayLesson[] = [
   
     teachingSlide(
       'The foundation',
-      'Comparative Advantage: Why Countries Trade',
+      'Do What You’re Best At',
       [
-        'Comparative advantage means making what costs you least in output given up. The U.S. could grow coffee at 10x Colombia\'s cost, so it imports. It beats Vietnam 5x at computers, 1.5x at textiles: build computers, import textiles.',
-      'David Ricardo proved this in 1817. Global trade: $2 trillion in 1970, $32 trillion in 2023. China\'s poverty fell from 88% (1981) to under 1% (2020). Bangladesh garment exports grew from near zero in 1980 to $42 billion in 2023.'
+        'Comparative advantage means doing what you give up the least to do. A surgeon who types fast still hires a typist.',
+        'Sell more than you buy and you have a trade surplus. Buy more than you sell and it’s a trade deficit. A tariff is a tax on things from other countries.',
       ],
       [
-        { term: 'Comparative Advantage', definition: 'A country\'s ability to produce a good at a lower opportunity cost than another country. The basis for mutually beneficial trade.', example: 'Colombia grows coffee cheaply (warm climate, low labor costs). The U.S. designs software (skilled workforce, tech ecosystem). Both trade and both benefit.' },
-        { term: 'Trade Surplus', definition: 'When a country exports more than it imports. Its exports > imports, so money flows in.', example: 'Germany had a $285 billion trade surplus in 2022, it exported far more cars, machinery, and chemicals than it imported.' },
-        { term: 'Trade Deficit', definition: 'When a country imports more than it exports. The U.S. has run persistent trade deficits because American consumers buy enormous quantities of foreign goods.', example: 'The U.S. trade deficit was $773 billion in 2023, Americans bought $773B more in foreign goods than the world bought from the U.S.' },
-        { term: 'Tariff', definition: 'A tax on imported goods, paid by the importing country\'s consumers and businesses. Raises prices domestically to protect local industries.', example: 'The U.S. placed 25% tariffs on $250 billion of Chinese goods in 2018. U.S. consumers paid an estimated $80 billion more for those goods.' }
+        { term: 'Comparative Advantage', definition: 'Doing the job where you’re most ahead, and trading for the rest.', example: 'You’re great at math and okay at drawing. Your friend is only okay at drawing. You do the math, they do the poster.' },
+        { term: 'Trade Surplus', definition: 'Selling more to other countries than you buy from them.', example: 'You sold 10 cards at lunch and bought 4.' },
+        { term: 'Trade Deficit', definition: 'Buying more from other countries than you sell to them.', example: 'You bought 10 cards at lunch and sold 4. You also have more cards.' },
+        { term: 'Tariff', definition: 'A tax on things from another country. The company bringing them in pays it, and often passes it on to you.', example: 'A $100 bike from abroad gets a 25% tariff. Now it costs the store $125 to bring in.' }
       ],
       'Diagram showing two countries trading: Country A specializes in technology (high skill, high capital), Country B specializes in agriculture (favorable climate, lower labor costs). Arrows show tech flowing one way, food flowing the other, with both countries ending up with more total goods than if they tried to produce everything themselves.',
       undefined,
-      { type: 'comparison', title: 'Comparative Advantage in Action', rows: [{ label: 'Country A: U.S.', value: 'Advantage: Technology, Finance', explain: 'The U.S. can absolutely sew a shirt. The question is what that hour costs it: an hour at the sewing machine is an hour not spent designing chips or writing software, where an American hour pays many times more. That forgone pay is the real price of the shirt.' }, { label: 'Country B: Vietnam', value: 'Advantage: Low-cost Labor', explain: 'Vietnam loses to the U.S. at textiles too, roughly 1.5 to 1. It still gets the job, because an hour of Vietnamese labor gives up almost nothing by going into a shirt. Cheapest is not about who is faster, it is about who sacrifices least.' }, { label: 'Result: Both Countries Are Richer', value: 'Global trade: $2T (1970) → $32T (2023)', explain: 'Sixteen times more trade in about 50 years, and nobody created new land, new oil or new workers to do it. The extra output came purely from countries quitting the jobs their own hours were worst suited to.' }], sentiment: 'positive' },
+      { type: 'bars', title: 'How Much Better Is America at Each?', items: [{ label: 'Computers', value: 5, displayValue: '5 times better', sprite: 'calculator', explain: 'This is where America is furthest ahead, so this is what it should make.' }, { label: 'Clothes', value: 1.5, displayValue: '1.5 times better', sprite: 'price-tag', explain: 'America is ahead here too, but only by a little. So it lets Vietnam do it.' }], sentiment: 'positive' },
       {
-        hint: 'Press each row. The U.S. row and the Vietnam row each hide the same question: what did that country give up to spend an hour on this?',
-        recap: 'Trade is not a contest over who makes things better. The U.S. beats Vietnam at textiles and hands the textiles over anyway, because every hour at a sewing machine is an hour not spent on chips. Lesson 1 called that opportunity cost, and it is the entire engine here: world trade went from $2 trillion to $32 trillion without anyone inventing new land or new workers, just by countries dropping the jobs their hours were worst suited to.',
+        recap: 'Trade isn’t a race to be best at everything. Every hour spent sewing is an hour not spent on the thing you’re great at.',
       }
     ),
   
     microCheck(
-      'The U.S. can produce both computers and textiles more efficiently than Bangladesh. Should the U.S. still import textiles from Bangladesh?',
-      ['No, the U.S. should make everything itself since being more efficient at both means it has no reason to depend on a less productive country for any of its goods', 'Yes, comparative advantage means the U.S. should specialize in what it does RELATIVELY best (computers) and trade for textiles', 'Only if Bangladesh first lowers its prices below U.S. costs, because a country should never import a good it can already produce more cheaply at home', 'It depends only on the exchange rate, since trade gains disappear the moment the dollar strengthens against the Bangladeshi taka'],
+      'America is better than Bangladesh at making computers and at making clothes. Should it still buy clothes from Bangladesh?',
+      ['No, it should make everything itself', 'Yes, so it can focus on computers', 'Only if the clothes are free', 'No, trade only helps one side'],
       1,
-      'Correct! Even when one country is better at everything (absolute advantage), trade based on comparative advantage benefits both. Every hour the U.S. spends making textiles is an hour NOT spent making high-value computers. By specializing in computers and importing textiles, BOTH countries end up with more total goods.',
-      'Comparative advantage is about RELATIVE efficiency, not absolute. If the U.S. is 5x better at computers but only 1.5x better at textiles, it should focus on computers where its advantage is greatest. Bangladesh benefits by getting affordable computers it couldn\'t make, while the U.S. benefits from cheap textiles.'
+      'America is far ahead in computers and only a little ahead in clothes. Its time is worth more on computers.',
+      'America is far ahead in computers and only a little ahead in clothes. Its time is worth more on computers.'
     ),
   
     interactiveGraph(
@@ -1453,22 +1445,22 @@ const lessons: PathwayLesson[] = [
       ['What country is the #1 U.S. trading partner?','Mexico became the #1 U.S. trading partner in 2023, surpassing China, partly because supply chains rerouted around U.S.-China tariffs.', { stat: 'Mexico, #1 since 2023', sprite: 'arrow-split' }]
     ]),
   
-    ds('Order these events in the history of modern global trade:',[
-      'David Ricardo publishes theory of comparative advantage (1817)',
-      'GATT (General Agreement on Tariffs and Trade) created (1947)',
-      'NAFTA links U.S., Canada, and Mexico in free trade (1994)',
-      'WTO replaces GATT as global trade body (1995)',
-      'China joins the WTO, trade explodes (2001)',
-      'U.S.-China trade war begins with tariffs (2018)'
+    ds('Put these moments in trade history in order.',[
+      'David Ricardo explains why trade works (1817)',
+      'Countries sign a big trade deal (1947)',
+      'America, Canada and Mexico drop tariffs (1994)',
+      'The World Trade Organization opens (1995)',
+      'China joins it (2001)',
+      'America and China start a tariff fight (2018)'
     ]),
   
-    sc('You run a U.S. furniture company. Chinese competitors undercut your prices by 30%. What strategy creates the most value long-term?',[
-      {label:'Lobby Congress for 30% tariffs on Chinese furniture to equalize prices',outcome:'Tariffs protect your company but raise prices for millions of consumers. Other furniture-using businesses (hotels, restaurants, offices) face higher costs. And the protection removes your incentive to innovate or improve efficiency.',correct:false},
-      {label:'Specialize in high-end custom furniture where craftsmanship and design matter more than price, competing on quality, not cost',outcome:'Smart comparative advantage thinking. You can\'t win on labor costs, so compete where you have an edge: design, customization, quality materials, and "Made in USA" branding. This is what many successful U.S. manufacturers have done, move up the value chain rather than fighting unwinnable price wars.',correct:true},
-      {label:'Move all production to China to match their costs',outcome:'Offshoring eliminates your cost disadvantage but sacrifices control over quality, intellectual property, and supply chain reliability. COVID proved the risks of over-concentration in one country. A better approach combines domestic high-value production with strategic international sourcing.',correct:false}
+    sc('You make furniture in America. A company in China sells the same chair for 30% less. What’s your best move?',[
+      {label:'Ask the government for a brand new 30% tariff',outcome:'It helps you, but every family, hotel and office now pays more for chairs. And you have less reason to improve.',correct:false},
+      {label:'Make chairs they can’t, like custom ones',outcome:'Right. You can’t win on price, so win on design and quality. That’s your comparative advantage.',correct:true},
+      {label:'Move the whole factory to China',outcome:'You’d match their price, but you’d give up control. If shipping stops, so do you.',correct:false}
     ]),
   
-    sl('Approximately how many countries contribute parts and materials to a single iPhone?',10,80,43,'countries'),
+    sl('How many countries help make one iPhone?',10,80,43,'countries'),
   
     tf([
       {s:'A trade deficit means a country is "losing" at trade',a:false},
@@ -1487,15 +1479,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('After the U.S.-China trade war imposed tariffs on Chinese goods, U.S. imports from China declined. However, the overall U.S. trade deficit barely changed. Why?',
+    q('America put tariffs on things from China in 2018. It bought less from China, but its total trade deficit barely changed. Why?',
       [
-        'Tariffs successfully reduced the trade deficit, so the small drop in Chinese imports must have been offset by a matching rise in U.S. exports',
-        'The deficit disappeared because the higher prices made Americans cut their total spending on all imported goods, not just Chinese ones',
-        'Imports shifted to other countries (Vietnam, Mexico, India), tariffs rerouted supply chains but didn\'t change total demand for imported goods',
-        'China secretly absorbed all the tariff costs by cutting its export prices, which kept the trade deficit exactly where it had always been'
+        'It started making everything at home',
+        'People stopped buying things from other places',
+        'It bought from other countries instead',
+        'China paid for the difference'
       ],
       2,
-      'Tariffs don\'t eliminate demand for imported goods, they reroute it. When Chinese goods became 25% more expensive, companies shifted orders to Vietnam (+65% exports to U.S.), Mexico (became #1 U.S. trade partner), and India. The trade deficit persisted because American consumer demand for imports didn\'t change, only the source country did. This is why most economists say tariffs are an ineffective tool for reducing trade deficits.'
+      'People still wanted the stuff. So companies moved their orders to places like Vietnam and Mexico.'
     ),
   
     simulationFinale(
@@ -1531,14 +1523,14 @@ const lessons: PathwayLesson[] = [
       'Modern trade policy isn\'t about free trade vs. protectionism, it\'s about strategic trade policy. Three principles: (1) Free trade is the default for most goods, comparative advantage creates wealth. (2) Critical industries (semiconductors, energy, defense) may justify targeted government support when national security is at stake. (3) Broad tariffs are almost always worse than targeted investments, they protect a few at the expense of many. The best trade policy builds domestic strength without cutting off the global commerce that makes everything affordable.'
     ),
   
-    summaryCards('International Trade & Globalization', [
+    summaryCards('Why Countries Trade', [
       { takeaway: 'Comparative advantage makes all countries richer through specialization', detail: 'Even if one country is better at everything, trade still benefits both sides. Your iPhone costs $999 instead of $12,000 because 43 countries each contribute what they do best. Global trade grew from $2T to $32T and lifted billions from poverty.' },
       { takeaway: 'Tariffs are a hidden tax on domestic consumers', detail: 'U.S.-China tariffs cost American families ~$625/year. Steel tariffs protected 8,700 jobs but killed 75,000. Tariffs don\'t reduce trade deficits, they reroute supply chains. Vietnam and Mexico gained what China lost.' },
       { takeaway: 'Strategic trade policy balances efficiency and resilience', detail: 'The CHIPS Act ($52B) and targeted export controls address national security without the blunt force of blanket tariffs. The lesson: free trade for most things, strategic investment for critical things.' }
     ]),
   
     whatsNext(
-      'International Trade & Globalization',
+      'Why Countries Trade',
       'Fiscal Policy & Government Spending',
       'You\'ll learn how governments use spending and taxes to manage the economy, why the U.S. national debt hit $34 trillion, and how the 2020 CARES Act ($2.2 trillion) prevented an economic collapse, and helped trigger inflation.',
       25
@@ -1564,13 +1556,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 7, FISCAL POLICY & GOVERNMENT SPENDING
   // ═══════════════════════════════════════════════════════════════
-  L(7,'Fiscal Policy & Government Spending',40,[
+  L(7,'How Governments Spend',40,[
     hookOpener(
-      'Fiscal Policy & Government Spending',
-      'In March 2020, the U.S. government wrote a $2.2 trillion check to prevent economic collapse, the CARES Act was the largest emergency spending bill in American history. Two years later, the national debt crossed $34 trillion. Meanwhile, Greece nearly destroyed its economy with austerity, and Japan functions with a debt-to-GDP ratio of 263%, the highest in the developed world. Fiscal policy is how governments use spending and taxes to shape the economy, and the stakes are measured in trillions.',
-      'By the end of this lesson, you\'ll understand government budgets, the difference between deficits and debt, the fiscal multiplier, Keynesian stimulus, austerity, crowding out, automatic stabilizers, and how tax policy shapes economic behavior.',
+      'How Governments Spend',
+      'In 2023 the U.S. government collected $4.4 trillion and spent $6.1 trillion. Where did the rest come from?',
+      'Learn the difference between a deficit and debt, and what spending can do.',
       'Split-screen infographic: left side shows the $2.2T CARES Act stimulus flowing into the economy (checks, PPP loans, unemployment), right side shows the U.S. debt clock ticking past $34 trillion',
-      { type: 'comparison', title: 'U.S. Fiscal Reality: Stimulus vs. Debt', rows: [{ label: 'CARES Act: $2.2 Trillion', value: '$1,200 stimulus checks', explain: 'The $1,200 checks are the part everyone remembers, and they came to about $270 billion, roughly one eighth of the bill. The other $1.9 trillion went to PPP loans for businesses, an extra $600 a week in unemployment, and hospitals.' }, { label: 'National Debt: $34 Trillion', value: '$102,000 per citizen', explain: 'Split $34 trillion across 330 million people and each share is $102,000, more than most workers earn in two years. No one ever gets that bill, though. The government rolls the debt over instead of paying it off, and that is the whole difference between a country and a household.' }], sentiment: 'positive' }
+      { type: 'bars', title: 'America’s Budget in 2023', items: [{ label: 'Money in', value: 4.4, displayValue: '$4.4 trillion', sprite: 'tax-form', explain: 'Almost all of it comes from taxes on pay.' }, { label: 'Money out', value: 6.1, displayValue: '$6.1 trillion', sprite: 'bill', explain: 'The biggest single piece is Social Security, at 21%.' }, { label: 'Borrowed', value: 1.7, displayValue: '$1.7 trillion', sprite: 'bank', explain: 'It sells bonds. That’s a promise to pay people back later.' }], sentiment: 'negative' }
     ),
   
     stakesCard(
@@ -1584,32 +1576,31 @@ const lessons: PathwayLesson[] = [
   
     teachingSlide(
       'The mechanics',
-      'Government Budgets: Revenue, Spending, Deficits, and Debt',
+      'Deficit Is the Year. Debt Is the Pile.',
       [
-        'Fiscal policy is government spending and taxing. In 2023 the U.S. collected $4.4 trillion (income 49%, payroll 36%, corporate 10%) and spent $6.1 trillion. The $1.7 trillion gap is the deficit; past deficits total $34 trillion of debt.',
-      'In the 1930s John Maynard Keynes urged deficits during slumps like COVID. Multiplier means output per dollar: $1 giving $1.50 is 1.5x, infrastructure 1.5-2.0x, high-earner tax cuts 0.3-0.6x. Borrowing lifts rates, and debt interest tops $1 trillion, above defense.'
+        'Fiscal policy is how a government taxes and spends. Spend more than you collect this year, and that’s a budget deficit. Add up all the old ones, and that’s the national debt.',
+        'The fiscal multiplier asks: if the government spends $1, how much business does it create? Roads tend to score high.',
       ],
       [
-        { term: 'Fiscal Policy', definition: 'Government use of spending and taxation to influence economic conditions, growth, employment, inflation.', example: 'The $2.2T CARES Act (spending increase) and 2017 Tax Cuts and Jobs Act ($1.5T tax cut) are both fiscal policy tools with different approaches.' },
-        { term: 'Budget Deficit', definition: 'When government spending exceeds revenue in a single year. The U.S. deficit was $1.7 trillion in 2023.', example: 'Revenue: $4.4T. Spending: $6.1T. Deficit: $1.7T. The government borrowed $1.7T to cover the gap.' },
-        { term: 'National Debt', definition: 'The total accumulation of all past deficits, what the government owes. U.S. debt: $34 trillion (123% of GDP).', example: 'If the deficit is your annual credit card overspending, the national debt is your total outstanding balance. The U.S. has been accumulating debt since 1835.' },
-        { term: 'Fiscal Multiplier', definition: 'The amount of economic activity generated per $1 of government spending. Varies by type: infrastructure (1.5-2.0x), transfer payments (0.8-1.5x), tax cuts for wealthy (0.3-0.6x).', example: '$1 billion of highway building creates about $1.5-2B in activity: wages, supplier payments, more spending. $1B in tax cuts for top earners creates $300-600M.' }
+        { term: 'Fiscal Policy', definition: 'How a government uses taxes and spending to speed up or slow down the economy.', example: 'In a slump, a city builds a new bridge, so builders have work.' },
+        { term: 'Budget Deficit', definition: 'How much more a government spent than it collected in one year.', example: 'You earned $100 this month and spent $130. Your deficit is $30.' },
+        { term: 'National Debt', definition: 'Everything a government still owes from all the years before.', example: 'Do that every month for a year, and you owe $360.' },
+        { term: 'Fiscal Multiplier', definition: 'How much total business each $1 of spending creates.', example: 'The builder gets paid, then buys lunch. The cook gets paid, then buys shoes.' }
       ],
       'Flow diagram: Government Revenue (taxes) flows in, Government Spending (programs) flows out. When spending > revenue = deficit. All accumulated deficits = national debt. Shows feedback loops to employment, inflation, and economic growth.',
       undefined,
-      { type: 'comparison', title: 'How the Federal Budget Works (2023)', rows: [{ label: 'Revenue: $4.4T', value: 'Income Tax: 49%', explain: 'Income tax is 49 percent and payroll tax adds another 36, so about 85 cents of every federal dollar is pulled out of somebody\'s paycheck. Corporate tax is 10. When people argue about who funds the government, that split is the answer.' }, { label: 'Spending: $6.1T', value: 'Social Security: 21%', explain: 'Social Security alone is about $1.3 trillion of the $6.1 trillion, and it is owed by law, not voted on each year. Stack Medicare, Medicaid and debt interest on top and most of the budget is spoken for before Congress argues about anything.' }, { label: 'Deficit: -$1.7 Trillion', value: 'Borrowed to cover the gap', explain: 'The gap is 28 cents of every dollar the government spent that year. It did not cut anything to close it, it borrowed, and this one year of borrowing is what got stacked onto the $34 trillion pile.' }], sentiment: 'positive' },
+      { type: 'comparison', title: 'Two Ways to Handle a Slump', rows: [{ label: 'Spend more', value: 'Helps now, adds debt', explain: 'People keep their jobs, but the bill comes later.' }, { label: 'Cut back', value: 'Less debt, more pain now', explain: 'The government owes less, but shops lose customers when they can least afford it.' }], sentiment: 'positive' },
       {
-        hint: 'Press each row: revenue, then spending, then the deficit. Only the first two are real decisions. The third is just the distance between them.',
-        recap: 'Fiscal policy has one honest rule: borrow in the slump, pay it back in the boom. Greece cut spending 30 percent while it was already crashing and lost a quarter of its GDP. The U.S. spent $2.2 trillion into the same kind of hole and the recession lasted two months. Lesson 3 gave you the Fed\'s lever, interest rates. This is the other lever, and the difference is speed: the Fed can move in an afternoon, Congress has to vote.',
+        recap: 'The deficit is this year’s gap. The debt is every gap piled up. People argue about how big the pile should get.',
       }
     ),
   
     microCheck(
-      'The government spends $100 billion on infrastructure and it generates $160 billion in total economic activity. What is the fiscal multiplier?',
-      ['$100 billion, the multiplier is just the amount the government chose to spend on the infrastructure project itself', '0.6x, found by subtracting the $100B spent from the $160B generated and dividing that $60B gap by the $100B', '1.6x, the $100B generated $160B, so $160B/$100B = 1.6', '$160 billion, the multiplier is simply the total amount of economic activity the spending ended up producing'],
+      'A government spends $100 billion on roads. It leads to $160 billion of business. What’s the multiplier?',
+      ['100', '0.6', '1.6', '160'],
       2,
-      'Correct! The fiscal multiplier = Total Economic Activity / Government Spending = $160B / $100B = 1.6x. This means every $1 the government spent on infrastructure generated $1.60 in economic output. Infrastructure typically has high multipliers (1.5-2.0x) because it creates construction jobs, improves transportation efficiency, and enables future commerce.',
-      'The fiscal multiplier measures bang per buck. Divide total economic activity ($160B) by government spending ($100B) = 1.6x. Infrastructure has one of the highest multipliers because it creates immediate jobs AND long-term productivity gains. By comparison, tax cuts for high earners have multipliers of just 0.3-0.6x because much of the savings is invested or saved rather than spent.'
+      '160 divided by 100 is 1.6. Every $1 turned into $1.60 of business.',
+      '160 divided by 100 is 1.6. Every $1 turned into $1.60 of business.'
     ),
   
     interactiveGraph(
@@ -1700,22 +1691,22 @@ const lessons: PathwayLesson[] = [
       ['What was the fastest U.S. GDP recovery?','Q3 2020: GDP rebounded 33% (annualized) after the 31% Q2 collapse. The CARES Act stimulus was the primary driver, proving Keynesian economics works.', { stat: '-31% then +33%', sprite: 'rocket' }]
     ]),
   
-    ds('Order these fiscal events by their size (smallest to largest):',[
-      '2013 Sequester: $85 billion in automatic spending cuts',
-      '2017 Tax Cuts and Jobs Act: $1.5 trillion over 10 years',
-      '2020 CARES Act: $2.2 trillion single stimulus package',
-      'Total COVID stimulus (2020-2021): ~$5 trillion across multiple bills',
-      'U.S. annual federal spending (2023): $6.1 trillion',
-      'U.S. national debt (2024): $34 trillion'
+    ds('Put these in order, smallest to biggest.',[
+      '2013 spending cuts: $85 billion',
+      '2017 tax cuts: $1.5 trillion over 10 years',
+      '2020 CARES Act: $2.2 trillion',
+      'All COVID help: about $5 trillion',
+      'One year of U.S. spending: $6.1 trillion',
+      'U.S. debt in 2024: $34 trillion'
     ]),
   
-    sc('The economy is growing at 4%, unemployment is at 3.5% (very low), and inflation is starting to rise. Congress proposes a $500 billion tax cut. What should your economic advisor recommend?',[
-      {label:'Pass the tax cut, lower taxes always help',outcome:'Terrible timing. Stimulus during an already-hot economy is like pouring gasoline on a fire. It will increase demand when the economy is already at capacity, pushing inflation higher. The Fed will have to raise rates even more to compensate. This is precisely when fiscal restraint is needed.',correct:false},
-      {label:'Oppose the tax cut, now is the time for fiscal restraint to cool overheating and reduce the deficit',outcome:'Correct. Counter-cyclical fiscal policy means tightening during booms. With 4% growth and 3.5% unemployment, the economy doesn\'t need stimulus, it needs cooling. Using this period to reduce the deficit would also create "fiscal space" for the next recession. This is the hardest political advice to give because tax cuts are popular.',correct:true},
-      {label:'Pass the tax cut but increase spending too, growth is good',outcome:'This would massively overstimulate an already hot economy. Deficit spending during booms is the opposite of what economics recommends. The 2017 tax cut during a strong economy expanded the deficit when it should have been shrinking, leaving less fiscal room for the COVID crisis.',correct:false}
+    sc('The economy is growing fast, almost everyone has a job, and prices are starting to rise. Congress wants a $500 billion tax cut. What do you warn them about?',[
+      {label:'Nothing, since tax cuts always help',outcome:'People would like the extra money. But more shoppers in a busy economy pushes prices up faster.',correct:false},
+      {label:'It could push prices up even faster',outcome:'Right. Most economists say to save the boost for a slump, when people need it.',correct:true},
+      {label:'It’s too small, so add more spending too',outcome:'That adds even more fuel while the economy is already running hot.',correct:false}
     ]),
   
-    sl('What is the current U.S. debt-to-GDP ratio (approximately)?',50,200,123,'%'),
+    sl('How big was U.S. debt in 2024, compared to a year of GDP?',50,200,123,'%'),
   
     tf([
       {s:'The government budget works just like a household budget',a:false},
@@ -1734,15 +1725,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('Greece cut government spending by 30% during its 2010-2015 debt crisis while the economy was in recession. GDP fell 25% and unemployment hit 28%. The U.S. increased spending by $2.2 trillion during its 2020 recession. GDP recovered in 2 months. What does this comparison teach us?',
+    q('In a slump, Greece cut spending 30% and its economy shrank by a quarter. In 2020, America spent $2.2 trillion more, and its slump lasted 2 months. What does this suggest?',
       [
-        'Government spending doesn\'t matter during recessions, since an economy that is shrinking will eventually correct itself no matter what the government chooses to do with its budget',
-        'Cutting spending during a recession removes demand from an already collapsing economy (austerity doom loop), while stimulus spending fills the demand gap and enables faster recovery, timing and direction of fiscal policy are critical',
-        'The U.S. is simply better at economic policy than Europe, so the same fiscal choices will always produce a strong recovery in America and a depression in Greece',
-        'Deficits are never a problem, the only thing that determined the different outcomes was that the U.S. was willing to borrow more money than Greece was'
+        'What the government spends never really matters',
+        'Big cuts during a slump can make it deeper',
+        'Slumps always fix themselves',
+        'Debt never matters'
       ],
       1,
-      'This is the most important lesson in fiscal policy: DIRECTION and TIMING matter. Greece cut spending during a downturn → removed demand → more layoffs → less tax revenue → bigger deficit (the austerity doom loop). The U.S. increased spending during a downturn → filled the demand gap → faster recovery → higher tax revenue → smaller long-term deficit than a depression would have caused. Counter-cyclical policy works; pro-cyclical austerity devastates.'
+      'When shoppers are already hiding, cutting more takes away more customers. The two countries were very different, though, so it’s a clue and not proof.'
     ),
   
     simulationFinale(
@@ -1778,14 +1769,14 @@ const lessons: PathwayLesson[] = [
       'Fiscal policy\'s golden rule is counter-cyclicality: spend during downturns, save during upturns. The hardest part isn\'t the economics, it\'s the politics. Politicians love spending in good times (popular) and cutting in bad times (sounds "responsible"). Economics demands the opposite. Greece\'s austerity disaster and the CARES Act\'s success prove the same point from different angles: the direction and timing of fiscal policy matter far more than the amount.'
     ),
   
-    summaryCards('Fiscal Policy & Government Spending', [
+    summaryCards('How Governments Spend', [
       { takeaway: 'Deficit vs. debt: the annual shortfall vs. the total balance', detail: 'The 2023 deficit ($1.7T) is one year\'s overspending. The national debt ($34T) is the accumulation of decades. Debt-to-GDP ratio (123%) matters more than the raw number. Interest payments now exceed $1T/year, the real long-term constraint.' },
       { takeaway: 'Counter-cyclical policy: spend in recessions, save in booms', detail: 'The CARES Act ($2.2T during COVID collapse) prevented a depression. Greek austerity (30% spending cuts during recession) caused a depression. Keynesian stimulus works during downturns. The hard part is fiscal discipline during good times.' },
       { takeaway: 'Not all spending is equal, fiscal multipliers reveal the truth', detail: 'Infrastructure: 1.5-2.0x multiplier. Transfer payments to low-income: 0.8-1.5x. Tax cuts for the wealthy: 0.3-0.6x. Where you spend matters as much as how much. Automatic stabilizers (unemployment insurance, SNAP) act as economic airbags during downturns.' }
     ]),
   
     whatsNext(
-      'Fiscal Policy & Government Spending',
+      'How Governments Spend',
       'Currency Markets & Exchange Rates',
       'You\'ll learn how currencies are valued, why the U.S. dollar is the world\'s reserve currency, how exchange rates affect everything from import prices to your vacation budget, and what happens when currencies collapse.',
       25
@@ -1810,13 +1801,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 8, CURRENCY MARKETS & EXCHANGE RATES
   // ═══════════════════════════════════════════════════════════════
-  L(8,'Currency Markets & Exchange Rates',40,[
+  L(8,'Why a Dollar Buys More in Some Places',40,[
     hookOpener(
-      'Currency Markets & Exchange Rates',
-      'The foreign exchange (forex) market trades $7.5 trillion every single day, that\'s more than the entire U.S. stock market trades in a month. When the Swiss National Bank unexpectedly removed its currency peg in January 2015, the Swiss franc surged 30% in minutes, wiping out billions in wealth and bankrupting multiple brokerages overnight.',
-      'By the end of this lesson, you\'ll understand how currencies are valued, why exchange rates fluctuate, how governments manipulate their currencies, and why a Big Mac can tell you if a currency is over- or undervalued.',
+      'Why a Dollar Buys More in Some Places',
+      'A Big Mac cost $7.73 in Switzerland in 2023, and about $5.58 at home. It’s the same burger. What’s going on?',
+      'Learn what moves a currency, and who wins when it does.',
       'Global map showing major currency flows between the US dollar, euro, yen, pound, and yuan with animated exchange rate tickers and volume indicators',
-      { type: 'flow', title: 'Forex: $7.5 trillion / day', nodes: [{ label: 'USD $2.9T/day', value: '', sprite: 'stack-cash', explain: 'Almost none of that 2.9 trillion is Americans buying things. Every forex trade swaps two currencies, and a bank selling Mexican pesos for Thai baht will route peso to dollar to baht rather than hunt for a direct counterparty, so the dollar sits in the middle of business that never touches the United States.' }, { label: 'EUR $1.2T', value: '', color: '#B862ED', sprite: 'coin', explain: 'The euro moves less than half what the dollar does, and it is the only currency here that a bloc of countries shares rather than one government issuing it. Put the top two together and you have covered more than half the daily volume before anyone else is counted.' }, { label: 'JPY $1.0T', value: '', color: '#B862ED', sprite: 'bill', explain: 'Two decades of near-zero rates made yen the cheapest money on earth to borrow, and the carry trade is what borrowing them looks like: take out yen, sell them instantly, park the cash somewhere that pays more. Every leg of that is a yen sale, which is why the yen sits this high on a list Japan\'s own trade would never fill.' }, { label: 'GBP $0.8T', value: '', color: '#B862ED', sprite: 'vault', explain: 'Britain is roughly the sixth largest economy but the pound ranks fourth here, because London still books more forex trading than any other city including New York. The currency is punching well above the size of the country attached to it.' }, { label: 'CNY $0.5T', value: '', color: '#B862ED', sprite: 'factory', explain: 'China produces close to a fifth of everything the world makes, yet the yuan does only about a sixth of the dollar\'s volume. The gap is policy rather than size: Beijing still controls how freely yuan may leave the country, so the currency stays far smaller than the economy standing behind it.' }], footer: 'The USD is involved in 88% of all forex trades' }
+      { type: 'comparison', title: 'If the Dollar Gets Stronger', rows: [{ label: 'Your trip to Paris', value: 'Gets cheaper', explain: 'Each dollar turns into more euros.' }, { label: 'Things from abroad', value: 'Get cheaper', explain: 'Your dollar buys more of whatever other countries make.' }, { label: 'American companies', value: 'Sell less abroad', explain: 'Their stuff now looks expensive to everybody else.' }], sentiment: 'positive' }
     ),
   
     stakesCard(
@@ -1830,32 +1821,31 @@ const lessons: PathwayLesson[] = [
   
     teachingSlide(
       'The global money market',
-      'How Currency Markets Work',
+      'Money Has a Price Too',
       [
-        'Forex, the market where currencies are traded, handles $7.5 trillion daily (BIS 2022 survey) and runs 24 hours a day, 5.5 days a week. The dollar is on one side of 88% of trades.',
-      'EUR/USD 1.08 means one euro buys $1.08; at 1.15 the euro is stronger. When the DXY dollar index rose 27% in 2021-2022, Microsoft and Coca-Cola lost overseas revenue, and Turkey\'s lira fell 44% in 2021.'
+        'An exchange rate is what one country’s money costs in another’s. With a floating exchange rate, it moves all day, as people buy and sell.',
+        'With a currency peg, a government holds it still. The DXY (dollar index) shows if the dollar is getting stronger against six other currencies.',
       ],
       [
-        { term: 'Exchange Rate', definition: 'The price of one currency expressed in terms of another. Determined by supply and demand in floating systems, or by government policy in fixed systems.', example: 'USD/JPY = 150 means $1 buys 150 Japanese yen. In 2012 it was 80, the yen has lost nearly half its dollar value.' },
-        { term: 'Floating Exchange Rate', definition: 'A currency whose value is determined by market forces, supply and demand from trade, investment, and speculation.', example: 'The EUR/USD moves constantly. It was 1.22 in January 2021 and fell to 0.96 by September 2022 (parity broken for first time in 20 years).' },
-        { term: 'Currency Peg', definition: 'A fixed exchange rate where a country\'s central bank maintains its currency at a set ratio to another currency, usually the USD.', example: 'Hong Kong has pegged its dollar to the USD at ~7.80 since 1983, buying/selling reserves to maintain the rate.' },
-        { term: 'DXY (Dollar Index)', definition: 'A weighted index measuring the USD against a basket of 6 major currencies (EUR 57.6%, JPY 13.6%, GBP 11.9%, CAD 9.1%, SEK 4.2%, CHF 3.6%).', example: 'DXY hit 114 in September 2022, a 20-year high, making the dollar the strongest currency in the world.' }
+        { term: 'Exchange Rate', definition: 'What one country’s money costs in another country’s money.', example: 'At 1.08, you hand over $1.08 and get one euro back.' },
+        { term: 'Floating Exchange Rate', definition: 'A price that moves by itself as people buy and sell the money.', example: 'It works like the price of concert tickets. It goes up when more people want them.' },
+        { term: 'Currency Peg', definition: 'A government promise to keep the exchange rate at one number.', example: 'It’s like holding a beach ball underwater. You can do it, until you can’t.' },
+        { term: 'DXY (Dollar Index)', definition: 'A score for the dollar against six other currencies. Higher means stronger.', example: 'In 2022 it hit 114. That was a great year to visit Europe with dollars.' }
       ],
       'Diagram showing currency pair mechanics: EUR/USD exchange with arrows showing how a rising rate means EUR strengthens and USD weakens, with import/export effects on both sides',
       undefined,
-      { type: 'comparison', title: 'Exchange Rate Mechanics', rows: [{ label: 'EUR', value: '1 EUR = $1.08', explain: 'Read it as a price tag on the euro: one euro costs one dollar and eight cents. If this number climbs to 1.15, the euro did not get better at anything, your dollars just buy less of it, and the same hotel room in Paris now costs you about 6 percent more.' }, { label: 'USD', value: '$1 = 0.93 EUR', explain: 'This is the identical trade written backwards: 1 divided by 1.08 is 0.93. Every quote has a twin like this one, which is why saying the dollar went up means nothing until you say what it went up against.' }], footer: '"fair value" of currencies', sentiment: 'positive' },
+      { type: 'flow', title: 'Why the Dollar Got Strong in 2022', nodes: [{ label: 'The Fed raised rates', value: 'Dollars earned more interest', sprite: 'bank', explain: 'Savers everywhere noticed.' }, { label: 'Everyone wanted dollars', value: 'To earn that interest', sprite: 'globe', explain: 'They had to trade in their own money to get them.' }, { label: 'The dollar went up', value: '27% in under two years', sprite: 'chart-up', explain: 'It’s supply and demand again. This time, the thing for sale is money.' }] },
       {
-        hint: 'Press each row of the pair. One quotes the euro in dollars, the other quotes the dollar in euros, and noticing they are the same number flipped is most of the trick.',
-        recap: 'An exchange rate is a price like any other price from lesson 2, set by who wants the currency and who is willing to sell it. That is why the Fed\'s 2022 rate hikes could push the DXY up 27 percent without anything changing inside America, and why that one number quietly reprices every import and export you met in lesson 6.',
+        recap: 'Money is something people buy, like shoes. When everyone wants dollars, the dollar’s price goes up.',
       }
     ),
   
     microCheck(
-      'The DXY (Dollar Index) rises from 100 to 114. What happens to U.S. exports and imports?',
-      ['Exports get cheaper for foreign buyers while imports get more expensive, because a stronger dollar lowers the price of American goods abroad', 'Both exports and imports get cheaper, since a rising dollar pushes down every price that the United States is involved in', 'Exports get more expensive for foreign buyers, imports get cheaper for Americans', 'Nothing changes, the DXY only matters to forex traders and has no effect on the actual price of traded goods'],
+      'The dollar gets much stronger. What happens to American companies that sell abroad, and to Americans who shop?',
+      ['Selling gets easier, and shopping costs more', 'Everything gets cheaper for everyone', 'Selling gets harder, and foreign things cost less', 'Nothing changes for anyone'],
       2,
-      'Correct! A stronger dollar (higher DXY) means American goods cost more in foreign currencies, hurting exporters like Boeing and Caterpillar. But imports become cheaper, a European car or Japanese electronics cost fewer dollars. This is exactly what happened in 2022 when the DXY hit 114.',
-      'A stronger dollar makes U.S. exports more expensive for foreign buyers (hurting American companies that sell abroad) while making imports cheaper for American consumers. Microsoft reported $595 million in lost revenue in Q4 2022 from the strong dollar alone.'
+      'A strong dollar makes American things look expensive to others. But your dollars buy more of what they make.',
+      'A strong dollar makes American things look expensive to others. But your dollars buy more of what they make.'
     ),
   
     interactiveGraph(
@@ -1944,22 +1934,22 @@ const lessons: PathwayLesson[] = [
       ['What triggered the August 2024 global market crash?','The Bank of Japan unexpectedly raised interest rates, triggering a massive unwind of the $4 trillion yen carry trade and causing global stock markets to plunge.', { stat: '$4T trade unwound', sprite: 'bank-run' }]
     ]),
   
-    ds('Order these events in the history of currency markets:',[
-      'Bretton Woods system establishes gold-backed dollar (1944)',
-      'Nixon ends gold convertibility, floating rates begin (1971)',
-      'George Soros breaks the Bank of England (1992)',
-      'Euro currency launches across 11 European nations (1999)',
-      'Swiss National Bank shocks markets by removing EUR/CHF peg (2015)',
-      'Japanese yen carry trade unwind crashes global markets (2024)'
+    ds('Put these moments in money history in order.',[
+      'The dollar gets tied to gold (1944)',
+      'America cuts the tie (1971)',
+      'George Soros bets against the pound (1992)',
+      'The euro launches (1999)',
+      'Switzerland drops its peg (2015)',
+      'The yen jumps and markets shake (2024)'
     ]),
   
-    sc('You\'re a U.S. company earning 40% of revenue in euros. The EUR/USD rate is currently 1.10 but analysts predict the euro could weaken to 0.95. What\'s your strategy?',[
-      {label:'Do nothing, exchange rate predictions are unreliable and hedging costs money',outcome:'While predictions are uncertain, ignoring a 14% potential currency loss on 40% of your revenue is reckless. That\'s a 5.6% hit to total revenue. Major companies like P&G and Microsoft actively hedge currency exposure.',correct:false},
-      {label:'Hedge your euro exposure using forward contracts, lock in today\'s rate for future euros',outcome:'Smart! Forward contracts let you sell euros at today\'s favorable rate regardless of what happens. If the euro falls to 0.95, you\'re protected. If it strengthens, you miss the upside, but hedging is about removing risk, not making bets. This is exactly what Fortune 500 companies do.',correct:true},
-      {label:'Convert all euro revenue to dollars immediately and stop selling in Europe',outcome:'Overreaction. You\'d lose 40% of your business to avoid a currency fluctuation. Hedging achieves protection without abandoning a market. Multinationals manage currency risk, they don\'t flee from it.',correct:false}
+    sc('Your American company earns 40% of its money in euros. Each euro is worth $1.10 today, but it might fall to $0.95. What do you do?',[
+      {label:'Nothing, since nobody can predict it',outcome:'True, nobody can. But if it does fall, you lose about 14% on all of those sales.',correct:false},
+      {label:'Lock in today’s rate for later',outcome:'Right. It’s called hedging. You might miss a gain, but you can’t get badly hurt.',correct:true},
+      {label:'Stop selling in Europe',outcome:'You’d throw away 40% of your business to dodge a problem you can fix.',correct:false}
     ]),
   
-    sl('In the Big Mac Index (Jan 2024), how much is a Big Mac in Switzerland worth in USD equivalent (making it the most expensive in the world)?',4,12,7.73,'$'),
+    sl('What did a Big Mac cost in Switzerland in July 2023, in dollars?',4,12,7.73,'$'),
   
     tf([
       {s:'The forex market trades $7.5 trillion daily, more than all stock markets combined',a:true},
@@ -1977,15 +1967,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('China has been accused of keeping the yuan artificially undervalued for decades. If the yuan is 42% undervalued (per the Big Mac Index), what are the economic consequences?',
+    q('Say China’s money is 42% cheaper than it should be. Who does that help?',
       [
-        'There are no real consequences, since the value of a currency has no effect on how cheap or expensive a country\'s exports are',
-        'Chinese exports are artificially cheap, flooding global markets and displacing manufacturing jobs in countries with fairly-valued currencies, while Chinese consumers pay more for imports',
-        'It only changes the price of a Big Mac in China and has no effect on real exports, factory jobs, or trade balances',
-        'An undervalued yuan makes Chinese goods more expensive abroad, which would actually shrink China\'s exports rather than boost them'
+        'Nobody, since it’s only a number',
+        'Factories in China that sell abroad',
+        'Chinese families buying foreign things',
+        'Factories in other countries'
       ],
       1,
-      'An undervalued yuan means Chinese goods are 42% cheaper than they "should" be in PPP terms. This gives Chinese exporters a massive advantage, which is why China became the world\'s manufacturing hub. But it comes at a cost: Chinese workers earn less in real terms (their yuan buys fewer imported goods), and trading partners lose manufacturing jobs. This is the core of U.S.-China trade tensions, currency valuation directly affects who wins and loses in global trade.'
+      'Their products look cheap to everyone else. But families in China pay more for anything from abroad.'
     ),
   
     simulationFinale(
@@ -2021,14 +2011,14 @@ const lessons: PathwayLesson[] = [
       'Currency crises follow a predictable pattern: capital flight -> currency depreciation -> inflation -> debt crisis -> political pressure for bad solutions (money printing, price controls, capital controls). The countries that recover fastest are those that raise rates to restore credibility, restructure unsustainable debt early, and protect vulnerable citizens without abandoning market mechanisms. Fighting the market (defending an unsustainable peg, printing money) always makes the crisis worse.'
     ),
   
-    summaryCards('Currency Markets & Exchange Rates', [
+    summaryCards('Why a Dollar Buys More in Some Places', [
       { takeaway: 'The forex market is the world\'s largest and most powerful financial market', detail: '$7.5 trillion traded daily. The USD is on one side of 88% of trades. U.S. monetary policy shakes every economy on Earth through exchange rate channels.' },
       { takeaway: 'Exchange rates create winners and losers', detail: 'A strong dollar helps U.S. consumers (cheap imports) but hurts U.S. exporters (expensive products abroad). Every currency move redistributes wealth between importers, exporters, debtors, and creditors.' },
       { takeaway: 'Fighting the market is futile', detail: 'The Bank of England (1992), Swiss National Bank (2015), and Turkey (2021) all learned that no central bank can indefinitely maintain an exchange rate that contradicts economic fundamentals. Markets always win.' }
     ]),
   
     whatsNext(
-      'Currency Markets & Exchange Rates',
+      'Why a Dollar Buys More in Some Places',
       'Emerging Markets & Economic Development',
       'Discover how nations transform from poor to prosperous, the rise of China, India\'s tech boom, South Korea\'s miracle, and the traps that keep some countries stuck in poverty despite abundant resources.',
       25
@@ -2054,13 +2044,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 9, EMERGING MARKETS & ECONOMIC DEVELOPMENT
   // ═══════════════════════════════════════════════════════════════
-  L(9,'Emerging Markets & Economic Development',45,[
+  L(9,'How Poor Countries Get Rich',45,[
     hookOpener(
-      'Emerging Markets & Economic Development',
-      'In 1980, China\'s GDP per capita was $307, less than many African countries today. By 2024, it reached $12,700, a 41x increase in a single generation. Over 800 million Chinese people were lifted out of extreme poverty, the largest economic transformation in human history. How did it happen, and can other countries replicate it?',
-      'By the end of this lesson, you\'ll understand how nations develop from poverty to prosperity, why some countries get stuck in the "middle-income trap," what the resource curse is, and how to evaluate emerging market investments.',
+      'How Poor Countries Get Rich',
+      'In 1960, the average person in South Korea made $158 a year. Today it’s about $35,000. It had no oil. How?',
+      'Learn what lifts a country up, and what makes it get stuck.',
       'Rising bar chart showing GDP per capita growth trajectories of China, South Korea, India, and Nigeria from 1980 to 2024 with diverging paths illustrating different development outcomes',
-      { type: 'line', title: 'GDP Per Capita Trajectories (1980-2024)', points: [{ label: 'South Korea', value: '$2K to $35K', explain: 'In 1980 South Korea was earning about $2,000 a person, roughly where Nigeria sits today. Forty-four years later it is $35,000. Same starting line as the bottom of this chart, completely different finish.' }, { label: 'China', value: '$200 to $12K', explain: 'China begins as the poorest line on this chart, about $200 a head, and ends just over five times above India. Every bit of that gap opened after 1980, inside one working lifetime.' }, { label: 'India', value: '$270 to $2.5K', explain: 'India multiplied income per person by about nine, which is real money for 1.4 billion people. It is still only a fifth of China\'s $12,700. Starting level with China in 1980 did not mean arriving level with it.' }, { label: 'Nigeria', value: '$870 to $1.6K', explain: 'Read this one against China. Nigeria started four times richer and ends nearly eight times poorer, and it pumped over $600 billion of oil in between. The line barely moves, which is the whole puzzle of this lesson.' }], trend: 'up', sentiment: 'positive' }
+      { type: 'bars', title: 'What the Average Person Makes in a Year', items: [{ label: 'South Korea', value: 35000, displayValue: 'About $35,000', sprite: 'graduation-cap', explain: 'It spent big on schools, then built things the world wanted.' }, { label: 'China', value: 12700, displayValue: 'About $13,000', sprite: 'factory', explain: 'In 1980 it was around $300.' }, { label: 'Nigeria', value: 1600, displayValue: 'Under $2,000', sprite: 'flame', explain: 'It has lots of oil. That didn’t make most people rich.' }], sentiment: 'positive' }
     ),
   
     stakesCard(
@@ -2074,32 +2064,31 @@ const lessons: PathwayLesson[] = [
   
     teachingSlide(
       'The development ladder',
-      'How Nations Transform From Poor to Prosperous',
+      'The Ladder Most Countries Climb',
       [
-        'Growth runs through four stages: farming, early factories, advanced manufacturing, innovation. Stage 1 means under $1,000 GDP per capita, output per person. Many countries stall midway: Argentina has been middle income over 100 years, Brazil since the 1950s.',
-      'South Korea earned $158 per person in 1960. It spent 4-5% of GDP on schools and built exporters Samsung, Hyundai and LG, hitting $35,000 by 2024, 220x more, from 60th poorest to 12th richest.'
+        'Countries climb from farms, to simple factories, to hard-to-make things, to new ideas. Foreign direct investment (fdi) helps: a foreign company builds a factory there.',
+        'A demographic dividend helps too: lots of workers, few retirees. Many get stuck in the middle-income trap. The human development index (hdi) also counts health and school.',
       ],
       [
-        { term: 'Foreign Direct Investment (FDI)', definition: 'When a company invests directly in facilities, equipment, or operations in another country. Unlike portfolio investment (buying stocks), FDI creates real productive capacity.', example: 'When Toyota builds a factory in Vietnam ($400M), that\'s FDI. It creates jobs, transfers technology, and builds local capacity. Vietnam attracted $36.6 billion in FDI in 2023.' },
-        { term: 'Middle-Income Trap', definition: 'When a country reaches middle-income status ($4,000-$12,000 GDP per capita) through manufacturing but fails to transition to innovation-driven growth.', example: 'Brazil hit middle-income status by the 1980s but has been stuck there for 40+ years. Its GDP per capita was $7,500 in 1980 (adjusted) and is $8,900 in 2024, barely any real progress in 44 years.' },
-        { term: 'Demographic Dividend', definition: 'The economic growth boost when a country\'s working-age population (15-64) grows faster than its dependent population (children + elderly), creating a large productive workforce relative to dependents.', example: 'India\'s median age is 28 (vs. China\'s 39 and Japan\'s 49). With 900 million people under 45, India is entering its demographic sweet spot, the same phase that powered China\'s boom.' },
-        { term: 'Human Development Index (HDI)', definition: 'A UN measure combining life expectancy, education, and income per capita. Captures development beyond just GDP.', example: 'Norway ranks #1 (HDI 0.961). The U.S. is #20 (0.921). Despite high GDP, U.S. lower life expectancy and education access pull it down. Qatar has high GDP but only ranks #42 in HDI.' }
+        { term: 'Foreign Direct Investment (FDI)', definition: 'When a company from one country builds or buys something real in another.', example: 'Samsung builds a phone factory in Vietnam and hires thousands of people.' },
+        { term: 'Middle-Income Trap', definition: 'Getting stuck halfway: too expensive for cheap work, and not ready for the hard stuff.', example: 'You’re too old for the kids’ team and not good enough for the varsity team yet.' },
+        { term: 'Demographic Dividend', definition: 'The boost a country gets when most of its people are old enough to work.', example: 'A family where everyone is old enough to have a job, and nobody needs a babysitter.' },
+        { term: 'Human Development Index (HDI)', definition: 'A score that mixes income, health and years of school.', example: 'It’s like a report card with three subjects, not only math.' }
       ],
       'Staircase diagram showing 4 development stages: Agriculture -> Early Industry -> Advanced Manufacturing -> Innovation Economy, with examples of countries at each stage and arrows showing successful transitions (South Korea) vs countries stuck at middle stages (Brazil)',
       undefined,
-      { type: 'comparison', title: 'The Development Ladder', rows: [{ label: 'Stage 1', value: 'Agriculture', explain: 'Stage 1 is under $1,000 a year per person, about $2.70 a day to cover food, shelter and everything else. Nearly everyone farms here, because when food is scarce, growing it takes the entire workforce.' }, { label: 'Stage 2', value: 'Early Industry', explain: 'This is where wages jump first. A worker moving from a rice field to a Toyota plant in Vietnam multiplies their pay, which is why Vietnam took in $36.6 billion of foreign direct investment in 2023 chasing exactly this rung.' }, { label: 'Stage 3', value: 'Advanced Mfg', explain: 'This is the rung most countries never leave. Brazil was at $7,500 per person in 1980 and $8,900 in 2024, so 44 years bought it almost nothing. Cheap labor carries you here and then stops working, because someone cheaper always shows up.' }, { label: 'Stage 4', value: 'Innovation', explain: 'The top rung is not built out of factories, it is built out of people. South Korea put 4 to 5% of GDP into schools for decades and ended up owning Samsung. That spending is why it sits at $35,000 while Brazil sits at $8,900.' }], sentiment: 'positive' },
+      { type: 'flow', title: 'Climbing the Ladder', nodes: [{ label: 'Farms', value: 'Most people grow food', sprite: 'seedling', explain: 'Nearly every rich country started here.' }, { label: 'Simple factories', value: 'Clothes, shoes, toys', sprite: 'price-tag', explain: 'The work is cheap, so the world shows up.' }, { label: 'Hard things', value: 'Cars, chips, phones', sprite: 'factory', explain: 'This is where many countries get stuck.' }, { label: 'New ideas', value: 'Design, software, medicine', sprite: 'lightbulb', explain: 'Now you’re inventing things, and not only building them.' }] },
       {
-        hint: 'Press each rung of the ladder. Every one tells you what a person actually earns there and why so many countries stop climbing before the top.',
-        recap: 'Here is the line to keep: South Korea and Nigeria were both poor in 1960, and the one with no oil at all is now about 22 times richer per person, $35,000 against $1,600. What moves a country up this ladder is schools and rules that let exporters compete, not what is buried under the ground. Lesson 6 showed you that trade lets a country sell into demand far bigger than its own, and that is exactly what Stage 2 and Stage 3 are made of.',
+        recap: 'South Korea had no oil, but it had schools. What’s in people’s heads beats what’s in the ground.',
       }
     ),
   
     microCheck(
-      'South Korea\'s GDP per capita was $158 in 1960, poorer than Ghana. By 2024 it reached $35,000. What was the PRIMARY driver of this transformation?',
-      ['Natural resource wealth, since South Korea struck oil and minerals that paid for everything else it built', 'Foreign aid from the United States, which simply handed South Korea enough cash to lift its whole population', 'Massive investment in education and export-oriented industrialization, backed by strong institutions', 'Copying other countries\' products without ever building its own industries or training its own engineers'],
+      'In 1960, South Korea was poorer than Ghana. What changed it the most?',
+      ['It found lots of oil and gold', 'Other countries gave it all the money it needed', 'Good schools, and selling to the world', 'It got lucky with the weather'],
       2,
-      'Correct! South Korea invested 4-5% of GDP in education, built export champions (Samsung, Hyundai, LG) that competed globally, and developed strong property rights and rule of law. Human capital + export discipline + institutions = development. Natural resources were minimal, South Korea proved you don\'t need oil to get rich.',
-      'South Korea\'s miracle was driven by education (human capital), export-oriented manufacturing (competition forced efficiency), and institutions (property rights, rule of law). It deliberately invested in people and industries, not natural resources.'
+      'Trained workers and companies like Samsung and Hyundai had to compete with the whole world. That made them good.',
+      'Trained workers and companies like Samsung and Hyundai had to compete with the whole world. That made them good.'
     ),
   
     interactiveGraph(
@@ -2188,22 +2177,22 @@ const lessons: PathwayLesson[] = [
       ['What percentage of Grameen Bank borrowers are women?','97% of the 9.4 million borrowers. Muhammad Yunus proved that poor women are excellent credit risks, Grameen\'s repayment rate is 97%, higher than most commercial banks.', { stat: '97% paid back', sprite: 'handshake' }]
     ]),
   
-    ds('Order these countries by GDP per capita from lowest to highest (2024 data):',[
-      'Nigeria, $1,600 (resource-rich but resource-cursed)',
-      'India, $2,500 (early in demographic dividend)',
-      'Vietnam, $4,300 (manufacturing surge, heavy FDI)',
-      'China, $12,700 (approaching middle-income trap threshold)',
-      'South Korea, $35,000 (broke through to innovation economy)',
-      'United States, $80,000 (world\'s largest innovation economy)'
+    ds('Order these by what the average person makes, lowest first.',[
+      'Nigeria: under $2,000',
+      'India: around $2,500',
+      'Vietnam: over $4,000',
+      'China: around $13,000',
+      'South Korea: around $35,000',
+      'United States: over $80,000'
     ]),
   
-    sc('You\'re advising a small African country that just discovered massive offshore oil reserves. Estimated value: $500 billion over 30 years. How should the country manage this windfall?',[
-      {label:'Spend the oil revenue immediately on infrastructure and public services, the country desperately needs development',outcome:'This is how the resource curse starts. Sudden spending spikes cause inflation, currency appreciation kills other industries (Dutch Disease), and when oil prices drop, the country faces fiscal crisis with nothing to show for it. This is exactly what Nigeria, Venezuela, and others did, and it ended in poverty.',correct:false},
-      {label:'Create a sovereign wealth fund (like Norway) that saves 80% of oil revenue and invests it globally, spending only the returns, while using 20% for education and institutional development',outcome:'Excellent! Norway\'s model preserves wealth for future generations, prevents Dutch Disease by limiting local spending, and the 20% invested in education builds the human capital needed for long-term development. Botswana used a similar approach with diamond revenue and became Africa\'s most stable, prosperous non-oil economy.',correct:true},
-      {label:'Sell the oil rights to foreign companies and distribute cash directly to all citizens',outcome:'Direct cash distribution avoids corruption but doesn\'t build productive capacity. Citizens spend the money, it flows out for imports, and when the oil runs out, the country has nothing. Alaska\'s Permanent Fund dividend shows this can work as a SUPPLEMENT to institutional investment, but not as the sole strategy.',correct:false}
+    sc('A small country just found oil worth $500 billion. You’re the advisor. What should it do?',[
+      {label:'Spend it all right away on roads and hospitals',outcome:'It sounds kind, but a flood of cash makes prices jump. When the oil runs low, the money is gone.',correct:false},
+      {label:'Save most of it, and spend some on schools',outcome:'Right. Norway did this. The savings keep paying, long after the oil is gone.',correct:true},
+      {label:'Let a foreign company have it and hand out cash',outcome:'People get some money now, but nothing gets built for later.',correct:false}
     ]),
   
-    sl('What is India\'s median age (2024), reflecting its enormous demographic dividend potential?',18,45,28,'years'),
+    sl('Half of India is younger than what age?',18,45,28,'years'),
   
     tf([
       {s:'Natural resources always make countries richer',a:false},
@@ -2221,15 +2210,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('Vietnam\'s GDP per capita was $400 in 2000 and reached $4,300 by 2024, growing 10x in 24 years. Samsung, Intel, and Apple now have major manufacturing operations there. Based on development economics, what is Vietnam\'s biggest risk going forward?',
+    q('Vietnam grew fast by making things cheaply for the world. What’s its biggest danger now?',
       [
-        'Running out of workers, since Vietnam\'s population of 100 million is far too small to staff a modern manufacturing economy',
-        'The middle-income trap: as wages rise, cheap-labor manufacturing becomes uncompetitive, and Vietnam must develop innovation capacity, strong universities, and IP to transition to higher-value industries',
-        'A crash in oil prices, because Vietnam\'s economy is built on energy exports rather than on factory production',
-        'Vietnam faces no real economic risk at all, because once foreign investment arrives it guarantees permanent growth'
+        'It will run out of factory workers soon',
+        'Pay rises, so factories move away',
+        'Too many tourists will show up',
+        'It will sell too much to others'
       ],
       1,
-      'Vietnam\'s current growth model (cheap labor + FDI + manufacturing) is exactly what lifted China and South Korea. But every country hits a ceiling when wages rise enough to lose the cheap-labor advantage. The middle-income trap catches countries that can\'t transition to innovation. Vietnam must invest heavily in education, R&D, and institutions in the next 10-15 years, or end up like Thailand and Malaysia, stuck at middle income for decades.'
+      'That’s the middle-income trap. To keep climbing, it has to learn to make harder things.'
     ),
   
     simulationFinale(
@@ -2273,14 +2262,14 @@ const lessons: PathwayLesson[] = [
       'Economic development isn\'t about one magic policy, it\'s about getting the fundamentals right simultaneously: human capital (education), productive investment (FDI with technology transfer), infrastructure (connecting the whole country), institutions (rule of law, property rights, anti-corruption), and resource management (sovereign wealth funds, not spending sprees). The countries that succeed (South Korea, China, Vietnam) do ALL of these. The ones that focus on just one (Nigeria on resources, Argentina on redistribution) get stuck.'
     ),
   
-    summaryCards('Emerging Markets & Economic Development', [
+    summaryCards('How Poor Countries Get Rich', [
       { takeaway: 'Development follows a predictable ladder, but the middle-income trap catches many', detail: 'Agriculture -> manufacturing -> advanced industry -> innovation. South Korea climbed all four stages in one generation. Argentina, Brazil, and dozens of others got stuck at stage 2-3 for decades.' },
       { takeaway: 'Institutions and human capital matter more than natural resources', detail: 'Nigeria ($600B+ oil) is poorer than resource-free South Korea ($35K GDP per capita). Norway avoided the curse with strong institutions and a sovereign wealth fund. Development is built on people and rules, not rocks and oil.' },
       { takeaway: 'India\'s demographic dividend could power the next global economic transformation', detail: 'With a median age of 28 and 900 million people under 45, India is where China was in 1990. If it invests in education and jobs, the potential is extraordinary. If it doesn\'t, the "dividend" becomes a "time bomb."' }
     ]),
   
     whatsNext(
-      'Emerging Markets & Economic Development',
+      'How Poor Countries Get Rich',
       'Global Economics Foundations Checkpoint',
       'Connect everything you\'ve learned, supply and demand, monetary policy, GDP, inflation, trade, currencies, and development, into a unified framework for understanding how the global economy works as an interconnected system.',
       30
@@ -2306,13 +2295,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 10, GLOBAL ECONOMICS CAPSTONE
   // ═══════════════════════════════════════════════════════════════
-  L(10,'Global Economics Foundations Checkpoint',50,[
+  L(10,'When One Bank Shook the World',50,[
     hookOpener(
-      'Global Economics Foundations Checkpoint',
-      'In September 2008, the collapse of a single investment bank, Lehman Brothers, triggered a chain reaction that wiped $17 trillion from the global stock market in 11 months, caused 8.7 million Americans to lose their jobs, crashed housing prices 33%, and pushed the entire world into the worst recession since the 1930s. Every concept you\'ve learned, supply and demand, monetary policy, trade, currencies, fiscal policy, development, was involved. This is your moment to connect it all.',
-      'By the end of this capstone, you\'ll synthesize everything from the Global Economics course into a unified framework for understanding how the world economy works as an interconnected system, and how to think like an economist about any economic event.',
+      'When One Bank Shook the World',
+      'In September 2008, one bank in New York failed. Within months, workers in Detroit, Spain and China lost their jobs. How does one bank do that?',
+      'Follow one shock around the world, and see how everything you’ve learned connects.',
       'Interconnected web diagram showing all major economic concepts (supply/demand, Fed, GDP, inflation, trade, fiscal policy, currencies, emerging markets) linked together with the 2008 crisis at the center showing how each concept played a role',
-      { type: 'flow', title: 'Global economics: everything connects', nodes: [{ label: '2008 CRISIS', value: '', sprite: 'bank-run', explain: 'It sits in the middle because it is not one topic, it is all of them at once: $17 trillion of global stock value gone in 11 months and 8.7 million American jobs. Every arrow around this circle points inward, which is why no single lesson could explain it on its own.' }, { label: 'Supply &amp; Demand', value: '', color: '#10B981', sprite: 'scales', explain: 'Lesson 2 said price is where buyers and sellers meet. Houses rose 124% while wages stayed flat, so the buyers were not richer, they were borrowing. Demand built on credit vanishes the moment the credit does, and then the price has nothing under it.' }, { label: 'The Fed', value: '', color: '#F59E0B', sprite: 'vault', explain: 'The same institution set the 1% that fed the boom and the 0% that fought the bust. Lesson 3 called that a tool. The crisis showed it is a tool that works in both directions, and nobody rings a bell when you have used too much of it.' }, { label: 'Infla- tion', value: '', color: '#EF4444', sprite: 'inflation', explain: 'Lesson 5 taught rising prices, and in 2008 the danger ran the other way. Prices fell, and falling prices make people wait to buy, which drops demand further. That loop is why the Fed went all the way to zero instead of stopping near 2%.' }, { label: 'Curren- cies', value: '', color: '#B862ED', sprite: 'coin', explain: 'The crisis began in American mortgages and the dollar went up anyway. Frightened money worldwide buys dollars, so the country at fault ended the panic with a stronger currency. Lesson 8 called that the reserve currency privilege.' }, { label: 'Trade Policy', value: '', color: '#10B981', sprite: 'plane', explain: 'World trade fell 12% in 2009 without a single new tariff causing it. Orders simply stopped, and lesson 6 explains why: trade is demand wearing a passport, so when American and European buyers freeze, factories in China and Japan go quiet.' }, { label: 'Fiscal Policy', value: '', color: '#F59E0B', sprite: 'tax-form', explain: '$831 billion came from Congress, not from the Fed. Lesson 7 drew that line: the Fed lends and can pull the money back, spending is voted on and is gone. In 2008 both ran at full power at the same time, which almost never happens.' }, { label: 'GDP Growth', value: '', color: '#EF4444', sprite: 'chart-up', explain: 'GDP is the scoreboard, not a cause. Lesson 4 built it from consumption, investment, government and net exports, and in 2008 the first two collapsed while the third was pushed up on purpose to fill the hole. Output only got back to its old level in 2011.' }], sprite: 'network' }
+      { type: 'flow', title: 'One Shock Travels', nodes: [{ label: 'Home prices fall', value: 'By about a third', sprite: 'house', explain: 'Many people now owed more than their house was worth.' }, { label: 'Banks lose money', value: 'They had bet on those homes', sprite: 'bank', explain: 'Lehman Brothers went broke in a weekend.' }, { label: 'Loans dry up', value: 'Nobody trusts anybody', sprite: 'lock', explain: 'Even healthy companies couldn’t borrow.' }, { label: 'People lose jobs', value: '8.7 million in America', sprite: 'crowd', explain: 'Then they stopped shopping, and it spread to other countries.' }] }
     ),
   
     stakesCard(
@@ -2326,32 +2315,31 @@ const lessons: PathwayLesson[] = [
   
     teachingSlide(
       'The big picture',
-      'How the Global Economy Works as One System',
+      'Everything Is Connected',
       [
-        'The Federal Reserve, America\'s central bank, held rates at 1% in 2003-2004. Cheap credit inflated housing. In 2008 prices fell 33%, Lehman Brothers and Bear Stearns collapsed, world trade fell 12% in 2009, and US unemployment hit 10%.',
-      'The fix used every tool: the Fed cut rates to 0%, bought $4.5 trillion in bonds (quantitative easing), and Congress passed $831 billion (ARRA). The G20\'s 20 nations coordinated; the WTO stopped a 1930s-style trade war. Only coordination works.'
+        'Banks lend to each other, and countries trade with each other. So when one falls, others can too. That’s systemic risk. The ups and downs are called the economic cycle.',
+        'To stop it, the Fed cut rates and bought bonds, which is quantitative easing (qe). Some countries later pulled apart. That’s de-globalization.',
       ],
       [
-        { term: 'Systemic Risk', definition: 'The risk that the failure of one institution or market triggers a cascade of failures throughout the entire financial system, a domino effect.', example: 'Lehman Brothers\' bankruptcy in 2008 froze global credit markets because banks worldwide held Lehman\'s securities. One failure threatened the entire global financial system.' },
-        { term: 'Quantitative Easing (QE)', definition: 'When a central bank buys government bonds and other securities to inject money into the economy, lowering long-term interest rates when short-term rates are already at zero.', example: 'The Fed\'s QE programs purchased $4.5 trillion in bonds (2008-2014), the ECB bought $3 trillion in euros, and the Bank of Japan bought so many bonds it owns over 50% of all Japanese government debt.' },
-        { term: 'De-globalization', definition: 'The trend of countries reducing economic interdependence through trade barriers, supply chain reshoring, and political nationalism, reversing decades of globalization.', example: 'COVID revealed fragile supply chains (semiconductor shortages, medicine dependencies). The U.S. CHIPS Act ($52B) and Inflation Reduction Act ($369B) incentivize domestic production. "Friend-shoring" replaces "offshoring."' },
-        { term: 'Economic Cycle', definition: 'The recurring pattern of expansion (growth), peak, contraction (recession), and trough. Understanding where you are in the cycle is essential for investment, career, and policy decisions.', example: 'The U.S. has experienced 12 recessions since 1945, lasting an average of 10 months. Expansions last an average of 5 years. The 2009-2020 expansion was the longest in history (128 months).' }
+        { term: 'Systemic Risk', definition: 'The danger that one failure knocks over everything it’s connected to.', example: 'One kid gets sick at a sleepover, and by Monday half the class is out.' },
+        { term: 'Quantitative Easing (QE)', definition: 'When a central bank creates money and buys bonds with it, to make loans cheaper.', example: 'The Fed’s rate was already near zero, so it needed another tool.' },
+        { term: 'De-globalization', definition: 'When countries trade less with each other and make more at home.', example: 'A company moves its factory from China back to Ohio.' },
+        { term: 'Economic Cycle', definition: 'The way economies grow, slow down, shrink, and then grow again.', example: 'It’s like seasons, except nobody can tell you when winter starts.' }
       ],
       'Circular flow diagram showing how monetary policy, fiscal policy, trade, currencies, supply/demand, GDP, inflation, and development all connect through feedback loops, with the 2008 crisis as a case study of cascade failure',
       undefined,
-      { type: 'flow', title: 'How 2008 cascaded, and how policy answered', nodes: [{ label: 'Cheap credit', value: 'Fed at 1%, 2003-2004', sprite: 'credit-card', explain: 'One percent was the lowest the Fed had gone in almost fifty years, and it was aimed at the dot com crash, not at housing. Cheap borrowing does not get to choose where it lands, and it landed on houses.' }, { label: 'Housing bubble', sprite: 'house', explain: 'Home prices rose 124% from 1997 to 2006 while wages barely moved. That gap is the whole definition of a bubble: the thing costs far more, but the people buying it do not earn more.' }, { label: 'Home prices fall 33%', sprite: 'chart-down', explain: 'A third off wipes out anyone who put 20% down, because the loan does not shrink when the house does. Millions of owners suddenly owed more than the place was worth.' }, { label: 'Banks collapse', value: 'Lehman, Bear Stearns', sprite: 'crack', explain: 'Lehman was 158 years old and it was gone in a weekend. Banks in Iceland and Britain fell with it because they held the same American mortgage paper, which is what makes this systemic rather than local.' }, { label: 'Fed cuts to 0% and starts QE', value: '$4.5T', sprite: 'bank', explain: 'Cutting to 0% used up the normal tool within months, so the Fed started buying bonds instead. $4.5 trillion is roughly a third of everything the US economy produced in a year at the time.' }, { label: 'Fiscal stimulus', value: '$831B', sprite: 'stack-cash', explain: 'This is Congress spending, not the Fed lending, and that split is the difference between lesson 3 and lesson 7. $831 billion is about 6% of one year of US output, spent to replace the demand consumers had stopped generating.' }, { label: 'G20 coordinates across 20 nations', sprite: 'handshake', explain: 'In the 1930s every country raised tariffs to protect itself and world trade fell by roughly two thirds. In 2009 the G20 agreed not to, and trade fell 12% and then recovered. Same shock, opposite choice.' }], footer: 'GDP was back to pre-crisis levels by 2011.' },
+      { type: 'flow', title: 'How They Stopped the Fall', nodes: [{ label: 'The Fed cuts rates', value: 'All the way to about 0%', sprite: 'bank', explain: 'Borrowing got as cheap as it could get.' }, { label: 'The Fed buys bonds', value: 'Trillions of dollars’ worth', sprite: 'stack-cash', explain: 'That pushed even more money into the system.' }, { label: 'Congress spends', value: '$831 billion', sprite: 'bill', explain: 'Tax cuts, roads and help for people without jobs.' }, { label: 'Countries team up', value: 'The G20 met and agreed', sprite: 'globe', explain: 'They promised not to start a trade fight, like countries did in the 1930s.' }] },
       {
-        hint: 'Press each box in the chain. It runs from one interest rate set in 2003 to a twenty nation rescue in 2009, and every box is a topic you already studied on its own.',
-        recap: 'One rate decision, 1% in 2003, became a 124% price run, a 33% crash, dead banks, then $4.5 trillion of Fed buying and $831 billion from Congress. Read left to right and you are reading the whole course: supply and demand from lesson 2, the Fed from lesson 3, trade from lesson 6, fiscal policy from lesson 7. They were never separate subjects, only different points along the same arrow.',
+        recap: 'The world economy is like a row of bikes. Push one over and the rest can fall, unless somebody catches one in time.',
       }
     ),
   
     microCheck(
-      'In 2022, the Fed raised rates aggressively to fight inflation. Trace the global chain reaction: what happened to (1) the dollar, (2) emerging market debt, and (3) global commodity prices?',
-      ['The dollar, emerging market debt costs, and commodity prices all rose together in a single coordinated move, because rate hikes lift every price at once','(1) Dollar strengthened (DXY hit 114), (2) EM debt in dollars became more expensive and several countries faced crises (Sri Lanka, Ghana), (3) Commodity prices initially rose then fell as dollar strength and slowing global demand reduced buying power','Nothing happened outside the United States at all, because Federal Reserve policy is contained entirely within America and never reaches foreign economies','(1) The dollar weakened, (2) emerging market debt became easier to repay, and (3) commodity prices soared, since rate hikes always loosen global financial conditions'],
+      'In 2022, the Fed raised its rate fast. What happened to the dollar, and to poorer countries that owed dollars?',
+      ['The dollar fell, and their debt got easier','The dollar rose, and their debt got harder to pay','Nothing changed outside of America at all','The dollar rose, and their debt went away'],
       1,
-      'Correct! This chain demonstrates systems thinking. The Fed hiked rates -> dollar surged -> emerging markets with dollar debt suffered (Sri Lanka defaulted, Ghana restructured, Egypt devalued) -> a strong dollar and slower growth reduced commodity demand -> oil fell from $120 to $70. One policy decision in Washington created cascading effects across every continent.',
-      'The Fed\'s 2022 rate hikes demonstrate how interconnected the global economy is. Higher U.S. rates strengthened the dollar (DXY hit 114), crushed emerging markets with dollar debt (Sri Lanka defaulted), and eventually cooled commodity prices. Every concept you learned, monetary policy, currencies, trade, development, was involved.'
+      'They had to spend more of their own money to get each dollar. Sri Lanka couldn’t, and it stopped paying in 2022.',
+      'They had to spend more of their own money to get each dollar. Sri Lanka couldn’t, and it stopped paying in 2022.'
     ),
   
     interactiveGraph(
@@ -2440,22 +2428,22 @@ const lessons: PathwayLesson[] = [
       ['Why does the Fed\'s interest rate affect every country on Earth?','Higher U.S. rates strengthen the dollar (attracting global capital), which makes dollar-denominated debt more expensive for emerging markets, raises commodity prices in local currencies, and can trigger capital outflows from developing nations.', { stat: 'Every country', sprite: 'magnet' }]
     ]),
   
-    ds('Order the chain reaction when the Fed raises interest rates:',[
-      'Fed announces rate hike, U.S. bond yields rise',
-      'Global capital flows toward higher U.S. returns, dollar strengthens (DXY rises)',
-      'Emerging market currencies weaken as capital leaves for U.S. assets',
-      'Dollar-denominated debt becomes more expensive for emerging markets',
-      'Emerging markets raise their own rates defensively, slowing their economies',
-      'Reduced global demand lowers commodity prices, oil exporters face budget pressures'
+    ds('The Fed raises its rate. How does that travel around the world?',[
+      'The Fed raises its rate',
+      'Savers everywhere want dollars',
+      'The dollar gets stronger',
+      'Debts in dollars get harder to pay',
+      'Poorer countries raise their rates too',
+      'Their economies slow down'
     ]),
   
-    sc('It\'s 2025. Inflation is 6%, unemployment is 4%, GDP growth is 2%, and the national debt is 120% of GDP. You\'re an economic advisor. The president asks: should we prioritize fighting inflation, stimulating growth, or reducing the debt?',[
-      {label:'Cut interest rates and increase spending to boost growth to 4%, worry about inflation later',outcome:'With inflation at 6%, cutting rates and increasing spending would pour gasoline on the fire. The 1970s proved that ignoring inflation leads to stagflation, high inflation AND stagnation. Inflation always needs to be addressed first because it erodes wages, savings, and economic stability for everyone.',correct:false},
-      {label:'Prioritize inflation: maintain tight monetary policy (high rates) to bring inflation to 2%, use targeted fiscal support for the most affected populations, and address debt gradually through growth-oriented reforms',outcome:'This is the textbook response and what most successful economies have done. Paul Volcker crushed 13% inflation with high rates in 1980-1982, it caused a recession but set the stage for 20 years of growth. Inflation is the #1 priority because it\'s a hidden tax on everyone, especially the poor. Debt is a long-term problem best addressed through growth, not austerity during a challenging period.',correct:true},
-      {label:'Slash government spending by 30% to reduce the debt from 120% to 80% of GDP as fast as possible',outcome:'Austerity during economic stress is counterproductive. Greece tried this after 2010: GDP fell 25%, unemployment hit 27%, and the debt-to-GDP ratio actually INCREASED because the economy shrank faster than the debt. The UK\'s post-2010 austerity slowed its recovery by years compared to the U.S. Timing matters, aggressive debt reduction is best done during expansions, not during periods of economic stress.',correct:false}
+    sc('Prices are rising 6% a year. Almost everyone has a job. The country owes a lot of money. What do you fix first?',[
+      {label:'Cut rates, so the economy grows faster',outcome:'Prices are already running away. Cheaper loans would pour fuel on that.',correct:false},
+      {label:'Prices, by keeping rates high for now',outcome:'Right. Jobs are fine, so they can handle it. You can work on the debt slowly, later.',correct:true},
+      {label:'The debt, by cutting spending 30% right away',outcome:'Cuts that big can start a slump. Then less tax comes in, and the debt gets worse.',correct:false}
     ]),
   
-    sl('How much did global stock markets lose in total during the 2008-2009 financial crisis?',5,30,17,'$ trillion'),
+    sl('How much did the world’s stock markets lose in the 2008 crash?',5,30,17,'$ trillion'),
   
     tf([
       {s:'The 2008 financial crisis started in the U.S. but affected every continent on Earth',a:true},
@@ -2473,15 +2461,15 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // PHASE 4, APPLY
-    q('You\'re an economist analyzing the current global landscape: U.S.-China decoupling, AI automation, aging populations in developed nations, climate change costs, and emerging market demographic dividends. Which combination of economic concepts best helps you analyze the next decade?',
+    q('You want to know what happens when America and China trade less. What’s the best way to think about it?',
       [
-        'Just supply and demand, since every economic question, including AI and aging populations, ultimately reduces to the price of goods',
-        'Just monetary policy, since the Federal Reserve controls interest rates and that single lever determines every outcome over the next decade',
-        'Systems thinking: trade policy (decoupling), technological change (AI), demographics (aging vs. dividends), fiscal capacity (climate investment), currency dynamics (USD vs. yuan), and development economics (who captures AI benefits), all interacting simultaneously',
-        'None of them, because the modern economy has become far too complex for any framework or combination of concepts to analyze usefully'
+        'Look only at supply and demand',
+        'Look only at what the Fed does, since it runs the money',
+        'Follow it through trade, prices, jobs and money',
+        'Ignore it, because nobody can ever know'
       ],
       2,
-      'The whole point of this course has been building toward systems thinking. U.S.-China decoupling (trade policy) intersects with AI (productivity/unemployment), which intersects with demographics (who has workers to implement AI), which intersects with fiscal capacity (who can afford the transition), which intersects with currencies (dollar vs. yuan rivalry), which intersects with development (will AI help or hurt emerging markets). No single framework is sufficient, you need all of them working together. That\'s thinking like an economist.'
+      'One change touches everything. Follow it step by step, and ask who gets helped and who gets hurt.'
     ),
   
     simulationFinale(
@@ -2525,14 +2513,14 @@ const lessons: PathwayLesson[] = [
       'Thinking like a global economist means embracing complexity and trade-offs. Every decision has consequences across multiple dimensions: growth, inequality, security, environment, fiscal health, and international competitiveness. The economists who advised the worst policies in history made one common mistake, they optimized for a single variable (growth, or debt reduction, or equality) while ignoring the system. The best economists hold multiple variables in their head simultaneously and seek solutions that balance competing needs. That\'s what you\'ve learned to do in this course.'
     ),
   
-    summaryCards('Global Economics Foundations Checkpoint', [
+    summaryCards('When One Bank Shook the World', [
       { takeaway: 'The global economy is an interconnected system, not a collection of isolated topics', detail: 'When the Fed raises rates, it affects the dollar, emerging markets, trade, commodities, and GDP worldwide. The 2008 crisis proved that a housing bubble in the U.S. can crash economies in Iceland, trigger bank runs in Britain, and cause recessions across Asia. Systems thinking is the ultimate economic skill.' },
       { takeaway: 'Every economic policy response creates trade-offs and future consequences', detail: 'Low rates after 2001 created the 2008 housing bubble. QE after 2008 created the 2022 inflation surge. COVID stimulus prevented a depression but raised inflation to 9.1%. There are no free lunches in economics, only trade-offs understood by those who think like economists.' },
       { takeaway: 'The tools you\'ve learned equip you to analyze any economic event', detail: 'Supply and demand, monetary and fiscal policy, GDP and inflation, trade, currencies, and development economics, together, these concepts form a complete toolkit for understanding any economic event, from a local business closing to a global financial crisis.' }
     ]),
   
     whatsNext(
-      'Global Economics Foundations Checkpoint',
+      'When One Bank Shook the World',
       'Labor Markets & Employment',
       'You have completed the foundations block. The course now continues into its advanced block, starting with labor markets, from wage determination and unemployment to the gig economy and the future of work in the age of AI.',
       25
@@ -2558,14 +2546,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 11, LABOR MARKETS & EMPLOYMENT
   // ═══════════════════════════════════════════════════════════════
-  L(11,'Labor Markets & Employment',35,[
+  L(11,'Who Decides What You Get Paid?',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Labor Markets & Employment',
-      'In April 2020, the U.S. economy lost 20.5 million jobs in a single month, more than in any year during the Great Depression. Yet by 2023, unemployment had dropped to 3.4%, the lowest since 1969. Labor markets are the most personal part of economics, they determine your paycheck, your career options, and your economic future.',
-      'By the end of this lesson, you\'ll understand how wages are set, what causes unemployment, how the gig economy is transforming work, and why your skills determine your earning power in the modern economy.',
+      'Who Decides What You Get Paid?',
+      'A nurse saves lives. A software engineer fixes apps. So why does the engineer often earn more?',
+      'Learn what sets your paycheck, and how to move it.',
       'Dashboard showing unemployment rate plunging from 14.7% in April 2020 to 3.4% in 2023, with job openings and wage growth indicators',
-      { type: 'line', title: 'U.S. Unemployment Rate: 2019-2024', points: [{ label: '2019', value: '3.5%', explain: '3.5 percent sounds like almost nobody, but it is still about 5.8 million people looking for work. Economists call this full employment, because some churn never goes away.' }, { label: 'Apr 2020', value: '14.7%', explain: 'The rate climbed more than 11 points in four weeks. In 2008 it took two full years to move that far, so this was the same damage compressed into one month.' }, { label: '2023', value: '3.4%', explain: 'Three years to get back below the 2019 number. After 2008 it took ten years, and the difference was that the jobs were paused by a shutdown, not destroyed by broken demand.' }], trend: 'down', sentiment: 'positive' }
+      { type: 'comparison', title: 'America’s Wild Job Ride', rows: [{ label: 'Early 2020', value: '3.5% out of work', explain: 'Almost everyone who wanted a job had one.' }, { label: 'April 2020', value: '14.7% out of work', explain: 'COVID wiped out 20.5 million jobs in one month.' }, { label: '2023', value: '3.4% out of work', explain: 'That was the lowest since 1969.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -2580,16 +2568,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The basics',
-      'How Labor Markets Work: Supply, Demand & Wages',
+      'Your Paycheck Is a Price',
       [
-        'Wages come from supply and demand: employers demand workers, workers supply skills. Where they meet sets the wage. A Google software engineer earns $250K+ because elite coders are rare; a cashier earns $30K because that supply is large.',
-      'Three kinds of unemployment: frictional, between jobs, which is normal; structural, a skills mismatch like coal miners in a green economy, needing retraining; cyclical, caused by recessions like COVID layoffs. The U.S. natural rate sits near 4%.'
+        'Labor demand is how many workers companies want. Labor supply is how many people can do the job. If lots of companies want you and few people can do it, you earn more.',
+        'Frictional unemployment is a short break between jobs. Structural unemployment is worse: your skill isn’t needed anymore.',
       ],
       [
-        { term: 'Labor Demand', definition: 'The quantity of workers employers want to hire at various wage levels. Higher wages = fewer workers demanded (all else equal).', example: 'When minimum wage rose from $7.25 to $15 in some states, some fast-food chains accelerated adoption of self-ordering kiosks, substituting capital for labor.' },
-        { term: 'Labor Supply', definition: 'The quantity of workers willing to work at various wage levels. Higher wages = more people willing to work.', example: 'When Amazon raised its warehouse wages to $18/hr in 2022, applications surged 30%, higher wages attract more supply.' },
-        { term: 'Frictional Unemployment', definition: 'Short-term unemployment that occurs when workers are transitioning between jobs. Considered healthy and inevitable in a dynamic economy.', example: 'A marketing manager quits their $80K job to search for a $100K role. They\'re "unemployed" for 3 months, but this is efficient job matching.' },
-        { term: 'Structural Unemployment', definition: 'Long-term unemployment caused by a mismatch between workers\' skills and available jobs, often from technological change or industry decline.', example: 'When U.S. manufacturing declined, 5 million factory workers lost jobs. Many lacked skills for service-economy roles, structural unemployment.' }
+        { term: 'Labor Demand', definition: 'How many workers companies want to hire.', example: 'A new hospital opens and needs 300 nurses.' },
+        { term: 'Labor Supply', definition: 'How many people are able and willing to do the job.', example: 'Only 200 trained nurses live nearby, so the hospital has to pay more.' },
+        { term: 'Frictional Unemployment', definition: 'A short gap while you switch jobs. It’s normal, and even healthy.', example: 'You quit in May and start a better job in June.' },
+        { term: 'Structural Unemployment', definition: 'When the jobs you’re trained for go away, and you need to learn something new.', example: 'You fixed film cameras for 20 years. Then everybody got a phone.' }
       ],
       'Labor supply and demand diagram with the wage rate on the vertical axis and quantity of labor on the horizontal axis, equilibrium wage at the intersection, with zones for unemployment and labor shortage marked',
       undefined,
@@ -2597,11 +2585,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'Software engineers earn ~$150K on average while elementary school teachers earn ~$60K. Using labor market economics, what primarily explains this gap?',
-      ['Software engineers are smarter and work harder', 'The supply of qualified software engineers is much smaller relative to massive tech-sector demand, while teacher supply is larger relative to demand, wages reflect supply-demand balance', 'It\'s purely corporate greed, companies should pay teachers more', 'Government regulations set these wages'],
+      'Teachers matter a lot, but many software engineers earn more than twice as much. What’s the main reason?',
+      ['Engineers are smarter and work harder', 'Fewer people can do it, and more companies want them', 'Teaching is an easy job that anyone can do', 'Companies are just being nice to engineers'],
       1,
-      'Correct! Wages are primarily set by supply and demand. Only ~1.5% of workers have elite coding skills, but tech companies desperately need them, low supply + high demand = high wages. About 3.7 million Americans are teachers, supply is larger relative to (mostly public sector) demand. The gap reflects market forces, not the "value" of the work to society.',
-      'Labor economics explains wage differences through supply and demand. Software engineers are scarce relative to demand (high wages). Teachers are more abundant relative to demand (lower wages). This doesn\'t mean teaching is less valuable, it means the labor market prices skills based on scarcity and demand, not social importance.'
+      'Pay follows how rare a skill is and how many want it. It doesn’t tell you how important the work is.',
+      'Pay follows how rare a skill is and how many want it. It doesn’t tell you how important the work is.'
     ),
 
     interactiveGraph(
@@ -2633,21 +2621,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The future of work',
-      'Gig Economy, Remote Work & Automation',
+      'What’s Changing Your Future Job',
       [
-        'Gig work: 59 million Americans, 36% of the workforce, freelanced in 2023, up from 53 million in 2018, on Uber, DoorDash and Upwork, where workers are self-employed contractors. Remote work rose from 6% in 2019 to 28% by 2024.',
-      'A developer in Tulsa on San Francisco pay gets 3x the purchasing power. McKinsey estimates 30% of U.S. work hours could be automated by 2030. Yet ATMs grew teller jobs: automation removes tasks, not whole jobs.'
+        'In the gig economy, people work job by job, like driving for Uber. You pick your hours, but nobody pays you sick days.',
+        'Automation is when machines do the work. Usually they take tasks, not whole jobs. Learn what machines can’t do.',
       ],
       [
-        { term: 'Gig Economy', definition: 'A labor market characterized by short-term, flexible, independent contractor work facilitated by digital platforms.', example: 'Uber has 5 million drivers globally. None are employees. This model offers flexibility but lacks benefits, job security, and labor protections.' },
-        { term: 'Automation', definition: 'The use of technology to perform tasks previously done by human workers. Reduces demand for routine tasks but increases demand for creative and analytical skills.', example: 'Self-checkout reduced cashier demand by 10%, but created demand for technology maintenance workers. Net job effect depends on the industry.' }
+        { term: 'Gig Economy', definition: 'Short jobs you pick up one at a time, usually through an app.', example: 'You deliver food for two hours after school, then log off.' },
+        { term: 'Automation', definition: 'When a machine or a program does something a person used to do.', example: 'ATMs took over handing out cash. Banks still hired people to help customers.' }
       ],
       'Three-panel visualization showing the gig economy share of workforce growing, remote work adoption curve, and automation risk by occupation type',
       undefined,
       GE11_DIAGRAM2,
       {
-        hint: 'Press any of the three forces and I will tell you what that number actually does to a paycheck.',
-        recap: 'Your wage is a price, set by the same supply and demand you met in lesson 2, except the thing being priced is your skill. All three forces here move that price: gig platforms pour supply into skills anyone can pick up, remote work lets an employer hire from anywhere on earth, and AI absorbs the routine tasks, so what pays is whatever stays scarce.',
+        recap: 'Pay isn’t a score for how much you matter. It’s how many people want your skill, against how many people have it.',
       }
     ),
 
@@ -2685,21 +2672,21 @@ const lessons: PathwayLesson[] = [
       ]
     ),
 
-    fb('The type of unemployment that occurs when workers\' skills don\'t match available jobs is called ___ unemployment.',['frictional','structural','cyclical','voluntary'],1),
+    fb('Coal miners lose their jobs because power plants stop using coal. That’s ___ unemployment.',['frictional','structural','cyclical','voluntary'],1),
 
-    q('In 2024, the median AI/ML engineer earns $180K while a retail worker earns $32K. An economist would explain this gap primarily through:',
-      ['AI engineers are 5.6x smarter than retail workers','Supply and demand, very few people have AI skills relative to massive demand, while millions can do retail work','Corporate greed in the tech sector','Government subsidies to tech companies'],
+    q('A town has 10 plumbers and 100 broken pipes. Then 50 people learn plumbing. What happens to a plumber’s pay?',
+      ['It goes up, since plumbing is popular','It goes down, since more people can do it','It stays the same, since pipes still break','It doubles, since plumbers work together'],
       1,
-      'Wages reflect supply-demand balance. Only ~300,000 people in the U.S. have elite AI/ML skills, but millions of companies want them, extreme scarcity = high wages. About 4.5 million people work in retail with lower barriers to entry, large supply relative to demand = lower wages. It\'s not about "worth", it\'s about scarcity.'
+      'It’s the same number of pipes with six times as many plumbers. When a skill stops being rare, it pays less.'
     ),
 
-    ds('Order these events in the U.S. labor market chronologically:',[
-      'Pre-COVID: unemployment at 3.5% (50-year low, Feb 2020)',
-      'COVID shock: 20.5 million jobs lost in April 2020 alone',
-      'Recovery begins: enhanced unemployment benefits + stimulus checks',
-      '"Great Resignation": 47 million workers quit in 2021 seeking better pay',
-      'Labor shortage: 11.5 million job openings vs. 6 million unemployed (2022)',
-      'Rebalancing: unemployment settles at 3.4-3.8% by late 2023'
+    ds('What happened to jobs around COVID? Put it in order.',[
+      'Almost everyone has a job (February 2020)',
+      '20.5 million jobs vanish (April 2020)',
+      'The government sends help',
+      'Millions quit to find better pay (2021)',
+      'More open jobs than workers (2022)',
+      'Things settle down (late 2023)'
     ]),
 
     tf([
@@ -2717,23 +2704,23 @@ const lessons: PathwayLesson[] = [
       ['Human Capital Investment','A worker completes a coding bootcamp and increases earnings by $40K']
     ]),
 
-    sc('You\'re a 22-year-old choosing between three career paths. Using labor market economics, which maximizes your lifetime earnings?',[
-      {label:'Follow your passion for art history, do what you love and the money will follow',outcome:'Passion matters, but "the money will follow" is not supported by labor market data. Art history median salary: $42K. Over 40 years, this path earns roughly $1.8M less than high-demand alternatives. The best strategy is finding the intersection of passion AND market demand.',correct:false},
-      {label:'Get a nursing degree, high demand, aging population, recession-proof, $85K median with growth potential',outcome:'Strong labor market choice. Healthcare demand is growing 15% over the next decade (aging boomers). Nursing has high demand, limited supply (nursing school bottlenecks), and recession-proof demand. Starting at $65K with potential to reach $120K+ as a nurse practitioner. Excellent supply-demand fundamentals.',correct:true},
-      {label:'Skip education entirely, college is a waste of money',outcome:'On average, college graduates earn $1.2 million more over a lifetime than high school graduates (Georgetown Center on Education). However, the ROI varies enormously by field. Skipping education eliminates the option value of high-skill careers. Trade schools and certifications can be excellent alternatives to 4-year degrees.',correct:false}
+    sc('You’re 18, and you want a job that will pay well for a long time. Which plan makes the most sense?',[
+      {label:'Pick what you love, and just hope that it pays well',outcome:'Loving it matters. But check who’s hiring first, so you’re not surprised later.',correct:false},
+      {label:'Pick something you like that many places need',outcome:'Right. Nursing is a good example. People keep getting older, and there aren’t enough nurses.',correct:true},
+      {label:'Skip training and start anywhere',outcome:'You’d earn money sooner. But without a skill that’s hard to find, raises come slowly.',correct:false}
     ]),
 
-    sl('What was the U.S. unemployment rate at its COVID peak in April 2020?',5,25,14.7,'%'),
+    sl('In April 2020, what share of American workers had no job?',5,25,14.7,'%'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Labor Markets & Employment', [
+    summaryCards('Who Decides What You Get Paid?', [
       { takeaway: 'Wages are set by supply and demand for specific skills', detail: 'The supply-demand balance for your particular skills determines your paycheck. Scarce, high-demand skills (AI, engineering, nursing) command premium wages. Abundant skills with low barriers to entry face wage competition.' },
       { takeaway: 'Three types of unemployment have different causes and solutions', detail: 'Frictional (between jobs, normal), structural (skills mismatch, needs retraining), and cyclical (recession, needs stimulus). Good policy requires diagnosing which type you\'re dealing with.' },
       { takeaway: 'The labor market is being transformed by automation, gig work, and remote work', detail: 'AI will automate 30% of current work hours by 2030. The gig economy includes 36% of workers. Remote work has permanently changed labor geography. Adapting to these shifts is the most important career skill.' }
     ]),
 
     whatsNext(
-      'Labor Markets & Employment',
+      'Who Decides What You Get Paid?',
       'Income Inequality & Wealth Distribution',
       'Explore why some people earn millions while others struggle, the economics of inequality, the wealth gap, and what policy can (and can\'t) do about it.',
       25
@@ -2759,14 +2746,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 12, INCOME INEQUALITY & WEALTH DISTRIBUTION
   // ═══════════════════════════════════════════════════════════════
-  L(12,'Income Inequality & Wealth Distribution',35,[
+  L(12,'Who Has All the Money?',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Income Inequality & Wealth Distribution',
-      'The top 1% of Americans own more wealth than the bottom 90% combined, $44.6 trillion vs. $35.7 trillion. Globally, the richest 26 people own as much as the poorest 3.8 billion. Inequality is the most debated topic in economics, and understanding it is essential for evaluating policies that affect everyone.',
-      'By the end of this lesson, you\'ll understand how income and wealth inequality are measured, what causes them, how they\'ve changed over time, and the fierce economic debate over what (if anything) should be done about it.',
+      'Who Has All the Money?',
+      'Picture 100 Americans sharing 100 slices of pizza. One person takes 30 slices. How many are left for the poorest 50 people to share?',
+      'Learn how people measure the gap, and why it keeps growing.',
       'Split chart showing wealth distribution: a tiny sliver representing the top 1% holds a massive share vs. the broad bottom 90% with a much smaller share',
-      { type: 'comparison', title: 'U.S. Wealth Distribution (2024)', rows: [{ label: 'Top 1%', value: '$44.6T', explain: 'That $44.6 trillion belongs to about 1.3 million households. The $35.7 trillion underneath it is split by roughly 118 million. Nearly the same pile of money, shared by about ninety times as many people.' }], sentiment: 'positive' }
+      { type: 'comparison', title: 'How the Pizza Gets Split', rows: [{ label: 'The richest 1 person', value: 'About 30 slices', explain: 'In real money, that’s $44.6 trillion.' }, { label: 'The next 49 people', value: 'About 67 slices', explain: 'Most of it goes to the richest 9 of them.' }, { label: 'The poorest 50 people', value: 'Fewer than 3 slices', explain: 'That’s all 50 of them sharing.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -2781,16 +2768,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Measuring the gap',
-      'Income vs. Wealth Inequality',
+      'Earning Is Not the Same as Owning',
       [
-        'Income is yearly earnings. Wealth is what you own minus debts. America\'s top 10% earn 50% of income but own 70% of wealth. Gini scores run 0, total equality, to 1: U.S. 0.49, Denmark 0.28, Germany 0.32, UK 0.35.',
-      'Since 1980 the top 1% share doubled, 10% to 20%. Median wages rose 17% in 43 years. Causes: technology, globalization, unions 35% in 1955 to 10% in 2024, top tax rates 91% in 1960 to 37%, tripled skill premiums.'
+        'Wealth vs. income: income is what you earn in a year. Wealth is what you own, minus what you owe. Wealth is always split less evenly.',
+        'The Gini coefficient scores the gap from 0 to 1, using a picture called the Lorenz curve. Social mobility asks: can you climb?',
       ],
       [
-        { term: 'Gini Coefficient', definition: 'A measure of inequality from 0 (perfect equality) to 1 (maximum inequality). Calculated from the Lorenz curve showing cumulative income/wealth distribution.', example: 'U.S. Gini: 0.49 (high inequality). Denmark: 0.28 (low). South Africa: 0.63 (extreme). The higher the number, the more unequal the society.' },
-        { term: 'Wealth vs. Income', definition: 'Income is annual earnings (flow). Wealth is total assets minus debts (stock). Wealth inequality is always more extreme because assets compound over time.', example: 'A doctor earning $300K/yr (high income) may have $500K in wealth. A business owner earning $100K/yr may have $10M in wealth from business equity.' },
-        { term: 'Lorenz Curve', definition: 'A graph showing the cumulative percentage of income or wealth held by cumulative percentage of the population. The further from the 45-degree "equality line," the greater the inequality.', example: 'In the U.S., the bottom 50% of the population holds only 2.6% of total wealth, the Lorenz curve is far from the equality line.' },
-        { term: 'Social Mobility', definition: 'The ability of individuals to move up (or down) the economic ladder relative to their parents. Measured by intergenerational income elasticity.', example: 'In Denmark, a child born poor has a 15% chance of staying poor. In the U.S., that chance is 40%. Denmark has higher social mobility than the U.S.' }
+        { term: 'Gini Coefficient', definition: 'A score for the gap. 0 means everyone has the same. 1 means one person has it all.', example: 'Denmark scores about 0.28. America scores about 0.4.' },
+        { term: 'Wealth vs. Income', definition: 'Income is money coming in. Wealth is the pile you’ve kept.', example: 'A doctor earns $300,000 but owes $400,000 for school. Big income, no wealth yet.' },
+        { term: 'Lorenz Curve', definition: 'A line showing how much of the money each part of the country has. More bend means a bigger gap.', example: 'If the poorest half had half the money, the line would be perfectly straight.' },
+        { term: 'Social Mobility', definition: 'How easy it is to end up richer, or poorer, than your parents.', example: 'A bus driver’s kid becomes a dentist.' }
       ],
       'Lorenz curve showing the U.S. wealth distribution far below the equality line, with the Gini coefficient shaded area between the curve and the 45-degree line',
       undefined,
@@ -2798,11 +2785,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'The top 1% of Americans own $44.6 trillion in wealth while the bottom 50% own $3.4 trillion. Why is wealth inequality so much more extreme than income inequality?',
-      ['The wealthy cheat on taxes', 'Wealth compounds over time through investment returns, a $1M portfolio growing at 8% becomes $10M in 30 years, while wage income doesn\'t compound. The wealthy also earn more from capital gains (taxed lower) than wages.', 'It\'s a measurement error', 'The bottom 50% don\'t work as hard'],
+      'Why is the gap in wealth so much bigger than the gap in pay?',
+      ['Rich people hide all of their money', 'Money you invest grows, and then that grows too', 'Poor people don’t want to save', 'It’s only a mistake in the math'],
       1,
-      'Correct! Wealth compounds exponentially through investment returns. If you invest $1M at 8% annual return, you have $10M after 30 years, without earning any additional income. Meanwhile, a worker earning $50K/yr who spends most of it accumulates little wealth. This compounding effect, plus preferential tax treatment of capital gains (20% vs. up to 37% for wages), explains why wealth inequality far exceeds income inequality.',
-      'Wealth inequality exceeds income inequality because of compounding. Investment returns grow exponentially: $100K invested at 8% becomes $1M in 30 years. Workers who spend most of their income on living expenses can\'t benefit from this compounding. Additionally, capital gains are taxed at lower rates (20%) than wages (up to 37%), further accelerating wealth concentration.'
+      '$1 million growing 8% a year turns into about $10 million in 30 years. A paycheck you spend can’t do that.',
+      '$1 million growing 8% a year turns into about $10 million in 30 years. A paycheck you spend can’t do that.'
     ),
 
     interactiveGraph(
@@ -2833,36 +2820,35 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The policy debate',
-      'What Can (and Can\'t) Be Done About Inequality',
+      'Three Ways to Shrink the Gap',
       [
-        'Tax rates now: 37% on income, 20% on capital gains, versus 91% in the Great Compression. Economists favor 45-60%. Education is the best long-term fix: Scandinavia, South Korea, Japan lead. James Heckman found $1 spent early returns $7-12.',
-      'Transfers such as Social Security, Medicare, SNAP and the Earned Income Tax Credit, EITC, cut inequality: the bottom 20% average $16K, or $31K after transfers. The EITC lifts 5.6 million from poverty yearly. Transfers cost taxes.'
+        'One is school, so more people can earn more. One is progressive taxation, where people who earn more pay a bigger share.',
+        'One is helping directly. The earned income tax credit (eitc) gives money back to workers with low pay. Each one costs something.',
       ],
       [
-        { term: 'Progressive Taxation', definition: 'A tax system where higher earners pay a higher percentage. The U.S. federal income tax has brackets from 10% to 37%.', example: 'Someone earning $50K pays ~12% effective rate. Someone earning $500K pays ~32%. Someone earning $5M may pay ~25% due to capital gains loopholes.' },
-        { term: 'Earned Income Tax Credit (EITC)', definition: 'A tax credit for low-to-moderate income workers that effectively tops up wages. The most effective U.S. anti-poverty program.', example: 'A single parent earning $25K receives ~$3,600 in EITC, a 14% wage boost that lifts many families above the poverty line.' }
+        { term: 'Progressive Taxation', definition: 'The more you earn, the bigger the share you pay on the top part.', example: 'Someone earning $30,000 pays 12% on their last dollar. Someone earning $1 million pays 37%.' },
+        { term: 'Earned Income Tax Credit (EITC)', definition: 'Money back at tax time for people who work but don’t earn much.', example: 'A cashier with two kids gets a few thousand dollars back every spring.' }
       ],
       'Policy toolkit diagram showing education, progressive taxation, and transfer programs as the three main levers for addressing inequality, with effectiveness ratings and trade-offs for each',
       undefined,
       GE12_DIAGRAM2,
       {
-        hint: 'Press each of the three levers. Every one hides the number that decides whether it works: what a dollar of early schooling pays back, what the old 91% top rate did and did not do, and how much of the bottom 20%\'s income only shows up after transfers.',
-        recap: 'The line to keep: income is what you earn in a year, wealth is what you own, and that one difference is why the top 10% take 50% of income but hold 70% of wealth. Wages get spent, assets compound. Lesson 11 showed you how the skill premium sets a wage in the first place, and these three levers each act at a different point after that: education changes the wage, tax changes what is kept, transfers change what actually lands in the household.',
+        recap: 'Most people spend what they earn. People who own things watch those things grow. That’s why the gap in wealth gets so big.',
       }
     ),
 
     // PHASE 3, APPLY
-    fb('The measure of inequality that ranges from 0 (perfect equality) to 1 (maximum inequality) is called the ___ coefficient.',['GDP','Gini','Lorenz','Laffer'],1),
+    fb('The score for the gap between rich and poor is called the ___ coefficient.',['GDP','Gini','Lorenz','Laffer'],1),
 
-    q('Between 1979 and 2024, the top 1% captured 40% of all income growth while the bottom 50% captured just 13%. What\'s the primary economic explanation?',
-      ['The rich cheated and stole from the poor','Technology and globalization increased returns to high skills and capital while reducing demand for middle-skill labor, the skill premium tripled, and investment returns outpaced wage growth','Nothing changed, inequality has always been this high','Government policy is the sole cause'],
+    q('Since 1980, pay for people with special skills grew a lot, and pay in the middle barely moved. What’s a big reason?',
+      ['People in the middle just stopped trying','Machines and trade replaced many jobs','Prices stopped rising for everyone','Almost everyone became an engineer'],
       1,
-      'Multiple forces drove the Great Divergence: (1) technology rewarded educated workers and replaced routine jobs, (2) globalization moved manufacturing to lower-wage countries, (3) declining unions reduced worker bargaining power, (4) tax cuts on top earners and capital gains. No single factor explains it, the interaction of technology, globalization, institutions, and policy together produced rising inequality.'
+      'A factory job could move overseas or go to a robot. A job designing the robot couldn’t.'
     ),
 
     tr('Inequality Facts',[
       ['What is the U.S. Gini coefficient?','0.49, the highest among all developed nations. Compare: Denmark 0.28, Germany 0.32, Canada 0.33, UK 0.35.', { stat: '0.49 vs Denmark 0.28', sprite: 'calculator' }],
-      ['What is the CEO-to-worker pay ratio?','344:1 in 2023. In 1978 it was 30:1. The average S&P 500 CEO earned $16.7 million in 2023.', { stat: '344:1, was 30:1', sprite: 'briefcase' }],
+      ['What is the CEO-to-worker pay ratio?','344 to 1 in 2022. In 1978 it was about 30 to 1.', { stat: '344:1, was 30:1', sprite: 'briefcase' }],
       ['How much wealth does the bottom 50% own?','Just 2.6% of total U.S. wealth ($3.4 trillion out of $130 trillion). The top 1% owns 32% ($44.6 trillion).', { stat: '2.6% of all wealth', sprite: 'pie-slice' }],
       ['What\'s the most effective anti-poverty program?','The Earned Income Tax Credit (EITC) lifts 5.6 million Americans above the poverty line annually and incentivizes work.', { stat: '5.6M lifted a year', sprite: 'paycheck' }]
     ]),
@@ -2882,23 +2868,23 @@ const lessons: PathwayLesson[] = [
       ['Denmark today','Gini: 0.28, low inequality, strong safety net and education']
     ]),
 
-    sc('A presidential candidate proposes a wealth tax of 2% annually on fortunes over $50 million. As an economic advisor, what\'s your assessment?',[
-      {label:'Great idea with no downsides, make billionaires pay their fair share',outcome:'While a wealth tax addresses inequality directly, it has significant practical challenges. Multiple European countries (France, Sweden, Denmark, Germany, Austria) tried wealth taxes and most repealed them because of capital flight, enforcement difficulties, and lower-than-expected revenue. Good economics requires acknowledging trade-offs.',correct:false},
-      {label:'A wealth tax has strong theoretical justification (addressing extreme concentration) but faces serious practical challenges including capital flight, valuation difficulties, enforcement costs, and potential impacts on investment, a nuanced policy requiring careful design',outcome:'Excellent economic reasoning. Wealth taxes address a real problem (extreme concentration) but face real challenges. The European experience shows they\'re difficult to implement effectively. The key is design: closing loopholes, international coordination, and investing revenue in high-ROI areas like education. This is the nuanced view most economists hold.',correct:true},
-      {label:'Terrible idea, taxing wealth destroys the economy and punishes success',outcome:'This overstates the case. Moderate wealth taxes have limited macroeconomic effects. The U.S. had a 91% top income tax rate during its highest-growth decades (1950s-60s). The question isn\'t whether to tax wealth, but how to do it effectively without causing capital flight or reducing productive investment.',correct:false}
+    sc('A leader wants to tax fortunes over $50 million, 2% a year. They ask what you think. What’s the most useful answer?',[
+      {label:'Do it, because there’s no downside',outcome:'There are some. Rich people can move, and it’s hard to put a price on things like art.',correct:false},
+      {label:'It could help, but it’s hard to collect',outcome:'Right. It aims at a real gap. The hard part is finding and pricing everything people own.',correct:true},
+      {label:'Never do it, because it ruins everything',outcome:'That goes too far. A few countries have one, and their economies still work.',correct:false}
     ]),
 
-    sl('What is the CEO-to-worker pay ratio for S&P 500 companies in 2023?',50,500,344,'x'),
+    sl('In 2022, how many times more did a big company’s boss make than a typical worker there?',50,500,344,'x'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Income Inequality & Wealth Distribution', [
+    summaryCards('Who Has All the Money?', [
       { takeaway: 'Wealth inequality far exceeds income inequality due to compounding', detail: 'The top 1% owns 32% of wealth ($44.6T) while the bottom 50% owns just 2.6% ($3.4T). Wealth compounds through investment returns, and capital gains are taxed at lower rates than wages, accelerating concentration.' },
       { takeaway: 'Inequality has risen dramatically since 1980, the "Great Divergence"', detail: 'Top 1% income share doubled from 10% to 20%. CEO-to-worker pay went from 30:1 to 344:1. Technology, globalization, declining unions, and tax policy all contributed. The U.S. Gini of 0.49 is the highest among developed nations.' },
       { takeaway: 'Policy trade-offs are real, there are no simple solutions', detail: 'Education is the most effective long-term equalizer. Progressive taxation and transfers reduce inequality but have trade-offs. Wealth taxes face practical challenges. The debate between equality and growth is the central tension in economic policy.' }
     ]),
 
     whatsNext(
-      'Income Inequality & Wealth Distribution',
+      'Who Has All the Money?',
       'Economic Indicators & Leading Signals',
       'Learn to read the economy like a professional, GDP, unemployment, inflation, consumer confidence, and the leading indicators that predict what\'s coming next.',
       25
@@ -2924,14 +2910,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 13, ECONOMIC INDICATORS & LEADING SIGNALS
   // ═══════════════════════════════════════════════════════════════
-  L(13,'Economic Indicators & Leading Signals',35,[
+  L(13,'Can You See a Recession Coming?',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Economic Indicators & Leading Signals',
-      'In December 2019, the Conference Board\'s Leading Economic Index was flashing warning signals. Three months later, the U.S. entered the sharpest recession in history. Professional economists and investors don\'t guess about the economy, they read a dashboard of indicators that predict what\'s coming. Now you\'ll learn to read that dashboard too.',
-      'By the end of this lesson, you\'ll understand GDP reports, unemployment data, inflation metrics, consumer confidence, yield curves, and the leading indicators that professional economists use to predict recessions, recoveries, and market turning points.',
+      'Can You See a Recession Coming?',
+      'One odd signal came before every U.S. recession since 1955. In 2022 it lit up again, and stayed lit for 793 days. Then what happened?',
+      'Learn which numbers warn you early, and why even good ones get it wrong.',
       'Economic dashboard with multiple gauges showing GDP growth, unemployment rate, inflation, consumer confidence, and yield curve status',
-      { type: 'comparison', title: 'Economic Dashboard: Key Indicators', rows: [{ label: 'GDP Growth', value: '2.5%', explain: '2.5 percent on a 28 trillion dollar economy is about 700 billion dollars of extra output in a single year. That is roughly Belgium\'s entire annual output appearing on top of what already existed.' }, { label: 'Unemployment', value: '3.7%', explain: '3.7 percent only counts people who actually looked for work in the last four weeks. Stop looking for five weeks and the government stops counting you, so this number falls when people give up.' }, { label: 'Inflation', value: '3.1%', explain: '3.1 percent is above the Fed\'s 2 percent target, but it is down from 9.1 percent in June 2022. Notice what winning looks like: prices are still rising, just slower.' }, { label: 'Yield Curve', value: 'Inverted', explain: 'Inverted means a two year loan to the government pays more than a ten year one, which is backwards. This one word has shown up before every US recession since 1955, so it carries more weight than the three numbers stacked above it.' }, { label: 'LEI Trend', value: '6-Month Decline', explain: 'Six straight monthly drops in the Leading Economic Index has been followed by a recession inside a year every time since 1960. The bottom two rows are both about what is coming; the three above them only describe what already happened.' }], sentiment: 'positive' }
+      { type: 'comparison', title: 'The Economy’s Dashboard, Early 2024', rows: [{ label: 'Growth', value: '2.5%', explain: 'The economy was getting bigger.' }, { label: 'Out of work', value: '3.7%', explain: 'Almost everyone who wanted a job had one.' }, { label: 'Prices', value: 'Up 3.1%', explain: 'That’s calmer, but still above the Fed’s 2% goal.' }, { label: 'Warning light', value: 'On', explain: 'The bond signal said trouble was coming.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -2946,16 +2932,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The big three',
-      'GDP, Unemployment & Inflation, The Economy\'s Vital Signs',
+      'Three Numbers Everyone Watches',
       [
-        'GDP, gross domestic product, is a country\'s total output: $28.3 trillion in 2024, growing 2.5%. Two shrinking quarters means recession. The headline jobless rate, U-3, was 3.7%; U-6 adds discouraged and part-time workers, 3 to 4 points higher, 7.1%.',
-      'Inflation: the Consumer Price Index, CPI, tracks about 80,000 goods and services. Core CPI drops volatile food and energy. The Fed prefers PCE, personal consumption expenditures. In June 2022, CPI hit 9.1% while core PCE was 5.1%.'
+        'GDP is how much the country made. The unemployment rate (u-3) is how many people want a job and can’t find one.',
+        'The CPI (consumer price index) is the price of a giant shopping cart. The Fed likes a calmer version, core PCE, which leaves out food and gas.',
       ],
       [
-        { term: 'GDP', definition: 'Total market value of all final goods and services produced in a country per year. The broadest measure of economic health.', example: 'U.S. GDP: $28.3T (2024). Growth of 2.5% means the economy produced $700 billion more than the previous year.' },
-        { term: 'Unemployment Rate (U-3)', definition: 'Percentage of the labor force actively seeking work. Published monthly by BLS. Doesn\'t include discouraged workers or involuntary part-timers.', example: 'U-3 at 3.7% sounds great, but U-6 at 7.1% reveals millions more are underemployed or have given up looking.' },
-        { term: 'CPI (Consumer Price Index)', definition: 'Measures average change in prices paid by consumers for a basket of ~80,000 goods and services. The most widely reported inflation measure.', example: 'CPI at 3.1% means the average consumer\'s cost of living rose 3.1% over the past year. Core CPI strips out food and energy volatility.' },
-        { term: 'Core PCE', definition: 'Personal Consumption Expenditures index excluding food and energy. The Fed\'s preferred inflation measure because it accounts for consumer substitution.', example: 'When steak prices rise, consumers buy chicken instead. PCE captures this substitution; CPI doesn\'t. That\'s why the Fed prefers PCE.' }
+        { term: 'GDP', definition: 'Everything a country makes in a year, added up.', example: 'If it shrinks for half a year, people start saying "recession."' },
+        { term: 'Unemployment Rate (U-3)', definition: 'The share of people looking for work who can’t find any. If you stopped looking, you’re not counted.', example: 'Your uncle gave up looking last month. He’s out of work, but he isn’t in this number.' },
+        { term: 'CPI (Consumer Price Index)', definition: 'How much the price of a big, normal shopping cart has changed.', example: 'If the cart cost $100 last year and $103 now, that’s 3% inflation.' },
+        { term: 'Core PCE', definition: 'Another way to measure prices. It skips food and gas, because those jump around.', example: 'In June 2022, CPI said 9.1%. Core PCE said about 5%. Gas made the difference.' }
       ],
       'Three-panel vital signs display: GDP growth rate gauge (green zone above 2%, yellow 0-2%, red below 0), unemployment rate gauge (green below 5%, yellow 5-7%, red above 7%), and inflation gauge (green 1-3%, yellow 3-5%, red above 5%)',
       undefined,
@@ -2963,11 +2949,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'In June 2022, CPI inflation was 9.1% while core PCE was 5.1%. The Fed targets 2% inflation. Why does the Fed focus on core PCE rather than headline CPI?',
-      ['CPI is always wrong', 'Core PCE excludes volatile food and energy prices that cause temporary spikes, and it accounts for consumer substitution behavior, providing a more stable, accurate measure of underlying inflation trends', 'PCE gives lower numbers, making the Fed look better', 'There\'s no difference between CPI and PCE'],
+      'A hurricane makes gas jump for one month. Why does the Fed look at a number that skips gas?',
+      ['Gas prices don’t matter to anybody', 'Gas jumps around and hides the real trend', 'The Fed isn’t allowed to look at gas prices', 'Gas prices almost never change'],
       1,
-      'Correct! Core PCE is the Fed\'s preferred metric for two reasons: (1) it excludes volatile food and energy prices that spike temporarily from supply disruptions, and (2) it accounts for consumer substitution, when beef prices rise, consumers buy chicken, and PCE captures this behavior shift. This gives a clearer picture of "sticky" inflation the Fed can actually influence through monetary policy.',
-      'The Fed uses core PCE because it strips out volatile food/energy prices and captures consumer substitution behavior. CPI headline numbers can be misleading, a temporary oil supply disruption spikes CPI but doesn\'t represent the underlying inflation trend. Core PCE better reflects the persistent price pressures that monetary policy should address.'
+      'If you changed rates every time gas moved, you’d be chasing noise. The Fed wants the slow, steady trend.',
+      'If you changed rates every time gas moved, you’d be chasing noise. The Fed wants the slow, steady trend.'
     ),
 
     interactiveGraph(
@@ -2998,31 +2984,30 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The yield curve',
-      'The Most Powerful Recession Predictor',
+      'The Signal That Flips',
       [
-        'A yield curve plots interest rates on government bonds from 1 month to 30 years. Normally it slopes up: longer loans pay more. When it inverts, short-term rates top long-term ones, investors expect the Federal Reserve to cut rates.',
-      'The 2-year/10-year Treasury spread inverted before every US recession since 1955, 6 to 24 months ahead, with one false alarm in 1966. It inverted in July 2022 for a record 793 days; before 2008, about 15 months.'
+        'Lend money for 10 years, and you usually earn more than for 2. A picture of those rates is the yield curve.',
+        'Sometimes it flips, and the short loan pays more. That’s a yield curve inversion. It means investors expect trouble and lower rates.',
       ],
       [
-        { term: 'Yield Curve', definition: 'A graph of interest rates across different bond maturities (1 month to 30 years). Shape reveals market expectations about future economic conditions.', example: 'Normal: 2-year yield = 3%, 10-year = 4.5% (upward slope = confidence). Inverted: 2-year = 5%, 10-year = 4% (downward slope = recession fear).' },
-        { term: 'Yield Curve Inversion', definition: 'When short-term bond yields exceed long-term yields, signaling that investors expect economic weakness and future rate cuts.', example: 'The 2-10 spread went negative in July 2022 for the first time since 2019, and it inverted before the 2001, 2008, and 2020 recessions.' }
+        { term: 'Yield Curve', definition: 'A line showing what the government pays to borrow, from a few months to 30 years.', example: 'Lend for 2 years and get 3%. Lend for 10 years and get 4.5%.' },
+        { term: 'Yield Curve Inversion', definition: 'When short loans pay more than long ones. It’s backwards, and people notice.', example: 'In 2023 you could get about 5% for 2 years, but only 4% for 10.' }
       ],
       'Yield curve comparison: normal upward slope (expansion phase) vs. flat curve (late cycle) vs. inverted curve (recession warning), with historical dates when each occurred',
       undefined,
       GE13_DIAGRAM2,
       {
-        hint: 'Press each of the three rows. The first two are the same pair of bonds with the yields swapped, and the third row is the reason anybody cares which way round they sit.',
-        recap: 'The yield curve is not a forecast somebody published, it is the price bond buyers are actually paying with their own money, and in July 2022 that price said the Fed would be cutting rates within a couple of years. Lesson 3 showed the Fed hauling rates from 0.25 percent to 5.5 percent to break 9.1 percent inflation. The curve inverted because the bond market had already decided that would work, and that it would hurt on the way.',
+        recap: 'Some numbers tell you what happened, and a few hint at what’s next. The hints are like smoke alarms. Usually right, and sometimes it’s toast.',
       }
     ),
 
     // PHASE 3, APPLY
-    fb('The Conference Board\'s ___ has predicted every U.S. recession since 1960 when it declines for 6+ consecutive months.',['Trailing Index','Leading Economic Index','Stock Market Index','Federal Funds Rate'],1),
+    fb('A score made of numbers that move early, before the economy does, is the ___.',['Trailing Index','Leading Economic Index','Stock Market Index','Federal Funds Rate'],1),
 
-    q('The yield curve inverted in July 2022. The unemployment rate was 3.5%. Consumer spending was strong. Should investors worry about recession?',
-      ['No, the strong labor market means the yield curve is wrong this time','Yes, the yield curve has predicted every recession since 1955, but the timing is uncertain (6-24 months). Smart investors reduce risk exposure while staying invested, rather than ignoring the signal or panic-selling.','The yield curve doesn\'t matter anymore in the modern economy','Investors should sell everything immediately'],
+    q('The bond signal flips, but almost everyone has a job and people are still shopping. What should a careful investor do?',
+      ['Sell everything today','Take it seriously, but don’t panic','Ignore it, since jobs still look fine','Borrow money to buy more'],
       1,
-      'The yield curve\'s track record demands respect. Every recession since 1955 was preceded by inversion. But the timing varies (6-24 months), and the strong labor market created genuine uncertainty. The smart response: acknowledge the signal, gradually reduce risk, increase cash reserves, but don\'t panic, the worst returns come from acting too early or too late on recession signals.'
+      'It can come 6 to 24 months early, or be wrong. People who sold everything in 2022 missed a big rise.'
     ),
 
     tr('Key Economic Indicators',[
@@ -3032,13 +3017,13 @@ const lessons: PathwayLesson[] = [
       ['Consumer Confidence (Conference Board, monthly)','Surveys 5,000 households on current conditions and expectations. Leading indicator, drops before recessions.', { stat: 'Last Tuesday monthly', sprite: 'house' }]
     ]),
 
-    ds('Order these indicators from most leading (predicts earliest) to most lagging (confirms latest):',[
-      'Yield curve inversion, leads recession by 6-24 months',
-      'Building permits, leads economic activity by 3-6 months',
-      'Stock market decline, leads recession by 2-6 months',
-      'GDP contraction, coincident, confirmed during recession',
-      'Corporate profit decline, lags, confirmed after recession begins',
-      'Unemployment rate peak, lags, often peaks months after recession ends'
+    ds('Which signal comes first? Go from earliest to latest.',[
+      'Bond rates flip (6 to 24 months early)',
+      'Fewer building permits (3 to 6 months early)',
+      'Stocks fall (2 to 6 months early)',
+      'The economy shrinks',
+      'Companies report lower profits',
+      'Unemployment hits its highest point'
     ]),
 
     tf([
@@ -3056,23 +3041,23 @@ const lessons: PathwayLesson[] = [
       ['Building Permits','Leading, signals future construction and economic activity']
     ]),
 
-    sc('You\'re a financial advisor in early 2023. The yield curve is inverted, the LEI has declined for 12 months, but unemployment is 3.4% and consumer spending is strong. A client asks whether to stay invested. What do you recommend?',[
-      {label:'Sell everything, every leading indicator says recession is coming',outcome:'Leading indicators suggest elevated risk, but timing is uncertain. Selling everything means you might miss 6-12 months of gains before any downturn. Historically, the S&P 500 has risen an average of 12% between yield curve inversion and recession start. Extreme moves on uncertain timing usually hurt returns.',correct:false},
-      {label:'Rebalance toward defensive positions, increase bonds, reduce speculative stocks, maintain core equity exposure, and build a 6-month cash reserve while staying invested for long-term growth',outcome:'This is the professional approach. Leading indicators signal risk, so reduce exposure to cyclical sectors and speculative positions. But stay invested because timing recessions precisely is nearly impossible. Building cash reserves provides optionality to buy at lower prices if a downturn occurs.',correct:true},
-      {label:'Ignore all indicators, time in the market beats timing the market',outcome:'While long-term investing is sound, ignoring all data is not smart risk management. Leading indicators exist because they work. The yield curve\'s track record demands acknowledgment. Staying fully invested in high-risk positions when every leading indicator is negative is not discipline, it\'s negligence.',correct:false}
+    sc('It’s early 2023. The bond signal says trouble. But only 3.4% of people are out of work. Your aunt asks what to do with her savings.',[
+      {label:'Sell all of it, because a recession is coming',outcome:'Maybe it is. But if you’re wrong, she misses the growth. In 2023, stocks rose about 24%.',correct:false},
+      {label:'Keep investing, and hold six months of cash',outcome:'Right. If trouble comes, she has cash. If it doesn’t, she’s still in the game.',correct:true},
+      {label:'Ignore every signal, forever',outcome:'Staying invested is smart. But having no cash saved when a slump hits is not.',correct:false}
     ]),
 
-    sl('How many consecutive months did the LEI decline starting in 2022, the longest streak since the 2007 pre-crisis period?',6,30,24,'months'),
+    sl('Starting in 2022, a famous warning score fell month after month. For how many months in a row?',6,30,24,'months'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Economic Indicators & Leading Signals', [
+    summaryCards('Can You See a Recession Coming?', [
       { takeaway: 'GDP, unemployment, and inflation are the economy\'s vital signs', detail: 'GDP measures output (~$28.3T, 2024). Unemployment measures labor health (U-3: 3.7%, U-6: 7.1%). CPI and PCE measure inflation (Fed targets 2% on core PCE). Understanding these three metrics gives you a real-time picture of economic health.' },
       { takeaway: 'Leading indicators predict recessions before they happen', detail: 'The yield curve (inverted before every recession since 1955), the LEI (6+ months of decline = recession coming), and consumer confidence all provide advance warning. Professional economists and investors watch these signals to prepare.' },
       { takeaway: 'Understanding indicator categories prevents costly mistakes', detail: 'Leading indicators look ahead, coincident indicators show the present, lagging indicators confirm the past. The unemployment rate is lagging, it peaked 4 months AFTER the Great Recession ended. Don\'t use lagging indicators to predict the future.' }
     ]),
 
     whatsNext(
-      'Economic Indicators & Leading Signals',
+      'Can You See a Recession Coming?',
       'Central Banks Around the World',
       'Discover how central banks beyond the Fed, the ECB, Bank of Japan, People\'s Bank of China, and Bank of England, shape the global economy with vastly different approaches.',
       25
@@ -3098,14 +3083,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 14, CENTRAL BANKS AROUND THE WORLD
   // ═══════════════════════════════════════════════════════════════
-  L(14,'Central Banks Around the World',35,[
+  L(14,'Why Japan’s Money Crashed',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Central Banks Around the World',
-      'In 2022, while the Fed raised rates to fight inflation, the Bank of Japan kept rates negative, the most extreme policy divergence between major central banks in modern history. The result: the yen crashed 30% against the dollar, Japanese imports became devastatingly expensive, and currency traders made billions. Central banks don\'t operate in isolation, their policies collide on the global stage.',
-      'By the end of this lesson, you\'ll understand how the European Central Bank, Bank of Japan, People\'s Bank of China, and Bank of England differ from the Fed, why their policy divergences create massive currency moves, and how central bank actions in Tokyo or Frankfurt affect your daily life in America.',
+      'Why Japan’s Money Crashed',
+      'From 2021 to 2023, Japan’s money lost about 30% against the dollar. Nothing in Japan had broken. So what happened?',
+      'See how two banks, an ocean apart, can move the price of everything.',
       'World map highlighting five major central banks with their current interest rates and policy stances connected by arrows showing capital flows',
-      { type: 'grid', title: 'Major Central Banks: Policy Rates (2024)', items: [{ label: 'Federal Reserve (U.S.)', value: '5.25-5.50%', color: '#A451E6', sprite: 'bank', explain: 'Notice it is a range and not one number. The Fed sets a floor and a ceiling and lets banks lend to each other anywhere in between, so 5.25 to 5.50 is a band it defends rather than a price it announces.' }, { label: 'ECB (Europe)', value: '4.50%', color: '#B862ED', sprite: 'network', explain: 'One number for 20 different countries. Germany and Greece do not have the same economy in any month of any year, and 4.50 percent is what both of them get anyway.' }, { label: 'Bank of Japan', value: '-0.10%', color: '#10B981', sprite: 'chart-down', explain: 'Read the minus sign again. Park money at the BoJ and you get back less than you handed over, which is Japan paying banks to stop hoarding cash and lend it instead.' }, { label: 'PBoC (China)', value: '3.45%', color: '#EF4444', sprite: 'factory', explain: 'China cut to 3.45 percent in the same year the Fed hiked to 5.5 percent. The two largest economies on the planet were pulling their rates in opposite directions at the same moment.' }, { label: 'Bank of England', value: '5.25%', color: '#60a5fa', sprite: 'scales', explain: 'Sitting almost exactly on the Fed\'s number is why the pound survived 2022 while the yen did not. Matching the Fed is what stops money from draining out of your currency.' }], sentiment: 'positive', sprite: 'globe' }
+      { type: 'comparison', title: 'What Each Bank Paid in Early 2024', rows: [{ label: 'America', value: 'About 5.5%', explain: 'The Fed was fighting high prices.' }, { label: 'Europe', value: '4.5%', explain: 'It was fighting them too.' }, { label: 'Japan', value: 'Below 0%', explain: 'Yes, below zero. It wanted people to stop saving and start spending.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -3120,16 +3105,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The big five',
-      'How the World\'s Major Central Banks Differ',
+      'Same Job, Different Rules',
       [
-        'The European Central Bank (ECB) targets only 2% inflation, unlike the Fed, which also targets jobs. One rate covers 20 countries sharing the euro: right for strong Germany, wrong for struggling Greece.',
-      'The Bank of Japan (BoJ) fought falling prices for 30 years (1990-2020): zero rates (1999), bond buying (2001), negative rates (2016), still negative in 2023. The People\'s Bank of China (PBoC) obeys the Chinese Communist Party, chasing growth.'
+        'The ECB sets one rate for about 20 countries that share the euro. The bank of japan (boj) spent decades fighting falling prices. In China, the PBoC follows the government.',
+        'When rates are far apart, people borrow where it’s cheap and save where it pays. That’s the carry trade.',
       ],
       [
-        { term: 'ECB', definition: 'European Central Bank, manages monetary policy for 20 eurozone nations. Single mandate: price stability. Sets rates for the world\'s second-largest currency.', example: 'The ECB raised rates from -0.5% to 4.5% in 2022-2023, its fastest tightening ever, but had to balance German inflation concerns against Italian debt sustainability.' },
-        { term: 'Bank of Japan (BoJ)', definition: 'Japan\'s central bank. Fought deflation for 30 years with unprecedented monetary policy: zero rates, negative rates, and massive asset purchases.', example: 'The BoJ owns over 50% of all Japanese government bonds and is the largest holder of Japanese stocks through ETF purchases, unprecedented for a central bank.' },
-        { term: 'PBoC', definition: 'People\'s Bank of China, not independent; follows Communist Party directives. Uses both Western tools (rates) and unique tools (lending quotas, reserve requirements).', example: 'In 2023, the PBoC cut rates to stimulate China\'s struggling economy while the Fed was hiking, creating a widening rate differential and weakening the yuan.' },
-        { term: 'Carry Trade', definition: 'Borrowing in a low-interest-rate currency and investing in a high-interest-rate currency to profit from the rate differential.', example: 'In 2023, traders borrowed yen at 0% and invested in dollars at 5.5%, a 5.5% "free" return, as long as the exchange rate didn\'t move against them.' }
+        { term: 'ECB', definition: 'The European Central Bank. It’s the Fed for countries that use the euro.', example: 'Germany and Greece get the same rate, even when they need different ones.' },
+        { term: 'Bank of Japan (BoJ)', definition: 'Japan’s central bank. It kept rates near zero for most of 25 years.', example: 'A Japanese saver could leave money in the bank for a year and earn almost nothing.' },
+        { term: 'PBoC', definition: 'The People’s Bank of China. It takes orders from the government, and the Fed doesn’t.', example: 'If leaders want more building, the bank makes loans cheaper.' },
+        { term: 'Carry Trade', definition: 'Borrowing in a country with low rates to earn interest in one with high rates.', example: 'Borrow from a friend for free, then put it in a bank that pays you 5%.' }
       ],
       'Comparison chart showing five central banks\' mandates, current rates, key tools, and independence levels side by side',
       undefined,
@@ -3137,11 +3122,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'In 2022-2023, the Fed raised rates to 5.5% while the BoJ kept rates near 0%. The yen crashed 30% against the dollar. Using interest rate differential theory, explain why.',
-      ['Japanese investors sold yen to buy baseball cards','Higher U.S. rates attracted global capital to dollar assets, investors sold yen to buy dollars for higher returns, increasing dollar demand and yen supply, crashing the yen. The 5.5% rate gap made the "carry trade" (borrow yen cheaply, invest in dollars) extremely profitable.','The yen crashed for random reasons','Japan printed too much money'],
+      'America pays 5.5% on savings, and Japan pays 0%. What do big investors do?',
+      ['Move their dollars into yen','Swap yen for dollars, to earn more','Keep half in each place, just to be fair','Stop saving completely'],
       1,
-      'Correct! Capital flows to where it earns the highest return. With U.S. rates at 5.5% and Japanese rates at 0%, investors moved trillions from yen into dollars. This massive selling of yen (supply up) and buying of dollars (demand up) crashed the yen 30%. The carry trade amplified the move, trillions borrowed in cheap yen and invested in high-yielding dollars.',
-      'Interest rate differentials drive currency movements. When the Fed pays 5.5% and the BoJ pays 0%, rational investors sell yen and buy dollars for the higher return. This capital flow increases yen supply (weakening it) and increases dollar demand (strengthening it). The 30% yen crash was a textbook demonstration of monetary policy divergence.'
+      'So many people sold yen that its price fell about 30%.',
+      'So many people sold yen that its price fell about 30%.'
     ),
 
     interactiveGraph(
@@ -3172,21 +3157,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Unconventional policy',
-      'QE, Negative Rates & Yield Curve Control',
+      'When the Rate Is Already Zero',
       [
-        'Quantitative easing (QE) means buying bonds with new money when rates hit 0%. The BoJ began in 2001, the Fed in 2008, whose balance sheet grew from $900 billion to $9 trillion (2022). ECB and BoE joined: over $25 trillion.',
-      'Negative rates charge banks to hold cash: ECB (2014), BoJ (2016). Lending barely rose; profits fell. Japan\'s yield curve control (2016) held 10-year yields near 0%. By 2023 it owned over 50% of them; changing course in 2024 shook markets.'
+        'How do you cut a rate that’s already at 0%? The bank can buy bonds with new money. That’s quantitative easing (qe).',
+        'Or it can pick a rate for long loans, and defend it. That’s yield curve control (ycc). Japan tried both.',
       ],
       [
-        { term: 'Quantitative Easing (QE)', definition: 'A central bank buying government bonds and other assets with newly created money to inject liquidity and lower long-term interest rates.', example: 'The Fed bought $4.5 trillion in bonds during 2008-2014 QE, and another $4.8 trillion during COVID QE (2020-2022), expanding its balance sheet to $9 trillion.' },
-        { term: 'Yield Curve Control (YCC)', definition: 'A policy where the central bank targets a specific yield on government bonds by buying unlimited amounts at that price. Pioneered by the BoJ.', example: 'The BoJ targeted 0% on 10-year bonds. To maintain this, it had to buy so many bonds it owned over 50% of the entire market.' }
+        { term: 'Quantitative Easing (QE)', definition: 'Making new money and buying bonds with it, so long loans get cheaper.', example: 'After 2008, the Fed’s pile of bonds grew from under $1 trillion to about $9 trillion by 2022.' },
+        { term: 'Yield Curve Control (YCC)', definition: 'Picking a rate for long loans, and buying as many bonds as it takes to keep it there.', example: 'Japan ended up owning about half of its own government’s bonds.' }
       ],
       'Three unconventional tools shown as escalating steps: QE (buying bonds), negative rates (charging for deposits), and YCC (controlling bond yields directly), with the BoJ using all three simultaneously',
       undefined,
       GE14_DIAGRAM2,
       {
-        hint: 'Press each of the three tools in turn. They are in the order the BoJ reached for them, and Japan is the only place that has run all three at once.',
-        recap: 'Lesson 3 gave you one central bank with one rate. The point of this lesson is that the rate only matters next to somebody else\'s: the Fed at 5.5 percent against a BoJ near 0 percent pulled so much money out of Japan that the yen fell 30 percent. Nothing broke in Japan\'s economy that year. The 5.5 point gap did all of it on its own.',
+        recap: 'One country’s rate doesn’t mean much alone. What matters is the gap. Money flows toward the place that pays more.',
       }
     ),
 
@@ -3202,12 +3186,12 @@ const lessons: PathwayLesson[] = [
       'The BoJ-Fed divergence of 2022-2024 is the clearest modern example of how central bank policy differences move currencies, capital, and purchasing power. The yen\'s 30% crash wasn\'t caused by economic weakness in Japan, it was caused purely by the interest rate gap. Central banks don\'t just set domestic policy, they compete on the global stage, and their divergences create enormous winners and losers.'
     ),
 
-    fb('The practice of borrowing in a low-rate currency and investing in a high-rate currency is called the ___ trade.',['stock','carry','equity','futures'],1),
+    fb('Borrowing where rates are low to save where rates are high is called the ___ trade.',['stock','carry','equity','futures'],1),
 
-    q('The ECB sets one interest rate for 20 eurozone countries. Germany has 3% inflation while Greece has 6% inflation and high unemployment. What\'s the fundamental problem?',
-      ['There\'s no problem, one rate fits all','The ECB faces the "one-size-fits-all" dilemma: the right rate for Germany (higher, to fight moderate inflation) is wrong for Greece (which needs lower rates for growth). A single monetary policy can\'t optimize for 20 different economies simultaneously.','Greece should leave the eurozone','Germany\'s economy is too strong'],
+    q('In Germany, prices are rising 3%. In Greece, they’re rising 6%, and many people have no job. They share one rate. What’s the problem?',
+      ['There isn’t one, since a rate is a rate','One rate can’t be right for both','Germany has to use its own money','Greece will raise the rate by itself'],
       1,
-      'This is the eurozone\'s structural weakness: monetary policy that works for Germany doesn\'t work for Greece, and vice versa. When the ECB raises rates to fight inflation, it helps Germany but can push struggling economies like Greece into deeper trouble. This tension nearly broke the eurozone during the 2010-2012 debt crisis.'
+      'It’s like one thermostat for 20 houses. Somebody is always too hot, and somebody is always too cold.'
     ),
 
     tr('Central Bank Facts',[
@@ -3232,23 +3216,23 @@ const lessons: PathwayLesson[] = [
       ['PBoC','Not independent, follows Communist Party economic directives']
     ]),
 
-    sc('You manage a global bond portfolio in 2023. The Fed is at 5.5%, ECB at 4.5%, BoJ at 0%. Where do you allocate and why?',[
-      {label:'100% Japanese bonds, they\'re cheap and the BoJ supports the market',outcome:'Japanese bonds yield near 0%, you\'d earn nothing. And the yen is weakening, so currency losses could exceed any bond returns. The BoJ\'s YCC suppresses yields artificially, making Japanese bonds a poor investment. Just because the central bank supports a market doesn\'t mean it\'s a good investment.',correct:false},
-      {label:'Overweight U.S. Treasuries (highest yield among safe assets) with some eurozone allocation, hedged for currency risk. Underweight Japan until policy normalizes.',outcome:'Excellent. U.S. Treasuries at 5.5% offer the highest safe yield in the developed world. The ECB at 4.5% provides diversification. Japan\'s near-zero yields and weakening currency make it unattractive until the BoJ normalizes. Currency hedging protects against exchange rate moves. This is how institutional investors actually allocate.',correct:true},
-      {label:'All cash, central bank uncertainty is too high',outcome:'Holding cash during a period when bonds yield 5%+ means losing the highest risk-free returns in 15 years. Uncertainty doesn\'t mean paralysis, it means you size positions appropriately and hedge risks. Professional investors are always deployed; they just adjust allocation based on risk.',correct:false}
+    sc('It’s 2023. Safe bonds pay about 5% in America, 4.5% in Europe, and almost 0% in Japan. You have money to keep safe. Where does it go?',[
+      {label:'Put all of it in Japan',outcome:'You’d earn almost nothing, and the yen was falling too.',correct:false},
+      {label:'Mostly America, some in Europe',outcome:'Right. You earn more on safe bonds, and you’re not betting everything on one place.',correct:true},
+      {label:'Hide all of it in a drawer at home',outcome:'It feels safe. But you’d give up about 5% a year while prices keep rising.',correct:false}
     ]),
 
-    sl('By how much did the Japanese yen depreciate against the US dollar from 2021-2023 due to the rate differential?',10,50,30,'%'),
+    sl('How much did the yen fall against the dollar from 2021 to 2023?',10,50,30,'%'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Central Banks Around the World', [
+    summaryCards('Why Japan’s Money Crashed', [
       { takeaway: 'Major central banks have different mandates, tools, and philosophies', detail: 'The Fed has a dual mandate; the ECB focuses solely on price stability; the BoJ fought deflation for 30 years; the PBoC follows government directives. These differences create policy divergences with massive global effects.' },
       { takeaway: 'Interest rate differentials drive capital flows and currency markets', detail: 'Capital flows from low-rate to high-rate countries. The Fed-BoJ gap of 5.5% caused the yen to crash 30%, demonstrating that central bank divergences move trillions in global capital and affect purchasing power for hundreds of millions.' },
       { takeaway: 'Unconventional tools (QE, negative rates, YCC) have expanded central bank power, and risk', detail: 'Central bank balance sheets expanded from under $5 trillion to over $25 trillion globally. The BoJ owns 50%+ of Japanese government bonds. These interventions prevented crises but created market distortions and risks that will take decades to unwind.' }
     ]),
 
     whatsNext(
-      'Central Banks Around the World',
+      'Why Japan’s Money Crashed',
       'Trade Wars & Tariffs',
       'Discover how trade wars reshape the global economy, from the U.S.-China trade war to the economics of tariffs, sanctions, and the battle over supply chains.',
       25
@@ -3274,14 +3258,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 15, TRADE WARS & TARIFFS
   // ═══════════════════════════════════════════════════════════════
-  L(15,'Trade Wars & Tariffs',35,[
+  L(15,'Who Really Pays for a Tariff?',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Trade Wars & Tariffs',
-      'In 2018, the U.S. launched the largest trade war since the 1930s, imposing $350 billion in tariffs on Chinese goods. China retaliated immediately. American farmers lost $27 billion in export revenue. Consumer prices rose. Global supply chains scrambled. Yet both sides claimed victory. Welcome to the economics of trade wars, where everyone loses but no one admits it.',
-      'By the end of this lesson, you\'ll understand what tariffs actually do, who really pays them, why trade wars usually hurt both sides, and how the U.S.-China trade war is reshaping the entire global economy.',
+      'Who Really Pays for a Tariff?',
+      'In 2018, America put a 25% tax on many things from China. Leaders said China would pay it. So who got the bill?',
+      'Learn who pays, who wins, and why these fights are hard to stop.',
       'Bar chart showing U.S. tariffs on Chinese goods escalating from 3% average to 25% across multiple rounds, with retaliatory Chinese tariffs below',
-      { type: 'bars', title: 'U.S.-China Tariff Escalation: 2017-2024', items: [{ label: '2018', value: 30, sprite: 'bolt', explain: 'The first shots landed in July 2018: 25 percent on 34 billion dollars of Chinese goods, and China matched it dollar for dollar the same day. The average US tariff on Chinese imports went from about 3 percent to about 12 percent inside six months.' }, { label: '2019', value: 60, displayValue: 'U.S.-China Tariff Escalation: 2017-2024', sprite: 'chart-up', explain: 'By September 2019 the average rate was around 21 percent and it covered roughly two thirds of everything America bought from China. That is seven times the 2017 rate, reached in under two years.' }, { label: '2020-23', value: 60, sprite: 'lock', explain: 'Four years and the bar does not move. Two different presidents, a pandemic, and the 9.1 percent inflation you met in lesson 5, and the tariffs still sat near 19 percent. Tariffs are far easier to put on than to take off, because removing one gets described as losing.' }, { label: '2024', value: 75, sprite: 'car', explain: '2024 raised them again: 100 percent on Chinese electric cars, 50 percent on solar cells, 25 percent on lithium batteries. A 100 percent tariff means a 30,000 dollar car has to be sold at 60,000, which is not really a tax, it is a closed door.' }], sentiment: 'positive', sprite: 'flame' }
+      { type: 'flow', title: 'Where the Bill Goes', nodes: [{ label: 'A tariff starts', value: '25% on things from China', sprite: 'tax-form', explain: 'It’s a tax that gets paid at the border.' }, { label: 'A store pays it', value: 'An American store', sprite: 'receipt', explain: 'The company bringing the thing in writes the check.' }, { label: 'You pay it', value: 'Prices go up', sprite: 'cart', explain: 'Researchers at the New York Fed put it at about $831 a year for each household.' }] }
     ),
 
     stakesCard(
@@ -3296,16 +3280,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The economics',
-      'What Tariffs Actually Do, Who Pays and Who Benefits',
+      'It’s a Tax, and It Lands at Home',
       [
-        'Tariffs are taxes on imported goods, paid by the importing country\'s buyers, not the exporter. A 25% U.S. tariff on Chinese steel made American importers pay 25% more. A Federal Reserve study found an $831 yearly cost per household.',
-      'Winners: U.S. steel makers gained 0.4% market share. Losers: carmakers paid $900 more per car, and China\'s retaliation on soybeans cost American farmers $27 billion. Free trade usually wins, but security, new industries and retaliation are real exceptions.'
+        'A tariff is a tax on things from other countries. The company bringing them in pays it. Comparative advantage says trade helps both sides, so blocking it costs both sides.',
+        'Leaders often use tariffs to fight a trade deficit. Then the other country hits back. That’s retaliation.',
       ],
       [
-        { term: 'Tariff', definition: 'A tax on imported goods paid by the importer. Raises the price of foreign goods, making domestic alternatives more competitive but costing consumers more.', example: 'A 25% tariff on $100 Chinese electronics means the U.S. importer pays $125. The consumer pays more. China receives the same $100.' },
-        { term: 'Comparative Advantage', definition: 'The principle that countries benefit from trading because each can produce certain goods more efficiently than others. The foundation of free trade theory.', example: 'The U.S. has comparative advantage in technology; Vietnam in textiles. Both are better off trading than trying to produce everything domestically.' },
-        { term: 'Trade Deficit', definition: 'When a country imports more than it exports. The U.S. trade deficit with China was $279 billion in 2023. Not inherently bad, it reflects consumer preferences and capital flows.', example: 'The U.S. buys $427B from China and sells $148B, a $279B deficit. Americans get cheap goods; China gets dollars it reinvests in U.S. Treasuries.' },
-        { term: 'Retaliation', definition: 'When a country imposes counter-tariffs in response to tariffs placed on its goods. Escalation can create a full trade war that harms both sides.', example: 'After U.S. tariffs on Chinese goods, China imposed tariffs on U.S. soybeans, pork, and aircraft, targeting politically sensitive American industries.' }
+        { term: 'Tariff', definition: 'A tax on things from another country, paid by whoever brings them in.', example: 'A $100 toy comes in with a 25% tariff. The store now pays $125 for it.' },
+        { term: 'Comparative Advantage', definition: 'Everyone makes what they’re best at, and trades for the rest.', example: 'You bake, your neighbor fixes bikes, and you swap.' },
+        { term: 'Trade Deficit', definition: 'Buying more from a country than you sell to it.', example: 'You buy lunch from the same cart every day. They never buy anything from you. You’re still fed.' },
+        { term: 'Retaliation', definition: 'When the other country answers your tariff with one of its own.', example: 'China taxed American soybeans, and farmers lost about $27 billion in sales.' }
       ],
       'Tariff flow diagram showing: tariff imposed → import price rises → domestic price rises → consumers pay more → domestic producers benefit but use less → retaliatory tariffs hit exporters → net economic loss for both countries',
       undefined,
@@ -3313,11 +3297,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'The U.S. imposed 25% tariffs on $250 billion of Chinese goods. President Trump said "China is paying us billions." Who actually pays these tariffs?',
-      ['China\'s government writes checks to the U.S. Treasury', 'American importers pay the tariff when goods enter the U.S., then pass the cost to American consumers through higher prices. A Fed study found tariffs cost the average household $831/year.', 'Nobody pays, tariffs are just political theater', 'Both countries split the cost equally'],
+      'America puts a 25% tariff on things from China. Who writes the check?',
+      ['China’s government', 'American companies that bring the things in', 'The factory in China', 'Nobody, since a tariff is only a threat for now'],
       1,
-      'Correct! Tariffs are paid by domestic importers, not foreign exporters. When a U.S. company imports Chinese goods, it pays the 25% tariff to U.S. Customs upon entry. That cost is passed through the supply chain to American consumers. Studies by the Federal Reserve, NBER, and multiple universities confirm that nearly 100% of tariff costs were passed to U.S. consumers and businesses.',
-      'This is the most common misunderstanding in trade policy. Tariffs are an import tax paid by domestic businesses. Chinese companies receive the same pre-tariff price; American importers pay 25% more, and they pass it to consumers. The Federal Reserve confirmed that tariffs on China cost American households $831/year on average.'
+      'They pay it at the border. Then most of them raise their prices, so shoppers end up paying.',
+      'They pay it at the border. Then most of them raise their prices, so shoppers end up paying.'
     ),
 
     interactiveGraph(
@@ -3348,40 +3332,39 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'History repeats',
-      'The Smoot-Hawley Lesson & Modern Parallels',
+      'The Worst Trade Fight Ever',
       [
-        'The Smoot-Hawley Tariff Act of 1930 taxed 20,000+ imported goods. 25 countries retaliated, world trade fell 65% from 1929-1934, and unemployment rose from 8% to 25%. Most economists blame it for deepening the Great Depression.',
-      'GATT (1947) and the WTO (1995) cut tariffs from 22% to 3% by 2017. Global GDP grew 10x over 70 years, extreme poverty fell from 60% to under 10%. Since 2018, U.S. tariffs on China rose from 3% to 19%.'
+        'In 1930, America taxed more than 20,000 foreign goods. That was the smoot-hawley tariff. About 25 countries hit back, and world trade fell 65% by 1934.',
+        'So countries made rules to stop it from happening again. Today the WTO is the referee.',
       ],
       [
-        { term: 'Smoot-Hawley Tariff', definition: 'The 1930 U.S. tariff act that raised tariffs on 20,000+ goods, triggering global retaliation that collapsed trade by 65% and deepened the Great Depression.', example: 'Before Smoot-Hawley: U.S. unemployment 8%. After retaliation collapsed trade: unemployment 25%. The tariff turned a recession into a catastrophe.' },
-        { term: 'WTO', definition: 'World Trade Organization (1995), the global body governing trade rules among 164 member nations. Successor to GATT (1947). Reduced global tariffs from 22% to 3%.', example: 'WTO dispute resolution handled 600+ trade conflicts. When China subsidized solar panels, the WTO authorized U.S. and EU tariffs in response.' }
+        { term: 'Smoot-Hawley Tariff', definition: 'A 1930 law that taxed thousands of foreign goods, and made a bad slump worse.', example: 'Over 1,000 economists asked the president not to sign it. He signed it.' },
+        { term: 'WTO', definition: 'The World Trade Organization. It writes the rules of trade and settles fights.', example: 'One country says another is cheating. The referee listens to both.' }
       ],
       'Timeline showing global average tariffs from 1930 (Smoot-Hawley peak at 20%+) falling through GATT/WTO era to 3% (2017), then rising again in 2018-2024 with U.S.-China trade war',
       undefined,
       GE15_DIAGRAM2,
       {
-        hint: 'Press each of the four dates on this line. Two of them are the world agreeing to stop taxing each other, and two of them are the world changing its mind.',
-        recap: 'The whole line is one argument. The fall from 22 percent in 1947 to 3 percent in 2017 is the global trade you studied in lesson 6, built deliberately over seventy years, and the 19 percent on the right is part of it being taken back apart in six. The thing to hold onto is who pays for that. Not China, which still collects its full pre-tariff price on every shipment, but the American household paying 831 dollars a year it never sees itemized. Smoot-Hawley is the warning on the label: everyone taxed everyone back, world trade fell 65 percent, and unemployment tripled.',
+        recap: 'A tariff looks like a bill for another country. It gets paid by a store here, and then by you.',
       }
     ),
 
     // PHASE 3, APPLY
-    fb('Tariffs on imported goods are ultimately paid by ___ in the importing country, not by the exporting country.',['governments','consumers and businesses','nobody','foreign producers'],0),
+    fb('A tariff is a tax that ___ put on things from other countries.',['governments','consumers and businesses','nobody','foreign producers'],0),
 
-    q('U.S. steel tariffs saved 12,000 steel industry jobs. However, 6.5 million Americans work in industries that USE steel (autos, construction, appliances). What does this trade-off illustrate?',
-      ['Tariffs always save jobs','Tariffs create concentrated benefits for protected industries (12,000 jobs saved) but diffuse costs across many more workers (6.5 million facing higher input costs). For every steel job saved, 16 jobs were at risk in steel-using industries. The math of protectionism rarely works.','Steel workers are more important than auto workers','Tariffs have no effect on employment'],
+    q('A tariff on foreign steel saves jobs at steel mills. But far more people work at places that buy steel. What’s the catch?',
+      ['There isn’t one, since jobs are jobs','A few people gain a lot, and many lose a little','Steel mills will close anyway','Car makers get cheaper steel'],
       1,
-      'This is the core political economy of tariffs: benefits are concentrated (steel workers celebrate), while costs are diffuse (every car buyer pays $900 more, but doesn\'t realize it\'s because of steel tariffs). The concentrated beneficiaries lobby loudly; the millions of small losers don\'t organize. This asymmetry is why bad tariff policy persists.'
+      'The steelworkers notice and cheer. Everyone else pays a bit more, and doesn’t know why.'
     ),
 
-    ds('Order these trade events chronologically:',[
-      'Smoot-Hawley Tariff (1930), raised tariffs on 20,000 goods, triggering retaliation',
-      'GATT created (1947), began reducing tariffs after the Smoot-Hawley disaster',
-      'China joins WTO (2001), opened China to global trade, transforming its economy',
-      'U.S.-China trade war begins (2018), $350 billion in tariffs imposed',
-      'COVID disrupts supply chains (2020), accelerates reshoring and friend-shoring',
-      'CHIPS Act passed (2022), $52 billion to reshore semiconductor production'
+    ds('Put these moments in trade history in order.',[
+      'America taxes 20,000 foreign goods (1930)',
+      'Countries sign a deal to lower tariffs (1947)',
+      'China joins the World Trade Organization (2001)',
+      'America and China start a tariff fight (2018)',
+      'COVID leaves ships and parts stuck (2020)',
+      'America pays to build chip factories (2022)'
     ]),
 
     tf([
@@ -3399,23 +3382,23 @@ const lessons: PathwayLesson[] = [
       ['Deadweight Loss','$3.2 billion/year in pure economic waste from U.S.-China trade distortions']
     ]),
 
-    sc('You\'re an economic advisor. A senator proposes 50% tariffs on all Chinese goods to "bring manufacturing home." What\'s your assessment?',[
-      {label:'Fully support, tariffs will revive American manufacturing and create millions of jobs',outcome:'50% blanket tariffs would raise consumer prices dramatically (an estimated $2,000-3,000 per household annually), trigger severe Chinese retaliation against U.S. exports, disrupt supply chains for thousands of U.S. companies, and likely cause a recession. Blanket tariffs don\'t distinguish between strategic goods (semiconductors) and consumer goods (toys, clothing).',correct:false},
-      {label:'Targeted tariffs on strategic sectors (semiconductors, advanced technology, critical minerals) combined with investment in domestic capacity make economic sense. Blanket tariffs on all goods would raise consumer prices, trigger retaliation, and harm U.S. industries that depend on Chinese inputs.',outcome:'This is the nuanced economic position. Protecting strategic industries (semiconductors, rare earths) has national security justification. But tariffing consumer goods just raises prices for American families. The CHIPS Act model, targeted protection plus domestic investment, is more effective than blanket protectionism.',correct:true},
-      {label:'Fully oppose, free trade should have no exceptions, even for national security',outcome:'Pure free trade maximizes economic efficiency, but ignoring national security risks is naive. Dependence on a strategic rival for critical technologies (chips, rare earths, pharmaceuticals) creates unacceptable vulnerability. The economic case for free trade must be balanced against security concerns.',correct:false}
+    sc('A senator wants a 50% tariff on everything from China, to bring factories home. What do you tell them?',[
+      {label:'Great idea, so do it tomorrow',outcome:'Prices would jump for families, and China would hit back at farmers.',correct:false},
+      {label:'Pick a few things that matter for safety',outcome:'Right. Protecting chips or medicine might be worth paying more. Doing it for socks probably isn’t.',correct:true},
+      {label:'Never use tariffs on anybody, for any reason',outcome:'Cheap is good. But you may not want another country making all of your medicine.',correct:false}
     ]),
 
-    sl('How much did global trade collapse during the Smoot-Hawley tariff retaliation (1929-1934)?',20,80,65,'%'),
+    sl('How far did world trade fall from 1929 to 1934?',20,80,65,'%'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Trade Wars & Tariffs', [
+    summaryCards('Who Really Pays for a Tariff?', [
       { takeaway: 'Tariffs are paid by domestic consumers, not foreign exporters', detail: 'The biggest misconception in trade policy: tariffs are an import tax paid by the importing country\'s businesses and passed to consumers. U.S.-China tariffs cost the average household $831/year. China receives the same pre-tariff price.' },
       { takeaway: 'Trade wars create concentrated winners and diffuse losers', detail: 'Steel tariffs saved 12,000 jobs but threatened 200,000+ in steel-using industries. Farm retaliation cost $27 billion in lost exports and required $28 billion in bailouts. The math of blanket protectionism rarely works.' },
       { takeaway: 'Strategic tariffs differ from blanket protectionism', detail: 'Protecting semiconductors for national security is different from tariffing consumer goods. The CHIPS Act model (targeted protection + domestic investment) is more effective than Smoot-Hawley-style blanket tariffs. The line between security and protectionism is the central debate.' }
     ]),
 
     whatsNext(
-      'Trade Wars & Tariffs',
+      'Who Really Pays for a Tariff?',
       'Economic Sanctions & Geopolitics',
       'Discover how economic sanctions work as weapons of foreign policy, from the Iran oil embargo to Russia\'s financial isolation and the weaponization of the dollar system.',
       30
@@ -3441,14 +3424,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 16, ECONOMIC SANCTIONS & GEOPOLITICS
   // ═══════════════════════════════════════════════════════════════
-  L(16,'Economic Sanctions & Geopolitics',40,[
+  L(16,'Fighting Without Firing a Shot',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'Economic Sanctions & Geopolitics',
-      'In February 2022, the West froze $300 billion of Russia\'s foreign reserves overnight, the largest financial weapon ever deployed. Russia\'s stock market crashed 50%. The ruble fell 50% in days. Yet Russia\'s economy didn\'t collapse. Sanctions are the most powerful non-military weapon in geopolitics, but their effectiveness is far more complex than headlines suggest.',
-      'By the end of this lesson, you\'ll understand how economic sanctions work, why they succeed or fail, how the dollar\'s dominance makes U.S. sanctions so powerful, and why the weaponization of finance is pushing nations to seek alternatives to the dollar system.',
+      'Fighting Without Firing a Shot',
+      'In 2022, a group of countries froze $300 billion of Russia’s savings overnight. Its economy shrank only about 2%. Why didn’t it collapse?',
+      'Learn how countries punish each other with money, and when it works.',
       'Impact diagram showing Russia sanctions: frozen reserves, SWIFT disconnection, trade restrictions, oil price cap, with GDP and ruble response metrics',
-      { type: 'grid', title: 'Russia Sanctions Impact: 2022', items: [{ label: 'Reserves Frozen', value: '$300B', color: '#EF4444', sprite: 'vault', explain: 'That $300B was 47 percent of the $640B Russia had saved for exactly this kind of emergency. The money was never taken, it just sits in Western banks that stopped answering Moscow\'s instructions.' }, { label: 'SWIFT Disconnection', value: '7 banks', color: '#EF4444', sprite: 'chat', explain: 'SWIFT carries messages, not money. Those 7 banks kept every dollar on their books and simply lost the ability to tell a foreign bank what to do with it.' }, { label: 'GDP Impact', value: '-2.1%', color: '#F59E0B', sprite: 'chart-down', explain: 'Forecasters had said minus 15 percent. Minus 2.1 is an ordinary bad year in most countries, and that gap is the reason people still argue about whether any of this worked.' }, { label: 'Oil Price Cap', value: '$60/barrel', color: '#B862ED', sprite: 'price-tag', explain: 'The cap never told Russia what to charge. It told Western shippers and insurers who they were allowed to serve, so selling above $60 meant moving the oil on Russia\'s own far more expensive tankers.' }, { label: 'Ruble Recovery', value: 'Bounced back', color: '#10B981', sprite: 'chart-up', explain: 'The ruble fell about 50 percent in days, then was back to pre war levels within four months. Capital controls and a 20 percent interest rate did that, which means the exchange rate stopped reporting the actual damage.' }], footer: 'Sanctions: powerful but not collapse-inducing', sentiment: 'negative', sprite: 'chain-break' }
+      { type: 'comparison', title: 'What Happened to Russia in 2022', rows: [{ label: 'Savings frozen', value: '$300 billion', explain: 'It was Russia’s money, but it sat in other countries’ banks.' }, { label: 'Cut off from banks', value: 'Many of its banks', explain: 'They couldn’t easily send money abroad.' }, { label: 'The economy', value: 'Down about 2%', explain: 'Many people had expected a much bigger drop.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -3463,16 +3446,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The weapons',
-      'How Economic Sanctions Work',
+      'The Money Weapons',
       [
-        'Economic sanctions are trade and financial limits used to change a country\'s behavior. The U.S. sanctions over 30 countries: Russia, Iran, China, North Korea, Cuba, Venezuela, Syria, Myanmar. Roughly 60% of reserves and 40% of transactions use dollars.',
-      'In 2022, Russia lost $300 billion in reserves, was cut from SWIFT, the payment network linking 11,000+ banks, and faced a $60/barrel oil cap. GDP fell just 2.1%, not 15%+, thanks to China and India.'
+        'A Reserve freeze locks a country’s savings. Banks can be cut from SWIFT, the system they use to message each other. An oil price cap limits what it earns.',
+        'Secondary sanctions punish anyone who helps. It works because so much of the world uses dollars.',
       ],
       [
-        { term: 'SWIFT', definition: 'Society for Worldwide Interbank Financial Telecommunication, the messaging system connecting 11,000+ banks in 200 countries. Controls the plumbing of global finance.', example: 'When 7 Russian banks were cut from SWIFT in 2022, they couldn\'t send or receive international payments, freezing billions in transactions overnight.' },
-        { term: 'Reserve Freeze', definition: 'Blocking a country\'s central bank from accessing its foreign currency reserves held in sanctioning countries\' banks.', example: 'Russia had $640 billion in reserves, but $300 billion (47%) was held in Western banks and frozen overnight, the largest reserve seizure in history.' },
-        { term: 'Secondary Sanctions', definition: 'Sanctions that penalize third parties (other countries\' companies) for doing business with the primary sanctioned target.', example: 'Any bank worldwide that processes transactions for sanctioned Russian entities risks being cut off from the U.S. dollar system, even if it\'s a Chinese or Indian bank.' },
-        { term: 'Oil Price Cap', definition: 'A coalition policy capping the price at which Russia can sell oil to countries using Western shipping and insurance. Set at $60/barrel in December 2022.', example: 'Russia had to sell oil at a discount or use its own (more expensive) tanker fleet. Oil revenue dropped $100 billion in 2023 vs. pre-war levels.' }
+        { term: 'SWIFT', definition: 'The messaging system that over 11,000 banks use to send money around the world.', example: 'It’s like getting kicked out of the group chat where everyone makes plans.' },
+        { term: 'Reserve Freeze', definition: 'Stopping a country from touching the savings it keeps in other countries.', example: 'You kept your money at a friend’s house. Then your friend locked the door.' },
+        { term: 'Secondary Sanctions', definition: 'Punishing companies in other countries for doing business with the target.', example: '"If you sit with them at lunch, you can’t sit with us."' },
+        { term: 'Oil Price Cap', definition: 'A rule that says you can only ship a country’s oil if it’s sold below a set price.', example: 'Russia could use Western ships only if the oil sold for $60 a barrel or less.' }
       ],
       'Sanctions toolkit showing escalating severity: targeted asset freezes → trade restrictions → SWIFT disconnection → reserve freeze → comprehensive embargo, with each level\'s economic impact',
       undefined,
@@ -3480,11 +3463,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'Russia\'s GDP fell only 2.1% in 2022 despite the most severe sanctions in history. Does this mean sanctions "failed"?',
-      ['Yes, sanctions clearly don\'t work if GDP only fell 2.1%', 'It\'s more nuanced: sanctions achieved significant goals (reduced Russia\'s war-funding capacity, cut technology imports 70%, caused massive brain drain of 700,000+ educated Russians) but didn\'t collapse the economy because Russia redirected trade to China/India and oil revenues remained high. Sanctions work slowly, not instantaneously.', 'Sanctions are useless against large economies', 'Russia wasn\'t really sanctioned'],
+      'After the sanctions, Russia’s economy shrank only about 2% in 2022. What’s the best explanation?',
+      ['Sanctions never do anything at all', 'China and India kept buying its oil', 'Russia doesn’t trade with anyone', 'The other countries changed their minds'],
       1,
-      'Correct! Sanctions work on a spectrum. Russia sanctions didn\'t cause collapse but achieved significant damage: technology imports fell 70% (crippling military modernization), 700,000+ educated Russians fled (brain drain), defense spending consumed 30% of the budget, and long-term growth potential was severely impaired. Sanctions are economic warfare, they degrade capacity over years, not overnight.',
-      'Sanctions effectiveness should be measured against realistic goals, not "instant collapse." Russia sanctions reduced technology imports 70%, caused massive brain drain, cut future growth potential, and forced Russia to sell oil at deep discounts. The economy didn\'t collapse because Russia redirected trade to China/India, but the long-term damage is enormous and accumulating.'
+      'Its oil found new buyers, often at a discount. It still lost a lot, like Western chips and many skilled workers.',
+      'Its oil found new buyers, often at a discount. It still lost a lot, like Western chips and many skilled workers.'
     ),
 
     interactiveGraph(
@@ -3515,31 +3498,30 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The consequences',
-      'De-dollarization and the Future of Financial Power',
+      'The Catch',
       [
-        'After Russia\'s reserves were frozen, central banks bought gold at a 55-year high in 2022-2023. China cut its holdings of U.S. government debt from $1.3 trillion to $770 billion and promotes yuan oil payments.',
-      'BRICS nations hold 46% of world population and 36% of GDP. If Saudi Arabia takes yuan for oil, the 50-year petrodollar deal breaks. Yet the dollar\'s reserve share only slipped from 72% in 2000 to 58% in 2024.'
+        'Oil is mostly sold in dollars. People call that the petrodollar system. It gives America power, because everyone needs dollars.',
+        'But each time that power gets used, others look for a way out. The BRICS group talks about trading in its own money.',
       ],
       [
-        { term: 'BRICS', definition: 'Originally Brazil, Russia, India, China, South Africa, now expanded to include Saudi Arabia, UAE, Egypt, Ethiopia, and Iran. Represents 46% of world population and is building alternatives to the dollar system.', example: 'BRICS nations are developing mutual payment systems that bypass SWIFT and the dollar, reducing vulnerability to U.S. sanctions.' },
-        { term: 'Petrodollar', definition: 'The system since 1974 where oil is priced and traded in U.S. dollars, anchoring global dollar demand. Saudi Arabia agreed to price oil in dollars in exchange for U.S. security guarantees.', example: 'If Saudi Arabia accepts yuan for oil sales to China, it would break the 50-year petrodollar arrangement and reduce structural dollar demand.' }
+        { term: 'BRICS', definition: 'A club that started with Brazil, Russia, India, China and South Africa, and has grown since.', example: 'India buys Russian oil, and pays for some of it without using dollars.' },
+        { term: 'Petrodollar', definition: 'A dollar earned by selling oil. Most of the world’s oil is priced in dollars.', example: 'Japan buys oil from Saudi Arabia, and they both use dollars.' }
       ],
       'Dollar reserve share declining from 72% (2000) to 58% (2024), with rising shares for euro, yuan, and gold as central banks diversify',
       undefined,
       GE16_DIAGRAM2,
       {
-        hint: 'Press each end of this line. 72 and 58 are only 14 points apart, and one of those two numbers is the reason sanctions work at all.',
-        recap: 'Sanctions bite only because nearly everything routes through the dollar, the same dominance you met in lesson 8 when 88 percent of all currency trades had a dollar on one side. So every freeze is a trade: it hurts the target this year and hands every other central bank a reason to need dollars a little less next year. 72 down to 58 is what that bill looks like when it comes due slowly.',
+        recap: 'Sanctions work like a boycott. If everybody joins, it hurts. If a few big buyers don’t, the target finds a way.',
       }
     ),
 
     // PHASE 3, APPLY
-    fb('The messaging system connecting 11,000+ banks worldwide that serves as the nervous system of global finance is called ___.',['Visa','SWIFT','Federal Reserve','IMF'],1),
+    fb('The messaging system that over 11,000 banks use to send money is called ___.',['Visa','SWIFT','Federal Reserve','IMF'],1),
 
-    q('Freezing $300 billion of Russia\'s reserves has made other central banks reconsider dollar holdings. Central bank gold purchases hit a 55-year high. Is the weaponization of dollars ultimately self-defeating?',
-      ['No, the dollar is too dominant to ever be challenged','The paradox of sanction power: using it demonstrates strength but also motivates rivals to escape it. Aggressive sanctions accelerate de-dollarization, the dollar share of reserves has fallen from 72% to 58% since 2000. The U.S. faces a strategic dilemma: deploy sanctions and risk de-dollarization, or preserve dollar power by using it less.','Yes, the dollar will collapse within 5 years','Sanctions have no effect on dollar usage'],
+    q('After Russia’s savings were frozen, many countries bought more gold and held fewer dollars. Why?',
+      ['Gold is a lot prettier than paper dollars','They worried it could happen to them','Dollars stopped working','Gold pays more interest'],
       1,
-      'This is one of the most important strategic paradoxes in global economics. Sanctions work BECAUSE the dollar is dominant. But using that power gives every country a reason to find alternatives. Each sanction action marginally accelerates de-dollarization. The key insight: sanction power is a depreciating asset, every use reduces future effectiveness slightly.'
+      'That’s the catch. Using the weapon shows how strong it is, and makes others want to escape it.'
     ),
 
     tf([
@@ -3557,23 +3539,23 @@ const lessons: PathwayLesson[] = [
       ['Secondary Sanctions','Third-country companies penalized for dealing with sanctioned entities']
     ]),
 
-    sc('China invades Taiwan. The U.S. considers deploying maximum sanctions (similar to Russia but against the world\'s #2 economy). As an economic advisor, what do you warn about?',[
-      {label:'Full sanctions would cripple China and end the conflict quickly',outcome:'China\'s economy is 10x Russia\'s trade with the West. Sanctioning China would disrupt $700 billion in annual U.S.-China trade, crash global supply chains, spike inflation worldwide, and potentially cause a global recession. China supplies 90% of rare earths, dominates global manufacturing, and is the #1 trading partner for 120+ countries. "Maximum sanctions" on China would be economic mutually assured destruction.',correct:false},
-      {label:'Sanctions on China would be mutually assured economic destruction. Unlike Russia (2% of global GDP in trade), China represents 18% of global GDP and is deeply integrated into every supply chain. Targeted measures on military technology while maintaining broader trade may be the only viable approach.',outcome:'This is the realistic assessment. China is "too big to sanction" comprehensively without devastating the global economy. The Russia playbook doesn\'t transfer because China is 10x more integrated. Strategic decoupling (chips, military tech) combined with maintained broader trade is the only approach that doesn\'t crash the global economy.',correct:true},
-      {label:'Don\'t sanction at all, trade is more important than Taiwan',outcome:'This ignores the security dimension. Allowing aggression without economic consequences encourages more aggression. But the response must be calibrated to what\'s economically survivable. The answer isn\'t "no sanctions", it\'s "smart sanctions" targeted at military capability while minimizing global economic damage.',correct:false}
+    sc('Someone suggests the same full sanctions on China, a much bigger economy. As the advisor, what do you warn them about?',[
+      {label:'Nothing, since it would work the same way',outcome:'China’s economy is many times bigger than Russia’s, and it makes things nearly everyone buys.',correct:false},
+      {label:'It would hurt everyone, so aim at a few things',outcome:'Right. Phones, clothes and medicine all pass through China. A full cutoff would hit home too.',correct:true},
+      {label:'Never use sanctions on any country',outcome:'Then there’s nothing between angry words and a war. That’s why countries use them.',correct:false}
     ]),
 
-    sl('What percentage of global foreign exchange reserves is held in U.S. dollars (as of 2024)?',30,80,58,'%'),
+    sl('At the end of 2024, how much of the world’s official savings were in dollars?',30,80,58,'%'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Economic Sanctions & Geopolitics', [
+    summaryCards('Fighting Without Firing a Shot', [
       { takeaway: 'The dollar system gives the U.S. unique sanctions power', detail: '60% of global reserves, 40% of international payments, and 90% of forex trading are in dollars. Any transaction touching the dollar falls under U.S. jurisdiction, giving American sanctions unmatched global reach.' },
       { takeaway: 'Sanctions work on a spectrum, not a binary switch', detail: 'Russia sanctions didn\'t collapse the economy (GDP -2.1%) but severely degraded it: 70% tech import cuts, 700K+ brain drain, oil revenue losses. Sanctions are economic warfare, they degrade over years, not overnight.' },
       { takeaway: 'Weaponizing the dollar accelerates de-dollarization', detail: 'After seeing Russia\'s reserves frozen, central banks are diversifying: gold purchases at 55-year highs, China reducing Treasuries, BRICS building alternatives. Dollar share fell from 72% to 58%. Each sanction action slightly reduces future sanction power.' }
     ]),
 
     whatsNext(
-      'Economic Sanctions & Geopolitics',
+      'Fighting Without Firing a Shot',
       'Commodity Markets & Natural Resources',
       'Explore the economics of oil, gold, food, and critical minerals, the physical resources that underpin the entire global economy and drive geopolitical conflict.',
       30
@@ -3599,14 +3581,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 17, COMMODITY MARKETS & NATURAL RESOURCES
   // ═══════════════════════════════════════════════════════════════
-  L(17,'Commodity Markets & Natural Resources',40,[
+  L(17,'The Stuff Everything Is Made Of',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'Commodity Markets & Natural Resources',
-      'In 2022, Russia\'s invasion of Ukraine sent wheat prices up 60%, oil to $130/barrel, and natural gas in Europe up 1,000%. A single geopolitical event nearly caused a global food and energy crisis, because commodity markets are the physical foundation of the entire economy. Everything you eat, wear, drive, and build depends on commodities.',
-      'By the end of this lesson, you\'ll understand how oil, gold, food, and critical minerals are priced, why commodity prices are so volatile, how resource wealth creates the "resource curse," and why lithium, cobalt, and rare earths are the new geopolitical battleground.',
+      'The Stuff Everything Is Made Of',
+      'In 2022, a war thousands of miles away made your bread cost more. How does a fight on one side of the world reach your kitchen?',
+      'Learn why raw materials swing so much, and why having lots can backfire.',
       'Multi-commodity price dashboard showing oil, gold, wheat, and lithium prices with 2022 spikes highlighted',
-      { type: 'grid', title: 'Commodity Price Shocks: 2022', items: [{ label: 'Oil (Brent)', value: '$130/barrel peak', color: '#EF4444', sprite: 'flame', explain: 'Brent opened 2022 near 78 dollars and touched 130 within weeks. Russia never actually stopped selling oil, so most of that 52 dollar move was buyers paying up for the chance that it might.' }, { label: 'Natural Gas (EU)', value: '+400%', color: '#EF4444', sprite: 'house', explain: 'Gas hurt Europe worse than oil because gas arrives by pipeline and a pipeline cannot be pointed somewhere else. Oil can be shipped in from anywhere. That single difference is most of the 400 percent.' }, { label: 'Wheat', value: '+60%', color: '#F59E0B', sprite: 'food', explain: 'Russia and Ukraine grow about a third of the wheat that crosses borders. Nobody got hungrier in 2022, the world simply lost a third of its sellers at once.' }, { label: 'Lithium', value: '+180%', color: '#B862ED', sprite: 'car', explain: 'Nothing about lithium was disrupted by the war and it still rose 180 percent. That number is carmakers buying battery metal for cars they have not built yet, demand racing ahead of mines.' }, { label: 'Gold', value: '$2,050/oz', color: '#10B981', sprite: 'gem', explain: 'Gold is the only green number here. It rose in the same weeks everything else broke, because the people buying it are not betting on growth, they are paying to sit the year out.' }], sentiment: 'negative', sprite: 'crack' }
+      { type: 'comparison', title: 'What Jumped in 2022', rows: [{ label: 'Wheat', value: 'Up about 60%', explain: 'Two of the biggest sellers were at war.' }, { label: 'Oil', value: 'Up to $130 a barrel', explain: 'Buyers were scared that Russian oil would disappear.' }, { label: 'Lithium', value: 'Up 180%', explain: 'Everyone wanted it for car batteries at the same time.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -3621,16 +3603,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The physical economy',
-      'Oil, Gold, Food & Critical Minerals',
+      'Oil, Food, Metal, and Who Sells It',
       [
-        'Oil powers the economy: about 100 million barrels daily, $8 billion at $80/barrel. OPEC+ (13 OPEC members plus Russia and allies) pumps ~40%. Gold, a safe store of value, hit $2,400+/oz in 2024 on record central bank buying since 2022.',
-      'Critical minerals are the new oil. One electric car battery needs ~10 kg lithium, 30 kg nickel, 14 kg cobalt. Lithium demand could grow 40x by 2040. China refines 60% of lithium, 70% of cobalt, 90% of rare earths.'
+        'A group called opec+ pumps about 40% of the world’s oil, so it can push the price around. Critical minerals go into phones and electric cars.',
+        'When the whole world builds at once, prices can stay high for years. That’s a commodity supercycle. Having lots can even hurt you: the resource curse.',
       ],
       [
-        { term: 'OPEC+', definition: 'Organization of Petroleum Exporting Countries plus allies (including Russia). Controls ~40% of global oil production and manages output to influence prices.', example: 'In 2023, Saudi Arabia cut production by 1 million barrels/day, pushing oil from $70 to $90/barrel, demonstrating OPEC+ market power.' },
-        { term: 'Commodity Supercycle', definition: 'A decade-long period of above-trend commodity prices, typically driven by sustained demand growth from industrialization.', example: 'China\'s industrialization (2000-2014) drove a supercycle: copper rose 400%, oil 500%, iron ore 700%. The energy transition may drive the next one.' },
-        { term: 'Critical Minerals', definition: 'Minerals essential for modern technology and the energy transition, lithium, cobalt, nickel, rare earths, copper. Concentrated in few countries, creating supply vulnerability.', example: 'DRC (Congo) produces 70% of world cobalt. China refines 90% of rare earths. This concentration creates geopolitical risk.' },
-        { term: 'Resource Curse', definition: 'The paradox that countries rich in natural resources often have slower growth, more corruption, and less democracy than resource-poor countries.', example: 'Nigeria has earned $800 billion from oil since 1960, yet 40% of its population lives in extreme poverty. The oil wealth fueled corruption and crowded out other economic development.' }
+        { term: 'OPEC+', definition: 'A club of oil countries that decide together how much to pump.', example: 'If they pump less, gas costs more at your corner station a few weeks later.' },
+        { term: 'Commodity Supercycle', definition: 'Ten years or so when prices for raw materials stay unusually high.', example: 'China built hundreds of cities in the 2000s, and bought steel and copper for all of them.' },
+        { term: 'Critical Minerals', definition: 'Metals that phones, batteries and chips can’t work without, like lithium and cobalt.', example: 'One electric car battery needs about 10 kilograms of lithium.' },
+        { term: 'Resource Curse', definition: 'When a country has lots of oil or metal, but most of its people stay poor.', example: 'Nigeria has sold oil since 1960. About 40% of its people are still very poor.' }
       ],
       'Four-quadrant display: oil (OPEC supply control), gold (safe haven demand), food (weather + geopolitics), critical minerals (energy transition demand), each showing price drivers',
       undefined,
@@ -3638,11 +3620,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'European natural gas prices rose 1,000% in 2022 after Russia cut pipeline supplies. Europe had gotten 40% of its gas from Russia. What economic concept does this demonstrate?',
-      ['Normal market fluctuation', 'Extreme supply concentration risk, dependence on a single supplier (40% of gas from one geopolitical rival) created catastrophic vulnerability when that supply was weaponized. Diversification of energy sources is the economic lesson.', 'Gas prices always rise this much', 'Europe doesn\'t use natural gas'],
+      'Europe got about 40% of its gas from Russia. In 2022, most of it stopped. What’s the lesson?',
+      ['Gas prices never really change', 'Don’t depend on one seller for something you need', 'Europe should stop using any energy', 'Always buy from the cheapest seller'],
       1,
-      'Correct! Europe\'s dependence on Russian gas was a classic concentration risk. When Russia weaponized its supply (cutting gas to pressure Europe over Ukraine sanctions), prices exploded because there was no short-term alternative. This is why economists emphasize supply diversification, concentration of any critical input in one source creates existential vulnerability.',
-      'Supply concentration in any critical resource is dangerous. Europe learned the hard way that getting 40% of gas from a geopolitical rival creates leverage that can be weaponized. The solution, diversifying to LNG, renewables, and multiple suppliers, takes years and costs hundreds of billions. The lesson: supply security has economic value.'
+      'It’s like having one friend with a car. It’s fine until they stop picking you up.',
+      'It’s like having one friend with a car. It’s fine until they stop picking you up.'
     ),
 
     interactiveGraph(
@@ -3673,21 +3655,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The resource curse',
-      'Why Resource Wealth Often Creates Poverty',
+      'When Treasure Makes You Poorer',
       [
-        'The resource curse: countries rich in resources often struggle. Nigeria earned $800 billion from oil since 1960, yet 40% of its people live in extreme poverty. Venezuela holds the biggest reserves but collapsed. Resource-poor Japan, South Korea and Singapore thrived.',
-      'Why? Resource exports lift the currency, hurting other industries: that is Dutch Disease, named after Netherlands gas in the 1960s. Corruption and price swings add damage. Norway invested oil money abroad in a $1.5 trillion fund; Botswana and Chile saved.'
+        'Sell lots of oil, and the world wants your money. It gets expensive, so nobody can afford your other products. Factories close. That’s dutch disease.',
+        'The resource curse adds stealing and wild prices. Norway saved its oil money instead.',
       ],
       [
-        { term: 'Resource Curse', definition: 'The paradox that resource-rich countries often have slower growth, more corruption, and weaker institutions than resource-poor countries.', example: 'Resource-rich Venezuela GDP per capita fell 75% from 2013-2023. Resource-poor South Korea grew from $158 GDP per capita (1960) to $35,000+ today.' },
-        { term: 'Dutch Disease', definition: 'When resource exports strengthen a country\'s currency, making its other exports uncompetitive and deindustrializing the non-resource economy.', example: 'Australia\'s mining boom strengthened the Australian dollar, making its manufacturers uncompetitive globally, manufacturing share of GDP fell from 12% to 6%.' }
+        { term: 'Resource Curse', definition: 'When a country has lots of oil or metal, but most of its people stay poor.', example: 'Resource-rich Venezuela GDP per capita fell 75% from 2013-2023. Resource-poor South Korea grew from $158 GDP per capita (1960) to $35,000+ today.' },
+        { term: 'Dutch Disease', definition: 'When selling one thing makes your money so strong that your other businesses can’t sell abroad.', example: 'The Netherlands found gas in the 1960s, and then its factories started losing customers.' }
       ],
       'Comparison chart: resource-cursed countries (Nigeria, Venezuela) vs. resource-managed countries (Norway, Botswana) showing GDP per capita, corruption index, and institutional quality',
       undefined,
       GE17_DIAGRAM2,
       {
-        hint: 'Press each of the four countries. Two of them got the windfall and stayed poor, two got the same kind of windfall and got rich, and the size of the deposit is never what separates them.',
-        recap: 'The resource decides nothing. The rules around the resource decide everything. Selling a lot of one commodity pushes your currency up, which quietly prices every other export you make out of the market: that is the exchange rate mechanism from lesson 8 working against you. Norway parks the money abroad so the krone never gets that push, and Botswana spent diamond cash on schools, so both still have an economy left on the day the price falls.',
+        recap: 'Finding treasure doesn’t make a country rich. What it does with the money does.',
       }
     ),
 
@@ -3703,12 +3684,12 @@ const lessons: PathwayLesson[] = [
       'Europe\'s energy crisis demonstrates the economics of commodity dependence: concentration risk creates vulnerability, supply shocks cause enormous economic damage, and diversification, while expensive, is the only long-term solution. The $1 trillion cost of the crisis far exceeded what diversification would have cost proactively. The economic lesson: supply security is not free, but it\'s cheaper than the alternative.'
     ),
 
-    fb('The paradox where countries rich in natural resources often have slower growth and more corruption is called the ___.',['wealth effect','resource curse','commodity trap','mineral deficit'],1),
+    fb('When a country is full of oil but its people stay poor, that’s the ___.',['wealth effect','resource curse','commodity trap','mineral deficit'],1),
 
-    q('China refines 90% of the world\'s rare earths, 70% of cobalt, and 60% of lithium. If China restricted rare earth exports (as it did briefly in 2010), what would the economic impact be?',
-      ['Minimal, alternatives exist','Catastrophic in the short term: rare earths are essential for smartphones, EVs, wind turbines, and military equipment with no substitutes. In 2010, China briefly restricted rare earth exports to Japan and prices surged 10x. Long-term: it would accelerate mining in Australia, Canada, and Africa and push processing investment outside China.','China would never restrict exports','Only the military would be affected'],
+    q('China cleans about 90% of the world’s rare earth metals, which go into phones and electric cars. What if it stops selling them?',
+      ['Nothing, since they’re pretty easy to replace','Prices jump, because new plants take years','Phones get cheaper to make','Other countries fix it in a week'],
       1,
-      'China\'s mineral dominance gives it OPEC-like leverage over the energy transition. The 2010 rare earth restriction showed how quickly prices spike when supply is concentrated and restricted. The strategic response, diversifying mining and processing, takes 5-10 years, during which dependent countries are vulnerable.'
+      'It did this for a while in 2010, and prices shot up. There’s plenty in the ground. The hard part is cleaning it.'
     ),
 
     tf([
@@ -3726,23 +3707,23 @@ const lessons: PathwayLesson[] = [
       ['Rare Earths','China refines 90%; essential for electronics, EVs, and military technology']
     ]),
 
-    sc('You advise a resource-rich developing nation that just discovered massive lithium deposits. How should the country manage this windfall?',[
-      {label:'Extract and spend as fast as possible, the country needs development now',outcome:'This is how the resource curse operates. Rapid extraction floods the economy with cash, strengthening the currency (Dutch Disease) and killing other industries. Government spending on consumption rather than investment creates dependency. When prices fall, the economy crashes. This is Venezuela\'s story.',correct:false},
-      {label:'Create a sovereign wealth fund (Norway model), invest a portion of revenues in education and infrastructure, maintain a diversified economy, and implement counter-cyclical fiscal policy',outcome:'Excellent, this follows the proven success models. Norway\'s fund ($1.5T) invests oil wealth abroad, avoiding Dutch Disease. Botswana invested diamond revenue in education and governance. Counter-cyclical fiscal policy (save during booms, spend during busts) smooths volatility. Strong institutions prevent corruption from capturing resource wealth.',correct:true},
-      {label:'Keep the resources in the ground, they\'re too dangerous for the economy',outcome:'This wastes an enormous opportunity. Resource wealth CAN be transformative with proper management. The problem isn\'t resources, it\'s institutions. Norway, Botswana, and Chile prove that resource wealth plus strong institutions equals prosperity. The goal is management, not abstinence.',correct:false}
+    sc('A small country just found a huge amount of lithium. You’re the advisor. What’s the plan?',[
+      {label:'Dig it all up, and spend the money right away',outcome:'It feels great for a few years. Then prices drop, and there’s nothing else to live on.',correct:false},
+      {label:'Save a lot, and build other businesses too',outcome:'Right. When the lithium runs out, or the price crashes, the country still has a job.',correct:true},
+      {label:'Leave it in the ground forever',outcome:'It’s safe, but you’d be saying no to schools and hospitals you could have paid for.',correct:false}
     ]),
 
-    sl('By what factor is mineral demand for clean energy projected to increase by 2040 according to the IEA?',2,8,4,'x'),
+    sl('One forecast says clean energy will need many more metals by 2040. How many times more than in 2020?',2,8,4,'x'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Commodity Markets & Natural Resources', [
+    summaryCards('The Stuff Everything Is Made Of', [
       { takeaway: 'Commodities are the physical foundation of the global economy', detail: 'Oil ($8B/day consumed), food (wheat, corn, rice feeding 8 billion), and minerals (copper, lithium, rare earths) underpin everything. Supply shocks in any critical commodity ripple through the entire economy, as 2022 proved.' },
       { takeaway: 'Critical minerals are "the new oil", and China dominates processing', detail: 'The energy transition needs 4x more minerals by 2040. China refines 60-90% of key minerals. This concentration creates OPEC-like leverage and is driving a geopolitical scramble to diversify supply chains.' },
       { takeaway: 'The resource curse is real but avoidable with strong institutions', detail: 'Resource wealth often causes slower growth through Dutch Disease, corruption, and volatility. But Norway, Botswana, and Chile prove it can be managed with sovereign wealth funds, institutional quality, and counter-cyclical fiscal policy.' }
     ]),
 
     whatsNext(
-      'Commodity Markets & Natural Resources',
+      'The Stuff Everything Is Made Of',
       'The Economics of Climate Change',
       'Explore the biggest economic challenge of the 21st century, how climate change creates costs, how the energy transition creates opportunities, and the fierce debate over carbon pricing.',
       30
@@ -3768,14 +3749,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 18, THE ECONOMICS OF CLIMATE CHANGE
   // ═══════════════════════════════════════════════════════════════
-  L(18,'The Economics of Climate Change',40,[
+  L(18,'The Bill Nobody Pays',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'The Economics of Climate Change',
-      'Climate change isn\'t just an environmental issue, it\'s a $23 trillion economic problem. Swiss Re estimates unmitigated climate change would reduce global GDP by 23% by 2100. Meanwhile, the clean energy transition is the largest investment opportunity in history: $130 trillion over the next 30 years. Understanding climate economics is understanding the future of the global economy.',
-      'By the end of this lesson, you\'ll understand externalities, carbon pricing, the economics of the energy transition, stranded assets, and why the climate debate is fundamentally an economic debate about costs, trade-offs, and intergenerational fairness.',
+      'The Bill Nobody Pays',
+      'Say a factory saves $1 million by dumping smoke, and the town next door pays $3 million in doctor bills. Why wouldn’t it stop?',
+      'Learn why pollution is a money problem, and how to put a price on it.',
       'Split chart showing climate costs (rising disaster damages) vs. energy transition investment (growing renewable capacity and declining solar costs)',
-      { type: 'comparison', title: 'Climate Economics: Costs vs. Opportunity', rows: [{ label: 'GDP Loss by 2100 (inaction)', value: '-23%', explain: 'That is not 23% off one bad year. It is the whole world economy running about a quarter smaller, every year, from then on. There is no recession in history that stayed that deep that long.' }, { label: 'Energy Transition Investment', value: '$130T', explain: 'The entire world produces roughly $105 trillion a year. So this is more than one full year of everything the planet makes, spread across 30 years at about $4.3 trillion each.' }, { label: 'Solar Cost Decline (2010-2024)', value: '-90%', explain: 'Cut the price of anything by 90% and you change who buys it. Solar stopped being something governments paid for out of principle and became the cheapest new electricity you can build.' }], sentiment: 'positive' }
+      { type: 'flow', title: 'Who Pays for the Smoke?', nodes: [{ label: 'The factory burns coal', value: 'It’s the cheapest way', sprite: 'factory', explain: 'On its own books, this looks like a smart move.' }, { label: 'The smoke drifts away', value: 'It’s not on any bill', sprite: 'flame', explain: 'Nobody sends the factory an invoice.' }, { label: 'The town pays', value: 'More asthma, more storms', sprite: 'first-aid', explain: 'The cost is real. It just landed on someone else.' }] }
     ),
 
     stakesCard(
@@ -3790,16 +3771,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The market failure',
-      'Externalities: Why Markets Can\'t Solve Climate Change Alone',
+      'A Cost That Isn’t in the Price',
       [
-        'An externality is a cost pushed onto others. Burning coal harms everyone, but that cost is not in the price, so markets overproduce pollution. William Nordhaus put the social cost of carbon at $50-100 per ton of CO2.',
-      'The IMF counts $7 trillion in fossil fuel subsidies, 7% of global GDP. A carbon tax makes polluters pay, like the EU Emissions Trading System, Canada, and California. 3,500+ economists, 28 Nobel laureates and 4 former Fed chairs agree.'
+        'When what you do costs somebody else, that’s an externality. Scientists even put a number on a ton of pollution: the Social cost of carbon.',
+        'A carbon tax puts that cost into the price. If the world switches fast, some old mines could become worthless. Those are stranded assets.',
       ],
       [
-        { term: 'Externality', definition: 'A cost or benefit that affects parties not involved in a transaction. Pollution is a negative externality, the cost falls on society, not the polluter.', example: 'A coal plant generates electricity for its customers but imposes health costs ($74 billion/year in the U.S.) on everyone who breathes the air, an unpriced externality.' },
-        { term: 'Carbon Tax', definition: 'A tax on CO2 emissions that forces emitters to pay the social cost of their pollution, correcting the market failure and incentivizing clean alternatives.', example: 'Canada\'s carbon tax started at C$20/ton (2019) and rises to C$170/ton by 2030. Revenue is returned to citizens as a dividend, 80% of households receive more than they pay.' },
-        { term: 'Social Cost of Carbon', definition: 'The estimated economic damage caused by each additional ton of CO2 emitted, including climate impacts, health effects, and agricultural losses.', example: 'The EPA estimates $51/ton (2024). This means every gallon of gas creates ~$0.50 in unpriced climate damage, a hidden subsidy to fossil fuels.' },
-        { term: 'Stranded Assets', definition: 'Fossil fuel reserves and infrastructure that may become worthless if climate policies restrict their use. Valued at $1-4 trillion globally.', example: 'Coal power plants built for 40-year lifespans may be forced to close after 15 years. Oil reserves that can\'t be burned under carbon budgets become worthless.' }
+        { term: 'Externality', definition: 'A cost, or a gift, that lands on someone who wasn’t part of the deal.', example: 'Your neighbor practices drums at midnight. They have fun, and you pay for it.' },
+        { term: 'Carbon Tax', definition: 'A fee for each ton of pollution you make.', example: 'At $50 a ton, gas costs about 50 cents more a gallon.' },
+        { term: 'Social Cost of Carbon', definition: 'How much damage one more ton of pollution does, in dollars.', example: 'One famous guess is between $50 and $100 a ton.' },
+        { term: 'Stranded Assets', definition: 'Things that cost a lot to build, and then nobody needs anymore.', example: 'Like a store full of DVD players the year everyone started streaming.' }
       ],
       'Market failure diagram: supply-demand curves showing the market price (doesn\'t include externality) vs. social optimum price (includes carbon cost), with the deadweight loss triangle representing overproduction of pollution',
       undefined,
@@ -3807,11 +3788,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'The IMF calculates global fossil fuel subsidies (including unpriced externalities) at $7 trillion per year. What does this mean economically?',
-      ['Governments pay $7 trillion directly to oil companies', 'The true cost of fossil fuels (including climate damage, air pollution, health costs) is $7 trillion more than what consumers actually pay. This massive market failure means fossil fuels are artificially cheap, discouraging investment in clean alternatives.', 'Fossil fuels are too expensive', 'The IMF calculation is meaningless'],
+      'The IMF says the world gives fossil fuels $7 trillion a year in help. Most of that isn’t cash. So what is it?',
+      ['Money mailed to oil companies', 'Damage that nobody charges them for', 'Free cars for the people who work there', 'Money that was lost in the mail'],
       1,
-      'Correct! The $7T includes direct subsidies (~$1T) PLUS unpriced externalities (~$6T), the climate damage, health costs, and environmental destruction not reflected in prices. This means fossil fuels appear cheaper than they really are, creating a massive distortion that slows the energy transition. Carbon pricing corrects this by including the externality in the price.',
-      'The $7T figure represents a market failure of staggering proportions. When fossil fuel prices don\'t include the cost of climate damage and health effects, markets produce too much pollution. Carbon pricing (taxes or cap-and-trade) corrects this by making the true cost visible in the price, letting markets efficiently allocate investment toward cleaner alternatives.'
+      'If you break something and never get the bill, that’s a kind of gift. It makes fuel look cheaper than it is.',
+      'If you break something and never get the bill, that’s a kind of gift. It makes fuel look cheaper than it is.'
     ),
 
     interactiveGraph(
@@ -3842,31 +3823,30 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The debate',
-      'Carbon Pricing, Green Growth & Just Transition',
+      'Put It on the Price Tag',
       [
-        'A $50/ton carbon tax adds about $0.50/gallon to gasoline and $25/MWh to coal power, so renewables win on price. Canada returns the revenue to citizens, the EU invests it in clean energy.',
-      'A just transition means helping workers hurt by the shift: carbon tax revenue can retrain the 1.7 million U.S. fossil fuel workers. The Stern Review found spending 1-2% of GDP now avoids losses of 5-20% later, a 5-10x return.'
+        'With carbon pricing, dirty things cost more, so people find cleaner ways by themselves. Nobody has to tell each factory what to do.',
+        'But some workers lose their jobs. Helping them learn new ones is called a just transition.',
       ],
       [
-        { term: 'Carbon Pricing', definition: 'Any policy that puts a price on CO2 emissions, either through a carbon tax or cap-and-trade system. Makes polluters pay, correcting the market failure.', example: 'The EU Emissions Trading System prices carbon at €65-90/ton, covering 40% of EU emissions. Companies must buy permits to pollute.' },
-        { term: 'Just Transition', definition: 'Ensuring that the shift from fossil fuels to clean energy doesn\'t leave workers and communities behind. Requires retraining, community investment, and social support.', example: 'Germany\'s "coal exit" includes €40 billion for coal regions over 20 years, retraining workers, attracting new industries, and supporting communities.' }
+        { term: 'Carbon Pricing', definition: 'Any rule that makes polluting cost money.', example: 'When stores charge 10 cents a bag, people suddenly remember to bring their own.' },
+        { term: 'Just Transition', definition: 'Making sure workers in old industries aren’t left behind.', example: 'A coal miner gets paid while training to build wind turbines.' }
       ],
       'Three-pillar framework: (1) Carbon pricing (correct the externality), (2) Clean energy investment (build alternatives), (3) Just transition (support affected workers and communities)',
       undefined,
       GE18_DIAGRAM2,
       {
-        hint: 'Press each of the three pillars. Watch what happens to pillar one if you imagine pulling two and three away: a carbon price with no clean alternative to switch to, and no help for the people who lose their jobs, is just a price rise that gets repealed.',
-        recap: 'Back in lesson 2 you watched price do all the work of matching supply to demand. Climate is what happens when the price is wrong. Fossil fuels are underpriced by about $7 trillion a year, roughly 7% of world GDP, so the market does exactly what it is built to do and makes too much pollution. A carbon tax is not a new species of policy, it is putting the missing number back into the price and letting the market re-sort itself.',
+        recap: 'The market isn’t evil. It just can’t see a cost that isn’t on the price tag. So put it there.',
       }
     ),
 
     // PHASE 3, APPLY
-    fb('A cost imposed on third parties not involved in a transaction, like pollution damage from burning fossil fuels, is called a negative ___.',['incentive','externality','subsidy','tariff'],1),
+    fb('When your choice costs somebody who wasn’t part of the deal, that’s a negative ___.',['incentive','externality','subsidy','tariff'],1),
 
-    q('3,500+ economists including 28 Nobel laureates endorse carbon pricing. Why do economists overwhelmingly favor this approach over regulations or mandates?',
-      ['Economists are biased toward industry','Carbon pricing corrects the market failure at its source, by including the externality in the price, it lets markets find the cheapest way to cut emissions. Regulations mandate specific technologies; carbon pricing lets every business innovate. It\'s more efficient and less bureaucratic.','Carbon pricing doesn\'t work','Economists oppose all climate action'],
+    q('Thousands of economists like a price on pollution better than a long list of rules. Why?',
+      ['They don’t care about clean air','Each one finds its own cheapest fix','Rules like that are against the law','It makes pollution free for everyone'],
       1,
-      'Carbon pricing is efficient because it uses market signals. A $50/ton carbon price affects millions of decisions simultaneously: power plants switch from coal to gas to renewables, consumers drive less, companies invest in efficiency. The government doesn\'t need to specify HOW to reduce emissions, just the price. Markets then find the cheapest path. This is why economists prefer it over command-and-control regulation.'
+      'One factory fixes its pipes. Another buys solar panels. A price lets each one choose, and the total still drops.'
     ),
 
     tr('Climate Economics Facts',[
@@ -3891,23 +3871,23 @@ const lessons: PathwayLesson[] = [
       ['GDP loss from unmitigated climate change by 2100','23%, roughly $23 trillion per year']
     ]),
 
-    sc('Your country is debating climate policy. Three options are on the table. Which does economic evidence best support?',[
-      {label:'Do nothing, climate action is too expensive and the costs fall on future generations who will be richer anyway',outcome:'The Stern Review showed that spending 1-2% of GDP now prevents 5-20% GDP losses later, a 5-10x return. And the assumption that future generations will be "richer anyway" fails if climate change destroys the economic growth that would make them richer. Doing nothing is the most expensive option according to virtually every economic analysis.',correct:false},
-      {label:'Implement a gradually rising carbon tax (starting at $25/ton, rising to $100+ over 15 years), return revenue to citizens as dividends, invest in clean energy R&D, and fund a just transition for fossil fuel workers',outcome:'This is the approach endorsed by 3,500+ economists. A gradually rising carbon price gives businesses time to adjust, creates a predictable investment signal, and efficiently reduces emissions. Revenue dividends protect low-income households. R&D investment drives innovation. Worker transition funding prevents political backlash.',correct:true},
-      {label:'Ban all fossil fuels immediately, the climate emergency demands radical action regardless of cost',outcome:'An immediate ban would collapse the energy system (fossil fuels provide 80% of energy), spike prices, cause mass unemployment, and likely trigger a severe recession. The economic damage of an abrupt transition could rival climate damage itself. Germany\'s rushed Energiewende led to some of Europe\'s highest electricity prices. Speed matters, but orderly transition matters more.',correct:false}
+    sc('Your country wants less pollution. You get to pick the plan. Which one works best without wrecking anything?',[
+      {label:'Do nothing, and let the future deal with it',outcome:'It’s cheap today. But fixing damage later usually costs more than stopping it now.',correct:false},
+      {label:'Start with a small price, and raise it each year',outcome:'Right. Companies can see it coming, so they have time to change.',correct:true},
+      {label:'Ban all coal, oil and gas tomorrow',outcome:'About 80% of the world’s energy comes from them. The lights would go out.',correct:false}
     ]),
 
-    sl('By how much have solar panel costs declined since 2008?',50,99,95,'%'),
+    sl('How much cheaper did solar panels get between 2008 and 2024?',50,99,95,'%'),
 
     // PHASE 4, SUMMARY
-    summaryCards('The Economics of Climate Change', [
+    summaryCards('The Bill Nobody Pays', [
       { takeaway: 'Climate change is the world\'s largest market failure, a $7 trillion/year externality', detail: 'Fossil fuel prices don\'t include climate damage, health costs, or environmental destruction. This $7T/year subsidy (IMF) makes fossil fuels artificially cheap and slows the transition to clean energy. Carbon pricing corrects this market failure.' },
       { takeaway: 'The energy transition is both a cost and the largest investment opportunity in history', detail: 'Solar costs fell 95%. Clean energy investment hit $1.8 trillion in 2024. The transition requires $130 trillion through 2050. Countries and companies that lead capture enormous markets; those that lag face stranded assets and economic decline.' },
       { takeaway: 'Carbon pricing is the economist\'s preferred tool, endorsed by 3,500+ economists', detail: 'A rising carbon price efficiently corrects the externality, lets markets find the cheapest emission reductions, and can fund dividends to protect low-income households and transition support for fossil fuel workers. It\'s the most efficient and least bureaucratic climate policy.' }
     ]),
 
     whatsNext(
-      'The Economics of Climate Change',
+      'The Bill Nobody Pays',
       'Digital Economy & Platform Economics',
       'Explore how digital platforms like Amazon, Google, and Uber are rewriting the rules of economics, from network effects and zero marginal cost to winner-take-all markets and the attention economy.',
       30
@@ -3933,14 +3913,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 19, DIGITAL ECONOMY & PLATFORM ECONOMICS
   // ═══════════════════════════════════════════════════════════════
-  L(19,'Digital Economy & Platform Economics',40,[
+  L(19,'Why Can’t Anyone Beat Google?',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'Digital Economy & Platform Economics',
-      'Five companies, Apple, Microsoft, Google, Amazon, and Meta, are worth over $12 trillion combined, more than the GDP of every country except the U.S. and China. Digital platforms have rewritten the rules of economics: zero marginal cost, winner-take-all dynamics, and network effects that make the big get bigger. Understanding platform economics is understanding how the modern economy actually works.',
-      'By the end of this lesson, you\'ll understand network effects, zero marginal cost economics, why digital markets tend toward monopoly, the attention economy, data as a resource, and the fierce antitrust debate over Big Tech.',
+      'Why Can’t Anyone Beat Google?',
+      'Google is free, and so are its rivals. You could switch in ten seconds. So why does almost nobody do it?',
+      'Learn why some apps win everything, and why people argue about it.',
       'Market cap comparison showing Big Tech companies dwarfing traditional industry leaders, with network effect growth curves',
-      { type: 'bars', title: 'Big Tech Market Cap vs. Nations\' GDP ($T, 2024)', items: [{ label: 'Apple', value: 97, displayValue: '$3.4T', sprite: 'phone', explain: '3.4 trillion dollars is the price of a claim on Apple\'s future profits, and Apple is the one company here that still ships physical objects. A big slice of that number is not hardware at all: it is the App Store cut on software Apple never wrote.' }, { label: 'MSFT', value: 91, displayValue: '$3.1T', sprite: 'briefcase', explain: 'Almost none of this 3.1 trillion is boxed Windows anymore. Azure rents out computing by the second, so one server in a data center collects money from thousands of customers at the same time.' }, { label: 'Google', value: 65, displayValue: '$2.2T', sprite: 'network', explain: 'Here is the strange part: 2.2 trillion dollars sits on top of a product with no price tag. You have never paid Google for a search, so every dollar of that valuation comes from advertisers buying your attention instead.' }, { label: 'Amazon', value: 59, displayValue: '$2.0T', sprite: 'cart', explain: 'Amazon barely made a profit for its first 20 years, and investors kept buying anyway. They were not paying for last year\'s earnings, they were paying for the position: 37 percent of everything Americans buy online.' }, { label: 'Japan GDP', value: 46, displayValue: '$4.2T', sprite: 'globe', explain: 'Read this one carefully, because it is not the same kind of number as the four above it. Japan\'s 4.2 trillion is one single year of output from 124 million people. Apple\'s 3.4 trillion is a price on all of its future profits at once.' }], footer: 'Top 5 tech firms > GDP of Japan + Germany combined', sentiment: 'positive', sprite: 'stock-ticker' }
+      { type: 'flow', title: 'The Circle That Keeps Spinning', nodes: [{ label: 'More people search', value: 'Billions every day', sprite: 'crowd', explain: 'Every search is a tiny lesson for Google.' }, { label: 'It learns more', value: 'What did they click?', sprite: 'bar-chart', explain: 'It sees which answers people liked.' }, { label: 'Answers get better', value: 'So more people come', sprite: 'magnifier', explain: 'And the circle starts over, a little bigger.' }] }
     ),
 
     stakesCard(
@@ -3955,16 +3935,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The new rules',
-      'Network Effects, Zero Marginal Cost & Winner-Take-All',
+      'Every New Person Makes It Better',
       [
-        'Network effects mean a product gets more valuable as more people use it. One phone alone is useless. With 1 million users it is useful. With 5 billion, essential. Zero marginal cost means one extra user costs almost nothing.',
-      'Another Google search, Netflix show, or Instagram photo costs nearly zero. Winners take all: Google has 92% of search, Facebook has 3 billion users, Amazon has 37% of U.S. e-commerce. More users mean better data, so more users follow.'
+        'With a network effect, an app gets better when more people join. A two-sided market needs two groups, like riders and drivers.',
+        'Adding one more person costs almost nothing. That’s zero marginal cost. Put them together and one company often takes it all: Winner-take-all.',
       ],
       [
-        { term: 'Network Effect', definition: 'A phenomenon where a product becomes more valuable as more people use it. Creates exponential value growth and tends toward monopoly.', example: 'Facebook with 10 users: worthless. With 3 billion: the most valuable social graph on earth. Each new user makes the network more valuable for all existing users.' },
-        { term: 'Zero Marginal Cost', definition: 'The cost of serving one additional user is essentially zero in digital markets. Enables massive scaling and extraordinary profit margins.', example: 'Netflix pays $17 billion/year for content, but streaming it to 260 million subscribers vs. 200 million costs almost nothing extra, pure margin.' },
-        { term: 'Winner-Take-All', definition: 'Market dynamics where a single firm captures most or all of the market due to network effects, data advantages, and switching costs.', example: 'Google: 92% of search. iOS + Android: 99% of mobile OS. Amazon: 37% of e-commerce. Platform markets concentrate far more than traditional markets.' },
-        { term: 'Two-Sided Market', definition: 'A platform connecting two groups who benefit from each other\'s participation. The platform captures value from facilitating the connection.', example: 'Uber connects riders and drivers. Amazon connects buyers and sellers. Each side attracts the other, more drivers attract riders, more riders attract drivers.' }
+        { term: 'Network Effect', definition: 'When each new person makes the thing better for everyone already there.', example: 'A phone is useless if you’re the only person who has one.' },
+        { term: 'Zero Marginal Cost', definition: 'When serving one more person costs almost nothing.', example: 'A baker needs flour for each new loaf. Netflix doesn’t need anything for each new viewer.' },
+        { term: 'Winner-Take-All', definition: 'When first place gets nearly everything, and second place gets almost nothing.', example: 'Everyone is in one group chat. Nobody uses the other app, even if it’s nicer.' },
+        { term: 'Two-Sided Market', definition: 'A business that has to bring two groups together, like buyers and sellers.', example: 'Riders want lots of drivers, and drivers want lots of riders. Uber had to find both.' }
       ],
       'Positive feedback loop diagram: more users → more data → better product → more users → even more data, with dollar values at each node showing exponential value creation',
       undefined,
@@ -3972,11 +3952,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'Google has 92% of the global search market. Is this a monopoly created by anti-competitive behavior, or by natural economic forces?',
-      ['Purely anti-competitive behavior, Google cheated its way to the top', 'Primarily natural economic forces: network effects (more searches = better data = better results = more searches), zero marginal cost (serving billions costs little more than millions), and data advantages create a winner-take-all dynamic. But Google has also used its dominance to disadvantage competitors, which is why antitrust cases exist.', 'It\'s not really a monopoly, anyone can compete', 'Government regulation created the monopoly'],
+      'You build a chat app that’s nicer than the one everybody uses. Why is it still hard to win?',
+      ['Nicer apps are against the rules', 'Your friends aren’t there, so it’s no use to you', 'Chat apps cost too much to download', 'People don’t like new things, ever'],
       1,
-      'Correct! Google\'s dominance is primarily a natural monopoly created by network effects and data advantages, a positive feedback loop that\'s very hard to break. However, Google has ALSO engaged in practices that antitrust regulators challenge: making Google the default search engine on Android/Chrome/Safari (paying Apple $20 billion/year) and potentially disadvantaging competitors in search results. The truth is both: natural forces created the monopoly, and some strategic behavior maintains it.',
-      'Google\'s dominance results from both natural forces (network effects, data advantages) and strategic behavior (default agreements, vertical integration). The economic challenge: breaking up a natural monopoly may reduce efficiency without improving competition. The antitrust debate is about whether Google\'s practices cross the line from "winning because you\'re better" to "winning because you\'re blocking competitors."'
+      'People don’t pick the best app. They pick the one where their friends are.',
+      'People don’t pick the best app. They pick the one where their friends are.'
     ),
 
     interactiveGraph(
@@ -4007,31 +3987,30 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'REGULATION',
-      'The Big Tech Antitrust Debate',
+      'Should Someone Stop Them?',
       [
-        'Antitrust law, which limits monopoly power, once targeted high prices. But Google search, Facebook, Instagram and YouTube are free. The claimed harm is lost privacy, competition and innovation. The DOJ and FTC, US regulators, sued Google (2023) and Meta.',
-      'Google pays Apple $20 billion/year to be the default search engine; Meta bought Instagram for $1 billion and WhatsApp for $19 billion. The EU\'s Digital Markets Act (2023) fines gatekeepers, the largest platforms, up to 10% of global revenue.'
+        'Antitrust laws keep one company from blocking everyone else. They used to look for high prices. But what if the price is zero?',
+        'Another worry is the killer acquisition: a giant buys a small rival before it can grow up.',
       ],
       [
-        { term: 'Antitrust', definition: 'Laws preventing monopolistic behavior and promoting competition. Originally designed for industrial-age monopolies, now being adapted for digital platforms.', example: 'The DOJ broke up Standard Oil (1911) and AT&T (1984). Now it\'s suing Google and Apple for digital monopoly practices.' },
-        { term: 'Killer Acquisition', definition: 'When a dominant company buys a potential competitor to prevent it from becoming a threat, rather than to use its technology.', example: 'Facebook bought Instagram ($1B, 2012) and WhatsApp ($19B, 2014). Both could have become Facebook competitors, instead they became part of Meta\'s monopoly.' }
+        { term: 'Antitrust', definition: 'Laws that stop a company from crushing its rivals unfairly.', example: 'In 2024, an American judge ruled that Google broke the law to stay on top in search.' },
+        { term: 'Killer Acquisition', definition: 'Buying a small rival so it never becomes a big one.', example: 'A big lemonade chain buys your stand the week you get popular, and closes it.' }
       ],
       'Antitrust approach comparison: U.S. (case-by-case litigation approach) vs. EU (proactive regulatory framework, Digital Markets Act) vs. China (state-directed platform control)',
       undefined,
       GE19_DIAGRAM2,
       {
-        hint: 'All three rows are pressable. Tap each one to see what its regulators actually did about Google, and how many years it took them to do it.',
-        recap: 'The old test for a monopoly was a price that was too high. Back in lesson 2 you watched a high price pull in new sellers until the price came back down on its own. Google\'s price is zero, so that correction never even starts, and 92 percent share just sits there. That is why none of these three regions is arguing about price: when serving one more user costs nothing, the question stops being what you pay and becomes who is allowed to compete.',
+        recap: 'Big apps don’t stay big only because they’re good. They stay big because everyone else is already there.',
       }
     ),
 
     // PHASE 3, APPLY
-    fb('The phenomenon where a product becomes more valuable as more people use it is called a ___ effect.',['wealth','network','halo','substitution'],1),
+    fb('When an app gets better each time somebody joins, that’s a ___ effect.',['wealth','network','halo','substitution'],1),
 
-    q('Meta (Facebook) acquired Instagram for $1 billion in 2012 when Instagram had 30 million users. Instagram now has 2+ billion users. Was this a smart business decision or an anti-competitive one?',
-      ['Purely smart business, great investment','Both. It was a brilliant investment ($1B → now worth $100B+) AND an anti-competitive move. Instagram was becoming a credible threat to Facebook among young users. Acquiring it eliminated a competitor while massively growing Meta\'s user base. The FTC now argues this was a "killer acquisition" that should have been blocked.','It was bad business since they overpaid','It had no anti-competitive effects'],
+    q('Facebook bought Instagram for $1 billion in 2012, when it had 30 million users. Why did that worry people?',
+      ['Facebook paid way too much money for it','It bought a rival before it grew up','Instagram was just about to close','Sharing photos is bad for you'],
       1,
-      'This is the core tension in platform antitrust. From a business perspective, it was one of history\'s best acquisitions. From a competition perspective, it eliminated the most credible threat to Facebook\'s social media dominance. The FTC argues that without the acquisition, Instagram could have become an independent competitor, creating more choice and innovation. Both perspectives have validity.'
+      'Today it has over 2 billion users. In 2025 a judge sided with the company, so people still argue about it.'
     ),
 
     tf([
@@ -4049,23 +4028,23 @@ const lessons: PathwayLesson[] = [
       ['Apple App Store','Charges 30% commission on all app transactions, gatekeeper control']
     ]),
 
-    sc('You\'re an antitrust regulator. Google pays Apple $20 billion/year to be the default search engine on Safari. Should you allow this?',[
-      {label:'Allow it, it\'s just a business deal between two companies',outcome:'This "business deal" maintains Google\'s monopoly by ensuring 50% of all search traffic flows to Google by default. Most users never change defaults. Without the deal, competitors (Bing, DuckDuckGo) would gain significant share. The payment is essentially Google buying monopoly maintenance. The DOJ argues this is anti-competitive.',correct:false},
-      {label:'Block the default agreement and require a choice screen, let users actively select their preferred search engine when setting up a new device',outcome:'This is the competitive solution. Android already requires choice screens in Europe (EU antitrust ruling). When users get a genuine choice, Google still wins most of the time (its product is good), but competitors gain 10-15% share, enough to sustain competition and innovation. The goal isn\'t to punish Google but to ensure competition.',correct:true},
-      {label:'Break up Google entirely, split search, advertising, YouTube, and cloud into separate companies',outcome:'Breaking up Google is the most extreme option and may not solve the problem. Google\'s search monopoly comes from data advantages, not from bundling with other products. A standalone Google Search would still have 90%+ share due to network effects. Structural separation is a blunt tool that could reduce efficiency without improving competition in search.',correct:false}
+    sc('Google pays Apple about $20 billion a year to be the search engine already on your phone. You make the rules. What do you do?',[
+      {label:'Allow it, since it’s only a deal',outcome:'It’s fair to say people can switch. But most never change what’s already there.',correct:false},
+      {label:'Let people pick one on a new phone',outcome:'Right. Google can still win, but now it has to win you. Europe already does this.',correct:true},
+      {label:'Break Google up into lots of little pieces',outcome:'Maybe one day. But it’s slow and risky, so most people would try the simple fix first.',correct:false}
     ]),
 
-    sl('What percentage of the global search market does Google control?',50,99,92,'%'),
+    sl('In 2023, how much of the world’s searching happened on Google?',50,99,92,'%'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Digital Economy & Platform Economics', [
+    summaryCards('Why Can’t Anyone Beat Google?', [
       { takeaway: 'Network effects and zero marginal cost create natural monopolies in digital markets', detail: 'Platforms become more valuable with more users (network effects) and can scale to billions at near-zero cost (zero marginal cost). This creates winner-take-all dynamics: Google 92% of search, Facebook 3B users, Amazon 37% of e-commerce.' },
       { takeaway: 'Data is the new oil, and attention is the currency', detail: 'Platforms collect data that improves their products, creating unstoppable flywheels. They monetize attention through advertising: Google earns $280/user/year, Meta $55. "If the product is free, you\'re the product" is economically literal.' },
       { takeaway: 'Big Tech antitrust is the most important economic debate of the 2020s', detail: 'Traditional antitrust (focused on high prices) struggles with free platforms. New approaches: the EU Digital Markets Act, U.S. antitrust cases against Google/Apple/Meta, and debates over data portability and interoperability. The challenge: regulate monopoly power without destroying consumer benefits.' }
     ]),
 
     whatsNext(
-      'Digital Economy & Platform Economics',
+      'Why Can’t Anyone Beat Google?',
       'Debt, Deficits & Sovereign Risk',
       'Explore the economics of government debt, from the $34 trillion U.S. national debt to sovereign debt crises and the fierce debate over deficits, austerity, and fiscal sustainability.',
       30
@@ -4091,14 +4070,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 20, DEBT, DEFICITS & SOVEREIGN RISK
   // ═══════════════════════════════════════════════════════════════
-  L(20,'Debt, Deficits & Sovereign Risk',40,[
+  L(20,'Can a Country Go Broke?',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'Debt, Deficits & Sovereign Risk',
-      'The U.S. national debt hit $34 trillion in 2024, more than $100,000 per citizen. Interest payments alone cost $1 trillion per year, exceeding the entire defense budget for the first time. Globally, total debt exceeds $300 trillion. Is this a ticking time bomb or a manageable reality? Understanding sovereign debt is one of the most important, and most misunderstood, topics in economics.',
-      'By the end of this lesson, you\'ll understand the difference between deficits and debt, why debt-to-GDP ratios matter more than raw numbers, how sovereign debt crises happen, and the fierce debate between deficit hawks and Modern Monetary Theory advocates.',
+      'Can a Country Go Broke?',
+      'Japan owes far more than America does for its size. Greece owed less than Japan, and it fell apart. How is that possible?',
+      'Learn when debt is fine, and when it turns dangerous.',
       'U.S. national debt trajectory chart showing exponential growth from $1T (1980) to $34T (2024) with interest costs highlighted',
-      { type: 'line', title: 'U.S. National Debt: 1980-2024 ($Trillions)', points: [{ label: '1980', value: '$1T', explain: 'It took the United States 204 years, from 1776 to 1980, to borrow its first trillion dollars. The second trillion took under two years.' }, { label: '2008', value: '$10T', explain: 'Ten trillion did not arrive with the housing crash. It is 28 straight years of deficits stacked on top of each other, and 2008 is simply where the counter happened to stand when the crisis hit.' }, { label: '2020', value: '$27T', explain: 'About 5 trillion of this was borrowed in a single year for COVID response. That one year of borrowing was five times everything the country owed in total in 1980.' }, { label: '2024', value: '$34T', explain: '34 trillion is roughly 100,000 dollars per citizen, but no one mails you that bill. What actually comes due is the interest: over 1 trillion a year, more than the entire defense budget.' }], trend: 'up', sentiment: 'negative' }
+      { type: 'bars', title: 'Debt Compared to One Year of GDP', items: [{ label: 'Germany', value: 64, displayValue: '64%', sprite: 'bank', explain: 'It has a rule that keeps borrowing low.' }, { label: 'United States', value: 123, displayValue: '123%', sprite: 'bank', explain: 'Everyone wants dollars, so it can still borrow easily.' }, { label: 'Greece, 2010', value: 147, displayValue: 'About 147%', sprite: 'bank', explain: 'It couldn’t print euros, so it ran out of ways to pay.' }, { label: 'Japan', value: 264, displayValue: '264%', sprite: 'bank', explain: 'It mostly owes its own people, at very low rates.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -4113,16 +4092,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The basics',
-      'Deficits, Debt & Why the Numbers Matter (Differently Than You Think)',
+      'It’s Not How Much. It’s How Easy to Pay',
       [
-        'A deficit is the yearly gap between spending and revenue. In 2023 the U.S. spent $6.1 trillion and collected $4.4 trillion, a deficit of $1.7 trillion. Debt is all past deficits added up: $34 trillion.',
-      'Context matters: debt-to-GDP compares debt to the economy\'s size. U.S. 123% (2024), Japan 264%, Italy 140%, Germany 64%. Japan still borrows cheaply. After WWII, U.S. debt-to-GDP fell from 106% to 31% through growth, not repayment.'
+        'A budget deficit is one year’s gap. To judge the whole pile, use the debt-to-GDP ratio: what you owe against what you make.',
+        'Fiscal space is how much more you could borrow before people get scared. Miss a payment, and that’s a sovereign default.',
       ],
       [
-        { term: 'Budget Deficit', definition: 'The annual gap between government spending and tax revenue. The U.S. ran a $1.7 trillion deficit in 2023, it spent $1.7T more than it collected.', example: 'In 2020, the U.S. deficit hit $3.1 trillion, the largest in history, due to $5 trillion in COVID response spending.' },
-        { term: 'Debt-to-GDP Ratio', definition: 'National debt divided by GDP. The key metric for debt sustainability, shows debt relative to the economy\'s ability to service it.', example: 'U.S.: 123%. Japan: 264%. Germany: 64%. A high ratio isn\'t automatically dangerous, Japan has 264% but borrows at near-zero rates.' },
-        { term: 'Sovereign Default', definition: 'When a government fails to make payments on its debt. Rare for advanced economies but devastating for developing ones.', example: 'Argentina defaulted in 2001 ($100B, then the largest default in history), 2014, and 2020. Greece restructured in 2012. Sri Lanka defaulted in 2022.' },
-        { term: 'Fiscal Space', definition: 'A government\'s capacity to borrow and spend without triggering a debt crisis. Determined by debt-to-GDP, interest costs, growth rate, and investor confidence.', example: 'Germany (64% debt-to-GDP) has large fiscal space. Sri Lanka (before default) had none, interest payments consumed 70% of revenue.' }
+        { term: 'Budget Deficit', definition: 'How much more a country spent than it collected this year.', example: 'In 2023, America spent $6.1 trillion and collected $4.4 trillion.' },
+        { term: 'Debt-to-GDP Ratio', definition: 'Everything a country owes, compared to what it makes in one year.', example: 'Owing $50,000 is scary if you earn $20,000. It’s fine if you earn $500,000.' },
+        { term: 'Sovereign Default', definition: 'When a country doesn’t pay back what it owes.', example: 'Argentina has done it nine times.' },
+        { term: 'Fiscal Space', definition: 'How much a country could still borrow before lenders start to worry.', example: 'It’s the part of your credit limit you haven’t used yet.' }
       ],
       'Bathtub analogy: deficits are the water flowing in (annual), debt is the total water level (cumulative). A drain represents GDP growth reducing the ratio. Overflow represents debt crisis.',
       undefined,
@@ -4130,11 +4109,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'Japan\'s debt-to-GDP ratio is 264%, more than double the U.S. level. Yet Japan has never had a debt crisis. Why?',
-      ['Japan\'s debt number is fake', 'Japan borrows primarily from its own citizens (90%+ of debt held domestically), the Bank of Japan keeps interest rates near zero (minimizing interest costs), Japan runs persistent trade surpluses and has massive foreign assets, and the yen is a reserve currency. Domestic ownership + low rates + current account surplus = sustainable despite the high ratio.', 'Japan doesn\'t actually have high debt', 'All countries can sustain any level of debt'],
+      'Japan owes more than twice as much for its size as America does. Why hasn’t it had a debt crisis?',
+      ['The number is fake', 'It mostly owes its own people, at low rates', 'It’s so big that it never has to pay anyone back', 'It has more oil than anyone else'],
       1,
-      'Correct! Japan\'s debt is sustainable because of unique conditions: (1) 90% held domestically (Japanese savers buy government bonds, no foreign creditors to flee), (2) BoJ keeps rates near 0% (interest costs are manageable), (3) persistent current account surplus (Japan earns from trade and foreign investments). This shows that debt-to-GDP alone doesn\'t determine sustainability, who holds the debt and the interest rate matter enormously.',
-      'Japan demonstrates that debt sustainability depends on multiple factors, not just the ratio. Domestic ownership prevents capital flight, low interest rates keep servicing costs manageable, and trade surpluses provide external income. But Japan\'s model isn\'t replicable, most countries can\'t borrow from their own citizens at near-zero rates indefinitely.'
+      'Its own savers and its own central bank hold most of it. They’re not going to run away overnight.',
+      'Its own savers and its own central bank hold most of it. They’re not going to run away overnight.'
     ),
 
     interactiveGraph(
@@ -4165,21 +4144,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The great debate',
-      'Austerity vs. Stimulus vs. Modern Monetary Theory',
+      'The Big Argument',
       [
-        'Fiscal hawks say deficits are dangerous and want austerity: less spending, higher taxes. Their evidence is Greece in 2010, where 180% debt-to-GDP brought bailouts. Keynesians say cutting during a recession makes it worse; U.S. COVID stimulus ($5T) prevented a depression.',
-      'Modern Monetary Theory says a country printing its own currency cannot default, so spend until inflation bites, then tax. Critics point to 9.1% inflation in 2022, after heavy spending, as proof the inflation risk is underrated.'
+        'Some people want austerity: spend less, tax more, shrink the debt. Others say that hurts people most when times are bad.',
+        'And modern monetary theory (mmt) says a country that prints its own money can keep spending until prices rise. Many economists disagree.',
       ],
       [
-        { term: 'Austerity', definition: 'Reducing government spending and/or raising taxes to reduce budget deficits. Can reduce debt but often slows growth and causes social pain.', example: 'Greece\'s austerity (2010-2015): government spending cut 30%, pensions slashed, GDP fell 25%, unemployment hit 27%. The debt ratio actually INCREASED because GDP shrank faster than debt.' },
-        { term: 'Modern Monetary Theory (MMT)', definition: 'The theory that governments issuing their own currency can\'t go bankrupt and should spend freely until inflation constrains them. Taxes serve to manage demand, not fund spending.', example: 'MMT advocates argued the U.S. could fund COVID stimulus without worrying about debt. Critics point to the resulting 9.1% inflation as evidence of MMT\'s risks.' }
+        { term: 'Austerity', definition: 'Cutting spending and raising taxes to shrink the debt.', example: 'You cancel every subscription and skip vacation until the credit card is paid off.' },
+        { term: 'Modern Monetary Theory (MMT)', definition: 'The idea that a country printing its own money can’t go broke, so inflation is the real limit.', example: 'Critics point to 2022, when prices jumped 9.1% after lots of spending.' }
       ],
       'Three-way debate diagram showing fiscal hawks (balance the budget), Keynesians (counter-cyclical deficits), and MMT (spend until inflation) with evidence for and against each position',
       undefined,
       GE20_DIAGRAM2,
       {
-        hint: 'Press each of the three camps to see what the record actually did to it: Greece under austerity, the 5 trillion borrowed in 2020, and the 9.1 percent inflation that showed up afterward.',
-        recap: 'All three camps are arguing over the same 34 trillion, and that number alone cannot settle the argument for any of them. What settles it is r against g. The United States grew out of 106 percent debt after World War Two without repaying much of it, because growth ran ahead of interest, and Greece collapsed at 127 percent because it owed euros it could not print. Lesson 7 handed you deficits as the yearly tool. This is the pile they leave behind, and the interest rate from lesson 3 decides whether that pile quietly shrinks or compounds.',
+        recap: 'Debt is like a backpack. What matters isn’t only how heavy it is. It’s how strong you are, and if you’re getting stronger.',
       }
     ),
 
@@ -4195,12 +4173,12 @@ const lessons: PathwayLesson[] = [
       'Greece and the U.S. demonstrate that context matters more than numbers. Greece at 127% debt-to-GDP faced a crisis because it couldn\'t control its currency (the euro), couldn\'t print money, and lost investor confidence. The U.S. at 123% faces no crisis because it controls the dollar, the Fed can intervene, and global investors have nowhere else to put $34 trillion safely. The lesson: debt sustainability depends on institutions, currency sovereignty, and investor confidence, not just the ratio.'
     ),
 
-    fb('The key metric for debt sustainability is the ___ ratio, which measures national debt relative to economic output.',['interest-to-income','debt-to-GDP','deficit-to-revenue','spending-to-savings'],1),
+    fb('To see if a country’s debt is too big for it, look at its ___ ratio.',['interest-to-income','debt-to-GDP','deficit-to-revenue','spending-to-savings'],1),
 
-    q('U.S. interest payments hit $1 trillion in 2024, exceeding the defense budget for the first time. Is this a crisis?',
-      ['Yes, the U.S. will default within 5 years','It\'s a serious warning sign, not an immediate crisis. At 17% of revenue, interest costs are high but manageable. The real risk: if rates stay elevated and growth slows, interest compounds into a doom loop. The U.S. has fiscal space due to reserve currency status, but that space is narrowing. Action is needed, but panic is premature.','No, debt doesn\'t matter for the world\'s reserve currency','Interest payments don\'t affect the economy'],
+    q('In 2024, America paid about $1 trillion in interest, more than it spent on its military. Is that a crisis?',
+      ['Yes, it will go broke in five years','Not yet, but it’s a real warning','No, interest doesn’t matter','No, since interest goes away by itself'],
       1,
-      'The $1T interest cost is a warning, not a crisis. The U.S. reserve currency status provides enormous fiscal space. But that space has limits, as interest consumes more revenue, less is available for defense, infrastructure, education, and social programs. The trajectory matters: if unchecked, interest costs could reach 25-30% of revenue by 2034, genuinely crowding out essential spending.'
+      'It can still pay. But every dollar of interest is a dollar that can’t go to schools or roads.'
     ),
 
     tf([
@@ -4218,23 +4196,23 @@ const lessons: PathwayLesson[] = [
       ['Original sin default','Sri Lanka, borrowed in dollars, rupee collapsed 80%, dollar debts became unpayable']
     ]),
 
-    sc('The CBO projects U.S. debt-to-GDP will reach 172% by 2054. As a fiscal policy advisor, what do you recommend?',[
-      {label:'Immediate austerity, cut spending 25% to balance the budget now',outcome:'Sudden austerity during a stable economy would cause a recession (as Greece proved). Cutting 25% of spending means slashing Social Security, Medicare, defense, and infrastructure simultaneously, economically devastating and politically impossible. The cure would be worse than the disease.',correct:false},
-      {label:'Gradual fiscal consolidation, moderately reduce deficits through a combination of revenue increases (closing tax loopholes, modest rate increases on high earners) and spending reforms (healthcare cost control, efficiency improvements) over 10-15 years while investing in growth-enhancing areas',outcome:'This is the responsible approach. Gradual adjustment avoids recession while bending the debt trajectory. Revenue increases from closing loopholes (estimated $500B-$1T over 10 years) plus healthcare cost reform plus growth-enhancing investment can stabilize debt-to-GDP. The key: grow g (GDP growth) while reducing the primary deficit gradually.',correct:true},
-      {label:'Ignore it, the U.S. can never have a debt crisis because of the dollar',outcome:'While the U.S. has enormous fiscal space, it\'s not infinite. Interest payments consuming 17% of revenue and rising crowd out other spending. The reserve currency provides a buffer but not immunity. Britain lost reserve currency status in the 1950s when it overextended fiscally. Complacency is dangerous.',correct:false}
+    sc('By 2054, America’s debt could be much bigger for its size than it is today. You’re the advisor. What’s the plan?',[
+      {label:'Cut a quarter of all spending this year',outcome:'That big a cut would probably start a slump, and then taxes would shrink too.',correct:false},
+      {label:'Close the gap slowly, over 10 to 15 years',outcome:'Right. Small steps give people time to adjust, and the economy can keep growing.',correct:true},
+      {label:'Do nothing, because the dollar is still strong',outcome:'It’s strong today. If lenders ever get nervous, it’s too late to start slowly.',correct:false}
     ]),
 
-    sl('What is the U.S. debt-to-GDP ratio as of 2024?',80,160,123,'%'),
+    sl('In 2024, how big was America’s debt compared to one year of GDP?',80,160,123,'%'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Debt, Deficits & Sovereign Risk', [
+    summaryCards('Can a Country Go Broke?', [
       { takeaway: 'Debt-to-GDP ratio matters more than raw debt numbers', detail: 'The $34 trillion headline is meaningless without context. At 123% debt-to-GDP, the U.S. is high but not critical. Japan at 264% has no crisis. Greece at 127% collapsed. Context, currency sovereignty, ownership, interest rates, determines sustainability.' },
       { takeaway: 'The r vs. g framework determines debt sustainability', detail: 'If growth (g) exceeds interest rates (r), debt naturally becomes more manageable. Post-WWII America grew out of 106% debt-to-GDP without austerity. But when r > g (as threatened by 2024\'s high rates), debt compounds dangerously.' },
       { takeaway: 'Government debt is fundamentally different from household debt', detail: 'Governments can grow their way out of debt, inflate it away, and refinance perpetually. But this doesn\'t mean debt is risk-free, interest costs at $1T/year crowd out other spending, and fiscal space, while large for the U.S., is not infinite.' }
     ]),
 
     whatsNext(
-      'Debt, Deficits & Sovereign Risk',
+      'Can a Country Go Broke?',
       'Economic Bubbles & Financial Crises',
       'Explore the anatomy of economic bubbles, from tulip mania to the 2008 housing crash, and learn to recognize the warning signs of financial crises before they happen.',
       30
@@ -4260,14 +4238,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 21, ECONOMIC BUBBLES & FINANCIAL CRISES
   // ═══════════════════════════════════════════════════════════════
-  L(21,'Economic Bubbles & Financial Crises',45,[
+  L(21,'How a Bubble Pops',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Economic Bubbles & Financial Crises',
-      'In 2007, a house in Las Vegas could sell for $350,000. By 2009, it was worth $120,000. $9 trillion in American household wealth vanished. 10 million people lost their homes. The 2008 financial crisis was the worst economic disaster since the Great Depression, and almost every element was predictable using economic principles. Bubbles follow a pattern, and those who recognize it can protect themselves.',
-      'By the end of this lesson, you\'ll understand the anatomy of bubbles, why they form despite rational economics, the mechanisms of financial contagion, and how to recognize bubble warning signs before they pop.',
+      'How a Bubble Pops',
+      'In 2006, people with no savings were buying $300,000 houses in Las Vegas. A few years later, they sold for about $120,000. What were they thinking?',
+      'Learn the four steps every bubble follows, so you can spot the next one.',
       'Bubble lifecycle chart showing the classic pattern: stealth, awareness, mania, blow-off, and crash phases with the 2008 housing market overlaid',
-      { type: 'line', title: 'Anatomy of a bubble: the Nasdaq, 1995 to 2002', points: [{ label: 'Stealth 1995', value: '750', explain: 'At 750 the Nasdaq was boring, and that is the whole point of this phase. The people who made the most money over the next five years bought here, before anyone had a story worth repeating about the internet.' }, { label: 'Awareness 1998', value: '1,600', explain: 'Roughly doubling in three years is a good market, not a mania. Nothing in this number warns you that the index will more than triple again over the next 16 months.' }, { label: 'Mania 1999', value: '3,000', explain: '3,000 is four times the 1995 level, and by now companies with no profits at all were being priced on how many people visited the website. The measuring stick had quietly been swapped out.' }, { label: 'Peak Mar 2000', value: '5,048', explain: 'The last 2,000 points landed in about four months. When a chart bends that close to vertical, almost every holder is standing on a price that only existed for a few weeks.' }, { label: 'Crash Oct 2002', value: '1,114', explain: '1,114 is lower than where the index closed in 1996. Thirty-one months undid seven years of gains, and it took until 2015 to see 5,048 again, so a buyer at the peak waited 15 years just to break even.' }], trend: 'up', footer: 'Every phase sounds like "this time is different" until the last one', sentiment: 'negative' }
+      { type: 'comparison', title: 'It Keeps Happening', rows: [{ label: 'Tulips, 1637', value: 'Flowers', explain: 'Some people paid a fortune for a single flower bulb.' }, { label: 'Internet stocks, 2000', value: 'Websites', explain: 'The big tech index fell 78% after the party ended.' }, { label: 'Houses, 2008', value: 'Homes', explain: 'About 10 million families lost theirs.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -4282,16 +4260,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The pattern',
-      'The Anatomy of Every Bubble in History',
+      'Four Steps, Every Time',
       [
-        'Every bubble repeats: tulips 1637, South Sea 1720, railroads 1840s, 1929 crash, dot-com 2000, housing 2008. Hyman Minsky\'s cycle: opportunity, boom, euphoria, panic. Each time people say this time is different: 1999 tech, 2006 housing, 2021 meme stocks.',
-      'Leverage means borrowing to invest. In 2008, banks lent 100% of home values, so a 20% drop left owners owing more than the house was worth. 10 million foreclosures followed.'
+        'Something new shows up. Early people get rich. Then everyone borrows to join in, which is leverage. Then somebody can’t pay, and it all falls. That’s the minsky moment.',
+        'If big banks think they’ll be saved, they take crazy risks: Moral hazard. When one drags down the rest, that’s systemic risk.',
       ],
       [
-        { term: 'Minsky Moment', definition: 'The point when a bubble collapses, when investors who bought on borrowed money can\'t make payments, triggering forced selling, price crashes, and financial contagion.', example: 'September 2008 was the Minsky Moment for housing: Lehman Brothers collapsed, triggering a global financial cascade that froze credit markets worldwide.' },
-        { term: 'Leverage', definition: 'Using borrowed money to invest. Amplifies both gains and losses. When prices rise, leveraged investors profit enormously. When prices fall, they face margin calls and forced selling.', example: 'A homebuyer with 5% down payment has 20:1 leverage. If the house drops 10%, they\'ve lost 200% of their equity. This is how $9 trillion in wealth vanished in 2008.' },
-        { term: 'Moral Hazard', definition: 'When entities take excessive risks because they believe they\'ll be rescued from the consequences, the "too big to fail" problem.', example: 'Banks in 2005-2007 made risky mortgage loans knowing that if things went wrong, the government might bail them out. The 2008 bailouts confirmed this expectation.' },
-        { term: 'Systemic Risk', definition: 'The risk that one institution\'s failure cascades through the entire financial system, threatening economic collapse.', example: 'Lehman Brothers\' failure froze global credit markets within hours. Banks stopped lending to each other, threatening every business that relied on short-term credit.' }
+        { term: 'Minsky Moment', definition: 'The moment people have to sell to pay their loans, and the bubble pops.', example: 'It’s musical chairs, and the song just stopped.' },
+        { term: 'Leverage', definition: 'Using borrowed money to make a bigger bet. You win more, and you lose more.', example: 'You put in $20 and borrow $80. If it drops 20%, your $20 is gone.' },
+        { term: 'Moral Hazard', definition: 'Taking bigger risks because you think someone else will clean up the mess.', example: 'You’re less careful with your phone when your parents always buy you a new one.' },
+        { term: 'Systemic Risk', definition: 'The danger that one failure knocks over everything it’s connected to.', example: 'When Lehman Brothers failed in 2008, banks everywhere stopped trusting each other.' }
       ],
       'The Minsky cycle: displacement → boom → euphoria → profit-taking → panic → crash, with the 2008 housing timeline mapped to each stage',
       undefined,
@@ -4299,11 +4277,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'In 2006, U.S. housing prices had risen every year for 11 years. Mortgage lenders were approving loans with no down payment, no income verification, and adjustable rates that would spike after 2 years. What bubble warning signs are present?',
-      ['No warning signs, housing always goes up', 'Multiple red flags: (1) extended period of only-up prices creating complacency, (2) excessive leverage (zero down payment), (3) declining lending standards (no income verification), (4) time-bomb products (adjustable rates resetting higher), and (5) widespread belief that "housing never goes down." This is textbook Minsky euphoria phase.', 'Only one warning sign, adjustable rates', 'These are all signs of a healthy market'],
+      'It’s 2006. Home prices have gone up 11 years in a row. Banks are lending to people with no savings and no proof of a job. What do you think?',
+      ['Everything’s fine, houses always go up', 'That’s a big warning sign', 'It’s too early to notice anything', 'Banks always know best'],
       1,
-      'Correct! All five classic bubble indicators were flashing red: (1) extended price appreciation creates a "never goes down" narrative, (2) zero-down loans create massive leverage, (3) no-doc loans mean lenders aren\'t checking ability to repay, (4) teaser-rate mortgages are time bombs, and (5) universal belief in perpetual appreciation is the hallmark of euphoria. Anyone who understood bubble economics could have identified the danger, many economists did, but were ignored.',
-      'The 2006 housing market had every bubble warning sign in the textbook. The combination of extreme leverage, deteriorating lending standards, and universal optimism is the definition of the euphoria phase. When the trigger came (adjustable rates reset, prices stopped rising), the leverage amplified losses catastrophically.'
+      'Easy loans, no questions asked, and everybody sure it can’t fall. That’s step three.',
+      'Easy loans, no questions asked, and everybody sure it can’t fall. That’s step three.'
     ),
 
     interactiveGraph(
@@ -4334,31 +4312,30 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Recognizing bubbles',
-      'Warning Signs You Can Spot Before It\'s Too Late',
+      'Signs You Can Spot Yourself',
       [
-        'Bubble warning signs: parabolic prices (Bitcoin: $1K to $65K in 4 years), a leverage surge (borrowing to invest), this time is different stories, amateurs everywhere (your Uber driver gives stock tips), and falling standards.',
-      'Not every rise is a bubble. Amazon went from $1 to $3,500 on real revenue, not speculation. Timing is hard. The dot-com bubble lasted 5 years, so calling it in 1996 cost gains. Cut leverage, diversify, hold cash.'
+        'Buying something silly because someone sillier will pay more is the greater fool theory. It works until you’re the last one.',
+        'Prices that go too far tend to come back. That’s mean reversion. Nobody knows when, so don’t borrow to join in.',
       ],
       [
-        { term: 'Greater Fool Theory', definition: 'Buying an overpriced asset because you believe someone else (a "greater fool") will buy it from you at an even higher price. The basis of all speculative bubbles.', example: 'In 2021, a JPEG (Beeple NFT) sold for $69 million. The buyer wasn\'t investing in art, they were betting someone would pay even more. Many NFTs have since lost 90%+ of value.' },
-        { term: 'Mean Reversion', definition: 'The tendency for asset prices to return to their long-term average over time. What goes up too far, eventually comes down.', example: 'U.S. housing prices were 70% above the long-term trend in 2006. By 2012, they had reverted below trend. Every bubble eventually mean-reverts.' }
+        { term: 'Greater Fool Theory', definition: 'Buying something at a crazy price because you think someone else will pay even more.', example: 'You buy a $900 toy to resell it. Then everyone else tries to sell theirs too.' },
+        { term: 'Mean Reversion', definition: 'When prices that went way too far drift back to normal.', example: 'A swing goes way up, and then it comes back to the middle.' }
       ],
       'Five warning sign dashboard: parabolic price chart, leverage gauge (red zone), narrative bubble (news headlines), amateur participation meter, and quality index declining',
       undefined,
       GE21_DIAGRAM2,
       {
-        hint: 'Press each warning sign to see what it looked like in 2006. One of them flashing is normal, all of them at once is the part that should move you.',
-        recap: 'These signs are not a timing tool, they are a sizing tool. Nobody calls the top, so the honest response is to own less of whatever everyone is certain about, and to own it without borrowed money. Lesson 20 showed how debt turns a bad year into a default for an entire country. Leverage does the identical job to one household: with zero down there was no equity to lose at all, so a 20 percent fall in price left the owner owing more than the house was worth.',
+        recap: 'A bubble starts with something good. Then people stop asking what it’s worth, and only ask what the next person will pay.',
       }
     ),
 
     // PHASE 3, APPLY
-    fb('The point when a bubble collapses, when leveraged investors can\'t make payments, triggering forced selling and financial contagion, is called the ___ moment.',['Keynes','Minsky','Nash','Smith'],1),
+    fb('The moment everyone has to sell to pay their loans is called the ___ moment.',['Keynes','Minsky','Nash','Smith'],1),
 
-    q('In 2021, Dogecoin (a cryptocurrency started as a joke) rose 15,000% in 5 months, endorsed by Elon Musk tweets. Millions of first-time investors bought in. Is this a bubble?',
-      ['No, Dogecoin is the future of money','Yes, every bubble warning sign is present: parabolic price increase (15,000%), no fundamental value (started as a joke, no utility), celebrity-driven narrative replacing analysis, massive first-time investor participation, and greater fool theory. Dogecoin subsequently lost 90% of its peak value.','It\'s impossible to tell','Cryptocurrencies can\'t be bubbles'],
+    q('In 2021, a coin that started as a joke went up 15,000% in 5 months, and millions of new people bought it. What was it?',
+      ['The future of all money','A bubble, with every warning sign','A normal investment that’s pretty safe','A trick done by banks'],
       1,
-      'Dogecoin had every bubble indicator: parabolic price movement, no fundamental value (it was literally created as a joke), narrative driven by celebrity tweets rather than financial analysis, mass amateur participation, and pure greater fool dynamics. Its 90% crash from the peak confirmed the bubble diagnosis. Recognizing these patterns is the most valuable financial skill you can develop.'
+      'It went straight up, it had a famous fan, and nobody could say what it was worth. It then lost about 90%.'
     ),
 
     tr('Major Bubbles in History',[
@@ -4383,23 +4360,23 @@ const lessons: PathwayLesson[] = [
       ['Declining quality','No-doc loans: lenders stopped verifying income, jobs, or assets']
     ]),
 
-    sc('It\'s early 2021. Your friend says: "Bitcoin went from $10K to $50K in a year. I\'m putting my entire savings in. It only goes up." Using bubble economics, what do you advise?',[
-      {label:'Go for it, Bitcoin is definitely going higher because it always has',outcome:'This is the "it only goes up" narrative that marks every bubble\'s euphoria phase. By November 2021, Bitcoin hit $69K, your friend would feel vindicated. By November 2022, it crashed to $16K, a 77% loss. "It only goes up" has been said about tulips (1637), tech stocks (1999), and housing (2006). It was wrong every time.',correct:false},
-      {label:'Bitcoin may continue rising, but putting your ENTIRE savings in a volatile, speculative asset at all-time highs after 5x gains has extreme risk. Invest only what you can afford to lose (5-10% of portfolio), maintain diversification, and never go all-in on any single asset during a parabolic rise.',outcome:'This is sound economic thinking. Bitcoin could go higher (and it did, temporarily), but risk management means never concentrating your entire savings in a single volatile asset at all-time highs. The 77% crash from $69K to $16K would have been devastating for an all-in investor. Diversification and position sizing protect against the inevitable corrections.',correct:true},
-      {label:'Never invest in Bitcoin under any circumstances, it\'s pure speculation',outcome:'Bitcoin has legitimate use cases and has been the best-performing asset class over many timeframes. Dismissing it entirely is as wrong as going all-in. The economic approach: understand the risks, size the position appropriately, and never invest more than you can afford to lose in speculative assets.',correct:false}
+    sc('Early 2021. Your friend says, "Bitcoin went from $10,000 to $50,000. I’m putting in all my savings. It only goes up." What do you say?',[
+      {label:'Go for it, since it always goes up in the end',outcome:'By the end of 2022 it was near $16,000. They would have lost most of it.',correct:false},
+      {label:'Only put in what you could stand to lose',outcome:'Right. It might go up more. But nobody should bet their whole savings on one thing.',correct:true},
+      {label:'Never touch it, no matter what',outcome:'A small amount won’t ruin anyone. Betting everything can.',correct:false}
     ]),
 
-    sl('By what percentage did U.S. housing prices fall from their 2006 peak to the 2012 trough?',15,50,33,'%'),
+    sl('How far did home prices in big American cities fall after 2006?',15,50,33,'%'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Economic Bubbles & Financial Crises', [
+    summaryCards('How a Bubble Pops', [
       { takeaway: 'Every bubble follows the same pattern: displacement → boom → euphoria → crash', detail: 'From tulips (1637) to housing (2008) to crypto (2021), bubbles follow the Minsky Cycle. The common elements: genuine innovation, excessive leverage, deteriorating standards, "this time is different" narrative, and eventual mean reversion.' },
       { takeaway: 'Leverage is the amplifier that turns bubbles into crises', detail: 'Leverage magnifies gains during booms and losses during busts. Zero-down mortgages meant homeowners were wiped out by a 20% price drop. Bank leverage of 30:1 meant a 3% asset loss could cause insolvency. The level of leverage determines the severity of the crash.' },
       { takeaway: 'Five warning signs can help you protect yourself', detail: 'Parabolic price increases, leverage explosion, "this time is different" narratives, widespread amateur participation, and declining quality standards. When multiple signs appear simultaneously, reduce risk, even if timing the exact top is impossible.' }
     ]),
 
     whatsNext(
-      'Economic Bubbles & Financial Crises',
+      'How a Bubble Pops',
       'Behavioral Economics in Policy',
       'Discover how psychology shapes economic decisions, from loss aversion to nudges, and why real humans don\'t behave like the "rational actors" in textbooks.',
       30
@@ -4425,14 +4402,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 22, BEHAVIORAL ECONOMICS IN POLICY
   // ═══════════════════════════════════════════════════════════════
-  L(22,'Behavioral Economics in Policy',45,[
+  L(22,'Tiny Changes, Huge Results',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Behavioral Economics in Policy',
-      'Traditional economics assumes people are rational, they calculate costs and benefits perfectly and always act in their self-interest. In reality, humans are predictably irrational. We eat too much, save too little, and panic-sell during market crashes. Behavioral economics studies these systematic biases, and uses them to design policies that help people make better decisions without restricting their freedom.',
-      'By the end of this lesson, you\'ll understand loss aversion, anchoring, present bias, the power of defaults, and how "nudges" are being used by governments and companies to improve decisions on savings, health, and environmental behavior.',
+      'Tiny Changes, Huge Results',
+      'In some countries, about 15% of people are organ donors. In others, it’s over 90%. The people aren’t any kinder. One checkbox is different.',
+      'Learn how small changes help people do what they already wanted to do.',
       'Split-brain diagram showing "rational economic agent" (perfect calculator) vs. "real human" (emotional, biased, short-sighted) with behavioral biases listed',
-      { type: 'comparison', title: 'Traditional Economics vs. Behavioral Economics', rows: [{ label: 'Homo Economicus', value: 'Perfect rationality', explain: 'This is the person in the textbook: prices every option, weighs every probability, never regrets the answer. Useful as a starting model, the way physics starts with a surface that has no friction, and wrong in exactly the same way.' }, { label: 'Real Humans', value: 'Loss aversion (2x pain)', explain: 'A coin flip that wins you 100 dollars or costs you 100 dollars is exactly even, and almost nobody takes it. Most people need about 200 on the winning side before it feels worth doing, which is the 2x written out as a price.' }], sentiment: 'positive' }
+      { type: 'comparison', title: 'It’s the Same Question, Asked Two Ways', rows: [{ label: '"Check here to join"', value: 'About 15% join', explain: 'Most people never fill in the box.' }, { label: '"Check here to leave"', value: 'Over 90% stay in', explain: 'Most people don’t fill in that box either.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -4447,17 +4424,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The biases',
-      'How Your Brain Systematically Tricks You',
+      'Four Habits in Every Brain',
       [
-        'Loss aversion is the most powerful bias: losing $100 hurts about twice as much as gaining $100 feels good. This asymmetry drives irrational behavior: investors hold losing stocks too long (hoping to avoid "realizing" the loss) and sell winners too quickly (locking in gains before they disappear). During the 2008 crash, loss aversion drove panic selling at the bottom, the worst possible time to sell. Kahneman and Tversky\'s prospect theory, which identified loss aversion, won the Nobel Prize in Economics.',
-        'Present bias (also called hyperbolic discounting) means we massively overvalue immediate rewards compared to future ones. A $100 gift card today feels more valuable than $120 in a month, even though waiting is a 240% annual return. This bias explains why Americans save only 3.5% of income despite knowing they need retirement savings, why people eat unhealthily despite knowing the consequences, and why climate policy is so hard (costs are now, benefits are decades away).',
-        'Anchoring, framing, and default bias complete the toolkit. Anchoring: the first number you hear disproportionately influences your judgment (a $200 shirt "marked down" to $120 feels like a deal, even if it was always worth $120). Framing: "90% survival rate" sounds better than "10% mortality rate", same information, different emotional response. Default bias: people overwhelmingly stick with whatever option is pre-selected, only 10-20% of people change default settings. These biases are predictable and can be used to design better policy.'
+        'Loss aversion: losing $100 hurts more than winning $100 feels good. Present bias: we pick now over later, even when later is better.',
+        'Anchoring: the first number we hear sticks. Default bias: we leave things the way they are. Good rules use these habits to help us.',
       ],
       [
-        { term: 'Loss Aversion', definition: 'The tendency to feel losses ~2x more strongly than equivalent gains. Makes people risk-averse for gains but risk-seeking to avoid losses.', example: 'Investors hold losing stocks hoping they\'ll recover (avoiding realized loss) while selling winners too early (locking in gains). This costs the average investor 1-2% annually.' },
-        { term: 'Present Bias', definition: 'Overvaluing immediate rewards relative to future rewards. Leads to procrastination, undersaving, and difficulty making long-term investments.', example: 'Offered $100 today vs. $120 in a month, most choose $100, even though waiting is a 240% annual return. This bias drives the retirement savings crisis.' },
-        { term: 'Anchoring', definition: 'The tendency to rely too heavily on the first piece of information encountered when making decisions.', example: 'Asking for a $100K salary makes a $85K counteroffer seem reasonable. Asking for $70K makes $65K seem fair. The anchor shapes the entire negotiation.' },
-        { term: 'Default Bias', definition: 'The tendency to accept whatever option is pre-selected, even on important decisions. Only 10-20% of people actively change defaults.', example: 'Countries with opt-in organ donation have 15% participation. Countries with opt-out (default is donor) have 90%+. Same choice, opposite defaults, wildly different outcomes.' }
+        { term: 'Loss Aversion', definition: 'Losing something feels about twice as strong as winning the same thing.', example: 'You find $20 and smile. You lose $20 and think about it all day.' },
+        { term: 'Present Bias', definition: 'Wanting a small treat now more than a bigger one later.', example: 'You choose $100 today over $120 next month.' },
+        { term: 'Anchoring', definition: 'When the first number you see changes what feels fair.', example: 'A shirt says "Was $200, now $120." It might have always been worth $120.' },
+        { term: 'Default Bias', definition: 'Keeping whatever was already picked, because changing it takes effort.', example: 'You still have the ringtone your phone came with.' }
       ],
       'Four-panel bias display showing loss aversion (asymmetric value function curve), present bias (steep discounting graph), anchoring (number influence diagram), and default bias (opt-in vs. opt-out comparison)',
       undefined,
@@ -4465,11 +4441,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'In countries where organ donation is opt-in (you must actively check a box to become a donor), participation is about 15%. In countries where it\'s opt-out (you\'re a donor by default unless you actively opt out), participation is 90%+. The choice is identical. What explains the difference?',
-      ['People in opt-out countries care more about organ donation', 'Default bias, people overwhelmingly stick with the pre-selected option, regardless of what it is. When the default is "donor," 90% stay. When the default is "not a donor," 85% stay. This proves that defaults, not preferences, drive most decisions on complex topics.', 'The opt-out countries have better education', 'There\'s no real difference'],
+      'In one country you check a box to become an organ donor, and 15% do. In another you check a box to leave, and over 90% stay. Why?',
+      ['People there care much more', 'Most people never touch the box', 'It’s against the law to leave the plan', 'The box is hard to find'],
       1,
-      'Correct! Default bias is incredibly powerful. The same people, given the same choice but a different default, make opposite decisions. This isn\'t about preferences, it\'s about cognitive laziness. Changing a default requires effort, decision-making, and overcoming status quo bias. Policy designers who understand this can dramatically improve outcomes (retirement savings, organ donation, energy choices) simply by changing the default.',
-      'Default bias explains why changing the default from opt-in to opt-out increases organ donation from 15% to 90%. People aren\'t making a deliberate choice, they\'re accepting whatever requires the least effort. This insight has been used to design "nudge" policies that improve outcomes without restricting freedom.'
+      'Leaving things alone is the easiest thing to do. So whoever picks the starting point has a lot of power.',
+      'Leaving things alone is the easiest thing to do. So whoever picks the starting point has a lot of power.'
     ),
 
     interactiveGraph(
@@ -4500,31 +4476,30 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'In the real world',
-      'Behavioral Economics in Markets, Policy & Your Life',
+      'Who Uses This, and Why?',
       [
-        'Biases cost money. Holding losers and selling winners costs investors 1-2% a year. Herding creates bubbles. Overconfidence pushes day traders to try beating the market, and 80% lose money. A $500 billion advisory industry exists to counter this.',
-      'Governments use this too. The UK\'s Behavioural Insights Team, started 2010, saved £500 million in 5 years. Over 200 bodies now apply it. For yourself: auto-enrol in savings, and set rules early, like never selling during a 20% decline.'
+        'Investors sell winners too soon and hang on to losers. That’s the disposition effect. A rule you make early can stop you.',
+        'Governments use it too. Pushing people gently while still letting them choose is called libertarian paternalism. Most people call it a nudge.',
       ],
       [
-        { term: 'Disposition Effect', definition: 'The tendency to sell winning investments too early and hold losing investments too long, driven by loss aversion and the desire to avoid "realizing" a loss.', example: 'An investor holds a stock that dropped 40% for years ("it\'ll come back") while selling one that rose 20% immediately ("lock in the gain"). This costs 1-2% annual return.' },
-        { term: 'Libertarian Paternalism', definition: 'The philosophy that it\'s legitimate to influence behavior (paternalism) while preserving freedom of choice (libertarian). The ethical foundation of nudge policy.', example: 'Auto-enrolling workers in retirement plans is paternalistic (we think saving is good) but libertarian (you can opt out). It respects freedom while improving outcomes.' }
+        { term: 'Disposition Effect', definition: 'Selling the stocks that went up, and keeping the ones that went down.', example: '"I’ll sell when it gets back to what I paid." It might never get there.' },
+        { term: 'Libertarian Paternalism', definition: 'Making the good choice easy, and still letting people say no.', example: 'A cafeteria puts fruit at eye level. The cookies are still there.' }
       ],
       'Personal behavioral toolkit: auto-save setup, pre-commitment investment rules, salary negotiation anchoring strategy, and default audit checklist',
       undefined,
       GE22_DIAGRAM2,
       {
-        hint: 'Press each bar. Same plan, same fees, same employer match, same forms: the only thing standing between 40 and 90 is which box arrived already ticked.',
-        recap: 'Fifty workers in every hundred joined a retirement plan without being paid, persuaded or ordered to. That is the finding worth keeping: for something people already intend to do, moving the default beats raising the incentive. Lesson 21 showed crowds selling at the bottom of a crash, and this is that same brain seen from the other side, which is why you set your rules in advance instead of arguing with yourself during the panic.',
+        recap: 'If people already want to do something, don’t yell at them or pay them. Make it the easy choice.',
       }
     ),
 
     // PHASE 3, APPLY
-    fb('The finding that losing $100 hurts about twice as much as gaining $100 feels good is called ___.',['risk tolerance','loss aversion','gain sensitivity','money illusion'],1),
+    fb('Losing $100 hurts more than winning $100 feels good. That’s called ___.',['risk tolerance','loss aversion','gain sensitivity','money illusion'],1),
 
-    q('A company wants to increase retirement savings rates. Option A: offer a $500 bonus for enrolling. Option B: auto-enroll everyone (they can opt out). Research shows Option B is MORE effective. Why?',
-      ['$500 isn\'t enough money','Default bias is more powerful than financial incentives. Auto-enrollment leverages the fact that people overwhelmingly accept defaults, participation goes from 40% to 90%. A $500 bonus requires active decision-making, which present bias and procrastination undermine. Nudges beat incentives on participation.','Option B forces people against their will','There\'s no evidence for this claim'],
+    q('A company wants workers to save more. It can pay each one $500 to sign up, or sign everyone up and let them leave. Which works better?',
+      ['The $500, since money always wins','Signing everyone up first','Neither one ever works','They work exactly the same'],
       1,
-      'This is one of behavioral economics\' most important findings: changing defaults is more effective than financial incentives for behaviors people intend to do but procrastinate on. Auto-enrollment overcomes present bias and procrastination simultaneously. The $500 bonus requires active choice, and present bias means people keep saying "I\'ll do it next month" until they never do.'
+      'People wanted to save. They just never got to the form. Taking the form away fixes it, and costs less.'
     ),
 
     tr('Behavioral Economics Discoveries',[
@@ -4549,23 +4524,23 @@ const lessons: PathwayLesson[] = [
       ['Default Bias','Only 15% of people opt in to organ donation; 90% stay when it\'s opt-out']
     ]),
 
-    sc('You\'re designing a government energy conservation program. Which approach does behavioral economics suggest would be most effective?',[
-      {label:'Give people a $50 tax credit for reducing energy usage 10%, financial incentives work best',outcome:'Financial incentives help but are less effective than behavioral nudges for habitual behaviors. The $50 credit requires people to actively change behavior, calculate savings, and claim the credit. Present bias and complexity reduce participation. Many people intend to save energy but procrastinate.',correct:false},
-      {label:'Send monthly utility bills that show how your energy usage compares to your neighbors (social norms nudge), make the default thermostat setting energy-efficient, and provide a one-click opt-in for renewable energy',outcome:'This combines three powerful nudges: social comparison (nobody wants to be the wasteful neighbor, this alone reduced energy use 2% in trials), default optimization (people rarely change thermostat defaults), and simplified choice (one-click reduces friction). The UK and US have proven this approach more effective than financial incentives for sustained behavior change.',correct:true},
-      {label:'Mandate energy reductions by law, people won\'t change voluntarily',outcome:'Mandates generate political opposition, require enforcement, and remove freedom of choice. Nudges achieve 60-80% of the same result without coercion. The behavioral approach is more politically sustainable and cheaper to implement. Reserve mandates for cases where nudges can\'t achieve sufficient change.',correct:false}
+    sc('You run a city, and you want people to use less power. You don’t want to boss anyone around. What do you try?',[
+      {label:'Give everyone $50 if they cut back',outcome:'It helps a little. But most people forget about it after a week.',correct:false},
+      {label:'Show each home how it compares to its neighbors',outcome:'Right. Nobody wants to be the one wasting the most. It costs almost nothing, too.',correct:true},
+      {label:'Fine anyone who uses too much',outcome:'It might work, but people would be furious, and you’d have to check every house.',correct:false}
     ]),
 
-    sl('By how much does auto-enrollment increase retirement plan participation compared to opt-in enrollment?',20,80,50,'percentage points'),
+    sl('Going from "sign up" to "you’re already in," how many more workers out of 100 join?',20,80,50,'percentage points'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Behavioral Economics in Policy', [
+    summaryCards('Tiny Changes, Huge Results', [
       { takeaway: 'Humans are predictably irrational, not randomly irrational', detail: 'Loss aversion (losses hurt 2x more), present bias (now > later), anchoring (first number matters), and default bias (accept pre-selected options) are systematic, measurable, and exploitable for better or worse.' },
       { takeaway: 'Nudges are more effective than traditional economic incentives for many behaviors', detail: 'Auto-enrollment increased 401(k) participation from 40% to 90%. Opt-out organ donation achieves 90% vs. 15% for opt-in. Social comparison reduced energy use 2%. Changing defaults and framing is cheaper and often more effective than financial incentives.' },
       { takeaway: 'Understanding your own biases is worth tens of thousands of dollars', detail: 'Auto-save (beat present bias), pre-set investment rules (beat loss aversion), anchor high in negotiations (use anchoring), and audit your defaults (beat default bias). The most expensive financial mistakes come from biases you don\'t know you have.' }
     ]),
 
     whatsNext(
-      'Behavioral Economics in Policy',
+      'Tiny Changes, Huge Results',
       'The Future of Money: CBDCs & Digital Currency',
       'Explore how money itself is being reinvented, from Bitcoin and stablecoins to Central Bank Digital Currencies and the question of what money will look like in 2050.',
       30
@@ -4591,14 +4566,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 23, THE FUTURE OF MONEY: CBDCs & DIGITAL CURRENCY
   // ═══════════════════════════════════════════════════════════════
-  L(23,'The Future of Money: CBDCs & Digital Currency',45,[
+  L(23,'What Makes Money, Money?',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'The Future of Money: CBDCs & Digital Currency',
-      'In 2009, an anonymous programmer released Bitcoin, a currency with no government, no bank, and no physical form. By 2024, its market cap exceeded $1.3 trillion, El Salvador made it legal tender, and 130 countries were developing Central Bank Digital Currencies (CBDCs). The very nature of money is being reinvented. Whether you realize it or not, the money in your pocket is about to become obsolete.',
-      'By the end of this lesson, you\'ll understand what gives money its value, how cryptocurrencies work and where they fail, why governments are racing to create CBDCs, and what money will look like by 2035.',
+      'What Makes Money, Money?',
+      'A $100 bill costs about 10 cents to print. So why will a store trade you a pair of shoes for it?',
+      'Learn why money works, and what could replace the kind you know.',
       'Evolution-of-money timeline showing shells, gold coins, paper bills, credit cards, Bitcoin, and a glowing CBDC symbol',
-      { type: 'flow', title: 'The Evolution of Money', nodes: [{ label: '&#x1F41A;', value: '', color: '#F59E0B', sprite: 'handshake', explain: 'Shells worked as money because they were hard to find and hard to fake, not because anyone declared them valuable. That is the same test every single thing to the right of this arrow has to pass.' }, { label: 'Au', value: '', color: '#F59E0B', sprite: 'coin', explain: 'Gold ran as money for thousands of years, and the dollar was convertible into it until Nixon ended that in 1971. Out of roughly 5,000 years on this timeline, the stretch where dollars are tied to no metal at all is only the last 50.' }, { label: '$', value: '', color: '#10B981', sprite: 'stack-cash', explain: 'Paper is where money stopped being the valuable thing and became a claim on one. A 20 dollar bill costs a few cents to print, so the other 19.99 is nothing but other people agreeing to take it.' }, { label: '&#x25A0;', value: '', color: '#B862ED', sprite: 'credit-card', explain: 'The card is the quiet turning point: your money became a number in a bank database, and a private company started taking a cut of every purchase. Most people went digital right here, decades before anyone said crypto.' }, { label: '&#x20BF;', value: '', color: '#F59E0B', sprite: 'chain-break', explain: 'Bitcoin is the first entry with no issuer at all: no mint, no central bank, just 21 million coins fixed in code. It paid for that independence in price swings, 69K then 16K then 73K inside three years.' }, { label: 'CBDC', value: '', color: '#B862ED', sprite: 'phone', explain: 'CBDC is the state answering Bitcoin on its own ground: digital like the card, issued like the bill, but with rules that can live inside the money itself. Everything left of this arrow was passive. This one can be told what it is allowed to buy.' }], footer: 'Bitcoin alone: $1.3 trillion', sprite: 'hourglass' }
+      { type: 'flow', title: 'Money Keeps Changing', nodes: [{ label: 'Shells', value: 'Rare and easy to carry', sprite: 'coin', explain: 'People used them for thousands of years.' }, { label: 'Gold', value: 'Hard to fake', sprite: 'stack-cash', explain: 'It’s pretty, it lasts, and there isn’t much of it.' }, { label: 'Paper', value: 'A promise', sprite: 'bill', explain: 'Until 1971, you could trace a dollar back to gold.' }, { label: 'Numbers on a screen', value: 'Most money today', sprite: 'phone', explain: 'Your bank balance isn’t a pile of bills. It’s a number.' }] }
     ),
 
     stakesCard(
@@ -4613,16 +4588,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'What is money?',
-      'Why Paper Has Value and Bitcoin Might Too',
+      'It Works Because We All Agree',
       [
-        'Money does three jobs: paying for things, storing value, and setting prices. The U.S. left the gold standard in 1971, so dollars are fiat money: valuable only because government and people trust them.',
-      'Bitcoin (2009): digital money, no issuer, capped at 21 million coins, volatile ($69K 2021, $16K 2022, $73K 2024), using 0.5% of world electricity. Stablecoins (USDT, USDC) track the dollar, worth $150 billion. TerraUSD, $40 billion, hit zero in May 2022.'
+        'Dollars are fiat money: nothing backs them but trust. Bitcoin has no boss. Everyone shares one list of who paid whom, called a blockchain.',
+        'A stablecoin is a digital coin that tries to stay at $1. A CBDC is digital money made by a country’s central bank.',
       ],
       [
-        { term: 'Fiat Money', definition: 'Currency that has value because a government declares it legal tender and people trust it, not because it\'s backed by a physical commodity like gold.', example: 'The U.S. dollar has been fiat since 1971 when Nixon ended gold convertibility. Its value comes from U.S. economic power, military might, and global trust.' },
-        { term: 'Blockchain', definition: 'A decentralized, transparent digital ledger that records transactions across thousands of computers, making fraud extremely difficult.', example: 'Every Bitcoin transaction is recorded on a public ledger visible to anyone. To fake a transaction, you\'d need to control 51% of the network\'s computing power, practically impossible.' },
-        { term: 'Stablecoin', definition: 'A cryptocurrency designed to maintain a stable value by pegging to a fiat currency (usually USD). Combines crypto technology with dollar stability.', example: 'USDC is backed 1:1 by U.S. dollar reserves. TerraUSD was algorithmic (no reserves), it collapsed from $1 to $0.01, destroying $40 billion.' },
-        { term: 'CBDC', definition: 'Central Bank Digital Currency, a digital form of a country\'s official currency, issued and regulated by the central bank. Digital cash, not cryptocurrency.', example: 'China\'s digital yuan (e-CNY) has been tested by 260 million people. The ECB is developing a digital euro. The U.S. is researching a digital dollar.' }
+        { term: 'Fiat Money', definition: 'Money that’s worth something because a government says so and people trust it.', example: 'You can’t eat a $20 bill. You take it because you know the next person will too.' },
+        { term: 'Blockchain', definition: 'A shared list of payments, copied on thousands of computers, so nobody can secretly change it.', example: 'Picture a class where every kid keeps the same score sheet. You can’t cheat, because everyone else has a copy.' },
+        { term: 'Stablecoin', definition: 'A digital coin meant to always be worth $1.', example: 'The good ones keep a real dollar saved for every coin they make.' },
+        { term: 'CBDC', definition: 'Digital cash made by a central bank, like an official dollar on your phone.', example: 'China has been testing one, and millions of people have tried it.' }
       ],
       'Three-column comparison: fiat money (government-backed, stable, centralized), cryptocurrency (decentralized, volatile, limited supply), and CBDCs (government-backed, digital, programmable)',
       undefined,
@@ -4630,11 +4605,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'TerraUSD was a $40 billion stablecoin that promised to always be worth $1. Instead of holding dollar reserves, it used an algorithm linked to a sister token (Luna) to maintain its peg. In May 2022, it collapsed from $1 to $0.01 in three days. What economic principle does this illustrate?',
-      ['Blockchain technology is inherently flawed', 'A "stable" coin without real reserves is only stable until confidence breaks. This is the same dynamic as a bank run, once people doubt the peg, everyone rushes to sell simultaneously, overwhelming the algorithm. True stability requires real reserves, not clever math. $40 billion vanished because trust collapsed faster than the algorithm could react.', 'All cryptocurrencies will eventually fail', 'Government regulation prevented it from working'],
+      'In 2022, a coin that promised to always be worth $1 fell to almost nothing in days. It had no real dollars saved. What went wrong?',
+      ['All computers stopped working', 'It ran on trust, and the trust ran out', 'Someone stole all the coins', 'It was worth too much'],
       1,
-      'Correct! TerraUSD demonstrated that algorithmic stability without real reserves is an illusion. The economic parallel is precise: fractional reserve banking works until everyone withdraws at once (bank run), and algorithmic stablecoins work until everyone sells at once (death spiral). USDC, backed by real dollars, maintained its peg through the same crisis. Reserves matter.',
-      'TerraUSD\'s collapse is a textbook example of how confidence-based systems fail. Without real dollar reserves, the "stable" peg depended entirely on market confidence in the algorithm. When confidence cracked, the death spiral was unstoppable, identical to historical bank runs, just in digital form.'
+      'It’s like a bank with an empty safe. It’s fine until everyone asks for their money on the same day.',
+      'It’s like a bank with an empty safe. It’s fine until everyone asks for their money on the same day.'
     ),
 
     interactiveGraph(
@@ -4666,21 +4641,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The future',
-      'What Money Looks Like in 2035',
+      'What Comes Next?',
       [
-        'The dollar holds 59% of global reserves, down from 71% in 2000, and settles 88% of world trade. Its monopoly faces the first challenge since World War II: China\'s digital yuan, BRICS payment plans, SWIFT sanctions on Russia in 2022.',
-      'By 2035: CBDCs (central bank digital money) dominant, cash under 5% of payments, Bitcoin as digital gold, most 20,000+ altcoins worthless, regulated stablecoins like USDC bridging, and rival dollar, yuan and euro zones. The question is political: inclusion or surveillance?'
+        'Most of the world saves and trades in dollars. That’s dollar hegemony, and it gives America a lot of power. Others want their own way to pay.',
+        'And with defi (decentralized finance), people lend and trade using code, with no bank.',
       ],
       [
-        { term: 'Dollar Hegemony', definition: 'The U.S. dollar\'s dominant role as the world\'s reserve currency, medium of international trade, and safe haven asset. Gives the U.S. enormous economic and geopolitical power.', example: 'When the U.S. froze Russia\'s $300 billion in dollar reserves after the 2022 Ukraine invasion, it demonstrated the dollar\'s power, and motivated other nations to seek alternatives.' },
-        { term: 'DeFi (Decentralized Finance)', definition: 'Financial services (lending, borrowing, trading) built on blockchain without traditional intermediaries like banks. Operates through smart contracts.', example: 'Aave, a DeFi platform, lets users lend and borrow crypto without a bank, earning 3-8% interest. Total DeFi value locked: ~$50 billion.' }
+        { term: 'Dollar Hegemony', definition: 'The dollar being the main money for the whole world.', example: 'A shop in Brazil buys phones from China, and they both use dollars.' },
+        { term: 'DeFi (Decentralized Finance)', definition: 'Borrowing, lending and trading that runs on code, with no bank in the middle.', example: 'It’s like a vending machine for loans. It’s quick, and there’s nobody to call if it breaks.' }
       ],
       'Future monetary landscape map showing three zones: dollar-denominated (Americas, parts of Asia), yuan-denominated (China, Belt and Road nations), and euro-denominated (Europe, Africa) with crypto as a cross-border bridge layer',
       undefined,
       GE23_DIAGRAM2,
       {
-        hint: 'Press each of the four blocks to see what job it is actually doing in 2035, and which one you are most likely to be paid in.',
-        recap: 'The four blocks are not competing to be money, they have already split the work: CBDCs do the paying, cash fades, Bitcoin sits still, stablecoins carry traffic between the two worlds. So the real contest is not Bitcoin against the dollar, it is over who reads the ledger. China\'s digital yuan matters because it settles trade without touching SWIFT, and lesson 16 showed you exactly what SWIFT access is worth: freezing $300 billion of Russian reserves worked only because the payment rails ran through Washington. Build a second set of rails and that lever gets shorter.',
+        recap: 'Money isn’t special because of what it’s made of. It’s special because the next person will take it.',
       }
     ),
 
@@ -4696,12 +4670,12 @@ const lessons: PathwayLesson[] = [
       'El Salvador\'s Bitcoin experiment reveals the gap between crypto\'s potential and its current reality. Bitcoin excels as a speculative asset and store of value for those who can afford volatility. But as a currency for daily transactions in a developing nation, its price swings make it impractical. The lesson: technology alone doesn\'t solve monetary problems, stability, trust, and adoption matter more than innovation.'
     ),
 
-    fb('A government-issued digital currency, regulated by the central bank and designed as a digital form of official money, is called a ___.',['Bitcoin','stablecoin','CBDC','DeFi token'],2),
+    fb('Digital money made by a country’s own central bank is called a ___.',['Bitcoin','stablecoin','CBDC','DeFi token'],2),
 
-    q('China\'s digital yuan (e-CNY) has been tested by 260 million people and enables trade settlement outside the SWIFT system. Why should the U.S. care?',
-      ['It doesn\'t matter, Bitcoin will replace both','The digital yuan threatens dollar hegemony by giving countries an alternative payment infrastructure outside U.S. control. If nations can settle trade in digital yuan without SWIFT, U.S. financial sanctions lose power. This is why the U.S. is researching its own CBDC, the geopolitical stakes are enormous.','China\'s currency will replace the dollar within 5 years','Digital currencies are just a fad'],
+    q('China is building digital money that can skip the system America controls. Why might America care?',
+      ['It won’t matter, since nobody uses phones','It would lose some of its power over money','China would run out of paper','Dollars would stop being green'],
       1,
-      'Dollar dominance gives the U.S. extraordinary power: the ability to impose financial sanctions, borrow cheaply, and project economic influence globally. China\'s digital yuan creates an alternative rail for international payments, potentially allowing sanctioned countries to bypass SWIFT. The digital currency race is fundamentally about geopolitical power, not just financial technology.'
+      'America can cut countries off because everyone pays through its system. If there’s another road, that threat gets weaker.'
     ),
 
     tr('Digital Currency Landscape',[
@@ -4726,23 +4700,23 @@ const lessons: PathwayLesson[] = [
       ['TerraUSD','Algorithmic stablecoin with no reserves, collapsed from $40B to zero']
     ]),
 
-    sc('You\'re advising a developing country where 60% of the population is unbanked and remittances are 20% of GDP. Should the country adopt a CBDC, make Bitcoin legal tender, or maintain the status quo?',[
-      {label:'Make Bitcoin legal tender like El Salvador, it\'s the most innovative option',outcome:'El Salvador\'s experiment shows the risks: only 12% adoption, extreme volatility inappropriate for people earning $4,000/year, and IMF criticism that endangered international lending. Bitcoin\'s 70% price swings are devastating for people without savings cushions. Innovation isn\'t always appropriate for vulnerable populations.',correct:false},
-      {label:'Develop a CBDC focused on financial inclusion, phone-based digital wallet with low transaction fees, interoperable with existing systems, and designed for remittance corridors',outcome:'This is the optimal approach. A CBDC can reach the 60% unbanked population (anyone with a phone gets a wallet), reduce remittance costs from 6-7% to under 1% (saving billions annually), and give the central bank better monetary policy tools. Nigeria\'s eNaira and the Bahamas\' Sand Dollar show this model working. The key: design for simplicity and offline capability.',correct:true},
-      {label:'Maintain the status quo, digital currencies are too risky',outcome:'The status quo costs this country billions annually in remittance fees (6-7% vs. under 1% with digital payments) and leaves 60% of citizens without financial services. Financial inclusion drives economic growth, the World Bank estimates that closing the financial inclusion gap could add 3.7% to developing nations\' GDP.',correct:false}
+    sc('In your country, 60% of people have no bank account. Families abroad send money home, and lose 6% to fees. What do you try?',[
+      {label:'Make Bitcoin the official money',outcome:'El Salvador tried it in 2021. Most people didn’t use it, because the price jumps around.',correct:false},
+      {label:'Build simple digital money for basic phones',outcome:'Right. It’s steady, and it’s cheap to send. More of the money makes it home.',correct:true},
+      {label:'Leave everything the way it is',outcome:'Then families keep losing 6% every time, for years.',correct:false}
     ]),
 
-    sl('What percentage of global foreign exchange reserves are held in U.S. dollars as of 2024?',30,80,59,'%'),
+    sl('At the start of 2024, how much of the world’s official savings were in dollars?',30,80,59,'%'),
 
     // PHASE 4, SUMMARY
-    summaryCards('The Future of Money: CBDCs & Digital Currency', [
+    summaryCards('What Makes Money, Money?', [
       { takeaway: 'Money is being reinvented for the digital age', detail: 'Physical cash is declining rapidly. 130 countries are building CBDCs. Crypto has proven the technology works. The question is no longer whether money goes digital, it\'s who controls the digital money and on what terms.' },
       { takeaway: 'Bitcoin, stablecoins, and CBDCs serve different purposes', detail: 'Bitcoin is "digital gold", a speculative store of value. Stablecoins bridge crypto and traditional finance. CBDCs are the future of government-issued money. Understanding the distinctions prevents both crypto hype and crypto dismissal.' },
       { takeaway: 'The biggest question is privacy, not technology', detail: 'CBDCs could enable financial inclusion for 1.4 billion unbanked people. They could also enable government surveillance of every transaction. The design choices made in the next decade will determine whether digital money liberates or controls.' }
     ]),
 
     whatsNext(
-      'The Future of Money: CBDCs & Digital Currency',
+      'What Makes Money, Money?',
       'Development Economics & Poverty',
       'Explore why some nations are rich and others desperately poor, from the resource curse to institutional quality, and what actually works to lift billions out of poverty.',
       30
@@ -4768,14 +4742,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 24, DEVELOPMENT ECONOMICS & POVERTY
   // ═══════════════════════════════════════════════════════════════
-  L(24,'Development Economics & Poverty',45,[
+  L(24,'Why Are Some Countries Poor?',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Development Economics & Poverty',
-      'In 1981, 44% of the world lived in extreme poverty, surviving on less than $2.15 per day. By 2024, that number had fallen below 9%. Over 1.5 billion people escaped poverty in a single generation. Yet 700 million people still live in extreme poverty, and the gap between the richest and poorest nations continues to widen. Why are some nations rich while others remain trapped in poverty? The answer changes everything about how you see the world.',
-      'By the end of this lesson, you\'ll understand the key drivers of economic development, why some countries are trapped in poverty cycles, the resource curse, the role of institutions, and what interventions actually work to reduce global poverty.',
+      'Why Are Some Countries Poor?',
+      'In 1960, South Korea and Ghana earned about the same. Today the average South Korean makes about 15 times more. What happened?',
+      'Learn what traps a country, and what has helped people climb out.',
       'World map with nations shaded by GDP per capita, showing the stark divide between wealthy and poor regions with key statistics',
-      { type: 'grid', title: 'Global Poverty: The Great Divergence', items: [{ label: 'U.S. GDP/capita', value: '$76,000', color: '#A451E6', sprite: 'stack-cash', explain: 'Divide across: 76,000 against Nigeria\'s 1,600 is a gap of 47 to 1. No American works 47 times harder than a Nigerian, so the gap has to come from something other than effort.' }, { label: 'China GDP/capita', value: '$12,500', color: '#B862ED', sprite: 'factory', explain: 'In 1980 this same number was 195. China went from poorer than Nigeria is now to 64 times richer in one lifetime, which is why China alone accounts for most of the world\'s poverty drop.' }, { label: 'India GDP/capita', value: '$2,500', color: '#F59E0B', sprite: 'ladder', explain: 'India holds about as many people as China and earns a fifth as much per person. Same population, five times apart, so size is clearly not what makes a country rich.' }, { label: 'Nigeria GDP/capita', value: '$1,600', color: '#EF4444', sprite: 'piggy-crack', explain: 'Nigeria has pulled 600 billion dollars of oil out of the ground since 1960 and still sits at 1,600 a head. The money arrived, it just never reached the people.' }, { label: 'Extreme Poverty Rate', value: '8.5% global', color: '#10B981', sprite: 'chart-down', explain: '8.5% sounds small until you multiply it out: about 700 million people, more than twice the entire population of the United States, still under 2.15 dollars a day.' }], sentiment: 'positive', sprite: 'globe' }
+      { type: 'comparison', title: 'Good News You May Have Missed', rows: [{ label: 'In 1981', value: '44 out of 100 people', explain: 'That’s how many lived on about $2 a day or less.' }, { label: 'In 2024', value: 'Fewer than 9', explain: 'It’s one of the biggest changes in history.' }, { label: 'Still left', value: '700 million people', explain: 'So the job isn’t finished.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -4790,16 +4764,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Why nations fail',
-      'Institutions, Not Resources, Determine Wealth',
+      'Fair Rules Beat Buried Treasure',
       [
-        'Institutions, a country\'s rules and courts, matter more than resources. South Korea and Ghana earned alike in 1960: $155 versus $183. Korea built rule of law and schools; Ghana got corruption. By 2024 Korea had $35,000, 15 times Ghana\'s $2,300.',
-      'Resource wealth invites corruption: Congo\'s $24 trillion in minerals yields $580 per person. Nigeria\'s $600 billion of oil since 1960 leaves 63% poor. Poverty traps, poverty breeding poverty, hold 70% of the extreme poor in sub-Saharan Africa and South Asia.'
+        'Inclusive institutions are fair rules: courts that work, schools for all. Extractive institutions let a few people take everything.',
+        'A poverty trap is when being poor keeps you poor. And the resource curse is when oil or metal makes a few people rich, and nobody else.',
       ],
       [
-        { term: 'Inclusive Institutions', definition: 'Political and economic institutions that distribute power broadly, enforce property rights, provide public services, and allow competitive markets. The foundation of prosperity.', example: 'South Korea built world-class education, property rights, rule of law, and competitive markets, transforming from one of the poorest nations to one of the richest in 60 years.' },
-        { term: 'Extractive Institutions', definition: 'Institutions designed to extract wealth from the many for the benefit of a few, through corruption, monopolies, lack of property rights, and political repression.', example: 'In the DRC, mineral wealth is controlled by warlords and corrupt officials. Citizens see no benefit from $24 trillion in resources. This is extraction, not development.' },
-        { term: 'Resource Curse', definition: 'The paradox that countries with abundant natural resources often have slower economic growth, more corruption, and worse outcomes than resource-poor nations.', example: 'Norway escaped the curse through its sovereign wealth fund. Nigeria didn\'t, earning $600B in oil since 1960 while 63% remain in poverty.' },
-        { term: 'Poverty Trap', definition: 'A self-reinforcing cycle where poverty causes conditions (malnutrition, poor education, low savings) that prevent escape from poverty.', example: 'A malnourished child can\'t learn → poor education → low-productivity job → can\'t feed their children well → the cycle repeats across generations.' }
+        { term: 'Inclusive Institutions', definition: 'Rules that let everyone go to school, own things and start a business.', example: 'You can open a shop, and nobody can just take it from you.' },
+        { term: 'Extractive Institutions', definition: 'Rules built so a few powerful people can take from everyone else.', example: 'You can open a shop, but the mayor’s cousin gets half.' },
+        { term: 'Resource Curse', definition: 'When a country has lots of oil or metal, but most of its people stay poor.', example: 'Congo has trillions in metals underground. The average person there makes under $600 a year.' },
+        { term: 'Poverty Trap', definition: 'When you’re too poor to buy the thing that would help you stop being poor.', example: 'You need a bike to get to a better job, and you need the better job to buy the bike.' }
       ],
       'Split diagram: inclusive institutions (property rights, education, rule of law) leading to prosperity spiral vs. extractive institutions (corruption, no rights, rent-seeking) leading to poverty trap',
       undefined,
@@ -4807,11 +4781,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'In 1960, South Korea and Ghana had nearly identical GDP per capita ($155 vs. $183). By 2024, South Korea was 15x richer. Both had similar populations and geography. What is the primary explanation for this divergence?',
-      ['South Korea had more natural resources', 'Institutional quality, South Korea invested in education (spending 6% of GDP), built strong property rights, developed rule of law, promoted competitive industries, and created inclusive institutions. Ghana experienced political instability, extractive governance, and underinvestment in human capital. Institutions are the primary driver of long-run economic development.', 'South Korea received more foreign aid', 'Geographic luck'],
+      'South Korea and Ghana started out about even in 1960. What do most experts say made the biggest difference?',
+      ['South Korea had more gold and oil', 'Better schools and rules people could trust', 'Ghana had worse weather that year', 'South Korea got lucky with a lottery'],
       1,
-      'Correct! This is the central finding of development economics (Acemoglu & Robinson, "Why Nations Fail"): institutions determine prosperity. South Korea\'s inclusive institutions created a virtuous cycle, property rights attracted investment, education created skilled workers, rule of law reduced corruption, and competitive markets drove innovation. Ghana\'s extractive institutions created the opposite cycle.',
-      'The South Korea-Ghana comparison is development economics\' most powerful case study. Similar starting points, radically different outcomes, driven almost entirely by institutional choices. This proves that poverty is not destiny: the right institutions can transform any nation within a generation.'
+      'South Korea wasn’t perfect, and it wasn’t always free. But it taught its people and backed companies that had to compete.',
+      'South Korea wasn’t perfect, and it wasn’t always free. But it taught its people and backed companies that had to compete.'
     ),
 
     interactiveGraph(
@@ -4843,21 +4817,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Development success stories',
-      'Nations That Escaped Poverty, And How',
+      'What Has Worked',
       [
-        'China lifted 800 million people out of extreme poverty in 40 years: 88% were extremely poor in 1980, under 1% by 2024. Family farming raised food output 50%, plus export zones and schools. Income per person: $195 to $12,700, 65x.',
-      'Botswana used 1967 diamond money well: $70 per person in 1960, $7,700 in 2024, world\'s fastest growth for 30 years. Rwanda, after its 1994 genocide killed 800,000, went from $125 to $960, schooling 74% to 98%, poverty 78% to 38%.'
+        'China, Vietnam and South Korea sold things to the whole world. That’s export-led growth. It gave millions of farmers better jobs.',
+        'They also built human capital: healthy people who can read, count and learn. You can’t steal that or use it up.',
       ],
       [
-        { term: 'Export-Led Growth', definition: 'A development strategy focused on producing goods for international markets, using trade to drive economic growth. Requires competitive industries, infrastructure, and trade agreements.', example: 'South Korea, China, and Vietnam all used export-led industrialization to transform from agricultural poverty to manufacturing prosperity within 1-2 generations.' },
-        { term: 'Human Capital', definition: 'The economic value of a worker\'s skills, knowledge, and health. Investment in education and healthcare is investment in human capital.', example: 'South Korea spends 6% of GDP on education, and its workforce productivity is 15x higher than countries spending 2%. Human capital is the ultimate economic resource.' }
+        { term: 'Export-Led Growth', definition: 'Getting richer by making things that other countries want to buy.', example: 'A village where everyone sews shirts for the city, and not only for each other.' },
+        { term: 'Human Capital', definition: 'What people know, and how healthy they are.', example: 'Teach one girl to read, and she can teach her own kids later.' }
       ],
       'Three success stories: China (800M lifted from poverty), Botswana (diamond revenues managed transparently), and Rwanda (post-genocide to tech hub) with key metrics',
       undefined,
       GE24_DIAGRAM2,
       {
-        hint: 'Press each bar for the trial behind it. The heights are return per dollar spent, not money spent, which is why the cheapest thing on the list is the tallest.',
-        recap: 'Hold two numbers together. Korea and Ghana started 28 dollars apart in 1960 and finished 32,700 apart, and Congo sits on 24 trillion in minerals while paying out 580 dollars a head. Wealth does not come from what is under the ground, it comes from the rules about who gets to keep it. That is the same point commodities made in lesson 17: the price of the resource is never the story, control of the revenue is.',
+        recap: 'What’s under the ground doesn’t make a country rich. Rules that let people keep what they build do.',
       }
     ),
 
@@ -4884,21 +4857,21 @@ const lessons: PathwayLesson[] = [
       ]
     ),
 
-    fb('The paradox that countries with abundant natural resources often grow slower and have more corruption is called the ___.',['Dutch disease','resource curse','poverty trap','development gap'],1),
+    fb('When a country has lots of oil but its people stay poor, that’s the ___.',['Dutch disease','resource curse','poverty trap','development gap'],1),
 
-    q('Deworming treatment costs $0.50 per child and increases lifetime earnings by $3,269 (a 6,500x return). Why isn\'t every developing country implementing mass deworming?',
-      ['Deworming doesn\'t actually work','Despite overwhelming RCT evidence, implementation barriers include: (1) health ministries focused on high-profile diseases rather than neglected tropical diseases, (2) lack of delivery infrastructure in remote areas, (3) political incentives favoring visible projects (hospitals, roads) over invisible ones (deworming), and (4) coordination failures between education and health ministries. The evidence gap has been closing, mass deworming programs now reach 600 million children annually, up from 100 million in 2006.','It\'s too expensive','There\'s not enough evidence'],
+    q('A cheap pill helps kids stay healthy and learn. So why don’t all countries hand it out?',
+      ['It’s far too expensive for anybody to buy','Nobody cheers for it, so leaders skip it','Kids don’t like going to school','It was never tested on anyone'],
       1,
-      'This is a classic development economics puzzle: proven, cost-effective interventions are underimplemented because of institutional barriers, political incentives, and coordination failures. Politicians prefer ribbon-cutting on a new hospital over invisible deworming programs. Evidence-based advocacy and organizations like Evidence Action have dramatically expanded coverage.'
+      'A shiny new hospital gets a photo and a ribbon. A pill doesn’t. Boring things that work are easy to forget.'
     ),
 
-    ds('Order these development interventions from most cost-effective to least cost-effective (based on RCT evidence):',[
-      'Deworming, $0.50 per child, $3,269 lifetime earnings increase (6,500x return)',
-      'Bed nets, $2 per net, prevents malaria that kills 600,000 annually',
-      'Cash transfers, $1,000 per family, 38% earnings increase over 4 years',
-      'Girls\' education, $100-500/year, 18% earnings increase per year of schooling',
-      'Microfinance, $200-2,000 loans, "modest but not transformative" effects',
-      'Traditional foreign aid, billions per year, limited measurable poverty impact in many cases'
+    ds('Order these from the most help per dollar to the least.',[
+      'Pills for worms (about 50 cents a kid)',
+      'Bed nets (about $2 each)',
+      'Cash to poor families (about $1,000 each)',
+      'School for girls ($100 to $500 a year)',
+      'Tiny business loans (a little help)',
+      'Big aid with no checking'
     ]),
 
     tf([
@@ -4916,23 +4889,23 @@ const lessons: PathwayLesson[] = [
       ['Post-conflict transformation','Rwanda: genocide to "Africa\'s Silicon Valley" through education and tech investment']
     ]),
 
-    sc('You\'re designing a $100 million anti-poverty program for a developing nation where 40% live in extreme poverty. How do you allocate the funds?',[
-      {label:'Give it all to the government for a national development plan, they know their country best',outcome:'Governments in developing nations often lack the institutional capacity to deploy aid effectively. Studies show that 30-70% of traditional aid is lost to corruption, inefficiency, or diversion. Direct government transfers without accountability mechanisms have historically produced the worst development outcomes.',correct:false},
-      {label:'Split evidence-based: $30M in direct cash transfers to poorest families, $25M for deworming and health interventions, $25M for girls\' education scholarships, $15M for agricultural training, and $5M for rigorous RCT evaluation of all programs',outcome:'This is evidence-based development economics. Cash transfers (proven 38% earnings increase), health interventions (6,500x return for deworming), girls\' education (18% earnings boost per year), and agricultural training address different poverty trap mechanisms. The 5% evaluation budget ensures you learn what works and can improve. This approach maximizes lives transformed per dollar.',correct:true},
-      {label:'Fund microfinance loans for small businesses, entrepreneurship is the path out of poverty',outcome:'Six major RCTs have shown that microfinance produces "modest but not transformative" effects on poverty. The interest rates (often 30-50% annually) can trap borrowers in debt. Microfinance helps some, but it\'s far less effective per dollar than cash transfers, deworming, or girls\' education. Good intentions don\'t equal good outcomes, evidence matters.',correct:false}
+    sc('You have $100 million to help people in a very poor country. How do you spend it?',[
+      {label:'Give it all to the government',outcome:'Some of it might help. But if the rules are weak, a lot could disappear.',correct:false},
+      {label:'Split it between things that were tested',outcome:'Right. Cash, health and school have good proof. Keep a little to check that it’s working.',correct:true},
+      {label:'Spend all of it on tiny loans for businesses',outcome:'They help some people. But careful studies found they don’t change most lives.',correct:false}
     ]),
 
-    sl('By what percentage has extreme poverty fallen globally since 1981 (from 44% to below 9%)?',20,60,35,'percentage points'),
+    sl('In 1981, 44 of every 100 people were very poor. By 2024 it was 9. How big was the drop?',20,60,35,'percentage points'),
 
     // PHASE 4, SUMMARY
-    summaryCards('Development Economics & Poverty', [
+    summaryCards('Why Are Some Countries Poor?', [
       { takeaway: 'Institutions, not resources, determine national prosperity', detail: 'Resource-rich Congo ($24T in minerals) is desperately poor while resource-poor South Korea is rich. Inclusive institutions (property rights, rule of law, education) create prosperity. Extractive institutions (corruption, monopolies) perpetuate poverty. "Why Nations Fail" in one sentence.' },
       { takeaway: 'Evidence-based interventions work, traditional aid often doesn\'t', detail: 'Deworming ($0.50, 6,500x return), cash transfers (38% earnings boost), bed nets ($2, saves lives), and girls\' education (18% earnings per year) are proven by RCTs. $4.3 trillion in traditional aid to Africa has had limited measurable impact. How you help matters more than how much.' },
       { takeaway: 'Poverty traps are systemic, not individual failures', detail: 'Malnutrition impairs learning, poor education limits earnings, low earnings prevent adequate nutrition for the next generation. Breaking these cycles requires targeted interventions at specific points, not blame, not charity, but strategic investment in human capital and institutions.' }
     ]),
 
     whatsNext(
-      'Development Economics & Poverty',
+      'Why Are Some Countries Poor?',
       'Global Economics Advanced Capstone',
       'Put everything together, apply 24 lessons of global economics knowledge to complex, multi-layered scenarios that test your ability to think like a professional economist.',
       30
@@ -4958,14 +4931,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 25, GLOBAL ECONOMICS ADVANCED CAPSTONE
   // ═══════════════════════════════════════════════════════════════
-  L(25,'Global Economics Advanced Capstone',50,[
+  L(25,'Think Like an Economist',50,[
     // PHASE 1, HOOK
     hookOpener(
-      'Global Economics Advanced Capstone',
-      'You\'ve completed 24 lessons covering supply and demand, monetary policy, trade, development, bubbles, behavioral economics, and the future of money. Now it\'s time to prove you can synthesize everything. Real economic challenges don\'t come labeled "this is a trade problem" or "this is a monetary policy question", they require integrating multiple frameworks simultaneously. Welcome to the capstone.',
-      'By the end of this lesson, you\'ll demonstrate mastery of global economics by analyzing complex, multi-dimensional scenarios that require integrating trade theory, monetary policy, development economics, behavioral insights, and institutional analysis into unified assessments.',
+      'Think Like an Economist',
+      'In 2022, a war raised the price of gas in Germany, bread in Egypt and mortgages in Ohio. Can you explain how it’s all connected?',
+      'Learn the four questions that help you understand almost any news story.',
       'Interconnected web of all 24 prior lesson topics converging into a single capstone nexus point with arrows showing relationships between concepts',
-      { type: 'flow', title: 'Global Economics Foundations Checkpoint', nodes: [{ label: 'CAPSTONE Synthesis', value: '', color: '#F59E0B', sprite: 'graduation-cap', explain: 'This node sits at the top of the rail because the six under it are the entry price, not the lesson. What gets tested here is holding several at once across four chief economist decisions: a gas discovery, a food price spike, a trade deal and a youth bulge, none of which arrives labeled with the chapter it came from.' }, { label: 'Supply &amp; Demand', value: '', color: '#B862ED', sprite: 'scales', explain: 'Lesson 2 gave you the first question to ask about any shock: did supply move, or did demand move. Russia cutting 40 percent of Europe\'s gas moved supply, which is exactly why rate hikes could not fix it. Answer this one wrong and every step after it points the wrong way.' }, { label: 'Monetary Policy', value: '', color: '#B862ED', sprite: 'bank', explain: 'Lessons 3 and 14. This is the lever that works fastest and hits hardest, and in this lesson it is the one you keep deciding not to yank. With 12 percent food inflation and 40 percent of workers farming, a 15 percent policy rate is a cure that kills the patient.' }, { label: 'Trade &amp; Tariffs', value: '', color: '#10B981', sprite: 'globe', explain: 'Lessons 6 and 15. Trade is where second order effects live. A steel tariff reads as saved steel jobs until you count the car plants, builders and appliance makers now paying more, which is how protecting one industry can destroy more jobs than it keeps.' }, { label: 'Behavioral Economics', value: '', color: '#10B981', sprite: 'anchor', explain: 'Lesson 22 is the piece that explains the overshoot. European gas rose further than the missing supply alone justified, because buyers hoarded ahead of a shortage they expected. Fear is a real input here, which is why plain central bank talk counts as a policy tool.' }, { label: 'Development &amp; Poverty', value: '', color: '#EF4444', sprite: 'seedling', explain: 'Lesson 24, and the reason a European gas contract matters in Dhaka. Food and fuel spikes in 2022 pushed 75 million people into extreme poverty, almost none of whom ever bought a molecule of Russian gas. Rich country shocks land hardest on the thinnest budgets.' }, { label: 'Bubbles &amp; Crises', value: '', color: '#EF4444', sprite: 'chart-down', explain: 'Lesson 21 is the reminder that these systems break, and that they break in several places at once. 2008 was housing, bank leverage, derivatives, monetary policy and plain panic inside a single event, which is why anyone carrying one framework read it late.' }], sprite: 'network' }
+      { type: 'flow', title: 'From a War to Your House', nodes: [{ label: 'A war starts', value: 'Less gas and wheat to sell', sprite: 'globe', explain: 'That’s supply and demand.' }, { label: 'Prices jump', value: 'Food and heat cost more', sprite: 'price-tag', explain: 'That’s inflation.' }, { label: 'The Fed raises rates', value: 'To calm prices down', sprite: 'bank', explain: 'That’s the Fed doing its job.' }, { label: 'Homes cost more', value: 'Loans got expensive', sprite: 'house', explain: 'And you only wanted a bigger kitchen.' }] }
     ),
 
     stakesCard(
@@ -4980,16 +4953,16 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The synthesis',
-      'How Professional Economists Analyze Complex Problems',
+      'Four Questions for Any News Story',
       [
-        'The 2022-2024 inflation surge, meaning prices rising across the economy, mixed many forces: supply chain breaks, Fed rate hikes, COVID stimulus, the Russia-Ukraine war hitting grain and energy, a strong dollar hurting poorer countries, and self-fulfilling expectations.',
-      'Economists work in steps: name the shock, trace how it spreads, spot feedback loops, ask who wins and loses, then weigh the policy options. Every option costs something. Higher interest rates fight inflation but raise unemployment.'
+        'What changed? Who does it touch next? That’s systems thinking. And then what? Those are second-order effects.',
+        'General equilibrium means every market pushes on the others. Last, ask what would have happened without it. That’s counterfactual thinking.',
       ],
       [
-        { term: 'Systems Thinking', definition: 'Analyzing how interconnected economic components interact, create feedback loops, and produce emergent outcomes that can\'t be understood by examining individual parts alone.', example: 'The 2008 crisis required understanding housing markets, bank leverage, derivatives, monetary policy, contagion, and behavioral panic simultaneously, no single framework was sufficient.' },
-        { term: 'Second-Order Effects', definition: 'The indirect consequences of a policy or event that occur after the immediate (first-order) effects, often in unexpected ways.', example: 'Rent control (first-order: lower rents for current tenants) causes reduced housing supply (second-order: fewer new apartments built, existing ones deteriorate). The second-order effect often dominates.' },
-        { term: 'General Equilibrium', definition: 'Analysis that considers how a change in one market affects all other markets simultaneously, accounting for the interconnected nature of the economy.', example: 'A tariff on steel doesn\'t just affect steel, it raises costs for auto manufacturers, construction firms, and appliance makers, potentially destroying more jobs than it saves.' },
-        { term: 'Counterfactual Thinking', definition: 'Evaluating a policy by comparing what happened to what WOULD have happened without the policy. Essential for determining whether an intervention actually worked.', example: 'Did the 2008 bank bailouts work? Without them, models suggest unemployment would have hit 25%. With them, it peaked at 10%. The counterfactual suggests they saved millions of jobs.' }
+        { term: 'Systems Thinking', definition: 'Looking at how the parts are connected, and not at one part alone.', example: 'Pull one string on a sweater, and see what else moves.' },
+        { term: 'Second-Order Effects', definition: 'What happens because of what happened. It often surprises people.', example: 'A city caps rents, and fewer people build apartments.' },
+        { term: 'General Equilibrium', definition: 'The idea that when one price moves, it nudges all the others.', example: 'Corn gets expensive, so chicken feed does too, and then so do eggs.' },
+        { term: 'Counterfactual Thinking', definition: 'Asking "compared to what?" before you say something worked.', example: 'You took medicine and felt better in a week. Would you have felt better anyway?' }
       ],
       'Professional economist\'s analytical framework as a flowchart: Identify Shock → Trace Transmission → Find Feedback Loops → Assess Distribution → Evaluate Policy → Consider Behavior',
       undefined,
@@ -4997,16 +4970,16 @@ const lessons: PathwayLesson[] = [
     ),
 
     microCheck(
-      'In 2022, Russia invaded Ukraine, causing European natural gas prices to spike 800%. Analyze this through multiple economic frameworks simultaneously: supply and demand, trade, monetary policy, development, and behavioral economics.',
+      'In 2022, Europe lost a lot of its gas. What’s the best way to understand what happened next?',
       [
-        'It\'s simply a supply and demand issue, less gas, higher prices',
-        'Multi-framework analysis: (1) Supply/demand, Russia supplied 40% of Europe\'s gas; losing this shifted the supply curve left dramatically. (2) Trade, Europe\'s energy dependence on a geopolitical rival exposed concentration risk. (3) Monetary policy, energy-driven inflation forced the ECB to raise rates, risking recession. (4) Development, food and fuel price spikes pushed 75 million people into extreme poverty globally. (5) Behavioral, panic hoarding and fear amplified price spikes beyond fundamental supply shortfalls.',
-        'This only affected Europe, not the global economy',
-        'Monetary policy alone can fix energy crises'
+        'It’s only about gas, so you can stop right there',
+        'Follow it: gas, prices, rates, then jobs',
+        'It only touched Europe and nobody else',
+        'It can’t be understood by anyone'
       ],
       1,
-      'Correct! This is what integrated economic thinking looks like. No single framework captures the full picture. The energy crisis was simultaneously a supply shock, a trade vulnerability, a monetary policy dilemma, a development catastrophe, and a behavioral amplification. Professional economists must hold all five perspectives simultaneously to analyze such crises effectively.',
-      'The Russia-Ukraine energy crisis perfectly illustrates why capstone thinking matters. Analyzing it through only one lens, say, supply and demand, misses the trade dependence that caused it, the monetary policy dilemma it created, the developmental havoc it wreaked, and the behavioral dynamics that amplified it.'
+      'Less gas raised prices. That pushed rates up, and slowed hiring. Poorer countries paid more for food, too.',
+      'Less gas raised prices. That pushed rates up, and slowed hiring. Poorer countries paid more for food, too.'
     ),
 
     interactiveGraph(
@@ -5038,21 +5011,20 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The economist\'s toolkit',
-      'Principles That Govern Every Economic Decision',
+      'What to Keep From This Course',
       [
-        'After 25 lessons, seven principles remain: scarcity forces trade-offs, incentives drive behavior, markets work well but sometimes fail, institutions like property rights matter most, policies have unintended consequences, humans are predictably irrational, and data beats ideology.',
-      'Concrete example: rent control, a legal cap on rents, shrinks housing supply. So always ask what happens next. No model captures 8 billion people making daily choices, but these frameworks give you a way of thinking.'
+        'People respond to prices. Trade helps when everyone does what they’re best at: Comparative advantage. Fair rules matter more than treasure.',
+        'Markets are great, but sometimes a price is wrong or missing. That’s a market failure. And every choice costs something.',
       ],
       [
-        { term: 'Market Failure', definition: 'Situations where free markets fail to allocate resources efficiently, externalities, public goods, monopolies, and information asymmetries. The economic justification for government intervention.', example: 'Climate change is the ultimate market failure: carbon emissions impose costs on everyone, but no individual or company pays the full cost. A carbon tax internalizes this externality.' },
-        { term: 'Comparative Advantage', definition: 'The principle that countries (and people) should specialize in what they produce at the lowest opportunity cost, then trade for everything else. The foundation of all trade theory.', example: 'Even if the U.S. is better at producing both cars and wheat than Canada, both benefit when each specializes in their lowest opportunity cost product and trades.' }
+        { term: 'Market Failure', definition: 'When buying and selling freely leaves people worse off, like with pollution.', example: 'Nobody pays for the smoke, so there’s too much of it.' },
+        { term: 'Comparative Advantage', definition: 'Doing the job where you’re most ahead, and trading for the rest.', example: 'You cook, your roommate cleans, and you both finish early.' }
       ],
       'Seven pillars of economic thinking arranged as columns supporting a "Professional Economic Analysis" pediment, each labeled with a core principle',
       undefined,
       GE25_DIAGRAM2,
       {
-        hint: 'Press each of the four principles. Under every one sits the case from these 25 lessons where a country ignored it and paid in real money.',
-        recap: 'Seven principles, and one of them decides the others: institutions. Lesson 24 gave you the cleanest proof anywhere in this course, Norway and Nigeria pulled the same commodity out of the ground and Norway ended up holding a $1.6 trillion fund while 63 percent of Nigerians stayed poor, because one built rules before it built rigs. So when you meet a new economy, ask what its rules are before you ask what it owns.',
+        recap: 'You don’t need to know everything. Ask what changed, who’s next, and then what. That’s most of the job.',
       }
     ),
 
@@ -5098,14 +5070,14 @@ const lessons: PathwayLesson[] = [
       'This capstone tested your ability to synthesize 25 lessons into unified economic thinking. The connecting thread: institutions and human capital are the foundation, markets and trade create prosperity, monetary and fiscal policy manage the cycle, behavioral insights improve implementation, and evidence should always trump ideology. You now think like an economist.'
     ),
 
-    summaryCards('Global Economics Advanced Capstone', [
+    summaryCards('Think Like an Economist', [
       { takeaway: 'Real economic analysis requires multiple frameworks simultaneously', detail: 'No real-world crisis is "just a trade problem" or "just a monetary policy question." The 2022 inflation surge involved supply shocks, monetary policy, trade disruption, behavioral dynamics, and development consequences, all interacting. Professional economists hold multiple frameworks in mind simultaneously.' },
       { takeaway: 'Seven core principles govern all of economics', detail: '(1) Scarcity forces trade-offs, (2) incentives drive behavior, (3) markets are powerful but imperfect, (4) institutions matter most, (5) policies have unintended consequences, (6) humans are predictably irrational, (7) data beats ideology. Master these and you can analyze any economic question.' },
       { takeaway: 'Economic literacy is the most valuable general skill', detail: 'Understanding economics improves every decision you\'ll make, career choices, investment decisions, policy evaluation, and understanding why the world works as it does. The frameworks from these 25 lessons will serve you for life, regardless of your career path.' }
     ]),
 
     whatsNext(
-      'Global Economics Advanced Capstone',
+      'Think Like an Economist',
       'Corporate Finance',
       'Apply your macroeconomic foundations to the world of business, learn how companies raise capital, make investment decisions, and create value in the real economy.',
       30

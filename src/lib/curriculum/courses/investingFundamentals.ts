@@ -143,7 +143,7 @@ const lessons: PathwayLesson[] = [
   // you outrun that, time does most of the work, and volatility is the
   // price of admission. Every figure below is a real one.
   // ═══════════════════════════════════════════════════════════════
-  L(1,'Introduction to Investing',30,[
+  L(1,'Why $100 Shrinks in a Drawer',30,[
 
     // 1. The only step that is purely read. It exists to make the rest matter.
     hookOpener(
@@ -488,7 +488,7 @@ const lessons: PathwayLesson[] = [
   ]),
   // LESSON 2, RISK VS. REWARD
   // ═══════════════════════════════════════════════════════════════
-  L(2,'Risk vs. Reward',30,[
+  L(2,'More to Gain, More to Lose',30,[
     // PHASE 1, HOOK
     hookOpener(
       'Risk vs. Reward',
@@ -738,7 +738,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 3, THE MAGIC OF COMPOUND INTEREST
   // ═══════════════════════════════════════════════════════════════
-  L(3,'The Magic of Compound Interest',30,[
+  L(3,'Money That Makes More Money',30,[
     // PHASE 1, HOOK
     hookOpener(
       'The Magic of Compound Interest',
@@ -987,7 +987,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 4, STOCKS VS. BONDS
   // ═══════════════════════════════════════════════════════════════
-  L(4,'Stocks vs. Bonds',30,[
+  L(4,'Own a Piece, or Lend the Money?',30,[
     // PHASE 1, HOOK
     hookOpener(
       'Stocks vs. Bonds',
@@ -1236,7 +1236,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 5, DIVERSIFICATION
   // ═══════════════════════════════════════════════════════════════
-  L(5,'Diversification',30,[
+  L(5,'All Your Money in One Shirt Shop',30,[
     // PHASE 1, HOOK
     hookOpener(
       'Diversification',
@@ -1486,7 +1486,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 6, ETFs & INDEX FUNDS
   // ═══════════════════════════════════════════════════════════════
-  L(6,'ETFs & Index Funds',30,[
+  L(6,'Buy 500 Companies at Once',30,[
     // PHASE 1, HOOK
     hookOpener(
       'ETFs & Index Funds',
@@ -1730,7 +1730,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 7, MUTUAL FUNDS & FUND TYPES
   // ═══════════════════════════════════════════════════════════════
-  L(7,'Mutual Funds & Fund Types',30,[
+  L(7,'The Fund With One Price a Day',30,[
     // PHASE 1, HOOK
     hookOpener(
       'Mutual Funds & Fund Types',
@@ -1972,7 +1972,7 @@ const lessons: PathwayLesson[] = [
       2,'Target-date funds start ~90% stocks (appropriate for a 40-year horizon), auto-shift to bonds, charge low fees, and require zero maintenance. Ideal for beginners.')
   ]),
 
-  L(8,'Dollar Cost Averaging',30,[
+  L(8,'$20 Every Friday, No Matter What',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -2269,7 +2269,7 @@ const lessons: PathwayLesson[] = [
       '$500/month for 40 years at 10% annual return compounds to approximately $3,160,000. The total contributions are only $240,000 (500 x 12 x 40). That means over 92% of the final wealth, roughly $2,920,000, came from compound growth, not from the contributions themselves. This is why starting early with DCA is so transformative.')
   ]),
 
-  L(9,'Building Your First Portfolio',30,[
+  L(9,'One Fund or Three?',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -2573,7 +2573,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 10, INVESTMENT ACCOUNT TYPES
   // ═══════════════════════════════════════════════════════════════
-  L(10,'Investment Account Types',50,[
+  L(10,'Free Money From Your Job',50,[
     // PHASE 1, HOOK
     hookOpener(
       'Investment Account Types',
@@ -2820,7 +2820,7 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 11, READING STOCK CHARTS
-  L(11,'Reading Stock Charts',30,[
+  L(11,'How to Read a Candle',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -3113,7 +3113,7 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 12, UNDERSTANDING MARKET ORDERS
-  L(12,'Understanding Market Orders',30,[
+  L(12,'What Price Will You Really Pay?',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -3405,7 +3405,7 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 13, DIVIDENDS & DIVIDEND INVESTING
-  L(13,'Dividends & Dividend Investing',30,[
+  L(13,'Some Stocks Send You Cash',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -3697,7 +3697,7 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 14, GROWTH VS VALUE INVESTING
-  L(14,'Growth vs Value Investing',30,[
+  L(14,'Why Pay $25 for $1 of Profit?',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -3989,7 +3989,7 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 15, INTERNATIONAL INVESTING
-  L(15,'International Investing',30,[
+  L(15,'Japan’s 34-Year Wait',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -4282,7 +4282,7 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 16, UNDERSTANDING MARKET CYCLES
-  L(16,'Understanding Market Cycles',30,[
+  L(16,'When the Whole Street Slows Down',30,[
     // =======================================
     // PHASE 1, HOOK (Steps 1-2)
     // =======================================
@@ -4574,7 +4574,7 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 17, INTRODUCTION TO OPTIONS
-  L(17,'Introduction to Options',30,[
+  L(17,'Pay a Little, Decide Later',30,[
     // =======================================
     // PHASE 1, HOOK (Steps 1-2)
     // =======================================
@@ -4866,7 +4866,7 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 18, TAX-EFFICIENT INVESTING
-  L(18,'Tax-Efficient Investing',30,[
+  L(18,'Wait a Year, Pay Less Tax',30,[
     // =======================================
     // PHASE 1, HOOK (Steps 1-2)
     // =======================================
@@ -5158,7 +5158,7 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 19, BEHAVIORAL INVESTING PITFALLS
-  L(19,'Behavioral Investing Pitfalls',30,[
+  L(19,'Everyone’s Buying. Should You?',30,[
     // =======================================
     // PHASE 1, HOOK (Steps 1-2)
     // =======================================
@@ -5450,7 +5450,7 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 20, EVALUATING INVESTMENT FEES
-  L(20,'Evaluating Investment Fees',30,[
+  L(20,'The Small Fee That Cost $29,000',30,[
     // =======================================
     // PHASE 1, HOOK (Steps 1-2)
     // =======================================
@@ -5744,7 +5744,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 21, REBALANCING YOUR PORTFOLIO
   // ═══════════════════════════════════════════════════════════════
-  L(21,'Rebalancing Your Portfolio',30,[
+  L(21,'Your Mix Moved. Now What?',30,[
     // PHASE 1, HOOK
     hookOpener(
       'Rebalancing Your Portfolio',
@@ -5988,7 +5988,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 22, INVESTMENT RESEARCH & DUE DILIGENCE
   // ═══════════════════════════════════════════════════════════════
-  L(22,'Investment Research & Due Diligence',30,[
+  L(22,'The Poster That Said “No Risk”',30,[
     // PHASE 1, HOOK
     hookOpener(
       'Investment Research & Due Diligence',
@@ -6234,7 +6234,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 23, THE POWER OF LONG-TERM INVESTING
   // ═══════════════════════════════════════════════════════════════
-  L(23,'The Power of Long-Term Investing',30,[
+  L(23,'The Best Days Hide Near the Worst',30,[
     // PHASE 1, HOOK
     hookOpener(
       'The Power of Long-Term Investing',
@@ -6478,7 +6478,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 24, PAPER TRADING: BUILD YOUR PORTFOLIO
   // ═══════════════════════════════════════════════════════════════
-  L(24,'Paper Trading: Build Your Portfolio',50,[
+  L(24,'A Month of Pretend Money',50,[
     // PHASE 1, HOOK
     hookOpener(
       'Paper Trading: Build Your Portfolio',
@@ -6718,7 +6718,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 25, PAPER TRADING: EVALUATE & GRADUATE
   // ═══════════════════════════════════════════════════════════════
-  L(25,'Paper Trading: Evaluate & Graduate',50,[
+  L(25,'Good Choice, or Good Luck?',50,[
     // PHASE 1, HOOK
     hookOpener(
       'Paper Trading: Evaluate & Graduate',

@@ -430,7 +430,7 @@ export default function Lesson() {
   const [footerH, setFooterH] = useState(0);
   const [deckFooterH, setDeckFooterH] = useState(0);
   const [checkBarH, setCheckBarH] = useState(0);
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, height: windowH } = useWindowDimensions();
   /* Hearts and hints (N21). Both are shop mechanics the web has and iOS did not, so buying a
    * Heart Refill or a Hint Pack now buys something that exists. Kept ADDITIVE and contained: the
    * curriculum re-sync is about to change this runner, and a restructure would collide with it. */
@@ -1499,7 +1499,7 @@ export default function Lesson() {
       <LessonAtlasPresenceProvider
         onPresentChange={setContentAtlas}
         onAsk={() => setAskAtlasKey((k) => k + 1)}>
-      <View style={[styles.body, idx === 0 && styles.warmupBody]}>
+      <View style={[styles.body, windowH < SHORT_PHONE && styles.shortBody, idx === 0 && styles.warmupBody]}>
         {idx === 0 && (
           <LessonWarmup
             courseId={courseId}
@@ -2112,6 +2112,8 @@ export default function Lesson() {
  *  Re-measure with `idb ui describe-all` and compare FRAMES, never anchors — an anchor is a
  *  point, not a box, and comparing anchors is what made 96 look sufficient. */
 const FOOTER_CLEARANCE = 170;
+/** An iPhone SE is 667pt tall. Under this, the gap below the header gives way to the lesson. */
+const SHORT_PHONE = 700;
 
 /** Gap between the bottom CTA lane and the floating Atlas above it, and the lane's height before
  *  anything has measured itself (a lesson footer is a ~50pt SlabButton inside 8/16 padding). */
@@ -2187,6 +2189,7 @@ const styles = StyleSheet.create({
   /* No panel tint and no side rules: under a borderless header they drew a box whose top edge was
      the header's old bottom line, which is the seam this pass removes. */
   body: { flex: 1, paddingHorizontal: 16, paddingTop: 32 },
+  shortBody: { paddingTop: 12 },
   // The web mounts WarmupScreen directly in the post-header viewport. LessonWarmup already owns
   // the canonical 24px horizontal / 40px vertical insets, so the normal step surface must not add
   // another 16px gutter and 32px top inset around it.
@@ -2240,9 +2243,13 @@ const styles = StyleSheet.create({
   /* Short answers as tiles (answer-layout.ts): four one-number options stacked as full-width bars
      spent a whole screen on four characters and pushed the question up out of view. */
   tileOptions: { flexDirection: 'row', flexWrap: 'wrap' },
-  gridOptionWrap: { width: '48%', flexGrow: 0, flexShrink: 0 },
+  /*
+   * Two to a row, sharing what the 12pt gap leaves. It was a fixed 48% each, which with the gap needs a
+   * 300pt row; a 375pt phone has 295, so every 2x2 on an SE or a mini fell into one half-width column.
+   */
+  gridOptionWrap: { flexBasis: '45%', flexGrow: 1, maxWidth: '49%' },
   rowOptionWrap: { flex: 1 },
-  fillBlankOptionWrap: { width: '48%', flexGrow: 0, flexShrink: 0 },
+  fillBlankOptionWrap: { flexBasis: '45%', flexGrow: 1, maxWidth: '49%' },
   option: { minHeight: 64, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 20, borderRadius: 12, borderWidth: 1 },
   fillBlankOption: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 10 },
   optionText: { flex: 1, fontSize: 17, lineHeight: 24 },

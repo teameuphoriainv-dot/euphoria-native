@@ -1,13 +1,11 @@
 /**
- * Pixel stage: the shared kit every Atlas clip card is built from (stage, predict, build-up, place).
- * research2/design.md section 2.0. One kit so the four cards read as one family of short clips:
- * the same dark frame, the same whole-cell geometry, the same controls and the same small Atlas.
+ * Pixel stage: the kit the build-up clip and the story cards are built from (research2/design.md
+ * section 2.0): the same dark frame, whole-cell geometry, controls and small Atlas.
  *
  *   StageFrame        the dark LessonColors.card panel the diagram sits in (not Brilliant's light
  *                     grey, brilliant-lessons.md section 5: a light panel on the lesson's near-black
  *                     background is the brightest thing on screen and outshouts the CTA, CONSTITUTION 5.4).
  *   CellRect          an SVG rect snapped to CELL_PT, growing in WHOLE cells, never overshooting.
- *   GhostCells        a dashed outline made of alternating cells (predict's guess, a place slot).
  *   StepperDots       the beat pager.
  *   ClipControls      Back, Play / Pause / Replay, Next, and the dots.
  *   ClipCaption       the authored sentence under the frame, faded per beat.
@@ -85,16 +83,6 @@ export function StageFrame({
   );
 }
 
-/** The frame's inner width in whole cells, measured, so cards never size a diagram by guess. */
-export function useCellSpan(): [number, (e: LayoutChangeEvent) => void] {
-  const [cells, setCells] = useState(0);
-  const onLayout = useCallback((e: LayoutChangeEvent) => {
-    const next = Math.floor(e.nativeEvent.layout.width / CELL_PT);
-    setCells((c) => (c === next ? c : next));
-  }, []);
-  return [cells, onLayout];
-}
-
 /**
  * A rect in whole cells whose growing side animates from where it is to `cells`.
  * `grow="up"` stands on `baseCell` (its bottom edge) and grows toward the top; `grow="right"` starts
@@ -145,30 +133,6 @@ export function CellRect({
   return <AnimatedRect animatedProps={props} fill={fill} />;
 }
 
-/**
- * A dashed outline of alternating cells around a `w` x `h` cell box. A pixel stand-in for a dashed
- * stroke: a real dash pattern has round-ish, sub-pixel ends that do not sit on the cell grid.
- */
-export function GhostCells({ x, y, w, h, color }: { x: number; y: number; w: number; h: number; color: string }) {
-  const cells = useMemo(() => {
-    const out: { cx: number; cy: number }[] = [];
-    for (let i = 0; i < w; i++) {
-      for (let j = 0; j < h; j++) {
-        const edge = i === 0 || j === 0 || i === w - 1 || j === h - 1;
-        if (edge && (i + j) % 2 === 0) out.push({ cx: x + i, cy: y + j });
-      }
-    }
-    return out;
-  }, [x, y, w, h]);
-  return (
-    <>
-      {cells.map((c) => (
-        <Rect key={`${c.cx}:${c.cy}`} x={c.cx * CELL_PT} y={c.cy * CELL_PT} width={CELL_PT} height={CELL_PT} fill={color} />
-      ))}
-    </>
-  );
-}
-
 /* Pixel arrows, not Unicode triangles: iOS can render those as colour emoji beside pixel art. */
 const ARROW = ['X...', 'XX..', 'XXX.', 'XXXX', 'XXX.', 'XX..', 'X...'];
 const GLYPH_CELL = 3;
@@ -195,7 +159,8 @@ function PixelArrow({ dir, color }: { dir: 'left' | 'right'; color: string }) {
   );
 }
 
-export function StepperDots({ beat, total }: { beat: number; total: number }) {
+/** The beat pager. */
+function StepperDots({ beat, total }: { beat: number; total: number }) {
   return (
     <View
       style={styles.dots}

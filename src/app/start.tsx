@@ -176,11 +176,11 @@ export default function Start() {
           {lesson ? (
             /*
              * THE SAME OBJECTS AS THE REVEAL, not a plain Card: the course accent tint and border
-             * (planRowLead), the LessonArt mark keyed by COURSE title exactly as the reveal keys
+             * (planRowLead), the COURSE's own LessonArt mark exactly as the reveal shows
              * it, so the row the learner was just shown is visibly the row they are starting.
              */
             <View style={[styles.lead, { backgroundColor: `${accent}14`, borderColor: `${accent}59` }]}>
-              <LessonArt courseId={firstCourse} title={course?.title ?? lesson.title} index={0} size={56} />
+              <LessonArt courseId={firstCourse} size={56} />
               <View style={styles.leadText}>
                 <ThemedText type="label" style={{ color: accent }}>
                   {`LESSON ${String(lesson.num)} · ${(course?.title ?? '').toUpperCase()}`}

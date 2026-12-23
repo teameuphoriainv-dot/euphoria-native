@@ -68,43 +68,45 @@ assert.match(ob, /def\?\.kind === 'reveal' \? guide : null/, 'onboarding: the re
 
 /*
  * RULE 6 again, in the LESSON: the deck card and the floating Ask-Atlas button (S2 + K0 reviews,
- * 2026-09-22). The scene part (src/lib/mobile-lesson/parts/scene.ts) and every Atlas clip
- * (src/components/mobile-lesson/clickthrough/pixel-stage.tsx) mount their own <Atlas> inside the
- * card, and lesson.tsx floats LessonAtlasButton, which is an <Atlas> too, over the step. Without
- * the hand-off every scene deck and every clip deck showed two mascots at once.
+ * 2026-09-22). A graph, a sum, a voxel piece and a build-up clip each mount their own <Atlas> inside
+ * the card, and lesson.tsx floats LessonAtlasButton, which is an <Atlas> too, over the step. Without
+ * the hand-off every one of those screens showed two mascots at once.
  *
  * The hand-off is two halves and this pin holds BOTH, because either half alone is silent:
- *   1. cardDrawsAtlas must actually READ the two flags. A version that returned a hardcoded true
+ *   1. cardDrawsAtlas must actually READ each file's flag. A version that returned a hardcoded true
  *      (or listed the kinds and ignored the flags) would pass a regex for the kind names while
- *      turning either file's flag into a lie. So the function is run here with the flags flipped.
+ *      turning a file's flag into a lie. So the function is run here with the flags flipped.
  *   2. lesson.tsx must take the report and hide its float (`!deckAtlas`) and hand it to the deck.
  */
-const deckSrc = readFileSync(new URL('../src/components/mobile-lesson/card-deck.tsx', import.meta.url), 'utf8');
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+const deckSrc = read('src/components/mobile-lesson/card-deck.tsx');
 const drawsSig = /export function cardDrawsAtlas\([^)]*\)[^{]*\{([\s\S]*?)\n\}/.exec(deckSrc);
 assert.ok(drawsSig, 'cardDrawsAtlas is gone from card-deck.tsx, so nothing decides which card owns the mascot');
+/** Each kind that draws Atlas, the flag its file exports, and where the flag lives. */
+const MASCOT_FLAGS = {
+  build: ['CLIP_DRAWS_ATLAS', 'src/components/mobile-lesson/clickthrough/pixel-stage.tsx'],
+  graph: ['GRAPH_DRAWS_ATLAS', 'src/lib/mobile-lesson/parts/graph.ts'],
+  answer: ['ANSWER_DRAWS_ATLAS', 'src/lib/mobile-lesson/parts/answer.ts'],
+  voxel: ['VOXEL_DRAWS_ATLAS', 'src/lib/voxel-native/spec.ts'],
+};
+const FLOAT_FLAGS = ['STORY_HIDES_FLOAT', 'TOGGLE_HIDES_FLOAT', 'LEDGER_HIDES_FLOAT'];
+const flagNames = [...Object.values(MASCOT_FLAGS).map(([f]) => f), ...FLOAT_FLAGS];
 // Built with new Function on purpose: the point of this pin is to RUN the real cardDrawsAtlas with
 // the flags flipped, not to pattern-match its text, which is what a hardcoded true would satisfy.
-const drawsAtlas = new Function('SCENE_DRAWS_ATLAS', 'CLIP_DRAWS_ATLAS', `return (card) => {${drawsSig[1]}\n};`);
-const sceneCard = { kind: 'interactive', spec: { kind: 'scene' } };
-const clipCard = { kind: 'interactive', spec: { kind: 'stage' } };
-const plainCard = { kind: 'idea' };
-assert.equal(drawsAtlas(true, true)(sceneCard), true, 'a scene card must report that it draws Atlas');
-assert.equal(drawsAtlas(true, true)(clipCard), true, 'an Atlas clip card must report that it draws Atlas');
-assert.equal(drawsAtlas(true, true)(plainCard), false, 'a plain idea card must not claim the mascot and steal the float');
-assert.equal(drawsAtlas(false, true)(sceneCard), false, 'cardDrawsAtlas IGNORES SCENE_DRAWS_ATLAS: scene.ts could drop its Atlas and the lesson would still hide its own');
-assert.equal(drawsAtlas(true, false)(clipCard), false, 'cardDrawsAtlas IGNORES CLIP_DRAWS_ATLAS: pixel-stage.tsx could drop its Atlas and the lesson would still hide its own');
-// The flags as they stand today. Both files DO draw an Atlas, so both must be true or the lesson
-// is told the card is empty and shows the second mascot again.
-const sceneFlag = /export const SCENE_DRAWS_ATLAS = (true|false)/.exec(
-  readFileSync(new URL('../src/lib/mobile-lesson/parts/scene.ts', import.meta.url), 'utf8'));
-const clipFlag = /export const CLIP_DRAWS_ATLAS = (true|false)/.exec(
-  readFileSync(new URL('../src/components/mobile-lesson/clickthrough/pixel-stage.tsx', import.meta.url), 'utf8'));
-assert.equal(sceneFlag?.[1], 'true', 'SCENE_DRAWS_ATLAS is not true, but scene-card.tsx still mounts <Atlas>');
-assert.equal(clipFlag?.[1], 'true', 'CLIP_DRAWS_ATLAS is not true, but pixel-stage.tsx still mounts <Atlas>');
+const drawsAtlas = new Function(...flagNames, `return (card) => {${drawsSig[1]}\n};`);
+const withFlags = (off) => drawsAtlas(...flagNames.map((f) => f !== off));
+assert.equal(withFlags(null)({ kind: 'idea' }), false, 'a plain idea card must not claim the mascot and steal the float');
+for (const [kind, [flag, file]] of Object.entries(MASCOT_FLAGS)) {
+  const card = { kind: 'interactive', spec: { kind } };
+  assert.equal(withFlags(null)(card), true, `a ${kind} card must report that it draws Atlas`);
+  assert.equal(withFlags(flag)(card), false, `cardDrawsAtlas IGNORES ${flag}: the ${kind} card could drop its Atlas and the lesson would still hide its own`);
+  // Each of these cards DOES draw an Atlas today, so its flag must say so.
+  assert.match(read(file), new RegExp(`export const ${flag} = true`), `${flag} is not true, but the ${kind} card still mounts <Atlas>`);
+}
 const lessonSrc = strip(readFileSync(new URL('../src/app/lesson.tsx', import.meta.url), 'utf8'))
   .replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
 assert.match(lessonSrc, /onAtlasCard=\{setDeckAtlas\}/, 'lesson.tsx never asks the deck which card owns the mascot');
-assert.match(lessonSrc, /atlasContext && !deckAtlas/, 'lesson.tsx floats Ask-Atlas without checking deckAtlas, so a scene or clip card shows two Atlases');
+assert.match(lessonSrc, /atlasContext && !deckAtlas/, 'lesson.tsx floats Ask-Atlas without checking deckAtlas, so a graph or clip card shows two Atlases');
 /*
  * RULE 6, generalised (owner, 2026-09-28): the slider showed THREE Atlases (its prompt, the wrong-
  * answer correction, the float). Per-kind exemptions kept missing new step kinds, so every <Atlas>

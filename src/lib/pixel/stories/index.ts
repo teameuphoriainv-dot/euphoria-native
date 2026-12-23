@@ -7,6 +7,20 @@
  */
 import type { StoryArt } from './types';
 
+/**
+ * A story the hands-on Personal Finance lessons borrow from the website (src/lib/lab-lessons). The art
+ * travels inside the lesson file without the size every story shares, or the description each picture
+ * here carries. The frames need no description of their own: a story or toggle card reads out the
+ * beat's own line. A still is read out by its description, so the borrowed stills, which have none,
+ * are left behind and no card can draw a picture VoiceOver cannot name.
+ */
+export const BORROWED_STORIES: ReadonlySet<string> = new Set(['pf2', 'pf3', 'pf4', 'pf5', 'pf6']);
+const borrowed = (key: string, file: Promise<{ default: { art: unknown } }>) => file.then((m) => {
+  const art = (m.default.art as Record<string, StoryArt>)[key];
+  const frames = Object.fromEntries(Object.entries(art.frames).map(([id, frame]) => [id, { ...frame, id, label: '', width: 80, height: 60 }]));
+  return { story: { ...art, width: 80, height: 60, frames, stills: {} } satisfies StoryArt };
+});
+
 export const STORY_ART_LOADERS: Record<string, () => Promise<{ story: StoryArt }>> = {
   if1: () => import('./if1-story'),
   if2: () => import('./if2-story'),
@@ -34,6 +48,11 @@ export const STORY_ART_LOADERS: Record<string, () => Promise<{ story: StoryArt }
   if24: () => import('./if24-story'),
   if25: () => import('./if25-story'),
   pf1: () => import('./pf1-story'),
+  pf2: () => borrowed('pf2', import('../../pathway/story/lessons/personal-finance-2')),
+  pf3: () => borrowed('pf3', import('../../pathway/story/lessons/personal-finance-3')),
+  pf4: () => borrowed('pf4', import('../../pathway/story/lessons/personal-finance-4')),
+  pf5: () => borrowed('pf5', import('../../pathway/story/lessons/personal-finance-5')),
+  pf6: () => borrowed('pf6', import('../../pathway/story/lessons/personal-finance-6')),
   ge1: () => import('./ge1-story'),
   cf1: () => import('./cf1-story'),
   bs1: () => import('./bs1-story'),

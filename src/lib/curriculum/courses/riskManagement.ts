@@ -91,38 +91,38 @@ const RM19_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Robust Scenar
 // ─── LESSON 20 (Portfolio Risk Decomposition) ───
 const RM20_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Hidden Concentration, London Whale', value: '$6.2B loss', detail: 'One CDX position dominated total CIO risk', footer: 'Aggregated reports masked the concentration', sentiment: 'negative', sprite: 'chart-down' };
 const RM20_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Risk Decomposition, Bridgewater All Weather', value: 'Resilient', detail: 'Equal risk across four economic regimes', footer: 'Positive returns through 2008 and 2020', sentiment: 'positive', sprite: 'umbrella' };
-const RM20_TEACH2: AnimatedVisual = { type: 'flow', title: 'Applying Risk Decomposition', nodes: [{ label: 'Risk monitoring', color: '#3B82F6', sprite: 'clock', explain: 'Daily, not quarterly. The Whale position grew over months, so any check slower than daily would have watched it swell into the whole portfolio and recorded it as normal.' }, { label: 'Portfolio construction', color: '#A451E6', sprite: 'target', explain: 'Set the risk shares before you buy anything. All Weather gives each of the four economic regimes 25 percent of the risk, then works out the dollars afterwards.' }, { label: 'Performance attribution', color: '#10B981', sprite: 'receipt', explain: 'Afterwards, ask which factor actually paid you. A manager with 4 percent tracking error who finds 3 of it in an unintended currency exposure was never really picking stocks.' }, { label: 'Risk transparency', color: '#F59E0B', sprite: 'book', explain: 'Dimon called it a tempest in a teapot because no one could hand him a single page showing that one credit position was most of the risk. Decomposition only counts once it reaches the person who can say stop.' }], footer: 'Decomposition is only valuable if it drives action', sentiment: 'positive', sprite: 'compass' };
+const RM20_TEACH2: AnimatedVisual = { type: 'flow', title: 'How a Small Bet Gets Big (Example)', nodes: [{ label: 'You put $10 in a stock', value: 'You have $100 in all', sprite: 'seedling', explain: 'That’s a small bet.' }, { label: 'It triples', value: 'Now it’s $30 of your $120', sprite: 'chart-up', explain: 'So it’s a quarter of what you own.' }, { label: 'It drops by half', value: 'You lose $15', sprite: 'chart-down', explain: 'That’s more than you put in!' }, { label: 'Next time, trim it', value: 'Sell some on the way up', sprite: 'check-badge', explain: 'Keep it at a size you picked.' }] };
 
 // ─── LESSON 21 (Systemic Risk & Contagion) ───
 const RM21_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Systemic Failure, Lehman Brothers 2008', value: 'Cascade', detail: 'Counterparty, derivative, and prime-broker failures', footer: 'One bankruptcy became a global crisis', sentiment: 'negative', sprite: 'bank-run' };
 const RM21_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Systemic Protection, Post-2008 Reforms', value: '30 G-SIBs', detail: 'Extra buffers, central clearing, living wills', footer: '2023 stress survived without contagion', sentiment: 'positive', sprite: 'shield' };
-const RM21_TEACH2: AnimatedVisual = { type: 'flow', title: 'Macroprudential Toolkit', nodes: [{ label: 'G-SIB surcharges', color: '#A451E6', sprite: 'stack-cash', explain: 'The 1 to 3.5% is charged on top of every other capital requirement, and the rate climbs with how connected you are. It is a price tag on being hard to let fail.' }, { label: 'Countercyclical buffers', color: '#3B82F6', sprite: 'piggy-bank', explain: 'The UK held this at 2% while credit was booming, then cut it to 0% in March 2020. That one release freed about £190 billion of lending capacity in the month lending would otherwise have stopped.' }, { label: 'Leverage ratios', color: '#F59E0B', sprite: 'scales', explain: 'Risk weights let a bank argue that an asset is nearly safe. This ratio ignores the argument and just divides equity by total assets, so it catches whatever the models decided to score as zero.' }, { label: 'Systemic stress tests', color: '#10B981', sprite: 'magnifier', explain: 'Lesson 19 war gamed one firm against one scenario. This asks the harder question: if bank A fails the test, do B and C fail too because A is dumping assets into their market.' }], footer: 'Stability of the system as a whole', sentiment: 'positive', sprite: 'safety-net' };
+const RM21_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Three Ways to Stop the Dominoes', rows: [{ label: 'Fewer ties', value: '“Don’t owe each other so much”', explain: 'So one failure hurts less.' }, { label: 'Bigger cushions', value: '“Keep more of your own money”', explain: 'So one hit won’t knock you over.' }, { label: 'A plan', value: '“Here’s how we’d close you”', explain: 'So nobody has to guess.' }], sentiment: 'positive' };
 
 // ─── LESSON 22 (Behavioral Risk) ───
 const RM22_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Behavioral Risk Unchecked, LTCM', value: 'Overconfidence', detail: '25:1 leverage; groupthink silenced dissent', footer: 'Biases overrode quantitative sophistication', sentiment: 'negative', sprite: 'bolt' };
 const RM22_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Behavioral Risk Managed, Bridgewater', value: 'Idea meritocracy', detail: 'Radical transparency; opinions weighted by track record', footer: 'Culture actively fights groupthink', sentiment: 'positive', sprite: 'magnifier' };
-const RM22_TEACH2: AnimatedVisual = { type: 'flow', title: 'How Institutions Amplify Bias', nodes: [{ label: 'Incentive misalignment', color: '#EF4444', sprite: 'paycheck', explain: 'Before 2008 a trader kept the bonus from a good year and repaid nothing after a bad one. That is a coin flip where heads pays you and tails pays somebody else, so of course you flip more often.' }, { label: 'Information asymmetry', color: '#F59E0B', sprite: 'book', explain: 'Leeson traded and audited himself, so the only person who could report the losses was the person hiding them. At JPMorgan the chief executive heard nothing until the London Whale was 6.2 billion dollars deep.' }, { label: 'Toxic culture', color: '#A451E6', sprite: 'ladder', explain: 'Enron cut the bottom 15 percent of its staff every year, which puts a price tag on caution. Say the trade looks dangerous, get ranked low, get cut.' }], footer: 'Individual biases become organizational disasters', sentiment: 'negative', sprite: 'factory' };
+const RM22_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Three Easy Fixes', rows: [{ label: 'Split up the jobs', value: 'One trades, another one checks', explain: 'The trader in Singapore did both.' }, { label: 'Take back bonuses', value: 'If it blows up later', explain: 'Now they care about next year.' }, { label: 'Pick somebody to disagree', value: '“Here’s why it’s a bad idea”', explain: 'It’s their job, so nobody gets mad.' }], sentiment: 'positive' };
 
 // ─── LESSON 23 (Quantitative Risk Modeling) ───
 const RM23_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Model Over-Reliance, Gaussian Copula', value: '$2.4T lost', detail: 'Assumed mortgage defaults were independent', footer: 'Elegant math, catastrophic results', sentiment: 'negative', sprite: 'chain-break' };
 const RM23_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Model Sophistication, Renaissance', value: '66%/yr', detail: 'Models tested constantly; leverage limited', footer: 'Model discipline, not just sophistication', sentiment: 'positive', sprite: 'trophy' };
-const RM23_TEACH2: AnimatedVisual = { type: 'flow', title: 'Model Governance Lifecycle', nodes: [{ label: 'Development', color: '#3B82F6', sprite: 'lightbulb', explain: 'This is where you write down what the model assumes and where it breaks, before a single dollar trades on it. Li\'s paper did state that correlations were assumed stable, that caveat just did not travel with the formula.' }, { label: 'Validation', color: '#A451E6', sprite: 'check-badge', explain: 'Tested by people who did not build it, because builders want their model to work. SR 11-7 makes banks route this team to the chief risk officer, never to the desk that profits from the answer.' }, { label: 'Monitoring', color: '#F59E0B', sprite: 'stock-ticker', explain: 'Count the breaches as they land. A 97.5 percent VaR should be broken about 6 times a year, so 25 breaches is not bad luck, it is the model telling you in real time that it is 4 times too optimistic.' }, { label: 'Review', color: '#10B981', sprite: 'calendar', explain: 'Once a year, ask whether the world still resembles the data the model was fitted on. 2007 was a different world from 2002 to 2006, and no model can notice that about itself.' }], footer: 'Never use a model beyond its validated scope', sentiment: 'positive', sprite: 'shield' };
+const RM23_TEACH2: AnimatedVisual = { type: 'flow', title: 'Keep Your Math Honest', nodes: [{ label: 'Build it', value: 'Write down your guesses', sprite: 'lightbulb', explain: 'So people can argue with them.' }, { label: 'Get it checked', value: 'By somebody else', sprite: 'magnifier', explain: 'You can’t see your own mistakes.' }, { label: 'Keep watching it', value: 'Is it still right?', sprite: 'clock', explain: 'It might’ve been great last year.' }, { label: 'Let it go', value: 'When the world moves on', sprite: 'chain-break', explain: 'Then build a new one.' }] };
 
 // ─── LESSON 24 (Risk Governance & Board Oversight) ───
 const RM24_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Governance Failure, SVB', value: '8 months', detail: 'No Chief Risk Officer during the fastest rate cycle', footer: 'Warnings never escalated to action', sentiment: 'negative', sprite: 'bank-run' };
 const RM24_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Governance Excellence, JPMorgan', value: 'CRO → CEO', detail: 'Independent board access; automatic limit escalation', footer: 'Governance converts information into action', sentiment: 'positive', sprite: 'check-badge' };
-const RM24_TEACH2: AnimatedVisual = { type: 'flow', title: 'Governance from Board to Front Line', nodes: [{ label: 'Board sets appetite', color: '#A451E6', sprite: 'book', explain: 'This is the only number in the chain the board genuinely owns, something like a maximum three year duration gap. Every link after this one is just that sentence turned into arithmetic.' }, { label: 'CRO sets limits', color: '#3B82F6', sprite: 'lock', explain: 'The CRO does translation: moderate rate risk becomes a hard cap that trips automatically. For eight months in 2022 SVB had nobody doing that translation at all.' }, { label: 'Units operate within', color: '#10B981', sprite: 'briefcase', explain: 'Desks are meant to be free inside the box, not free to redraw the box. SVB\'s desks put $91 billion into long dated bonds and no link above them redrew anything.' }, { label: 'Audit verifies', color: '#F59E0B', sprite: 'certificate', explain: 'Audit does not judge whether the limits are smart, it checks that the limits written on paper are the ones actually being enforced. It is the only link that reports to the board rather than to management.' }], footer: 'When any link breaks, governance fails', sentiment: 'positive', sprite: 'chain-break' };
+const RM24_TEACH2: AnimatedVisual = { type: 'flow', title: 'How Bad News Should Travel', nodes: [{ label: 'Somebody spots it', value: '“This looks bad.”', sprite: 'magnifier', explain: 'They don’t get in trouble for saying it.' }, { label: 'The head of risk hears it', value: 'The same day', sprite: 'phone', explain: 'And can say “stop” right away.' }, { label: 'The board hears it', value: 'That same week', sprite: 'crowd', explain: 'Nobody waters it down.' }, { label: 'Somebody fixes it', value: 'While it’s still small', sprite: 'check-badge', explain: 'That’s the whole point.' }] };
 
 // ─── LESSON 25 (Risk Management Advanced Capstone) ───
 const RM25_STAKES_WITHOUT: AnimatedVisual = { type: 'metric', title: 'Fragmented Risk Management, 2008', value: '5 failures', detail: 'Portfolio, systemic, behavioral, quant, and governance', footer: 'All risk dimensions failed simultaneously', sentiment: 'negative', sprite: 'crack' };
 const RM25_STAKES_WITH: AnimatedVisual = { type: 'metric', title: 'Integrated Risk Management, 2008 Survivors', value: 'Integration', detail: 'Paulson, Goldman, and JPMorgan combined every dimension', footer: 'Integration separates survivors from casualties', sentiment: 'positive', sprite: 'safety-net' };
-const RM25_TEACH2: AnimatedVisual = { type: 'flow', title: 'The Complete Risk Manager', nodes: [{ label: 'Measurement', color: '#3B82F6', sprite: 'bar-chart', explain: 'The first box, and the one people mistake for the whole job. VaR, expected shortfall and stress tests tell you the size of the bet and nothing at all about whether the bet is wise.' }, { label: 'Systemic awareness', color: '#A451E6', sprite: 'stock-ticker', explain: 'The London Whale position got so large that JPMorgan\'s own trading was moving the credit index its position was priced against. Past a certain size you stop being a player in the market and become the market.' }, { label: 'Behavioral discipline', color: '#F59E0B', sprite: 'lock', explain: 'LTCM had two Nobel prize winners and was gone in four months. Brains are not the safeguard here, they raise the odds you can argue yourself out of a warning you already received.' }, { label: 'Model humility', color: '#EF4444', sprite: 'question', explain: 'One elegant equation let banks price every CDO in the world. It assumed correlations stay where they were, and in 2008 they all went to one at the same moment, so the elegance was the danger.' }, { label: 'Governance execution', color: '#10B981', sprite: 'check-badge', explain: 'The last box is the only one that changes anything. SVB measured its rate exposure and wrote it down. Nobody senior enough was required to act on it, so nobody did.' }], footer: 'Competence across all five, linked by governance', sentiment: 'positive', sprite: 'star' };
+const RM25_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Who Did Better? (Example)', rows: [{ label: 'Fund A made 20%', value: 'It could’ve lost 40%', explain: 'That’s 50 cents for every $1 of risk.' }, { label: 'Fund B made 10%', value: 'It could’ve lost 10%', explain: 'That’s $1 for every $1 of risk.' }, { label: 'The winner', value: 'Fund B', explain: 'It got paid twice as much for its risk.' }], sentiment: 'positive' };
 
 const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 1, WHAT IS RISK?
   // ═══════════════════════════════════════════════════════════════
-  L(1,'What Is Risk?',30,[
+  L(1,'What Could Go Wrong?',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -406,18 +406,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 2, MEASURING & MANAGING MARKET RISK
   // ═══════════════════════════════════════════════════════════════
-  L(2,'Measuring & Managing Market Risk',30,[
+  L(2,'How Bad Could Tomorrow Get?',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Measuring & Managing Market Risk',
-      'AIG sold over $500 billion in credit default swaps without running a single stress test. When the housing market collapsed in 2008, the U.S. government had to provide a $182 billion bailout to prevent a global financial meltdown.',
-      'By the end of this lesson, you\'ll understand the three methods for calculating VaR, how stress testing works, and why AIG\'s failure changed financial regulation forever.',
+      'How Bad Could Tomorrow Get?',
+      'AIG promised to pay up if other people’s loans went bad. In 2008 they did, all at once. The government stepped in with $182 billion.',
+      'Learn how banks guess their worst day, and why the guess can be wrong.',
       'Comparison of VaR calculation methods: Historical, Parametric, and Monte Carlo simulation distributions',
-      { type: 'metric', title: 'AIG, Insuring $500B Without a Stress Test', value: '$182B', detail: 'Government bailout after AIG sold credit default swaps it never modeled', footer: 'The cost of measuring risk only after it arrives.', sentiment: 'negative', sprite: 'safety-net' }
+      { type: 'comparison', title: 'What Did AIG Get Wrong?', rows: [{ label: 'What it planned for', value: 'A few bad loans', explain: 'So it promised to cover hundreds of billions.' }, { label: 'What it got', value: 'Loads of them, all at once', explain: 'It couldn’t pay everybody.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -434,33 +434,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (VaR Methods)
     teachingSlide(
       'The three methods',
-      'How to Calculate Value at Risk',
+      'Your Worst Likely Day',
       [
-        'Three methods calculate VaR, your likely worst loss. Historical VaR sorts 1 to 5 years of past daily returns. With 1,000 days at 95% confidence, VaR is the 50th worst day, and it assumes no particular distribution.',
-      'Parametric VaR assumes a normal bell curve: VaR = Portfolio Value x z-score (1.645) x Daily Volatility, at 95%. Real markets have fat tails, so extremes hit harder. Monte Carlo simulates thousands or millions of scenarios: flexible but costly.'
+        'VaR is a guess at your worst likely day. Historical VaR looks back at 1,000 real days, and picks the 50th worst.',
+        'Parametric VaR uses a quick formula. Monte Carlo VaR makes up thousands of pretend days. But real markets have fat tails, so awful days happen more than you’d think.',
       ],
       [
-        { term: 'Historical VaR', definition: 'A VaR calculation method that uses actual historical returns to estimate future risk, making no assumptions about the distribution of returns.', example: 'Using 500 days of data at 95% confidence: sort all daily returns, find the 25th worst day. That loss is your VaR.' },
-        { term: 'Parametric VaR', definition: 'A VaR method that assumes returns follow a normal (bell curve) distribution and calculates risk using mean, standard deviation, and z-scores.', example: 'For a $100M portfolio with 2% daily volatility at 95% confidence: VaR = $100M x 1.645 x 0.02 = $3.29M.' },
-        { term: 'Monte Carlo VaR', definition: 'A VaR method that generates thousands of simulated future scenarios using statistical models, then extracts VaR from the distribution of simulated outcomes.', example: 'Running 100,000 simulations of possible next-day portfolio values, then finding the 5th percentile outcome.' },
-        { term: 'Fat Tails', definition: 'A property of real market returns where extreme events (crashes, spikes) occur far more frequently than predicted by a normal distribution.', example: 'The 2008 crash included daily moves of 7-10 standard deviations, events that a normal distribution says should occur once every billion years.' }
+        { term: 'Historical VaR', definition: 'You look at real days from the past to guess how bad it could get.', example: 'How late could the bus be? You check the last 100 days.' },
+        { term: 'Parametric VaR', definition: 'You use a formula that says wild days almost never happen.', example: 'You take the usual delay, and do one quick bit of math.' },
+        { term: 'Monte Carlo VaR', definition: 'A computer makes up thousands of pretend days, and you look at the bad ones.', example: 'You play a game 10,000 times on a computer to see how often you lose.' },
+        { term: 'Fat Tails', definition: 'Wild days happen a lot more than a simple formula says.', example: '“A storm like this comes once in 100 years!” It’s the third one this year.' }
       ],
       'Three-column comparison: Historical (bar chart of actual returns), Parametric (smooth bell curve with VaR cutoff), Monte Carlo (scatter plot of 10,000+ simulated outcomes). Each method points to the same VaR threshold but captures different information.',
       undefined,
-      { type: 'comparison', title: 'How Often a 7-Sigma Day Should Happen vs. Does', rows: [{ label: 'Normal-curve prediction', value: 'Once every 3 billion years', explain: 'Three billion years is older than almost everything alive. When a model hands you that number it is not saying rare, it is saying never, and nobody budgets cash for never.' }, { label: 'What 2008 actually delivered', value: 'Several days in one month', explain: 'The same size move the model spaced 3 billion years apart showed up more than once inside a single October. Not a near miss on the estimate, off by a factor you cannot even write in a sentence.' }, { label: 'Why parametric VaR failed', value: 'Real returns have fat tails', explain: 'The gap is not bad luck or a rounding error, it is the shape you assumed. A bell curve thins out to nothing at the edges; real markets keep real weight out there, so every extreme gets priced as impossible.' }], footer: 'The bell curve hides the exact events that destroy firms.', sentiment: 'negative' },
+      { type: 'comparison', title: 'How Often Do Stocks Drop 7% in a Day?', rows: [{ label: 'What the formula says', value: 'Once in 3 billion years', explain: 'If a normal day moves about 1%.' }, { label: 'What really happened', value: '4 times in the fall of 2008', explain: 'The S&P 500 did that. Those are fat tails.' }], sentiment: 'negative' },
       {
-        hint: 'Press each row. The top two are the same size of market move counted two ways, and the distance between them is the whole reason AIG never saw 2008 coming.',
-        recap: 'A 7-sigma day was supposed to arrive once every 3 billion years, and 2008 delivered several in one month. That is not the market misbehaving, it is the model: assume a bell curve and the losses that actually kill you get filed under impossible. Lesson 1 defined risk as the full spread of what can happen. Measure that spread with the wrong curve and the far end of it simply disappears from your numbers until the day it shows up on your books.',
+        recap: 'VaR tells you about a bad day, not the worst one. Always ask what happens if you’re wrong.',
       }
     ),
 
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A risk analyst calculates a 95% VaR of $8 million using the parametric method. Her colleague argues this likely understates the true risk. Why might the colleague be correct?',
-      ['Because a 95% confidence level is simply too low, and only a 99% figure can ever be trusted by a risk team','Because parametric VaR assumes a normal distribution, but real returns have fat tails, extreme losses occur more often than the model predicts','Because VaR has to be recalculated weekly rather than daily, and a daily figure is always an understatement','Because $8 million is too round a number, and a VaR result ending in zeros is a sign the math was rushed'],
+      'Your formula says you’ll almost never lose more than $8 million in a day. Why might that be wrong?',
+      ['Because $8 million sounds way too neat','Because wild days happen more than it thinks','Because you have to check it every single hour','Because only big banks ever lose money'],
       1,
-      'Correct! The parametric method\'s assumption of normally distributed returns is its Achilles\' heel. Real market returns exhibit fat tails, extreme events like the 2008 crash happen far more often than the bell curve predicts. This means parametric VaR consistently underestimates tail risk.',
-      'Not quite. The issue is the normal distribution assumption. Real market returns have "fat tails", extreme losses occur much more frequently than a normal distribution would predict. The parametric method, by assuming normality, systematically underestimates the probability and severity of extreme events.'
+      'The formula thinks wild days are super rare. Real markets have fat tails.',
+      'The formula thinks wild days are super rare. Real markets have fat tails.'
     ),
 
     // Step 5, Interactive Graph (Stress Testing)
@@ -562,22 +561,22 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Drop
-    ds('Order the VaR calculation methods from simplest to most complex',[
-      'Historical VaR, sort past returns, find the threshold',
-      'Parametric VaR, calculate mean and standard deviation, apply z-score',
-      'Monte Carlo VaR, simulate thousands of random scenarios',
-      'Expected Shortfall, calculate average loss beyond the VaR threshold'
+    ds('You want to guess your worst likely day. What’s first?',[
+      'Get the last 1,000 days',
+      'Line them up from worst to best',
+      'Count to the 50th worst',
+      'Ask what happens on an even worse day'
     ]),
 
     // Step 13, Scenario Simulation
-    sc('You\'re the head of risk at a bank in 2006. Your models show the probability of a nationwide housing decline is near zero because it has never happened in your historical data. The housing market is booming. A junior analyst suggests running a stress test for a 30% housing decline. How do you respond?',[
-      {label:'Dismiss it, the models say it\'s nearly impossible and we have 40 years of data showing housing only goes up',outcome:'This is exactly what AIG, Lehman, and dozens of other firms did. They trusted models built on limited historical data and ignored the possibility of unprecedented events. When housing fell 30%+, their "near-zero probability" scenario destroyed them.',correct:false},
-      {label:'Run the stress test immediately, the fact that something hasn\'t happened doesn\'t mean it can\'t happen',outcome:'Excellent risk management. JPMorgan ran exactly this kind of stress test, which is why they survived the 2008 crisis and even acquired competitors. The absence of a historical event is not evidence of impossibility, it\'s a warning that you have a blind spot.',correct:true},
-      {label:'Run the stress test but don\'t share results with management, no need to cause panic',outcome:'A stress test that doesn\'t reach decision-makers is worthless. The entire point of stress testing is to inform strategic decisions, including reducing exposure, raising capital, or hedging risks. Information without action is just entertainment.',correct:false}
+    sc('It’s 2006, and you work at a bank. A new hire asks, “What if house prices drop 30% everywhere?” That’s never happened. What do you do?',[
+      {label:'Skip it, because it’s never happened',outcome:'That’s what a lot of banks said. Then house prices crashed.',correct:false},
+      {label:'Test it anyway',outcome:'Right. It’s cheap to ask “what if?” It’s not cheap to find out.',correct:true},
+      {label:'Test it, but don’t tell your boss',outcome:'A warning nobody hears doesn’t help anybody.',correct:false}
     ]),
 
     // Step 14, Slider Prediction
-    sl('During the 2008 financial crisis, the VIX (volatility index) spiked from a normal range of 15-20 to what peak level?',30,100,80,''),
+    sl('The VIX is a fear score for the stock market. It’s often under 20. How high did it get in late 2008?', 10, 120, 80, '', 'It closed at almost 81. People were terrified.'),
 
     // Step 15, True/False Rapid Set
     tf([
@@ -601,15 +600,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('It\'s 2007 and you\'re reviewing your firm\'s risk models. Your team uses parametric VaR and the model shows very low risk across the portfolio. However, you notice that the portfolio is heavily exposed to mortgage-backed securities (MBS), and the model\'s historical data only goes back to 1990. Using everything you\'ve learned about VaR limitations, what should concern you most?',
+    q('Your bank owns piles of home loans. Your formula only looks at days since 1990, and says you’re safe. What should worry you?',
       [
-        'The model is fine, since 17 years of historical data is more than enough to capture every scenario a portfolio could face',
-        'The parametric method\'s normal distribution assumption will underestimate fat tail events, and the historical data doesn\'t include a national housing decline scenario',
-        'The real concern is the reporting frequency, since a VaR calculated weekly instead of daily would have flagged the danger sooner',
-        'The model is actually too conservative, so the true risk of the mortgage book is lower than the report currently shows'
+        'Nothing, because that’s a lot of days to look at',
+        'House prices never crashed all over the US in that time',
+        'You should check it every day, and not just every week',
+        'The formula’s too careful, so you’re even safer'
       ],
       1,
-      'Two critical flaws should alarm you: (1) Parametric VaR assumes returns follow a normal distribution, but mortgage-backed securities have fat-tailed return distributions, extreme losses are far more likely than the model predicts. (2) The historical data from 1990-2007 contains no period of nationwide housing decline, creating a massive blind spot. These exact flaws led to catastrophic failures at AIG, Lehman Brothers, Bear Stearns, and many others in 2008.'
+      'If it’s not in your old days, your guess can’t see it. That doesn’t mean it can’t happen.'
     ),
 
     // Step 18, Simulation Finale
@@ -651,7 +650,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Measuring & Managing Market Risk', [
+    summaryCards('How Bad Could Tomorrow Get?', [
       { takeaway: 'Three VaR methods, each with tradeoffs', detail: 'Historical (simple, no assumptions, limited to past events), Parametric (fast, assumes normality, underestimates tails), Monte Carlo (flexible, powerful, computationally expensive). Use them together, not in isolation.' },
       { takeaway: 'Stress testing fills VaR\'s blind spot', detail: 'VaR measures normal conditions. Stress testing measures extreme scenarios, including events that have never occurred. After 2008, the Dodd-Frank Act made annual stress testing mandatory for major banks.' },
       { takeaway: 'AIG: the $182 billion lesson', detail: 'AIG sold $500B in CDS without stress testing for a housing decline. When the "impossible" scenario materialized, losses exceeded $100B. The lesson: the absence of a historical event is not evidence of impossibility.' }
@@ -659,7 +658,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 21, What's Next
     whatsNext(
-      'Measuring & Managing Market Risk',
+      'How Bad Could Tomorrow Get?',
       'Value at Risk Deep Dive',
       'You\'ll master VaR calculation methods, historical simulation, parametric, and Monte Carlo, plus learn how banks use VaR for regulatory capital requirements under Basel III.',
       25
@@ -687,18 +686,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 3, VALUE AT RISK DEEP DIVE
   // ═══════════════════════════════════════════════════════════════
-  L(3,'Value at Risk Deep Dive',40,[
+  L(3,'The Whale That Cost $6.2 Billion',40,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Value at Risk Deep Dive',
-      'In 2012, JPMorgan\'s "London Whale" lost $6.2 billion on a single derivatives trade. The bank\'s VaR model had been quietly changed months earlier to show lower risk numbers, effectively hiding the growing danger. When the original model was restored, reported VaR doubled overnight.',
-      'By the end of this lesson, you\'ll master VaR calculation methods with real numbers, understand how Basel III uses VaR for bank capital requirements, and learn why manipulating risk models is the most dangerous game in finance.',
+      'The Whale That Cost $6.2 Billion',
+      'Some JPMorgan bets got so huge that people talked about a “London Whale.” In 2012, the bank lost $6.2 billion on them.',
+      'Learn how to work out VaR, and how people make it look small.',
       'Bell curve distribution showing VaR threshold at 95% and 99% confidence levels with tail losses highlighted in red',
-      { type: 'comparison', title: 'JPMorgan\'s VaR Before and After the Model Swap', rows: [{ label: 'Reported VaR, swapped model', value: '$67 million', explain: 'The desk showed its bosses $67 million of daily risk while sitting on a $157 billion position. That is about four hundredths of one percent, a number so small it should have made someone ask what changed.' }, { label: 'Reported VaR, original model restored', value: '$129 million', explain: 'Nobody sold a single trade to make this jump. Going back to the old model doubled the number overnight, so the $67 million was never a fact about the positions, it was a choice about the math.' }, { label: 'Actual loss the model hid', value: '$6.2 billion', explain: '$6.2 billion is roughly 48 times the honest $129 million daily figure. Even the restored model was only marking the door to the danger zone, and it said nothing about how far the floor dropped past it.' }], footer: 'Same positions. The only thing that changed was the model.', sentiment: 'negative' }
+      { type: 'comparison', title: 'Same Bets, New Math', rows: [{ label: 'With the new math', value: '$67 million', explain: 'That’s how much they said they could lose on a bad day.' }, { label: 'With the old math', value: '$129 million', explain: 'It was almost double, for the very same bets.' }, { label: 'What they really lost', value: '$6.2 billion', explain: 'Neither one saw that coming.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -715,23 +714,22 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (VaR Calculation)
     teachingSlide(
       'CALCULATING VaR',
-      'The Math Behind Value at Risk',
+      'Three Numbers, One Guess',
       [
-        'Parametric VaR = value x z-score x daily volatility (typical daily swing). For a $10 million portfolio at 1.5% volatility, 95% confidence, z-score 1.645: $10,000,000 x 1.645 x 0.015 = $246,750. At 99%, z-score 2.326 gives $348,900, 41% more.',
-      'Basel III requires 99% over 10 days: multiply by the square root of 10, about 3.162, giving $1,103,024. That assumes days are independent. In 2008 losses clustered for weeks, so Stressed VaR uses the worst 12-month period.'
+        'VaR multiplies three numbers: your money, how much it moves in a day, and a z-score for how sure you want to be.',
+        'For 10 days, use the square root of time rule. But wild days come in bunches. That’s volatility clustering. So banks also check stressed VaR, using an awful year.',
       ],
       [
-        { term: 'Z-score', definition: 'The number of standard deviations from the mean corresponding to a given confidence level. For 95%: 1.645. For 99%: 2.326.', example: 'At 95% confidence with $100M portfolio and 2% daily vol: VaR = $100M x 1.645 x 0.02 = $3.29M.' },
-        { term: 'Square Root of Time Rule', definition: 'A method to scale VaR across different time horizons by multiplying by the square root of the time period ratio.', example: '1-day VaR of $1M scales to 10-day VaR of $1M x sqrt(10) = $3.16M.' },
-        { term: 'Stressed VaR', definition: 'VaR calculated using market data from the most volatile 12-month period in recent history, required by Basel III to prevent underestimation during calm periods.', example: 'A bank calculates normal VaR using 2023 data, then Stressed VaR using 2008 crisis data. Regulatory capital is based on the higher figure.' },
-        { term: 'Volatility Clustering', definition: 'The tendency for high-volatility days to be followed by more high-volatility days, and low-volatility days by low-volatility days.', example: 'After Lehman collapsed in September 2008, markets experienced extreme volatility for weeks, not the random, independent daily moves that VaR models assume.' }
+        { term: 'Z-score', definition: 'A number for how sure you want to be. More sure means a bigger number.', example: 'To be pretty sure you’re on time, leave 10 minutes early. To be really sure, leave 20.' },
+        { term: 'Square Root of Time Rule', definition: 'For 4 days, you double a one-day guess. You don’t multiply it by 4.', example: 'You won’t get 4 awful days in a row very often. Some good ones cancel them out.' },
+        { term: 'Stressed VaR', definition: 'The same guess, but using the wildest year you can find.', example: 'You pack for the coldest winter ever, not for a normal one.' },
+        { term: 'Volatility Clustering', definition: 'Wild days come in bunches, and so do calm ones.', example: 'After a big earthquake, there are lots of little ones.' }
       ],
       'Step-by-step VaR calculation diagram: Portfolio value ($10M) flows through volatility (1.5%) and z-score (1.645 or 2.326) to produce 95% VaR ($246,750) and 99% VaR ($348,900). Arrow shows time-scaling to 10-day horizon.',
       undefined,
-      { type: 'flow', title: 'Parametric VaR: $10M Portfolio at 95%', nodes: [{ label: 'Portfolio value', value: '$10,000,000', color: '#3B82F6', sprite: 'stack-cash', explain: 'This is the whole pot, not the part you expect to lose. Every number after it is a fraction that shrinks $10 million down to the size of one bad day.' }, { label: 'Z-score (95%)', value: '1.645', color: '#A451E6', sprite: 'target', explain: '1.645 is what 95% costs you. Swap in 2.326 for 99% and the same portfolio with the same volatility reports $348,900, about 41% more risk, with nothing in the market having moved.' }, { label: 'Daily volatility', value: '1.5%', color: '#F59E0B', sprite: 'bolt', explain: '1.5% of $10 million is $150,000, so that is an ordinary day for this book. VaR takes that ordinary swing and stretches it out to the edge of the ugly ones.' }, { label: '1-day 95% VaR', value: '$246,750', color: '#10B981', sprite: 'chart-down', explain: 'Read it as: on 19 days out of 20 you lose less than $246,750. On the other day, about 13 days a year, you lose more, and this number will never tell you how much more.' }], footer: 'Multiply the three inputs to get the daily VaR.', sentiment: 'positive', sprite: 'calculator' },
+      { type: 'flow', title: 'How Much Could You Lose Tomorrow?', nodes: [{ label: 'Your money', value: '$10,000,000', sprite: 'stack-cash', explain: 'This is what you own (example).' }, { label: 'How much it moves in a day', value: '1.5%', sprite: 'chart-up', explain: 'That’s on a normal day.' }, { label: 'How sure you want to be', value: '95%', sprite: 'target', explain: 'So you multiply by 1.645.' }, { label: 'Your guess', value: '$246,750', sprite: 'calculator', explain: '19 days out of 20, you won’t lose more than this.' }] },
       {
-        hint: 'Press any box in this chain, the $10 million, the 1.645, the 1.5% or the $246,750, and I will tell you what that one piece is doing to the answer.',
-        recap: 'Lesson 2 handed you three ways to compute VaR. Here is why that choice carries so much weight: the same $157 billion book reported $67 million of risk under one model and $129 million under another, and not one trade changed in between. VaR is a line drawn by inputs somebody picks, and it goes silent about everything past that line, which is how a $129 million number ended as a $6.2 billion loss.',
+        recap: 'VaR is only as good as the numbers you put in. Change the math, and the risk looks smaller. It isn’t.',
       }
     ),
   
@@ -767,11 +765,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 5, Embedded Micro-Check (apply the formula after seeing the regulatory picture)
     microCheck(
-      'A portfolio is worth $50 million with daily volatility of 2%. What is the 1-day 99% parametric VaR? (Z-score for 99% = 2.326)',
-      ['$2,326,000','$1,645,000','$1,163,000','$500,000'],
+      'You have $50 million. It moves 2% a day, and you multiply by 2.326 to be 99% sure. What’s your VaR?',
+      ['About $2.3 million','About $1 million','About $500,000','About $23 million'],
       0,
-      'Correct! VaR = $50,000,000 x 2.326 x 0.02 = $2,326,000. This means on 99% of trading days, the portfolio will not lose more than $2.326 million. On the remaining 1% of days (~2.5 per year), losses will exceed this amount.',
-      'Not quite. The formula is VaR = Portfolio Value x Z-score x Daily Volatility. Plugging in: $50,000,000 x 2.326 x 0.02 = $2,326,000. The z-score of 2.326 corresponds to the 99th percentile of the normal distribution.'
+      '$50 million times 2% is $1 million. Times 2.326, that’s about $2.3 million.',
+      '$50 million times 2% is $1 million. Times 2.326, that’s about $2.3 million.'
     ),
 
     // Step 6, Case Study (London Whale)
@@ -843,23 +841,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order these steps to calculate 10-day 99% Parametric VaR',[
-      'Determine portfolio value and daily volatility',
-      'Select the z-score for 99% confidence (2.326)',
-      'Calculate 1-day VaR: Portfolio x Z-score x Volatility',
-      'Apply the square root of time: multiply by sqrt(10) = 3.162',
-      'Compare result against regulatory capital limits'
+    ds('What happened with the London Whale? What’s first?',[
+      'The team makes big bets',
+      'Their risk number gets too high',
+      'The bank switches to new math',
+      'The risk number drops by half',
+      'The bets go bad, and billions are gone'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You\'re an internal auditor at a major bank. The trading desk\'s VaR report shows risk has suddenly dropped 40% in one month, but you notice the desk has not reduced any positions. The desk head explains they "upgraded to a more sophisticated VaR model." What do you do?',[
-      {label:'Accept the explanation, more sophisticated models are always better',outcome:'This is exactly what happened at JPMorgan before the London Whale. The CIO unit switched to a model that halved reported VaR without any reduction in actual risk. Accepting model changes without independent validation is a critical governance failure.',correct:false},
-      {label:'Demand independent validation of the new model and back-testing against historical data before it can be used for risk reporting',outcome:'Correct. Any VaR model change must be independently validated, back-tested, and approved by risk management, not the trading desk that benefits from lower risk numbers. This is the core lesson of the London Whale: model governance prevents manipulation.',correct:true},
-      {label:'Report it to compliance but continue using the new model in the meantime',outcome:'Continuing to use an unvalidated model while the investigation proceeds means risk limits could be breached without detection. The correct response is to revert to the previous validated model until the new one passes independent review.',correct:false}
+    sc('Your job is to check a trading team. Their risk number dropped 40% this month, but they own the same things. “We got better math!” they say. What do you do?',[
+      {label:'Say “nice work” and move on',outcome:'That’s how the London Whale got so big.',correct:false},
+      {label:'Make someone else test the new math first',outcome:'Right. Same bets means the same risk, until somebody proves it isn’t.',correct:true},
+      {label:'Ask about it, but use the new number for now',outcome:'If it’s wrong, they can take way too much risk while you wait.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('A $100M portfolio has daily volatility of 2%. What is the 1-day 95% parametric VaR in millions? (Z-score = 1.645)',1,10,3,'$M'),
+    sl('You have $100 million, and it moves 2% a day. Multiply by 1.645 to be 95% sure. About how much could you lose?', 1, 10, 3, ' million', '$100 million times 2% is $2 million. Times 1.645, that’s a bit over $3 million.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -884,15 +882,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('Your bank\'s 1-day 99% VaR is $50 million and the regulatory multiplication factor is 3x. Additionally, Stressed VaR (using 2008 crisis data) is $120 million with the same 3x factor. What is the minimum market risk capital the bank must hold under Basel III?',
+    q('Your VaR is $50 million on a normal day, and $120 million in an awful year. The rule says to add them, then multiply by 3. How much do you keep safe?',
       [
-        '$50 million, just the normal VaR, because the multiplication factor and Stressed VaR apply only to internal reports',
-        '$170 million, found by simply adding the normal VaR and the Stressed VaR before any multiplication factor is applied',
-        '$510 million, (3 x $50M) + (3 x $120M) = $150M + $360M',
-        '$360 million, just 3 times the Stressed VaR, since the normal VaR charge drops out once a crisis figure exists'
+        '$50 million',
+        '$170 million',
+        '$510 million',
+        '$360 million'
       ],
       2,
-      'Correct. Basel III market risk capital = (Multiplication Factor x Normal VaR) + (Multiplication Factor x Stressed VaR) = (3 x $50M) + (3 x $120M) = $150M + $360M = $510M. This dual requirement ensures banks hold capital for both current conditions and a crisis scenario. The enormous capital requirement is why many banks reduced their trading operations after Basel III.'
+      '$50 million plus $120 million is $170 million. Times 3, that’s $510 million.'
     ),
   
     // Step 18, Simulation Finale
@@ -934,7 +932,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Value at Risk Deep Dive', [
+    summaryCards('The Whale That Cost $6.2 Billion', [
       { takeaway: 'VaR calculation: Portfolio x Z-score x Volatility', detail: 'Z-score of 1.645 for 95%, 2.326 for 99%. Scale to longer horizons with the square root of time rule, but remember this rule breaks down during crises when losses cluster.' },
       { takeaway: 'Basel III: capital = VaR x multiplier + Stressed VaR x multiplier', detail: 'Banks must hold capital against both normal conditions (recent VaR) and crisis scenarios (Stressed VaR using worst 12-month data). The 3-4x multiplication factor adds a safety buffer.' },
       { takeaway: 'The London Whale: VaR manipulation cost $6.2 billion', detail: 'JPMorgan\'s CIO switched VaR models to halve reported risk. When the original model was restored, VaR doubled overnight. Model governance and independent validation are as important as the math itself.' }
@@ -942,7 +940,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Value at Risk Deep Dive',
+      'The Whale That Cost $6.2 Billion',
       'Credit Risk & Default Probability',
       'You\'ll learn how to measure the probability that a borrower will default, understand credit ratings and credit spreads, and study how Lehman Brothers\' collapse triggered a $600 billion chain reaction of credit losses.',
       25
@@ -971,18 +969,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 4, CREDIT RISK & DEFAULT PROBABILITY
   // ═══════════════════════════════════════════════════════════════
-  L(4,'Credit Risk & Default Probability',45,[
+  L(4,'Who Won’t Pay You Back?',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Credit Risk & Default Probability',
-      'When Lehman Brothers filed for bankruptcy on September 15, 2008, it triggered the largest credit default event in history, $600 billion in obligations went unpaid. Firms that had trusted Lehman as a counterparty lost everything overnight. The global credit market froze for weeks, and the world came within hours of a complete financial system collapse.',
-      'By the end of this lesson, you\'ll understand how credit risk is measured, how credit ratings work (and fail), what probability of default means, and why Lehman\'s collapse created a domino effect that nearly destroyed the global economy.',
+      'Who Won’t Pay You Back?',
+      'In September 2008, Lehman Brothers still had an A grade. Days later, it went broke, owing about $600 billion.',
+      'Learn how to guess who won’t pay you back, and what it’ll cost you.',
       'Credit rating scale from AAA to D with default probability percentages increasing exponentially as ratings decline',
-      { type: 'comparison', title: '1-year default probability by credit rating', rows: [{ label: 'AAA', value: '0.01%', explain: 'One in ten thousand. Fill a stadium with 10,000 AAA borrowers and you expect a single one to miss a payment all year.' }, { label: 'A', value: '0.05%', explain: 'This is the rating Lehman still carried five days before it filed. Five times AAA risk, which still reads as nothing, and that is exactly why the label was so dangerous.' }, { label: 'BBB', value: '0.18%', explain: 'The bottom rung that still counts as investment grade. Roughly 1 borrower in 550 defaults each year, and pension funds are allowed to hold every one of them.' }, { label: 'BB', value: '1.0%', explain: 'One notch lower and the odds jump more than five times. Nothing inside the company changed five times over, but crossing into junk forces some funds to sell no matter what they think.' }, { label: 'CCC', value: '16.2%', explain: 'About 1 in 6 defaults inside twelve months. From AAA to CCC the risk multiplies 1,620 times, which is why this chart is a cliff and not a slope.' }], footer: 'Default risk does not rise gently. It explodes below investment grade.', sentiment: 'negative' }
+      { type: 'comparison', title: 'How Many Won’t Pay This Year? (Example)', rows: [{ label: 'Grade A', value: '1 in 2,000', explain: 'Super safe.' }, { label: 'Grade BB', value: '1 in 100', explain: 'A bit shaky.' }, { label: 'Grade CCC', value: '1 in 6', explain: 'Yikes.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -999,33 +997,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Credit Risk Fundamentals)
     teachingSlide(
       'Credit risk fundamentals',
-      'Measuring the Probability of Default',
+      'Three Questions Before You Lend',
       [
-        'Credit risk is the chance a borrower fails to pay. Expected Loss = PD x LGD x EAD: default probability, loss given default, exposure at default. Moody\'s, S&P and Fitch grade borrowers AAA, safest, to D, in default.',
-      'BBB/Baa and above is investment grade, safer. BB/Ba and below is junk, riskier. If a 10-year Treasury yields 4% and a BBB bond yields 6%, that 200-basis-point credit spread prices default risk. Spreads widened before Lehman collapsed.'
+        'Will they stop paying? That’s probability of default (PD). How much do they owe you? That’s exposure at default (EAD). How much won’t you get back? That’s loss given default (LGD).',
+        'Multiply all three to see what you’ll probably lose. Shaky borrowers pay you extra. That extra is the credit spread.',
       ],
       [
-        { term: 'Probability of Default (PD)', definition: 'The statistical likelihood that a borrower will fail to meet debt obligations within a specified time period, typically one year.', example: 'A BBB-rated corporate bond has a historical 1-year PD of approximately 0.18%, meaning roughly 1 in 550 BBB-rated borrowers defaults each year.' },
-        { term: 'Loss Given Default (LGD)', definition: 'The percentage of total exposure that is lost when a default occurs, accounting for any recovery through collateral, liquidation, or restructuring.', example: 'Senior secured bonds typically have LGD of 30-40% (60-70% recovery), while unsecured bonds average 60-70% LGD (only 30-40% recovery).' },
-        { term: 'Credit Spread', definition: 'The difference in yield between a corporate bond and a risk-free government bond of the same maturity, representing the market\'s assessment of credit risk.', example: 'Before Lehman\'s bankruptcy, credit spreads on bank debt widened from ~100 basis points to over 500 basis points, signaling massive fear of financial sector defaults.' },
-        { term: 'Exposure at Default (EAD)', definition: 'The total amount a lender is owed at the moment a borrower defaults, including drawn loans, committed credit lines, and accrued interest.', example: 'A bank with a $10M credit line where the borrower has drawn $7M and accrued $200K in interest has an EAD of $7.2M.' }
+        { term: 'Probability of Default (PD)', definition: 'The chance they stop paying you this year.', example: 'Your cousin “forgets” to pay you back 1 time out of 10.' },
+        { term: 'Loss Given Default (LGD)', definition: 'The part you never get back after they stop paying.', example: 'You lent $20, and got $8 back. You lost 60%.' },
+        { term: 'Credit Spread', definition: 'The extra interest a risky borrower pays, compared to the US government.', example: 'The government pays 4%. A shaky company has to pay 6%. The spread is 2%.' },
+        { term: 'Exposure at Default (EAD)', definition: 'How much they owe you when they stop paying.', example: 'You lent your cousin $10, five times. They owe you $50.' }
       ],
       'Flow diagram: Credit Rating (AAA to D) feeds into Probability of Default, which combines with Loss Given Default and Exposure at Default to produce Expected Loss. Credit Spread shown as a market-based parallel measure.',
       undefined,
-      { type: 'flow', title: 'Expected Credit Loss: $50M Loan to a BBB Borrower', nodes: [{ label: 'Probability of Default', value: '0.18%', color: '#A451E6', sprite: 'dice', explain: 'Read it as odds, not as a decimal: about 1 BBB borrower in 550 stops paying in a given year. Write 550 loans like this one and you should plan on one of them going bad.' }, { label: 'Loss Given Default', value: '60%', color: '#F59E0B', sprite: 'scale-tip', explain: 'Default does not mean the money vanishes. Collateral and liquidation claw back 40 cents on the dollar, so only 60 cents is a real loss. Lehman bondholders clawed back 9 cents, an LGD of 91%.' }, { label: 'Exposure at Default', value: '$50,000,000', color: '#3B82F6', sprite: 'stack-cash', explain: 'The whole amount on the line the day the borrower stops paying, drawn loan plus unpaid interest. The two percentages above are useless until they have this number to bite into.' }, { label: 'Expected annual loss', value: '$54,000', color: '#10B981', sprite: 'bill', explain: '0.0018 x 0.60 x 50,000,000 = 54,000. That is roughly one tenth of one percent of the loan, and the bank sets it aside every single year, in the years nobody defaults too.' }], footer: 'Multiply all three to size the loss a lender should plan for.', sentiment: 'positive', sprite: 'calculator' },
+      { type: 'flow', title: 'You Lend $50 Million (Example)', nodes: [{ label: 'They might not pay', value: '0.18%', sprite: 'dice', explain: 'That’s fewer than 1 in 500.' }, { label: 'You’d lose this much of it', value: '60%', sprite: 'crack', explain: 'You’d get the other 40% back.' }, { label: 'They owe you', value: '$50,000,000', sprite: 'stack-cash', explain: 'That’s the whole loan.' }, { label: 'You’ll probably lose', value: '$54,000 a year', sprite: 'calculator', explain: 'So charge at least that much extra.' }] },
       {
-        hint: 'Press each box in the chain to see what it does to the money, and why the last figure lands so far below the $50 million at the top.',
-        recap: 'Carry one number out of here: $54,000 a year against a $50 million loan, about one tenth of one percent. That is the loss a bank budgets for, not the loss that kills it. Lesson 3 said the same thing about VaR: both numbers describe an ordinary year. Lehman was the year when 0.18% became 100% and the recovery came back at 9 cents.',
+        recap: 'Multiply the chance, the loan and the part you’d lose. But that’s for a normal year. Lehman wasn’t a normal year.',
       }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'A bank has a $50 million loan to a BBB-rated company. The 1-year PD for BBB is 0.18%, and the estimated LGD is 60%. What is the expected annual credit loss?',
-      ['$54,000','$9,000,000','$90,000','$5,400'],
+      'You lend $50 million. There’s a 0.18% chance they won’t pay, and you’d lose 60% of it. What will you probably lose in a year?',
+      ['$54,000','$9 million','$90,000','$5,400'],
       0,
-      'Correct! Expected Loss = PD x LGD x EAD = 0.0018 x 0.60 x $50,000,000 = $54,000. This is the average annual loss the bank should expect from this loan. Banks set aside capital reserves (called provisions) to cover expected losses across their entire loan portfolio.',
-      'Not quite. The formula is Expected Loss = PD x LGD x EAD. Plugging in: 0.0018 x 0.60 x $50,000,000 = $54,000. The PD must be expressed as a decimal (0.18% = 0.0018), and the LGD of 60% means only 60% of the exposure is lost (40% is recovered).'
+      '$50 million times 0.18% is $90,000. Then 60% of that is $54,000.',
+      '$50 million times 0.18% is $90,000. Then 60% of that is $54,000.'
     ),
   
     // Step 5, Interactive Graph (Credit Rating System)
@@ -1127,24 +1124,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order these events in the Lehman Brothers collapse',[
-      'Lehman aggressively expands mortgage business to $85B in MBS (2003-2006)',
-      'Subprime mortgage defaults begin rising, Lehman stock starts declining (mid-2007)',
-      'Bear Stearns collapses, Lehman CDS spreads widen dramatically (March 2008)',
-      'Lehman reports $3.9 billion quarterly loss (September 10, 2008)',
-      'Rating agencies finally downgrade Lehman (September 12, 2008)',
-      'Lehman files for bankruptcy, largest in U.S. history (September 15, 2008)'
+    ds('How did Lehman fall? What’s first?',[
+      'Lehman buys piles of home loans',
+      'People stop paying those loans',
+      'Its rival Bear Stearns almost goes under',
+      'Lehman says it lost $3.9 billion',
+      'Nobody wants to buy Lehman',
+      'Lehman goes broke'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You\'re a portfolio manager holding $20M in bonds from Company X, currently rated A. You notice that Company X\'s CDS spread has widened from 80bp to 350bp over the past 3 months, even though the credit rating hasn\'t changed. What do you do?',[
-      {label:'Ignore the CDS signal, the A rating from Moody\'s is more reliable than market speculation',outcome:'This is exactly what investors holding Lehman bonds thought. The A rating provided false comfort while market signals screamed danger. Lehman\'s CDS spread reached 700bp while maintaining an A rating, investors who trusted the rating over the market lost 91% of their investment.',correct:false},
-      {label:'Immediately reduce exposure by at least 50% and closely monitor the CDS spread for further deterioration',outcome:'Correct. A 4x widening in CDS spreads is a major warning signal that the market sees deteriorating credit quality. Reducing exposure while you still can, before a potential downgrade triggers forced selling, is prudent risk management. You can always buy back if the situation improves.',correct:true},
-      {label:'Buy more bonds, the wide spread means higher yield, which is a buying opportunity',outcome:'Buying into a widening credit spread is like catching a falling knife. The spread is wide because informed market participants see increased default risk. "Picking up pennies in front of a steamroller" is how traders describe buying high-yield bonds of deteriorating credits.',correct:false}
+    sc('You own $20 million of a company’s bonds. It still has an A grade. But insurance on those bonds costs 4 times what it did 3 months ago. What do you do?',[
+      {label:'Nothing, because it’s got an A',outcome:'So did Lehman, just days before it went broke.',correct:false},
+      {label:'Sell a lot of them, and watch closely',outcome:'Right. Prices move fast, and grades move slowly.',correct:true},
+      {label:'Buy more, because they’re cheap now',outcome:'They’re cheap for a reason. Find out what it is first.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('If a BB-rated (junk) bond defaults and the historical recovery rate for unsecured BB debt is approximately 40%, what is the Loss Given Default percentage?',20,90,60,'%'),
+    sl('A company goes broke, and you get 40% of your money back. How much of it did you lose?', 10, 100, 60, '%', '100% minus 40% is 60%.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -1169,15 +1166,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('Your bank holds a $100 million loan portfolio with the following breakdown: 60% investment grade (PD: 0.1%, LGD: 40%), 30% BB-rated (PD: 1%, LGD: 55%), and 10% CCC-rated (PD: 15%, LGD: 75%). What is the total expected annual credit loss?',
+    q('You lend $90 million to safe companies, where 0.1% won’t pay. You lend $10 million to shaky ones, where 15% won’t. You get nothing back from those. What will you probably lose?',
       [
-        '$174,000, found by adding the three default probabilities together and applying them to the full portfolio at once',
-        '$1,289,000, found by weighting each segment\'s loss by its share of the portfolio rather than by its dollar amount',
-        '$489,000, counting only the CCC-rated segment, on the view that investment-grade loans carry no expected loss at all',
-        '$1,314,000, found as (0.001 x 0.4 x $60M) + (0.01 x 0.55 x $30M) + (0.15 x 0.75 x $10M) = $24K + $165K + $1,125K'
+        'About $90,000',
+        'About $15 million',
+        'About $100,000',
+        'About $1.6 million'
       ],
       3,
-      'Correct: Investment grade: $60M x 0.001 x 0.40 = $24,000. BB-rated: $30M x 0.01 x 0.55 = $165,000. CCC-rated: $10M x 0.15 x 0.75 = $1,125,000. Total: $1,314,000. Notice that the CCC-rated segment is only 10% of the portfolio but accounts for 86% of expected losses, credit risk is heavily concentrated in the lowest-quality borrowers.'
+      '$90,000 from the safe ones, and $1.5 million from the shaky ones. The small pile does almost all the damage.'
     ),
   
     // Step 18, Simulation Finale
@@ -1219,7 +1216,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Credit Risk & Default Probability', [
+    summaryCards('Who Won’t Pay You Back?', [
       { takeaway: 'Expected Loss = PD x LGD x EAD', detail: 'Probability of Default measures likelihood; Loss Given Default measures severity; Exposure at Default measures scale. Together they quantify expected credit loss. Lehman\'s $600B default with 91% LGD was catastrophic precisely because all three factors were extreme.' },
       { takeaway: 'Credit ratings lag; market spreads lead', detail: 'Rating agencies maintained Lehman\'s A rating until 5 days before the largest bankruptcy in history. CDS spreads had signaled danger for months. Sophisticated risk managers trust market signals over ratings during deteriorating conditions.' },
       { takeaway: 'Concentration risk is the silent killer', detail: 'Lehman had 4x equity in mortgage exposure. Diversification reduces individual borrower risk but cannot protect against sector-wide downturns. Hard concentration limits, enforced proactively, are the most important credit risk control.' }
@@ -1227,7 +1224,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Credit Risk & Default Probability',
+      'Who Won’t Pay You Back?',
       'Operational & Liquidity Risk',
       'You\'ll explore the risks that don\'t come from markets or borrowers, the risks from inside your own firm. From the Knight Capital $440M glitch to Silicon Valley Bank\'s historic bank run, you\'ll learn why operational and liquidity failures can destroy firms faster than any market crash.',
       25
@@ -1256,18 +1253,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 5, OPERATIONAL & LIQUIDITY RISK
   // ═══════════════════════════════════════════════════════════════
-  L(5,'Operational & Liquidity Risk',45,[
+  L(5,'$440 Million Gone in 45 Minutes',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Operational & Liquidity Risk',
-      'On August 1, 2012, Knight Capital deployed untested trading software that sent millions of erroneous orders to the market. In exactly 45 minutes, the firm lost $440 million, more than its entire market capitalization. Knight Capital went from a $365 million company to effectively bankrupt before lunch. Meanwhile, in March 2023, Silicon Valley Bank experienced the fastest bank run in history, $42 billion withdrawn in 10 hours, after depositors saw the bank\'s unrealized losses on social media.',
-      'By the end of this lesson, you\'ll understand how operational failures (internal breakdowns in systems, people, and processes) and liquidity crises (inability to meet obligations or sell assets) can destroy firms faster than any market crash.',
+      '$440 Million Gone in 45 Minutes',
+      'On August 1, 2012, Knight Capital turned on some new trading software. It went haywire. 45 minutes later, $440 million was gone.',
+      'Learn how companies hurt themselves, and what happens when cash runs out.',
       'Split diagram showing operational risk (gears breaking) and liquidity risk (water draining) as interconnected threats',
-      { type: 'comparison', title: 'Two Disasters, Measured in Minutes and Hours', rows: [{ label: 'Knight Capital, operational failure', value: '$440M lost in 45 minutes', explain: 'Divide it out: $440 million over 45 minutes is about $163,000 gone every second, and the whole firm was only worth $365 million that morning. The software passed the point of no return before a human could finish reading the alert.' }, { label: 'Silicon Valley Bank, liquidity failure', value: '$42B withdrawn in 10 hours', explain: 'That is roughly $70 million leaving every minute, and not one person had to stand in a line to do it. A phone tap moved sums that in 2007 would have needed a queue around the block for a week.' }, { label: 'Common thread', value: 'Destruction outran the response', explain: 'Neither firm was wrong about where markets were heading. Both simply could not act inside the window they were given, 45 minutes and 10 hours, so the speed of the failure, not the size of the bet, is what killed them.' }], footer: 'Operational and liquidity risk strike faster than any market crash.', sentiment: 'negative' }
+      { type: 'comparison', title: 'Two Ways to Go Down Fast', rows: [{ label: 'Knight Capital', value: '$440 million in 45 minutes', explain: 'Its own software did it.' }, { label: 'Silicon Valley Bank', value: '$42 billion in 1 day', explain: 'Everybody wanted their money back at once.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -1284,33 +1281,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Operational Risk)
     teachingSlide(
       'Operational risk',
-      'When the Danger Comes From Inside',
+      'When You’re Your Own Problem',
       [
-        'Operational risk is the chance of losing money from failed internal processes, people, systems, or outside events. It starts inside the firm. The Basel Committee sorts it into seven types, from fraud to system failures.',
-      'Knight Capital, Barings, and Societe Generale, which lost $7.2 billion to trader Jerome Kerviel, all had one weak point and no working controls. Defense has three lines: daily business, independent risk teams, and internal audit.'
+        'Operational risk is when your own people or computers mess up. It’s worse if only one person knows how it all works. That’s key person risk.',
+        'So use three lines of defense: the team, the checkers, and the people who check the checkers. A backup plan is called business continuity planning (BCP).',
       ],
       [
-        { term: 'Operational Risk', definition: 'The risk of loss from inadequate or failed internal processes, people, systems, or external events. Includes fraud, system failures, process breakdowns, and human error.', example: 'Knight Capital\'s $440M loss from untested software, Barings\' collapse from Nick Leeson\'s fraud, Societe Generale\'s $7.2B loss from trader Kerviel bypassing controls.' },
-        { term: 'Three Lines of Defense', definition: 'A governance framework: (1) Business units own and manage risk, (2) Risk management/compliance provides oversight, (3) Internal audit provides independent assurance.', example: 'A trader proposes a strategy (1st line), risk management checks it against limits (2nd line), and audit reviews the process quarterly (3rd line).' },
-        { term: 'Key Person Risk', definition: 'The operational risk that critical knowledge, access, or authority is concentrated in a single individual, creating a single point of failure.', example: 'Barings collapsed because Nick Leeson alone controlled trading and settlements in Singapore. No one else understood his positions or could have caught the fraud.' },
-        { term: 'Business Continuity Planning (BCP)', definition: 'Planning and preparation to ensure critical business functions can continue during and after a disaster or disruption.', example: 'After 9/11 destroyed offices near the World Trade Center, firms with off-site backups reopened in days. Those without took weeks or never returned.' }
+        { term: 'Operational Risk', definition: 'The risk that your own people, computers or rules mess up.', example: 'You lock yourself out of your own house.' },
+        { term: 'Three Lines of Defense', definition: 'The team is careful, a second group checks them, and a third group checks everybody.', example: 'You check your homework, your parent checks it, and then your teacher does.' },
+        { term: 'Key Person Risk', definition: 'Only one person knows how something works. What if they quit?', example: 'Only Grandma knows the cookie recipe, and she never wrote it down.' },
+        { term: 'Business Continuity Planning (BCP)', definition: 'A plan to keep going when something breaks.', example: 'You keep a flashlight by the bed in case the power goes out.' }
       ],
       'Three Lines of Defense diagram: First line (green) = business operations and risk ownership. Second line (amber) = risk management and compliance oversight. Third line (red) = internal audit providing independent assurance. Arrows show reporting lines to senior management and the board.',
       undefined,
-      { type: 'flow', title: 'The Three Lines of Defense', nodes: [{ label: 'First line', value: 'Business units own the risk', color: '#10B981', sprite: 'briefcase', explain: 'The people doing the work own the risk in it, so this is where mistakes are born, and that is expected. Knight\'s own engineers pushed the update to eight servers and missed one. No framework stops a first line error, it only decides how expensive one gets.' }, { label: 'Second line', value: 'Risk and compliance set limits', color: '#F59E0B', sprite: 'lock', explain: 'This is the line Knight never built. An automatic halt at $5 million of unexplained loss would have ended the whole story at roughly 1% of $440 million, and it would have fired in seconds, not in 45 minutes.' }, { label: 'Third line', value: 'Internal audit verifies both', color: '#EF4444', sprite: 'magnifier', explain: 'Audit checks the other two lines on a schedule, not live. Kerviel hid $73 billion of positions at Societe Generale for over two years before audit reached him, which is exactly the gap the third line cannot close on its own.' }], footer: 'When any one line goes quiet, operational disasters follow.', sentiment: 'positive', sprite: 'safety-net' },
+      { type: 'flow', title: 'Who Should Catch the Mistake?', nodes: [{ label: 'The team', value: '“Did we test it?”', sprite: 'magnifier', explain: 'They’re supposed to catch it first.' }, { label: 'The checkers', value: '“Is there an off switch?”', sprite: 'shield', explain: 'They make the rules and the limits.' }, { label: 'The people who check the checkers', value: '“Does any of this work?”', sprite: 'check-badge', explain: 'They look at everything all over again.' }] },
       {
-        hint: 'Press each of the three lines. They are not three copies of the same job, and one of them is the line Knight Capital never built.',
-        recap: 'Operational risk starts inside the firm, so the first line will always slip: the entire job of the second and third lines is to catch that slip while it is still cheap. Knight lost $440 million because nothing automatic stopped a bug at $5 million. Notice that the VaR you built in lesson 3 would not have flagged any of this, because VaR measures how far markets move, and here the danger was the firm\'s own code.',
+        recap: 'Somebody always messes up. So have someone to catch it, and a big off switch.',
       }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'Knight Capital lost $440 million in 45 minutes due to a software deployment error. Which of the Three Lines of Defense failed most critically?',
-      ['First line alone, since the traders on the desk should have spotted the erroneous orders the moment they began','Second line alone, since risk management owns the kill switch and bears the entire fault for not installing one','Third line alone, since internal audit is expected to watch every trade in real time and stop anomalies as they appear','All three lines failed, but the absence of second-line automated controls and a kill switch was the most critical failure'],
+      'Knight lost $440 million in 45 minutes. Which line of defense let it happen?',
+      ['Just the team, because they turned it on','Just the checkers, who should have stopped it','Just the people who check the checkers','All three, and nothing shut it off in time'],
       3,
-      'Correct. While all three lines showed weaknesses, the most critical failure was at the second line, the complete absence of automated risk monitoring that should have detected anomalous trading volumes within seconds and triggered an automatic halt. First-line errors (the deployment mistake) will always happen; the purpose of second and third line controls is to catch and contain them before they become catastrophic.',
-      'While that line did fail, the most critical gap was across all three lines, particularly the absence of second-line automated monitoring and kill switches. Operational risk management recognizes that first-line errors are inevitable; the system must be designed so that second and third line controls catch them before they cause catastrophic damage.'
+      'The team missed it. The checkers missed it. And there was no good off switch.',
+      'The team missed it. The checkers missed it. And there was no good off switch.'
     ),
   
     // Step 5, Interactive Graph (Liquidity Risk)
@@ -1412,23 +1408,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order the SVB collapse timeline from first to last',[
-      'SVB deposits surge to $190B during tech boom (2020-2021)',
-      'Fed raises rates aggressively, SVB bonds lose $17B in value (2022)',
-      'SVB sells bonds at $1.8B loss and announces capital raise (March 8, 2023)',
-      'VCs tell portfolio companies to pull deposits; $42B withdrawn (March 9)',
-      'FDIC seizes SVB, 2nd largest bank failure in U.S. history (March 10)'
+    ds('How did Silicon Valley Bank fall? What’s first?',[
+      'People put piles of money in the bank',
+      'The bank buys long bonds with it',
+      'Interest rates shoot up, and the bonds drop',
+      'The bank sells some, and loses $1.8 billion',
+      'Everybody wants their money back at once'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You\'re the CTO of a trading firm preparing to deploy a major software update to the live trading system. The update has been tested in staging but not under full market load. The trading desk is pressuring you to deploy before market open tomorrow for a time-sensitive opportunity. What do you do?',[
-      {label:'Deploy to production immediately, the trading desk needs it and staging tests passed',outcome:'This is exactly what Knight Capital did. Staging tests don\'t replicate production conditions. Untested deployment under market pressure destroyed Knight Capital in 45 minutes. Trading opportunities come and go; a catastrophic software failure is permanent.',correct:false},
-      {label:'Deploy to a single server first (canary deployment), monitor for 24 hours under live market conditions, then roll out to all servers if no anomalies are detected',outcome:'Correct. Canary deployments limit the blast radius of any failure. Running on one server under live conditions catches bugs that staging misses. The 24-hour monitoring period provides confidence before full rollout. This is industry best practice after Knight Capital\'s cautionary tale.',correct:true},
-      {label:'Skip the update entirely, the risk isn\'t worth it',outcome:'Avoiding all software updates is not sustainable. The correct approach is controlled, phased deployment with monitoring and kill switches, not avoidance. Risk management is about managing risk, not eliminating all action.',correct:false}
+    sc('Your team wants to turn on new trading software tomorrow morning. It passed the small tests, but you’ve never tried it on a busy day. What do you do?',[
+      {label:'Turn it on everywhere',outcome:'Knight Capital flipped the switch, and lost $440 million before lunch.',correct:false},
+      {label:'Try it on one computer first, and watch it',outcome:'Right. If it breaks, it only breaks a little.',correct:true},
+      {label:'Never change the software again',outcome:'Old software breaks too. Just go slowly.',correct:false}
     ]),
   
     // Step 14, Slider Prediction
-    sl('What percentage of SVB\'s total deposits ($190B) were withdrawn in the single-day bank run on March 9, 2023?',5,50,22,'%'),
+    sl('Silicon Valley Bank had about $173 billion of people’s money. They took out $42 billion in one day. What part is that?', 1, 60, 24, '%', '42 out of 173 is about 24%. That’s almost a quarter, in one day.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -1453,15 +1449,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('A mid-sized bank has the following characteristics: 85% of deposits are uninsured, 60% of assets are in long-term bonds purchased at low interest rates, and the depositor base is concentrated in one industry (crypto companies). Interest rates have been rising sharply. Using what you\'ve learned about SVB, which combination of factors makes this bank most vulnerable?',
+    q('A bank’s customers aren’t insured. It bought long bonds, and then rates went up. And all its customers work in the same business. How worried are you?',
       [
-        'Only the uninsured deposit share matters, since the bond losses and the depositor concentration pose no real danger on their own',
-        'All three factors create extreme vulnerability: uninsured deposits incentivize runs, long-term bonds will have unrealized losses from rate increases, and industry concentration means depositors will act together',
-        'Only the bond portfolio matters here, because the deposits are perfectly safe and a concentrated depositor base carries no extra risk',
-        'Rising rates are simply good news for this bank, since it can charge more on loans and that easily offsets every other weakness'
+        'A little, because only the first one matters',
+        'Very, because each one makes the others worse',
+        'A little, because long bonds are always safe',
+        'Not at all, because high rates help banks'
       ],
       1,
-      'This bank mirrors SVB\'s exact vulnerability profile. High uninsured deposits mean depositors have strong incentive to withdraw at the first sign of trouble. Long-term bonds purchased at low rates will have massive unrealized losses as rates rise. Concentrated depositors in one industry will communicate and act together, just as SVB\'s tech depositors did via social media. All three factors must be addressed simultaneously.'
+      'They all hear the same bad news, and they all want out. And the bank can’t sell its bonds for enough.'
     ),
   
     // Step 18, Simulation Finale
@@ -1503,7 +1499,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Operational & Liquidity Risk', [
+    summaryCards('$440 Million Gone in 45 Minutes', [
       { takeaway: 'Operational risk: the enemy within', detail: 'Losses from failed processes, people, and systems. Knight Capital ($440M in 45 min), Barings (£827M from fraud), Societe Generale ($7.2B from rogue trading). The Three Lines of Defense, business operations, risk management, and internal audit, must work together.' },
       { takeaway: 'Liquidity risk: the speed of destruction', detail: 'SVB lost $42 billion in deposits in 10 hours, the fastest bank run ever. Combining uninsured deposits, concentrated depositor base, long-duration assets, and social media created perfect conditions for a digital-age bank run.' },
       { takeaway: 'Preparation before the crisis, not during it', detail: 'Kill switches prevent Knight Capital disasters. Liquidity buffers and depositor diversification prevent SVB disasters. Real-time monitoring and crisis drills ensure you can respond at the speed the modern financial system demands.' }
@@ -1511,7 +1507,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Operational & Liquidity Risk',
+      '$440 Million Gone in 45 Minutes',
       'Options & Hedging Strategies',
       'You\'ll learn how to use options to protect portfolios from risk, puts, calls, collars, and more. Plus the story of how LTCM\'s Nobel Prize-winning hedge fund used options brilliantly until it lost $4.6 billion in weeks.',
       30
@@ -1540,18 +1536,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 6, OPTIONS & HEDGING STRATEGIES
   // ═══════════════════════════════════════════════════════════════
-  L(6,'Options & Hedging Strategies',50,[
+  L(6,'Insurance for Your Stocks',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Options & Hedging Strategies',
-      'In 1998, Long-Term Capital Management (LTCM), a hedge fund run by two Nobel Prize-winning economists and a former Salomon Brothers vice chairman, lost $4.6 billion in less than four months. Their sophisticated options and derivatives strategies, leveraged 25-to-1, nearly collapsed the entire global financial system. The Federal Reserve had to organize a $3.6 billion bailout by 14 major banks to prevent systemic meltdown.',
-      'By the end of this lesson, you\'ll understand how options work as risk management tools, master key hedging strategies (protective puts, covered calls, collars), and learn from LTCM\'s catastrophic failure why even perfect hedging math can destroy you when leverage and liquidity collide.',
+      'Insurance for Your Stocks',
+      'Two Nobel Prize winners helped run a fund. It borrowed about $25 for every $1 it had. In 1998, it lost $4.6 billion in 4 months.',
+      'Learn how to buy insurance on a stock, and what it costs.',
       'Options payoff diagram showing protective put and collar strategies with profit/loss zones highlighted',
-      { type: 'comparison', title: 'Options: Your Portfolio Insurance', rows: [{ label: 'Stock Price', value: 'Profit', explain: 'Read the picture as one trade seen at every possible ending price: sideways is where the stock finishes, up and down is what you keep. Nothing here is a forecast, it is the same position priced out at $50, $100 and $150 all at once.' }, { label: 'Loss', value: 'Unhedged Stock', explain: 'The bare stock line just keeps falling. Nothing on this chart stops it, so a $100 share can take all $100 from you, and that straight diagonal is what every other line on the page is trying to bend.' }, { label: 'Protective Put', value: 'Loss limited by put', explain: 'Notice where the put line goes flat and stays flat. Below $90 every extra dollar of loss is handed back to you, so a crash to $50 and a slip to $89 cost you the same $13.' }, { label: 'Collar', value: 'Gain capped', explain: 'The collar line has a ceiling as well as a floor. You sold your own upside to pay for the floor, so a jump to $150 pays you exactly what a jump to $110 pays: $10, and not a cent more.' }], sentiment: 'positive' }
+      { type: 'comparison', title: 'Your $100 Stock Drops to $50', rows: [{ label: 'No insurance', value: 'You lose $50', explain: 'Ouch.' }, { label: 'With insurance', value: 'You lose $13', explain: 'You paid $3 for the right to sell at $90.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -1568,33 +1564,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide (Options Fundamentals)
     teachingSlide(
       'Options fundamentals',
-      'Calls, Puts, and the Power of Asymmetric Protection',
+      'Pay a Little, Worry Less',
       [
-        'An option is the right, not the duty, to trade at a set strike price. A call buys, a put sells. Own stock at $100, buy a $90 put for $3: max loss $13, the $10 gap plus premium.',
-      'If it crashes to $50, you sell at $90, saving $37. A put is insurance. Black-Scholes, Myron Scholes\' Nobel formula, prices options; fear lifts premiums. The VIX, S&P 500 fear gauge, hit 82 in the COVID crash, March 2020.'
+        'A put option lets you sell at a set price, even in a crash. A call option lets you buy at one. The cost is the premium.',
+        'Say you pay $3 to sell your $100 stock for $90. You can’t lose more than $13. It costs more when implied volatility is high.',
       ],
       [
-        { term: 'Put Option', definition: 'The right, not the duty, to sell an asset at a set strike price before a deadline. Insurance against price drops.', example: 'A put on Apple with a $170 strike costs $5. You can still sell at $170 even if the stock falls to $100.' },
-        { term: 'Call Option', definition: 'The right, not the duty, to buy an asset at a set strike price before a deadline. Profit if prices rise, or earn income.', example: 'A call on Tesla with a $250 strike costs $10. You profit above $260, the strike plus premium, and risk only $10.' },
-        { term: 'Premium', definition: 'What you pay to buy an option. It is the buyer\'s maximum loss and the seller\'s maximum gain.', example: 'During calm markets, a 5% out-of-the-money S&P 500 put might cost 1-2% of portfolio value. During panics, the same put can cost 8-15%.' },
-        { term: 'Implied Volatility', definition: 'The market\'s forecast of future price volatility, extracted from current option prices. Higher implied volatility means more expensive options.', example: 'When VIX jumps from 15 to 80 (as in March 2020), option premiums roughly quintuple, making it extremely expensive to buy protection during a crisis.' }
+        { term: 'Put Option', definition: 'The right to sell at a set price before a deadline. You don’t have to.', example: 'It’s like insurance on your phone. If it breaks, you still get paid.' },
+        { term: 'Call Option', definition: 'The right to buy at a set price before a deadline. You don’t have to.', example: 'You pay $20 to hold a $300 bike at that price for a month.' },
+        { term: 'Premium', definition: 'What the option costs. You don’t get it back.', example: 'You pay for car insurance every month, even if you never crash.' },
+        { term: 'Implied Volatility', definition: 'How much people think the price will jump around. More jumping means pricier options.', example: 'Flood insurance costs more next to a river.' }
       ],
       'Options payoff diagram: X-axis is stock price at expiration, Y-axis is profit/loss. Long call shows unlimited upside above strike minus premium, maximum loss equals premium. Long put shows increasing profit as stock falls below strike minus premium, maximum loss equals premium.',
       undefined,
-      { type: 'comparison', title: 'Put Option Payoff Diagram', rows: [{ label: 'Stock Price', value: '+$', explain: 'Sideways is the stock price on the day the option expires, up is your profit. Every number in this lesson, the $3, the $37, the $13, is just one point on this one line.' }, { label: '-$', value: '$0', explain: 'The zero line is break even, and this put does not cross it until the stock hits $87: the $90 strike minus the $3 you paid. The stock has to fall 13 percent before the insurance starts actually paying you.' }, { label: 'Strike: $90', value: 'Put profit', explain: '$90 is the hinge of the whole picture. Right of it the line is flat and the put does nothing, left of it the line climbs a dollar for every dollar the stock drops. All of the protection you bought lives on one side of that number.' }, { label: 'Stock falls below strike', value: 'Max loss = premium ($3)', explain: 'The most the option itself can ever cost you is the $3 you handed over on day one. That is 3 percent of a $100 share, and it is the whole price of a floor you are hoping never to stand on.' }, { label: 'Stock at $100. Buy $90 put for $3.', value: 'If stock drops to $50: Sell at $90. Profit = $90 - $50 - $3 = $37', explain: 'The stock lost $50 and the put made back $37, so your real dent is $13. Count it the short way: $10 falling from $100 down to the $90 strike, plus the $3 premium, and the other $37 of that crash was never yours to lose.' }, { label: 'If stock rises to $120: Put expires worthless. Loss = $3 premium', value: 'See detail', explain: 'Here you were right about the market and still paid $3, which is what makes hedging hard to keep doing. But the share gained $20, so you finished $17 ahead, and the $3 was the year\'s rent on not being wiped out.' }], sentiment: 'positive' },
+      { type: 'comparison', title: 'You Paid $3 to Sell at $90 (Example)', rows: [{ label: 'It drops from $100 to $50', value: 'You lose $13', explain: 'You get $90 for it, not $50.' }, { label: 'It stays at $100', value: 'You lose $3', explain: 'That’s what the insurance cost.' }, { label: 'It goes up to $120', value: 'You make $17', explain: 'You didn’t need the insurance. Lucky you!' }], sentiment: 'positive' },
       {
-        hint: 'Press the labels on this payoff diagram. Each one opens the arithmetic behind that part of the line, including $87, the price where the put finally starts paying you back.',
-        recap: 'Read the two ends of this line together: $3 is the whole price of the floor, and $13 is the worst a $100 share can now do to you. That is the real trade, you never delete a risk, you rent a floor under it, and the rent is cheapest while nobody wants one. LTCM skipped the rent and borrowed 25 times its money instead, so the moment liquidity walked out, the exact thing lesson 5 warned you about, there was no floor left to stand on.',
+        recap: 'You can’t delete a risk, but you can pay to cap it. It’s cheapest when nobody’s scared.',
       }
     ),
   
     // Step 4, Embedded Micro-Check
     microCheck(
-      'You own 100 shares of a stock at $150 each. You buy a protective put with a $140 strike price for $4 per share. If the stock crashes to $100, what is your total loss?',
-      ['$5,000, the full stock decline','$1,400, ($150-$140+$4) x 100 = $1,400','$400, just the premium','$14 per share, stock decline to strike plus premium'],
+      'You own 100 shares at $150. You pay $4 a share for the right to sell at $140. It crashes to $100! How much do you lose?',
+      ['$5,000','$1,400','$400','$14,000'],
       1,
-      'Correct! Your loss has three components per share: (1) the stock falls from $150 to your put\'s strike of $140, losing $10, (2) you pay $4 in premium. But the put protects you from any decline below $140. So per share: $10 (decline to strike) + $4 (premium) = $14. Total: $14 x 100 = $1,400. Without the put, your loss would be ($150-$100) x 100 = $5,000. The put saved you $3,600.',
-      'Not quite. The protective put limits your downside to the strike price. Per share: stock declines from $150 to the put strike of $140 (loss of $10) plus the $4 premium = $14 per share. Below $140, the put compensates you dollar-for-dollar. Total loss: $14 x 100 = $1,400 instead of $5,000 without the put.'
+      'You lose $10 a share down to $140, plus the $4 you paid. $14 times 100 is $1,400.',
+      'You lose $10 a share down to $140, plus the $4 you paid. $14 times 100 is $1,400.'
     ),
   
     // Step 5, Interactive Graph (Hedging Strategies)
@@ -1696,22 +1691,22 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag and Drop
-    ds('Order these hedging strategies from most downside protection to least',[
-      'Protective put, maximum loss limited to (current price - strike) + premium',
-      'Collar, downside protected to put strike, upside capped at call strike',
-      'Covered call, small income cushion from premium, but no real downside floor',
-      'Unhedged stock, full exposure to unlimited downside'
+    ds('How does insurance on a stock work? What’s first?',[
+      'You own a stock at $100',
+      'You pay $3 to be able to sell at $90',
+      'The stock crashes to $50',
+      'You sell it for $90 anyway'
     ]),
   
     // Step 13, Scenario Simulation
-    sc('You manage a $500 million equity portfolio. The VIX is currently at 13 (very low, indicating calm markets). Your CIO asks if you should buy protective puts now or wait until volatility rises. What do you recommend?',[
-      {label:'Wait, the VIX is low so there\'s no danger. Save the premium cost.',outcome:'This is the insurance paradox trap. Low VIX is exactly when protection is cheapest. Waiting until the VIX spikes to 30+ means paying 3-5x more for the same protection, or finding it unavailable at any price during extreme panics. Goldman Sachs bought protection during calm markets; those who waited paid dearly or couldn\'t buy at all.',correct:false},
-      {label:'Buy puts now while premiums are cheap, low VIX means protection is at its most affordable, and crises always come eventually',outcome:'Correct. This is the disciplined approach that separates Goldman Sachs from its competitors. Buying protection when VIX is at 13 costs roughly 1-2% of portfolio value per year. The same protection during a VIX of 40+ costs 5-8%. In finance, you buy insurance before the house is on fire.',correct:true},
-      {label:'Use a collar instead, sell calls to fund the puts and get zero-cost protection',outcome:'This is also a strong approach and even better if you can tolerate capping upside. A zero-cost collar during low VIX is an excellent strategy, you get downside protection for free. In practice, this is the most popular institutional hedging strategy for exactly this reason.',correct:true}
+    sc('The stock market’s calm, and insurance is cheap. Your boss says, “Let’s wait until it gets scary, and buy it then.” What do you say?',[
+      {label:'“Good idea, we’ll save money.”',outcome:'By then, everybody wants it, and the price shoots up.',correct:false},
+      {label:'“Let’s buy it now, while it’s cheap.”',outcome:'Right. You don’t buy fire insurance when the house is on fire.',correct:true},
+      {label:'“Let’s give up some gains to pay for it.”',outcome:'That works too. It’s called a collar. You pay less, but you can’t win as big.',correct:true}
     ]),
   
     // Step 14, Slider Prediction
-    sl('LTCM\'s total derivatives position had a notional value exceeding $1.25 trillion. What was the fund\'s actual equity capital in billions?',1,20,5,'$B'),
+    sl('A fund has $5 billion of its own. It borrows $25 for each $1 it has. How many billions did it borrow?', 5, 200, 125, ' billion', '5 times 25 is 125. That fund with the Nobel Prize winners borrowed about that much.'),
   
     // Step 15, True/False Rapid Set
     tf([
@@ -1736,15 +1731,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('A hedge fund runs a strategy that is long $1 billion in emerging market bonds and short $1 billion in U.S. Treasuries, at 20:1 leverage. The fund manager says the strategy is "perfectly hedged, we\'re market neutral." Using what you\'ve learned from LTCM, what is the critical flaw in this analysis?',
+    q('A fund bets $1 billion that risky bonds go up, and $1 billion that safe ones go down. “They cancel out, so we’re safe!” What could go wrong?',
       [
-        'There is no flaw, a long position offset by an equal short position is always market neutral by definition, so the manager is correct that the strategy carries no directional risk regardless of how leveraged it is',
-        'The hedge assumes emerging market bonds and U.S. Treasuries are inversely correlated, but during a crisis, correlations break down, investors flee emerging markets AND pile into Treasuries, causing losses on both legs simultaneously, amplified 20x by leverage',
-        'The only real flaw is that 20:1 leverage is too low, the manager should use 40:1 or more, since a fully hedged market-neutral book has almost no risk and higher leverage simply multiplies a safe spread into a larger profit',
-        'The flaw is that U.S. Treasuries themselves might default, so the short leg is the dangerous side, while the long emerging market bonds are actually the safe haven that protects the fund if rates move against it'
+        'Nothing, because the two bets cancel out',
+        'In a panic, both bets can lose at once',
+        'They should just borrow even more money',
+        'The US government might stop paying'
       ],
       1,
-      'This is exactly LTCM\'s mistake. The fund assumes its long and short positions offset each other, but this only works when historical correlations hold. During a crisis (like Russia\'s 1998 default or 2008), investors sell risky assets and buy safe havens simultaneously. The long position loses money AND the short position loses money as Treasuries rally. At 20:1 leverage, a 5% move on each leg = 200% loss on equity. The "perfect hedge" becomes a perfect storm.'
+      'In a panic, people dump risky bonds and run to safe ones. So the fund loses twice.'
     ),
   
     // Step 18, Simulation Finale
@@ -1786,7 +1781,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Options & Hedging Strategies', [
+    summaryCards('Insurance for Your Stocks', [
       { takeaway: 'Three core hedging strategies', detail: 'Protective puts (limit downside, pay premium), covered calls (earn income, cap upside), collars (limit downside AND cap upside, low/zero cost). Goldman Sachs used collars to survive 2008; LTCM\'s complex strategies failed because they ignored basic risk limits.' },
       { takeaway: 'The insurance paradox: buy protection when it\'s cheap', detail: 'VIX at 12-15 = cheap hedges. VIX at 40+ = expensive hedges (5-8x normal). The best risk managers buy protection during calm markets when nobody thinks they need it. Waiting until a crisis is like buying fire insurance while your house burns.' },
       { takeaway: 'LTCM: leverage and correlation destroy hedges', detail: 'Two Nobel laureates, 25:1 leverage, $4.6 billion lost in 4 months. Historical correlations broke during the 1998 Russian crisis, every "uncorrelated" position moved together. Leverage amplified manageable losses into existential ones. The math was right; the assumptions about reality were wrong.' }
@@ -1794,7 +1789,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Options & Hedging Strategies',
+      'Insurance for Your Stocks',
       'Fixed Income Risk & Duration',
       'You\'ll master the unique risks of bonds and fixed income, duration, convexity, and yield curve risk. Plus how the Federal Reserve\'s interest rate decisions create trillions in gains and losses across the bond market.',
       30
@@ -1822,18 +1817,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 7, FIXED INCOME RISK & DURATION
   // ═══════════════════════════════════════════════════════════════
-  L(7,'Fixed Income Risk & Duration',50,[
+  L(7,'The Safe Bonds That Sank a Bank',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Fixed Income Risk & Duration',
-      'In March 2023, Silicon Valley Bank collapsed in just 48 hours, the second-largest bank failure in U.S. history. The cause? $91 billion in long-duration bonds that lost over $15 billion in value when the Fed raised interest rates at the fastest pace in 40 years. SVB\'s management ignored the most fundamental rule of fixed income: duration risk.',
-      'By the end of this lesson, you\'ll understand how bond prices move inversely to interest rates, what duration and convexity measure, and why SVB\'s failure to hedge duration risk destroyed a $212 billion bank in a weekend.',
+      'The Safe Bonds That Sank a Bank',
+      'Silicon Valley Bank bought $91 billion of super safe bonds. Every one of them was going to pay. They sank the bank anyway.',
+      'Learn why bonds drop when interest rates go up.',
       'Bond price vs. yield curve showing inverse relationship, with duration as the slope of the price-yield curve',
-      { type: 'comparison', title: 'Bond Price vs. Interest Rate', rows: [{ label: 'Interest Rate (%)', value: 'Bond Price ($)', explain: 'These two sit on a seesaw, and it is arithmetic, not mood. A bond pays a fixed dollar coupon forever, so the only way its yield can climb to match new bonds is for the price you pay for that coupon to fall.' }, { label: 'Low rates = High price', value: 'High rates = Low price', explain: 'In 2021 SVB was buying on the left side, paying high prices for 1.5% coupons. By 2023 the identical bonds sat on the right side. Nothing about them had changed except the rate on the bonds issued that morning.' }, { label: 'SVB: $91B in long bonds', value: 'Rates rose 5% -> $15B+ losses', explain: 'Put that $15 billion next to the roughly $16 billion of equity holding the bank up. The bonds never defaulted, every dollar of principal was still coming, but it was coming years later and depositors wanted cash in March 2023.' }, { label: 'Duration', value: 'See detail', explain: 'Duration is the number that turns this seesaw into a prediction. It tells you how many percent you lose per 1% rate rise before you have lost anything, which means SVB could have priced its own collapse in advance.' }], sentiment: 'positive' }
+      { type: 'flow', title: 'How Safe Bonds Sank a Bank', nodes: [{ label: 'It buys long bonds', value: 'They pay under 2%', sprite: 'bank', explain: 'Rates were really low back then.' }, { label: 'Rates shoot up', value: 'New bonds pay over 4%', sprite: 'chart-up', explain: 'So who wants the old ones?' }, { label: 'The old bonds drop', value: 'Down about $15 billion', sprite: 'chart-down', explain: 'They still pay. They’re just worth less.' }, { label: 'People get scared', value: '$42 billion leaves in a day', sprite: 'bank-run', explain: 'The bank has to shut down.' }] }
     ),
   
     // Step 2, Stakes Card
@@ -1850,33 +1845,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide (Core Concept)
     teachingSlide(
       'The fundamentals',
-      'How Interest Rates Move Bond Prices',
+      'Rates Go Up, Bonds Go Down',
       [
-        'When interest rates rise, bond prices fall. Bonds pay fixed coupons, so if you hold a bond paying 2% and new bonds pay 5%, yours only sells at a discount, until its yield matches 5%.',
-      'Duration, a bond\'s sensitivity to rates, predicts the hit: 7 year duration means about 7% lost if rates rise 1%. SVB held 6-8 year durations when rates rose 5%. Convexity, the curve duration misses, means real losses run smaller.'
+        'Your bond pays 2%. New ones pay 5%. Nobody wants yours, so its price drops. That’s interest rate risk.',
+        'Duration says how much. If it’s 7, you lose about 7% when rates go up 1%. Convexity makes that guess better. Wait until the end, and you earn the yield to maturity (YTM).',
       ],
       [
-        { term: 'Duration', definition: 'A bond\'s price sensitivity to interest rates, measured in years. If rates move 1%, the price moves about that many percent.', example: 'A bond with duration of 5 years will lose approximately 5% if interest rates rise by 1%. SVB\'s portfolio had durations of 6-8 years.' },
-        { term: 'Convexity', definition: 'A measure of the curvature of the price-yield relationship. It captures the non-linear price changes that duration alone misses, especially for large interest rate moves.', example: 'Two bonds with identical duration of 5 years but different convexity will perform differently if rates move by 3%, higher convexity means smaller losses.' },
-        { term: 'Yield to Maturity (YTM)', definition: 'The yearly return if you hold a bond to maturity. It counts coupons, current price, the payout at the end, and time left.', example: 'A bond purchased at $950 with $1,000 face value paying 4% coupons with 5 years to maturity has a YTM of approximately 5.1%.' },
-        { term: 'Interest Rate Risk', definition: 'The risk that changes in interest rates will reduce the market value of fixed income securities. Longer-duration bonds carry more interest rate risk.', example: 'When the Fed raised rates by 5 percentage points in 2022-2023, long-duration Treasury bonds lost over 30% of their market value.' }
+        { term: 'Duration', definition: 'How much a bond’s price moves when rates move 1%.', example: 'On a long seesaw, the end moves a lot. On a short one, it only moves a little.' },
+        { term: 'Convexity', definition: 'A small fix. The price moves in a curve, not a straight line.', example: 'The map says 10 miles in a straight line. But the road bends.' },
+        { term: 'Yield to Maturity (YTM)', definition: 'What you make each year if you keep the bond until the end.', example: 'You pay $95 now. You get $100 at the end, plus the interest.' },
+        { term: 'Interest Rate Risk', definition: 'The risk that rates go up, and your bond’s price drops.', example: 'You bought a phone for $800. Next week, the new one’s $500. Good luck selling yours.' }
       ],
       'A dual-axis chart showing the inverse bond price/yield curve on the left, and a duration sensitivity bar chart on the right comparing 2-year, 5-year, 10-year, and 30-year Treasury bonds. Arrows show SVB\'s position concentrated in the high-duration zone.',
       undefined,
-      { type: 'grid', title: 'Duration Sensitivity: Price Change per 1% Rate Increase', items: [{ label: '-2%', color: '#0f172a', sprite: 'coin', explain: 'A full point of Fed tightening and this bond barely flinches: two cents on the dollar. Your money comes back in two years and gets reinvested at the new higher rate, so the market hardly marks you down at all.' }, { label: '2-Year', color: '#b862ed', sprite: 'stopwatch', explain: 'About two years of waiting, so about 2% of price at risk per point. This is where a bank parks money it might need on any given Tuesday, and it is where SVB parked almost none of its $91 billion.' }, { label: '-5%', color: '#10b981', sprite: 'crack', explain: 'Two and a half times the loss of the 2-year, for two and a half times the duration. The damage is not random: it tracks years of waiting, one for one, which is what makes duration usable as a forecast.' }, { label: '5-Year', color: '#94a3b8', sprite: 'clock', explain: 'Call this the moderate choice, then run the actual 2022 numbers on it: 5 years times 5 points of hikes is about 25% gone. Once the Fed moves that far, nothing in the portfolio is moderate.' }, { label: '-7%', color: '#f59e0b', sprite: 'chart-down', explain: 'This is the SVB row. Their book averaged 6 to 8 years, so every single point the Fed added shaved about 7% off $91 billion, roughly $6 billion a point, and the Fed added more than five of them.' }, { label: '10-Year', color: '#ef4444', sprite: 'calendar', explain: 'Ten years to maturity but only about 7 years of duration, because the coupons arrive along the way and pull the average wait forward. Duration is almost always shorter than maturity, which is why you cannot read risk off the maturity alone.' }, { label: '-18%', color: '#ef4444', sprite: 'flame', explain: 'One percentage point of rates, eighteen percent of your money. That is not a typo. At this end of the grid a government bond stops behaving like a savings account and starts behaving like a leveraged bet on the Fed.' }, { label: '30-Year', color: '#3b82f6', sprite: 'hourglass', explain: 'Eighteen years of duration, nine times the sensitivity of the 2-year, in exchange for maybe one extra point of yield. That lopsided trade is why the TLT long-bond fund fell 39% from its 2020 peak to its 2023 trough.' }], sentiment: 'positive', sprite: 'scale-tip' },
+      { type: 'bars', title: 'Rates Go Up 1%. How Much Do You Lose? (Example)', items: [{ label: '2-year bond', value: 2, displayValue: '2%', sprite: 'bill', explain: 'You get your money back soon, so it hardly matters.' }, { label: '5-year bond', value: 5, displayValue: '5%', sprite: 'bill', explain: 'You’re stuck with it a bit longer.' }, { label: '10-year bond', value: 8, displayValue: '8%', sprite: 'bill', explain: 'That’s a long time to earn too little.' }, { label: '30-year bond', value: 18, displayValue: '18%', sprite: 'bill', explain: 'You’re stuck with it for 30 years. Ouch.' }], sentiment: 'negative' },
       {
-        hint: 'Press any tile in this grid. Each pair is one bond and the bite that a single 1% rate rise takes out of it, and I will show you which pair SVB was actually sitting in.',
-        recap: 'Duration is the multiplier between a rate move and your loss: years of duration times points of rate move equals percent of money gone. SVB carried about 7 and the Fed delivered 5, so roughly 35% of a $91 billion portfolio vanished while every bond stayed perfectly good and paid on time. Lesson 6 taught you hedging as insurance you buy before you need it, and this is the case where nobody bought any: a pay-fixed swap cuts duration without selling a single bond, and SVB held zero.',
+        recap: 'Long bonds swing more. Multiply the duration by how far rates move, and that’s about what you lose.',
       }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'A bond has a duration of 8 years. If interest rates rise by 2%, approximately how much will the bond\'s price decline?',
+      'Your bond has a duration of 8. Rates go up 2%. About how much does its price drop?',
       ['8%', '16%', '2%', '10%'],
       1,
-      'Correct! Duration gives you the approximate percentage price change per 1% rate move. Duration of 8 x 2% rate increase = approximately 16% price decline. This is exactly the kind of math that destroyed SVB, their long-duration bonds suffered massive losses when rates rose by 5%.',
-      'Not quite. Duration tells you the approximate percentage change per 1% move in rates. So duration of 8 means ~8% loss per 1% rate increase. For a 2% increase, multiply: 8 x 2 = approximately 16% price decline.'
+      '8 times 2 is 16.',
+      '8 times 2 is 16.'
     ),
   
     // Step 5, Interactive Graph
@@ -1973,24 +1967,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag Sort
-    ds('Put the SVB collapse events in chronological order:', [
-      'SVB deposits surge to $189B during 2020-2021 tech boom',
-      'SVB invests $91B in long-duration bonds at 1.5-2% yields with no hedges',
-      'Fed begins hiking rates from 0% in March 2022',
-      'SVB unrealized losses reach $17B, exceeding total equity of $16B',
-      'SVB announces $1.8B realized loss on forced bond sale (March 8, 2023)',
-      'Depositors withdraw $42B in 24 hours, FDIC seizes SVB (March 10, 2023)'
+    ds('How can you lose money on a safe bond? What’s first?', [
+      'You buy a bond that pays 2%',
+      'Rates go up',
+      'New bonds pay 5%',
+      'Nobody will pay full price for yours',
+      'You need cash, so you have to sell',
+      'You sell it for less than you paid'
     ]),
   
     // Step 13, Scenario
-    sc('You manage a $500M bond portfolio for a regional bank. Interest rates are at 1% and the Fed signals potential hikes. Your portfolio has an average duration of 8 years. What do you do?', [
-      { label: 'Keep the portfolio as-is, rates might not rise, and longer duration means higher yields now', outcome: 'This is exactly what SVB did. When rates rose 5%, an 8-year duration portfolio would lose approximately 40% of its value. You\'re gambling the bank\'s solvency on rates staying low.', correct: false },
-      { label: 'Shorten duration to 3 years using interest rate swaps and sell long-dated bonds', outcome: 'Excellent risk management. Shortening duration through swaps and rebalancing reduces your rate sensitivity dramatically. A 3-year duration means only ~3% loss per 1% rate rise vs. ~8%. You preserve the bank\'s capital.', correct: true },
-      { label: 'Move everything to 30-year bonds for maximum yield', outcome: 'Catastrophic. 30-year bonds have duration near 18 years. A 5% rate rise would cause ~90% paper losses. This would make SVB\'s failure look modest by comparison.', correct: false }
+    sc('You take care of a bank’s bonds. Rates are at 1%, and they’re about to go up. Your bonds have a duration of 8. What do you do?', [
+      { label: 'Keep them, because rates might not go up', outcome: 'If rates go up 5%, you’d lose about 40%.', correct: false },
+      { label: 'Trade some for shorter bonds', outcome: 'Right. With a duration of 3, you’d lose about 15%, not 40%.', correct: true },
+      { label: 'Buy 30-year bonds, because they pay more', outcome: 'Those swing the most. This is the worst time to own them.', correct: false }
     ]),
   
     // Step 14, Slider
-    sl('A $200 million bond portfolio has a duration of 6 years. If rates rise by 3%, approximately how much value (in millions) will the portfolio lose?', 10, 100, 36, '$M'),
+    sl('You have $200 million of bonds, with a duration of 6. Rates go up 3%. About how many millions do you lose?', 5, 100, 36, ' million', '6 times 3 is 18%. And 18% of $200 million is $36 million.'),
   
     // Step 15, True/False
     tf([
@@ -2015,15 +2009,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Question
-    q('A pension fund has liabilities with a duration of 15 years. It currently holds a bond portfolio with a duration of 8 years. If interest rates drop by 2%, what happens to the fund\'s financial position?',
+    q('You owe people money far in the future, so what you owe has a duration of 15. Your bonds have a duration of 8. Rates drop 2%. Are you better off?',
       [
-        'It improves, bond prices rise when rates fall, so the rising asset value lifts the fund regardless of what happens to its liabilities',
-        'It worsens, liabilities grow faster (15 x 2% = 30%) than assets (8 x 2% = 16%), creating a larger funding gap',
-        'Nothing changes, rate moves affect only the bond portfolio and never touch the present value of a pension fund\'s future liabilities',
-        'It stays the same because the gain on the bonds and the rise in liabilities are always equal and cancel each other out exactly'
+        'Yes, because your bonds went up about 16%',
+        'No, because what you owe went up even more',
+        'Nothing changed, because you own the same bonds',
+        'Yes, because low rates are good for everybody'
       ],
       1,
-      'When rates fall 2%, the pension fund\'s assets gain ~16% (duration 8 x 2%), but its liabilities grow by ~30% (duration 15 x 2%). The fund is worse off because liabilities grew faster than assets. This is a classic duration mismatch, the same concept that destroyed SVB, but in reverse. The solution is duration matching: align asset duration with liability duration.'
+      'When rates drop, both go up. Your bonds went up 16%, but what you owe went up 30%.'
     ),
   
     // Step 18, Simulation Finale
@@ -2065,7 +2059,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Fixed Income Risk & Duration', [
+    summaryCards('The Safe Bonds That Sank a Bank', [
       { takeaway: 'Bond prices and interest rates move inversely', detail: 'When rates rise, bond prices fall. Duration measures the sensitivity: a duration of N years means approximately N% price change per 1% rate move. SVB\'s 6-8 year duration portfolio was devastated by a 5% rate hike.' },
       { takeaway: 'Duration is the #1 fixed income risk metric', detail: 'Duration tells you how much pain a rate change will cause. Convexity refines the estimate for large moves. Together they form the foundation of fixed income risk management.' },
       { takeaway: 'Hedge duration or accept the consequences', detail: 'SVB had zero hedges on $91 billion in long-duration bonds. JPMorgan used $2T+ in interest rate swaps. One bank collapsed; the other thrived. Hedging is not optional.' },
@@ -2074,7 +2068,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Fixed Income Risk & Duration',
+      'The Safe Bonds That Sank a Bank',
       'Enterprise Risk Management',
       'Learn how organizations build comprehensive risk frameworks that integrate market, credit, operational, and strategic risks into a unified system. Study how firms like Goldman Sachs and Toyota manage risk across entire enterprises.',
       15
@@ -2103,18 +2097,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 8, ENTERPRISE RISK MANAGEMENT
   // ═══════════════════════════════════════════════════════════════
-  L(8,'Enterprise Risk Management',50,[
+  L(8,'The Loss Nobody Added Up',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Enterprise Risk Management',
-      'In 2012, JPMorgan\'s "London Whale" trades lost $6.2 billion in just six weeks. The irony? JPMorgan was considered the gold standard of risk management. The losses occurred in a division specifically designed to hedge the bank\'s overall risk, but traders exploited gaps between risk silos. Enterprise Risk Management (ERM) exists to prevent exactly this kind of failure.',
-      'By the end of this lesson, you\'ll understand how ERM frameworks integrate all risk types into a unified system, why risk silos are dangerous, and how the best firms build a risk culture that catches problems before they become catastrophes.',
+      'The Loss Nobody Added Up',
+      'In March 2021, two big deals at Credit Suisse blew up in the same month. Two years later, the whole bank was sold for $3.2 billion.',
+      'Learn how big companies add up all their risks, and what happens if they don’t.',
       'Enterprise risk framework diagram showing the three lines of defense model with interconnected risk categories flowing into a central ERM dashboard',
-      { type: 'bars', title: 'Enterprise Risk Management Framework', items: [{ label: '1st Line', value: 20, displayValue: '20%', sprite: 'flame' }, { label: 'Business Units', value: 40, displayValue: '40%', sprite: 'factory' }, { label: 'Own the risk', value: 60, displayValue: '60%', sprite: 'key' }, { label: '2nd Line', value: 80, displayValue: '80%', sprite: 'magnifier' }, { label: 'Risk & Compliance', value: 100, displayValue: '100%', sprite: 'book' }, { label: 'Oversee the risk', value: 120, displayValue: '120%', sprite: 'check-badge' }], sentiment: 'positive', sprite: 'shield' }
+      { type: 'comparison', title: 'Credit Suisse’s Awful March', rows: [{ label: 'Archegos', value: '$5.5 billion lost', explain: 'One customer couldn’t pay up.' }, { label: 'Greensill', value: '$10 billion frozen', explain: 'People couldn’t get their money out.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -2131,33 +2125,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide
     teachingSlide(
       'The framework',
-      'What Is Enterprise Risk Management?',
+      'Who’s Adding It Up?',
       [
-        'Enterprise Risk Management (ERM) means handling all risks across a whole company, not just financial ones. It breaks silos. The COSO ERM framework, updated in 2017, sets five components: governance and culture, strategy, performance, review, and reporting.',
-      'Three Lines of Defense splits duties: business units own risks (1st), risk and compliance oversee (2nd), internal audit assures (3rd). Risks cascade: a pandemic breaks supply chains, cuts revenue, drains staff. Recall 2008, COVID-19 and the 2023 banking crisis.'
+        'Every team watches its own risks. But who adds them all up? That’s enterprise risk management (ERM).',
+        'The bosses pick a risk appetite, which is how much risk is okay. The three lines of defense keep everybody inside it. And the COSO framework is a checklist for doing all this.',
       ],
       [
-        { term: 'Enterprise Risk Management (ERM)', definition: 'A comprehensive, organization-wide approach to identifying, assessing, managing, and monitoring all categories of risk in an integrated framework, aligned with the organization\'s strategy and objectives.', example: 'Toyota\'s ERM framework identified single-source supplier dependencies before the 2011 tsunami, enabling faster recovery than competitors.' },
-        { term: 'Three Lines of Defense', definition: 'Three layers: business teams manage risk (1st), risk and compliance set rules and check them (2nd), internal audit reviews both independently (3rd).', example: 'In JPMorgan\'s London Whale incident, the 2nd line (risk oversight) failed to catch the CIO\'s positions because it operated under separate risk models.' },
-        { term: 'Risk Appetite', definition: 'How much risk, and what kinds, a company will take to reach its goals. It marks the limit for acceptable risk taking.', example: 'A conservative pension fund might set risk appetite at max 5% annual loss probability, while a hedge fund might accept 20%.' },
-        { term: 'COSO Framework', definition: 'The Committee of Sponsoring Organizations framework is the most widely used ERM standard globally, providing principles and guidance for designing and implementing enterprise risk management.', example: 'COSO\'s 2017 update emphasized integrating ERM with strategy and performance, not treating it as a compliance exercise.' }
+        { term: 'Enterprise Risk Management (ERM)', definition: 'Looking at every risk in the whole company at once.', example: 'Your parents add up everybody’s spending, not just yours.' },
+        { term: 'Three Lines of Defense', definition: 'The team is careful, a second group checks them, and a third group checks everybody.', example: 'You check your homework, your parent checks it, and then your teacher does.' },
+        { term: 'Risk Appetite', definition: 'How much risk a company is okay with.', example: 'Some people love roller coasters. Some people want the merry-go-round.' },
+        { term: 'COSO Framework', definition: 'A well-known checklist for handling risk in a company.', example: 'A pilot goes down a checklist before every flight.' }
       ],
       'A pyramid diagram: Board & C-Suite at top (set risk appetite), middle layer shows the Three Lines of Defense flowing left to right, bottom layer shows all risk categories (market, credit, operational, strategic, reputational, cyber, compliance) feeding into a central ERM dashboard. Arrows show upward risk reporting and downward risk limits.',
       undefined,
-      { type: 'grid', title: 'Three Lines of Defense Model', items: [{ label: 'Board / C-Suite', color: '#0f172a', sprite: 'compass', explain: 'These people never place a single trade, yet they sign the one document that caps every trade in the building. At Credit Suisse the board signed it and then let the desks write their own version.' }, { label: 'Sets Risk Appetite', color: '#b862ed', sprite: 'scales', explain: 'This is where a feeling gets turned into a number you can check. A pension fund writes down 5 percent, a hedge fund writes down 20 percent. Under the line you act freely, over it you need permission.' }, { label: '1st Line', color: '#a451e6', sprite: 'bolt', explain: 'Everyone who can actually lose money sits in this row. Bruno Iksil was 1st line, and he was effectively grading his own homework because nobody above him was checking the same numbers.' }, { label: 'Business owns risk', color: '#94a3b8', sprite: 'briefcase', explain: 'Owning it means the profit and the loss land on the same desk. The moment a desk keeps the bonus and sends the loss upstairs, this layer has already stopped working.' }, { label: 'Traders, managers', color: '#10b981', sprite: 'stock-ticker', explain: 'The people touching the position see trouble first, often days before it reaches any report. That makes 1st line the fastest warning system a firm owns, and the easiest one to talk over.' }, { label: '2nd Line', color: '#f59e0b', sprite: 'safety-net', explain: 'This row exists to say no to the people who bring in the revenue, which is exactly why it caves so often. Goldman said no to Archegos days earlier than Credit Suisse did, and those few days were worth $5.5 billion.' }, { label: 'Risk oversight', color: '#ef4444', sprite: 'bar-chart', explain: 'Oversight only counts if it adds the desks together. Two divisions each holding 9 percent of capital against one client both look fine alone, and together they are 18 percent, which is firm ending.' }, { label: 'CRO, compliance', color: '#1e293b', sprite: 'certificate', explain: 'The CRO holds the one number nobody else holds: total exposure across the whole firm. JPMorgan\'s CIO ran its own VaR model, so that combined number never existed, and $6.2 billion built up in the blank space.' }], sentiment: 'positive', sprite: 'ladder' },
+      { type: 'flow', title: 'Three Teams, One Customer (Example)', nodes: [{ label: 'Team one lends', value: '$2 billion', sprite: 'handshake', explain: '“That’s under our limit.”' }, { label: 'Team two lends', value: '$2 billion', sprite: 'handshake', explain: '“Same here.”' }, { label: 'Team three lends', value: '$1.5 billion', sprite: 'handshake', explain: '“We’re fine too.”' }, { label: 'Add it up', value: '$5.5 billion', sprite: 'calculator', explain: '“Wait, WHAT?”' }] },
       {
-        hint: 'Every tile in this stack is pressable. Press one to see who that layer answers to, and what it was doing while the London Whale position grew.',
-        recap: 'One idea carries the whole lesson: risk only counts if somebody adds it up. The VaR you built in lesson 3 is only honest when every desk computes it the same way, and JPMorgan\'s CIO computed its own, so $6.2 billion hid in the space between two sets of numbers.',
+        recap: 'Every team can be under its limit, and the bank can still sink. Somebody has to add it all up.',
       }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'JPMorgan\'s London Whale lost $6.2 billion in the Chief Investment Office, a division designed to hedge risk. What ERM failure allowed this?',
-      ['The traders were not qualified', 'The CIO operated in a separate risk silo with different VaR models and less oversight than trading desks', 'JPMorgan didn\'t use any risk management at all', 'The losses were caused by a computer glitch'],
+      'Three teams each lend $2 billion to the same customer. Each team’s limit is $3 billion. What’s the problem?',
+      ['Nothing, because every team is under its limit', 'Nobody noticed that it’s $6 billion all together', 'The limit for each team should be a lot higher', 'Banks aren’t allowed to share a customer'],
       1,
-      'Correct! The CIO operated as its own risk silo, separate VaR models, separate limits, and reduced oversight compared to trading desks. This is exactly the type of gap that ERM is designed to eliminate. An integrated enterprise-wide view would have flagged the CIO\'s massive positions much earlier.',
-      'Not quite. The London Whale losses happened because JPMorgan\'s CIO operated in its own risk silo. It used different VaR models and had less oversight than the trading desks. ERM should ensure all business units are measured with consistent risk metrics and subject to enterprise-wide limits.'
+      'Each team only sees its own $2 billion. If that customer can’t pay, the bank loses on all three.',
+      'Each team only sees its own $2 billion. If that customer can’t pay, the bank loses on all three.'
     ),
   
     // Step 5, Interactive Graph
@@ -2251,23 +2244,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag Sort
-    ds('Rank these ERM maturity levels from least to most mature:', [
-      'Ad hoc, risks managed reactively with no formal framework',
-      'Siloed, each department manages its own risks independently',
-      'Integrated, risks aggregated and reported enterprise-wide with consistent models',
-      'Optimized, ERM embedded in strategic planning, risk culture strong at all levels',
-      'Resilient, organization anticipates emerging risks and adapts proactively'
+    ds('A company gets better at handling risk. What’s first?', [
+      'It only fixes things after they break',
+      'Each team watches its own risks',
+      'Somebody adds all the risks up',
+      'The bosses check that number before big choices',
+      'They spot new risks before they hit'
     ]),
   
     // Step 13, Scenario
-    sc('You\'re the CRO of a mid-sized financial firm. The head of trading says her desk uses a different VaR model than the rest of the firm because "it better captures our unique risk profile." She argues that forcing a standard model would reduce accuracy. What do you do?', [
-      { label: 'Allow it, her argument about accuracy makes sense and she knows her desk best', outcome: 'This is how JPMorgan\'s London Whale happened. The CIO argued their portfolio was "different" and needed separate models. When the positions went wrong, the enterprise-wide view couldn\'t detect the $6.2B in building losses. Risk silos kill.', correct: false },
-      { label: 'Require the standard enterprise VaR model for reporting AND allow the desk-specific model for internal trading decisions', outcome: 'This is best practice. Enterprise-wide reporting must use consistent models so aggregated risk is meaningful. Individual desks can use supplemental models for their own decisions, but the enterprise view must be unified. This is what JPMorgan implemented after the London Whale.', correct: true },
-      { label: 'Replace all desk models with a single enterprise model immediately', outcome: 'Directionally right, but too rigid. Different desks genuinely have different risk characteristics. The solution is a standard reporting model for enterprise aggregation while allowing supplemental desk-level models for trading decisions. Balance consistency with accuracy.', correct: false }
+    sc('You’re in charge of risk at a bank. One team says, “We use our own math, because our deals are special.” What do you do?', [
+      { label: 'Let them, because they know their deals best', outcome: 'That’s how the London Whale stayed hidden.', correct: false },
+      { label: 'Let them, if they also report it the normal way', outcome: 'Right. They keep their math, and you can still add everybody up.', correct: true },
+      { label: 'Make everybody use the exact same math', outcome: 'You can add it up now. But they lose math that really does help them.', correct: false }
     ]),
   
     // Step 14, Slider
-    sl('Credit Suisse was acquired by UBS in 2023 for $3.2 billion. What was Credit Suisse\'s approximate peak market capitalization in billions?', 20, 150, 96, '$B'),
+    sl('Credit Suisse lost $5.5 billion on one customer. How many billions did UBS pay for the whole bank two years later?', 1, 40, 3, ' billion', 'It was $3.2 billion. That’s less than the bank lost on that one customer!'),
   
     // Step 15, True/False
     tf([
@@ -2292,15 +2285,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Question
-    q('Credit Suisse experienced the Archegos loss ($5.5B) and Greensill collapse ($10B frozen) in the SAME month, March 2021. What does this simultaneous failure reveal about Credit Suisse\'s ERM?',
+    q('Two big deals at your bank blow up in the same month. “That’s just bad luck!” says your boss. What do you ask?',
       [
-        'It was just bad luck, two completely unrelated events happened to land in the same month and no risk framework could have prevented that coincidence',
-        'The firm had no enterprise-wide risk aggregation, meaning no one saw that total firm exposure across counterparties was dangerously concentrated',
-        'Regulators caused both failures by forcing Credit Suisse into the Archegos and Greensill exposures against the wishes of its own risk team',
-        'The two events were actually the same trade booked twice, so it was really one loss that the firm mistakenly reported as two separate events'
+        '“Can we blame the people who make the rules?”',
+        '“Did anybody add up how much we could lose?”',
+        '“Should we make everybody’s limits even higher?”',
+        '“Can we just wait until our luck gets better?”'
       ],
       1,
-      'Two major risk events in the same month isn\'t bad luck, it\'s a diagnostic sign. An effective ERM framework would have aggregated counterparty exposure across all business lines, revealing that total firm risk was concentrated in a few high-risk counterparties. Goldman Sachs, with stronger ERM, exited Archegos positions days before Credit Suisse and limited its losses to $10M vs. Credit Suisse\'s $5.5B.'
+      'It might be bad luck once. But if nobody was adding it up, it’ll happen again.'
     ),
   
     // Step 18, Simulation Finale
@@ -2342,7 +2335,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Enterprise Risk Management', [
+    summaryCards('The Loss Nobody Added Up', [
       { takeaway: 'ERM integrates all risks into one framework', detail: 'Traditional siloed risk management misses correlations and cascading effects. ERM provides an enterprise-wide view that catches hidden concentrations and interconnected risks, like the London Whale or Credit Suisse\'s simultaneous Archegos and Greensill failures.' },
       { takeaway: 'Three Lines of Defense structures accountability', detail: '1st line: business units own risk. 2nd line: risk management oversees. 3rd line: internal audit verifies independently. When any line fails, as all three did at Credit Suisse, the organization is exposed.' },
       { takeaway: 'Risk culture is the invisible infrastructure', detail: 'At Goldman Sachs, risk concerns are escalated immediately, they exited Archegos days before Credit Suisse. At Credit Suisse, warnings were ignored. The difference wasn\'t frameworks or models, it was culture.' },
@@ -2351,7 +2344,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Enterprise Risk Management',
+      'The Loss Nobody Added Up',
       'Regulatory Frameworks & Basel III',
       'Discover how regulators wrote the rules of risk management after the 2008 crisis. Learn about Basel III capital requirements, Dodd-Frank stress testing, and why banks must hold billions in reserve capital.',
       15
@@ -2380,18 +2373,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 9, REGULATORY FRAMEWORKS & BASEL III
   // ═══════════════════════════════════════════════════════════════
-  L(9,'Regulatory Frameworks & Basel III',55,[
+  L(9,'Why Banks Need a Cushion',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Regulatory Frameworks & Basel III',
-      'Before 2008, Lehman Brothers operated at 31:1 leverage, for every $1 of capital, it held $31 in assets. When asset values fell just 3.2%, Lehman\'s entire equity was wiped out. After the crisis destroyed $22 trillion in global wealth and left 8.7 million Americans jobless, regulators rewrote the rules. Basel III now requires banks to hold dramatically more capital, pass annual stress tests, and maintain liquidity buffers, because the 2008 crisis proved that inadequate regulation can bring down the entire global economy.',
-      'By the end of this lesson, you\'ll understand the Basel III capital requirements, Dodd-Frank stress testing, the Volcker Rule, and why these regulations exist, told through the stories of the banks that made them necessary.',
+      'Why Banks Need a Cushion',
+      'In 2007, Lehman Brothers had about $31 of stuff for every $1 of its own. Even a little drop could wipe it out.',
+      'Learn the rules that make banks keep a cushion.',
       'Timeline of banking regulation from Basel I (1988) through Basel III (2010) and Dodd-Frank, showing increasing capital requirements after each crisis',
-      { type: 'flow', title: 'Evolution of Banking Regulation', nodes: [{ label: 'Basel I', color: '#0f172a', sprite: 'book', explain: 'The first time countries agreed on one capital rule at all. Before this, a bank in Tokyo and a bank in London could hold wildly different cushions and both call themselves safe.' }, { label: '1988', color: '#b862ed', sprite: 'calendar', explain: 'Twenty years before the crash. The rulebook still shaping banks in 2008 was written for a banking world that had no credit default swaps in it yet.' }, { label: '8% min capital', color: '#10b981', sprite: 'vault', explain: '8 percent, and every loan counted the same. Money lent to Apple and money lent to a two person startup demanded the identical cushion, which is exactly the flatness Basel II tried to fix.' }, { label: 'Basel II', color: '#94a3b8', sprite: 'calculator', explain: 'The fix for that flatness, and the source of the next disaster. Banks were handed the job of scoring their own risk with their own internal models.' }, { label: '2004', color: '#f59e0b', sprite: 'clock', explain: 'Four years before Lehman. The rule letting banks mark their own homework was barely broken in when the housing market turned.' }, { label: 'Risk-weighted', color: '#ef4444', sprite: 'scales', explain: 'A good idea that got gamed. Weighting a Treasury lower than a corporate loan is correct, but banks picked the weights, so the safest looking book was the one with the friendliest model.' }, { label: '2008 CRISIS', color: '#3b82f6', sprite: 'bank-run', explain: 'Lehman\'s own models still called it well capitalized in the week it filed for bankruptcy. That is what a rule graded by the people it constrains is worth.' }, { label: '$22T lost', sprite: 'chart-down', explain: '22 trillion dollars of global wealth and 8.7 million American jobs. Every percentage point in the capital stack you are about to see was priced against that bill.' }], sentiment: 'positive', sprite: 'certificate' }
+      { type: 'comparison', title: 'A Bank’s Stuff Drops From $100 to $95', rows: [{ label: 'With a $3 cushion', value: 'It’s broke', explain: 'It owes $97, and it only has $95.' }, { label: 'With a $10 cushion', value: 'It’s okay', explain: 'It owes $90, and it has $95.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -2408,33 +2401,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide
     teachingSlide(
       'The rules',
-      'Basel III: The Post-Crisis Regulatory Framework',
+      'Cushion, Cash and a Test',
       [
-        'Basel III, agreed in 2010, phased in by 2028, answers the 2008 crisis. Core equity capital (CET1), the safest kind, rose from 2% of risky assets under Basel II to 4.5%, plus a 2.5% buffer: 7%. JPMorgan holds roughly 13%.',
-      'Banks must hold enough easily sold assets for 30 days of stress and stable funding, unlike Bear Stearns and Northern Rock, plus 3% leverage. Dodd-Frank (2010) bans betting with deposits, tests banks against 10% unemployment, 50% crashes, 25% housing falls.'
+        'A bank’s own money is its cushion. It takes the losses first. The best kind is common equity tier 1 (CET1).',
+        'Banks also need cash for 30 bad days. That’s the liquidity coverage ratio (LCR). The Volcker rule stops them from gambling. Stress testing (CCAR) asks, “What if stocks drop by half?”',
       ],
       [
-        { term: 'Common Equity Tier 1 (CET1)', definition: 'The highest-quality form of bank capital, common stock and retained earnings. The CET1 ratio is a bank\'s CET1 capital divided by its risk-weighted assets. Basel III requires a minimum of 4.5% plus a 2.5% conservation buffer.', example: 'JPMorgan maintains a CET1 ratio around 13%, nearly double the Basel III minimum, providing a massive buffer against losses.' },
-        { term: 'Liquidity Coverage Ratio (LCR)', definition: 'A Basel III requirement that banks hold enough high-quality liquid assets (HQLAs) to cover net cash outflows for 30 days during a severe stress scenario.', example: 'During COVID-19\'s March 2020 market panic, banks with strong LCR ratios were able to meet massive withdrawal demands without fire-selling assets.' },
-        { term: 'Volcker Rule', definition: 'Part of the Dodd-Frank Act, it prohibits banks from engaging in proprietary trading (trading for their own profit with depositor-funded capital) and limits their investments in hedge funds and private equity.', example: 'Before the Volcker Rule, banks like Goldman Sachs earned billions from proprietary trading. Now those activities must be conducted by separate entities without access to federally insured deposits.' },
-        { term: 'Stress Testing (CCAR)', definition: 'An annual Federal Reserve exercise where major U.S. banks must demonstrate they can maintain adequate capital through a severely adverse economic scenario with rising unemployment, falling asset prices, and economic contraction.', example: 'In the 2023 CCAR, the severely adverse scenario included 10% unemployment, a 40% stock market decline, and a 38% drop in housing prices. All 23 tested banks passed.' }
+        { term: 'Common Equity Tier 1 (CET1)', definition: 'The bank’s own money. It’s the first thing to go when there’s a loss.', example: 'It’s like the airbag in a car. It gets squished, so you don’t.' },
+        { term: 'Liquidity Coverage Ratio (LCR)', definition: 'A rule that says a bank needs enough cash to get through 30 bad days.', example: 'You keep food at home in case there’s a big storm.' },
+        { term: 'Volcker Rule', definition: 'Banks can’t make big bets just to win money for themselves.', example: 'You’re holding your friend’s lunch money. You can’t bet it on a game.' },
+        { term: 'Stress Testing (CCAR)', definition: 'A test. Could this bank live through a really awful year?', example: 'A fire drill. You practice before there’s a fire.' }
       ],
       'Layered capital requirement diagram: CET1 4.5% base, plus 2.5% conservation buffer, plus 0-2.5% countercyclical buffer, plus 1-3.5% G-SIB surcharge for systemically important banks. Shows total requirements ranging from 7% for small banks to potentially 15%+ for the largest global banks.',
       undefined,
-      { type: 'grid', title: 'Basel III Capital Stack', items: [{ label: 'CET1 Minimum: 4.5%', color: '#0f172a', sprite: 'stack-cash', explain: 'The only layer made of pure owner money, common stock and retained earnings, the money that eats losses first. Basel II asked for 2 percent here. Doubling it to 4.5 is the single biggest change in the framework.' }, { label: 'Conservation Buffer: 2.5%', color: '#b862ed', sprite: 'safety-net', explain: 'You are allowed to spend this one, and that is the point. Drop into it and nobody shuts you down, you are just barred from dividends and bonuses until you refill it. It buys time instead of triggering a panic.' }, { label: 'Countercyclical: 0-2.5%', color: '#10b981', sprite: 'umbrella', explain: 'The only layer that moves. Regulators switch it on while lending is booming and switch it off in a bust: in 2020 they released it so banks could keep lending through COVID without breaching a minimum.' }, { label: 'G-SIB Surcharge: 1-3.5%', color: '#f59e0b', sprite: 'network', explain: 'A charge for being connected, not for being reckless. JPMorgan pays the top 3.5 percent because its failure would pull others down with it, so it carries extra capital for damage it would do to everyone else.' }, { label: '7%', color: '#ef4444', sprite: 'target', explain: 'Add the first two layers, 4.5 plus 2.5, and you get the floor an ordinary bank clears. The same bank could stand at 2 percent under Basel II, so the plain requirement more than tripled.' }, { label: 'min', color: '#94a3b8', sprite: 'check-badge', explain: 'Read that 7 as a floor, not a target. JPMorgan sits near 13 percent, almost double it, because a bank hugging the line fails the Fed stress test the moment projected losses are subtracted from it.' }, { label: '~15%+', color: '#ef4444', sprite: 'bank', explain: 'Stack all four layers near their maximum and the largest banks land past 15 percent, more than double the 7 percent floor. Same rulebook, very different bill.' }, { label: 'for', color: '#3b82f6', sprite: 'globe', explain: 'The word that finishes the sentence: for the G-SIBs. Being large is not what puts a bank up here, being wired into everyone else is, which is why only a handful of names carry the top rate.' }], sentiment: 'positive', sprite: 'ladder' },
+      { type: 'flow', title: 'What Big Banks Have to Do Now', nodes: [{ label: 'Keep a cushion', value: 'At least 7%', sprite: 'shield', explain: 'That’s 7% of the risky stuff they own.' }, { label: 'Keep some cash', value: 'For 30 bad days', sprite: 'stack-cash', explain: 'In case lots of people want their money back.' }, { label: 'Don’t gamble', value: 'The Volcker Rule', sprite: 'dice', explain: 'No big bets just for themselves.' }, { label: 'Pass a test', value: '“What if stocks drop by half?”', sprite: 'check-badge', explain: 'If a bank does badly, it has to keep more.' }] },
       {
-        hint: 'Press each block of the stack. The first two are the floor every bank has to clear, the second two are the surcharge you pay for being large and wired into everyone else.',
-        recap: 'Four layers, one floor: 4.5 plus 2.5 puts every bank at 7 percent, and the biggest stack their way past 15. The number that actually matters is the gap above the floor, because JPMorgan chooses to sit near 13 percent while a bank hugging 7 fails the stress test the first time losses get subtracted from it. Lesson 5 showed a solvent bank dying of illiquidity: the 30 day liquidity rule here is that lesson written into law.',
+        recap: 'The cushion takes the hit, the cash buys time, and the test checks both.',
       }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'Lehman Brothers operated at 31:1 leverage before its 2008 collapse. Under Basel III\'s minimum leverage ratio of 3%, what is the maximum leverage ratio a bank can operate at?',
-      ['31:1, same as Lehman', 'Approximately 33:1', 'Approximately 20:1', 'No more than 10:1'],
+      'One rule says a bank needs $3 of its own for every $100 of stuff. So how much stuff can it have for each $1?',
+      ['About $3', 'About $33', 'About $300', 'About $10'],
       1,
-      'Correct! A 3% leverage ratio means capital must be at least 3% of total assets, so max leverage is 100/3 = approximately 33:1. While this seems similar to Lehman\'s 31:1, the leverage ratio is a backstop. In practice, risk-weighted capital requirements (CET1 of 7%+) are far more binding, pushing effective leverage much lower. JPMorgan typically operates at about 10:1.',
-      'Think about it mathematically: a 3% leverage ratio means capital/assets >= 3%, so assets/capital <= 33:1. But this is just the backstop ratio. The risk-weighted CET1 requirements (7%+) are more restrictive in practice, keeping well-run banks at 8-12:1 leverage.'
+      '$100 divided by 3 is about $33. That’s close to what Lehman had! So big banks have stricter rules too.',
+      '$100 divided by 3 is about $33. That’s close to what Lehman had! So big banks have stricter rules too.'
     ),
   
     // Step 5, Interactive Graph
@@ -2533,24 +2525,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag Sort
-    ds('Put the evolution of banking regulation in chronological order:', [
-      'Basel I (1988), First international capital standard of 8%',
-      'Basel II (2004), Risk-weighted assets and internal models',
-      'Lehman Brothers collapse triggers global crisis (September 2008)',
-      'Dodd-Frank Act signed, Volcker Rule, stress testing (July 2010)',
-      'Basel III published, higher capital, liquidity rules (December 2010)',
-      'COVID-19 crash, Basel III banks survive, no major failures (March 2020)'
+    ds('How did the rules for banks grow? What’s first?', [
+      '1988: Countries agree that banks need a cushion',
+      '2004: The rules get fancier',
+      '2008: Lehman goes broke',
+      'July 2010: The US passes a huge new law',
+      'December 2010: Bigger cushions around the world',
+      '2020: COVID hits, and big banks hold up'
     ]),
   
     // Step 13, Scenario
-    sc('You\'re a bank CEO preparing for the Fed\'s annual stress test (CCAR). Your bank\'s CET1 ratio is currently 10.5%, above the 7% minimum. Your CFO suggests reducing capital to 8% to boost shareholder returns through buybacks. What do you decide?', [
-      { label: 'Reduce to 8%, still above the minimum, and shareholders want higher returns', outcome: 'Dangerous. In the CCAR stress test, the severe scenario could project losses that push you below 7%. If you fail CCAR at 8%, the Fed bars your dividends AND buybacks, exactly the opposite of what shareholders want. Banks like Citigroup learned this the hard way in 2014.', correct: false },
-      { label: 'Maintain at 10.5%, the buffer above the minimum is needed to absorb stress test losses and unexpected events', outcome: 'Smart decision. The 3.5% buffer above the 7% minimum gives you room to absorb projected CCAR losses and still pass. It also provides flexibility for real-world shocks that may not match the CCAR scenario. This is why JPMorgan maintains ~13% CET1 despite the 7% minimum.', correct: true },
-      { label: 'Increase to 15%, maximum safety', outcome: 'Safe but potentially excessive. While more capital is always safer, there\'s a cost: idle capital reduces return on equity. The optimal approach is a buffer above minimums that passes stress tests with headroom, not maximum possible capital. 10.5% achieves this balance well.', correct: false }
+    sc('You run a bank. Your cushion is 10.5%, and the rule says 7%. “Let’s cut it to 8%, and give the rest to our owners!” says your helper. What do you do?', [
+      { label: 'Do it, because 8% is still more than 7%', outcome: 'One bad year, and you’re under. Then you’re in big trouble.', correct: false },
+      { label: 'Leave it at 10.5%', outcome: 'Right. That extra 3.5% is what saves you in a bad year.', correct: true },
+      { label: 'Raise it to 20%, to be extra safe', outcome: 'Super safe! But the owners earn less on each dollar, so some might leave.', correct: false }
     ]),
   
     // Step 14, Slider
-    sl('Lehman Brothers operated at 31:1 leverage. What percentage decline in asset values would have been needed to wipe out ALL of Lehman\'s equity?', 1, 15, 3, '%'),
+    sl('Lehman had $31 of stuff for each $1 of its own. How far could its stuff drop before that $1 was gone?', 1, 40, 3, '%', '$1 out of $31 is about 3%. That’s a really thin cushion.'),
   
     // Step 15, True/False
     tf([
@@ -2575,15 +2567,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Question
-    q('In 2018, Congress passed the Economic Growth Act that relaxed Dodd-Frank stress testing requirements for banks with $100-250 billion in assets. SVB ($212B in assets) was one of the banks that benefited from this relaxation. What does SVB\'s 2023 collapse reveal about this decision?',
+    q('In 2018, the US made the tests easier for middle-sized banks. In 2023, one of them fell apart. What’s the lesson?',
       [
-        'The relaxation was fine, SVB\'s failure had nothing to do with the lighter stress testing and would have happened identically under the old rules',
-        'Mid-sized banks face the same risks as the largest banks but were subjected to less rigorous stress testing, creating a dangerous regulatory gap that SVB exploited',
-        'All banks should be deregulated, SVB shows that stress testing only gets in the way and that lighter rules across the board would have helped',
-        'Stress testing simply does not work at any bank size, so applying it to SVB would have made no difference to the eventual outcome anyway'
+        'The tests are useless, so we should get rid of them',
+        'A bank doesn’t have to be huge to do huge damage',
+        'Only the very biggest banks need any rules at all',
+        'Middle-sized banks should all be shut down now'
       ],
       1,
-      'SVB\'s collapse proved that risk doesn\'t respect asset-size thresholds. A $212 billion bank with massive duration risk, concentrated deposits, and no hedges needed exactly the kind of rigorous oversight that had been relaxed. After SVB, regulators proposed re-applying stricter standards to banks with $100B+ in assets. The lesson: regulatory thresholds create perverse incentives for banks to stay just below the line.'
+      'Silicon Valley Bank wasn’t one of the giants. People still pulled out $42 billion in a day.'
     ),
   
     // Step 18, Simulation Finale
@@ -2625,7 +2617,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Regulatory Frameworks & Basel III', [
+    summaryCards('Why Banks Need a Cushion', [
       { takeaway: 'Basel III tripled bank capital requirements', detail: 'Minimum CET1 went from ~2% to 7% (with conservation buffer). G-SIBs like JPMorgan hold 13%+. This extra capital is why banks survived COVID-19 without a single major failure.' },
       { takeaway: 'Dodd-Frank added stress tests and the Volcker Rule', detail: 'CCAR stress tests force banks to prove survival through severe scenarios annually. The Volcker Rule ended proprietary trading with depositor funds. Both were direct responses to 2008 failures.' },
       { takeaway: 'Regulation has gaps, SVB proved it', detail: 'The 2018 relaxation of stress testing for mid-sized banks allowed SVB ($212B) to operate with massive unhedged duration risk. Regulatory thresholds create incentives to stay just below the line.' },
@@ -2634,7 +2626,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Regulatory Frameworks & Basel III',
+      'Why Banks Need a Cushion',
       'Risk Management Capstone',
       'Put everything together in a comprehensive capstone that tests your mastery of all risk management concepts, from VaR and duration to ERM and regulation. Navigate a multi-crisis simulation and prove you can think like a Chief Risk Officer.',
       20
@@ -2663,18 +2655,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 10, RISK MANAGEMENT CAPSTONE
   // ═══════════════════════════════════════════════════════════════
-  L(10,'Risk Management Capstone',60,[
+  L(10,'You’re in Charge Now',60,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Risk Management Capstone',
-      'From Barings Bank in 1995 to SVB in 2023, the story of finance is the story of risk. Every major financial catastrophe, LTCM, Enron, AIG, Lehman Brothers, the London Whale, Credit Suisse, shares the same root cause: someone, somewhere, failed to identify, measure, or manage risk. You\'ve spent 9 lessons building your risk management toolkit. Now it\'s time to prove you can use it all.',
-      'In this capstone, you\'ll face a comprehensive multi-crisis simulation that tests every concept you\'ve learned, VaR, duration, ERM, stress testing, and regulatory compliance. Think like a CRO. The entire firm is counting on you.',
+      'You’re in Charge Now',
+      'In 2021, one customer fell apart at a bunch of banks. Goldman Sachs hardly lost a thing. Credit Suisse lost $5.5 billion.',
+      'Put it all together, and look after a whole bank.',
       'A comprehensive risk dashboard showing VaR, duration, capital ratios, liquidity metrics, and ERM heat map for a major financial institution navigating a multi-crisis scenario',
-      { type: 'bars', title: 'CRO Risk Dashboard', items: [{ label: 'CET1 Ratio', value: 47, displayValue: '$47M', sprite: 'vault' }, { label: '13.2%', value: 135, displayValue: '135%', sprite: 'check-badge' }, { label: 'Min: 7.0%', value: 60, displayValue: '60%', sprite: 'safety-net' }, { label: '1-Day 99% VaR', value: 80, displayValue: '80%', sprite: 'stopwatch' }, { label: 'Limit: $75M', value: 100, displayValue: '100%', sprite: 'lock' }, { label: 'Duration', value: 120, displayValue: '120%', sprite: 'hourglass' }], sentiment: 'positive', sprite: 'compass' }
+      { type: 'comparison', title: 'Same Customer, Same Week', rows: [{ label: 'Goldman Sachs', value: 'Hardly lost a thing', explain: 'It sold early.' }, { label: 'Morgan Stanley', value: 'Lost $911 million', explain: 'Ouch.' }, { label: 'Credit Suisse', value: 'Lost $5.5 billion', explain: 'It sold too late.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -2691,41 +2683,31 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide (Comprehensive Review)
     teachingSlide(
       'The complete toolkit',
-      'Integrating Everything: The CRO\'s Framework',
+      'What Does the Risk Boss Do?',
       [
-        'A chief risk officer blends tools: VaR, or value at risk, for normal days, stress testing for crises, duration for rate moves, Expected Shortfall for the worst days. VaR missed 2008; SVB needed LCR, the liquidity rule.',
-      'Structure turns numbers into action: ERM, or enterprise risk management, for the firm-wide view, Three Lines of Defense for accountability, Basel III and Dodd-Frank rules, and culture. Goldman Sachs acted on Archegos warnings; Credit Suisse did not.'
+        'A CRO (chief risk officer) is the one who asks, “What if we’re wrong?” No single number can answer that, so they look at a few.',
+        'The numbers, the people and the rules work together. That’s an integrated risk framework. They also check the risk-adjusted return: is this win worth the risk?',
       ],
       [
-        { term: 'CRO (Chief Risk Officer)', definition: 'The senior executive responsible for identifying, measuring, managing, and monitoring all risks across the organization. Reports to the CEO and Board. Must balance risk protection with enabling profitable business activities.', example: 'After the London Whale, JPMorgan elevated the CRO role with direct board access and authority to override business unit risk decisions. The CRO\'s independence is critical to effectiveness.' },
-        { term: 'Risk-Adjusted Return', definition: 'A measure of investment return that accounts for the amount of risk taken to achieve it. Common metrics include the Sharpe Ratio (return per unit of volatility) and RAROC (return on risk-adjusted capital).', example: 'A fund returning 15% with 30% volatility (Sharpe 0.5) is inferior on a risk-adjusted basis to a fund returning 10% with 10% volatility (Sharpe 1.0), despite the lower absolute return.' },
-        { term: 'Integrated Risk Framework', definition: 'A comprehensive approach that combines quantitative tools (VaR, stress tests, duration), organizational structures (ERM, Three Lines of Defense), and regulatory compliance into a unified risk management system.', example: 'JPMorgan\'s integrated risk framework monitors market risk (VaR), credit risk (counterparty exposure), operational risk (incident tracking), and liquidity risk (LCR) on a single dashboard, updated in real-time.' }
+        { term: 'CRO (Chief Risk Officer)', definition: 'The person in charge of everything that could go wrong at a company.', example: 'On a trip, it’s the friend who packed the first aid kit.' },
+        { term: 'Risk-Adjusted Return', definition: 'How much you make, compared to how much risk you took.', example: 'You can win $5 on an easy bet, or $6 on a scary one. The easy one’s better.' },
+        { term: 'Integrated Risk Framework', definition: 'The numbers, the people and the rules, all working together.', example: 'A car has brakes, seat belts and speed limits. You want all three.' }
       ],
       'A comprehensive CRO dashboard showing: quantitative metrics (VaR gauge, duration bar, CET1 ratio, LCR ratio), organizational elements (Three Lines of Defense status, risk appetite utilization), and regulatory compliance (CCAR status, Basel III metrics). All elements connected to a central "Enterprise Risk View" that aggregates into a single risk score.',
       undefined,
-      { type: 'grid', title: 'What sits on a CRO dashboard', items: [
-        { label: 'VaR', value: 'Normal-day risk', sprite: 'dice', explain: 'VaR only covers the ordinary 99 days out of 100. About the hundredth day it says nothing at all, and the hundredth day is the one that took LTCM apart in 1998.' },
-        { label: 'Stress tests', value: 'Crisis risk', sprite: 'flame', explain: 'Stress testing is how you put a number on that hundredth day. CCAR shocks rates, stocks and unemployment at the same time, because in 2008 they all moved together instead of taking turns.' },
-        { label: 'Duration', value: 'Rate sensitivity', sprite: 'scale-tip', explain: 'Duration turns a rate move into a price loss. SVB sat on $91B of long bonds with zero rate swaps, so when rates rose the whole move landed on its own balance sheet.' },
-        { label: 'CET1 ratio', value: 'Loss absorption', sprite: 'shield', explain: 'CET1 is the money that can be wiped out without anyone outside the bank losing a cent. The floor is 7.0 percent and this dashboard reads 13.2 percent, so roughly six points of losses can land before a breach.' },
-        { label: 'LCR', value: 'Liquidity survival', sprite: 'stack-cash', explain: 'This is the only tile that asks whether you can hand money back this month. SVB was still passing its capital tests in the week it died, because capital and cash on hand are two different questions.' },
-        { label: 'Three Lines of Defense', value: 'Who owns what', sprite: 'network', explain: 'The whole point is that nobody grades their own homework. Leeson at Barings ran the trades and the settlements, so his own book was the only record, and £827M fit inside it.' },
-        { label: 'Risk appetite', value: 'The board-set ceiling', sprite: 'target', explain: 'Every limit on the dashboard, including the $75M VaR cap, traces back to one board decision about how much risk the firm will carry. Without that ceiling written down, a limit is just a number someone argues up after a good quarter.' },
-        { label: 'CCAR and Basel III', value: 'The regulatory floor', sprite: 'book', explain: 'A floor is the least you are allowed to do, not the goal. SVB passed its rules right up to the end, which is why the other seven tiles sit above the legal minimum rather than on it.' },
-      ], footer: 'Same Archegos exposure: Goldman lost $10M, Credit Suisse lost $5.5B.', sentiment: 'positive', sprite: 'briefcase' },
+      { type: 'flow', title: 'Four Questions to Ask', nodes: [{ label: 'What’s a bad day?', value: 'VaR', sprite: 'chart-down', explain: 'It tells you about your worst likely day.' }, { label: 'What’s an awful year?', value: 'A stress test', sprite: 'bolt', explain: 'Pretend stocks drop by half.' }, { label: 'What if rates jump?', value: 'Duration', sprite: 'scale-tip', explain: 'It tells you how far your bonds would drop.' }, { label: 'What if everybody wants out?', value: 'Cash', sprite: 'stack-cash', explain: 'Do you have enough for 30 bad days?' }] },
       {
-        hint: 'Press any tile on the dashboard. Each one is a separate question a CRO asks every morning, and each one has a firm that died for skipping it.',
-        recap: 'Eight tiles, and no single one of them would have saved you. Goldman and Credit Suisse held the same Archegos exposure and read the same kind of numbers: $10M lost against $5.5B, a 550 times gap that came from acting on the dashboard rather than from owning it. Lesson 9 handed you the 7.0 percent regulatory floor, and this is what the floor was for: it is where you start, and the other seven tiles are where you survive.',
+        recap: 'Every number is blind to something. So ask all four questions, and then do something about it.',
       },
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'You\'re reviewing your firm\'s risk dashboard. VaR is within limits, CET1 is at 12%, and LCR is at 120%. However, you notice that a single counterparty represents 15% of total credit exposure. Should you be concerned?',
-      ['No, all quantitative metrics are within limits', 'Yes, concentration risk can be catastrophic even when aggregate metrics look healthy, as shown by Archegos at Credit Suisse', 'Only if the counterparty has a low credit rating', 'Concentration risk doesn\'t matter for large firms'],
+      'All your bank’s numbers look good. But 15% of the money you’ve lent is to one customer. Should you worry?',
+      ['No, because all of the numbers look good', 'Yes, because one customer could hurt you badly', 'Only if that customer has a really bad grade', 'No, because big banks can handle anything'],
       1,
-      'Correct! Aggregate metrics can mask dangerous concentrations. Credit Suisse\'s overall risk metrics looked acceptable, but concentrated exposure to Archegos created a $5.5B loss. Firm-wide counterparty limits are essential because a single default on 15% of exposure could threaten your capital base. This is why ERM and enterprise-wide aggregation matter, they catch what individual metrics miss.',
-      'This is a critical ERM insight. Even when VaR, CET1, and LCR all look healthy, a 15% concentration in a single counterparty is a potential firm-killer. Credit Suisse\'s aggregate metrics didn\'t flag Archegos as a threat, but the concentrated exposure created a $5.5B loss when that single counterparty failed.'
+      'Archegos was just one customer. It cost Credit Suisse $5.5 billion.',
+      'Archegos was just one customer. It cost Credit Suisse $5.5 billion.'
     ),
   
     // Step 5, Interactive Graph
@@ -2824,24 +2806,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag Sort
-    ds('Rank these risk management capabilities from most fundamental (build first) to most advanced (build last):', [
-      'Identify and categorize all risks the firm faces',
-      'Implement quantitative measurement (VaR, duration, capital ratios)',
-      'Establish the Three Lines of Defense governance structure',
-      'Build enterprise-wide risk aggregation and reporting dashboard',
-      'Develop a strong risk culture where every employee acts on risk signals',
-      'Conduct multi-factor stress tests and scenario analysis for emerging risks'
+    ds('How can one customer hurt a bank? What’s first?', [
+      'A customer borrows to buy a few stocks',
+      'The stocks go up, so they borrow even more',
+      'The stocks start to drop',
+      'The bank asks the customer for cash',
+      'The customer doesn’t have it',
+      'The bank sells the stocks, and loses billions'
     ]),
   
     // Step 13, Scenario
-    sc('You\'re reviewing a junior analyst\'s risk report. She writes: "Our 1-day 99% VaR is $12 million. Therefore, the maximum we can lose tomorrow is $12 million." Is her statement correct?', [
-      { label: 'Yes, VaR measures the maximum possible loss', outcome: 'Incorrect. This is the exact misunderstanding that made VaR dangerous before 2008. VaR says there\'s a 99% chance losses won\'t exceed $12M. But in the 1% tail, losses could be $20M, $100M, or more. VaR sets a probabilistic threshold, not an absolute maximum.', correct: false },
-      { label: 'No, VaR says there\'s a 1% chance of exceeding $12M, and those exceedances could be far larger. She should complement VaR with Expected Shortfall and stress testing.', outcome: 'Exactly right. You\'ve demonstrated mastery of VaR\'s critical limitation. In the 1% tail, losses could be multiples of VaR. Expected Shortfall (CVaR) measures average losses beyond VaR, and stress tests model specific extreme scenarios. All three are needed.', correct: true },
-      { label: 'No, VaR is completely useless and should never be reported', outcome: 'Too extreme. VaR is useful for daily risk monitoring under normal conditions, it captures 99% of trading days. The problem is relying on VaR ALONE. Complement it with Expected Shortfall for tail risk and stress tests for specific severe scenarios.', correct: false }
+    sc('A new hire writes, “Our VaR is $12 million. So the most we can lose tomorrow is $12 million.” What do you say?', [
+      { label: '“Yep, that’s right.”', outcome: 'Nope! VaR isn’t the most you can lose.', correct: false },
+      { label: '“No, it could be a lot worse than that.”', outcome: 'Right. 1 day in 100 is worse than $12 million, and VaR doesn’t say how much.', correct: true },
+      { label: '“VaR is useless, so let’s throw it out.”', outcome: 'It’s good for normal days. It just can’t see the awful ones.', correct: false }
     ]),
   
     // Step 14, Slider
-    sl('Goldman Sachs lost approximately $10 million from the Archegos collapse. Credit Suisse lost $5.5 billion from the same event. What is the ratio of Credit Suisse\'s loss to Goldman\'s?', 100, 1000, 550, 'x'),
+    sl('That customer cost Morgan Stanley about $0.9 billion, and Credit Suisse $5.5 billion. How many times bigger is that?', 1, 20, 6, 'x', '5.5 divided by 0.9 is about 6. It was the same customer, and the same week.'),
   
     // Step 15, True/False
     tf([
@@ -2866,15 +2848,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Question
-    q('A new fintech company asks you to advise on building a risk management program from scratch. They have limited budget. What should they prioritize FIRST?',
+    q('A new company wants to get better at handling risk, but it hardly has any money. What should it do first?',
       [
-        'Buy the most sophisticated VaR model on the market first, since an advanced model is the single most important foundation any risk program can have',
-        'Hire a full internal audit team first, because the third line of defense is what catches problems and should be in place before anything else',
-        'Identify and categorize all material risks, establish risk appetite, and build a culture where everyone considers risk in their decisions',
-        'Focus exclusively on regulatory compliance first, since meeting the rules is all a young fintech really needs and risk culture can wait'
+        'Buy the fanciest risk software it can possibly find',
+        'Hire a big team to check everybody else’s work',
+        'List what could go wrong, and let anyone speak up',
+        'Wait until something breaks, and then go fix it'
       ],
       2,
-      'You can\'t manage what you haven\'t identified. Before buying models or hiring auditors, the firm needs to: (1) map all risks it faces, (2) define how much risk it\'s willing to accept, and (3) embed risk awareness into its culture. Risk culture costs nothing to build but is the most valuable risk management asset. LTCM had the best models and no risk humility; Goldman Sachs has strong culture and moderate models, and Goldman is still standing.'
+      'It’s free, and it works. You can’t fix a problem nobody’s allowed to talk about.'
     ),
   
     // Step 18, Simulation Finale
@@ -2916,7 +2898,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Risk Management Capstone', [
+    summaryCards('You’re in Charge Now', [
       { takeaway: 'No single metric captures all risk', detail: 'VaR misses tail risk. Duration misses liquidity risk. CET1 misses concentration risk. A CRO must monitor ALL metrics simultaneously, the blind spots of one are covered by others. Integrated risk frameworks are the only comprehensive approach.' },
       { takeaway: 'Risk culture beats risk models every time', detail: 'Goldman Sachs and Credit Suisse had similar models. Goldman lost $10M on Archegos; Credit Suisse lost $5.5B. The difference was culture, the willingness to act on warnings immediately rather than hoping problems resolve.' },
       { takeaway: 'Every catastrophe shares the same root causes', detail: 'From Barings (1995) to SVB (2023): unmeasured risk, excessive leverage/concentration, broken governance, and failure to act on warnings. The details change; the lessons don\'t.' },
@@ -2926,7 +2908,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Risk Management Capstone',
+      'You’re in Charge Now',
       'Tail Risk & Black Swan Events',
       'Dive deep into the extreme events that VaR misses entirely, from Nassim Taleb\'s Black Swan theory to fat-tailed distributions and the strategies funds use to profit from catastrophe.',
       15
@@ -2955,13 +2937,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 11, TAIL RISK & BLACK SWAN EVENTS
   // ═══════════════════════════════════════════════════════════════
-  L(11,'Tail Risk & Black Swan Events',45,[
+  L(11,'The Day That Couldn’t Happen',45,[
     hookOpener(
-      'Tail Risk & Black Swan Events',
-      'On October 19, 1987, the Dow Jones fell 22.6% in a single day, an event so extreme that normal-distribution models said it should happen once every 10^150 years (far longer than the age of the universe). Yet it happened. Nassim Taleb calls these "Black Swans", rare, unpredictable events with massive consequences that traditional risk models completely ignore.',
-      'By the end of this lesson, you\'ll understand fat-tailed distributions, Black Swan theory, tail risk hedging strategies, and why the events VaR ignores are the ones that actually destroy firms.',
+      'The Day That Couldn’t Happen',
+      'On October 19, 1987, the Dow fell 22.6% in one day. The math said that shouldn’t happen even once in the life of the universe.',
+      'Learn why “impossible” days keep happening, and how to get ready.',
       'A normal distribution curve versus a fat-tailed distribution, with the tail area highlighted showing where catastrophic losses live beyond VaR thresholds',
-      { type: 'comparison', title: 'Normal vs Fat-Tailed Distributions', rows: [{ label: 'Normal', value: 'Fat-Tail' }, { label: 'Left Tail', value: 'Right Tail' }, { label: 'VaR limit', value: 'Black Swans' }, { label: 'live here', value: 'See detail' }], sentiment: 'positive' }
+      { type: 'comparison', title: 'October 19, 1987', rows: [{ label: 'What the math said', value: 'Basically never', explain: 'Not even once in the life of the universe.' }, { label: 'What happened', value: 'Down 22.6% in a day', explain: 'It’s still the Dow’s worst day ever.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -2972,32 +2954,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The fat tails',
-      'Why Normal Distributions Fail in Finance',
+      'Don’t Trust the Bell Curve',
       [
-        'Bell curve (normal) models say a 5-sigma move comes once every 14,000 years. Reality differs: the 1987 crash was 20+ sigma, 2008 gave several days rated once in 10,000 years, and Goldman Sachs saw 25-sigma events in August 2007.',
-      'Returns have fat tails: extremes happen far more often than bell curves predict, which call moves beyond 4 standard deviations 0.006% likely. So 99% VaR (value at risk) misses catastrophes. Taleb calls these Black Swans: COVID-19, 9/11.'
+        'A bell curve says wild days almost never happen. Real markets have fat tails (leptokurtosis), so they happen a lot more. Kurtosis measures how much more.',
+        'If nobody saw it coming, it’s a black swan. So ask how bad it could get. Expected shortfall (CVaR) is the average of your worst days.',
       ],
       [
-        { term: 'Fat Tails (Leptokurtosis)', definition: 'A statistical property where a distribution has heavier tails than a normal distribution, meaning extreme events occur more frequently than predicted by Gaussian models.', example: 'The S&P 500 has experienced daily moves of 5%+ over 100 times since 1950. Under a normal distribution, this should have happened fewer than 3 times.' },
-        { term: 'Black Swan', definition: 'A term coined by Nassim Taleb for an event that is an outlier beyond normal expectations, carries extreme impact, and is rationalized by hindsight as if it were predictable.', example: 'The 2008 financial crisis was a Black Swan, virtually no mainstream economist predicted the collapse of the entire mortgage-backed securities market and the resulting global recession.' },
-        { term: 'Expected Shortfall (CVaR)', definition: 'The average loss in the worst X% of scenarios, measuring how bad losses are beyond the VaR threshold, not just whether they exceed it. Also called Conditional VaR.', example: 'If 99% VaR is $10M and Expected Shortfall is $25M, it means that on the worst 1% of days, average losses are $25M, far worse than VaR suggests.' },
-        { term: 'Kurtosis', definition: 'A statistical measure of the "tailedness" of a distribution. Higher kurtosis means fatter tails and more frequent extreme events. Financial returns typically have excess kurtosis of 3-50x.', example: 'The S&P 500\'s daily return distribution has kurtosis around 25, versus 3 for a normal distribution, meaning extreme events are roughly 8x more common than normal models predict.' }
+        { term: 'Fat Tails (Leptokurtosis)', definition: 'Wild days happen a lot more than a bell curve says.', example: '“This only happens once in 100 years!” It’s the third one this year.' },
+        { term: 'Black Swan', definition: 'A huge surprise that nobody was ready for.', example: 'People thought all swans were white. Then somebody found a black one.' },
+        { term: 'Expected Shortfall (CVaR)', definition: 'The average of your very worst days.', example: 'You take your 5 worst test scores, and find the average.' },
+        { term: 'Kurtosis', definition: 'A number for how often wild days show up.', example: 'Some dogs are calm all day. Some are calm, calm, calm, and then CRAZY.' }
       ],
       'Side-by-side comparison: Normal distribution (thin tails, extreme events nearly impossible) versus fat-tailed distribution (heavy tails, extreme events happen regularly). Highlighted zone beyond VaR threshold showing where Black Swans live.',
       undefined,
-      { type: 'comparison', title: '+4,144%', rows: [{ label: 'Sigma Events: Model vs Reality', value: '3σ Normal', explain: 'Sigma just counts standard deviations away from an average day. Three of them is where a bell curve starts calling a move rare, and real markets still hand you several 3-sigma days in an ordinary year. The model is already behind at the top of this list.' }, { label: '1 in 370', value: '5σ Normal', explain: '1 in 370 trading days is roughly one day every 18 months, and that is close enough to what traders actually see that the bell curve looks trustworthy here. That is the trap: the curve is about right in the middle, so nobody bothers checking the edge.' }, { label: '1 in 3.5M', value: 'Oct 1987', explain: '1 in 3.5 million trading days works out to one day in about 14,000 years. Real markets deliver 5-sigma moves several times a decade instead, so the model is already wrong by a factor in the thousands before October 1987 even shows up.' }, { label: '20σ: 1 in 10^88', value: 'Yet it happened.', explain: '10 to the 88th is a bigger number than the count of atoms in the observable universe. The model was not saying Black Monday was unlikely, it was saying that day could not exist. It existed, on October 19, 1987, and took 22.6% off the Dow in one session.' }, { label: 'Markets have fat tails.', value: 'Normal distributions lie.', explain: 'When your math prices a day at 1 in 10 to the 88th and the day turns up anyway, the honest move is to throw out the curve, not the day. Fat tails means real returns keep real weight far from the middle, exactly where a bell curve has almost none.' }, { label: 'Universa: March 2020', value: 'Profiting from fat tails', explain: 'The same gap that destroyed LTCM is what pays Universa. Options are priced off the bell curve, so protection against the far tail sells cheap while the tail keeps arriving, and one month of that mispricing returned 4,144%.' }], sentiment: 'positive' },
+      { type: 'bars', title: 'Your 5 Worst Days Out of 100 (Example)', items: [{ label: '5th worst', value: 3, displayValue: '3%', sprite: 'chart-down', explain: 'VaR stops right here, and says 3%.' }, { label: '4th', value: 4, displayValue: '4%', sprite: 'chart-down', explain: 'A bit worse.' }, { label: '3rd', value: 5, displayValue: '5%', sprite: 'chart-down', explain: 'Worse.' }, { label: '2nd', value: 8, displayValue: '8%', sprite: 'chart-down', explain: 'Now it hurts.' }, { label: 'Worst', value: 20, displayValue: '20%', sprite: 'crack', explain: 'VaR never told you about this one.' }], sentiment: 'negative' },
       {
-        hint: 'Press any row in this table. Each one pairs the odds a bell curve hands you with the day that ignored those odds, and the gap between the two gets wider every step down.',
-        recap: 'The number to keep is 10 to the 88th. A model that gives those odds to a day that actually happened is not slightly miscalibrated, it is using the wrong shape entirely. Lesson 3 showed that VaR only marks the door to the danger zone and says nothing about the room behind it. This is why that room is so much larger than the math suggests: real returns keep weight out in the tails, so the losses that end firms are precisely the ones your model has already filed as impossible.',
+        recap: 'VaR tells you where the bad days start. Expected Shortfall tells you how bad they get.',
       }
     ),
 
     microCheck(
-      'A bank\'s VaR model, built on normal distribution assumptions, shows a 99% daily VaR of $20 million. A risk analyst argues this means the bank faces only a 1% chance of losing more than $20M on any given day. Why might this significantly understate the actual risk?',
-      ['VaR is always wrong by at least 50%, so the $20M figure should simply be doubled to $40M to arrive at the bank\'s true daily loss exposure', 'Financial returns have fat tails, extreme events occur far more frequently than normal distributions predict, so the true probability of exceeding $20M is much higher than 1%', 'The confidence level is set too high, a 99% VaR overstates risk and switching to a 95% confidence level would give the bank a more honest number', 'VaR can only be measured reliably on a weekly basis, so a daily VaR figure is meaningless and the analyst should not be quoting it at all'],
+      'Your bell curve says you’ll lose more than $20 million only 1 day in 100. Why might it happen more?',
+      ['Because the real number is always exactly double', 'Because wild days happen more than it says', 'Because a bell curve doesn’t work with money', 'Because 100 days is way too long to wait'],
       1,
-      'Correct! Because financial returns have fat tails, a VaR model based on normal distributions systematically underestimates tail risk. The actual probability of exceeding $20M may be 2-5% rather than 1%, and the severity of those exceedances will be far worse than the normal distribution predicts.',
-      'Financial returns consistently show fat tails (excess kurtosis). A normal-distribution VaR model assigns near-zero probability to events that actually happen regularly in markets. The 1987 crash, 2008 crisis, and COVID crash were all "impossible" under normal assumptions.'
+      'Markets have fat tails. A bell curve thinks wild days are super rare, and they’re not.',
+      'Markets have fat tails. A bell curve thinks wild days are super rare, and they’re not.'
     ),
 
     interactiveGraph(
@@ -3085,22 +3066,22 @@ const lessons: PathwayLesson[] = [
       ['What is antifragility?', 'Nassim Taleb\'s concept of systems that benefit from stress and disorder, the opposite of fragile. An antifragile portfolio doesn\'t just survive Black Swans; it profits from them.', { stat: 'Fragile breaks, robust holds, this gains', sprite: 'seedling' }]
     ]),
 
-    ds('Order these tail risk concepts from most basic to most advanced:', [
-      'Understanding that financial returns have fat tails (not normal distributions)',
-      'Recognizing VaR\'s blind spot, it ignores losses beyond its confidence level',
-      'Implementing Expected Shortfall (CVaR) to measure average tail losses',
-      'Building stress tests for specific extreme scenarios (rate spikes, market crashes)',
-      'Designing antifragile portfolios that profit from Black Swan events',
-      'Integrating tail risk into enterprise risk management with dynamic hedging'
+    ds('You want your average awful day. What’s first?', [
+      'Get your last 100 days',
+      'Line them up from worst to best',
+      'Keep the 5 worst',
+      'Add those 5 up',
+      'Divide by 5',
+      'Ask if you could live with that'
     ]),
 
-    sc('Your firm\'s VaR model shows you\'re within limits. A junior analyst points out that the model uses normal distribution assumptions and doesn\'t account for fat tails. Your head trader dismisses the concern: "VaR has worked fine for years." What do you do?', [
-      { label: 'Side with the trader, VaR has a proven track record', outcome: 'This is exactly the mindset that destroyed LTCM, Bear Stearns, and Lehman. VaR "works" 95-99% of the time because most days are normal. It fails catastrophically on the 1-5% of days that actually determine firm survival. Every firm that collapsed was within VaR limits the day before disaster.', correct: false },
-      { label: 'Commission an upgrade to fat-tailed models and implement Expected Shortfall alongside VaR, plus stress tests for extreme scenarios', outcome: 'Excellent. You\'re addressing the fundamental limitation while maintaining VaR for daily monitoring. ES captures tail severity, fat-tailed models give more realistic probabilities, and stress tests model specific extreme scenarios. This layered approach is what Basel III\'s FRTB now requires.', correct: true },
-      { label: 'Replace VaR entirely with Expected Shortfall', outcome: 'Better than the status quo but incomplete. ES fixes VaR\'s tail blindness but still relies on historical data and distributional assumptions. The optimal approach uses VaR for daily monitoring, ES for tail severity, AND stress tests for novel scenarios. No single metric is sufficient.', correct: false }
+    sc('A new hire says, “Our math can’t see wild days.” Your boss says, “It’s worked for years!” What do you do?', [
+      { label: 'Side with your boss, and move on', outcome: 'It works right up until the day you really need it.', correct: false },
+      { label: 'Keep it, and test some awful days', outcome: 'Right. One’s for normal days, and the other’s for wild ones.', correct: true },
+      { label: 'Throw it out, and start over', outcome: 'It’s still handy on normal days. It just needs some help.', correct: false }
     ]),
 
-    sl('Financial crises occur roughly every 7-10 years. Over a 40-year career in finance, approximately how many major crises would you expect to experience?', 1, 10, 5, 'crises'),
+    sl('On your 5 worst days, you lost 3%, 4%, 5%, 8% and 20%. What’s the average?', 1, 30, 8, '%', 'They add up to 40, and 40 divided by 5 is 8. That’s your Expected Shortfall.'),
 
     tf([
       { s: 'Normal distributions accurately model the frequency of extreme events in financial markets', a: false },
@@ -3118,15 +3099,15 @@ const lessons: PathwayLesson[] = [
       ['Reflexivity', 'Risk models can create the very risks they claim to manage']
     ]),
 
-    q('Universa Investments returned 4,144% in March 2020. Their strategy involves buying deep out-of-the-money put options that expire worthless most months. Why is this considered a rational risk management strategy despite the consistent small losses?',
+    q('One fund buys crash insurance all the time, and it usually loses a little. In early 2020, that money grew over 40 times! Why does it keep going?',
       [
-        'It is not a rational strategy at all, Universa simply got lucky once in March 2020, and a strategy that loses money almost every month can never be defended as sound risk management',
-        'The expected value is positive because the rare but enormous tail-event payoffs more than compensate for the frequent small losses, and it provides portfolio insurance against the events that actually destroy wealth',
-        'Deep out-of-the-money put options always make money eventually if you hold them long enough, so the steady monthly losses are guaranteed to be recovered in full over time',
-        'The March 2020 crash was clearly predictable in advance, so Universa was really just timing a known event rather than running a genuine long-term tail-hedging strategy'
+        'Because it always knows when a crash is coming',
+        'Because one huge win can cover lots of little losses',
+        'Because crash insurance never costs any money',
+        'Because stocks go down a lot more than they go up'
       ],
       1,
-      'Tail risk hedging accepts small, predictable losses (option premiums) in exchange for massive payoffs during extreme events. The math works because fat tails mean extreme events happen more often than normal models predict, and the payoff when they occur is enormous. It\'s the financial equivalent of paying $100/month for insurance that pays $1 million when your house burns down, negative expected value under normal assumptions, but positive expected value when fat tails are correctly modeled.'),
+      'It’s like paying for fire insurance for years, and then there’s a fire. It doesn’t work every time, though.'),
 
     simulationFinale(
       'Tail Risk Strategist at Blackrock',
@@ -3161,14 +3142,14 @@ const lessons: PathwayLesson[] = [
       'Tail risk management is the discipline of preparing for events that models say shouldn\'t happen but markets prove do. The firms that survive, and even thrive during, Black Swans are those that maintain protection during calm periods, use Expected Shortfall to see what VaR hides, and build cultures where uncomfortable tail risk information reaches decision-makers quickly. Complacency is the real risk; the Black Swan is just its consequence.'
     ),
 
-    summaryCards('Tail Risk & Black Swan Events', [
+    summaryCards('The Day That Couldn’t Happen', [
       { takeaway: 'Markets have fat tails, normal distributions are wrong', detail: 'Extreme events happen far more frequently than Gaussian models predict. The 1987 crash, 2008 crisis, and COVID crash were all "impossible" under normal assumptions. Every risk model built on normal distributions systematically underestimates tail risk.' },
       { takeaway: 'Expected Shortfall fixes VaR\'s biggest flaw', detail: 'VaR says where the danger zone starts; ES says how bad it gets inside. Basel III replaced VaR with ES for market risk capital because ES captures tail severity. A 5x ES/VaR ratio signals extreme tail concentration.' },
       { takeaway: 'Tail risk can be hedged, even profited from', detail: 'Universa Investments returned 4,144% in March 2020 through systematic tail-risk hedging. Small, consistent premiums during calm periods buy enormous protection during crashes. Antifragility turns Black Swans from threats into opportunities.' }
     ]),
 
     whatsNext(
-      'Tail Risk & Black Swan Events',
+      'The Day That Couldn’t Happen',
       'Counterparty Risk & Collateral Management',
       'Explore what happens when the entity on the other side of your trade can\'t pay, from the Lehman bankruptcy that froze global derivatives markets to the collateral frameworks that protect against default.',
       15
@@ -3194,13 +3175,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 12, COUNTERPARTY RISK & COLLATERAL MANAGEMENT
   // ═══════════════════════════════════════════════════════════════
-  L(12,'Counterparty Risk & Collateral Management',45,[
+  L(12,'What if They Can’t Pay You?',45,[
     hookOpener(
-      'Counterparty Risk & Collateral Management',
-      'When Lehman Brothers filed for bankruptcy on September 15, 2008, it had over 930,000 outstanding derivatives contracts with counterparties worldwide. Firms that thought they were hedged suddenly discovered their hedge had vanished, the counterparty was gone. The resulting panic froze global credit markets for weeks and nearly collapsed the financial system.',
-      'By the end of this lesson, you\'ll understand counterparty credit risk, Credit Value Adjustment (CVA), central clearing through CCPs, netting agreements, and collateral management, the infrastructure that keeps the $600 trillion derivatives market from imploding.',
+      'What if They Can’t Pay You?',
+      'When Lehman Brothers went broke in 2008, it was in the middle of over 900,000 deals. Everybody on the other side thought, “Uh oh.”',
+      'Learn what to do when the other side might not pay you.',
       'Network diagram showing interconnected financial institutions with counterparty exposures, highlighting the cascade effect when one node fails',
-      { type: 'flow', title: 'Counterparty Network, Lehman Collapse', nodes: [{ label: 'LEHMAN', color: '#0f172a', sprite: 'bank', explain: 'On September 12, 2008 this box was a working bank holding 930,000 live derivatives contracts. Three days later it was a bankruptcy filing, and all 930,000 contracts still existed. Nothing about them changed except that the name on one end could no longer pay.' }, { label: 'FAILED', color: '#b862ed', sprite: 'crack', explain: 'One word, and it is the only thing on this whole diagram that actually moved. The trades did not move, the notional did not move, the prices had already moved months earlier. What flipped was the answer to a single question every line here depends on: will the box at the other end pay.' }, { label: 'Bank A', color: '#ef4444', sprite: 'vault', explain: 'The line from A to Lehman was protection A had already bought and paid for. When Lehman went, A did not just lose the hedge, A got the original risk back at full size on the morning credit markets stopped functioning. Lesson 6 called hedging insurance you buy before you need it. This is the day the insurer stopped existing.' }, { label: 'Bank B', color: '#10b981', sprite: 'piggy-crack', explain: 'B is on this map even though B thought it had almost nothing at stake, because its positions with Lehman offset each other. Netting only counts when the agreement is enforceable in the counterparty\'s jurisdiction, and some of Lehman\'s counterparties found theirs was not. They went from a small net number to the full gross number overnight.' }, { label: 'Fund C', color: '#f59e0b', sprite: 'briefcase', explain: 'C is a fund whose cash and securities were sitting inside Lehman, which was also its prime broker. In London those balances froze the moment administrators walked in, so C lost the hedge and lost access to the collateral it had posted behind that hedge on the same day.' }, { label: 'Bank D', sprite: 'bank-run', explain: 'Look closely: D has no line to Lehman at all, and D is still in the picture. D lent to a name that lent to Lehman. That second hop is why one firm\'s 930,000 contracts became a market wide freeze, and it is the mechanism behind the fat tail you met in lesson 11.' }, { label: 'Ins E', sprite: 'umbrella', explain: 'E is the insurer, and this is the AIG seat. AIG had sold $500 billion of protection on the strength of a AAA rating with almost no collateral behind it, so a downgrade alone, no defaults required, triggered $32 billion of collateral calls it did not have the cash to meet.' }, { label: 'Fund F', sprite: 'chart-down', explain: 'F is the eighth box, and the real diagram never fit on a screen. You cannot draw 930,000 contracts in eight lines. That is the actual failure here: nobody inside Lehman and nobody outside it had ever seen the whole map, so nobody could price what this box was worth until it was already gone.' }], sentiment: 'positive', sprite: 'network' }
+      { type: 'comparison', title: 'You Bought Insurance From Lehman', rows: [{ label: 'What you thought', value: '“I’m covered!”', explain: 'You paid for it every month.' }, { label: 'What happened', value: 'Nobody’s there to pay you', explain: 'It’s gone, right when you need it.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -3211,32 +3192,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The counterparty problem',
-      'When Your Hedge Disappears: Understanding Counterparty Risk',
+      'A Deal Needs Two People',
       [
-        'Counterparty credit risk is the chance the other side of your contract defaults, so your hedge vanishes. Before 2008, banks assumed Lehman Brothers and Bear Stearns were too big to fail. Credit value adjustment, CVA, prices that risk.',
-      'Collateral is the main defense. Under a credit support annex, each side posts cash or bonds against what it owes: owe $10 million on a swap, post $10 million. Clearing houses, CCPs, also collect daily margin.'
+        'A deal’s only good if the other side can pay. If they can’t, that’s counterparty credit risk. Its price is the credit value adjustment (CVA).',
+        'A netting agreement cancels out what you owe each other. And a central counterparty (CCP) stands in the middle, and takes a deposit from everybody.',
       ],
       [
-        { term: 'Counterparty Credit Risk', definition: 'The risk that the other party to a financial contract will default before the contract matures, leaving you with an unhedged position and potential losses.', example: 'When Lehman defaulted, firms that had bought CDS protection from Lehman lost their hedge, they were exposed to the very credit risk they thought they had eliminated.' },
-        { term: 'Credit Value Adjustment (CVA)', definition: 'The difference between the risk-free portfolio value and the value accounting for counterparty default probability. Essentially, the cost of counterparty risk embedded in derivative prices.', example: 'After 2008, CVA charges cost major banks billions annually. JPMorgan\'s CVA desk became one of its largest risk management operations.' },
-        { term: 'Central Counterparty (CCP)', definition: 'An entity that interposes itself between counterparties in derivatives trades, becoming the buyer to every seller and the seller to every buyer. Manages default risk through margin requirements and default waterfalls.', example: 'LCH (formerly LCH.Clearnet) clears over $3 trillion in interest rate swaps daily, collecting margin from both parties and managing the default risk centrally.' },
-        { term: 'Netting Agreement', definition: 'A legal agreement that allows counterparties to offset positive and negative exposures against each other, reducing the total amount at risk. Converts gross exposure to net exposure.', example: 'If Bank A owes Bank B $100M on one swap and Bank B owes Bank A $80M on another, netting reduces the exposure from $180M gross to $20M net.' }
+        { term: 'Counterparty Credit Risk', definition: 'The risk that the other side of your deal can’t pay you.', example: 'You win a $20 bet. Your friend says, “Sorry, I’m broke.”' },
+        { term: 'Credit Value Adjustment (CVA)', definition: 'How much less a deal is worth, because they might not pay.', example: 'Somebody owes you $100, but they’re shaky. You’d sell that IOU for $95.' },
+        { term: 'Central Counterparty (CCP)', definition: 'A clearing house. It stands between two sides, so they don’t have to trust each other.', example: 'You both give the bet money to a teacher. The winner gets it from them.' },
+        { term: 'Netting Agreement', definition: 'You cancel out what you owe each other, and only pay the difference.', example: 'You owe your brother $10. He owes you $8. You just give him $2.' }
       ],
       'Diagram showing bilateral derivatives (pre-2008: Bank A ↔ Bank B direct, no collateral, no central oversight) versus centrally cleared derivatives (post-2008: Bank A ↔ CCP ↔ Bank B, with margin flows and default waterfall).',
       undefined,
-      { type: 'flow', title: 'Process Flow', nodes: [{ label: 'Before 2008: Bilateral', color: '#0f172a', sprite: 'chain-break', explain: 'Four firms trading straight at each other need six separate contracts, because every pair has to sign its own. Lehman was not doing this with three names, it left 930,000 contracts behind, and nobody outside the firm could see the shape of that web.' }, { label: 'After 2008: Central Clearing', color: '#ef4444', sprite: 'safety-net', explain: 'Same four firms, four contracts instead of six. Add a fifth name and the bilateral side jumps to ten while the cleared side only goes to five, so the gap keeps widening the bigger the market gets.' }, { label: 'A', color: '#10b981', sprite: 'book', explain: 'A is carrying three credit files here, one for B, one for C, one for D, and has to price, collateralize and watch each one on its own. Get any single name wrong and the hedge sitting behind that name is gone.' }, { label: 'B', color: '#b862ed', sprite: 'question', explain: 'B can see what A owes B. B cannot see what A also owes C and D, so B is guessing about whether A can pay. In September 2008 every firm on this diagram was making that guess about every other firm at the same time.' }, { label: 'C', sprite: 'globe', explain: 'C may be booked in London while A sits in New York, so no single supervisor ever saw both ends of the trade. That blind spot is why the cleaning-up rules had to be written twice, Dodd-Frank in the United States and EMIR in Europe.' }, { label: 'D', sprite: 'bolt', explain: 'Say D is the one that fails. Three lines snap in the same instant, and the firms on the other end do not find out they are unhedged until they go looking for the protection they already paid for.' }, { label: 'CCP', sprite: 'funnel', explain: 'Every line now runs through one place that collects margin from both sides daily. When Lehman failed, LCH closed out $9 trillion of cleared swaps using only the margin Lehman had already posted, and no other member lost a dollar.' }, { label: 'A', sprite: 'check-badge', explain: 'A now has one counterparty instead of three, and that counterparty settles the position in cash every single day. The catch is that A has moved all of its trust into one building, which is why regulators stress test CCPs the way they stress test banks.' }], sentiment: 'positive', sprite: 'arrow-split' },
+      { type: 'flow', title: 'What a Clearing House Does', nodes: [{ label: 'You make a deal', value: 'With somebody you don’t know', sprite: 'handshake', explain: 'Can they pay you? You’re not sure.' }, { label: 'It steps in the middle', value: 'Now you both deal with it', sprite: 'bank', explain: 'You don’t have to trust each other.' }, { label: 'It takes a deposit', value: 'From both of you', sprite: 'vault', explain: 'It holds on to it, just in case.' }, { label: 'Somebody goes broke', value: 'Their deposit pays for it', sprite: 'shield', explain: 'And you still get your money.' }] },
       {
-        hint: 'Press any box in this diagram, the four firms on the left or the CCP on the right, and I will count how many separate contracts that one node is actually holding.',
-        recap: 'A hedge is a promise, and a promise is worth exactly what the firm behind it is worth. AIG wrote $500 billion of promises on the strength of a AAA rating and posted almost nothing against them, then could not find the cash when the collateral calls arrived. Lesson 6 sold you hedging as insurance you buy before you need it. This is the fine print it left out: check who is writing the policy and make them post cash, because $9 trillion of Lehman swaps closed out cleanly at LCH on posted margin while the uncollateralized half of the same crisis took $182 billion of public money.',
+        recap: 'Don’t just ask if it’s a good deal. Ask who’s on the other side, and get a deposit.',
       }
     ),
 
     microCheck(
-      'Before 2008, a hedge fund bought credit default swap protection from Lehman Brothers to hedge its corporate bond portfolio. When Lehman went bankrupt, what happened to the hedge fund\'s protection?',
-      ['The protection transferred to another bank automatically', 'The protection vanished, the hedge fund was left unhedged at the worst possible moment, exposed to the very credit risk it thought it had eliminated', 'The government guaranteed the CDS contract', 'Nothing, CDS contracts survive bankruptcy'],
+      'You bought insurance on your bonds from Lehman. Then Lehman goes broke. What happens to your insurance?',
+      ['Another bank takes over, so you’re still covered', 'It’s gone, right when you need it most', 'The government steps in and pays you instead', 'Nothing at all, because a deal’s a deal'],
       1,
-      'Correct! This is the core danger of counterparty risk. The hedge fund thought it was protected, but its "insurance policy" (the CDS) was only as good as the counterparty standing behind it. When Lehman defaulted, the protection disappeared, leaving the fund exposed during the worst credit crisis in decades. This is why central clearing and collateral requirements became mandatory after 2008.',
-      'When Lehman failed, every firm that had bought hedges from Lehman lost that protection instantly. They were left with naked exposure to risks they thought they had hedged. This counterparty risk cascade is what made Lehman\'s bankruptcy so devastating to the global system.'
+      'You get in line with everybody else Lehman owes. You might get some of it back, years later.',
+      'You get in line with everybody else Lehman owes. You might get some of it back, years later.'
     ),
 
     interactiveGraph(
@@ -3325,22 +3305,22 @@ const lessons: PathwayLesson[] = [
       ['What is wrong-way risk?', 'When your counterparty is most likely to default precisely when your exposure to them is largest. Example: buying earthquake insurance from a company headquartered on the same fault line.', { stat: 'Same fault line, same collapse', sprite: 'flame' }]
     ]),
 
-    ds('Order the CCP default waterfall from first resource used to last:', [
-      'Defaulting member\'s posted initial margin',
-      'Defaulting member\'s variation margin (already settled daily)',
-      'Defaulting member\'s contribution to the CCP guarantee fund',
-      'CCP\'s own dedicated capital (skin-in-the-game)',
-      'Non-defaulting members\' guarantee fund contributions',
-      'Emergency assessments on surviving members (last resort)'
+    ds('Somebody at a clearing house goes broke. Whose money gets used first?', [
+      'The broke one’s deposit',
+      'The broke one’s share of the rainy day fund',
+      'Some of the clearing house’s own money',
+      'Everybody else’s share of that fund',
+      'Extra cash from everybody else',
+      'It’s all gone, so the clearing house goes under'
     ]),
 
-    sc('You\'re negotiating an ISDA Master Agreement with a new counterparty for a $2 billion derivatives portfolio. The counterparty has an A credit rating and pushes back on posting initial margin: "We\'re A-rated, you don\'t need collateral from us." How do you respond?', [
-      { label: 'Accept, an A rating is strong enough to forgo collateral', outcome: 'AIG was AAA when it sold $500 billion in uncollaterlized CDS. Lehman was A2 days before bankruptcy. Ratings are lagging indicators. Without collateral, you\'re relying entirely on an opinion that can change overnight. This is exactly the pre-2008 mistake that required a $182 billion bailout.', correct: false },
-      { label: 'Require full initial and variation margin regardless of credit rating, collateral protects against rating downgrades, sudden defaults, and wrong-way risk', outcome: 'Correct. Post-2008 risk management treats collateral as non-negotiable regardless of credit rating. Ratings can and do change; collateral doesn\'t disappear. The cost of margining is small compared to the potential loss from an uncollaterlized counterparty default.', correct: true },
-      { label: 'Compromise, reduced margin for A-rated counterparties', outcome: 'Marginally better than no margin, but still introduces a gap between collateral and exposure that a credit rating downgrade could exploit. AIG\'s CSAs had exactly these rating-contingent triggers, which made the crisis worse when the downgrade hit. Uniform margining standards are safer.', correct: false }
+    sc('You’re about to make a huge deal. The other side says, “We’ve got an A grade, so you don’t need a deposit from us!” What do you say?', [
+      { label: '“Okay, an A is good enough for us.”', outcome: 'Lehman had an A too, just days before it went broke.', correct: false },
+      { label: '“Great, but we still need a deposit.”', outcome: 'Right. A grade is just somebody’s guess. A deposit is real money.', correct: true },
+      { label: '“Okay, just give us half.”', outcome: 'It’s better than nothing. But you could still lose a lot.', correct: false }
     ]),
 
-    sl('The global derivatives market has a gross notional value of approximately $600 trillion. Netting reduces actual credit exposure by roughly what percentage?', 80, 99, 97, '%'),
+    sl('A clearing house had to clean up $9 trillion of Lehman’s deals. It was holding a deposit from Lehman. How much of it did it use?', 5, 100, 35, '%', 'Just 35%. The deposit did its job, and nobody else had to chip in.'),
 
     tf([
       { s: 'A AAA credit rating eliminates the need for collateral in derivatives trades', a: false },
@@ -3358,15 +3338,15 @@ const lessons: PathwayLesson[] = [
       ['Netting', 'Reducing $600T gross notional to $10-15T net exposure']
     ]),
 
-    q('After Lehman\'s bankruptcy, LCH successfully closed out Lehman\'s $9 trillion in cleared interest rate swaps using only Lehman\'s own margin. What does this prove about central clearing?',
+    q('You owe a bank $100, and it owes you $90. Then it goes broke. You have a netting agreement. What do you do?',
       [
-        'CCPs are perfect and can never fail',
-        'The CCP margin and default waterfall model works, even the largest bankruptcy in history was absorbed without losses to other clearing members, validating mandatory central clearing',
-        'Bilateral trading is equally safe',
-        'Margin requirements are too high'
+        'You pay the $100, and hope to get your $90 back',
+        'You just pay the $10 difference',
+        'You keep your money, and you don’t pay anything',
+        'You ask for the $90 before you pay them'
       ],
       1,
-      'LCH\'s handling of Lehman is the strongest real-world evidence that central clearing works. The combination of initial margin, variation margin, and the default waterfall absorbed the largest bankruptcy in history without any contagion to other members. This is exactly why Dodd-Frank mandated central clearing for standardized derivatives, replacing the bilateral "trust me" system that failed so spectacularly with AIG.'),
+      'Without the agreement, you’d pay all $100, and then wait in a long line for your $90.'),
 
     simulationFinale(
       'Counterparty Risk Manager at Global Bank',
@@ -3401,14 +3381,14 @@ const lessons: PathwayLesson[] = [
       'Counterparty risk is the risk that your safety net has a hole in it. Lehman\'s bankruptcy proved that hedges are only as good as the counterparty standing behind them. AIG proved that creditworthiness without collateral is worthless. The post-2008 framework, central clearing, mandatory margining, netting agreements, and CVA, creates a system where counterparty risk is collateralized, centralized, and managed. The lesson: never rely on a promise when you can require collateral.'
     ),
 
-    summaryCards('Counterparty Risk & Collateral Management', [
+    summaryCards('What if They Can’t Pay You?', [
       { takeaway: 'Counterparty risk can make hedges worthless', detail: 'When Lehman defaulted on 930,000 derivatives contracts, firms that thought they were hedged suddenly weren\'t. Counterparty risk turns hedged positions into naked exposure at the worst possible moment.' },
       { takeaway: 'Collateral beats credit ratings', detail: 'AIG was AAA when it sold $500B in uncollaterlized CDS. Ratings are opinions that can change overnight; collateral is an asset you already hold. Post-2008: demand collateral regardless of rating.' },
       { takeaway: 'Central clearing works, Lehman proved it', detail: 'LCH closed out Lehman\'s $9 trillion cleared swap portfolio without losses to other members. The CCP margin and default waterfall absorbed the largest bankruptcy in history. This is why Dodd-Frank mandated clearing.' }
     ]),
 
     whatsNext(
-      'Counterparty Risk & Collateral Management',
+      'What if They Can’t Pay You?',
       'Currency Risk & FX Hedging',
       'Discover how currency fluctuations can destroy international profits and learn the hedging strategies that multinational corporations use to protect billions in cross-border revenues.',
       15
@@ -3434,13 +3414,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 13, CURRENCY RISK & FX HEDGING
   // ═══════════════════════════════════════════════════════════════
-  L(13,'Currency Risk & FX Hedging',45,[
+  L(13,'When Money Changes Its Price',45,[
     hookOpener(
-      'Currency Risk & FX Hedging',
-      'In 2022, the Japanese yen fell 32% against the U.S. dollar, the sharpest decline since the 1970s. Toyota, which earns most of its revenue overseas, saw currency movements add ¥2.8 trillion ($20 billion) to its profits. Meanwhile, unhedged Japanese importers faced devastating cost increases. A single currency move transferred $20 billion from one side of the economy to the other.',
-      'By the end of this lesson, you\'ll understand transaction, translation, and economic exposure, how forward contracts, options, and natural hedges protect against currency risk, and the strategies multinational corporations use to manage FX risk across dozens of currencies.',
+      'When Money Changes Its Price',
+      'On January 15, 2015, the Swiss franc shot up as much as 41% in a day. Customers of one company ended up owing it $225 million.',
+      'Learn how to lock in a price when it’s in another country’s money.',
       'Dashboard showing major currency pairs, hedging instruments, and the three types of FX exposure for a multinational corporation',
-      { type: 'bars', title: 'Currency Risk: Three Types of Exposure', items: [{ label: 'Transaction', value: 75, displayValue: '$7.5 trillion daily volume', sprite: 'receipt' }, { label: 'Known future cash', value: 40, displayValue: '40%', sprite: 'calendar' }, { label: 'flows in foreign', value: 60, displayValue: '60%', sprite: 'plane' }, { label: 'currency', value: 80, displayValue: '80%', sprite: 'coin' }, { label: 'Hedge: Forwards', value: 100, displayValue: '100%', sprite: 'hourglass' }, { label: 'Translation', value: 120, displayValue: '120%', sprite: 'calculator' }], sentiment: 'positive', sprite: 'globe' }
+      { type: 'comparison', title: 'You Owe 100 Euros', rows: [{ label: 'Today', value: 'That’s $110', explain: 'One euro costs $1.10.' }, { label: '3 months later', value: 'Now it’s $121', explain: 'One euro costs $1.21. You didn’t even do anything!' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -3451,32 +3431,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The three exposures',
-      'Transaction, Translation, and Economic Currency Risk',
+      'Lock It In',
       [
-        'Transaction risk is a rate change between agreeing a deal and paying; forwards hedge it. A U.S. firm owes €10 million in 90 days. A 5% stronger euro lifts the cost from $11 million to $11.55 million.',
-      'Translation risk means foreign profits change value when converted. Toyota\'s $5 billion U.S. profit moves with USD/JPY: the yen\'s 32% fall in 2022 added ¥2.8 trillion. Economic risk, lasting competitive shifts, is met by spreading factories worldwide.'
+        'You owe 100 euros in 3 months. If euros cost more by then, so does your bill. That’s transaction exposure. A forward contract locks in today’s price.',
+        'If you earn euros, they might be worth less back home. That’s translation exposure. A natural hedge helps: spend euros where you earn them.',
       ],
       [
-        { term: 'Transaction Exposure', definition: 'The risk that exchange rates change between when a foreign-currency-denominated transaction is agreed and when it settles, affecting the home-currency value of the cash flow.', example: 'A U.S. importer agrees to pay ¥1 billion in 90 days. At ¥130/$, this costs $7.69M. If the yen strengthens to ¥120/$, the cost rises to $8.33M, a $640K loss from FX alone.' },
-        { term: 'Translation Exposure', definition: 'The risk that exchange rate changes affect the reported home-currency value of foreign subsidiary assets, liabilities, revenues, and profits when consolidated into the parent\'s financial statements.', example: 'When the yen weakened 32% in 2022, Toyota\'s overseas earnings translated into ¥2.8 trillion more than they would have at previous rates, boosting reported profits dramatically.' },
-        { term: 'Forward Contract', definition: 'An agreement to buy or sell a specific amount of foreign currency at a predetermined rate on a future date. The most common FX hedging tool, used to lock in exchange rates for known future cash flows.', example: 'Airbus uses forward contracts to sell dollars at a fixed EUR/USD rate 2-3 years in advance, guaranteeing the euro value of its future aircraft revenues regardless of market movements.' },
-        { term: 'Natural Hedge', definition: 'Structuring business operations so that foreign currency revenues are offset by foreign currency costs in the same currency, reducing net exposure without financial instruments.', example: 'BMW builds cars in the U.S. (dollar costs) and sells them in the U.S. (dollar revenues), creating a natural hedge, currency movements affect both sides equally.' }
+        { term: 'Transaction Exposure', definition: 'The price of another country’s money could change before you pay or get paid.', example: 'You order shoes from Japan. By the time you pay, they cost $8 more.' },
+        { term: 'Translation Exposure', definition: 'What you made in another country can be worth less back home.', example: 'You win 1,000 yen. You fly home, and it’s only worth $6.' },
+        { term: 'Forward Contract', definition: 'A deal to swap money later, at a price you pick today.', example: 'You book a flight now for next summer. The price can’t go up on you.' },
+        { term: 'Natural Hedge', definition: 'You earn and spend the same kind of money, so its price hardly matters.', example: 'You earn euros in Spain, and you pay your rent in euros too.' }
       ],
       'Three-column diagram: Transaction Exposure (invoice in foreign currency, hedge with forwards), Translation Exposure (foreign subsidiary balance sheet, hedge with cross-currency swaps), Economic Exposure (competitive dynamics, hedge with operational diversification).',
       undefined,
-      { type: 'grid', title: 'Overview', items: [{ label: 'FX Hedging Tools', color: '#0f172a', sprite: 'compass', explain: 'Only two tools sit under this heading, and they split on one question: do you want the rate fixed, or do you want a floor. Everything else in this box is the price of that one answer.' }, { label: 'Forwards', color: '#b862ed', sprite: 'handshake', explain: 'This single instrument carries most of the Airbus hedging book: sell dollars 2 to 3 years out at a rate agreed today. It covers 70 to 80 percent of expected dollar revenue, and it is deliberately boring.' }, { label: 'Lock in rate', color: '#10b981', sprite: 'lock', explain: 'Lock 1.10 and you get 1.10, whether the screen prints 1.30 or 0.90 on settlement day. The exchange rate stops being news that can move your profit.' }, { label: 'No upfront cost', color: '#94a3b8', sprite: 'check-badge', explain: 'You pay nothing on day one. The forward rate already sits off spot by the interest gap between the two currencies, so the cost is baked into the rate you agreed, not billed to you as a fee.' }, { label: 'Obligation', color: '#f59e0b', sprite: 'certificate', explain: 'This is the half people forget. A forward binds both ways, so if the euro rallies to 1.30 you still have to sell at 1.10 and watch 20 cents per euro go past you.' }, { label: 'Options', color: '#ef4444', sprite: 'arrow-split', explain: 'Same protection, with a door out. You use the option when the rate goes against you and you let it die when it does not, which is the one thing a forward will never let you do.' }, { label: 'Floor with upside', color: '#ef4444', sprite: 'safety-net', explain: 'Buy a euro put at 1.05 and you never sell below 1.05, but if the market runs to 1.20 you tear the option up and sell at 1.20. You are paying to keep the good side.' }, { label: 'Premium cost', color: '#3b82f6', sprite: 'price-tag', explain: 'That door out costs 1 to 3 percent of the notional up front. On a 100 million euro hedge that is 1 to 3 million euros gone before the rate has moved at all, which is why treasurers sell a call to pay for the put.' }], sentiment: 'positive', sprite: 'scales' },
+      { type: 'comparison', title: 'Three Ways to Pay 100 Euros (Example)', rows: [{ label: 'Do nothing', value: 'Maybe $99, maybe $121', explain: 'It’s a gamble.' }, { label: 'Lock it in', value: '$110, no matter what', explain: 'That’s a forward. No bad surprises, and no good ones.' }, { label: 'Buy an option', value: '$113 at the very most', explain: 'It costs you $3. If euros get cheaper, you still win.' }], sentiment: 'positive' },
       {
-        hint: 'Press each box. The left column is a promise you cannot break, the right one is a promise you can walk away from, and the box underneath each tells you what that difference costs.',
-        recap: 'The whole decision is one trade: a forward hands you certainty and takes your upside, an option sells that upside back to you for 1 to 3 percent of the notional. That is the same put and call from lesson 6 pointed at a currency instead of a stock. It is also why Airbus stops at 70 to 80 percent rather than hedging everything: you can only safely promise away money you are sure will arrive.',
+        recap: 'A forward gives you a sure thing. An option costs a little, but you keep the good luck.',
       }
     ),
 
     microCheck(
-      'A U.S. company sells $500 million worth of products to European customers, invoiced in euros. The current EUR/USD rate is 1.10. If the euro weakens to 1.00 by the time payment is received, what is the approximate loss in dollar terms?',
-      ['No loss, the invoice is in euros', '$50 million, because each euro now buys fewer dollars', '$500 million, the entire invoice amount', '$25 million'],
+      'You sold a bike in France for 500 euros. A euro was worth $1.10, but it’s only worth $1.00 when you get paid. What did you lose?',
+      ['Nothing, because you still got 500 euros', '$50', '$500', '$5'],
       1,
-      'Correct! At EUR/USD 1.10, €454.5M (the euro equivalent of $500M) converts to $500M. At 1.00, the same €454.5M converts to only $454.5M, a loss of approximately $45.5M. This is transaction exposure: the dollar value of euro-denominated receivables falls when the euro weakens. A forward contract could lock in the 1.10 rate.',
-      'This is transaction exposure in action. The company agreed to receive euros but reports in dollars. When the euro weakens, each euro received is worth fewer dollars. The loss is approximately 10% of the $500M = $50M (simplified). Forward contracts hedge this exposure by locking in the exchange rate.'
+      'It should’ve been $550. You got $500.',
+      'It should’ve been $550. You got $500.'
     ),
 
     interactiveGraph(
@@ -3565,22 +3544,22 @@ const lessons: PathwayLesson[] = [
       ['What is covered interest rate parity?', 'The forward exchange rate reflects the interest rate differential between two currencies. If U.S. rates are higher than eurozone rates, the EUR/USD forward rate will be lower than the spot rate, this isn\'t a "cost" of hedging but an equilibrium relationship.', { stat: '1.10 spot becomes a 1.08 forward', sprite: 'scale-tip' }]
     ]),
 
-    ds('Rank these FX hedging approaches from simplest to most comprehensive:', [
-      'Forward contracts for known near-term cash flows (invoiced transactions)',
-      'Currency options for uncertain cash flows (expected but uncontracted revenues)',
-      'Currency collars to reduce option premium costs (buy put, sell call)',
-      'Cross-currency swaps for long-term foreign-currency borrowings',
-      'Natural hedging through operational diversification (match currency of costs and revenues)',
-      'Integrated FX risk management with dynamic hedge ratios across all three exposure types'
+    ds('How does a forward save you? What’s first?', [
+      'You order a bike for 100 euros',
+      'You lock in $1.10 for each euro',
+      'The euro climbs to $1.21',
+      'It’s time to pay for the bike',
+      'You still only pay $1.10 for each euro',
+      'You just saved $11'
     ]),
 
-    sc('Your company just won a $200 million contract payable in Japanese yen over 2 years. The yen is currently volatile. The CFO asks for your hedging recommendation. What do you propose?', [
-      { label: 'Leave it unhedged, the yen might move in our favor', outcome: 'The yen "might" also move against you by 30%, as it did in 2022. Leaving $200M in FX exposure unhedged is speculation, not treasury management. The CFO will be explaining a $60M FX loss to the board while competitors who hedged lock in their margins.', correct: false },
-      { label: 'Hedge 75% of the expected yen payments with forwards, and use options for the remaining 25% to maintain some flexibility for timing and amount uncertainty', outcome: 'Well-structured approach. The 75% forward hedge locks in the core exchange rate at zero cost. The 25% option hedge provides downside protection for the less certain portion while preserving upside flexibility. The blend addresses both the need for certainty and the uncertainty inherent in a multi-year contract.', correct: true },
-      { label: 'Hedge 100% immediately with forward contracts for the full 2 years', outcome: 'Close, but over-hedging. If contract terms change (deliverables shift, timing changes, partial cancellation), you\'ll be stuck with forward contracts that create their own FX risk. A 75-80% hedge ratio with some option coverage gives protection with flexibility.', correct: false }
+    sc('You’ll be paid in euros over the next year. You’re sure about most of it, but not all of it. What do you do?', [
+      { label: 'Nothing, because the euro might go up', outcome: 'It might! It might also drop, and then you’re stuck.', correct: false },
+      { label: 'Lock in the sure part, plus an option', outcome: 'Right. The option covers the rest. If that money never shows up, you just skip it.', correct: true },
+      { label: 'Lock in all of it', outcome: 'What if some of it never comes? You still have to hand over those euros.', correct: false }
     ]),
 
-    sl('The FX market trades approximately $7.5 trillion per day. How many times larger is this than the average daily volume of the New York Stock Exchange ($25 billion)?', 50, 500, 300, 'x'),
+    sl('People swap dollars, euros, yen and more all day long. About how many trillions of dollars change hands each day?', 1, 40, 10, ' trillion', 'It was close to $10 trillion a day in 2025. That’s the biggest market in the world.'),
 
     tf([
       { s: 'Forward contracts have zero upfront cost, the rate reflects interest rate differentials, not a fee', a: true },
@@ -3598,15 +3577,15 @@ const lessons: PathwayLesson[] = [
       ['Premium Cost Reduction', 'Collar strategy, buy put, sell call for zero-cost range']
     ]),
 
-    q('The Swiss National Bank unexpectedly removed its EUR/CHF peg in January 2015, causing a 30% franc surge in minutes. What is the key lesson for FX risk management?',
+    q('A country promises to keep the price of its money from going up. It’s kept that promise for 3 years. Can you count on it?',
       [
-        'Central bank pegs should never be trusted',
-        'Policy commitments are not hedging substitutes, they can be abandoned without warning, and the buildup of unhedged positions during the peg period makes the eventual shock far worse than normal volatility',
-        'The SNB was wrong to remove the peg',
-        'FX markets are always stable'
+        'Yes, because 3 years is long enough to trust it',
+        'No, because a promise like that can break in a minute',
+        'Yes, because countries can’t break a promise',
+        'No, because no country has ever made that promise'
       ],
       1,
-      'The SNB shock proved that policy commitments can break without warning. Worse, the peg actually increased the eventual shock: by suppressing volatility for 3 years, it encouraged massive unhedged positions. When the peg broke, the accumulated positions unwound violently. The lesson: always hedge actual exposure regardless of policy commitments.'),
+      'Switzerland did it with no warning. People who counted on that promise got crushed.'),
 
     simulationFinale(
       'FX Risk Manager at a Global Manufacturer',
@@ -3641,14 +3620,14 @@ const lessons: PathwayLesson[] = [
       'Currency risk management requires matching the hedge to the exposure. Transaction exposure (known cash flows) is best hedged with forwards. Uncertain cash flows need options. Economic exposure requires operational solutions like natural hedging. The Swiss franc shock proved that even "impossible" FX moves happen, and complacency about currency risk can be as devastating as any market crash.'
     ),
 
-    summaryCards('Currency Risk & FX Hedging', [
+    summaryCards('When Money Changes Its Price', [
       { takeaway: 'Three types of FX exposure, three different hedges', detail: 'Transaction exposure: forward contracts for known cash flows. Translation exposure: balance sheet matching or cross-currency swaps. Economic exposure: natural hedging through operational diversification. Each requires different tools.' },
       { takeaway: 'Policy commitments are not hedging substitutes', detail: 'The 2015 Swiss franc shock proved that central bank pegs can be abandoned without warning, causing 30% moves in minutes. Never rely on policy instead of actual hedging. Complacency during stable periods builds bigger eventual shocks.' },
       { takeaway: 'Match the instrument to the uncertainty', detail: 'Forwards for certain cash flows (zero cost, locked rate). Options for uncertain cash flows (premium cost, preserved flexibility). Natural hedges for long-term competitive exposure (operational strategy). Different exposures require different tools.' }
     ]),
 
     whatsNext(
-      'Currency Risk & FX Hedging',
+      'When Money Changes Its Price',
       'Interest Rate Risk Management',
       'Learn how rising and falling interest rates create winners and losers across the financial system, from the SVB collapse to the trillion-dollar bond market moves that reshape economies.',
       15
@@ -3674,13 +3653,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 14, INTEREST RATE RISK MANAGEMENT
   // ═══════════════════════════════════════════════════════════════
-  L(14,'Interest Rate Risk Management',45,[
+  L(14,'When Rates Jump',45,[
     hookOpener(
-      'Interest Rate Risk Management',
-      'In 2022, the Federal Reserve raised interest rates at the fastest pace in 40 years, from 0% to 5.25% in just 16 months. This rate shock destroyed $620 billion in unrealized losses across U.S. bank bond portfolios and directly caused the collapse of Silicon Valley Bank, the second-largest bank failure in U.S. history. Interest rate risk, the risk you studied through duration in Lesson 7, proved it could kill a $212 billion bank in 48 hours.',
-      'By the end of this lesson, you\'ll understand the yield curve, duration management, interest rate swaps, the SVB catastrophe in detail, and the strategies institutions use to navigate rate environments that can change the value of trillions in assets overnight.',
+      'When Rates Jump',
+      'In January 2021, a home loan cost 2.65% a year. By October 2023, it was 7.79%. That hurt home buyers, and it hurt banks too.',
+      'Learn how banks protect themselves when interest rates jump.',
       'Yield curve shifts showing how parallel shifts, steepening, and flattening affect bond portfolios differently, with SVB\'s loss trajectory highlighted',
-      { type: 'bars', title: 'U.S. Treasury Yields: 2021 vs. 2023', items: [{ label: '1yr 2021', value: 8, displayValue: '0.1%', sprite: 'seedling', explain: 'Lend the government money for a year in 2021 and you earned one tenth of one percent. On $10,000 that is ten dollars for the entire year.' }, { label: '1yr 2023', value: 100, displayValue: '5.0%', sprite: 'rocket', explain: 'The same one year loan now pays fifty times as much. Nothing about the loan changed, only the price of money, and that reprices every bond already sitting on a bank balance sheet.' }, { label: '10yr 2021', value: 30, displayValue: '1.5%', sprite: 'hourglass', explain: 'Locking money up for ten years paid only 1.5%. Banks hunting for any yield at all had to reach out to ten years to get even that, which is exactly how they ended up holding long paper.' }, { label: '10yr 2023', value: 76, displayValue: '3.8%', sprite: 'scale-tip', explain: 'Look across: the ten year at 3.8% pays less than the one year at 5.0%. That is an inverted curve, and it means a bank borrowing short and lending long is now paying out more than it takes in.' }], footer: 'The fastest rate climb in 40 years repriced every bond on earth.', sentiment: 'negative', sprite: 'chart-up' }
+      { type: 'comparison', title: 'A $300,000 Home Loan, 30 Years', rows: [{ label: 'At 3%', value: '$1,265 a month', explain: 'That’s about what it cost in 2021.' }, { label: 'At 7.79%', value: '$2,158 a month', explain: 'Same house. Same loan. Way bigger bill.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -3691,32 +3670,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Rate risk mechanics',
-      'How Interest Rate Changes Create Winners and Losers',
+      'Banks Hate Surprises',
       [
-        'Rising rates push bond prices down. Duration measures sensitivity: a 10-year duration bond loses about 10% per 1% rate rise. SVB\'s bonds averaged 6 years, so a 3% rise meant 18% loss on $91 billion, or $16-17 billion.',
-      'Banks borrow short and lend long, creating a mismatch. An interest rate swap hedges it: you pay a fixed rate and receive a floating one. Swap gains then offset bond losses. SVB had zero swaps. JPMorgan managed its book.'
+        'You can take your money out today. But the bank lent it out for 30 years. That’s maturity transformation. If rates jump, duration says how much it hurts.',
+        'An interest rate swap helps: you pay a set rate, and get today’s rate. A yield curve shows what short and long loans pay.',
       ],
       [
-        { term: 'Duration', definition: 'A measure of a bond\'s sensitivity to interest rate changes, expressed in years. A duration of 5 means the bond\'s price drops approximately 5% for every 1% increase in rates.', example: 'SVB\'s bond portfolio had ~6-year duration. When rates rose 3%, the portfolio lost approximately 18% of its value, $16-17 billion on $91 billion in holdings.' },
-        { term: 'Yield Curve', definition: 'A graph showing the relationship between interest rates (yields) and maturities for bonds of the same credit quality. Normally upward-sloping (longer maturity = higher yield), it can flatten or invert.', example: 'In 2022-2023, the yield curve inverted (2-year yields exceeded 10-year yields) for the first time since 2006, signaling recession risk and creating losses for banks relying on positive curve slope.' },
-        { term: 'Interest Rate Swap', definition: 'A derivative where two parties exchange interest rate payments, typically fixed rate for floating rate. Used by banks to manage duration of their asset and liability portfolios.', example: 'A bank holding $10B in 10-year fixed-rate bonds can enter "pay fixed, receive floating" swaps to effectively shorten the portfolio\'s duration, reducing sensitivity to rate increases.' },
-        { term: 'Maturity Transformation', definition: 'The core function of banking: borrowing short-term (deposits) and lending long-term (mortgages). Profitable when the yield curve is positive but creates interest rate risk from the duration mismatch.', example: 'SVB took deposits (instant withdrawal) and invested in 10-30 year bonds, extreme maturity transformation that collapsed when depositors demanded their money and the bonds had lost $17B.' }
+        { term: 'Duration', definition: 'How much a bond’s price moves when rates move 1%.', example: 'If it’s 6, and rates go up 1%, you lose about 6%.' },
+        { term: 'Yield Curve', definition: 'A line that shows what short loans pay, and what long loans pay.', example: 'Say a 1-year loan pays 4%, and a 10-year loan pays 5%. The line goes up.' },
+        { term: 'Interest Rate Swap', definition: 'A deal where you pay a set rate, and you get today’s rate.', example: 'You pay your friend $2 every week. They pay you whatever a soda costs that week.' },
+        { term: 'Maturity Transformation', definition: 'A bank borrows money for a short time, and lends it out for a long time.', example: 'You borrow a bike for a day, and rent it out for a year. What if they want it back?' }
       ],
       'Duration ladder showing how different portfolio durations react to a 3% rate increase: 2-year duration loses 6%, 5-year loses 15%, 10-year loses 30%. SVB\'s 6-year duration loss highlighted at ~18%.',
       undefined,
-      { type: 'bars', title: 'How a 3% Rate Rise Hits Bond Portfolios by Duration', items: [{ label: '2yr duration', value: 6, displayValue: '-6%', sprite: 'stopwatch', explain: 'Duration times the rate move: 2 times 3 gives 6. Six cents on the dollar, and the bond matures soon enough to be reinvested at the new 5%.' }, { label: '5yr duration', value: 15, displayValue: '-15%', sprite: 'calendar', explain: 'Going from 2 years out to 5 years does not add a little risk, it adds two and a half times as much: 6% becomes 15% on the identical 3% move.' }, { label: 'SVB ~6yr', value: 18, displayValue: '-18%', sprite: 'bank-run', explain: '6 times 3 is 18, and 18% of $91 billion is about $16 billion. That one multiplication is the entire SVB collapse, and anyone could have done it in 2021.' }, { label: '10yr duration', value: 30, displayValue: '-30%', sprite: 'chart-down', explain: 'Thirty percent of the money gone with nobody defaulting. Every bond here still pays in full if held to maturity, which is why the loss stays unrealized right up until depositors force you to sell.' }], footer: 'Longer duration, larger loss. SVB carried 6-year duration with no hedge.', sentiment: 'negative', sprite: 'calculator' },
+      { type: 'flow', title: 'How a Swap Saves You (Example)', nodes: [{ label: 'You own old bonds', value: 'They pay 2%', sprite: 'bill', explain: 'That was fine when rates were low.' }, { label: 'You make a swap', value: 'You pay 2%, and get today’s rate', sprite: 'handshake', explain: 'Right now, that’s about even.' }, { label: 'Rates jump to 5%', value: 'Your bonds are worth less', sprite: 'chart-down', explain: 'Uh oh.' }, { label: 'The swap pays you', value: '5% comes in, 2% goes out', sprite: 'shield', explain: 'That covers a lot of what you lost.' }] },
       {
-        hint: 'Press each duration bar. The rate move is the same 3% every time, so the only thing changing the size of the hole is how many years the money was locked up for.',
-        recap: 'One multiplication decides this entire lesson: duration times the rate move. SVB carried 6 and rates moved 3, so 18% of $91 billion was gone before a single borrower missed a payment. Lesson 7 handed you duration as a number to measure. Here it becomes a dial you can turn, because a pay fixed swap drags an effective 6 down toward 2 and turns an 18% hole into a 6% one, for the price of a contract SVB never signed.',
+        recap: 'Your loss is about the duration times the jump in rates. A swap shrinks it.',
       }
     ),
 
     microCheck(
-      'SVB held $91 billion in long-duration bonds with approximately 6-year duration and ZERO interest rate hedges. When rates rose 3%, what was the approximate unrealized loss?',
-      ['$3 billion (3% of $91B)', '$9 billion', '$16-17 billion (duration × rate change × portfolio = 6 × 3% × $91B)', '$91 billion (total wipeout)'],
+      'You have $10 billion of bonds with a duration of 6. Rates go up 3%. About how much do you lose?',
+      ['$300 million', '$600 million', '$1.8 billion', '$10 billion'],
       2,
-      'Correct! Duration approximates the percentage price change per 1% rate move. With ~6-year duration and a 3% rate increase: 6 × 3% = 18% price decline. On $91 billion: 18% × $91B ≈ $16.4 billion. This is exactly the magnitude of SVB\'s unrealized losses. A simple interest rate swap could have reduced this to near zero.',
-      'Duration is the key: it measures price sensitivity to rate changes. A 6-year duration means approximately 6% loss per 1% rate increase. Over 3% of rate hikes: 6 × 3 = 18%. On $91B: $16-17B in losses. SVB had the most basic interest rate risk possible and did nothing to manage it.'
+      '6 times 3 is 18%. And 18% of $10 billion is $1.8 billion.',
+      '6 times 3 is 18%. And 18% of $10 billion is $1.8 billion.'
     ),
 
     interactiveGraph(
@@ -3805,22 +3783,22 @@ const lessons: PathwayLesson[] = [
       ['How did JPMorgan benefit from rising rates?', 'Net interest income increased by $20 billion because JPMorgan could charge higher rates on new loans while many depositors accepted low rates. Active swap management protected the bond portfolio from losses.', { stat: '+$20 billion net interest income', sprite: 'stack-cash' }]
     ]),
 
-    ds('Order the steps in managing interest rate risk from diagnosis to implementation:', [
-      'Measure portfolio duration and identify the duration gap between assets and liabilities',
-      'Stress test the portfolio under various rate scenarios (parallel shift, steepening, inversion)',
-      'Define duration gap target based on risk appetite and rate outlook',
-      'Enter interest rate swaps to close the gap between actual and target duration',
-      'Monitor positions daily and adjust as rate environment evolves',
-      'Report to ALM committee and board with scenario analysis and hedge effectiveness'
+    ds('How does a swap save a bank? What’s first?', [
+      'The bank buys bonds that pay 2%',
+      'It makes a swap, just in case',
+      'Rates climb to 5%',
+      'The price of its bonds drops',
+      'The swap starts paying the bank',
+      'The bank is hurt, but it’s still standing'
     ]),
 
-    sc('Your bank holds $50 billion in long-duration bonds with 7-year duration. The Fed has signaled it will raise rates aggressively. Your CRO asks for your hedging recommendation. What do you propose?', [
-      { label: 'Enter $35-40B in pay-fixed/receive-floating swaps to reduce effective portfolio duration from 7 to approximately 3 years, maintaining some rate sensitivity while dramatically reducing the risk of catastrophic losses', outcome: 'Well-calibrated response. Reducing duration from 7 to 3 cuts rate sensitivity by more than half. A 3% rate increase now costs ~9% instead of ~21%, the difference between a manageable loss and an SVB-style catastrophe. Maintaining some duration preserves upside if rates don\'t rise as expected. This is active ALM at its best.', correct: true },
-      { label: 'Wait and see, rates might not rise as much as expected', outcome: 'SVB waited and saw. The $17 billion loss and FDIC seizure was the result. The Fed has signaled aggressive hikes, acting on clear signals is risk management, and waiting for uncertainty to resolve is speculation. The cost of hedging is tiny compared to the cost of being wrong.', correct: false },
-      { label: 'Sell all $50 billion in bonds and move to cash', outcome: 'Dramatic but counterproductive. Selling $50B in bonds would realize massive losses immediately, impact market prices, and eliminate the bank\'s interest income. Swaps achieve the same duration reduction without selling the bonds, that\'s precisely why interest rate swaps exist.', correct: false }
+    sc('Your bank owns $50 billion of long bonds. The people who set interest rates say they’re going way up. What do you do?', [
+      { label: 'Use swaps to cover most of it', outcome: 'Right. You still make money, and a big jump won’t sink you.', correct: true },
+      { label: 'Wait, because rates might not go up', outcome: 'Silicon Valley Bank waited. By the end, its bonds were down about $15 billion.', correct: false },
+      { label: 'Sell every single bond today', outcome: 'That’s a big step! You might get bad prices, and now nothing’s earning you money.', correct: false }
     ]),
 
-    sl('The Federal Reserve raised rates from 0% to 5.25% in 16 months (2022-2023). A bond portfolio with 6-year duration would lose approximately what percentage of its value from this rate increase?', 10, 50, 31, '%'),
+    sl('Rates go up 5%. Your bonds have a duration of 6. About how much do you lose?', 1, 60, 30, '%', '6 times 5 is 30. Even super safe bonds can drop that much.'),
 
     tf([
       { s: 'Government bonds have zero risk because the government guarantees repayment', a: false },
@@ -3838,15 +3816,15 @@ const lessons: PathwayLesson[] = [
       ['Accounting Treatment', 'Allowed bonds to be carried at book value, masking $17B in real losses']
     ]),
 
-    q('A bank\'s CFO argues: "Our bond losses are unrealized. As long as we hold to maturity, we\'ll get back 100 cents on the dollar. There\'s no real loss." Why is this reasoning dangerous?',
+    q('“We haven’t really lost anything until we sell,” says your boss. When is that a big problem?',
       [
-        'The CFO is completely correct, unrealized losses are irrelevant',
-        'Holding to maturity only works if you don\'t need to sell. If depositors withdraw funds, you must sell bonds at market prices, making the "unrealized" losses very real, exactly what destroyed SVB when $42 billion was withdrawn in one day.',
-        'Bonds don\'t pay back at maturity',
-        'Unrealized losses only matter for stocks, not bonds'
+        'When the bonds are from the US government',
+        'When lots of people want their money back',
+        'When interest rates start to go back down',
+        'When the bank has loads of extra cash'
       ],
       1,
-      'This is the SVB fallacy. Yes, a Treasury bond will pay par at maturity. But that doesn\'t help if you need cash TODAY and the only way to get it is selling bonds at 82 cents on the dollar. SVB\'s accounting showed solvency; the market showed insolvency. When liquidity needs force sales, "unrealized" becomes "realized" instantly. This is why ALM must consider both rate risk AND liquidity risk together.'),
+      'Then you have to sell, and the loss is real. That’s how Silicon Valley Bank went down.'),
 
     simulationFinale(
       'ALM Director at a Regional Bank',
@@ -3881,14 +3859,14 @@ const lessons: PathwayLesson[] = [
       'Interest rate risk destroyed SVB not because it was complex, but because it was ignored. The tools exist: duration analysis tells you the exposure, interest rate swaps reduce it, and ALM ensures continuous management. SVB had none of these. JPMorgan had all of them. The difference was not sophistication, it was basic discipline. Interest rate risk management isn\'t optional; it\'s existential.'
     ),
 
-    summaryCards('Interest Rate Risk Management', [
+    summaryCards('When Rates Jump', [
       { takeaway: 'Duration determines rate sensitivity, and killed SVB', detail: 'SVB\'s 6-year duration portfolio lost $17B when rates rose 3%. Duration × rate change × portfolio value = the loss. Interest rate swaps reduce effective duration without selling bonds. SVB had zero swaps.' },
       { takeaway: 'ALM is the discipline that prevents bank failures', detail: 'Asset-Liability Management aligns the duration of assets and liabilities. JPMorgan\'s weekly ALM reviews saved it; SVB\'s vacant CRO position and absent ALM killed it. Same rate shock, opposite outcomes.' },
       { takeaway: '"Safe" assets can be deadly when unhedged', detail: 'Government bonds have zero credit risk but significant rate risk. SVB\'s "safe" portfolio destroyed the bank because rate risk was unmanaged. Credit quality ≠ safety when duration is extreme.' }
     ]),
 
     whatsNext(
-      'Interest Rate Risk Management',
+      'When Rates Jump',
       'Insurance & Risk Transfer',
       'Explore how the trillion-dollar insurance industry transfers risk from those who can\'t bear it to those who can, from Lloyd\'s of London\'s 300-year history to catastrophe bonds and the reinsurance mechanisms that protect the global economy.',
       15
@@ -3914,13 +3892,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 15, INSURANCE & RISK TRANSFER
   // ═══════════════════════════════════════════════════════════════
-  L(15,'Insurance & Risk Transfer',45,[
+  L(15,'How Insurance Really Works',45,[
     hookOpener(
-      'Insurance & Risk Transfer',
-      'Hurricane Katrina caused $125 billion in total damage in 2005, but the insurance industry paid $80 billion, absorbing a catastrophic loss that would have bankrupted cities, businesses, and families without risk transfer. Behind every insurance payout stands a global reinsurance chain stretching from local insurers to global reinsurers to capital markets through catastrophe bonds. This trillion-dollar architecture is how society manages risks too large for any single entity to bear.',
-      'By the end of this lesson, you\'ll understand how insurance transfers risk, the reinsurance chain, catastrophe bonds, moral hazard, and the actuarial principles that allow the industry to promise trillions in coverage while remaining solvent.',
+      'How Insurance Really Works',
+      'In 1992, Hurricane Andrew hit Florida so hard that 11 insurance companies went broke. They’d promised more than they could pay.',
+      'Learn how insurance shares a big risk with lots of people.',
       'The reinsurance chain from policyholder to primary insurer to reinsurer to catastrophe bonds and capital markets',
-      { type: 'bars', title: 'The Risk Transfer Chain', items: [{ label: 'Policyholder', value: 20, displayValue: '20%', sprite: 'house', explain: 'You are the only link in this chain who actually owns the burning house. Everyone to the right of you is a stranger who agreed, for a fee, to care what happens to your roof.' }, { label: 'Pays premium', value: 40, displayValue: '40%', sprite: 'bill', explain: 'A few hundred dollars a year against a loss of a few hundred thousand. You are not buying the risk away, you are renting somebody else\'s balance sheet for the year.' }, { label: 'Insurer', value: 60, displayValue: '60%', sprite: 'umbrella', explain: 'One house is a coin flip nobody can call. The insurer\'s entire job is to hold enough coin flips at once that the total stops being a gamble and becomes a budget line.' }, { label: 'Pools risk', value: 80, displayValue: '80%', sprite: 'funnel', explain: '1 million homes at a 0.1% fire rate means roughly 1,000 fires a year, every year. Nobody can say which 1,000, and that is exactly what the insurer does not need to know.' }, { label: 'Reinsurer', value: 100, displayValue: '100%', sprite: 'shield', explain: 'One hurricane can burn through a Florida insurer\'s entire capital in a single afternoon. The reinsurer exists to sell cover for that one afternoon.' }, { label: 'Reinsures', value: 120, displayValue: '120%', sprite: 'safety-net', explain: 'The chain does not stop at the reinsurer. It buys retrocession and issues cat bonds, so a roof in Miami ends up partly owned by a pension fund that has never seen Florida.' }], sentiment: 'positive', sprite: 'network' }
+      { type: 'comparison', title: 'Would You Rather?', rows: [{ label: 'Go alone', value: 'Maybe pay $200,000', explain: 'Your house probably won’t burn down. But what if it does?' }, { label: 'Share it', value: 'Pay $200 a year', explain: 'So do a thousand other people. Now nobody gets wiped out.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -3931,32 +3909,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The risk transfer principle',
-      'How Insurance Makes the Economy Possible',
+      'Lots of People, Few Surprises',
       [
-        'Insurance pools risk. One house has a 0.1% chance of burning yearly, an unpredictable gamble. Across 1 million homes, about 1,000 burn each year: the law of large numbers. Premiums slightly above expected loss pay claims and profit.',
-      'Insurers buy reinsurance, cover for insurers, from Munich Re, Swiss Re or Berkshire Hathaway, passing extreme risks to investors as catastrophe bonds. Deductibles, paying the first loss, limit moral hazard: the carelessness cover encourages, as banks showed before 2008.'
+        'Will your house burn down? Nobody knows. How many out of a million will? We can guess that really well. That’s the law of large numbers.',
+        'Insurance companies buy insurance too. That’s reinsurance. A catastrophe bond (cat bond) shares giant storms with investors. Moral hazard is when covered people get careless.',
       ],
       [
-        { term: 'Law of Large Numbers', definition: 'The statistical principle that as the number of independent, identically distributed risks increases, the average outcome converges to the expected value. This makes aggregate losses predictable even when individual outcomes are uncertain.', example: 'One coin flip is unpredictable. One million coin flips will produce approximately 500,000 heads with high certainty. Insurance applies this principle to make catastrophic individual risks manageable at scale.' },
-        { term: 'Reinsurance', definition: 'Insurance purchased by insurance companies to transfer portions of their risk to other insurers (reinsurers). Allows primary insurers to write more policies without concentrating too much risk on their own balance sheet.', example: 'After Hurricane Andrew in 1992, 11 insurers went bankrupt because they lacked adequate reinsurance. The industry restructured to ensure catastrophic losses were shared across the global reinsurance chain.' },
-        { term: 'Catastrophe Bond (Cat Bond)', definition: 'A bond that transfers catastrophic risk from insurers/reinsurers to capital market investors. If a specified catastrophe occurs (hurricane above Category 4, earthquake above magnitude 8), the bond principal is redirected to pay insurance claims.', example: 'The cat bond market exceeds $40 billion outstanding. Investors accept the risk of losing principal in a catastrophe in exchange for yields of 5-15% above risk-free rates.' },
-        { term: 'Moral Hazard', definition: 'The tendency for entities to take on more risk when they know they are protected from the consequences of that risk. A fundamental challenge in all forms of insurance and risk transfer.', example: 'The 2008 bailouts created moral hazard: banks that believed they were "too big to fail" had less incentive to manage risk carefully, knowing taxpayers would absorb catastrophic losses.' }
+        { term: 'Law of Large Numbers', definition: 'With lots of people, the total gets easier to guess.', example: 'You can’t guess one coin flip. But 1,000 flips will be about half heads.' },
+        { term: 'Reinsurance', definition: 'Insurance for insurance companies.', example: 'You help your brother if he’s broke. Your parents help you if you’re broke.' },
+        { term: 'Catastrophe Bond (Cat Bond)', definition: 'Investors earn extra interest. But if a giant storm hits, they lose their money.', example: 'It’s a bet that there won’t be a huge storm this year.' },
+        { term: 'Moral Hazard', definition: 'People take more risks when somebody else will pay for it.', example: '“It’s a rental car. Who cares if I scratch it?”' }
       ],
       'Layered risk transfer diagram: policyholder premium flows to primary insurer (retains first loss), excess flows to reinsurer (covers layer above retention), extreme excess flows to cat bonds (capital markets absorb tail risk). Each layer has its own pricing and risk-bearing capacity.',
       undefined,
-      { type: 'grid', title: '$164B', items: [{ label: 'Berkshire Hathaway: Insurance as Investment', color: '#0f172a', sprite: 'briefcase', explain: 'Berkshire is famous for owning Apple stock, but the money that bought that stock walked in as car and hurricane premiums first. The insurance desk funds the investing desk.' }, { label: 'Insurance Float', color: '#b862ed', sprite: 'stack-cash', explain: 'Float is not profit and it is not Berkshire\'s money. It is the pile sitting in the gap between the day a premium arrives and the day a claim has to be paid.' }, { label: 'Premiums collected, claims not yet paid', color: '#10b981', sprite: 'hourglass', explain: 'Some of those claims will not be filed for 20 years. That delay is the actual product: it turns other people\'s money into two decades of investable capital.' }, { label: 'Float Invested In', color: '#94a3b8', sprite: 'arrow-split', explain: 'Borrowing $164 billion from a bank would cost billions in interest a year. A combined ratio under 100% means this float costs less than nothing, so Berkshire is paid to hold it.' }, { label: 'Apple, Coca-Cola, railroads', color: '#f59e0b', sprite: 'stock-ticker', explain: 'Not one of these is an insurance business. The premiums are simply the cheapest funding Buffett could find anywhere, and this is where he chose to spend it.' }, { label: 'businesses, bonds', color: '#ec4899', sprite: 'factory', explain: 'Bonds are in this list on purpose. One bad hurricane season turns float into a claims bill within weeks, so a chunk of it has to stay easy to sell in a hurry.' }, { label: '= $900B+ company value', color: '#ef4444', sprite: 'chart-up', explain: 'The float was $39 million in 1970 and it is $164 billion now. Compounding somebody else\'s money for 50 years covers most of the distance to $900 billion.' }, { label: 'Buffett\\\'s Insight', color: '#3b82f6', sprite: 'lightbulb', explain: 'Rivals priced policies to earn a fat underwriting margin. Buffett priced them to roughly break even and kept the float instead, and the float turned out to be worth far more than the margin.' }], sentiment: 'positive', sprite: 'vault' },
+      { type: 'flow', title: 'Who Pays for a Giant Storm?', nodes: [{ label: 'You', value: 'The first $1,000', sprite: 'house', explain: 'You pay a little, so you’ll be careful.' }, { label: 'Your insurance company', value: 'The next part', sprite: 'umbrella', explain: 'It’s been saving up what everybody pays.' }, { label: 'Its insurance company', value: 'The really big part', sprite: 'shield', explain: 'It covers places all over the world.' }, { label: 'Investors', value: 'The scary part', sprite: 'stack-cash', explain: 'They got paid extra to take that risk.' }] },
       {
-        hint: 'Press each block of the Berkshire stack to follow one premium dollar from a policyholder\'s payment all the way to a share of Apple.',
-        recap: 'Insurance never deletes a risk, it sells the risk to someone with a wider balance sheet, and the premium is the price of that sale. It is the same trade you priced in lesson 6 when you bought a put to cap a loss, except the counterparty is an insurer and the payoff needs a claims adjuster instead of an exchange. Berkshire\'s $164 billion of float is what the side taking the risk gets to hold in return.',
+        recap: 'Insurance doesn’t make a risk go away. It cuts it into tiny pieces, so nobody gets crushed.',
       }
     ),
 
     microCheck(
-      'An insurer covers 1 million homes, each with a 0.1% annual probability of fire damage averaging $200,000. Using the Law of Large Numbers, what is the expected annual claims cost?',
-      ['$200 million, because 1,000 homes will burn (1M × 0.1%) at $200K each', '$20 million', '$2 billion', 'Impossible to predict'],
+      'A company insures 1,000,000 homes. 1 in 1,000 burns each year, and each fire costs $200,000. How much will it pay?',
+      ['$200 million', '$20 million', '$2 billion', 'Nobody can guess'],
       0,
-      'Correct! With 1 million independent risks at 0.1% probability and $200K average loss: 1,000,000 × 0.001 × $200,000 = $200 million. This is the power of the Law of Large Numbers, while no individual fire is predictable, the aggregate is highly predictable. The insurer charges premiums above $200 million to cover expenses and profit.',
-      'The Law of Large Numbers makes individual uncertainty into aggregate predictability. 1M homes × 0.1% probability = 1,000 expected fires × $200K = $200M. The insurer sets premiums above this (say $250M total) to cover the expected loss plus expenses plus profit margin.'
+      'That’s 1,000 fires. And 1,000 times $200,000 is $200 million.',
+      'That’s 1,000 fires. And 1,000 times $200,000 is $200 million.'
     ),
 
     interactiveGraph(
@@ -4045,22 +4022,22 @@ const lessons: PathwayLesson[] = [
       ['Why did AIG need a $182B bailout?', 'AIG sold $500 billion in CDS "insurance" on mortgages without understanding the risk, pricing it correctly, or reserving adequate collateral. When the housing market collapsed, AIG couldn\'t meet its obligations.', { stat: '$182B bailout', sprite: 'chart-down' }]
     ]),
 
-    ds('Order the insurance risk transfer chain from the original risk-bearer to the final risk-absorber:', [
-      'Policyholder identifies a risk too large to bear alone',
-      'Primary insurer pools the risk with thousands of other policyholders',
-      'Primary insurer cedes catastrophic layers to reinsurer',
-      'Reinsurer diversifies across geographies and risk types globally',
-      'Reinsurer transfers extreme tail risk through retrocession or cat bonds',
-      'Capital market investors absorb tail risk in exchange for uncorrelated high yields'
+    ds('A giant storm hits your house. Who pays first?', [
+      'You pay the first $1,000',
+      'Your insurance company pays the next part',
+      'Its own insurance company helps out',
+      'Investors with cat bonds lose their money',
+      'Your insurance company still runs out, and goes broke',
+      'The state steps in to help'
     ]),
 
-    sc('You\'re the Chief Actuary at a property insurer. Your CEO wants to aggressively price hurricane insurance 20% below competitors to gain market share in Florida. What do you recommend?', [
-      { label: 'Support the plan, market share is critical for growth', outcome: 'Underpricing catastrophic risk is how 11 insurers went bankrupt after Hurricane Andrew. If a major hurricane hits, your claims will exceed premiums, and you won\'t have adequate reserves. The temporary market share gain becomes a permanent solvency crisis. AIG\'s CDS business was essentially underpriced insurance, and it destroyed the company.', correct: false },
-      { label: 'Refuse, premiums must reflect actuarial risk plus adequate margins for catastrophes, expenses, and profit. Underpricing invites the very losses that destroy insurers.', outcome: 'Correct. Insurance pricing must be actuarially sound, premiums must cover expected losses, expense loading, and a margin for adverse deviation (worse-than-expected outcomes). Underpricing to gain market share in catastrophe-prone regions is a recipe for insolvency. The 11 insurers that failed after Andrew all had one thing in common: inadequate pricing.', correct: true },
-      { label: 'Compromise, price 10% below competitors', outcome: 'Any discount on actuarially sound pricing in a catastrophe-exposed region is underpricing risk. The hurricane doesn\'t care about your competitive strategy. Premiums must reflect the real probability and severity of losses, not competitive positioning. Compete on service, not price.', correct: false }
+    sc('Your insurance company covers homes in Florida. “Let’s charge 20% less than everybody else!” says your boss. What do you say?', [
+      { label: '“Great, we’ll get tons of customers!”', outcome: 'You will. And the same storm will hit them all at once.', correct: false },
+      { label: '“No, we need enough for a giant storm.”', outcome: 'Right. One huge year has to be paid for by lots of quiet ones.', correct: true },
+      { label: '“How about just 10% less?”', outcome: 'It’s still not enough when the big one comes.', correct: false }
     ]),
 
-    sl('Berkshire Hathaway\'s insurance float, premiums collected but not yet paid as claims, exceeds what amount in billions?', 50, 300, 164, 'B'),
+    sl('Berkshire Hathaway, the company Warren Buffett built, holds insurance money that it hasn’t had to pay out yet. About how many billions?', 10, 400, 176, ' billion', 'It was about $176 billion at the end of 2025. It gets to invest that money until somebody needs it.'),
 
     tf([
       { s: 'Insurance eliminates risk entirely', a: false },
@@ -4078,15 +4055,15 @@ const lessons: PathwayLesson[] = [
       ['Insurance Float', 'Buffett invests $164B in collected premiums not yet paid as claims']
     ]),
 
-    q('Hurricane Andrew in 1992 caused 11 insurers to go bankrupt. What structural change did this trigger in the insurance industry?',
+    q('One hurricane broke 11 insurance companies. What’s the best way to stop that from happening again?',
       [
-        'All insurance companies were nationalized',
-        'The industry developed catastrophe bonds and expanded reinsurance capacity, recognizing that mega-catastrophes require capital markets (not just traditional reinsurers) to absorb tail losses',
-        'Hurricane insurance was banned in Florida',
-        'Nothing changed, the same structure exists today'
+        'Never sell insurance in Florida again',
+        'Share giant storms with lots more people',
+        'Make everybody pay for their own house',
+        'Just hope there’s never another storm like it'
       ],
       1,
-      'Andrew proved that traditional reinsurance capacity was insufficient for mega-catastrophes. The industry response was the creation of catastrophe bonds (transferring extreme risk to capital markets) and a massive expansion of global reinsurance capacity. The cat bond market grew to $40B+ outstanding, providing a new layer of protection beyond what traditional reinsurers could offer.'),
+      'That’s when cat bonds got started. Now investors all over the world can share the risk.'),
 
     simulationFinale(
       'Chief Risk Officer at a Global Reinsurer',
@@ -4121,14 +4098,14 @@ const lessons: PathwayLesson[] = [
       'Insurance is the mechanism by which society manages risks too large for any individual to bear. From Lloyd\'s of London\'s 300-year history to modern cat bonds, the principle is the same: pool risk, price it correctly, reserve for the worst, and ensure the chain never breaks. AIG proved that an insurer that doesn\'t understand its own risk is more dangerous than the risk itself. Buffett proved that disciplined insurance creates the most powerful business model in finance. The difference is always the same: actuarial honesty versus wishful thinking.'
     ),
 
-    summaryCards('Insurance & Risk Transfer', [
+    summaryCards('How Insurance Really Works', [
       { takeaway: 'Insurance transfers, not eliminates, risk', detail: 'The chain runs from policyholder to insurer to reinsurer to cat bonds and capital markets. Each layer prices and absorbs risk. The system works when risks are understood and priced correctly. It breaks (AIG) when they\'re not.' },
       { takeaway: 'Buffett\'s float model is the most powerful in finance', detail: 'Disciplined underwriting (combined ratio < 100%) creates free float, $164B invested by Buffett. Premium collected today, claims paid later, difference invested profitably. Insurance as investment, not just protection.' },
       { takeaway: 'Moral hazard is the fundamental tension in risk transfer', detail: 'Protection can encourage the behavior it\'s meant to protect against. Deductibles, copays, and coverage limits exist to align incentives. "Too big to fail" is moral hazard at the systemic level, the 2008 bailout proved it.' }
     ]),
 
     whatsNext(
-      'Insurance & Risk Transfer',
+      'How Insurance Really Works',
       'Cyber Risk & Technology Threats',
       'Explore the fastest-growing risk category in modern finance, from the $10 billion NotPetya cyberattack to ransomware, data breaches, and the cyber insurance market trying to price risks that didn\'t exist a decade ago.',
       15
@@ -4154,13 +4131,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 16, CYBER RISK & TECHNOLOGY THREATS
   // ═══════════════════════════════════════════════════════════════
-  L(16,'Cyber Risk & Technology Threats',50,[
+  L(16,'One Good Copy Saved Them',50,[
     hookOpener(
-      'Cyber Risk & Technology Threats',
-      'In June 2017, the NotPetya cyberattack, attributed to Russian military hackers targeting Ukraine, spread globally in hours, destroying data at Maersk (the world\'s largest shipping company), Merck, FedEx, and hundreds of other firms. Total damage: over $10 billion. Maersk lost access to all 49,000 of its computers simultaneously. The entire global shipping network was paralyzed. NotPetya wasn\'t just a cyber incident, it was the most destructive cyberattack in history, and it demonstrated that cyber risk is now a tier-one financial and operational threat.',
-      'By the end of this lesson, you\'ll understand the major categories of cyber risk, the economics of ransomware, the challenges of cyber insurance pricing, and how organizations build resilience against threats that evolve faster than any defense.',
+      'One Good Copy Saved Them',
+      'In 2017, a cyberattack hit Maersk, a giant shipping company. It had to redo 45,000 computers. One good copy was left, in an office in Ghana.',
+      'Learn how hackers get in, and how to bounce back.',
       'Cyber risk landscape showing attack vectors, financial impacts, and the growth of cyber insurance premiums',
-      { type: 'comparison', title: 'NotPetya, June 2017', rows: [{ label: 'Total global damage', value: '$10B+', explain: 'That $10 billion was not a target list, it was spillover. The malware was aimed at Ukrainian tax software and then took whatever else it could reach on the way out.' }, { label: 'Maersk computers destroyed', value: '49,000', explain: 'All 49,000 went dark inside the same hour, not department by department. Nobody was steering this: the code copied itself across the network faster than any human could react.' }, { label: 'Maersk losses', value: '$300M+', explain: '$300 million is what it costs to move 20 percent of the world\'s shipping using paper, cell phones and WhatsApp. The ships kept floating, the company just could not tell them where to go.' }, { label: 'Days to restore operations', value: '10', explain: 'Ten days sounds survivable until you see what the fix was. There was no patch to install: Maersk had to buy and set up 45,000 replacement computers before basic operations came back.' }], footer: 'One attack, spread in hours, paralyzed global shipping.', sentiment: 'negative' }
+      { type: 'comparison', title: 'Maersk, 2017', rows: [{ label: 'Computers it had to redo', value: '45,000', explain: 'And 4,000 bigger ones, called servers.' }, { label: 'How long it took', value: 'About 10 days', explain: 'People worked around the clock.' }, { label: 'What it cost', value: 'Up to $300 million', explain: 'All from one attack.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -4171,37 +4148,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The cyber threat landscape',
-      'Understanding the Major Categories of Cyber Risk',
+      'How Do They Get In?',
       [
-        'Cybercrime cost $8 trillion in 2023, behind only U.S. and China GDP. Ransomware, malicious software locking data until you pay, averaged $1.5 million per ransom and $20 billion yearly. Colonial Pipeline (2021) shut 6 days, causing East Coast fuel shortages.',
-      'Data breaches leak private records, averaging $4.45 million in 2023 (IBM), healthcare $10.9 million. SolarWinds (2020) gave Russian hackers access to 18,000 organizations, including the U.S. Treasury. NotPetya (2017), from Russia\'s GRU, targeted Ukraine but caused $10 billion+ globally.'
+        'Ransomware locks your files until you pay. A supply chain attack sneaks in through a company you trust. A zero-day vulnerability is a hole nobody’s fixed yet.',
+        'You can’t keep everybody out forever. So keep a copy somewhere safe. Cyber insurance helps with the bill, but it won’t bring your files back.',
       ],
       [
-        { term: 'Ransomware', definition: 'Malware that encrypts an organization\'s data and demands payment (usually in cryptocurrency) for the decryption key. Modern variants also steal data before encrypting, threatening to publish it (double extortion).', example: 'Colonial Pipeline paid $4.4 million in Bitcoin ransom in 2021 after a ransomware attack shut down the largest U.S. fuel pipeline for 6 days, causing panic buying and fuel shortages.' },
-        { term: 'Supply Chain Attack', definition: 'An attack that compromises a trusted software vendor or service provider to gain access to their customers. Extremely effective because targets trust the compromised vendor and install malicious updates willingly.', example: 'The SolarWinds attack compromised a routine software update that was installed by 18,000 organizations, giving attackers access to government agencies and Fortune 500 companies for months before detection.' },
-        { term: 'Zero-Day Vulnerability', definition: 'A previously unknown software vulnerability that has no existing fix. Zero-days are extremely valuable on the black market ($100K-$2M+) because defenders cannot protect against threats they don\'t know exist.', example: 'The NotPetya attack exploited EternalBlue, a zero-day originally discovered by the NSA and leaked by hackers. The same vulnerability was used in the WannaCry ransomware attack affecting 200,000 computers in 150 countries.' },
-        { term: 'Cyber Insurance', definition: 'Insurance covering losses from cyber incidents including data breaches, ransomware, business interruption, and liability. The market has grown to $12B+ in premiums but faces fundamental pricing challenges.', example: 'After NotPetya, Merck filed a $1.4 billion cyber insurance claim. Insurers disputed it, arguing NotPetya was an "act of war" (excluded from most policies). The resulting legal battle reshaped cyber insurance exclusions.' }
+        { term: 'Ransomware', definition: 'Bad software that locks your files. The hackers want money to unlock them.', example: 'Somebody puts a lock on your bike, and sells you the key.' },
+        { term: 'Supply Chain Attack', definition: 'Hackers break into a company you trust, and use it to get to you.', example: 'The front door’s locked. So the thief hides in the pizza box.' },
+        { term: 'Zero-Day Vulnerability', definition: 'A hole in some software that nobody has fixed yet.', example: 'There’s a broken window at school, and only the thief knows about it.' },
+        { term: 'Cyber Insurance', definition: 'Insurance that helps pay the bills after you get hacked.', example: 'It’ll buy you a new phone. It won’t get your photos back.' }
       ],
       'Matrix of cyber threats: rows = attack type (ransomware, data breach, supply chain, state-sponsored), columns = impact (financial, operational, reputational, systemic). Each cell rates the severity.',
       undefined,
-      { type: 'grid', title: 'The cyber threat landscape', items: [
-        { label: 'Ransomware', value: '$20B a year in damages', sprite: 'lock', explain: 'That $20 billion is spread across thousands of separate victims, since the average single ransom runs about $1.5 million. The kit to launch one of these attacks sells for as little as $50, so what it costs the attacker and what it costs you are not in the same universe.' },
-        { label: 'Data breach', value: 'Regulatory and reputational', sprite: 'newspaper', explain: 'This is the row with no dramatic shutdown, and it is still expensive: $4.45 million on average, and 204 days before anyone notices. You are paying for roughly seven months of a stranger reading your files before the response even starts.' },
-        { label: 'Supply chain', value: 'One vendor, many victims', sprite: 'network', explain: 'SolarWinds was one poisoned update that 18,000 organizations installed on purpose. Breaking into the vendor once bought access 18,000 times, and the firewalls were useless because the code walked in through the front door with a valid signature.' },
-        { label: 'State-sponsored', value: 'NotPetya cost Maersk $300M', sprite: 'globe', explain: 'Maersk was never the target. The attack was aimed at Ukraine and $300 million of it landed on a Danish shipping company that simply happened to be reachable. Lesson 5 called this operational risk, and this is the version where being careful yourself is not enough.' },
-      ], footer: 'Global cybercrime cost an estimated $8 trillion in 2023.', sentiment: 'negative', sprite: 'bolt' },
+      { type: 'flow', title: 'How a Ransomware Attack Goes', nodes: [{ label: 'Somebody clicks', value: '“You won a prize!”', sprite: 'gift', explain: 'It only takes one person.' }, { label: 'It spreads', value: 'One computer, then all of them', sprite: 'network', explain: 'It’s fast, too.' }, { label: 'Everything locks', value: '“Pay us, or lose it all.”', sprite: 'lock', explain: 'Nobody can work.' }, { label: 'You use your copy', value: 'So you don’t have to pay', sprite: 'shield', explain: 'It only works if you made one!' }] },
       {
-        hint: 'Press each of the four threat types. Only two of them come with a price tag here, and the cheapest-looking one is the one nobody notices for months.',
-        recap: 'The number worth keeping is 204 days. A cyber loss is rarely one bad afternoon, it is months of quiet access that you get billed for later, which is why JPMorgan puts $600 million into spotting and recovering fast rather than into a wall that never fails. Lesson 15 treated insurance as a clean transfer of risk. Merck\'s $1.4 billion cyber claim took 6 years in court before it paid, so treat a cyber policy as a slow argument, not a backup plan.',
+        recap: 'Somebody will get in one day. The question is how fast you can get back up.',
       },
     ),
 
     microCheck(
-      'The SolarWinds supply chain attack (2020) compromised 18,000 organizations including U.S. government agencies. Why was this type of attack uniquely difficult to detect?',
-      ['The attackers used very fast computers', 'The malicious code was embedded in a trusted software update, organizations installed the compromised code themselves because they trusted the vendor, bypassing normal security defenses', 'SolarWinds had no customers', 'The attack only affected small companies'],
+      'Hackers hid bad code in an update from a company called SolarWinds. Thousands of places installed it. Why didn’t they notice?',
+      ['Because the hackers had much faster computers', 'Because it came from a company they trusted', 'Because none of them had any security at all', 'Because the update was way too small to see'],
       1,
-      'Correct! Supply chain attacks exploit trust. Organizations install updates from trusted vendors routinely and often automatically. By compromising the update itself, attackers bypassed firewalls, antivirus, and all perimeter defenses because the malicious code arrived through a trusted channel.',
-      'Supply chain attacks exploit the trust relationship between vendors and customers. SolarWinds was a trusted IT management tool used by government agencies and Fortune 500 companies. The malicious update was signed with SolarWinds\' legitimate certificates, making it indistinguishable from a normal update.'
+      'It looked like a normal update. That’s what makes this kind of attack so sneaky.',
+      'It looked like a normal update. That’s what makes this kind of attack so sneaky.'
     ),
 
     interactiveGraph(
@@ -4289,22 +4260,22 @@ const lessons: PathwayLesson[] = [
       ['What happened with Merck\'s NotPetya insurance claim?', 'Merck filed a $1.4 billion claim. Insurers argued NotPetya was an "act of war" and excluded from coverage. After 6 years of litigation, courts sided with Merck, reshaping cyber insurance war exclusions.', { stat: '6 years in court', sprite: 'scales' }]
     ]),
 
-    ds('Order the cyber incident response process from detection to recovery:', [
-      'Detect the intrusion through monitoring, alerts, or anomaly detection',
-      'Assess the scope and severity, determine what systems are affected',
-      'Contain the incident, isolate affected systems to prevent spread',
-      'Eradicate the threat, remove malware, close vulnerabilities, reset credentials',
-      'Recover operations, restore systems from clean backups, verify integrity',
-      'Conduct post-incident review, document lessons learned, update defenses'
+    ds('Your company gets hacked! What’s first?', [
+      'Notice that something’s wrong',
+      'Figure out which computers got hit',
+      'Unplug those, so it can’t spread',
+      'Kick the hackers out',
+      'Bring your files back from your copy',
+      'Plan how to stop the next one'
     ]),
 
-    sc('Your company\'s systems are hit by ransomware demanding $5 million in Bitcoin. The attackers have encrypted all production databases. You have offline backups from 48 hours ago. What do you recommend?', [
-      { label: 'Pay the ransom immediately to restore operations as fast as possible', outcome: 'Paying encourages future attacks and funds criminal organizations. There\'s also no guarantee the decryption key will work, or that attackers haven\'t planted additional backdoors. The FBI advises against paying. If you have viable backups, use them instead of rewarding the attackers.', correct: false },
-      { label: 'Activate the incident response plan: contain the infection, restore from offline backups, investigate the intrusion vector, and report to law enforcement', outcome: 'Correct. With 48-hour-old backups, restoration is feasible with limited data loss. Containment prevents further spread. Investigation identifies how attackers entered so the vulnerability can be closed. Law enforcement may recover funds or provide intelligence on the attackers. This structured response minimizes damage and strengthens future defenses.', correct: true },
-      { label: 'Shut down all systems permanently and rebuild from scratch', outcome: 'Massive overreaction. Complete rebuilds take weeks or months and destroy data you don\'t need to lose. A targeted response, contain, eradicate, restore from backups, achieves recovery in days rather than weeks while preserving most data.', correct: false }
+    sc('Hackers lock all your files. “Send us $5 million!” You’ve got a safe copy from 2 days ago. What do you do?', [
+      { label: 'Pay them, and get it over with', outcome: 'They might not unlock it. And now they know you’ll pay.', correct: false },
+      { label: 'Unplug everything, and use your copy', outcome: 'Right. You lose 2 days of work, not $5 million. Tell the police too.', correct: true },
+      { label: 'Throw out every computer you own', outcome: 'That takes weeks, and you don’t have to.', correct: false }
     ]),
 
-    sl('The average time to detect a data breach is approximately how many days, according to IBM\'s 2023 report?', 30, 365, 204, 'days'),
+    sl('A company gets hacked. On average, how many days does it take to find it and stop it?', 1, 400, 241, ' days', 'That’s about 8 months! It’s from a big study by IBM in 2025.'),
 
     tf([
       { s: 'Only large corporations are targeted by cyberattacks', a: false },
@@ -4322,15 +4293,15 @@ const lessons: PathwayLesson[] = [
       ['Merck Insurance Battle', 'Cyber insurance has gaps, "act of war" exclusions create coverage uncertainty']
     ]),
 
-    q('JPMorgan invests $600 million annually in cybersecurity after its 2014 data breach. Why is this level of investment considered rational for a major bank?',
+    q('A huge bank spends $600 million a year to stop hackers. Is that a waste of money?',
       [
-        'JPMorgan has too much money and doesn\'t know what to do with it',
-        'A successful cyberattack on a major bank\'s payment systems could freeze financial markets and cause systemic disruption, the potential losses from a major breach far exceed $600M, making robust cybersecurity existentially important',
-        '$600 million is actually too little for cybersecurity',
-        'The government requires exactly $600M in spending'
+        'Yes, because it hasn’t been hacked in years',
+        'No, because one big attack could cost a lot more',
+        'Yes, because its insurance would pay for everything',
+        'No, because it has to spend the money somewhere'
       ],
       1,
-      'JPMorgan processes trillions of dollars daily. A successful attack on its payment systems could freeze financial markets, cause panic, and trigger systemic disruption worth hundreds of billions. $600M annually is insurance against an existential threat, not an expense but an investment in survival. The 2014 breach (76 million households exposed) proved the threat is real.'),
+      'It moves trillions of dollars around. If it goes down for a day, everybody has a problem.'),
 
     simulationFinale(
       'CISO at a Major Financial Institution',
@@ -4365,14 +4336,14 @@ const lessons: PathwayLesson[] = [
       'Cyber risk has joined market, credit, and operational risk as a core threat to financial institutions. NotPetya proved that a single cyberattack can cause more damage than a natural disaster. The financial industry, sitting at the intersection of money and data, faces existential cyber risk. Defense requires not just technology but governance: board oversight, incident response plans, zero trust architecture, and a culture where cybersecurity is everyone\'s responsibility.'
     ),
 
-    summaryCards('Cyber Risk & Technology Threats', [
+    summaryCards('One Good Copy Saved Them', [
       { takeaway: 'Cybercrime is the world\'s third-largest economy', detail: '$8 trillion in 2023 damages, projected to reach $10.5 trillion by 2025. NotPetya ($10B+) caused more damage than most natural disasters. Ransomware costs $20B+ annually. This is not an IT problem, it\'s a business survival problem.' },
       { takeaway: 'Zero trust replaces perimeter defense', detail: 'SolarWinds proved firewalls can be bypassed through trusted channels. Zero trust assumes breach is inevitable and verifies every access request. Network segmentation prevents NotPetya-style cascade where one compromised system destroys all 49,000.' },
       { takeaway: 'Cyber insurance supplements but cannot substitute for security', detail: 'Merck\'s 6-year, $1.4B insurance fight after NotPetya shows the limits. War exclusions, coverage gaps, and disputes mean insurance is the last line of defense, not the first. JPMorgan\'s $600M annual investment is prevention; insurance is the backstop.' }
     ]),
 
     whatsNext(
-      'Cyber Risk & Technology Threats',
+      'One Good Copy Saved Them',
       'Climate Risk & ESG Risk Factors',
       'Explore how climate change is creating a new category of financial risk, from physical damage to stranded assets worth trillions, and why ESG risk factors are reshaping investment and lending decisions worldwide.',
       15
@@ -4398,13 +4369,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 17, CLIMATE RISK & ESG RISK FACTORS
   // ═══════════════════════════════════════════════════════════════
-  L(17,'Climate Risk & ESG Risk Factors',50,[
+  L(17,'When the Weather Costs Money',50,[
     hookOpener(
-      'Climate Risk & ESG Risk Factors',
-      'In 2020, the Bank of England estimated that climate change could destroy up to $20 trillion in financial assets globally through a combination of physical damage (floods, fires, storms) and transition costs (stranded fossil fuel assets). Meanwhile, ESG-focused investment funds now manage over $35 trillion, roughly one-third of all professionally managed assets worldwide. Climate and ESG risk have moved from niche concerns to the center of financial risk management.',
-      'By the end of this lesson, you\'ll understand physical and transition climate risk, stranded assets, carbon pricing, the ESG risk framework, and how climate change is fundamentally reshaping how investors, banks, and regulators assess and manage financial risk.',
+      'When the Weather Costs Money',
+      'In 2019, a giant power company in California went broke. Wildfires had left it facing about $30 billion in bills.',
+      'Learn how weather and new rules can sink a company.',
       'Climate risk framework showing physical risk, transition risk, and liability risk with their financial impacts on portfolios, loans, and insurance',
-      { type: 'bars', title: 'Climate Risk: The New Financial Frontier', items: [{ label: 'Physical Risk', value: 20, displayValue: '$20 Trillion at Risk (Bank of England)', sprite: 'bank', explain: 'The 20 trillion dollar figure is the Bank of England counting both doors at once, physical damage and transition write-offs together, so it is far bigger than the fire and flood bill on its own. For scale, that is more value than the 2008 crisis destroyed. One warning about this chart: this is the shortest bar here while carrying the largest dollar figure, so read the labels, not the heights.' }, { label: 'Floods, fires, storms', value: 35, displayValue: '$35T+', sprite: 'bolt', explain: 'These are the acute events, the ones with a date attached. One bad California fire season put 84 deaths and 30 billion dollars of liability onto a single utility, and the aftershock was insurers walking out of whole zip codes. That is the real pattern: one event, then a permanent repricing of everything near it.' }, { label: 'Sea level rise', value: 14, displayValue: '$1-4T', sprite: 'house', explain: 'Sea level rise is the chronic half, and chronic is harder to price than acute. An insurance policy runs one year and can be repriced or cancelled at renewal; the mortgage on the same house runs thirty. The bank is left holding the years the insurer refuses to hold, which is how a slow climate fact becomes the credit risk you met in lesson 4.' }, { label: 'Asset damage', value: 80, displayValue: '80%', sprite: 'crack', explain: 'Damage does not have to be total to be fatal. A coastal building that loses 80 percent of its value still owes 100 percent of its loan, so the 20 percent stub is the owner wiped out and the lender eating whatever is left over. That is why physical risk reaches banks that own no property at all.' }, { label: 'Transition Risk', value: 100, displayValue: '100%', sprite: 'factory', explain: 'This is the one bar here that needs no coastline. A carbon rule written in Brussels reaches an inland coal plant in Wyoming just as hard as a storm surge reaches a dock, so nobody is safely far from it. It is also the strange risk that gets worse the faster the world fixes the underlying problem.' }, { label: 'Carbon pricing', value: 120, displayValue: '120%', sprite: 'tax-form', explain: 'Carbon pricing is drawn taller than the transition risk it belongs to because it is the lever that switches the rest on. EU allowances at 50 to 100 dollars a ton mean a plant emitting a million tons a year owes 50 to 100 million dollars it never used to owe. That one new line item is what turns a reserve sitting on the balance sheet into a stranded asset.' }], sentiment: 'positive', sprite: 'globe' }
+      { type: 'comparison', title: 'Two Ways It Can Hurt', rows: [{ label: 'The weather', value: 'A fire burns your building', explain: 'You see it coming, and it still hurts.' }, { label: 'The change', value: 'Nobody buys your coal now', explain: 'Your building’s fine. Your business isn’t.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -4415,36 +4386,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The climate risk framework',
-      'Physical Risk, Transition Risk, and the $20 Trillion Threat',
+      'Weather, Rules and Old Stuff',
       [
-        'Physical risk is climate damage to assets: floods, wildfires, heat. PG&E\'s bankruptcy is one case. The Bank of England estimates it could destroy $2-4 trillion in financial assets. Transition risk is the cost of shifting away from fossil fuels.',
-      'Stranded assets are fuel reserves that can never be burned profitably: Carbon Tracker Initiative estimates $1-4 trillion. ESG stands for environmental, social and governance; with $35+ trillion invested that way, it moves valuations.'
+        'A flood wrecks your building. That’s physical risk. Or the rules change, and nobody wants what you sell. That’s transition risk.',
+        'Say you own a coal mine, and nobody wants coal. Now it’s one of your stranded assets. ESG (environmental, social, governance) is a way to look for risks like these.',
       ],
       [
-        { term: 'Physical Risk', definition: 'The financial risk from direct climate impacts: floods, fires, storms, sea level rise, and extreme temperatures. Can be acute (specific events) or chronic (gradual degradation). Affects asset values, insurance costs, and operational continuity.', example: 'PG&E\'s $30 billion wildfire liability and bankruptcy, climate change increased wildfire severity while the utility failed to upgrade infrastructure.' },
-        { term: 'Transition Risk', definition: 'The financial risk from the economic shift to a low-carbon economy: carbon pricing, stranded fossil fuel assets, regulatory changes, technology disruption, and changing consumer preferences.', example: 'Coal companies have lost 90%+ of their market value since 2011 as energy transitions from coal to gas and renewables, a classic example of transition risk materializing.' },
-        { term: 'Stranded Assets', definition: 'Fossil fuel reserves, infrastructure, or other assets that become economically unviable due to climate policy, carbon pricing, or technology change. Must be written off, destroying shareholder value.', example: 'The Carbon Tracker Initiative estimates $1-4 trillion in fossil fuel assets could become stranded if the world achieves net-zero emissions by 2050.' },
-        { term: 'ESG (Environmental, Social, Governance)', definition: 'A framework for evaluating a company\'s non-financial risks and sustainability practices. Used by investors to assess long-term risk and value creation beyond traditional financial metrics.', example: 'Over $35 trillion in assets are now managed using ESG integration, meaning climate, social, and governance factors directly affect investment decisions and capital allocation.' }
+        { term: 'Physical Risk', definition: 'The weather wrecks something you own.', example: 'A hurricane rips the roof off your store.' },
+        { term: 'Transition Risk', definition: 'The rules or the customers change, and your business gets left behind.', example: 'You sell film for cameras. Then everybody gets a phone.' },
+        { term: 'Stranded Assets', definition: 'Things you own that nobody will pay for anymore.', example: 'You’ve got a garage full of DVD players to sell.' },
+        { term: 'ESG (Environmental, Social, Governance)', definition: 'A way to check how a company treats the planet, people and its own rules.', example: 'Does it pollute? Does it treat workers well? Who checks on the boss?' }
       ],
       'Two-column comparison: Physical risk (floods, fires, hurricanes, sea rise, infrastructure damage) vs Transition risk (carbon pricing, stranded assets, regulatory changes, technology disruption, demand shifts). Both connected to financial impacts: asset write-downs, insurance costs, credit losses, revenue decline.',
       undefined,
-      { type: 'comparison', title: 'Two ways climate reaches the balance sheet', rows: [
-        { label: 'Physical: floods, fires, sea rise', value: '$2-4T at risk', explain: 'This is damage you could photograph: burned poles, flooded basements, a road under water. The $2 to $4 trillion is the Bank of England guessing how much asset value that physical damage removes, and PG&E was $30 billion of it from one utility in one bad fire season.' },
-        { label: 'Transition: stranded fossil assets', value: '$1-4T written off', explain: 'Nothing gets destroyed here. The oil stays exactly where it is, in the ground, and the write-off happens because policy and carbon prices make it unsellable. Coal holders already lived this: over 90 percent of the sector\'s value gone since 2011, with every ton of coal still sitting in the seam.' },
-        { label: 'ESG-integrated assets under management', value: '$35T+', explain: 'Thirty-five trillion is close to one dollar in three of all professionally managed money. Once that much capital screens for climate, a weak climate profile raises what you pay to borrow whether or not the flood ever arrives, which is how a slow risk turns into a price today.' },
-      ], footer: 'Orsted sold its fossil assets and grew from $10B to $60B+.', sentiment: 'negative' },
+      { type: 'flow', title: 'How a Fire Sinks a Power Company', nodes: [{ label: 'It’s hot and dry', value: 'The grass is like paper', sprite: 'seedling', explain: 'One spark is all it takes.' }, { label: 'A power line sparks', value: 'And a fire starts', sprite: 'flame', explain: 'The wind does the rest.' }, { label: 'The bills show up', value: 'About $30 billion', sprite: 'receipt', explain: 'It has to pay for what burned.' }, { label: 'The company goes broke', value: 'In January 2019', sprite: 'crack', explain: 'It couldn’t pay all of that.' }] },
       {
-        hint: 'Press each of the three rows. The top two are the only two doors climate uses to reach a balance sheet, and the bottom one is the money that decides how fast those doors open.',
-        recap: 'Here is the point to keep: climate is not a fifth risk type bolted onto the four you met in lesson 1, it is a new driver of the ones you already know. Physical risk shows up as credit risk on a flooded mortgage, the same machinery from lesson 4. Transition risk shows up as market risk when a coal balance sheet reprices. The exposure was always on the books, it just did not have a name until $35 trillion of managed money started scoring it.',
+        recap: 'It’s the same old risks in new clothes. Wrecked houses turn into bad loans, and old rules turn into bad stocks.',
       },
     ),
 
     microCheck(
-      'PG&E, California\'s largest utility, filed for bankruptcy in 2019 after wildfires caused $30 billion in liability. Climate change had increased wildfire severity. What type of climate risk destroyed PG&E?',
-      ['Transition risk, the shift away from fossil fuels', 'Physical risk, climate change amplified wildfire frequency and severity, causing direct damage that exceeded the utility\'s ability to absorb losses', 'Liability risk from greenwashing', 'Market risk from interest rate changes'],
+      'A power company went broke after huge wildfires. What kind of risk was that?',
+      ['Transition risk, because people want clean power', 'Physical risk, because of real fires and dry weather', 'It wasn’t a risk, because nobody could stop it', 'A math mistake, because it counted wrong'],
       1,
-      'Correct! This is physical climate risk in its most devastating form. Climate change created hotter, drier conditions that made California wildfires more frequent and severe. PG&E\'s equipment (designed for a less extreme climate) sparked fires in these amplified conditions, creating $30 billion in liability. Physical climate risk destroyed one of America\'s oldest utilities.',
-      'PG&E is the clearest example of acute physical climate risk materializing. The company\'s infrastructure was not adapted to the increasingly extreme fire conditions that climate change created. When that mismatch between infrastructure and climate caused devastating fires, the liability destroyed the company.'
+      'The fires burned real things, and the company had to pay for them.',
+      'The fires burned real things, and the company had to pay for them.'
     ),
 
     interactiveGraph(
@@ -4532,22 +4498,22 @@ const lessons: PathwayLesson[] = [
       ['What is the TCFD?', 'The Task Force on Climate-related Financial Disclosures provides a standardized framework for climate risk reporting. Now mandatory for large companies in the UK, EU, and other major markets.', { stat: 'Disclosure now mandatory', sprite: 'check-badge' }]
     ]),
 
-    ds('Order the progression of climate risk management from basic to advanced:', [
-      'Identify the organization\'s exposure to physical and transition climate risks',
-      'Quantify potential losses under different warming scenarios (2°C, 3°C, 4°C)',
-      'Disclose climate risks following TCFD framework requirements',
-      'Conduct climate stress tests on loan portfolios, investments, and insurance exposures',
-      'Develop a transition plan with science-based targets for emission reduction',
-      'Integrate climate risk into enterprise risk management with real-time monitoring and board oversight'
+    ds('A bank wants to know its flood risk. What’s first?', [
+      'List every house it lent money on',
+      'Find the ones near water',
+      'Guess how bad a flood could be there',
+      'Add up how much it could lose',
+      'Charge more for those loans',
+      'Check again next year'
     ]),
 
-    sc('You\'re a portfolio manager with $5 billion in assets. 20% of your portfolio is in fossil fuel companies. Climate activists are demanding full divestment. Your fiduciary duty is to maximize risk-adjusted returns for clients. What do you do?', [
-      { label: 'Reduce fossil fuel exposure to 5% over 3 years by selling the most transition-exposed positions first (coal, tar sands, deep-water oil), while retaining diversified energy companies with credible transition plans', outcome: 'Balanced and fiduciary-sound. You\'re managing transition risk by reducing the most vulnerable positions while retaining companies adapting to the transition. This approach has outperformed both full divestment (which misses transition winners) and no action (which holds stranded assets). Coal has lost 90%+, the analysis supports reducing exposure.', correct: true },
-      { label: 'Divest all fossil fuels immediately', outcome: 'Satisfies activists but may violate fiduciary duty by selling at depressed prices and missing the transition returns from oil companies pivoting to renewables. Some energy companies will successfully transition; blanket divestment throws out potential winners with certain losers.', correct: false },
-      { label: 'Maintain 20%, fossil fuels are still profitable today', outcome: 'Today\'s profitability doesn\'t eliminate transition risk. Coal was profitable too, until it wasn\'t. The market is forward-looking, and climate risk is already repricing fossil fuel assets. A 20% allocation to a sector facing existential transition risk is a concentrated bet against the global energy transition.', correct: false }
+    sc('You take care of $5 billion for other people. 20% of it is in oil and coal, and the rules might get tougher. What do you do?', [
+      { label: 'Slowly cut back on the riskiest ones', outcome: 'Right. You take less risk, and you don’t have to guess what’ll happen.', correct: true },
+      { label: 'Sell all of it by tomorrow', outcome: 'You’d get bad prices. And what if the rules never change?', correct: false },
+      { label: 'Keep all of it, because it makes money', outcome: 'It does today. But one new rule could hit all of it at once.', correct: false }
     ]),
 
-    sl('Approximately what percentage of proven fossil fuel reserves must remain in the ground to meet the Paris Agreement 2°C target?', 50, 95, 80, '%'),
+    sl('A house has a 1 in 100 chance of flooding each year. What’s the chance it floods at least once in 30 years?', 1, 90, 26, '%', '“1 in 100” sounds tiny. But over a 30-year home loan, it’s about 1 in 4!'),
 
     tf([
       { s: 'Climate risk only affects fossil fuel companies', a: false },
@@ -4565,15 +4531,15 @@ const lessons: PathwayLesson[] = [
       ['Transition Opportunity', 'Orsted growing from $10B to $60B+ by shifting to offshore wind']
     ]),
 
-    q('Central banks worldwide now conduct climate stress tests on banks. Why has climate risk become a financial stability concern?',
+    q('Why does a bank care about floods and fires?',
       [
-        'Central banks care about the environment',
-        'Climate change creates systemic financial risk: physical damage can trigger credit losses on mortgages and loans, stranded assets can destroy fossil-fuel-exposed portfolios, and insurance failures in climate-exposed regions can cascade through the financial system',
-        'Climate stress tests are just for appearances',
-        'Only banks in coastal areas face climate risk'
+        'Because it wants everybody to think it’s nice',
+        'Because people may stop paying for a wrecked house',
+        'Because banks build most of the houses in the US',
+        'Because a flood makes interest rates go up'
       ],
       1,
-      'Climate risk is a financial stability concern because it affects every part of the financial system. Mortgages on flood-prone properties become credit risk. Fossil fuel loans become stranded asset risk. Insurance companies in hurricane and fire zones face solvency risk. If multiple channels are hit simultaneously (a major hurricane plus rising sea levels plus carbon pricing), the aggregate impact could rival a financial crisis.'),
+      'If the house is gone, the loan might be too. A thousand of those can sink a bank.'),
 
     simulationFinale(
       'Climate Risk Strategist at a Global Bank',
@@ -4608,14 +4574,14 @@ const lessons: PathwayLesson[] = [
       'Climate risk is no longer a niche concern, it\'s a core financial risk alongside market, credit, operational, and cyber risk. Physical risk is destroying real assets (PG&E). Transition risk is stranding fossil fuel investments (coal companies). ESG integration is reshaping capital allocation ($35 trillion). The risk manager who ignores climate risk today faces the same fate as the risk manager who ignored interest rate risk at SVB or counterparty risk at AIG. The tools exist: scenario analysis, stress testing, TCFD disclosure. The question is whether organizations will use them proactively or learn the lesson the expensive way.'
     ),
 
-    summaryCards('Climate Risk & ESG Risk Factors', [
+    summaryCards('When the Weather Costs Money', [
       { takeaway: 'Climate risk has two faces: physical and transition', detail: 'Physical risk (PG&E wildfire bankruptcy) and transition risk (coal industry collapse) are both materializing NOW. The Bank of England estimates $20 trillion in financial assets are exposed.' },
       { takeaway: 'Stranded assets could destroy $1-4 trillion in value', detail: '80% of fossil fuel reserves must stay in the ground for 2°C. Companies valuing these reserves on their balance sheets face massive potential write-downs as carbon pricing and clean energy make extraction uneconomic.' },
       { takeaway: 'ESG is risk management, not just ethics', detail: '$35T+ in ESG-integrated assets proves the market treats climate as financial risk. Companies with strong ESG profiles have lower cost of capital and fewer blow-ups. Orsted\'s 6x valuation increase shows that climate risk management creates value.' }
     ]),
 
     whatsNext(
-      'Climate Risk & ESG Risk Factors',
+      'When the Weather Costs Money',
       'Model Risk & Validation',
       'Explore the risk that your risk models are wrong, from the models that failed at LTCM and in 2008 to the validation frameworks that ensure risk measurements can be trusted.',
       15
@@ -4641,13 +4607,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 18, MODEL RISK & VALIDATION
   // ═══════════════════════════════════════════════════════════════
-  L(18,'Model Risk & Validation',50,[
+  L(18,'The Computer Was Wrong',50,[
     hookOpener(
-      'Model Risk & Validation',
-      'LTCM\'s models were built by two Nobel Prize-winning economists and were the most sophisticated on Wall Street. They showed the fund was taking "safe" levels of risk. Yet LTCM lost $4.6 billion in weeks when its model assumptions broke during the 1998 Russian crisis. In 2008, banks\' VaR models showed normal risk levels the day before Lehman collapsed. Risk models failed at precisely the moment they were needed most. The risk that your risk model is wrong, model risk, may be the most dangerous risk in finance.',
-      'By the end of this lesson, you\'ll understand how models fail, the sources of model risk, validation frameworks, and why the most sophisticated model in the world is dangerous if its assumptions aren\'t understood and challenged.',
+      'The Computer Was Wrong',
+      'Zillow used math to guess what houses would sell for, and bought thousands of them. In 2021, it said it paid $304 million too much.',
+      'Learn how good math goes wrong, and how to catch it.',
       'Model risk framework showing the three sources of model failure: specification error, data error, and misuse, with real examples of each',
-      { type: 'grid', title: 'Model Risk: When Your Risk Model Is Wrong', items: [{ label: 'Specification Error', color: '#0f172a', sprite: 'calculator', explain: 'This is the failure where every number in the spreadsheet is correct and the answer is still wrong. There is no bug to find, so testing the code will never catch it. The only way in is to argue with the assumption itself, which is why SR 11-7 makes a separate team do the arguing.' }, { label: 'Wrong assumptions', color: '#ef4444', sprite: 'question', explain: 'Assumptions get typed once, at the start, and then vanish into the math. Nobody reads them again, so a sentence that was roughly true when the model was built keeps running it years later, and nothing on the screen ever tells you which sentence you are betting on.' }, { label: 'Wrong distribution', color: '#94a3b8', sprite: 'bar-chart', explain: 'This is the model deciding in advance how often huge moves happen. Under a normal bell curve a 1998 sized drop is a once in several thousand years event, and Lesson 11 showed that real markets hand you a few of those per decade. The model is not underestimating that risk slightly, it is off by a factor of thousands.' }, { label: 'Wrong relationships', color: '#f59e0b', sprite: 'network', explain: 'A model has to state how your positions move together, and that one choice decides how much diversification you think you bought. Set correlation near zero and 100 positions look like 100 separate bets. If the truth is near 1.0, you own one bet at 100 times the size.' }, { label: 'Ex: LTCM correlations', color: '#b862ed', sprite: 'chain-break', explain: 'Two Nobel laureates, the most respected models on Wall Street, and $4.6 billion gone in a few weeks. It is the standard example because it is so clean: no arithmetic was wrong, one sentence about correlation was, and every bit of brilliance behind the model bought them nothing.' }, { label: 'Data Error', color: '#1e293b', sprite: 'stock-ticker', explain: 'The second family, and the quieter one. The assumptions can be fine and the math can be fine, and the model is still wrong because the only world it was ever shown was a slice of history that happened to be kinder than the future.' }, { label: 'Biased data', color: '#10b981', sprite: 'scale-tip', explain: 'A fund database that lists funds still trading has silently deleted every fund that blew up, so the average return it reports is the average of the survivors. The data is not lying, it is answering a different question than the one you asked it.' }, { label: 'Insufficient history', color: '#3b82f6', sprite: 'hourglass', explain: 'A model can only price a crisis it has seen. Most risk desks run on five to ten years of data, which in 2007 was a window with no housing downturn anywhere in it, and in 2019 a window with no pandemic. The missing event is not a rare accident, it is the normal condition.' }], sentiment: 'positive', sprite: 'crack' }
+      { type: 'comparison', title: 'Zillow Buys a House (Example)', rows: [{ label: 'What the math said', value: '“It’ll sell for $420,000!”', explain: 'So Zillow paid $400,000.' }, { label: 'What happened', value: 'It sold for $380,000', explain: 'Now do that thousands of times.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -4658,36 +4624,31 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The three sources of model failure',
-      'Why Models Fail: Specification, Data, and Misuse',
+      'Who Checked the Math?',
       [
-        'Specification error means wrong assumptions. LTCM assumed assets rarely fall together, but in a crisis correlation, how closely they move together, spikes near 1.0. Models pricing CDOs, bundles of mortgages, before 2008 assumed defaults were independent. They were not.',
-      'Data error means stale training data: models fitted to 2000-2006 never saw nationwide price falls, unseen since the 1930s. Misuse error means ignoring limits: calling VaR, a normal-day risk estimate, a $20 million cap makes $20 million feel safe.'
+        'A model is math that guesses. If a bad guess costs you money, that’s model risk. If the whole idea is wrong, that’s a specification error.',
+        'So get somebody else to check it. That’s independent model validation. US banks have a rule called SR 11-7: you can’t grade your own homework.',
       ],
       [
-        { term: 'Model Risk', definition: 'The risk of financial loss or poor decisions resulting from the use of incorrect or misapplied models. Arises from specification errors, data limitations, or misuse of model outputs.', example: 'VaR models based on normal distributions showed safe risk levels at every bank that failed in 2008. The models were wrong, and the consequences were catastrophic.' },
-        { term: 'Specification Error', definition: 'The model\'s mathematical structure makes incorrect assumptions about how variables relate to each other or how they\'re distributed. The model is internally consistent but externally wrong.', example: 'LTCM assumed stable correlations; the Gaussian copula assumed independent mortgage defaults. Both were mathematically elegant and empirically wrong.' },
-        { term: 'Independent Model Validation', definition: 'Testing of models by teams separate from those who built or use them. Required by SR 11-7. Validators check assumptions, test performance against actual outcomes, and identify limitations.', example: 'After the London Whale, JPMorgan\'s validation team was expanded and given authority to challenge any model used by any business unit, the exact check that was missing before the $6.2B loss.' },
-        { term: 'SR 11-7', definition: 'Federal Reserve supervisory guidance on model risk management, issued in 2011. Requires banks to maintain comprehensive model inventories, independent validation, ongoing monitoring, and board-level reporting of model risk.', example: 'Under SR 11-7, JPMorgan maintains a model inventory of 3,000+ models, each validated independently and monitored for performance degradation.' }
+        { term: 'Model Risk', definition: 'You trusted some math, it was wrong, and you lost money.', example: 'The app said, “No rain today.” Now you’re soaked.' },
+        { term: 'Specification Error', definition: 'The idea behind the math is wrong, even if the adding is right.', example: 'You guess everyone’s height from their shoe size. Your adding is perfect, and it’s still wrong.' },
+        { term: 'Independent Model Validation', definition: 'Somebody who didn’t build the math checks it.', example: 'You ask a friend to read your essay, because you can’t see your own mistakes.' },
+        { term: 'SR 11-7', definition: 'Rules for US banks on how to check the math they use.', example: 'Your teacher grades the test, not you.' }
       ],
       'Three-column failure analysis: Column 1 (Specification), LTCM correlations, CDO copula model. Column 2 (Data), 2008 mortgage models trained on boom data only. Column 3 (Misuse), VaR treated as maximum loss.',
       undefined,
-      { type: 'grid', title: 'Three ways a model fails', items: [
-        { label: 'Specification', value: 'LTCM assumed stable correlations', sprite: 'compass', explain: 'LTCM held bets across dozens of markets that had never fallen together before. In August 1998 they fell together anyway, and $4.6 billion went in weeks. The math inside the model was fine, the sentence it assumed about the world was not.' },
-        { label: 'Data', value: 'Trained only on the boom years', sprite: 'calendar', explain: 'Fit a mortgage model to 2000 through 2006 and the worst thing in its memory is a mild regional dip. A nationwide fall in house prices had not happened since the 1930s, so the model reported that chance as roughly zero.' },
-        { label: 'Misuse', value: 'VaR read as a maximum loss', sprite: 'shield', explain: 'A 99% VaR of $20 million is a line you expect to cross two or three days a year, not a ceiling. Read it as a cap and you size positions as if losses stop at $20 million, which is the one thing that number never said.' },
-      ], footer: 'AAA-rated CDOs priced by Gaussian copula lost more than 80% of their value.', sentiment: 'negative', sprite: 'arrow-split' },
+      { type: 'comparison', title: 'Three Ways Math Goes Wrong', rows: [{ label: 'The idea is wrong', value: '“House prices never drop.”', explain: 'Then they do.' }, { label: 'The numbers are old', value: 'It only saw good years', explain: 'It doesn’t know what a bad one looks like.' }, { label: 'People trust it too much', value: '“The computer said so!”', explain: 'So nobody asked any questions.' }], sentiment: 'negative' },
       {
-        hint: 'Press each of the three columns to see the moment that model and the real world stopped agreeing.',
-        recap: 'Notice what all three share: the arithmetic inside each model was correct, and the model was still wrong about the world it was pointed at. Lesson 3 taught you that a 99% VaR is a line you cross a few days a year, and the Misuse column is what a bank does after it forgets that. Before you trust any risk number, ask what the model has never once seen.',
+        recap: 'The adding can be perfect, and the answer can still be wrong. Ask what the math has never seen.',
       },
     ),
 
     microCheck(
-      'LTCM\'s models assumed that correlations between their positions would remain stable during market stress. When Russia defaulted in 1998, all correlations went to near 1.0 (everything fell together). What type of model error caused LTCM\'s failure?',
-      ['Data error, they didn\'t have enough historical data', 'Specification error, the model\'s assumption about stable correlations was fundamentally wrong, causing it to underestimate how much losses could amplify during a crisis', 'Misuse error, they used the model for the wrong purpose', 'Programming error, the code had bugs'],
+      'Some math says house prices never fall everywhere at once. Then they do. What went wrong?',
+      ['The computer was way too slow', 'The idea behind the math was wrong', 'Somebody typed in the wrong number', 'Nothing, it was just bad luck'],
       1,
-      'Correct! This was a specification error: LTCM\'s model assumed correlations were stable structural features of markets. In reality, correlations are conditional, they spike during crises. The model was mathematically consistent but made a wrong assumption about how the real world works.',
-      'Specification error is the most fundamental type of model failure: the model\'s assumptions about reality are wrong. LTCM\'s models assumed correlations would hold during stress; they broke. The math inside the model was correct, the relationship between the model and reality was wrong.'
+      'That’s a specification error. You can’t fix it with a faster computer.',
+      'That’s a specification error. You can’t fix it with a faster computer.'
     ),
 
     interactiveGraph(
@@ -4776,22 +4737,22 @@ const lessons: PathwayLesson[] = [
       ['What is a challenger model?', 'An alternative model used to check the primary model\'s conclusions. If both agree, confidence is higher. If they disagree significantly, the assumption driving the difference needs investigation.', { stat: '2 models, and the gap is the finding', sprite: 'scales' }]
     ]),
 
-    ds('Order the model validation process from initial assessment to ongoing monitoring:', [
-      'Review the model\'s conceptual soundness, are the assumptions reasonable for the intended use?',
-      'Assess data quality, is the training data representative, sufficient, and free from bias?',
-      'Conduct backtesting, does the model\'s output match actual outcomes over historical periods?',
-      'Run sensitivity analysis, which assumptions drive the model\'s output most?',
-      'Test with challenger models, do alternative approaches produce similar or different results?',
-      'Implement ongoing monitoring, track model performance over time and flag degradation'
+    ds('You’re checking somebody’s math. What’s first?', [
+      'Ask what it’s supposed to guess',
+      'See if the idea makes sense',
+      'Check the numbers that go in',
+      'Try it on years it’s never seen',
+      'Decide if it’s good enough to use',
+      'Keep checking it while people use it'
     ]),
 
-    sc('Your model validation team discovers that the bank\'s primary credit risk model has been producing increasingly optimistic default probability estimates over the past year. The model passed backtesting, but a challenger model using different assumptions shows 2x higher default rates. What do you recommend?', [
-      { label: 'Investigate the divergence immediately: the challenger model may be capturing a regime change that the primary model misses. Escalate to the model risk committee and consider using the more conservative estimate until the discrepancy is resolved.', outcome: 'Correct. A 2x divergence between primary and challenger models is a red flag. In a changing economic environment, the model trained on recent optimistic data may be blind to deteriorating conditions, exactly the pattern that preceded the 2008 crisis. Using the more conservative estimate while investigating protects the bank.', correct: true },
-      { label: 'Trust the primary model, it passed backtesting', outcome: 'Backtesting only tests against the past. If economic conditions are changing (as they were before 2008), the primary model\'s historical accuracy is irrelevant to future performance. A 2x challenger divergence demands investigation, not dismissal.', correct: false },
-      { label: 'Average the two models as a compromise', outcome: 'Better than ignoring the challenger, but averaging doesn\'t identify which model is right. A 2x divergence needs root-cause analysis: what assumption or data difference drives the gap? Averaging masks the diagnostic information that could prevent a much larger failure.', correct: false }
+    sc('Your bank’s math says 2% of people won’t pay you back. Somebody else’s math says 4%. What do you do?', [
+      { label: 'Find out why, and plan for 4% for now', outcome: 'Right. If you’re wrong, you’re just a bit too careful.', correct: true },
+      { label: 'Trust yours, because it’s worked so far', outcome: 'It’s only worked on the years it’s seen.', correct: false },
+      { label: 'Split it, and go with 3%', outcome: 'One of them is probably wrong. The middle won’t tell you which.', correct: false }
     ]),
 
-    sl('The Gaussian copula model was used to price CDOs worth trillions of dollars before 2008. When its correlation assumption broke, AAA-rated CDOs lost approximately what percentage of their value?', 20, 100, 80, '%'),
+    sl('Your math says a really bad day comes 2% of the time. There are 250 trading days in a year. How many should you see?', 1, 30, 5, ' days', '2% of 250 is 5. If you count 15, something’s wrong with your math.'),
 
     tf([
       { s: 'More complex models are always more accurate than simple ones', a: false },
@@ -4809,15 +4770,15 @@ const lessons: PathwayLesson[] = [
       ['SVB (2023)', 'Misuse: accounting model used as risk management tool (paper losses don\'t matter)']
     ]),
 
-    q('Nassim Taleb warns of "the ludic fallacy", confusing the model for reality. Why is this the most dangerous trap in quantitative risk management?',
+    q('“The computer says we’re safe.” What’s the best thing to ask?',
       [
-        'Taleb doesn\'t understand models',
-        'Models are simplifications of reality that necessarily omit features of the real world. When risk managers forget that models are approximations and treat them as reality, they stop questioning assumptions, creating blind spots that lead to catastrophic failures when the simplifications break down.',
-        'Models are always 100% accurate',
-        'The ludic fallacy only applies to games, not finance'
+        '“How much did that computer cost us?”',
+        '“What has it never seen before?”',
+        '“Can it tell us that again tomorrow?”',
+        '“Is it faster than the old computer?”'
       ],
       1,
-      'Every model is a simplification. The normal distribution simplifies the actual shape of return distributions. Correlation coefficients simplify the complex relationships between assets. VaR simplifies the entire loss distribution into one number. When users forget these are simplifications and treat model outputs as reality, they stop looking for what the model misses, and what the model misses is usually what kills them.'),
+      'Math learns from the past. It can’t warn you about something it’s never seen.'),
 
     simulationFinale(
       'Head of Model Risk Management',
@@ -4852,14 +4813,14 @@ const lessons: PathwayLesson[] = [
       'Model risk is the meta-risk, the risk that your risk management tools are wrong. Every major financial failure featured models that were trusted more than they should have been. LTCM\'s correlation models, 2008\'s CDO models, VaR\'s normal distribution, the London Whale\'s manipulated VaR, all were technically sophisticated and empirically wrong. The antidote is humility: independent validation, documented limitations, challenger models, and a culture where the question "what if our model is wrong?" is asked daily.'
     ),
 
-    summaryCards('Model Risk & Validation', [
+    summaryCards('The Computer Was Wrong', [
       { takeaway: 'Models fail in three ways: specification, data, and misuse', detail: 'LTCM: wrong correlation assumption (specification). 2008: models trained on boom data (data error). VaR used as "max loss" (misuse). Each type requires different validation techniques.' },
       { takeaway: 'SR 11-7 treats models as a risk category', detail: 'Independent validation, model inventories, documented limitations, and board reporting. Models are tools for measuring risk AND sources of risk themselves. The London Whale proved that unvalidated model changes cost billions.' },
       { takeaway: 'The map is not the territory', detail: 'Every model simplifies reality. When users forget this and treat model outputs as truth, they stop looking for what the model misses. The most dangerous moment is when everyone trusts the model, because that\'s when no one is watching for its failure.' }
     ]),
 
     whatsNext(
-      'Model Risk & Validation',
+      'The Computer Was Wrong',
       'Scenario Analysis & War Gaming',
       'Learn the techniques risk managers use to test their organizations against events that haven\'t happened yet, from reverse stress tests to geopolitical war games and the scenario analysis frameworks that prepare firms for the unimaginable.',
       15
@@ -4885,13 +4846,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 19, SCENARIO ANALYSIS & WAR GAMING
   // ═══════════════════════════════════════════════════════════════
-  L(19,'Scenario Analysis & War Gaming',50,[
+  L(19,'What Would It Take to Break Us?',50,[
     hookOpener(
-      'Scenario Analysis & War Gaming',
-      'In early 2020, only a handful of organizations had pandemic scenarios in their risk planning. Those that did, including some insurers and pharmaceutical companies, activated response plans within days. Those that didn\'t spent weeks scrambling. Scenario analysis is the discipline of asking "what if?" before reality forces the question. From reverse stress tests (what scenario would kill us?) to geopolitical war games (what if China invades Taiwan?), scenario analysis tests organizations against futures that haven\'t happened yet.',
-      'By the end of this lesson, you\'ll understand forward-looking scenario analysis, reverse stress testing, war gaming, and how the best risk managers prepare for events their models can\'t predict.',
+      'What Would It Take to Break Us?',
+      'In 1972, oil cost $2 a barrel. A team at Shell asked, “What if it hits $10?” Bosses shrugged. A year later, prices exploded.',
+      'Learn how to plan for things nobody thinks will happen.',
       'Scenario analysis matrix showing plausible futures with likelihood and impact assessment',
-      { type: 'flow', title: 'Scenario Analysis: Preparing for the Unimaginable', nodes: [{ label: 'High', color: '#0f172a', sprite: 'flame', explain: 'High impact means the event ends the firm, not that it dents a quarter. SVB\'s version of this row was 17 billion dollars of unrealized loss sitting against a bank that could not raise 17 billion dollars. Anything in this band has to be survivable before it is profitable.' }, { label: 'Low', color: '#b862ed', sprite: 'seedling', explain: 'Low impact is the band your normal controls already absorb, and it is where the VaR number from lesson 3 lives. Nobody runs a war game for a bad Tuesday. Scenario work exists for the rows above this one.' }, { label: 'IMPACT', color: '#94a3b8', sprite: 'scale-tip', explain: 'This axis only asks one thing: if it happened tomorrow, would we still exist. That is why the Fed writes its severely adverse world as 10 percent unemployment and stocks down 40 rather than as a slightly worse year. Survival, not discomfort, is the unit.' }, { label: 'Low', color: '#ef4444', sprite: 'hourglass', explain: 'Low likelihood is the excuse every firm uses to skip the work, and it is the column where the firm killers sit. A pandemic was low likelihood in January 2020, and a 22.6 percent single day crash was considered impossible before 1987. Low is not never.' }, { label: 'High', color: '#f59e0b', sprite: 'calendar', explain: 'High likelihood events are already in somebody\'s budget, so they get the least attention here. Rates rising was high likelihood all through 2022, which is exactly why SVB never modelling a 300bps move is so hard to defend.' }, { label: 'LIKELIHOOD', color: '#10b981', sprite: 'dice', explain: 'This is the axis you are worst at measuring. No probability anyone wrote for a pandemic in 2019 was worth reading, which is why scenario analysis never asks for a percentage, only for plausible. A scenario earns its place by being possible and lethal, not by being likely.' }, { label: 'Black Swan', sprite: 'bolt', explain: 'This is the rare and lethal corner, and the surprise is that you can prepare for it without naming what fills it. Singapore did not know COVID was coming: they rehearsed pandemics after SARS in 2003 and the same tracing, quarantine and stockpile steps worked on a different virus 17 years later.' }, { label: 'Pandemic, war', sprite: 'globe', explain: 'These two labels are mostly written into the corner after 2020, not before it. Before COVID most firms filed pandemic under too remote to plan for, even though the Event 201 simulation in 2019 had already walked through much of what followed. Naming the box costs nothing, funding a response to it is the part almost nobody did.' }], sentiment: 'positive', sprite: 'compass' }
+      { type: 'comparison', title: 'Two Oil Companies, 1973', rows: [{ label: 'Most of them', value: 'Caught by surprise', explain: 'They had to make it up as they went.' }, { label: 'Shell', value: 'Had already talked about it', explain: 'So it could move faster.' }], sentiment: 'positive' }
     ),
 
     stakesCard(
@@ -4902,37 +4863,32 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Thinking about the future',
-      'Scenario Analysis, Reverse Stress Testing, and War Gaming',
+      'Three Ways to Ask “What if?”',
       [
-        'Scenario analysis is the systematic process of developing plausible future states and assessing their impact on an organization. Unlike forecasting (which predicts the most likely outcome), scenario analysis explores a range of outcomes, including those that seem unlikely but would be highly impactful. The Federal Reserve\'s CCAR stress test is a form of scenario analysis: it defines a "severely adverse" scenario (10% unemployment, 40% stock decline, 38% housing drop) and tests whether banks survive. But CCAR is one scenario; the best risk managers test dozens.',
-        'Reverse stress testing works backward: instead of asking "what happens if X occurs?" it asks "what scenario would cause our firm to fail?" This is more powerful because it forces organizations to identify their specific vulnerabilities rather than testing against generic adverse scenarios. If the reverse stress test reveals that a 200bps rate rise combined with a 20% deposit outflow would cause insolvency, the firm has identified exactly what it needs to hedge. SVB\'s leadership never asked this question, if they had, the answer (rapid rate rise + deposit run) was obvious and hedgeable.',
-        'War gaming extends scenario analysis to strategic decisions with adversarial dynamics. Financial war games simulate how competitors, regulators, markets, and geopolitical actors might respond to events. "What if China invades Taiwan?" isn\'t just a geopolitical question, it affects semiconductor supply chains, trade routes, financial sanctions, and $trillions in cross-border investments. Organizations that have war-gamed these scenarios can activate pre-planned responses within hours. Those that haven\'t will spend weeks improvising while competitors who planned ahead capture opportunities.'
+        'Scenario analysis means picking a few “what ifs,” and planning for each one.',
+        'Reverse stress testing goes backward: what would wipe us out? A pre-mortem analysis pretends your plan already failed, and asks why.',
+        'In war gaming, some people play the other side, and try to beat you.',
       ],
       [
-        { term: 'Scenario Analysis', definition: 'The systematic development and assessment of plausible future states to understand their potential impact. Tests a range of outcomes rather than predicting a single most likely future.', example: 'The Bank of England\'s climate scenario analysis tests banks under 2°C, 3°C, and 4°C warming pathways, each with different physical and transition risk implications.' },
-        { term: 'Reverse Stress Testing', definition: 'Starting from firm failure and working backward to identify which scenarios would cause it. More powerful than forward stress testing because it identifies specific vulnerabilities.', example: 'A reverse stress test at SVB would have revealed: "a 300bps rate rise combined with a 25% deposit outflow in 90 days would exhaust our capital." This was exactly what happened.' },
-        { term: 'War Gaming', definition: 'Simulated exercises where teams play different roles (competitors, regulators, adversaries) to test strategic responses to complex scenarios. Reveals blind spots and tests decision-making under pressure.', example: 'JPMorgan conducts annual cyber war games simulating coordinated attacks on the bank\'s payment systems, testing incident response teams and board-level crisis decision-making.' },
-        { term: 'Pre-Mortem Analysis', definition: 'A technique where participants imagine a project has already failed and then work backward to identify what could have caused the failure. Overcomes optimism bias by making failure the starting point.', example: 'Before launching a new trading strategy, the risk team conducts a pre-mortem: "It\'s one year from now and this strategy has lost $500 million. What went wrong?" The resulting list of failure modes becomes the risk monitoring framework.' }
+        { term: 'Scenario Analysis', definition: 'You pick a few things that could happen, and plan for each one.', example: 'What if it rains on your party? What if nobody comes? What if everybody does?' },
+        { term: 'Reverse Stress Testing', definition: 'You start with “we’re broke,” and work out how it could happen.', example: 'You’re late for school. How did that happen? Now fix that tonight.' },
+        { term: 'War Gaming', definition: 'Some people play the other side, so you can practice.', example: 'Your little brother pretends to be the other team, so you can practice.' },
+        { term: 'Pre-Mortem Analysis', definition: 'You pretend your plan already failed, and ask why.', example: '“It’s next month, and the bake sale was a disaster. What went wrong?”' }
       ],
       'Three-panel process: (1) Scenario design, identify plausible futures with different drivers, (2) Impact assessment, quantify financial, operational, and strategic effects, (3) Response planning, develop pre-planned actions for each scenario.',
       undefined,
-      { type: 'flow', title: 'How scenario work runs', nodes: [
-        { label: 'Design the scenario', value: 'Plausible futures', sprite: 'lightbulb', explain: 'The Fed\'s severely adverse world is one specific set of numbers: 10 percent unemployment, stocks down 40, housing down 38. Nobody claims that will happen. It only has to be possible enough to be worth surviving.' },
-        { label: 'Assess the impact', value: 'Financial and operational', sprite: 'calculator', explain: 'This is the step where SVB\'s number would have surfaced. Push a 300bps rate rise through the bond book and the 17 billion dollar hole shows up on a spreadsheet in 2022, roughly a year before depositors found it for them.' },
-        { label: 'Plan the response', value: 'Actions decided in advance', sprite: 'parachute', explain: 'Singapore wrote its tracing, quarantine and stockpile steps down in 2003, after SARS. That is why January 2020 cost them days while everyone else spent weeks arguing about what to do first.' },
-      ], footer: 'CCAR severely adverse: 10% unemployment, 40% stock decline, 38% housing drop.' },
+      { type: 'flow', title: 'Work Backward (Example)', nodes: [{ label: 'Your bank is broke', value: 'Start at the end', sprite: 'crack', explain: 'It’s just pretend. For now.' }, { label: 'How come?', value: 'Everybody took their money out', sprite: 'bank-run', explain: 'All in one day.' }, { label: 'Why did they do that?', value: 'They heard your bonds dropped', sprite: 'newspaper', explain: 'And they got scared.' }, { label: 'So what do you fix?', value: 'Shorter bonds, and more cash', sprite: 'check-badge', explain: 'Now you know what to do on Monday.' }] },
       {
-        hint: 'Press each of the three boxes. The middle one is where SVB\'s 17 billion dollar hole would have appeared on paper, a year before anyone withdrew a dollar.',
-        recap: 'Lesson 3 gave you VaR, a number for how bad an ordinary bad day gets. Scenario work asks the opposite question: which exact world empties this firm? SVB\'s answer fit in one sentence, 300bps up plus a quarter of deposits out in 90 days, and nobody at the bank ever sat down and wrote it.',
+        recap: 'You can’t guess the future. But you can find your weak spot before the future does.',
       },
     ),
 
     microCheck(
-      'A reverse stress test asks: "What scenario would cause our firm to fail?" If SVB had conducted a reverse stress test, it would have identified that a 300bps rate rise plus a rapid deposit outflow would exhaust capital. Why is this approach more powerful than standard stress testing?',
-      ['It\'s easier to calculate', 'Standard stress tests use predefined generic scenarios that may miss firm-specific vulnerabilities. Reverse stress testing starts from the firm\'s own failure point and works backward, identifying the exact combination of factors that would be lethal, making it impossible to miss the most dangerous scenario.', 'Reverse stress testing is required by regulators', 'It eliminates all risk'],
+      'Why is it smart to ask, “What would wipe us out?”',
+      ['Because it’s the easiest question to answer', 'Because it finds your own weak spot', 'Because it tells you what’ll happen next year', 'Because then you can skip all the other tests'],
       1,
-      'Correct! Standard stress tests ask "can we survive THIS scenario?" and may miss the specific scenario that actually kills the firm. Reverse stress testing asks "what WOULD kill us?", guaranteeing you identify your most critical vulnerability. SVB could have survived many standard scenarios while being blind to the specific rate + deposit run combination that destroyed it.',
-      'Reverse stress testing is more powerful because it starts from what matters most (firm survival) and works backward to identify threats. Standard tests may miss the specific combination of factors that destroys a particular firm.'
+      'Every company has a different one. This is how you find yours.',
+      'Every company has a different one. This is how you find yours.'
     ),
 
     interactiveGraph(
@@ -5020,22 +4976,22 @@ const lessons: PathwayLesson[] = [
       ['What would SVB\'s reverse stress test have shown?', '"A 300bps rate rise combined with a 25% deposit outflow in 90 days would exhaust our capital." This was exactly the scenario that destroyed the bank, and it was entirely foreseeable.', { stat: '300bps up, 25% out, 90 days', sprite: 'crack' }]
     ]),
 
-    ds('Order these scenario analysis approaches from most basic to most comprehensive:', [
-      'Historical scenario analysis, replay past crises against the current portfolio',
-      'Regulatory stress testing, meet CCAR and supervisory scenario requirements',
-      'Internal hypothetical scenarios, test against novel events beyond historical experience',
-      'Reverse stress testing, identify the specific scenarios that would cause firm failure',
-      'War gaming, simulate adversarial dynamics with teams playing different roles',
-      'Integrated scenario program with 100+ scenarios, tabletop exercises, and board-level reporting'
+    ds('You want to know what could wipe you out. What’s first?', [
+      'Pretend that you just went broke',
+      'List all the ways it could have happened',
+      'Pick the one that could really happen',
+      'Figure out what would stop it',
+      'Go and fix that',
+      'Try it all again next year'
     ]),
 
-    sc('Your firm has never conducted a reverse stress test. The CEO asks: "Why would we plan for our own failure? That\'s defeatist thinking." How do you respond?', [
-      { label: 'Explain that reverse stress testing is the opposite of defeatist, it\'s the most proactive form of risk management because it identifies the exact scenarios to hedge against. SVB never asked "what would kill us?", if they had, the answer (rate rise + deposit run) was obvious and preventable.', outcome: 'Perfect reframing. Reverse stress testing isn\'t pessimism, it\'s the most targeted form of risk identification. By starting from failure and working backward, you identify the specific vulnerabilities that no other stress test would catch. SVB\'s failure was entirely foreseeable to anyone who asked "what combination of events would destroy this bank?"', correct: true },
-      { label: 'Agree with the CEO, focus on forward-looking positive scenarios instead', outcome: 'Forward-looking scenarios test generic adverse conditions. They may miss the specific combination of factors that would kill YOUR firm. SVB would have "passed" many generic stress tests while being fatally vulnerable to the rate + deposit scenario that actually destroyed it. Reverse stress testing catches what forward testing misses.', correct: false },
-      { label: 'Suggest a compromise, conduct the test privately without board involvement', outcome: 'Reverse stress test results MUST reach the board. The point is to trigger governance-level action on identified vulnerabilities. A private test without board awareness defeats the purpose, the board can\'t authorize hedges for vulnerabilities they don\'t know about.', correct: false }
+    sc('“Why would we plan to go broke? That’s so negative!” says your boss. What do you say?', [
+      { label: '“So we can fix it before it happens.”', outcome: 'Right. It’s like a fire drill. You’re not hoping for a fire.', correct: true },
+      { label: '“You’re right, let’s just think happy thoughts.”', outcome: 'Happy thoughts won’t pay everybody back.', correct: false },
+      { label: '“Okay, I’ll do it, but I won’t tell anybody.”', outcome: 'Then nobody can fix it.', correct: false }
     ]),
 
-    sl('JPMorgan runs approximately how many internal stress scenarios annually, beyond the single CCAR scenario required by regulators?', 10, 500, 200, 'scenarios'),
+    sl('Your bank can take a $12 loss. Each time rates go up 1%, it loses $2.40. How far can they go up before it’s broke?', 1, 20, 5, '%', '$12 divided by $2.40 is 5. Now you know which number to watch.'),
 
     tf([
       { s: 'Scenario analysis is about predicting which specific future will occur', a: false },
@@ -5053,15 +5009,15 @@ const lessons: PathwayLesson[] = [
       ['Pre-Mortem', 'Overcomes optimism bias by making failure the starting assumption']
     ]),
 
-    q('SVB never conducted a meaningful reverse stress test. If it had, the results would have shown that a 300bps rate rise plus rapid deposit outflow would cause insolvency. Why is this the most important type of stress test for risk managers?',
+    q('Which question is best at finding your weak spot?',
       [
-        'Reverse stress tests are the cheapest to run',
-        'Reverse stress tests identify the specific scenarios that would destroy the firm, guaranteeing you find your most critical vulnerability. Forward stress tests may miss this because they use generic scenarios that don\'t target firm-specific weaknesses.',
-        'Regulators only require reverse stress tests',
-        'Reverse stress tests are more accurate than other approaches'
+        '“What happened to the other banks last year?”',
+        '“What would it take to break us?”',
+        '“What does everybody think will happen?”',
+        '“How much money did we make last month?”'
       ],
       1,
-      'Reverse stress testing is the most valuable because it guarantees you identify the lethal scenario. Forward testing asks "can we survive THIS?" and may miss the one that kills you. Reverse testing asks "what WOULD kill us?", there\'s no way to miss the answer. For SVB, the answer was obvious: rate risk + deposit concentration. Any competent reverse stress test would have identified it.'),
+      'It starts with you, and works backward. The other ones miss what’s special about you.'),
 
     simulationFinale(
       'Chief Scenario Architect at a Global Fund',
@@ -5096,14 +5052,14 @@ const lessons: PathwayLesson[] = [
       'Scenario analysis is the antidote to the fundamental limitation of quantitative models: they can only measure risks they\'re programmed to see. Scenarios test against futures that models can\'t capture, novel events, unprecedented combinations, and adversarial dynamics. The firms that survive Black Swans are the ones that imagined them first. Not predicted, imagined. The value is not in the accuracy of any specific scenario but in the organizational capability to respond to the unexpected.'
     ),
 
-    summaryCards('Scenario Analysis & War Gaming', [
+    summaryCards('What Would It Take to Break Us?', [
       { takeaway: 'Scenario analysis prepares, it doesn\'t predict', detail: 'Singapore\'s pandemic planning worked not because it predicted COVID-19 but because it built response capabilities. The value is in the exercise: identifying vulnerabilities, building plans, testing decisions.' },
       { takeaway: 'Reverse stress testing identifies fund-killing scenarios', detail: 'Starting from failure and working backward guarantees you find your most critical vulnerability. SVB never asked "what would kill us?", the answer was obvious and hedgeable. Every firm should know its lethal scenario.' },
       { takeaway: 'War gaming tests decisions, not just models', detail: 'Geopolitical war games (Taiwan crisis), cyber exercises, and market crash simulations test actual human decision-making under pressure. Spreadsheet analysis can\'t capture how fast a team can de-risk $30B in exposure.' }
     ]),
 
     whatsNext(
-      'Scenario Analysis & War Gaming',
+      'What Would It Take to Break Us?',
       'Portfolio Risk Decomposition',
       'Learn how to break down portfolio risk into its component sources, factor exposures, concentration analysis, marginal risk contribution, and understand what\'s actually driving your returns and losses.',
       15
@@ -5129,13 +5085,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 20, PORTFOLIO RISK DECOMPOSITION
   // ═══════════════════════════════════════════════════════════════
-  L(20,'Portfolio Risk Decomposition',50,[
+  L(20,'You Own 50 Stocks. So What?',50,[
     hookOpener(
-      'Portfolio Risk Decomposition',
-      'In 2012, JPMorgan\'s "London Whale" trades lost $6.2 billion, and senior management didn\'t understand WHY. The portfolio\'s risk had silently concentrated into a single credit index position that dwarfed everything else. If the risk team had decomposed the portfolio\'s risk into its component sources, the concentration would have been obvious months before the blowup. Portfolio risk decomposition is the discipline of answering: "Where is my risk actually coming from?"',
-      'By the end of this lesson, you\'ll understand factor-based risk decomposition, marginal risk contribution, concentration analysis, and how to identify exactly which positions and exposures are driving your portfolio\'s risk profile.',
+      'You Own 50 Stocks. So What?',
+      'You own 50 stocks. But just two of them cause 60% of your ups and downs. So you don’t really have 50 bets, do you?',
+      'Learn how to find out where your risk really comes from.',
       'Portfolio risk decomposition chart showing factor exposures broken into market, sector, style, and idiosyncratic components',
-      { type: 'grid', title: 'Portfolio Risk Decomposition', items: [{ label: 'Market Factor 40%', color: '#0f172a', sprite: 'crowd', explain: 'Forty cents of every risk dollar here has nothing to do with which names you picked. It is the whole market moving at once, and no amount of stock picking removes it.' }, { label: 'Sector 25%', color: '#b862ed', sprite: 'factory', explain: 'A quarter of the risk rides on one industry. Owning twenty names inside that industry is still one bet, not twenty.' }, { label: 'Style 15%', color: '#1e293b', sprite: 'scale-tip', explain: 'Style is the tilt toward growth or value. Fifteen percent looks harmless until every growth name falls on the same afternoon, which is exactly what a style tilt means.' }, { label: 'Idio 20%', color: '#10b981', sprite: 'dice', explain: 'This is the only slice single company news controls: one earnings miss, one lawsuit. At 20 percent, four fifths of the risk would still be sitting there even if every company you own had a quiet quarter.' }, { label: 'Top 5 Risk Contributors:', color: '#f59e0b', sprite: 'magnifier', explain: 'Read that as top five by risk, not by money. This ranking usually looks nothing like the list of your five largest holdings, which is the whole reason it is worth printing.' }, { label: 'Position A, 28% of total risk', color: '#ef4444', sprite: 'flame', explain: 'One line item carries 28 percent of the risk. Halving A removes more risk than selling ten of the small names put together.' }, { label: 'Position B, 19% of total risk', color: '#94a3b8', sprite: 'bolt', explain: 'B adds 19 more, so two tickers between them own 47 percent of everything that can move this portfolio.' }, { label: 'Position C, 14% of total risk', color: '#3b82f6', sprite: 'crack', explain: 'A, B and C reach 61 percent together. Every other position you hold is splitting the leftover 39.' }], sentiment: 'positive', sprite: 'pie-slice' }
+      { type: 'comparison', title: 'Your $100 (Example)', rows: [{ label: 'In stocks', value: '$60', explain: 'They jump around a lot.' }, { label: 'In bonds', value: '$40', explain: 'They hardly move.' }, { label: 'Who causes your ups and downs?', value: 'Stocks, about 94%', explain: 'Your bonds are just along for the ride.' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -5146,29 +5102,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Dissecting portfolio risk',
-      'Factor Decomposition, Marginal Contribution, and Concentration Analysis',
+      'Who’s Rocking the Boat?',
       [
-        'Portfolio risk decomposition breaks total portfolio risk into its component sources. The most common framework uses factor models: total risk = systematic risk (from exposure to common factors like market, sector, style, and macro) + idiosyncratic risk (from individual security-specific events). A well-diversified portfolio should have minimal idiosyncratic risk, if your portfolio\'s risk is dominated by a single stock\'s earnings surprise, you\'re not diversified, you\'re concentrated.',
-        'Marginal risk contribution (MRC) measures how much each position contributes to total portfolio risk. This is not the same as position size, a 5% position in a highly volatile, highly correlated asset can contribute more risk than a 20% position in a stable, uncorrelated one. The London Whale\'s CDX position was a fraction of JPMorgan\'s total assets but represented a disproportionate share of CIO risk. MRC would have flagged this immediately. Component VaR extends this concept by decomposing total VaR into each position\'s contribution, ensuring they sum to total portfolio VaR.',
-        'Concentration analysis identifies risk that is too dependent on a single source, a single position, sector, factor, or counterparty. The Herfindahl-Hirschman Index (HHI) measures concentration: an equally weighted 100-stock portfolio has an HHI of 100, while a single-stock portfolio has an HHI of 10,000. Risk concentration is more dangerous than capital concentration because correlations amplify it. Ten "different" bank stocks may represent a single bet on interest rates.'
+        'Did the whole market drop, or just one of your stocks? Splitting it up is factor decomposition. Component VaR is each stock’s share of your risk.',
+        'Marginal risk contribution is what a bit more of one would add. The herfindahl-hirschman index (HHI) shows if you’re piled into one thing.',
       ],
       [
-        { term: 'Factor Decomposition', definition: 'Breaking portfolio risk into contributions from systematic factors (market, sector, style, macro) and idiosyncratic (security-specific) risk.', example: 'A tech-heavy portfolio\'s risk might decompose as: 35% market beta, 30% tech sector, 15% growth style, 20% idiosyncratic, revealing that 45% of risk comes from tech/growth overlap.' },
-        { term: 'Marginal Risk Contribution', definition: 'The change in total portfolio risk from a small increase in a position. Measures each holding\'s true risk impact accounting for correlations with other holdings.', example: 'Adding 1% to a gold position might reduce portfolio risk (negative MRC) because gold is negatively correlated with equities during crises.' },
-        { term: 'Component VaR', definition: 'Each position\'s contribution to total portfolio VaR, calculated so that all components sum exactly to total VaR. Reveals which positions are actually driving risk.', example: 'A $1B portfolio with $50M VaR: Position A contributes $22M (44%), Position B contributes $15M (30%), remaining 48 positions contribute $13M (26%).' },
-        { term: 'Herfindahl-Hirschman Index (HHI)', definition: 'A measure of concentration calculated as the sum of squared weights. Ranges from near 0 (perfectly diversified) to 10,000 (single holding). Used for both capital and risk concentration.', example: 'An equally-weighted 50-stock portfolio: HHI = 200 (diversified). A portfolio with 50% in one stock: HHI ≈ 2,600 (concentrated).' }
+        { term: 'Factor Decomposition', definition: 'You split up your risk to see what’s causing it.', example: 'You’re late for school. Was it the traffic, or did you sleep in?' },
+        { term: 'Marginal Risk Contribution', definition: 'How much more risk you’d have if you bought a bit more.', example: 'One more kid jumps on the trampoline. How much bouncier is it now?' },
+        { term: 'Component VaR', definition: 'How much of your total risk comes from one thing you own.', example: 'Five of you carry a couch. How much is each person holding?' },
+        { term: 'Herfindahl-Hirschman Index (HHI)', definition: 'Square each share, and add them up. A big number means it’s all in one place.', example: 'Own 2 stocks, half each: 50 times 50, plus 50 times 50. That’s 5,000. Own 100, and it’s only 100.' }
       ],
       'Stacked bar chart decomposing total portfolio risk: bottom layer = market factor, next = sector factors, then style factors, top = idiosyncratic. Adjacent pie chart shows marginal risk contribution of top 10 positions.',
       undefined,
-      { type: 'bars', title: 'Data Breakdown', items: [{ label: 'Risk Decomposition: 60/40 vs Risk Parity', value: 90, displayValue: '90%', sprite: 'arrow-split', explain: 'Two portfolios, one question: where does the risk actually sit. The money split and the risk split are two different pictures, and only one of them shows up on a statement.' }, { label: 'Traditional 60/40', value: 40, displayValue: '40%', sprite: 'briefcase', explain: 'Sixty percent of the cash in stocks, forty in bonds. That is a capital split, and it is the only number most people ever check.' }, { label: 'Equity Risk', value: 60, displayValue: '60%', sprite: 'stock-ticker', explain: 'Those stocks hold 60 percent of the money and supply roughly 90 percent of the risk. The so called balanced portfolio is close to an all stock ride wearing a bond label.' }, { label: 'Bond 10%', value: 80, displayValue: '80%', sprite: 'certificate', explain: 'Bonds hold 40 cents of every dollar and contribute about 10 percent of the risk. Nearly half the money is barely changing how bumpy the ride feels.' }, { label: 'Risk Parity', value: 100, displayValue: '100%', sprite: 'safety-net', explain: 'Risk parity reverses the order of operations: hand each source an equal share of risk first, then solve for how many dollars that takes. Bonds end up much larger because they are much quieter.' }, { label: 'Growth Up 25%', value: 120, displayValue: '120%', sprite: 'chart-up', explain: 'Growth Up is one of All Weather\'s four economic regimes, and the 25 percent is its share of the risk budget, not a return. The other three regimes get the same share, so no single kind of weather gets to decide the year.' }], sentiment: 'positive', sprite: 'scales' }
+      { type: 'comparison', title: '50 Stocks (Example)', rows: [{ label: 'Your top 2', value: '60% of your risk', explain: 'They’re big, and they jump around.' }, { label: 'The other 48', value: '40% of your risk', explain: 'That’s all of them put together!' }, { label: 'How many bets is that?', value: 'More like 2 than 50', explain: 'The rest hardly matter.' }], sentiment: 'negative' }
     ),
 
     microCheck(
-      'A portfolio has 50 positions but risk decomposition reveals that the top 2 positions contribute 60% of total VaR, while the other 48 contribute only 40%. What does this indicate?',
-      ['The portfolio is well-diversified because it has 50 positions', 'The portfolio has severe risk concentration, the number of positions is misleading because two holdings dominate the risk profile, similar to the London Whale where one position drove the majority of losses', 'The portfolio should add more of the top 2 positions', 'VaR is not useful for this analysis'],
+      'You own 50 stocks. Two of them cause 60% of your ups and downs. What’s going on?',
+      ['You’re safe, because you own 50 things', 'Two stocks are running the whole show', 'You need to buy a lot more of those two', 'You must’ve done the math wrong'],
       1,
-      'Correct! Diversification is about risk distribution, not position count. Having 50 positions means nothing if two of them dominate 60% of total risk. Risk decomposition reveals the true concentration that position counts hide.',
-      'The number of positions is misleading. Risk decomposition shows that two holdings contribute 60% of total risk, this is severe concentration regardless of having 50 names. The London Whale lesson: one position can dominate portfolio risk even in a large, complex portfolio.'
+      'The other 48 hardly matter. It’s not how many you own. It’s how much each one can hurt you.',
+      'The other 48 hardly matter. It’s not how many you own. It’s how much each one can hurt you.'
     ),
 
     interactiveGraph(
@@ -5202,22 +5157,21 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Applying decomposition',
-      'From Analysis to Action: Using Risk Decomposition in Practice',
+      'Now Do Something About It',
       [
-        'Risk decomposition only helps if it drives action: monitor exposures against limits, build portfolios that spread risk across chosen factors, and check where returns came from. Daily checks would have caught the London Whale drift.',
-      'Set limits so no single name, sector or factor contributes more than X%, Y% or Z% of risk. SVB held 55% of assets in long-duration bonds. JPMorgan\'s Jamie Dimon called the losses a tempest in a teapot.'
+        'A stock doubles, and now it’s way too big. You didn’t do a thing! That’s risk drift. Active risk is how far you’ve wandered from the whole market.',
+        'So look often, and show everybody what you find. That’s risk transparency.',
       ],
       [
-        { term: 'Risk Transparency', definition: 'The ability of all stakeholders to understand the sources, magnitude, and concentration of risk in a portfolio. Requires clear risk decomposition reports accessible to portfolio managers, CROs, and boards.', example: 'After the London Whale, JPMorgan rebuilt its CIO risk reporting to show daily risk decomposition by factor, position, and concentration metrics, ensuring the CEO could never again be surprised by hidden concentrations.' },
-        { term: 'Active Risk', definition: 'The risk taken relative to a benchmark, measured by tracking error. Decomposing active risk shows whether an active manager\'s risk comes from intended factor bets or unintended exposures.', example: 'A fund manager with 4% tracking error discovers that 3% comes from an unintended currency exposure rather than the stock selection they believed was driving active risk.' },
-        { term: 'Risk Drift', definition: 'The gradual change in a portfolio\'s risk profile over time as positions grow, correlations shift, and market conditions evolve. Requires continuous monitoring to detect.', example: 'The London Whale\'s CDX position started at an acceptable size but grew over months. Without daily risk decomposition monitoring, the drift from acceptable to catastrophic went undetected.' }
+        { term: 'Risk Transparency', definition: 'Everybody can see how much risk there is, and where it’s hiding.', example: 'You put the grades up on the fridge, even the bad ones.' },
+        { term: 'Active Risk', definition: 'How different your ups and downs are from the whole market’s.', example: 'Everybody’s walking on the path. How far into the woods are you?' },
+        { term: 'Risk Drift', definition: 'Your risk changes by itself, because some things grow faster than others.', example: 'You plant five seeds. One turns into a giant tree, and now the others are in the shade.' }
       ],
       'Dashboard showing real-time risk decomposition: factor exposure bars, concentration heatmap, marginal risk contribution table, and drift alerts.',
       undefined,
       RM20_TEACH2,
       {
-        hint: 'Press each of the four boxes. Every one is a place the decomposition has to change an actual decision, and skipping any of them is how a single credit position grew for months in plain sight.',
-        recap: 'Count risk, not names. A book of 50 positions where two of them carry 60 percent of the VaR is a two position book wearing a costume, and the 60/40 portfolio that holds 40 percent bonds still gets about 90 percent of its risk from stocks. Lesson 3 gave you one VaR number for the whole portfolio: decomposition splits that same number back apart so you can see which two names own it.',
+        recap: 'Don’t count your stocks. Find out which ones are really moving you up and down.',
       }
     ),
 
@@ -5233,17 +5187,17 @@ const lessons: PathwayLesson[] = [
       'The London Whale is the definitive case study in risk concentration. The portfolio had many positions, but risk was dominated by a single trade. Proper decomposition, showing that one CDX position contributed the majority of total CIO risk, would have prevented the loss. The fix: daily risk decomposition reports showing factor contributions, marginal risk, and concentration metrics visible to all stakeholders from trader to CEO.'
     ),
 
-    fb('The measure that calculates each position\'s contribution to total portfolio VaR, ensuring all components sum to total, is called ___.', ['Component VaR', 'Marginal VaR', 'Historical VaR', 'Parametric VaR'], 0),
+    fb('How much of your total risk comes from one stock? That’s its ___.', ['component VaR', 'stock price', 'dividend', 'birthday'], 0),
 
-    q('Bridgewater\'s All Weather fund allocates risk equally across four economic environments (growth up/down, inflation up/down) rather than allocating capital equally. Why is risk-based allocation superior to capital-based allocation?',
-      ['Risk allocation is simpler', 'Capital allocation ignores that different assets have different volatilities and correlations. A 60/40 stock/bond portfolio allocates 60% capital to stocks but 90%+ of risk, so it\'s really a stock portfolio with a small bond hedge. Risk parity equalizes actual risk contribution, creating genuine diversification.', 'Capital allocation always outperforms', 'There is no difference'],
+    q('You have $60 in stocks and $40 in bonds. Stocks jump around way more. Where does most of your risk come from?',
+      ['The bonds, because they’re safer', 'The stocks, by a mile', 'It’s an even split', 'Nowhere, because you own both'],
       1,
-      'Risk parity recognizes that capital weights and risk weights are fundamentally different. Stocks are 3-4x more volatile than bonds, so 60% in stocks means 90% equity risk. By equalizing risk rather than capital, All Weather ensures no single factor dominates, which is why it performed well in both the 2008 crash and the 2022 rate shock.'),
+      'Stocks have more of your money, and they move more. So they cause over 90% of your ups and downs.'),
 
-    sc('You\'re a risk analyst and discover that the top 3 positions in your fund contribute 72% of total VaR, while the remaining 47 positions contribute only 28%. The portfolio manager says "We have 50 positions, we\'re diversified." How do you respond?', [
-      { label: 'Present the risk decomposition showing that 3 positions dominate 72% of risk: "We have 50 names but effectively 3 risk bets. This is the London Whale pattern, apparent diversification masking extreme concentration. We need concentration limits on marginal risk contribution."', outcome: 'Excellent. You\'ve used risk decomposition to reveal the truth that position counts hide. The portfolio is concentrated regardless of having 50 names. Concentration limits on component VaR would prevent any single position from dominating the risk profile.', correct: true },
-      { label: 'Agree, 50 positions is well-diversified by any standard', outcome: 'The London Whale had many positions too, but one dominated the risk. Position count is not a measure of diversification; risk decomposition is. A portfolio with 50 positions can be more concentrated than one with 10 if the top positions are large and correlated.', correct: false },
-      { label: 'Suggest reducing the top 3 positions to 1% each', outcome: 'Reducing position sizes is one approach, but it misses the point. The goal is to limit RISK contribution, not just capital weight. A 1% position in a highly volatile, correlated asset can still contribute disproportionate risk. Component VaR limits are more precise than position size limits.', correct: false }
+    sc('Three stocks cause 72% of your fund’s risk. “We own 50 stocks, so we’re fine!” says your boss. What do you say?', [
+      { label: '“We own 50 names, but it’s more like 3 bets.”', outcome: 'Right. Now you can set a limit, so nothing gets too big.', correct: true },
+      { label: '“You’re right, 50 is a lot of stocks.”', outcome: 'It’s a big number. But if those 3 fall, so do you.', correct: false },
+      { label: '“Let’s sell every share of those three!”', outcome: 'They might be good picks. They just need to be smaller.', correct: false }
     ]),
 
     tf([
@@ -5254,12 +5208,12 @@ const lessons: PathwayLesson[] = [
       { s: 'The London Whale loss was caused by poor risk decomposition and hidden concentration', a: true }
     ]),
 
-    m('Match the Concept to Its Function', [
-      ['Factor Decomposition', 'Breaks total risk into systematic factor and idiosyncratic components'],
-      ['Marginal Risk Contribution', 'Measures each position\'s impact on total portfolio risk'],
-      ['Component VaR', 'Decomposes total VaR into position-level contributions that sum to total'],
-      ['Risk Parity', 'Allocates equal risk (not capital) to each factor or asset class'],
-      ['Herfindahl-Hirschman Index', 'Quantifies concentration using the sum of squared weights']
+    m('Match Each One to What It Means', [
+      ['Factor decomposition', 'Was it the whole market, or just one stock?'],
+      ['Marginal risk contribution', 'What a bit more of one stock would add'],
+      ['Component VaR', 'One stock’s share of your total risk'],
+      ['Risk parity', 'Everything you own causes the same amount of risk'],
+      ['HHI', 'A score for how piled up you are']
     ]),
 
     simulationFinale(
@@ -5295,14 +5249,14 @@ const lessons: PathwayLesson[] = [
       'Risk decomposition transforms portfolio management from capital allocation to risk allocation. The difference matters: capital allocation creates the illusion of diversification while concentrating risk in volatile assets. Risk decomposition reveals the truth, and the truth is actionable. Every major risk failure (London Whale, SVB, LTCM) featured hidden concentration that decomposition would have exposed. The lesson: you can\'t manage risk you can\'t see, and you can\'t see risk you haven\'t decomposed.'
     ),
 
-    summaryCards('Portfolio Risk Decomposition', [
+    summaryCards('You Own 50 Stocks. So What?', [
       { takeaway: 'Position count is not diversification, risk decomposition reveals true concentration', detail: 'A 50-position portfolio can be more concentrated than a 10-position one if risk is dominated by a few holdings. The London Whale had many positions but one bet. Component VaR reveals the truth that position counts hide.' },
       { takeaway: 'Factor decomposition shows where risk actually comes from', detail: 'A 60/40 portfolio has 90% equity risk. Four asset classes with 82% market beta is not diversified. Only by decomposing risk into factors can you see through capital allocation illusions to the true risk profile.' },
       { takeaway: 'Risk parity creates genuine diversification by equalizing risk contributions', detail: 'Bridgewater\'s All Weather allocates equal RISK to four economic regimes. Unlike traditional portfolios where equities dominate risk, risk parity ensures no single factor can drive portfolio outcomes.' }
     ]),
 
     whatsNext(
-      'Portfolio Risk Decomposition',
+      'You Own 50 Stocks. So What?',
       'Systemic Risk & Contagion',
       'Move beyond individual portfolio risk to understand how risks spread across the entire financial system, from interconnected bank failures to liquidity spirals and the "too big to fail" problem that turns individual crises into systemic catastrophes.',
       15
@@ -5328,13 +5282,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 21, SYSTEMIC RISK & CONTAGION
   // ═══════════════════════════════════════════════════════════════
-  L(21,'Systemic Risk & Contagion',55,[
+  L(21,'One Bank Falls. Who’s Next?',55,[
     hookOpener(
-      'Systemic Risk & Contagion',
-      'On September 15, 2008, Lehman Brothers filed for bankruptcy. Within 48 hours, the entire global financial system was in free fall. AIG needed a $182 billion government bailout. Money market funds "broke the buck." Interbank lending froze worldwide. A single bank\'s failure cascaded through interconnections that nobody had mapped, triggering the worst financial crisis since the Great Depression. Systemic risk, the risk that one institution\'s failure brings down the system, is the most dangerous risk in finance because it can\'t be diversified away.',
-      'By the end of this lesson, you\'ll understand how financial contagion spreads, why interconnectedness creates systemic risk, the "too big to fail" problem, and the regulatory frameworks designed to prevent system-wide collapse.',
+      'One Bank Falls. Who’s Next?',
+      'In September 2008, a bank called Lehman Brothers went broke. The next day, a fund that everybody thought was as safe as cash lost money, too.',
+      'Learn how trouble jumps from one bank to the next.',
       'Network diagram showing interconnected financial institutions with contagion spreading from a failed node',
-      { type: 'flow', title: 'Systemic Risk: Contagion Network', nodes: [{ label: 'LEHMAN', color: '#0f172a', sprite: 'bank', explain: 'Lehman was funding roughly $600 billion of assets with borrowing that had to be renewed every single morning. The moment lenders said no, the size of the balance sheet stopped mattering.' }, { label: 'FAILED', color: '#ef4444', sprite: 'crack', explain: 'Nothing inside the firm changed between Friday and Monday. The funding changed. That is the entire difference between a bank that is alive and one that is not.' }, { label: 'AIG', color: '#f59e0b', sprite: 'umbrella', explain: 'AIG is not even a bank. It had written $440 billion of credit default swaps, and when the collateral calls all landed at once it needed $182 billion of public money within days.' }, { label: 'Goldman', color: '#b862ed', sprite: 'briefcase', explain: 'Goldman sat on the other side of live trades, not just loans. When your counterparty stops existing, your hedge stops hedging and you are suddenly holding the raw risk again.' }, { label: 'Morgan S', sprite: 'vault', explain: 'Hedge funds with cash frozen inside the Lehman estate yanked money out of every other prime broker that same week. Morgan Stanley was punished for what a competitor did.' }, { label: 'Citi', sprite: 'credit-card', explain: 'This line is not a loan to Lehman. Two banks that never traded with each other still sink together when they hold the same assets and both have to sell them on the same morning.' }, { label: 'EU Banks', sprite: 'globe', explain: 'The furthest node is still wired in. A bankruptcy filed in New York reached European balance sheets inside 48 hours, because the contracts decide who is next, not the geography.' }, { label: '● Direct exposure', sprite: 'bolt', explain: 'The lines you can see are the easy part. What took the system down in 2008 was the second hop, the lender to the lender, which nobody had drawn on any map.' }], sentiment: 'positive', sprite: 'network' }
+      { type: 'flow', title: 'One Week in September 2008', nodes: [{ label: 'Monday', value: 'Lehman Brothers goes broke', sprite: 'crack', explain: 'It owed money all over the world.' }, { label: 'Tuesday', value: 'A “safe” fund drops to 97 cents', sprite: 'piggy-crack', explain: 'It had lent money to Lehman.' }, { label: 'Tuesday night', value: 'The US lends AIG $85 billion', sprite: 'umbrella', explain: 'It had insured everybody, and it couldn’t pay.' }, { label: 'By Friday', value: 'Banks stop trusting each other', sprite: 'lock', explain: 'Nobody wants to lend to anybody.' }] }
     ),
 
     stakesCard(
@@ -5345,34 +5299,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'When one failure becomes everyone\'s',
-      'Systemic Risk, Contagion Channels, and Too Big to Fail',
+      'It Spreads Like a Cold',
       [
-        'Systemic risk is the risk that the failure of one financial institution or market triggers a cascade of failures across the entire system. Unlike idiosyncratic risk (which can be diversified away), systemic risk affects everyone simultaneously. It arises from three sources: interconnectedness (institutions are linked through lending, derivatives, and payment systems), correlation (institutions hold similar assets that all decline together), and procyclicality (risk-taking increases in booms and contracts in busts, amplifying both directions).',
-        'Financial contagion spreads through four channels. Direct exposure: Bank A lent $10 billion to Bank B; when B fails, A takes a $10 billion loss. Information contagion: when one bank fails, depositors at similar banks panic and withdraw, as happened when SVB\'s failure triggered runs at Signature Bank and First Republic. Asset fire sales: a failing institution must sell assets at distressed prices, pushing down prices for everyone holding similar assets. Funding contagion: when trust evaporates, interbank lending freezes, as happened in September 2008 when LIBOR-OIS spreads spiked to 365bps, indicating banks wouldn\'t lend to each other at any reasonable rate.',
-        'The "too big to fail" (TBTF) problem arises when an institution is so large and interconnected that its failure would cause systemic damage. This creates a moral hazard: TBTF institutions know governments will bail them out, encouraging excessive risk-taking. Lehman was allowed to fail as a test, and the systemic consequences were so devastating that every TBTF institution since has been rescued. The post-2008 solution: require TBTF banks to hold extra capital, create resolution plans ("living wills"), and build regulatory frameworks that allow orderly failure without taxpayer bailouts.'
+        'One bank goes broke, and it takes others down with it. That’s systemic risk. The way it spreads is financial contagion.',
+        'Some are so big that the government has to save them: Too big to fail (TBTF). The biggest get a label, G-SIB (global systemically important bank), and need a bigger cushion.',
       ],
       [
-        { term: 'Systemic Risk', definition: 'The risk that the failure of one institution or market triggers cascading failures across the entire financial system. Cannot be diversified away because it affects all participants simultaneously.', example: 'Lehman\'s bankruptcy triggered failures at AIG, money market funds, and interbank markets worldwide, a single failure cascading into a global crisis through interconnections.' },
-        { term: 'Financial Contagion', definition: 'The spread of financial distress from one institution, market, or country to others through direct exposures, information effects, asset price declines, or funding freezes.', example: 'SVB\'s failure triggered deposit runs at Signature Bank and First Republic, information contagion where panic spread to similar institutions even without direct exposure.' },
-        { term: 'Too Big to Fail (TBTF)', definition: 'An institution whose failure would cause such severe systemic damage that governments feel compelled to rescue it. Creates moral hazard by implicitly guaranteeing the institution\'s survival.', example: 'AIG received a $182 billion government bailout because its $440 billion in CDS contracts meant its failure would have caused cascading losses at every major bank worldwide.' },
-        { term: 'G-SIB (Global Systemically Important Bank)', definition: 'A bank designated by the Financial Stability Board as posing systemic risk to the global financial system. G-SIBs face additional capital surcharges ranging from 1% to 3.5% of risk-weighted assets.', example: 'JPMorgan, as the largest G-SIB, faces a 4.5% surcharge, meaning it must hold billions more in capital than a comparable non-systemic bank.' }
+        { term: 'Systemic Risk', definition: 'One failure knocks over others, until everybody’s in trouble.', example: 'One car stops short on the highway. Now there are 20 cars in the crash.' },
+        { term: 'Financial Contagion', definition: 'How trouble spreads from one bank to the next.', example: 'One kid gets a cold on Monday. By Friday, half the class is out.' },
+        { term: 'Too Big to Fail (TBTF)', definition: 'So big that if it broke, it’d hurt everybody. So the government steps in.', example: 'There’s only one bridge into town. If it breaks, the town has to fix it.' },
+        { term: 'G-SIB (Global Systemically Important Bank)', definition: 'One of about 30 giant banks with extra rules, because they could hurt the whole world.', example: 'JPMorgan is one of them. It needs a bigger cushion than your local bank.' }
       ],
       'Network diagram showing contagion channels: direct (bilateral lending lines), information (dotted lines to similar institutions), fire sale (downward price arrows), funding (frozen interbank lines).',
       undefined,
-      { type: 'grid', title: 'How one failure spreads', items: [
-        { label: 'Direct exposure', value: 'A lent B $10B', sprite: 'handshake', explain: 'This is the channel everyone pictures: A lent B $10 billion, B dies, A writes off $10 billion. It is also the smallest of the four, and the only one regulators were already measuring in 2007.' },
-        { label: 'Funding freeze', value: 'LIBOR-OIS spiked to 365bps', sprite: 'lock', explain: 'LIBOR-OIS is the gap between what banks charge each other and the risk free rate, and it normally sits near 10 basis points. At 365 it means banks would rather earn nothing overnight than lend to each other.' },
-        { label: 'Fire sales', value: 'Forced selling drags prices down', sprite: 'flame', explain: 'Nobody sells at the bottom by choice. The margin call forces the sale, the sale pushes the price down, and the lower price triggers the next margin call at a bank that never touched Lehman.' },
-        { label: 'Information contagion', value: 'Doubt spreads to lookalikes', sprite: 'crowd', explain: 'You need zero exposure to be hit by this one. If your balance sheet resembles the one that just died, depositors treat you as the same trade and leave before checking whether you are actually fine.' },
-      ], footer: 'Lehman failed and more than $10T in global value went with it inside 18 months.', sentiment: 'negative', sprite: 'arrow-split' },
+      { type: 'comparison', title: 'Three Ways It Spreads', rows: [{ label: 'They owe each other', value: 'Bank A can’t pay Bank B', explain: 'Now Bank B has a hole, too.' }, { label: 'They all sell at once', value: 'Prices drop for everybody', explain: 'Even if you didn’t sell a thing.' }, { label: 'People get scared', value: '“Is my bank next?”', explain: 'So they take their money out, just in case.' }], sentiment: 'negative' },
     ),
 
     microCheck(
-      'After SVB failed in March 2023, depositors at Signature Bank and First Republic rushed to withdraw funds, causing both banks to fail, even though neither had direct exposure to SVB. Which contagion channel caused this?',
-      ['Direct exposure contagion', 'Information contagion, depositors at similar banks (mid-size, concentrated deposits, interest rate exposure) panicked when they saw SVB fail and assumed their bank had similar vulnerabilities, triggering preemptive runs', 'Asset fire sale contagion', 'The banks were subsidiaries of SVB'],
+      'In 2023, Silicon Valley Bank went broke. Then people rushed to take their money out of other banks. Why?',
+      ['Those other banks had lent it lots of money', 'They were scared that their bank was next', 'Those banks had already closed for good', 'They got a letter that told them to'],
       1,
-      'Correct! Information contagion spreads through perception, not direct exposure. Depositors didn\'t need a financial link to SVB, they just needed to believe their bank had similar characteristics. The SVB failure provided new information: "banks with concentrated deposits and rate exposure can fail quickly." Depositors at similar banks acted on that information immediately.',
-      'Information contagion doesn\'t require direct financial links. When SVB failed, depositors at similar banks inferred that their institutions might have similar vulnerabilities and withdrew preemptively.'
+      'Fear is faster than facts. Two more big banks went down in less than two months.',
+      'Fear is faster than facts. Two more big banks went down in less than two months.'
     ),
 
     interactiveGraph(
@@ -5406,23 +5354,21 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Containing systemic risk',
-      'Macroprudential Regulation and Systemic Risk Frameworks',
+      'How Do You Stop It?',
       [
-        'Macroprudential regulation focuses on the stability of the financial system as a whole, not just individual institutions. Before 2008, regulation was "microprudential", each bank was supervised individually. But a system of individually safe banks can still be collectively fragile if they\'re all exposed to the same risks, interconnected through derivatives, and engage in procyclical behavior. Macroprudential tools address system-level risk that microprudential oversight misses.',
-        'Key macroprudential tools include: G-SIB capital surcharges (1-3.5% extra capital for systemically important banks), countercyclical capital buffers (extra capital in booms, released in busts to smooth the cycle), leverage ratios (limits on total assets relative to equity, regardless of risk weights), and systemic risk stress tests (testing whether the failure of one bank would cascade to others). These tools work together: surcharges build buffers, countercyclical requirements smooth the cycle, leverage ratios prevent gaming, and stress tests validate the system.',
-        'The 2023 banking stress tested these frameworks in real time. SVB, Signature Bank, and First Republic failed, but the system survived. Credit Suisse, a G-SIB, was resolved through an emergency UBS acquisition rather than a Lehman-style bankruptcy. Depositors were protected, counterparties were made whole, and interbank markets continued functioning. The contrast with 2008 is stark: the post-2008 framework transformed what could have been a systemic crisis into a manageable stress event.'
+        'Don’t just check each bank. Check how they’re tied together. That’s macroprudential regulation. A countercyclical capital buffer makes banks save up in good times.',
+        'And if one still breaks? A resolution framework is a plan to close it without a panic.',
       ],
       [
-        { term: 'Macroprudential Regulation', definition: 'Regulation focused on the stability of the financial system as a whole, addressing systemic risks that microprudential (individual-institution) regulation misses.', example: 'Countercyclical capital buffers are a macroprudential tool: they require banks to build extra capital during booms and release it during busts, smoothing the credit cycle and reducing systemic risk.' },
-        { term: 'Countercyclical Capital Buffer', definition: 'An additional capital requirement that regulators can activate during credit booms to build resilience, and release during busts to support lending.', example: 'The UK activated its countercyclical buffer at 2% during the 2018-2019 credit expansion, then released it to 0% when COVID hit in 2020, freeing £190 billion in lending capacity.' },
-        { term: 'Resolution Framework', definition: 'A legal and regulatory structure for winding down a failed bank in an orderly manner, without taxpayer bailouts and without systemic contagion.', example: 'Credit Suisse\'s 2023 resolution through UBS acquisition was orderly: AT1 bondholders absorbed losses, operations continued, and counterparties were protected. Contrast with Lehman\'s chaotic bankruptcy.' }
+        { term: 'Macroprudential Regulation', definition: 'Rules that look after all the banks together, not just one at a time.', example: 'A lifeguard watches the whole pool, not just one kid.' },
+        { term: 'Countercyclical Capital Buffer', definition: 'Banks save extra when things are good, and use it when they’re not.', example: 'Squirrels hide nuts in the fall, and eat them in the winter.' },
+        { term: 'Resolution Framework', definition: 'A plan to shut down a broken bank without scaring everybody.', example: 'On Friday, your bank’s broke. On Monday, it opens with a new name, and your money’s still there.' }
       ],
       'Timeline comparing 2008 (Lehman → systemic collapse → bailouts → recession) vs 2023 (SVB/CS → contained failures → orderly resolution → system intact).',
       undefined,
       RM21_TEACH2,
       {
-        hint: 'Press each of the four tools. Every one plugs a different hole that Lehman went through, and one of them released about £190 billion in a single month.',
-        recap: 'Lesson 20 broke your portfolio risk apart to find which positions were quietly driving it. Systemic risk is the part no decomposition can help with: of the four spreading channels, only direct exposure needs you to have ever traded with the firm that died, and Lehman still reached European banks inside 48 hours. That is why the fix is capital and central clearing that everyone carries, not a clever hedge you put on by yourself.',
+        recap: 'You can pick great stocks, and still get hurt when the whole system breaks. That’s why banks need cushions.',
       }
     ),
 
@@ -5448,21 +5394,21 @@ const lessons: PathwayLesson[] = [
       ]
     ),
 
-    fb('The spread between the interbank lending rate and the overnight index swap rate that measures trust in the banking system is called the ___ spread.', ['LIBOR-OIS', 'Bid-ask', 'Credit default', 'Yield curve'], 0),
+    fb('When trouble spreads from one bank to the next, it’s called financial ___.', ['contagion', 'advice', 'aid', 'freedom'], 0),
 
-    q('AIG sold $440 billion in credit default swaps but was never required to post adequate collateral because it had a AAA credit rating. When housing prices fell and AIG was downgraded, it faced immediate margin calls it couldn\'t meet. What systemic risk lesson does this teach?',
-      ['AIG should not have been in insurance', 'Interconnectedness creates systemic risk that individual supervision misses. AIG was a regulated insurance company, but its derivatives operations connected it to every major bank. When AIG couldn\'t meet margin calls, every bank that had bought CDS protection from AIG faced simultaneous losses, creating system-wide contagion from a single counterparty failure.', 'Credit ratings are always wrong', 'Derivatives should be banned'],
+    q('A giant company insured tons of home loans. Then lots of them went bad at once, and it couldn’t pay. Why was that everybody’s problem?',
+      ['It was the oldest company in the US', 'Banks all over were counting on it', 'It also sold a lot of car insurance', 'The loans were all in one small town'],
       1,
-      'AIG demonstrates how interconnectedness creates hidden systemic risk. Its $440B in CDS contracts made it the central node in the credit risk network. When that node failed, every connected institution was damaged simultaneously. Post-2008 reforms addressed this by requiring central clearing and margin requirements for derivatives, reducing the bilateral exposure that made AIG\'s failure so dangerous.'),
+      'That was AIG, in 2008. The US put up as much as $182 billion, so it wouldn’t take the banks down, too.'),
 
-    ds('Order these events showing how Lehman\'s failure cascaded into a systemic crisis:', [
-      'Lehman files for bankruptcy, $600 billion in assets frozen',
-      'Direct counterparties face immediate losses on lending, derivatives, and prime brokerage',
-      'AIG faces margin calls on $440 billion in CDS, can\'t pay, needs $182 billion bailout',
-      'Reserve Primary Fund "breaks the buck", $785 million in Lehman paper becomes worthless',
-      'Information contagion: runs on money market funds and investment banks',
-      'Interbank lending freezes, LIBOR-OIS spikes to 365bps',
-      'Credit markets shut down, global recession begins'
+    ds('How did it spread in 2008? What’s first?', [
+      'Lehman Brothers goes broke',
+      'A fund that lent it money takes a loss',
+      'People rush to pull money out of funds like it',
+      'Scared banks stop lending to each other',
+      'Companies can’t borrow to pay their bills',
+      'They start to cut jobs',
+      'People with no jobs stop spending'
     ]),
 
     tr('Systemic Risk Key Facts', [
@@ -5472,13 +5418,13 @@ const lessons: PathwayLesson[] = [
       ['What makes risk "systemic"?', 'Risk becomes systemic when it can\'t be contained to one institution. Interconnectedness (counterparty exposure), correlation (shared asset holdings), and procyclicality (herd behavior) transform individual failures into system-wide events.', { stat: 'Connected, correlated, procyclical', sprite: 'chain-break' }]
     ]),
 
-    m('Systemic vs. Idiosyncratic Risk', [
-      ['Affects the entire financial system simultaneously', 'Systemic risk'],
-      ['Can be diversified away by holding many assets', 'Idiosyncratic risk'],
-      ['Lehman\'s bankruptcy causing a global credit freeze', 'Systemic risk'],
-      ['A single company\'s earnings miss causing its stock to fall', 'Idiosyncratic risk'],
-      ['Cannot be diversified away', 'Systemic risk'],
-      ['Correlations spike to near 1.0 during these events', 'Systemic risk'],
+    m('Match Each One to What It Means', [
+      ['Systemic risk', 'One failure takes others down with it'],
+      ['One-company risk', 'A single company has a bad year'],
+      ['Contagion', 'How trouble gets from bank to bank'],
+      ['Too big to fail', 'The government steps in, because it’d hurt everybody'],
+      ['Capital buffer', 'Money saved in good times, for bad times'],
+      ['Resolution framework', 'A plan to close a bank without a panic'],
     ]),
 
     simulationFinale(
@@ -5514,14 +5460,14 @@ const lessons: PathwayLesson[] = [
       'Systemic risk is the ultimate risk management challenge because it cannot be managed by any single institution, it requires system-level thinking, regulation, and coordination. Every major financial crisis features the same pattern: individual risks that seemed manageable cascade through interconnections into system-wide failures. The 2008 crisis taught this lesson at enormous cost. The 2023 stress showed that post-2008 reforms work, but also revealed gaps that must be addressed. Systemic risk management is never finished; it\'s a continuous process of identifying and containing the next source of contagion.'
     ),
 
-    summaryCards('Systemic Risk & Contagion', [
+    summaryCards('One Bank Falls. Who’s Next?', [
       { takeaway: 'Systemic risk cannot be diversified away, it affects everyone simultaneously', detail: 'When Lehman failed, correlations spiked and every asset class declined. Diversification is a normal-times tool; systemic events override it. That\'s why regulation, capital buffers, and resolution frameworks are the primary defenses.' },
       { takeaway: 'Contagion spreads through four channels: direct, information, fire sale, and funding', detail: 'Lehman\'s 2008 failure used all four simultaneously. SVB\'s 2023 failure spread primarily through information contagion, depositors at similar banks panicked. Understanding contagion channels enables targeted containment.' },
       { takeaway: 'Post-2008 reforms transformed systemic risk management, and 2023 proved they work', detail: 'G-SIB surcharges, central clearing, living wills, and stress tests prevented the 2023 banking stress from becoming a 2008-style crisis. Four bank failures including a G-SIB were resolved without systemic collapse.' }
     ]),
 
     whatsNext(
-      'Systemic Risk & Contagion',
+      'One Bank Falls. Who’s Next?',
       'Behavioral Risk: Human Factors in Risk Management',
       'Explore the psychological biases and organizational dynamics that cause smart people at sophisticated institutions to make catastrophic risk decisions, from overconfidence to groupthink to the illusion of control.',
       15
@@ -5547,13 +5493,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 22, BEHAVIORAL RISK: HUMAN FACTORS IN RISK MANAGEMENT
   // ═══════════════════════════════════════════════════════════════
-  L(22,'Behavioral Risk: Human Factors in Risk Management',55,[
+  L(22,'The Trader Who Broke a Bank',55,[
     hookOpener(
-      'Behavioral Risk: Human Factors in Risk Management',
-      'In 1998, Long-Term Capital Management (LTCM) employed two Nobel Prize laureates, a former Federal Reserve vice chairman, and the most sophisticated quantitative models on Wall Street. They were the smartest people in finance. They lost $4.6 billion in four months and nearly crashed the global financial system. LTCM\'s failure wasn\'t a math problem, it was a psychology problem. Overconfidence, groupthink, illusion of control, and anchoring bias turned brilliance into catastrophe. The most dangerous risk in finance isn\'t in the markets, it\'s in the human mind.',
-      'By the end of this lesson, you\'ll understand the key behavioral biases that cause risk management failures, how organizational dynamics amplify individual biases, and the frameworks that mitigate human factors in risk decisions.',
+      'The Trader Who Broke a Bank',
+      'In 1995, a trader in Singapore was hiding his losses, and betting more to win them back. He broke a bank that was 233 years old.',
+      'Learn how your own brain can turn a small loss into a huge one.',
       'Human brain with cognitive bias labels connected to historical financial disaster examples',
-      { type: 'grid', title: 'Behavioral Biases in Risk Management', items: [{ label: 'HUMAN', color: '#0f172a', sprite: 'chat', explain: 'Every disaster named in this grid was signed off by people who were paid to see risk coming. The weak point is not the model, it is the person reading it.' }, { label: 'JUDGMENT', color: '#f59e0b', sprite: 'scales', explain: 'Judgment is the one input in risk management with no error bar printed next to it, so nobody audits it the way they audit a VaR number.' }, { label: 'Overconfidence', color: '#1e293b', sprite: 'rocket', explain: 'People who say they are 99 percent sure turn out wrong about 40 percent of the time. Their stated one in a hundred is really closer to two in five.' }, { label: 'LTCM', color: '#b862ed', sprite: 'chart-down', explain: 'Two Nobel laureates and a former Fed vice chairman lost 4.6 billion dollars in four months. More raw intelligence was never the missing ingredient.' }, { label: 'Groupthink', color: '#ef4444', sprite: 'crowd', explain: 'Groupthink does not need everyone to agree. It only needs the one person who disagrees to decide it is not worth saying out loud.' }, { label: 'Enron', color: '#94a3b8', sprite: 'flame', explain: 'The board at Enron approved the aggressive accounting unanimously. Not one director voted no, and a unanimous vote on a risky plan is a warning sign, not a comfort.' }, { label: 'Anchoring', color: '#10b981', sprite: 'anchor', explain: 'Anchoring is why 70 years of rising home prices felt like a law of nature rather than what it was, a 70 year sample.' }, { label: '2008 Housing', color: '#3b82f6', sprite: 'house', explain: 'Every CDO model rested on one anchor: national house prices never fall. When that single anchor broke, every model built on it broke in the same week.' }], sentiment: 'positive', sprite: 'crack' }
+      { type: 'flow', title: 'How a Small Loss Broke a Bank', nodes: [{ label: 'He hid a loss', value: 'In a secret account', sprite: 'vault', explain: 'Nobody checked it.' }, { label: 'He bet more', value: '“I’ll win it back!”', sprite: 'dice', explain: 'Sound familiar?' }, { label: 'He lost more', value: 'Over £800 million', sprite: 'chart-down', explain: 'That’s more than the bank could pay.' }, { label: 'The bank was sold', value: 'For £1', sprite: 'price-tag', explain: 'That’s not a typo.' }] }
     ),
 
     stakesCard(
@@ -5564,35 +5510,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The psychology of risk',
-      'Cognitive Biases That Destroy Risk Management',
+      'Your Brain Plays Tricks',
       [
-        'Overconfidence, overrating your own predictions, is the biggest risk. People who say they are 99% confident are wrong 40% of the time. LTCM\'s brilliant team used 25:1 leverage; SVB skipped hedging.',
-      'Anchoring means trusting the first fact you hear: rising house prices seemed permanent. Loss aversion, feeling losses twice as hard as gains, kept Nick Leeson doubling down at Barings Bank. Groupthink silenced dissent at Enron; use devil\'s advocates.'
+        'Overconfidence bias: you’re sure, and you’re wrong. Anchoring bias: you’re stuck on the first number you heard.',
+        'Loss aversion: losing hurts so much that you’ll bet more, just to get it back. Groupthink: everybody nods, so you do, too.',
       ],
       [
-        { term: 'Overconfidence Bias', definition: 'The systematic tendency to overestimate the accuracy of one\'s knowledge and predictions. In risk management, leads to excessive leverage, inadequate hedging, and dismissal of tail risks.', example: 'LTCM\'s team used 25:1 leverage because their models showed their positions were "virtually riskless." They were 99% confident, and 100% wrong when Russia defaulted.' },
-        { term: 'Anchoring Bias', definition: 'The tendency to rely too heavily on an initial reference point when making decisions. Past experience becomes the "anchor" that distorts assessment of future risks.', example: 'Before 2008, 70 years of rising home prices anchored the belief that nationwide housing declines were impossible. Every CDO model was built on this anchor, and every model failed.' },
-        { term: 'Loss Aversion', definition: 'The psychological tendency to feel the pain of losses roughly twice as intensely as the pleasure of equivalent gains. Causes holding losers too long and selling winners too early.', example: 'Nick Leeson hid £827 million in losses rather than admitting early errors. Each day he held, losses grew, but the psychological pain of realizing the loss was greater than the fear of future losses.' },
-        { term: 'Groupthink', definition: 'A phenomenon where a group prioritizes consensus over critical analysis, suppressing dissent and alternative viewpoints. Amplifies individual biases into organizational failures.', example: 'Enron\'s board unanimously approved aggressive accounting and risky strategies. No director challenged the narrative because the pressure for consensus was overwhelming.' }
+        { term: 'Overconfidence Bias', definition: 'You think you’re right a lot more often than you are.', example: '“I don’t need to study. I know this stuff.”' },
+        { term: 'Anchoring Bias', definition: 'The first number you hear sticks in your head.', example: '“It was $100, and now it’s $80. What a deal!” But is it worth $80?' },
+        { term: 'Loss Aversion', definition: 'Losing $10 feels about twice as bad as winning $10 feels good.', example: '“I can’t quit now. I’m down $20!”' },
+        { term: 'Groupthink', definition: 'Everybody goes along, and nobody says what’s wrong.', example: 'Nobody likes the pizza place. Everybody thinks everybody else does.' }
       ],
       'Four-quadrant behavioral bias map: Individual biases (overconfidence, anchoring, loss aversion) in the top half; organizational amplifiers (groupthink, authority bias, sunk cost) in the bottom half, with arrows showing how individual biases scale into organizational failures.',
       undefined,
-      { type: 'grid', title: 'Biases that scale from person to firm', items: [
-        { label: 'Overconfidence', value: 'Says 99% sure, wrong 40% of the time', sprite: 'target', explain: 'The confidence is not the problem, the gap is. That is a 39 point hole between how sure people feel and how often they are right, and LTCM poured 25 to 1 leverage straight into it.' },
-        { label: 'Anchoring', value: 'The first number sticks', sprite: 'magnet', explain: 'The first number does not just nudge the answer, it sets the range everyone argues inside. Four years of 21, 43, 41 and 17 percent became the baseline nobody thought to question.' },
-        { label: 'Loss aversion', value: 'Losers held far too long', sprite: 'hourglass', explain: 'A loss hurts about twice as much as a same size gain feels good, so waiting one more day is always the cheap choice. Nick Leeson waited his way to 827 million pounds.' },
-        { label: 'Groupthink', value: 'Dissent goes quiet', sprite: 'lock', explain: 'This is the row where a private mistake turns into a firm wide one. One overconfident trader costs you a quarter, six people nodding along costs you the firm.' },
-        { label: 'Authority bias', value: 'Nobody questions the star', sprite: 'star', explain: 'Nobody at LTCM wanted to be the junior analyst telling a Nobel laureate the model was wrong. Confidence coming from a star gets counted as extra evidence, and it is not evidence at all.' },
-        { label: 'Sunk cost', value: 'Doubling down to be proven right', sprite: 'dice', explain: 'Money already lost should not change the next decision, but it does. Leeson kept adding capital to make old losses look temporary, which is how thousands became hundreds of millions.' },
-      ], footer: 'LTCM: the highest IQs on Wall Street, 25:1 leverage, $4.6B gone in four months.', sentiment: 'negative', sprite: 'network' },
+      { type: 'comparison', title: 'What Does It Sound Like?', rows: [{ label: '“I can’t be wrong.”', value: 'Overconfidence', explain: 'So you bet too much.' }, { label: '“I’ll stop when I’m even.”', value: 'Loss aversion', explain: 'So you keep digging.' }, { label: '“Nobody else is worried.”', value: 'Groupthink', explain: 'They’re all waiting for you to say it.' }], sentiment: 'negative' },
     ),
 
     microCheck(
-      'Nick Leeson hid £827 million in losses at Barings Bank rather than admitting early trading errors. As losses grew from thousands to millions to hundreds of millions, he continued doubling down. Which behavioral bias best explains this escalation?',
-      ['Overconfidence bias', 'Loss aversion, the pain of realizing the loss was psychologically greater than the fear of potential future losses. Each day, admitting the loss meant confronting a devastating reality, while doubling down offered the hope (however slim) of recovery. This is the same bias that causes gamblers to chase losses.', 'Anchoring bias', 'Confirmation bias'],
+      'You’re down $100. You bet $200 to win it back, and you lose that, too. Now you want to bet $600. What’s going on?',
+      ['You’re being smart, and sticking to a plan', 'Losing hurts, so you’re chasing it', 'You’re stuck on the first number you saw', 'Your friends talked you into it'],
       1,
-      'Correct! Loss aversion explains why Leeson continued to escalate. Realizing a £1 million loss feels worse than the hope of recovering it, even when the rational move is to stop. As losses grew, the pain of admission grew proportionally, making each day\'s decision to continue seem "easier" than admitting the catastrophe. Loss aversion turns small mistakes into existential disasters.',
-      'Loss aversion causes people to prefer the possibility of future recovery over the certainty of current loss. Leeson would have had to admit devastating losses; doubling down at least offered the hope of recovery. This is why risk limits and mandatory stop-losses exist, to override the human tendency to hold losers.'
+      'That’s loss aversion. You’re down $300, and you’re about to risk $600 more.',
+      'That’s loss aversion. You’re down $300, and you’re about to risk $600 more.'
     ),
 
     interactiveGraph(
@@ -5626,22 +5565,21 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Organizational dynamics',
-      'How Institutions Amplify Behavioral Risk',
+      'Make It Easy to Say “Stop”',
       [
-        'Bad incentives come first. Before 2008, traders kept bonuses from good years but repaid nothing after losses. Clawbacks and deferred pay, spreading bonuses over 3-5 years, tie rewards to long-term results.',
-      'Second, information stalls: Nick Leeson traded and audited himself, and JPMorgan\'s Jamie Dimon heard nothing until losses hit $6.2 billion. Third, culture: Enron fired its bottom 15% yearly, punishing caution. Bridgewater rewards raising concerns.'
+        'If you keep your bonus when it all blows up, why be careful? That’s moral hazard. A clawback provision lets the company take it back.',
+        'A devil\'s advocate has one job: say why the plan’s bad.',
       ],
       [
-        { term: 'Moral Hazard', definition: 'When one party takes excessive risks because another party bears the consequences. In banking, the implicit government guarantee creates moral hazard, banks take risks knowing taxpayers will absorb catastrophic losses.', example: 'Before 2008, banks earned profits from risky trading but knew governments would bail them out if losses threatened the system. This asymmetry encouraged excessive risk-taking.' },
-        { term: 'Clawback Provision', definition: 'A contractual clause allowing an employer to recover compensation previously paid if certain conditions are met, such as misconduct or losses. Aligns short-term incentives with long-term outcomes.', example: 'Post-2008, most major banks implemented clawback provisions: if a trader\'s positions lose money within 3 years, their bonus for the original profit can be recovered.' },
-        { term: 'Devil\'s Advocate', definition: 'A formally assigned role whose job is to challenge prevailing assumptions and present counterarguments, specifically to combat groupthink and confirmation bias.', example: 'JPMorgan now assigns devil\'s advocates in major trading decisions. Their job is to present the strongest case for why a trade is wrong, even if everyone believes it\'s right.' }
+        { term: 'Moral Hazard', definition: 'You take more risks, because somebody else pays if it goes wrong.', example: '“It’s my brother’s bike. Watch this jump!”' },
+        { term: 'Clawback Provision', definition: 'A rule that says you have to give your bonus back if your trade blows up.', example: 'You got $5 to clean the kitchen. Then Mom opens the oven.' },
+        { term: 'Devil\'s Advocate', definition: 'Somebody whose job is to argue against the plan.', example: '“Okay, but what if it rains?”' }
       ],
       'Organizational risk culture spectrum: left end "Silence Culture" (Enron, Barings) where dissent is punished → middle "Compliance Culture" (most banks) where rules are followed but not questioned → right end "Challenge Culture" (Bridgewater, aviation) where dissent is mandatory.',
       undefined,
       RM22_TEACH2,
       {
-        hint: 'Press each of the three stages to see how a bias sitting in one person gets promoted into firm wide policy.',
-        recap: 'These three stages are the whole lesson: pay, reporting lines and culture take a bias that should cost one bonus and turn it into what the firm does by default. Lesson 21 showed correlations jumping to 1.0 when a panic hits, and LTCM is that same picture one floor down: when nobody is free to disagree, every opinion inside the building correlates to 1.0 too.',
+        recap: 'You can’t turn off your brain’s tricks. But somebody else can catch them, if you let them.',
       }
     ),
 
@@ -5657,17 +5595,17 @@ const lessons: PathwayLesson[] = [
       'LTCM is the ultimate cautionary tale about behavioral risk in finance. Every participant was individually brilliant, yet collectively they created a catastrophe. The lesson: intelligence does not protect against behavioral biases, it amplifies them, because smart people are more confident in their incorrect beliefs. The antidote is not more intelligence; it\'s humility, structured dissent, and systems designed to challenge assumptions rather than confirm them.'
     ),
 
-    fb('The behavioral bias where people systematically overestimate the accuracy of their predictions (being "99% confident" but wrong 40% of the time) is called ___ bias.', ['overconfidence', 'anchoring', 'availability', 'recency'], 0),
+    fb('“There’s no way I’m wrong about this!” That’s ___ talking.', ['overconfidence', 'loss aversion', 'groupthink', 'your stomach'], 0),
 
-    q('After the London Whale losses, JPMorgan implemented mandatory devil\'s advocates in major trading decisions. Why is this an effective de-biasing mechanism?',
-      ['It slows down decision-making', 'A formally assigned devil\'s advocate combats groupthink by ensuring that counterarguments are always heard, regardless of the team\'s consensus. When everyone agrees a trade is brilliant, the devil\'s advocate must present the strongest case for why it\'s wrong, surfacing risks that groupthink would suppress.', 'It makes meetings longer', 'Devil\'s advocates always find the right answer'],
+    q('Why would a company pay somebody to argue against every big plan?',
+      ['To make all of the meetings last longer', 'So somebody says what others are scared to', 'Because there’s a law that says it has to', 'So that the boss always gets their way'],
       1,
-      'Devil\'s advocates work because they make dissent structural rather than personal. Without a formal role, challenging the team\'s consensus requires personal courage and risks career consequences. With a formal devil\'s advocate, presenting counterarguments is the JOB, removing the personal risk and ensuring alternative viewpoints are always considered.'),
+      'It’s hard to be the only one who says no. It’s easier when it’s your job.'),
 
-    sc('You\'re a junior risk analyst and you\'ve identified a potential flaw in a senior portfolio manager\'s risk model. The PM is a 20-year veteran with strong recent performance. Your analysis suggests the model underestimates tail risk by 40%. How do you proceed?', [
-      { label: 'Document your analysis rigorously with data and present it through formal channels, to your direct supervisor and the independent risk function. Frame it constructively: "I found something in the model that may need review." If your firm has a culture that rewards raising concerns, use it. The analysis matters more than the messenger\'s seniority.', outcome: 'Excellent approach. You\'ve overcome authority bias by focusing on data over seniority, and used formal channels that protect you from retaliation. Every major risk failure featured junior people who saw the problem but didn\'t escalate it. The London Whale, Barings, and Enron all had employees who suspected problems but stayed silent.', correct: true },
-      { label: 'Defer to the PM\'s 20 years of experience, they probably know something you don\'t', outcome: 'This is authority bias in action. Experience doesn\'t guarantee correctness, LTCM\'s Nobel laureates had more experience than anyone and were spectacularly wrong. A 40% tail risk underestimation is significant regardless of who built the model. Deferring to authority is exactly how risk failures perpetuate.', correct: false },
-      { label: 'Adjust your analysis to match the PM\'s model to avoid conflict', outcome: 'This is the most dangerous response, conforming your analysis to the authority figure\'s conclusion rather than letting the data speak. This is how groupthink destroys organizations. Your independent analysis is exactly the check that risk management needs.', correct: false }
+    sc('You’re new at work. You find a mistake in your boss’s math, and they’ve been there for 20 years. What do you do?', [
+      { label: 'Show them the numbers, and be nice about it', outcome: 'Right. It’s about the math, not about them.', correct: true },
+      { label: 'Say nothing, because they must know better', outcome: 'That’s how big mistakes last for years. Everybody thinks somebody else checked.', correct: false },
+      { label: 'Change your numbers, so that they match', outcome: 'Now there are two people who are wrong.', correct: false }
     ]),
 
     tf([
@@ -5678,12 +5616,12 @@ const lessons: PathwayLesson[] = [
       { s: 'Bridgewater\'s radical transparency culture is designed to combat behavioral biases', a: true }
     ]),
 
-    m('Match the Bias to Its Financial Disaster', [
-      ['Overconfidence', 'LTCM using 25:1 leverage because models said positions were "riskless"'],
-      ['Loss Aversion', 'Nick Leeson doubling down on losses rather than admitting early errors'],
-      ['Anchoring', 'Housing market participants believing prices could never decline nationally'],
-      ['Groupthink', 'Enron\'s board unanimously approving aggressive strategies without challenge'],
-      ['Authority Bias', 'Nobody questioning Nobel Prize winners at LTCM']
+    m('What Does Each One Sound Like?', [
+      ['Overconfidence', '“There’s no way I’m wrong.”'],
+      ['Loss aversion', '“One more bet, and I’ll be even.”'],
+      ['Anchoring', '“It used to cost $100, so $80 is cheap.”'],
+      ['Groupthink', '“Nobody else is worried, so I’m not.”'],
+      ['Authority bias', '“The boss said it, so it must be true.”']
     ]),
 
     simulationFinale(
@@ -5752,13 +5690,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 23, QUANTITATIVE RISK MODELING
   // ═══════════════════════════════════════════════════════════════
-  L(23,'Quantitative Risk Modeling',55,[
+  L(23,'Impossible, Several Days in a Row',55,[
     hookOpener(
-      'Quantitative Risk Modeling',
-      'In 2000, mathematician David X. Li published a paper using Gaussian copulas to model the correlation of default events in collateralized debt obligations (CDOs). Wall Street adopted the model instantly, it allowed banks to price trillions of dollars of CDOs with a simple, elegant formula. By 2007, it had been used to create $2.4 trillion in CDOs. By 2008, it had contributed to the worst financial crisis in 75 years. The model assumed mortgage defaults were largely independent. They weren\'t. Quantitative risk modeling is essential, and lethal when its limitations are forgotten.',
-      'By the end of this lesson, you\'ll understand Monte Carlo simulation, copula models, extreme value theory, and both the power and the critical limitations of quantitative risk modeling.',
+      'Impossible, Several Days in a Row',
+      'In 2007, a boss at Goldman Sachs said they’d had a day their math called nearly impossible. Then they had another. And another.',
+      'Learn how to plan for days your math says can’t happen.',
       'Mathematical model visualization showing normal distribution with fat-tail overlay and the gap between model predictions and reality',
-      { type: 'grid', title: 'Quantitative Risk Models: Power & Peril', items: [{ label: 'Normal Distribution', color: '#0f172a', sprite: 'bar-chart', explain: 'The bell curve is the default in almost every finance textbook, and it says a 5 sigma day should arrive once every 3.5 million years. Markets have served up several since 1987.' }, { label: 'Fat tails', color: '#10b981', sprite: 'bolt', explain: 'Fat tails just means the rare stuff is not that rare. Swap the bell curve for a t distribution with 4 degrees of freedom and a 5 sigma move becomes roughly 100 times more likely.' }, { label: 'Fat tails', color: '#b862ed', sprite: 'flame', explain: 'The same point from the other end: the 1987 crash was 22.6 percent in a single day. The normal curve scores that as a 25 sigma event, which is really just the curve admitting it was wrong.' }, { label: 'Monte Carlo', color: '#ef4444', sprite: 'dice', explain: 'Rather than one forecast, you roll the whole market 100,000 times and read the spread of answers. That is how you handle options and shifting correlations that no single closed form formula can hold.' }, { label: 'Copula Models', color: '#f59e0b', sprite: 'network', explain: 'A copula is the piece of math that says how two defaults move together. Li squeezed that into one number per pair of assets, and one number per pair is exactly what changed in 2008.' }, { label: 'EVT', color: '#ec4899', sprite: 'magnifier', explain: 'Extreme value theory throws away the middle of the data on purpose and fits a curve to only the worst outcomes, because the calm days tell you nothing useful about the crash days.' }, { label: 'Model Limits', color: '#ef4444', sprite: 'crack', explain: 'Every tool in this grid has conditions where it breaks. The Gaussian copula was checked against 2000 to 2006 data, then used to justify holding positions through 2008, far outside anything it had ever been tested on.' }], sentiment: 'positive', sprite: 'calculator' }
+      { type: 'comparison', title: 'How Often Should a Day Like That Come?', rows: [{ label: 'What the math said', value: 'Never', explain: 'Not once since the world began.' }, { label: 'What happened', value: 'Several days in a row', explain: 'So was that bad luck, or bad math?' }], sentiment: 'negative' }
     ),
 
     stakesCard(
@@ -5769,33 +5707,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The math of risk',
-      'Monte Carlo Simulation, Copula Models, and Extreme Value Theory',
+      'Play It Out Thousands of Times',
       [
-        'Monte Carlo simulation is the workhorse of quantitative risk modeling. Instead of calculating a single expected outcome, Monte Carlo generates thousands (or millions) of simulated scenarios by randomly sampling from probability distributions. Each simulation produces a possible future; the collection of all simulations gives a full probability distribution of outcomes. For a portfolio with 1,000 positions and complex correlations, Monte Carlo can simulate 100,000 possible market environments and calculate VaR from the resulting distribution. Its power: it can handle non-linear instruments (options), complex correlations, and any distribution shape.',
-        'Copula models address the crucial question of how risks are correlated. A copula is a mathematical function that links individual probability distributions into a joint distribution, allowing modelers to combine different risk types. The Gaussian copula that caused the 2008 crisis used a single correlation parameter for each pair of assets. Its fatal flaw: it assumed correlations were constant and that extreme events in different assets were nearly independent. In reality, during crises, correlations spike, everyone defaults together. The lesson: correlation models that work in normal markets can fail catastrophically in stressed markets.',
-        'Extreme Value Theory (EVT) specifically models the behavior of the tails, the extreme events that standard distributions underestimate. The normal distribution says a 5-sigma event (like the 2008 crisis) should happen once every 3.5 million years. EVT recognizes that financial returns have "fat tails", extreme events are far more frequent than the normal distribution predicts. The Generalized Extreme Value (GEV) and Generalized Pareto distributions model tail behavior more accurately, helping risk managers estimate the probability and magnitude of events that other models dismiss as impossible.'
+        'Don’t guess one future. Let a computer play out thousands. That’s a Monte Carlo simulation. But wild days happen more than you’d think. Those are fat tails.',
+        'Extreme value theory (EVT) studies only the wild days. A Gaussian copula guesses if things will go bad together. In 2008, it guessed wrong.',
       ],
       [
-        { term: 'Monte Carlo Simulation', definition: 'A technique that generates thousands of random scenarios from probability distributions to estimate the full range of possible outcomes. The gold standard for complex portfolio risk measurement.', example: 'Simulating 100,000 possible market environments for a derivatives portfolio: each simulation randomly generates market moves, calculates portfolio value, and the collection gives VaR and Expected Shortfall.' },
-        { term: 'Gaussian Copula', definition: 'A mathematical function that models the correlation structure between default events using the normal distribution. Simple and elegant but fatally flawed in assuming stable correlations and near-independent extreme events.', example: 'Used to price $2.4 trillion in CDOs by modeling default correlations with a single parameter. Failed catastrophically when correlated housing defaults proved the independence assumption wrong.' },
-        { term: 'Extreme Value Theory (EVT)', definition: 'A branch of statistics focused on modeling the tails of distributions, extreme events that standard models underestimate. Uses specialized distributions (GEV, Generalized Pareto) rather than the normal distribution.', example: 'Normal distribution says a "25-sigma event" is impossible. EVT models fat tails and estimates that such events might occur every 50-100 years, far more realistic for financial markets.' },
-        { term: 'Fat Tails', definition: 'The property of a probability distribution where extreme events are more likely than the normal distribution predicts. Financial returns exhibit fat tails, crashes and booms occur far more often than "bell curve" statistics suggest.', example: 'The 1987 crash (22.6% in one day) was a "25-sigma event" under normal distribution, supposedly impossible. Fat-tailed models estimate such events as rare but plausible.' }
+        { term: 'Monte Carlo Simulation', definition: 'A computer plays out thousands of futures, and counts what happens.', example: 'Roll two dice 1,000 times, and write down how often you get 12.' },
+        { term: 'Gaussian Copula', definition: 'Math that guesses how likely things are to go bad at the same time.', example: 'One kid on the bus is late. What are the odds that they all are?' },
+        { term: 'Extreme Value Theory (EVT)', definition: 'Math that only looks at the very worst days.', example: 'To build a sea wall, you don’t study normal waves. You study the biggest ones.' },
+        { term: 'Fat Tails', definition: 'Really wild days come more often than the usual math says.', example: 'Nobody’s ten times as tall as you. But lots of people have a thousand times more money.' }
       ],
       'Three panels: Left, Monte Carlo scatter plot of 10,000 simulated portfolio returns. Center, Gaussian copula correlation structure showing the fatal assumption of independent tails. Right, Fat-tailed vs normal distribution comparison highlighting extreme event probabilities.',
       undefined,
-      { type: 'grid', title: 'Three tools for the tails', items: [
-        { label: 'Monte Carlo', value: '100,000 simulated markets', sprite: 'arrow-split', explain: 'Each of those 100,000 runs is one complete invented year: prices move, your options reprice, and you write down the loss. Sort all 100,000 losses and the worst 5,000 of them are your 95 percent tail.' },
-        { label: 'Copula models', value: 'Exactly where 2008 broke', sprite: 'house', explain: 'The copula was not wrong about any single mortgage, it was wrong about pairs of them. It priced two defaults as nearly independent, and in a nationwide housing decline they moved as one.' },
-        { label: 'Extreme value theory', value: 'Fits the tail, not the middle', sprite: 'chart-down', explain: 'EVT ignores the 95 percent of days that are boring and fits only the handful of worst ones. Of the three tools it is the only one built specifically for the number you actually need.' },
-      ], footer: 'A normal distribution says 2008 should happen once every 3.5 million years.', sentiment: 'positive', sprite: 'compass' },
+      { type: 'comparison', title: 'Which Tool Do You Need?', rows: [{ label: '“What could happen?”', value: 'Monte Carlo', explain: 'Play it out thousands of times.' }, { label: '“Will it all go bad together?”', value: 'Copula', explain: 'Careful! This one’s easy to get wrong.' }, { label: '“How bad can it get?”', value: 'Extreme value theory', explain: 'Only look at the worst days.' }], sentiment: 'positive' },
     ),
 
     microCheck(
-      'The Gaussian copula model used a single correlation parameter to link default probabilities in CDOs. During the 2008 crisis, this model failed catastrophically. What was the fundamental flaw?',
-      ['The math was wrong', 'The model assumed correlations between defaults were constant and that extreme events were nearly independent. In reality, during crises, defaults become highly correlated, when housing prices decline nationwide, everyone defaults together. The model was calibrated on boom-period data that had never seen correlated defaults.', 'The model was too complex', 'CDOs were not large enough'],
+      'You play out next year 1,000 times. In 50 of them, you lose more than $10. What’s the chance of that?',
+      ['1%', '5%', '10%', '50%'],
       1,
-      'Correct! The Gaussian copula\'s fatal flaw was assuming stable correlations and near-independent tails. In normal markets, mortgage defaults appear largely independent. In a crisis, the correlation spikes to near 1.0, everyone defaults together. The model couldn\'t capture this because it was calibrated on a period when correlation was low.',
-      'The Gaussian copula assumed constant, low correlation between defaults. In reality, correlations are conditional on market conditions, they spike during crises. A model calibrated on boom data cannot predict crisis behavior.'
+      '50 out of 1,000 is 5%. That’s all a Monte Carlo simulation does: play, and count.',
+      '50 out of 1,000 is 5%. That’s all a Monte Carlo simulation does: play, and count.'
     ),
 
     interactiveGraph(
@@ -5829,23 +5762,21 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Model governance',
-      'Building and Validating Quantitative Risk Models Responsibly',
+      'Math Gets Old',
       [
-        'Model governance determines whether quantitative models are tools for insight or weapons for self-deception. The framework has four pillars: development (build the model with clear assumptions, documented limitations, and known failure modes), validation (independent testing of the model by people who didn\'t build it), monitoring (ongoing comparison of model predictions vs actual outcomes), and review (periodic reassessment of whether the model still applies to current market conditions).',
-        'The most critical governance principle is: never use a model for decisions beyond its validated scope. The Gaussian copula was validated for pricing CDO tranches under normal market conditions. It was then used to justify holding massive CDO positions through extreme market stress, far beyond its validated scope. VaR was designed as a daily risk summary for senior management. It was then used as a regulatory capital calculation and risk limit, applications it was never designed for. When models are used beyond their validated scope, failures are inevitable.',
-        'Model limitations must be documented, communicated, and respected. Every model has conditions under which it fails: the normal distribution fails in fat-tailed markets, correlation models fail when correlations shift, historical models fail when regimes change, and machine learning models fail when deployed outside their training data. The best quantitative risk managers are distinguished not by their model-building skills but by their understanding of model limitations, knowing WHEN the model will be wrong is more important than making it right 99% of the time.'
+        'The world changes, and your math doesn’t know it yet. That’s a regime change. So get somebody else to test your math. That’s model validation.',
+        'And if you skip it? That’s model risk: bad math, and real losses.',
       ],
       [
-        { term: 'Model Validation', definition: 'Independent testing of a model by a team separate from its developers. Tests assumptions, backtests predictions, and assesses whether the model is fit for purpose within its documented scope.', example: 'SR 11-7 requires banks to maintain independent model validation teams that report to the CRO or board, not to the business units that use the models.' },
-        { term: 'Regime Change', definition: 'A structural shift in market behavior that invalidates models calibrated on historical data. Models trained on low-volatility, low-correlation data fail when the regime shifts to high-volatility, high-correlation.', example: 'Models calibrated on 2002-2006 housing data showed stable, low-risk CDOs. The 2007-2008 regime change (nationwide decline) was outside the training data entirely.' },
-        { term: 'Model Risk', definition: 'The risk that a model is wrong, misused, or applied beyond its validated scope. Recognized by regulators as a distinct risk category requiring dedicated governance.', example: 'The London Whale\'s VaR model was changed to show lower risk, a model risk event where the model was manipulated rather than wrong. Model risk includes both honest errors and intentional manipulation.' }
+        { term: 'Model Validation', definition: 'Somebody who didn’t build the math tests it.', example: 'You let a friend taste the soup before you serve it.' },
+        { term: 'Regime Change', definition: 'The world starts to work in a new way, so the old numbers don’t help.', example: 'You know the way to school by heart. Then they close the bridge.' },
+        { term: 'Model Risk', definition: 'The math is wrong, and you lose real money.', example: 'Your map’s ten years old, and now you’re in a lake.' }
       ],
       'Four-stage model governance lifecycle: (1) Development with documented assumptions, (2) Independent validation with backtesting, (3) Ongoing monitoring with breach alerts, (4) Periodic review with regime-change assessment.',
       undefined,
       RM23_TEACH2,
       {
-        hint: 'Press each of the four stages. One of them is run by people who did not build the model, and that is the stage the Gaussian copula never really had.',
-        recap: 'Monte Carlo, copulas and EVT all aim at the same blind spot lesson 11 named: the tail. None of them failed at arithmetic. The copula was fitted on 2000 to 2006, when house prices only rose, and was then used to hold $2.4 trillion of CDOs through a nationwide decline it had never seen. That gap between where a model was tested and where it gets used is precisely the model risk lesson 18 defined, and these four stages exist to close it.',
+        recap: 'Math learns from the past. So leave some room for a day it’s never seen.',
       }
     ),
 
@@ -5871,27 +5802,27 @@ const lessons: PathwayLesson[] = [
       ]
     ),
 
-    fb('The technique that generates thousands of random scenarios from probability distributions to estimate the full range of possible portfolio outcomes is called ___ simulation.', ['Monte Carlo', 'Historical', 'Parametric', 'Gaussian'], 0),
+    fb('When a computer plays out thousands of futures, it’s called a ___ simulation.', ['Monte Carlo', 'Las Vegas', 'crystal ball', 'time travel'], 0),
 
-    q('Basel III replaced VaR with Expected Shortfall (ES) as the basis for regulatory capital calculations. Why is ES superior to VaR for this purpose?',
-      ['ES is simpler to calculate', 'VaR only measures the threshold of the worst X% of outcomes but says nothing about HOW BAD losses could be beyond that threshold. ES measures the average loss in the tail, capturing severity, not just probability. A 95% VaR of $10M could mean worst-case losses of $12M or $200M; ES distinguishes between the two.', 'VaR is no longer used', 'ES always produces lower capital requirements'],
+    q('Two funds each have 1 really bad day in 20. On those days, Fund A loses about $12, and Fund B loses about $200. What did “1 in 20” miss?',
+      ['Which fund has been around longer', 'How bad the bad days are', 'How many people work at each one', 'Nothing, so they’re just as risky'],
       1,
-      'ES addresses VaR\'s critical blind spot. VaR says "there\'s a 5% chance of losing more than $X" but doesn\'t say how much more. Two portfolios with identical VaR could have vastly different tail risk. ES captures this by averaging the losses in the tail, making it far more informative for capital adequacy, you need to know not just whether bad things happen, but how bad they can get.'),
+      'The odds are the same. The damage isn’t. Always ask, “And how bad is it when it goes wrong?”'),
 
-    ds('Order these steps in the model governance lifecycle:', [
-      'Model development with documented assumptions, limitations, and failure conditions',
-      'Independent validation by a separate team testing assumptions and backtesting predictions',
-      'Deployment with clear scope limitations and documented use cases',
-      'Ongoing monitoring comparing model predictions to actual outcomes with breach alerts',
-      'Periodic review assessing whether the model remains valid under current market conditions',
-      'Model retirement or replacement when limitations exceed utility'
+    ds('What’s the life of a good piece of math? What’s first?', [
+      'Build it, and write down your guesses',
+      'Get somebody else to test it',
+      'Start using it for real',
+      'Check if it’s still getting things right',
+      'The world changes, and it starts to slip',
+      'Let it go, and build a new one'
     ]),
 
-    tr('Quantitative Risk Modeling Facts', [
-      ['What is Monte Carlo simulation?', 'A technique generating thousands of random scenarios from probability distributions. The gold standard for complex portfolio risk because it can handle non-linear instruments, complex correlations, and any distribution shape.', { stat: '100,000 scenarios', sprite: 'funnel' }],
-      ['Why did the Gaussian copula fail?', 'It assumed mortgage defaults were largely independent and that correlations were stable. In a nationwide housing decline, defaults became highly correlated, everyone defaulted together. The model was calibrated on boom data that had never seen correlated defaults.', { stat: '$2.4T in CDOs', sprite: 'bank-run' }],
-      ['What is Extreme Value Theory?', 'A statistical framework for modeling tail events using specialized distributions (GEV, Generalized Pareto) that capture fat tails. More realistic than the normal distribution for estimating extreme loss probabilities.', { stat: 'every 50 to 100 years', sprite: 'bear' }],
-      ['How does Expected Shortfall improve on VaR?', 'VaR measures the loss threshold at a confidence level; ES measures the average loss beyond that threshold. ES captures tail severity, two portfolios with identical VaR can have very different ES.', { stat: 'VaR $10M, ES $18M', sprite: 'scales' }]
+    tr('Four Tools to Remember', [
+      ['Monte Carlo simulation', 'Play out thousands of futures, and count how often you lose.', { stat: 'Play, then count', sprite: 'funnel' }],
+      ['Gaussian copula', 'It guessed that home loans wouldn’t all go bad together. They did.', { stat: 'Wrong in 2008', sprite: 'bank-run' }],
+      ['Extreme value theory', 'Skip the normal days. Only study the worst ones.', { stat: 'Only the worst days', sprite: 'bear' }],
+      ['Expected shortfall', 'On your worst days, how much do you lose on average?', { stat: 'How bad is bad?', sprite: 'scales' }]
     ]),
 
     tr('Modeling Risk: Two Distributions', [
@@ -5932,14 +5863,14 @@ const lessons: PathwayLesson[] = [
       'Quantitative risk models are the most powerful tools in finance, and the most dangerous when their limitations are forgotten. Monte Carlo, EVT, and sophisticated ML models can capture risks that simpler approaches miss. But every model is a simplification, and every simplification has conditions under which it breaks down. The Gaussian copula\'s failure, LTCM\'s collapse, and VaR\'s tail blindness all share the same root cause: treating models as truth rather than hypotheses. The best quantitative risk managers are distinguished not by the complexity of their models but by the rigor of their validation and the honesty of their limitations.'
     ),
 
-    summaryCards('Quantitative Risk Modeling', [
+    summaryCards('Impossible, Several Days in a Row', [
       { takeaway: 'Monte Carlo simulation is the gold standard for complex portfolio risk', detail: 'By generating thousands of random scenarios, Monte Carlo captures non-linear instruments, complex correlations, and fat tails. It\'s the most flexible and realistic risk measurement tool available.' },
       { takeaway: 'The normal distribution is dangerous for tail risk modeling', detail: 'Financial returns have fat tails, extreme events are orders of magnitude more likely than the normal distribution predicts. The 2008 crisis produced "impossible" events because the model was wrong, not because the events were impossible. EVT and fat-tailed distributions are essential.' },
       { takeaway: 'Model governance is more important than model sophistication', detail: 'The Gaussian copula was sophisticated and catastrophically wrong. Renaissance Technologies uses models with humility and constant validation. The difference is governance: independent validation, documented limitations, ongoing monitoring, and the humility to know when your model is wrong.' }
     ]),
 
     whatsNext(
-      'Quantitative Risk Modeling',
+      'Impossible, Several Days in a Row',
       'Risk Governance & Board Oversight',
       'Learn how the governance structures at the top of organizations, boards, risk committees, and chief risk officers, determine whether sophisticated risk tools actually protect the firm or become sophisticated tools for self-deception.',
       15
@@ -5965,13 +5896,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 24, RISK GOVERNANCE & BOARD OVERSIGHT
   // ═══════════════════════════════════════════════════════════════
-  L(24,'Risk Governance & Board Oversight',55,[
+  L(24,'Nobody Was There to Say “Stop”',55,[
     hookOpener(
-      'Risk Governance & Board Oversight',
-      'In the months before Silicon Valley Bank collapsed, the bank operated without a Chief Risk Officer for eight months. The board\'s risk committee met infrequently. Interest rate risk reports were generated but not acted upon. The information existed, the governance to act on it did not. SVB\'s failure was not a failure of risk measurement; it was a failure of risk governance. The difference between firms that survive crises and those that don\'t is rarely the sophistication of their risk models, it\'s the effectiveness of the governance structures that turn risk information into risk action.',
-      'By the end of this lesson, you\'ll understand the three lines of defense model, the role of the Chief Risk Officer and board risk committee, regulatory governance expectations, and how to build governance structures that translate risk insights into protective action.',
+      'Nobody Was There to Say “Stop”',
+      'For most of 2022, Silicon Valley Bank had nobody in charge of risk. The whole time, its bonds were losing billions.',
+      'Learn who’s supposed to say “stop,” and why they need real power.',
       'Three lines of defense governance structure with board oversight and regulatory interaction',
-      { type: 'grid', title: 'Risk Governance: Three Lines of Defense', items: [{ label: 'Board of directors / risk committee', color: '#0f172a', sprite: 'compass', explain: 'It sits above all three lines because it is the only group that does not report to the CEO. That one fact is the whole reason it is drawn on top.' }, { label: '1st Line', color: '#b862ed', sprite: 'bolt', explain: 'First does not mean most senior, it means closest to the money. Risk is created here, in the second before a trade is entered.' }, { label: 'Business Units', color: '#10b981', sprite: 'factory', explain: 'Traders, loan officers, deposit takers. They are the people the other two lines exist to check, which is uncomfortable on purpose.' }, { label: 'Own &amp; manage risk', color: '#94a3b8', sprite: 'key', explain: 'Owning risk means the desk that put the position on also carries the blame for it. If the risk department owns it instead, nobody on the floor has a reason to slow down.' }, { label: 'Day-to-day decisions', color: '#f59e0b', sprite: 'clock', explain: 'The first line runs on a clock of seconds and hours. That speed is what makes it profitable, and it is exactly why something slower has to sit behind it.' }, { label: '2nd Line', color: '#ef4444', sprite: 'scales', explain: 'The second line produces one thing: an argument the first line does not want to hear. It only works if the first line cannot fire the person making it.' }, { label: 'Risk Management', color: '#ef4444', sprite: 'umbrella', explain: 'This is the function that names the exposure, sets the number and says no. SVB still had the department, it just had nobody in the chair who was allowed to say no.' }, { label: 'CRO &amp; Compliance', color: '#3b82f6', sprite: 'magnifier', explain: 'The CRO is one named person with direct board access, not a committee. That is why a vacancy of eight months is a hole in the structure, not a staffing inconvenience.' }], sentiment: 'positive', sprite: 'shield' }
+      { type: 'flow', title: 'The Empty Chair', nodes: [{ label: 'April 2022', value: 'The head of risk steps down', sprite: 'briefcase', explain: 'Nobody takes over for months.' }, { label: 'All year', value: 'Interest rates shoot up', sprite: 'chart-up', explain: 'So its bonds keep dropping.' }, { label: 'January 2023', value: 'There’s finally a new one', sprite: 'calendar', explain: 'But the damage is done.' }, { label: 'March 2023', value: 'The bank’s gone', sprite: 'crack', explain: 'It only took two days.' }] }
     ),
 
     stakesCard(
@@ -5982,33 +5913,28 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The architecture of risk governance',
-      'Three Lines of Defense, CRO Independence, and Board Oversight',
+      'Three People Should Catch It',
       [
-        'Three lines of defense splits the work. First line: business units, such as traders, who take risk. Second line: the chief risk officer (CRO) and risk staff, who challenge them. Third line: internal audit, which checks both.',
-      'The board risk committee sets risk appetite, the limits the firm accepts. An effective CRO needs independence, authority to veto, access to information, and seniority to challenge the CEO. SVB had no CRO when it mattered most.'
+        'A trader takes a risk. A risk team checks the trader. Then an auditor checks them both. That’s the three lines of defense.',
+        'The board picks the limit: a risk appetite statement. The head of risk can say no to anybody: CRO independence. And risk culture is whether people speak up.',
       ],
       [
-        { term: 'Three Lines of Defense', definition: 'The global standard risk governance model: first line (business units own risk), second line (risk management monitors and challenges), third line (internal audit provides independent assurance).', example: 'A trader (1st line) wants to increase a position. The risk manager (2nd line) verifies it\'s within limits. Internal audit (3rd line) periodically verifies that risk limits are being enforced correctly.' },
-        { term: 'Risk Appetite Statement', definition: 'A board-approved document defining the types and amounts of risk the organization is willing to accept in pursuit of its objectives. Sets the boundaries within which all risk-taking must occur.', example: '"We accept moderate interest rate risk (duration gap < 3 years) and low credit risk (95%+ investment grade). We do not accept concentrated counterparty exposures exceeding 5% of capital."' },
-        { term: 'CRO Independence', definition: 'The principle that the Chief Risk Officer must report to and be protected by the board risk committee, with authority to challenge management decisions and veto risk limit breaches without career consequence.', example: 'At JPMorgan post-London Whale, the CRO has independent board access and can escalate any risk concern directly without management approval or filtering.' },
-        { term: 'Risk Culture', definition: 'The norms, attitudes, and behaviors related to risk awareness, risk-taking, and risk management throughout an organization. Determines whether governance frameworks function in practice or exist only on paper.', example: 'SVB had risk policies on paper but a culture that didn\'t prioritize them, the CRO role was vacant for 8 months without urgency. Governance documents mean nothing without a culture that enforces them.' }
+        { term: 'Three Lines of Defense', definition: 'One takes the risk, one checks, and one checks the checker.', example: 'You clean your room. Your sister looks. Then your dad looks.' },
+        { term: 'Risk Appetite Statement', definition: 'A list, from the very top, of how much risk is okay.', example: '“You can bike to the park, but not across the highway.”' },
+        { term: 'CRO Independence', definition: 'The head of risk can say no to anybody, even the CEO, and not get fired.', example: 'If one team pays the referee, is it a fair game?' },
+        { term: 'Risk Culture', definition: 'What people really do about risk when nobody’s looking.', example: 'Do you tell somebody about the broken step, or wait until they trip?' }
       ],
       'Three concentric circles: inner circle = risk appetite (board-defined), middle circle = risk limits (CRO-enforced), outer circle = actual risk-taking (business units). Arrows show escalation when outer exceeds middle.',
       undefined,
-      { type: 'flow', title: 'Who sets the ceiling', nodes: [
-        { label: 'Board sets risk appetite', sprite: 'target', explain: 'Appetite is a ceiling, not a goal. The board is not saying take this much risk, it is saying never more than this, and everything below builds downward from that line.' },
-        { label: 'CRO turns it into limits', sprite: 'calculator', explain: 'One sentence from the board becomes dozens of numbers a computer can check at 4pm: duration under 3 years, no counterparty over 5% of capital. A limit you cannot compute is a wish.' },
-        { label: 'Business units take the risk', sprite: 'stock-ticker', explain: 'This is the only box in the row that actually earns money, which is precisely why it cannot also be the box that polices itself.' },
-        { label: 'A breach escalates back up', sprite: 'crack', explain: 'The arrow pointing backwards is the whole design. At JPMorgan a breach reaches the CRO within an hour and the board within a day, no matter how good the business reason for it was.' },
-      ], footer: 'SVB ran without a CRO for eight months and collapsed in 48 hours.', sprite: 'ladder' },
+      { type: 'comparison', title: 'Three Lines of Defense', rows: [{ label: 'The trader', value: 'Takes the risk', explain: 'That’s the first line.' }, { label: 'The risk team', value: 'Checks the trader', explain: 'That’s the second line. It can say “stop.”' }, { label: 'The auditor', value: 'Checks them both', explain: 'That’s the third line.' }], sentiment: 'positive' },
     ),
 
     microCheck(
-      'SVB\'s interest rate risk was identified in internal reports, yet no action was taken before the bank collapsed. The bank had no CRO for 8 months. Which governance failure was most critical?',
-      ['The models were wrong', 'The absence of a CRO meant there was no independent authority to escalate risk warnings to the board, challenge management\'s inaction, and enforce risk limits. Risk information existed but had no governance pathway to become risk action, the second line of defense was absent.', 'The board was too large', 'External auditors should have caught it'],
+      'Silicon Valley Bank’s own reports said that higher rates could hurt it. But not much changed. What was missing?',
+      ['Faster computers in every single office', 'Somebody with the power to say “stop”', 'A few more reports for people to read', 'Lots more banks all over the country'],
       1,
-      'Correct! SVB\'s failure demonstrates that risk measurement without risk governance is useless. The bank had the data, it lacked the governance structure (specifically an independent CRO) to convert data into action. The CRO is the linchpin: without one, risk warnings have nowhere to go and no authority to enforce them.',
-      'The CRO is the critical link between risk information and risk action. Without a CRO, there is no independent authority to escalate warnings, challenge management, or enforce limits. SVB had the risk data; it lacked the governance to act on it.'
+      'It had the facts. Nobody made it act on them.',
+      'It had the facts. Nobody made it act on them.'
     ),
 
     interactiveGraph(
@@ -6042,22 +5968,21 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Governance in practice',
-      'Building Effective Risk Governance from Board to Front Line',
+      'Bad News Has to Travel',
       [
-        'Governance is a chain: the board sets risk appetite, the CRO turns it into limits, business units work inside them, internal audit checks. SVB broke the chain: no CRO, no limit enforcement, no board escalation.',
-      'The UK\'s Senior Managers Regime (SMR) makes named executives personally liable for risk failures; Hong Kong, Australia and Singapore have similar rules. Culture decides the rest: JPMorgan rewards flagging risk after the London Whale, Enron punished it.'
+        'Risk information flow is how fast bad news gets to the boss. Tone from the top is what the boss does with it.',
+        'In the UK, the senior managers regime (SMR) means one named boss is on the hook if it goes wrong.',
       ],
       [
-        { term: 'Senior Managers Regime (SMR)', definition: 'A regulatory framework that assigns personal accountability to senior executives for risk management in their areas of responsibility. Individuals can face personal penalties for governance failures.', example: 'Under the UK SMR, a CRO who fails to escalate known material risks to the board can face personal fines and prohibition from holding senior financial roles.' },
-        { term: 'Risk Information Flow', definition: 'The pathway by which risk data moves from point of origin (trading desks, loan officers) through risk management analysis to executive decision-makers and the board. Must be unfiltered and timely.', example: 'JPMorgan\'s CRO receives the same risk data as the trading floor with no management filtering, ensuring that risk information reaches governance bodies without being "managed" or diluted.' },
-        { term: 'Tone from the Top', definition: 'The message that senior leadership sends about the importance of risk management through their actions, not just their words. The most powerful determinant of risk culture.', example: 'When Jamie Dimon publicly held himself accountable for the London Whale loss and restructured governance, it signaled to the entire organization that risk management failures would not be tolerated.' }
+        { term: 'Senior Managers Regime (SMR)', definition: 'UK rules that say which boss is to blame for what.', example: 'It’s a group project, and your name’s on the part that broke.' },
+        { term: 'Risk Information Flow', definition: 'How bad news gets from the person who sees it to the person who can fix it.', example: 'The kitchen’s on fire. How long until somebody tells the manager?' },
+        { term: 'Tone from the Top', definition: 'People copy what the boss does, not what the boss says.', example: 'Your coach says, “Wear a helmet,” and wears one, too.' }
       ],
       'Governance effectiveness matrix: rows = governance elements (CRO authority, board engagement, risk culture, three lines, risk appetite), columns = institution examples (JPMorgan=strong, SVB=weak), cells show specific strengths and weaknesses.',
       undefined,
       RM24_TEACH2,
       {
-        hint: 'Press each link in the chain: board, CRO, units, audit. SVB snapped the second one, and the other three could not carry the weight without it.',
-        recap: 'SVB measured its interest rate risk correctly, using the same duration math you worked through in lesson 14, and still died in 48 hours. The reports existed the whole time; the person with the authority to act on them did not, for eight months. Governance is not paperwork stacked on top of risk management, it is the link that turns a number into an order.',
+        recap: 'Knowing about a problem isn’t enough. Somebody needs the power to say “stop.”',
       }
     ),
 
@@ -6073,17 +5998,17 @@ const lessons: PathwayLesson[] = [
       'The SVB vs JPMorgan comparison is the clearest proof that governance, not models, determines risk outcomes. Both banks faced the same rate environment. Both had access to the same risk data. SVB collapsed because its governance chain was broken: no CRO, inactive board committee, weak risk culture. JPMorgan thrived because its governance chain was complete: empowered CRO, engaged board, strong risk culture. The lesson applies universally: risk information without risk governance is just numbers on a screen.'
     ),
 
-    fb('The governance model with business units (1st line), risk management (2nd line), and internal audit (3rd line) is called the ___ model.', ['Three Lines of Defense', 'Risk Appetite', 'Basel Framework', 'Board Oversight'], 0),
+    fb('A trader takes the risk, a risk team checks, and an auditor checks them both. That’s the Three Lines of ___.', ['Defense', 'Dance', 'Music', 'Code'], 0),
 
-    q('SVB had internal risk reports showing $17 billion in unrealized losses, yet no action was taken. The bank had no CRO for 8 months. What does this demonstrate about the relationship between risk measurement and risk governance?',
-      ['Risk measurement is sufficient by itself', 'Risk measurement without governance is useless, data without a pathway to action is just numbers. The CRO is the critical link: they have the authority to escalate, the mandate to challenge management, and the board access to trigger action. Without this link, even perfect risk measurement cannot prevent failure.', 'The models should have been better', 'External regulators should have acted'],
+    q('A risk team finds a huge problem, and writes a great report. Nobody reads it. How much did that help?',
+      ['A lot, because it was a great report', 'Not at all, because nothing changed', 'A little, because they learned something', 'It’s way too soon to tell'],
       1,
-      'SVB proves that risk measurement is necessary but not sufficient. The bank measured its interest rate risk correctly, the $17B unrealized loss was visible. But without governance (CRO, board escalation, risk culture), the measurement couldn\'t translate into action. Models tell you what the risk IS; governance determines what you DO about it.'),
+      'A smoke alarm only helps if somebody gets up.'),
 
-    sc('You\'re a board risk committee member. The CEO proposes eliminating the CRO position to "reduce bureaucracy" and having risk reporting flow through the CFO instead. How do you respond?', [
-      { label: 'Firmly oppose: CRO independence is the cornerstone of effective risk governance. Routing risk through the CFO creates a fundamental conflict, the CFO manages financial performance and may have incentives to downplay risks that threaten short-term results. SVB effectively had no independent risk voice and collapsed. The CRO must report directly to the board risk committee with independent authority.', outcome: 'Exactly right. CRO independence exists because risk and profit interests can conflict. The CFO is measured on financial performance; the CRO is measured on risk management. Combining them creates exactly the conflict of interest that SVB suffered. Every post-crisis governance reform has strengthened CRO independence, not weakened it.', correct: true },
-      { label: 'Support the CEO, reducing bureaucracy improves efficiency', outcome: 'This is the argument SVB\'s leadership implicitly made by leaving the CRO position vacant. "Efficiency" in risk governance means "nobody challenges risk decisions." The London Whale, SVB, and Barings all featured insufficient independent risk oversight. Efficiency and safety are not the same.', correct: false },
-      { label: 'Compromise, have the CRO report to both the CFO and the board', outcome: 'Dual reporting dilutes independence. If the CRO reports to the CFO, the CFO can filter or delay risk information before it reaches the board. Best practice (and regulatory expectation): the CRO reports directly to the board risk committee with unrestricted access and no management filtering.', correct: false }
+    sc('You’re on the board of a bank. “Let’s get rid of the head of risk,” says the CEO. “The money team can handle it.” What do you say?', [
+      { label: '“No. Risk has to be able to stop the money team.”', outcome: 'Right. If they’re the same people, nobody’s checking.', correct: true },
+      { label: '“Sure, that’ll save us some money.”', outcome: 'It will, until the day something blows up.', correct: false },
+      { label: '“Okay, but they can report to us both.”', outcome: 'Then the money team can still water down the bad news.', correct: false }
     ]),
 
     tf([
@@ -6094,12 +6019,12 @@ const lessons: PathwayLesson[] = [
       { s: 'Personal accountability regimes (like the UK SMR) improve governance quality', a: true }
     ]),
 
-    m('Match the Governance Element to Its Function', [
-      ['Board Risk Committee', 'Sets risk appetite and provides ultimate oversight'],
-      ['Chief Risk Officer', 'Independent authority to monitor, challenge, and escalate risks'],
-      ['First Line of Defense', 'Business units that own and manage risk in daily operations'],
-      ['Internal Audit', 'Independent assurance that risk governance functions as designed'],
-      ['Risk Appetite Statement', 'Board-approved document defining acceptable risk boundaries']
+    m('Who Does What?', [
+      ['The board', 'Picks how much risk is okay'],
+      ['Head of risk', 'Can say no to anybody'],
+      ['First line', 'The people who take the risk'],
+      ['Auditor', 'Checks the checkers'],
+      ['Risk appetite', 'The most risk you’re willing to take']
     ]),
 
     simulationFinale(
@@ -6135,14 +6060,14 @@ const lessons: PathwayLesson[] = [
       'Risk governance is the single most important determinant of whether an organization survives a crisis. Models, data, and analytics are tools, governance is what determines whether tools are used. SVB had the tools and didn\'t use them. JPMorgan has the tools and a governance architecture that FORCES their use. The CRO is the linchpin: independent, empowered, and accountable. The board risk committee is the authority: informed, engaged, and decisive. The risk culture is the foundation: transparent, challenging, and learning. When all three align, organizations survive. When any fails, catastrophe follows.'
     ),
 
-    summaryCards('Risk Governance & Board Oversight', [
+    summaryCards('Nobody Was There to Say “Stop”', [
       { takeaway: 'Governance converts risk information into risk action, without it, measurement is useless', detail: 'SVB measured its interest rate risk correctly. The $17B unrealized loss was visible in reports. But without governance (CRO, board escalation, risk culture), the data couldn\'t become action. Models are necessary; governance is sufficient.' },
       { takeaway: 'CRO independence is the linchpin of effective risk management', detail: 'The CRO must report to the board risk committee with authority to challenge management, veto limit breaches, and escalate concerns without career risk. SVB had no CRO for 8 months; JPMorgan\'s CRO has daily board access. The outcomes speak for themselves.' },
       { takeaway: 'Risk culture is the invisible infrastructure that makes governance work', detail: 'The best governance documents are useless if the culture doesn\'t support them. Transparency, accountability, challenge, and learning, these cultural attributes determine whether governance operates in reality or exists only on paper.' }
     ]),
 
     whatsNext(
-      'Risk Governance & Board Oversight',
+      'Nobody Was There to Say “Stop”',
       'Risk Management Advanced Capstone',
       'Put everything together in an advanced capstone that tests your ability to integrate portfolio risk decomposition, systemic risk awareness, behavioral de-biasing, quantitative modeling, and governance frameworks into a comprehensive risk management strategy.',
       15
@@ -6168,13 +6093,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 25, RISK MANAGEMENT ADVANCED CAPSTONE
   // ═══════════════════════════════════════════════════════════════
-  L(25,'Risk Management Advanced Capstone',60,[
+  L(25,'Could You Save the Bank?',60,[
     hookOpener(
-      'Risk Management Advanced Capstone',
-      'You\'ve studied 24 lessons spanning every dimension of risk management, from VaR and hedging to systemic risk, behavioral biases, quantitative modeling, and governance. Now it\'s time to integrate everything. In this capstone, you\'ll face a comprehensive crisis scenario that tests your ability to decompose portfolio risk, assess systemic contagion, overcome behavioral biases, apply quantitative tools, and implement governance frameworks, all simultaneously, just as real risk managers must during actual crises.',
-      'By the end of this capstone, you\'ll demonstrate mastery of integrated risk management, combining quantitative analysis, qualitative judgment, organizational governance, and crisis response into a coherent framework that protects a firm from catastrophic loss.',
+      'Could You Save the Bank?',
+      'In 2008, banks were falling left and right. JPMorgan didn’t just stay standing. It bought two of the ones that were going down.',
+      'Learn how all the pieces of risk fit together.',
       'Integrated risk management framework showing all domains connected: portfolio risk, systemic risk, behavioral risk, quantitative models, and governance',
-      { type: 'flow', title: 'Risk Management: Integrated Capstone', nodes: [{ label: 'INTEGRATED', color: '#0f172a', sprite: 'network', explain: 'Integrated is the whole point of the final lesson. The four branches below are not four separate subjects, they arrive in the same week and make each other worse.' }, { label: 'Risk mgmt', color: '#b862ed', sprite: 'shield', explain: 'One job, not five departments. A firm can be excellent at four of these and still fail, because a crisis goes looking for whichever one is thinnest.' }, { label: 'Portfolio', color: '#10b981', sprite: 'briefcase', explain: 'The green branch is the money you can actually see: which positions you hold, how big each one is, and which of them is quietly doing most of the damage.' }, { label: 'Risk', color: '#ef4444', sprite: 'pie-slice', explain: 'Red because this is where the numbers surprise you. Fifteen percent of your capital can produce fifty five percent of your risk, which is the exact case you get in the crisis at the end of this lesson.' }, { label: 'Systemic', color: '#f59e0b', sprite: 'bank-run', explain: 'This is the risk that lives between firms rather than inside yours. Lehman\'s failure did not stay at Lehman, it travelled down the lending lines to everyone who had traded with it.' }, { label: 'Risk', color: '#94a3b8', sprite: 'chain-break', explain: 'Grey because you cannot read this one off your own books. You only find it by asking who your counterparties owe money to, and who owes them.' }, { label: 'Behavioral', sprite: 'crowd', explain: 'The risk that the people reading the numbers do not want to believe them. This branch has no formula, which is why it is the one most firms quietly skip.' }, { label: 'Risk', sprite: 'anchor', explain: 'The last branch is you. Assuming this quarter will look like last quarter is a position you are holding, and it never shows up on a risk report.' }], sentiment: 'positive', sprite: 'graduation-cap' }
+      { type: 'flow', title: 'One Thing Leads to Another', nodes: [{ label: 'There’s one big bet', value: '“It always goes up!”', sprite: 'scale-tip', explain: 'It’s fine, until it isn’t.' }, { label: 'The math says it’s safe', value: 'It’s only seen good years', sprite: 'calculator', explain: 'So nobody’s worried.' }, { label: 'Nobody says “stop”', value: '“The boss likes it”', sprite: 'chat', explain: 'They’re all thinking it, though.' }, { label: 'It drops', value: 'And other banks fall, too', sprite: 'network', explain: 'Now it’s everybody’s problem.' }] }
     ),
 
     stakesCard(
@@ -6185,33 +6110,27 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'The integrated framework',
-      'Combining All Dimensions of Risk Management',
+      'They Push Each Other',
       [
-        'Risk types interact. A concentrated position, like the London Whale trade, grew big enough to move the whole market. Overconfidence at the hedge fund LTCM hid broken model assumptions. SVB had no chief risk officer, so nothing got fixed.',
-      'So cover five pillars: break your portfolio down, watch links to the wider system, curb bias, use models with humility, and route risk information to decision makers. In 2008, firms that did all five survived. Others did not.'
+        'A big bet is bad. Bad math makes it worse. If nobody says “stop,” it can hurt everybody. That’s risk interaction.',
+        'Watching all of it at once is integrated risk management. A crisis decision framework is what you’ll do on the worst day, picked ahead of time.',
       ],
       [
-        { term: 'Integrated Risk Management', definition: 'A holistic approach that combines portfolio, systemic, behavioral, quantitative, and governance dimensions into a unified framework, recognizing that risk types interact and compound.', example: 'The 2008 crisis required simultaneous management of market risk (falling prices), credit risk (defaults), liquidity risk (funding freeze), operational risk (system overload), and strategic risk (business model viability), all within a governance framework under extreme time pressure.' },
-        { term: 'Risk Interaction', definition: 'The phenomenon where one type of risk amplifies or triggers another. Portfolio concentration becomes systemic risk at scale. Behavioral biases amplify model failures. Governance weakness prevents correction of any risk type.', example: 'SVB: interest rate risk (portfolio) → unrealized losses → deposit run (liquidity) → contagion to similar banks (systemic), each risk type triggered the next in a cascade.' },
-        { term: 'Crisis Decision Framework', definition: 'A pre-planned structure for making risk decisions under extreme time pressure and uncertainty. Includes predefined triggers, escalation procedures, and decision authorities that activate automatically.', example: 'JPMorgan\'s crisis framework: VaR breach → automatic CRO notification (1 hour) → board risk committee convened (24 hours) → remediation plan required (72 hours). No human decision needed to trigger escalation.' }
+        { term: 'Integrated Risk Management', definition: 'You look at all of your risks together, not one at a time.', example: 'A doctor checks all of you, not just your left foot.' },
+        { term: 'Risk Interaction', definition: 'One problem makes another one worse.', example: 'It’s raining, and your tires are bald. Either one’s okay. Both isn’t.' },
+        { term: 'Crisis Decision Framework', definition: 'A plan for the worst day, made on a calm one.', example: 'It’s a fire drill. You know which door to use before there’s any smoke.' }
       ],
       'Five interconnected pillars forming a pentagon: Portfolio Risk, Systemic Risk, Behavioral Risk, Quantitative Models, Governance. Arrows show interactions between all pairs. Center label: "Integrated Risk Management."',
       undefined,
-      { type: 'grid', title: 'The five pillars', items: [
-        { label: 'Portfolio risk', value: 'What is actually driving your risk', sprite: 'magnifier', explain: 'Driving, not owning. In the crisis you run at the end, energy is 15 percent of the capital and 55 percent of the risk, so the holdings list and the risk report disagree by nearly four to one. Lesson 20 taught you to hunt for that gap.' },
-        { label: 'Systemic risk', value: 'How you connect to everyone else', sprite: 'globe', explain: 'Your own books can look clean while three counterparties quietly hold the same trade you do. Lesson 21 called that contagion, and it is the one pillar you cannot check by reading your own numbers.' },
-        { label: 'Behavioral risk', value: 'Structures that counteract bias', sprite: 'magnet', explain: 'Structures, not willpower. Lesson 22 showed LTCM had two Nobel prize winners and still died in four months, so the fix is a devil\'s advocate booked on the calendar, not a smarter person in the room.' },
-        { label: 'Quantitative rigor', value: 'Best models, held with humility', sprite: 'calculator', explain: 'Both halves matter. The Gaussian copula was the best correlation model anyone had in 2006, and it was also the one that priced the CDOs that blew up. Lesson 23 leaves you with a number from the model, not the truth.' },
-        { label: 'Governance', value: 'Independence and escalation', sprite: 'ladder', explain: 'This is the pillar that makes the other four do something. SVB had its interest rate exposure written down and went about eight months with no chief risk officer, so the data sat there while the deposits left.' },
-      ], footer: 'Paulson combined all five in 2008 for a $15B year.', sentiment: 'positive', sprite: 'compass' },
+      { type: 'flow', title: 'Four Questions to Ask', nodes: [{ label: 'What’s my biggest bet?', value: 'Is it all one thing?', sprite: 'pie-slice', explain: 'Count the risks, not the names.' }, { label: 'Could the math be wrong?', value: 'Has it seen a bad year?', sprite: 'calculator', explain: 'It only knows the past.' }, { label: 'Who can say “stop”?', value: 'And will they?', sprite: 'chat', explain: 'It’s hard to be the only one.' }, { label: 'Who else goes down?', value: 'Who’s tied to me?', sprite: 'network', explain: 'And who am I tied to?' }] },
     ),
 
     microCheck(
-      'The 2008 financial crisis simultaneously involved portfolio concentration (CDOs), systemic contagion (Lehman cascade), behavioral failures (overconfidence, groupthink), quantitative model failures (Gaussian copula), and governance breakdowns (boards that didn\'t understand risk). What does this demonstrate about risk management?',
-      ['Each risk type can be managed independently', 'Risk dimensions interact and compound, managing any single dimension while ignoring others is insufficient. Integrated risk management must address all five dimensions simultaneously because crises exploit the weakest link, regardless of how strong the other dimensions are.', 'Only quantitative models matter', 'Governance is not important during crises'],
+      'A bank has one huge bet, bad math, and nobody who’ll speak up. It fixes just the math. Is it safe now?',
+      ['Yes, because the math is what matters most', 'No, because the other two can still sink it', 'Yes, because one out of three isn’t bad', 'No, because you can’t ever fix bad math'],
       1,
-      'Correct! The 2008 crisis was not a single risk type failure, it was a simultaneous failure across all dimensions. Firms strong in quantitative modeling but weak in governance still collapsed. Firms with good governance but poor portfolio management still suffered. Only firms that integrated all dimensions survived and thrived.',
-      'Risk dimensions interact: portfolio concentration becomes systemic risk at scale, behavioral biases amplify model failures, and governance weakness prevents correction of any other risk type. Integration is not optional, it\'s necessary for survival.'
+      'Trouble finds the one you skipped. You have to fix them all.',
+      'Trouble finds the one you skipped. You have to fix them all.'
     ),
 
     interactiveGraph(
@@ -6245,22 +6164,21 @@ const lessons: PathwayLesson[] = [
 
     teachingSlide(
       'Capstone synthesis',
-      'The Complete Risk Manager: Lessons from 25 Lessons',
+      'Did You Get Paid for It?',
       [
-        'A complete risk manager does five things. First, measure: VaR, Expected Shortfall, Monte Carlo, stress tests, factor decomposition. Second, spot systemic links: the London Whale position was large enough to move the credit index market.',
-      'Third, behavioral discipline: LTCM\'s Nobel laureates show brains without it are a liability. Fourth, model humility: the Gaussian copula, a correlation model, was elegant and catastrophic. Fifth, governance: SVB had the risk data but never acted; JPMorgan acts.'
+        'Looking at every risk in the company together is enterprise risk management (ERM). How good you are at it is your risk management maturity.',
+        'Risk-adjusted performance asks how much you made for each risk you took.',
       ],
       [
-        { term: 'Risk Management Maturity', definition: 'A framework assessing how advanced an organization\'s risk management is across all five dimensions. Ranges from "reactive" (responding to losses after they occur) to "integrated" (proactive management across all dimensions simultaneously).', example: 'Level 1: No formal risk management. Level 2: Basic measurement. Level 3: Active management. Level 4: Enterprise-wide integration. Level 5: Adaptive and predictive with all dimensions integrated and continuously improving.' },
-        { term: 'Enterprise Risk Management (ERM)', definition: 'A framework for managing all types of risk across an entire organization in an integrated manner, rather than managing each risk type in isolation.', example: 'COSO ERM framework integrates strategic, operational, financial, and compliance risks into a unified governance structure with board-level oversight and enterprise-wide risk appetite.' },
-        { term: 'Risk-Adjusted Performance', definition: 'Measuring returns relative to the risks taken to achieve them. Ensures that high returns from excessive risk-taking are not confused with skilled management.', example: 'A fund earning 20% with 30% volatility (Sharpe 0.67) is less impressive than one earning 15% with 10% volatility (Sharpe 1.5). Risk-adjusted metrics prevent overconfidence from headline returns.' }
+        { term: 'Risk Management Maturity', definition: 'How good a company is at handling its risks.', example: 'Beginners fix leaks. Pros check the pipes before winter.' },
+        { term: 'Enterprise Risk Management (ERM)', definition: 'One plan for every kind of risk in the whole company.', example: 'One family calendar, so nobody gets left at soccer practice.' },
+        { term: 'Risk-Adjusted Performance', definition: 'What you made, compared to what you could’ve lost.', example: 'You found $5 in the couch. Your friend found $5 on the highway. Who did better?' }
       ],
       'Five-point star diagram: each point represents a dimension (Portfolio, Systemic, Behavioral, Quantitative, Governance). Filled area shows the firm\'s capability across all dimensions. A firm with one weak dimension has a "dent" in the star, and crises exploit the weakest point.',
       undefined,
       RM25_TEACH2,
       {
-        hint: 'Press each of the five boxes in the chain. Every one of them is a lesson you already finished, and the chain only carries a firm through a crisis if none of the five is missing.',
-        recap: 'Lessons 20 through 24 were never five separate subjects, they are the five things one person has to do at the same time. A firm can score nine out of ten on four of them and still go under, because a crisis finds the fifth. That is why 2008 took down banks with excellent traders and excellent models: measurement tells you the size of the problem, and only governance turns that number into an action.',
+        recap: 'Trouble likes company. Find the big bet, doubt the math, and make sure somebody can say “stop.”',
       }
     ),
 
@@ -6297,14 +6215,14 @@ const lessons: PathwayLesson[] = [
       'This capstone tests the integration that defines excellent risk management. Real crises never present as a single risk type, they stress portfolios, trigger systemic contagion, exploit behavioral biases, break quantitative models, and demand governance decisions simultaneously. The firms that survive are the ones that have built integrated frameworks: risk decomposition that identifies concentrations, systemic awareness that anticipates contagion, behavioral discipline that resists panic and overconfidence, quantitative tools used with humility, and governance that converts information into action. You\'ve now mastered each dimension individually AND the integration that makes them work together. This is the complete risk management framework.'
     ),
 
-    summaryCards('Risk Management Advanced Capstone', [
+    summaryCards('Could You Save the Bank?', [
       { takeaway: 'Risk dimensions interact and compound, integration is essential, not optional', detail: 'Portfolio concentration becomes systemic risk at scale. Behavioral biases amplify model failures. Governance weakness prevents correction of any risk type. Managing one dimension while ignoring others is how crises destroy institutions.' },
       { takeaway: 'Every major financial disaster combined failures across multiple dimensions', detail: '2008: portfolio (CDOs) + systemic (Lehman cascade) + behavioral (overconfidence) + quantitative (Gaussian copula) + governance (weak boards). SVB: portfolio (rate risk) + behavioral (anchoring) + governance (no CRO). No crisis is single-dimensional.' },
       { takeaway: 'The complete risk manager integrates measurement, awareness, discipline, humility, and governance', detail: 'Measurement quantifies risk. Systemic awareness contextualizes it. Behavioral discipline prevents biased responses. Model humility ensures tools are used properly. Governance converts everything into action. Together, these five pillars create resilience.' }
     ]),
 
     whatsNext(
-      'Risk Management Advanced Capstone',
+      'Could You Save the Bank?',
       'Alternative Investments',
       'Explore the world beyond traditional stocks and bonds, hedge funds, private equity, venture capital, real assets, and the alternative investment strategies that institutional investors use to diversify returns and access unique risk premiums.',
       20

@@ -21,14 +21,26 @@ for (const course of COURSES) {
   }
 }
 
-assert.equal(steps, 281, `expected 281 fill-blank steps, found ${String(steps)}`);
+/*
+ * 281 -> 63 on 2026-12-23: the website rewrote all 300 lessons (2,459 authored screens, from 3,750), and
+ * the cut fell hardest on the sentence with a hole in it, which mostly asked for a word just taught.
+ */
+assert.equal(steps, 63, `expected 63 fill-blank steps, found ${String(steps)}`);
 
 const runner = readFileSync('src/app/lesson.tsx', 'utf8');
 assert.match(runner, /const isFillBlank = isChoice && norm\.sourceType === 'fillBlank'/);
 assert.match(runner, /norm\.prompt\.split\('___'\)/, 'fill blank must render the sentence around an inline answer slot');
 assert.match(runner, /styles\.fillBlankOptions/, 'fill blank must use the web two-column option grid');
 assert.match(runner, /styles\.fillBlankOptionWrap/, 'each fill-blank option must occupy one grid column');
-assert.match(runner, /fillBlankOptionWrap: \{ width: '48%'/, 'fill-blank choices must wrap into a two-column grid on iPhone');
+// Both 2x2 layouts, measured on the narrowest phone: a 375pt iPhone leaves the answers a 295pt row. A fixed
+// 48% each plus the 12pt gap needed 300, so until 2026-12-23 they fell into one half-width column there.
+const gap = Number(/\n  options: \{ gap: (\d+)/.exec(runner)?.[1]);
+for (const name of ['fillBlankOptionWrap', 'gridOptionWrap']) {
+  const [, basis, max] = new RegExp(`${name}: \\{ flexBasis: '(\\d+)%', flexGrow: 1, maxWidth: '(\\d+)%' \\}`).exec(runner) ?? [];
+  assert.ok(basis && gap, `${name} no longer shares a row two by two`);
+  assert.ok((2 * Number(basis) * 295) / 100 + gap <= 295, `${name}: two answers and the gap do not fit a 295pt row`);
+  assert.ok((3 * Number(basis)) > 100 && Number(max) < 50, `${name}: a row must hold two answers, never three or one stretched across`);
+}
 assert.match(runner, /fillBlankSlot: \{[^}]*backgroundColor: 'rgba\(166,80,231,0\.08\)'/, 'an unanswered inline blank must remain visibly outlined and tinted');
 /*
  * THE ASSERTION WAS INVERTED FROM ITS OWN MESSAGE.

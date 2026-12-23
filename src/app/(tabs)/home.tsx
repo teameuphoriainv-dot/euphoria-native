@@ -807,7 +807,7 @@ export default function Home() {
                   {/* 84. At 80 the art sat marooned in a column that had grown an action row; at 96 it took
                       enough width back that the why-line wrapped to two. 84 clears the first without
                       causing the second. */}
-                  <LessonArt courseId={activeCourseId} title={next.title} index={next.num - 1} size={84} />
+                  <LessonArt courseId={activeCourseId} num={next.num} size={84} />
                   <View style={{ flex: 1 }}>
                     {/*
                       * AX5 REDUCED THIS TITLE TO "Your" / "Brain", losing "vs. Your Money". The

@@ -57,7 +57,7 @@ export interface MatchStep { type: 'match'; title: string; pairs: [string, strin
 /** The reveal showed the number alone; `explanation` is where the why goes. */
 export interface SliderStep { type: 'slider'; question: string; min: number; max: number; correct: number; unit: string; explanation?: string; }
 export interface ScenarioStep { type: 'scenario'; situation: string; choices: { label: string; outcome: string; correct: boolean }[]; }
-export interface BuildItStep { type: 'buildIt'; title: string; instruction: string; slots: { label: string; options: string[]; correct: number }[]; explanation?: string; }
+export interface BuildItStep { type: 'buildIt'; title: string; instruction: string; slots: { label: string; options: string[]; correct: number; why?: string }[]; explanation?: string; }
 /**
  * `explanation` is where the working-out belongs. Without it, authors folded
  * solutions into the option strings, which both gave the answer away and made
@@ -110,15 +110,6 @@ export interface TeachingSlideStep {
    * sentence nobody wrote is worse than no sentence.
    */
   atlas?: { hint?: string; recap?: string };
-  /**
-   * NATIVE ONLY, never authored. The lesson's retired `stakesCard` step folds its "with" visual
-   * onto the teaching slide that follows it (courseIndex.ts, withoutRetiredSteps), and the mobile
-   * deck shows it as a second chart card. The web copy of this file has no such field; a re-sync
-   * that drops it fails tsc in derive.ts rather than silently losing the art.
-   */
-  stakesVisual?: AnimatedVisual;
-  /** NATIVE ONLY, as above: the retired stakes card's "with" side when it was a raw SVG, not a visual. */
-  stakesSvg?: string;
 }
 
 export interface MicroCheckStep {
@@ -130,8 +121,84 @@ export interface MicroCheckStep {
   explanationWrong: string;
 }
 
+/** How a number is shown: dollars, percent, years, months, or plain. */
+export type GraphUnit = '$' | '%' | 'yrs' | 'mo' | 'x' | '';
+
+/**
+ * A graph recipe: the sliders and the real math a lesson graph draws.
+ *
+ * Formulas are strings in the small language in graph/expr.ts. They read slider
+ * values by `key`, any `consts`, and in a line chart `x` (the horizontal value)
+ * and `v` (this line's previous value, for year-by-year growth). Labels may
+ * include `{key}` to show a slider's current value.
+ */
+export interface GraphModel {
+  /** Replaces the authored title when that title promised something the graph does not show. */
+  title?: string;
+  /** One line telling the learner what to try. */
+  prompt: string;
+  sliders: { key: string; label: string; min: number; max: number; step?: number; default: number; unit: GraphUnit }[];
+  consts?: Record<string, number>;
+  chart:
+    | {
+        kind: 'lines';
+        x: { label: string; from: string; to: string; step?: number; unit: GraphUnit };
+        y: { unit: GraphUnit };
+        /** Each line is either closed form (`y`) or a recurrence (`init`, then `next` from `v`). */
+        series: { label: string; y?: string; init?: string; next?: string; dashed?: boolean }[];
+        /** A vertical marker, e.g. at the learner's own income. */
+        marker?: { at: string; label: string };
+      }
+    | {
+        /**
+         * Buckets that fill in order, like tax brackets: `value` pours into the
+         * first bucket, overflows into the next. Each bucket shows what it holds
+         * and what that costs at its rate.
+         */
+        kind: 'buckets';
+        value: string;
+        unit: GraphUnit;
+        buckets: { label: string; size: number; rate: number }[];
+      }
+    | {
+        kind: 'bars';
+        y: { unit: GraphUnit };
+        /** A bar is one value, or stacked segments that share labels across bars. */
+        bars: { label: string; value?: string; segments?: { label: string; value: string }[] }[];
+        /**
+         * Index of the bar the others are measured against. Every other bar then
+         * shows a dashed ghost up to that bar's height, labelled with the gap, so
+         * a saving is something you see, not something you subtract.
+         */
+        compareTo?: number;
+      };
+  /** The big numbers under the chart. */
+  readouts: { label: string; value: string; unit: GraphUnit; tone?: 'good' | 'bad' }[];
+  /** Atlas drives the graph first: each beat moves sliders, points, and says why. */
+  tour: GraphBeat[];
+  /** Then the learner's turn: a target to reach with the sliders, checked live. */
+  challenge?: { ask: string; check: string; done: string };
+}
+
+/**
+ * One beat of Atlas driving a graph.
+ *
+ * `set` drags sliders to new values, one at a time, with his cursor on the
+ * thumb. `focus` is where he points afterwards: `x:<formula>` (a spot on the
+ * first line), `bar:<n>`, `readout:<n>` or `slider:<key>`. `note` pins a callout
+ * on the chart at an x value while the beat is on screen.
+ */
+export interface GraphBeat {
+  say: string;
+  set?: Record<string, number>;
+  focus?: string;
+  note?: { at: string; text: string };
+}
+
 export interface InteractiveGraphStep {
   type: 'interactiveGraph';
+  /** When present, the graph is drawn from this recipe instead of the legacy guesses. */
+  model?: GraphModel;
   sectionLabel: string;
   title: string;
   // Renderer (resolveGraphType) gracefully resolves any string with smart fallbacks, so this is intentionally open.

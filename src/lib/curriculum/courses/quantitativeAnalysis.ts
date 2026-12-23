@@ -12,47 +12,47 @@ import type { PathwayLesson } from '../types';
 // ANIMATED VISUALS FOR QUANTITATIVE ANALYSIS TEACHING SLIDES
 // ═══════════════════════════════════════════════════════════════
 
-const QA2_TEACH1: AnimatedVisual = { type: 'bars', title: 'Expected Value of a Stock Bet', items: [{ label: 'P(rise) 70%', value: 105, displayValue: '+10.5%', sprite: 'chart-up', explain: 'The 15% gain does not count in full, because it only shows up 7 times in 10. Multiply 0.70 by 15% and the branch is worth 10.5 points. You never get to keep the whole upside on paper.' }, { label: 'P(fall) 30%', value: 30, displayValue: '−3.0%', sprite: 'chart-down', explain: 'A 10% loss sounds heavier than a 15% gain sounds nice, but it only lands 3 times in 10, so it pulls the total down by just 3 points. Low probability shrinks a scary number down to something small.' }, { label: 'Net EV', value: 75, displayValue: '+7.5%', sprite: 'target', explain: '10.5 minus 3 leaves 7.5, and here is the strange part: 7.5% is an outcome that never actually happens. This bet pays either plus 15% or minus 10%. The 7.5% is what you collect on average once you have made the bet many times.' }], footer: 'EV = (0.70 × 15%) + (0.30 × −10%) = +7.5%', sentiment: 'positive', sprite: 'scales' };
+const QA2_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Heads You Win $10, Tails You Lose $6', rows: [{ label: 'Half the time', value: 'You win $10', explain: 'That adds $5 on average.' }, { label: 'The other half', value: 'You lose $6', explain: 'That takes away $3.' }, { label: 'On average', value: 'You make $2', explain: 'So flip it all day long!' }], sentiment: 'positive' };
 
-const QA4_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Markowitz: The Free Lunch of Diversification', rows: [{ label: '60/40 stock/bond return', value: '~80% of stock return', explain: 'Hand over 40 percent of your stock exposure and you hand over only about 20 percent of the return. Those two numbers refusing to match is the whole lesson.' }, { label: '60/40 volatility', value: '~60% of stock vol', explain: 'Now the other half: 80 percent of the return for 60 percent of the swing. Read the two rows together and the trade is 20 points of return given up to remove 40 points of risk.' }, { label: 'Covariance matrix (500 stocks)', value: '250,000 entries', explain: '500 times 500. A trading year gives you 252 days, so you are estimating a quarter of a million numbers from fewer than 300 observations each, which is how an optimal portfolio ends up being fitted noise.' }, { label: 'Correlation range', value: '−1 to +1', explain: 'Only the negative half of this range gives you something for free, and almost nothing in a real market lives there. Typical stock pairs sit between 0.3 and 0.7, so diversification helps a lot and never all the way.' }], footer: 'Two risky assets can build a less risky portfolio.', sentiment: 'positive' };
+const QA4_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Do They Move Together?', rows: [{ label: 'Ice cream and sunscreen', value: 'Close to 1', explain: 'They sell on the same days.' }, { label: 'Ice cream and pencils', value: 'Close to 0', explain: 'One has nothing to do with the other.' }, { label: 'Ice cream and umbrellas', value: 'Close to -1', explain: 'When one’s up, the other’s down.' }], sentiment: 'positive' };
 
-const QA11_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Geometric Brownian Motion: dS = μS dt + σS dW', rows: [{ label: 'Drift μ', value: 'expected return / trend', explain: 'This is the only piece of the equation that knows which way is up. Set μ to zero and the price still moves every single day, it just has no reason to end up anywhere in particular.' }, { label: 'Volatility σ', value: 'magnitude of randomness', explain: 'σ never says the price falls, it says how far from the drift the price is allowed to wander. It is a width, not a direction, which is why it can hurt you even when μ is positive.' }, { label: 'Tesla σ', value: '~55%, wide paths', explain: 'Drag is σ²/2, so 0.55 squared over 2 is about 15% a year gone before Tesla earns anything. Three times Coke\'s volatility costs roughly nine times Coke\'s drag.' }, { label: 'Coca-Cola σ', value: '~18%, narrow paths', explain: '0.18 squared over 2 is 1.6%, so a Coke-shaped path keeps almost all of its arithmetic return. That 1.6% against Tesla\'s 15% is the whole case for boring holdings in a compounding account.' }], footer: 'Multiplicative structure keeps prices positive.', sentiment: 'positive' };
+const QA11_TEACH1: AnimatedVisual = { type: 'comparison', title: 'The Push and the Wobble', rows: [{ label: 'Drift', value: 'A slow push up', explain: 'It’s like walking with the wind at your back.' }, { label: 'Volatility', value: 'How big the wobbles are', explain: 'It’s like walking a dog that pulls.' }], sentiment: 'positive' };
 
-const QA11_TEACH2: AnimatedVisual = { type: 'grid', title: 'SDEs: The Language of Quant Finance', items: [{ label: 'GBM', value: 'dS = μS dt + σS dW, stocks', color: '#A451E6', sprite: 'stock-ticker', explain: 'Both terms are multiplied by S, so a $10 stock and a $1,000 stock move by the same percentage rather than the same dollars. That single S is also what keeps the price above zero: if S reaches 0, both terms are 0 and it cannot go lower.' }, { label: 'Vasicek', value: 'dr = θ(μ−r)dt + σ dW, rates', color: '#3B82F6', sprite: 'magnet', explain: 'Look at θ(μ−r): when the rate sits above μ the bracket turns negative and drags it back down without anyone deciding to. GBM has no term like that, which is why a stock price can wander off and never come home.' }, { label: 'CIR', value: 'σ√r diffusion, positive rates', color: '#10B981', sprite: 'safety-net', explain: 'Swapping σ for σ√r means the randomness shrinks as the rate approaches zero. At r = 0 the shock is exactly 0, so only the upward pull is left and the rate cannot cross into negative territory.' }, { label: 'Heston', value: 'κ(θ−v)dt + ξ√v dW, vol', color: '#F59E0B', sprite: 'bolt', explain: 'The random thing here is not the price, it is v, the variance itself. That is the honest fix for GBM\'s worst assumption, that σ is one fixed number, and it is exactly where lesson 12 picks up.' }], footer: 'Drift a + diffusion b, each SDE models a different quantity.', sentiment: 'positive', sprite: 'book' };
+const QA11_TEACH2: AnimatedVisual = { type: 'comparison', title: 'They All Average 10% a Year', rows: [{ label: 'Up 10%, then up 10%', value: '$100 becomes $121', explain: 'It’s nice and smooth.' }, { label: 'Up 40%, then down 20%', value: '$100 becomes $112', explain: 'The bumps cost you $9.' }, { label: 'Up 60%, then down 40%', value: '$100 becomes $96', explain: 'You lost money, with an average of 10%!' }], sentiment: 'negative' };
 
-const QA12_TEACH1: AnimatedVisual = { type: 'grid', title: 'Three Stylized Facts of Volatility', items: [{ label: 'Clustering', value: 'big moves follow big moves', color: '#EF4444', sprite: 'magnet', explain: 'This is why one violent day is information, not noise. After the March 2020 crash the S&P moved more than 3 percent on 15 of 22 trading days, so the first big move was a warning about the next fifteen.' }, { label: 'Mean reversion', value: 'extreme vol returns to normal', color: '#10B981', sprite: 'anchor', explain: 'The VIX reached 80 in October 2008 and 82 in March 2020, and touched 9 in 2017, and it stayed at none of them. In GARCH this is the condition alpha plus beta under 1, which pulls every long horizon forecast back toward about 19.' }, { label: 'Leverage effect', value: 'drops raise vol more than rallies', color: '#F59E0B', sprite: 'scale-tip', explain: 'A 5 percent fall lifts the VIX by 3 or 4 points, a 5 percent rally lowers it by only 1 or 2. Volatility reacts to direction even though it only measures size, and that lopsidedness is what tilts the smile.' }], footer: 'VIX has ranged from 9 to 82, volatility is never constant.', sentiment: 'positive', sprite: 'magnifier' };
+const QA12_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Stocks Have Moods', rows: [{ label: 'Today was wild', value: 'Tomorrow may be, too', explain: 'Wild days come in bunches.' }, { label: 'It’s been wild for a month', value: 'It’ll calm down', explain: 'It always has so far.' }, { label: 'A big drop', value: 'Scarier than a big climb', explain: 'Stocks jump around more after they fall.' }], sentiment: 'negative' };
 
-const QA12_TEACH2: AnimatedVisual = { type: 'line', title: 'The Volatility Smile (Implied Vol by Strike)', points: [{ label: 'OTM put', value: '30%', explain: 'Same stock, same expiry, but this contract is priced off 30 percent volatility while the at the money one uses 18. Buyers are paying about two thirds more per unit of risk purely for crash protection.' }, { label: 'Near put', value: '24%', explain: 'Six points above the at the money level and you have barely moved down the strike ladder. The curve climbs fastest on the put side, which is why equity traders call this a skew rather than a smile.' }, { label: 'ATM', value: '18%', explain: 'This is the lowest point on the whole curve, and it is the number people mean when they say \'the\' implied vol. Black-Scholes in lesson 5 predicts all five of these readings equal it, and none of them do.' }, { label: 'Near call', value: '21%', explain: 'Three points above at the money, against six points on the put side at the same distance out. The left wing is twice as steep, and that gap is the leverage effect showing up in prices.' }, { label: 'OTM call', value: '25%', explain: 'Even far out calls trade above 18, because a melt up is still a big move. Both wings lift off the middle, which is the market saying the real return distribution has fatter tails than the bell curve allows.' }], trend: 'up', footer: 'OTM puts trade at a premium, the market’s scar from Black Monday 1987.', sentiment: 'positive' };
+const QA12_TEACH2: AnimatedVisual = { type: 'bars', title: 'How Much Jumping Is Built In? (Example)', items: [{ label: 'It pays if stocks fall 10%', value: 32, displayValue: '32%', sprite: 'umbrella', explain: 'Lots of people want this one.' }, { label: 'It pays if stocks move a bit', value: 20, displayValue: '20%', sprite: 'scales', explain: 'This one’s normal.' }, { label: 'It pays if stocks climb 10%', value: 16, displayValue: '16%', sprite: 'rocket', explain: 'Nobody’s scared of a climb.' }], sentiment: 'negative' };
 
-const QA13_TEACH1: AnimatedVisual = { type: 'metric', title: 'Bond Price = PV of All Cash Flows', value: '$61.39', detail: '$100 zero-coupon, 10 years, 5% yield', footer: 'Yields up → prices down, the central fact of fixed income.', sentiment: 'positive', sprite: 'hourglass' };
+const QA13_TEACH1: AnimatedVisual = { type: 'bars', title: 'What $100 Later Is Worth Now (at 5%)', items: [{ label: 'You get it in 1 year', value: 95, displayValue: '$95', sprite: 'calendar', explain: 'Put $95 away at 5%, and you’ll have about $100.' }, { label: 'In 10 years', value: 61, displayValue: '$61', sprite: 'hourglass', explain: 'You’re waiting a lot longer.' }, { label: 'In 30 years', value: 23, displayValue: '$23', sprite: 'tree', explain: 'Time shrinks it a lot.' }], sentiment: 'positive' };
 
-const QA13_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Credit Spreads by Quality', rows: [{ label: 'Investment-grade spread', value: '0.8-2.0%', explain: 'On a $10,000 bond, a 1% spread is $100 a year. That $100 is the entire payment you get for the risk the company folds, so the market is telling you it thinks folding is rare.' }, { label: 'High-yield (normal)', value: '3-8%', explain: 'Roughly four times the investment-grade pay on the same $10,000. The market is not being generous, it is quoting a default rate of about 4% a year on these borrowers and charging you to carry it.' }, { label: 'High-yield (2008 crisis)', value: '~22%', explain: 'At 22%, buyers were pricing in roughly a fifth of these companies dying inside a year. Anyone who bought there and was wrong made a fortune, because spreads fell back near 6% within eighteen months.' }, { label: '2s10s inversion', value: 'predicted 8/8 recessions since 1970', explain: 'Notice this says 8 of 8 while the opening slide said 10 of 10. Different curve definitions and different recession lists give different counts, so always ask what a perfect track record is actually counting.' }], footer: 'The yield curve encodes the market’s economic forecast.', sentiment: 'positive' };
+const QA13_TEACH2: AnimatedVisual = { type: 'bars', title: 'Rates Go Up 1%. What Do You Lose? (Example)', items: [{ label: 'A 2-year bond', value: 2, displayValue: 'About 2%', sprite: 'calendar', explain: 'You’ll get your money back soon.' }, { label: 'A 10-year bond', value: 8, displayValue: 'About 8%', sprite: 'calendar', explain: 'You’re stuck for a while.' }, { label: 'A 30-year bond', value: 18, displayValue: 'About 18%', sprite: 'calendar', explain: 'You’re stuck with the old rate for 30 years.' }], sentiment: 'negative' };
 
-const QA14_TEACH1: AnimatedVisual = { type: 'flow', title: 'Barrier Option: Knock-Out Mechanics', nodes: [{ label: 'Down-and-out call, strike $100, barrier $85', value: 'behaves like vanilla call', color: '#3B82F6', sprite: 'chart-up', explain: 'Until $85 is touched this is an ordinary $100 call: same delta, same payoff, same everything. The lower price tag is paid for entirely by what might happen, not by what has happened.' }, { label: 'Stock touches $85', value: 'option permanently dies', color: '#EF4444', sprite: 'chain-break', explain: '$85 is not a warning line, it is a switch. One second at $84 on day 30 and the $120 close at expiry pays you nothing, even though a vanilla call would have paid $20.' }, { label: 'In-Out Parity', value: 'knock-in + knock-out = vanilla', color: '#10B981', sprite: 'scales', explain: 'Own both versions and one of them is always alive, so together they are just a plain call. If the vanilla is $10 and the knock-out is $7, the knock-in has to be $3, with no model needed.' }], footer: 'Cheaper than vanilla, but protection can vanish at the worst time.', sentiment: 'positive', sprite: 'bolt' };
+const QA14_TEACH1: AnimatedVisual = { type: 'comparison', title: 'It Touched the Line. Now What?', rows: [{ label: 'You own a knock-out', value: 'It’s gone', explain: 'It won’t come back, even if the stock does.' }, { label: 'You own a knock-in', value: 'It just turned on', explain: 'Now it works like a normal option.' }, { label: 'You own both', value: 'You’re covered', explain: 'One of them always works.' }], sentiment: 'positive' };
 
-const QA14_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Model Risk: One Barrier Option, Three Prices', rows: [{ label: 'GBM model', value: '$3.20', explain: 'The cheapest of the three, and it is cheap for one reason: constant volatility understates how often the stock wanders down far enough to touch $85.' }, { label: 'Heston (stochastic vol)', value: '$3.65', explain: 'Let volatility move on its own and the price gains 45 cents, about 14 percent. Nothing about the contract changed, only how wild the path is allowed to get near the barrier.' }, { label: 'Local volatility', value: '$4.10', explain: 'Ninety cents above GBM on the identical option. Every input a client can see is the same, so the entire gap is an argument about volatility that lives inside your code.' }, { label: 'Price range', value: '28%, pure model risk', explain: '$3.20 to $4.10 is a 28 percent spread with the market perfectly still. Quote the low end and sell, and a rival using local vol has just taken your whole margin off you.' }], footer: 'Exotics need Monte Carlo, and multi-model pricing.', sentiment: 'negative' };
+const QA14_TEACH2: AnimatedVisual = { type: 'comparison', title: 'It Went $100, Then $84, Then $120', rows: [{ label: 'A normal option', value: 'You get $20', explain: 'It only looks at the end.' }, { label: 'It breaks at $85', value: 'You get $0', explain: 'It broke on day 30.' }, { label: 'It turns on at $85', value: 'You get $20', explain: 'It turned on on day 30.' }, { label: 'It uses the average price', value: 'You get about $1', explain: 'The average was about $101.' }], sentiment: 'positive' };
 
-const QA15_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Credit Curve: Lehman Brothers, Sept 2008', rows: [{ label: '5Y CDS, one week before', value: '150 bps', explain: '150 bp works out to roughly a 2.5% chance of default per year, which is unremarkable for a bank. Seven days before bankruptcy the market was still pricing Lehman as ordinary.' }, { label: '5Y CDS, day of bankruptcy', value: '700 bps', explain: 'From 150 to 700 in one week. Divide 700 by 60% and the implied default odds jumped from 2.5% to about 11.7% a year, a repricing that took trading days rather than quarters.' }, { label: 'Curve shape', value: 'inverted, imminent default', explain: 'Normally ten year protection costs more than one year protection, because more time means more chances to fail. Inverted flips that: the short end costs more, which is the market saying the danger is now, not later.' }, { label: 'Rating agency view', value: 'still rated A2', explain: 'A2 is upper medium grade, the same bucket as healthy ordinary companies. The spread had quintupled and the rating had not moved a notch, which tells you which of the two is a live traded price and which is an opinion updated on committee time.' }], footer: 'CDS markets lead rating downgrades by months.', sentiment: 'negative' };
+const QA15_TEACH2: AnimatedVisual = { type: 'comparison', title: 'What Does the Price Tell You? (Example)', rows: [{ label: '$5 a year to insure $1,000', value: 'People feel safe', explain: 'Hardly anybody thinks it’ll go broke.' }, { label: '$50 a year', value: 'People are worried', explain: 'Something’s up.' }, { label: '$300 a year', value: 'Run!', explain: 'It’s like insuring a house that’s already on fire.' }], sentiment: 'negative' };
 
-const QA16_TEACH1: AnimatedVisual = { type: 'grid', title: 'Short-Rate Models', items: [{ label: 'Vasicek', value: 'mean-reverting, allows negative rates', color: '#B862ED', sprite: 'chart-down', explain: 'The noise term is plain sigma, the same size whether the rate sits at 6% or at 0.1%. That constant shaking is exactly what lets a Vasicek path wander below zero.' }, { label: 'CIR', value: '√r diffusion, rates stay positive', color: '#10B981', sprite: 'safety-net', explain: 'The square root of r is the whole trick. At r = 4% the noise scales by 0.2, at r = 0.01% it scales by 0.01, so the randomness switches itself off right at the boundary.' }, { label: 'Hull-White', value: 'θ(t) fits today’s yield curve exactly', color: '#3B82F6', sprite: 'key', explain: 'θ(t) is a function, not a single number, so it carries one free value per maturity. That is why it can hit every bond price on today\'s curve at once instead of only fitting on average.' }], footer: 'Affine term structure → fast closed-form bond pricing.', sentiment: 'positive', sprite: 'magnet' };
+const QA16_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Three Models, One Idea', rows: [{ label: 'Vasicek', value: 'It gets pulled back', explain: 'But rates can go below zero.' }, { label: 'CIR', value: 'It never goes below zero', explain: 'It gets pulled back, too.' }, { label: 'Hull-White', value: 'It fits today’s real rates', explain: 'So it starts from the right place.' }], sentiment: 'positive' };
 
-const QA16_TEACH2: AnimatedVisual = { type: 'flow', title: 'Model Calibration to Market Data', nodes: [{ label: 'Market swaption prices', value: 'calibration targets', color: '#3B82F6', sprite: 'price-tag', explain: 'These are not estimates, they are prices someone actually paid this morning. The model gets no vote on them, it has to bend until it reproduces them.' }, { label: 'Minimize Σ(P_model − P_market)²', value: 'non-linear optimization', color: '#F59E0B', sprite: 'calculator', explain: 'Squaring is what sets the priority. One 5 bp miss costs 25, while five separate 1 bp misses cost 5 in total, so the optimizer always chases the single worst-fit swaption first.' }, { label: 'Calibrated parameters', value: 'a, σ, θ(t)', color: '#10B981', sprite: 'check-badge', explain: 'Only three outputs come out, squeezed from ten or more market prices, so the fit is overdetermined on purpose. If a and sigma jump around from Monday to Tuesday, the model is the wrong shape, not the market.' }], footer: '1 bp error on $400T of swaps = $40B mispriced.', sentiment: 'positive', sprite: 'scales' };
+const QA16_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Your Loan Has a 5% Cap', rows: [{ label: 'Rates are 3%', value: 'You pay 3%', explain: 'The cap does nothing.' }, { label: 'Rates are 5%', value: 'You pay 5%', explain: 'You’ve hit the cap.' }, { label: 'Rates are 8%', value: 'You still pay 5%', explain: 'Now you’re glad you have it!' }], sentiment: 'positive' };
 
-const QA17_TEACH1: AnimatedVisual = { type: 'grid', title: 'What Makes a Good Feature', items: [{ label: 'Predictive power', value: 'correlates with future returns', color: '#10B981', sprite: 'target', explain: 'This is the box everyone checks first and the easiest one to fake. Test 500 random features at the usual 5 percent bar and about 25 of them will look predictive on luck alone.' }, { label: 'Stability', value: 'relationship consistent over time', color: '#3B82F6', sprite: 'clock', explain: 'A feature that worked from 2010 to 2015 and quietly died in 2016 is worse than one that never worked, because five good years is exactly what convinces you to size it up right before it stops paying.' }, { label: 'Uniqueness', value: 'adds information beyond others', color: '#B862ED', sprite: 'key', explain: 'If your new feature is 0.9 correlated with the momentum feature you already have, it adds close to nothing. You have not added a second bet, you have doubled the first one and hidden it under a new name.' }, { label: 'Economic intuition', value: 'a reason WHY it should work', color: '#F59E0B', sprite: 'lightbulb', explain: 'This is the only row a computer cannot score for you. Ask who is on the other side and why they keep leaving this money out, and if you have no answer, assume the edge disappears the month after you deploy.' }], footer: 'Great features beat complex models, feature quality sets the ceiling.', sentiment: 'positive', sprite: 'gem' };
+const QA17_TEACH1: AnimatedVisual = { type: 'comparison', title: 'Is It a Good Clue?', rows: [{ label: 'Cars in a store’s parking lot', value: 'Yes', explain: 'Not many people look, and it tells you how busy the store is.' }, { label: 'Tomorrow’s newspaper', value: 'No, that’s peeking', explain: 'You won’t have it when you trade.' }, { label: 'Your lucky socks', value: 'No', explain: 'There’s no reason that it’d work.' }], sentiment: 'positive' };
 
-const QA17_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Why 90% of ML Strategies Fail', rows: [{ label: 'Daily return predictability (R²)', value: '< 0.01', explain: 'Under 0.01 means the best predictor anyone has found explains less than one percent of what a stock does tomorrow. The other 99 percent is noise, and noise is sitting right there in your training file waiting to be memorized.' }, { label: 'Backtest accuracy', value: '70% 🤩', explain: 'Seventy should frighten you rather than please you. Honest daily prediction tops out near 52 percent, so a model claiming 70 is not 18 points better than the industry, it is reciting days it has already seen.' }, { label: 'Live accuracy', value: '50.1% 💀', explain: '50.1 is a coin flip with a rounding error. Every one of the 19.9 points that vanished was noise the model had memorized, and not one of those noise patterns showed up again.' }, { label: 'Cause', value: 'overfit noise, not signal', explain: 'The model did its job perfectly. It found patterns, exactly as instructed. The patterns simply were not real, and nothing inside the backtest could have told it the difference, which is why the check has to come from outside.' }], footer: 'Walk-forward validation + regularization is the only defense.', sentiment: 'negative' };
+const QA17_TEACH2: AnimatedVisual = { type: 'bars', title: 'How Often Is It Right? (Example)', items: [{ label: 'Days it studied', value: 99, displayValue: '99%', sprite: 'trophy', explain: 'Wow! Or did it just memorize them?' }, { label: 'Days it never saw', value: 51, displayValue: '51%', sprite: 'magnifier', explain: 'Uh oh.' }, { label: 'Flipping a coin', value: 50, displayValue: '50%', sprite: 'coin', explain: 'That’s about the same.' }], sentiment: 'negative' };
 
-const QA18_TEACH2: AnimatedVisual = { type: 'flow', title: 'Kyle Model: How Informed Trading Moves Prices', nodes: [{ label: 'Informed trader + noise traders', value: 'submit orders', color: '#B862ED', sprite: 'crowd', explain: 'The one who knows something deliberately trades small and slow. Buying the whole position at once would drag the price to fair value and destroy the edge before the order filled.' }, { label: 'Market maker observes order flow', value: 'cannot tell informed from noise', color: '#F59E0B', sprite: 'magnifier', explain: 'This is the whole model. The market maker sees net buying, not who sent it. Every order looks identical, so each one has to be priced as if it might be the smart one.' }, { label: 'Price = prior + λ × imbalance', value: 'permanent impact', color: '#EF4444', sprite: 'scale-tip', explain: 'Lambda is the price of one unit of imbalance. A high lambda market jumps on a small net order, and that is exactly the empty book the Dow had at 2:45.' }], footer: 'The bid-ask spread compensates for adverse selection.', sentiment: 'positive', sprite: 'funnel' };
+const QA18_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Who Wants to Buy Your Old Card?', rows: [{ label: 'A kid who likes the picture', value: 'Sell it', explain: 'They don’t know any more than you do.' }, { label: 'Your grandma', value: 'Sell it', explain: 'She just loves you.' }, { label: 'A card expert, in a hurry', value: 'Wait a second', explain: 'What do they know that you don’t?' }], sentiment: 'negative' };
 
-const QA19_TEACH1: AnimatedVisual = { type: 'grid', title: 'Seven Deadly Sins of Backtesting', items: [{ label: 'Look-ahead bias', value: 'using future data', color: '#EF4444', sprite: 'clock', explain: 'Trading on an earnings number the day before it was published. In real time you did not have that number, so every trade the backtest made on it is a trade you could never have placed.' }, { label: 'Survivorship bias', value: 'ignoring delisted failures', color: '#EF4444', sprite: 'chart-down', explain: 'Testing today\'s S&P 500 back to 2000 quietly deletes Enron, WorldCom and Bear Stearns. You keep every winner and drop everything that went to zero, worth 1 to 4 points of invented return a year.' }, { label: 'Data snooping', value: 'picking the best of many tries', color: '#F59E0B', sprite: 'dice', explain: 'Run 500 parameter sets at the usual 5 percent bar and about 25 look profitable on luck alone. Reporting only the best one is reporting the luckiest coin flip and calling it a discovery.' }, { label: 'Ignored costs', value: 'commissions, spread, impact', color: '#F59E0B', sprite: 'receipt', explain: 'A 0.1 percent edge against 0.15 percent of fees and spread is not a dented trade, it is a losing one. The signal can be completely real and the account still shrinks every time you use it.' }], footer: 'Of 400 published strategies, fewer than 10% replicated out-of-sample.', sentiment: 'negative', sprite: 'magnifier' };
+const QA19_TEACH1: AnimatedVisual = { type: 'comparison', title: 'How Cheating Sneaks In', rows: [{ label: 'You forget the losers', value: '“They all did great!”', explain: 'The ones that went broke aren’t on your list.' }, { label: 'You peek at tomorrow', value: '“I’d have sold in time!”', explain: 'No, you wouldn’t. You didn’t know yet.' }, { label: 'You try 300 ideas', value: '“This one’s amazing!”', explain: 'One of them had to get lucky.' }], sentiment: 'negative' };
 
-const QA19_TEACH2: AnimatedVisual = { type: 'flow', title: 'Robustness Testing', nodes: [{ label: 'Sensitivity analysis', value: 'vary every input', color: '#3B82F6', sprite: 'scale-tip', explain: 'Rerun the same idea at 9, 11, 13 and 15 months instead of 12. If only 12 makes money, you did not find an edge, you found one lucky setting that will not repeat.' }, { label: 'Regime analysis', value: 'bull, bear, high/low vol', color: '#B862ED', sprite: 'bull', explain: 'Five straight good years proves nothing on its own: LTCM had five before it blew up. Cut the history into bull, bear, calm and wild and check the edge shows in all four, not just the easy one.' }, { label: 'Paper trading', value: 'live data, simulated trades', color: '#10B981', sprite: 'stock-ticker', explain: 'Three to six months of fake orders at real prices, and the size of the gap names your problem. Backtest 15 and paper 11 means execution costs 4 points. Backtest 15 and paper below zero means the backtest itself was broken.' }], footer: 'A robust strategy degrades gracefully, a fragile one collapses.', sentiment: 'positive', sprite: 'shield' };
+const QA19_TEACH2: AnimatedVisual = { type: 'comparison', title: 'Can Your Plan Take a Hit?', rows: [{ label: 'You wait 1 more day to buy', value: 'It still works', explain: 'That’s a good sign.' }, { label: 'You wait 1 more day to buy', value: 'It falls apart', explain: 'It was probably luck.' }, { label: 'You try it in a bad year', value: 'It loses a little', explain: 'At least now you know.' }], sentiment: 'positive' };
 
 const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 1, WHAT IS QUANTITATIVE FINANCE?
   // ═══════════════════════════════════════════════════════════════
-  L(1,'What Is Quantitative Finance?',30,[
+  L(1,'How Many Shirts for Saturday?',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -378,29 +378,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 2, PROBABILITY & EXPECTED VALUE
   // ═══════════════════════════════════════════════════════════════
-  L(2,'Probability & Expected Value',30,[
+  L(2,'The Professor Who Beat Las Vegas',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Probability & Expected Value',
-      'Ed Thorp, a math professor, used probability theory to beat Las Vegas casinos at blackjack, then used the same principles to earn 20% annual returns on Wall Street for 30 years with almost no losing months.',
-      'In Lesson 1, you learned that quant finance replaces gut feeling with data. Now you\'ll learn your first real quant tools: probability and expected value. These are the same mathematical principles that transformed a card-counting professor into one of the most successful investors in history.',
+      'The Professor Who Beat Las Vegas',
+      'Ed Thorp, a math professor, beat Las Vegas at blackjack. Then he beat Wall Street. In 19 years, his fund had 3 losing months.',
+      'Learn how to tell a good bet from a bad one.',
       'Expected value comparison: casino games (negative EV) vs stock market investing (positive EV) vs Thorp\'s strategies (high positive EV)',
-      {
-        type: 'comparison',
-        title: 'Expected Value, Who Has the Edge?',
-        rows: [
-          { label: 'Lottery ticket', value: '-50%', explain: 'Half of every dollar that goes into tickets never comes back to players at all. Buy $20 of tickets every week for a year and the maths says about $520 of that $1,040 is simply gone before any winner is drawn.' },
-          { label: 'Casino roulette', value: '-5.3%', explain: 'Roulette looks almost fair, and that is exactly the design. Losing 5.3 cents on a dollar feels like nothing for one spin, but a busy wheel turns 60 times an hour and the casino keeps every one of those cents.' },
-          { label: 'S&P 500 (long-term)', value: '+10% / yr', explain: 'This is the first positive number on the list, and it flips who you are. In the two rows above you were the player paying the edge. Here you hold the edge and time does the repeating for you.' },
-          { label: "Thorp's quant strategy", value: '+20% / yr', explain: 'Twice the index, sustained for decades. Notice the gap is only 10 points, not 500. The edge per trade was small, and it turned into a fortune because he ran it thousands of times without a losing streak big enough to stop him.' },
-        ],
-        footer: 'Positive EV × many repetitions = near-guaranteed profit.',
-        sentiment: 'positive',
-      }
+      { type: 'comparison', title: 'If You Bet $100 Over and Over', rows: [{ label: 'Lottery tickets', value: 'You lose about $50', explain: 'About half of the money never comes back.' }, { label: 'Roulette', value: 'You lose about $5', explain: 'That’s how the casino pays for the lights.' }, { label: 'The stock market, for a year', value: 'You make about $10', explain: 'That’s the average. Some years are awful.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -434,34 +423,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The foundations',
-      'Probability & Expected Value',
+      'What Do You Get on Average?',
       [
-        'Probability measures the likelihood of an event occurring, expressed as a number between 0 (impossible) and 1 (certain). In finance, nothing is certain, every investment decision involves probabilities. A stock might have a 70% probability of rising 15% and a 30% probability of falling 10%. Understanding these probabilities is the foundation of every quantitative decision.',
-        'Expected Value (EV) is the weighted average of all possible outcomes. It tells you what you\'d earn on average if you repeated a decision many times. The formula: $$EV = \\sum_{i} P_i \\times V_i$$ For the stock above: $EV = (0.70 \\times 15\\%) + (0.30 \\times -10\\%) = 10.5\\% - 3\\% = +7.5\\%$. A positive expected value means the bet is worth taking over many repetitions.',
-        'The key insight: individual outcomes are unpredictable, but expected value over many decisions is highly predictable. A casino doesn\'t know who will win or lose at any given table, but with a 5.3% edge on roulette across millions of spins, their profit is virtually guaranteed. Ed Thorp realized he could apply the same principle to financial markets, find positive EV situations and repeat them thousands of times.'
+        'How likely is it? That’s probability. What you’d make on average, over many tries, is the expected value (EV).',
+        'A few tries is luck. With thousands, you get the average. That’s the law of large numbers. Is it worth the risk? That’s your risk-adjusted return.',
       ],
       [
-        { term: 'Probability', definition: 'A measure of how likely an event is to occur, expressed as a number between 0 (impossible) and 1 (certain), or equivalently as a percentage between 0% and 100%.', example: 'If a stock has risen in 74% of calendar years historically, its estimated probability of a positive year is 0.74.' },
-        { term: 'Expected Value (EV)', definition: 'The probability-weighted average of all possible outcomes of a decision. Positive EV means the decision is profitable on average over many repetitions.', example: 'A coin flip paying $200 on heads and costing $100 on tails: EV = (0.5 × $200) + (0.5 × -$100) = $100 - $50 = +$50 per flip.' },
-        { term: 'Risk-Adjusted Return', definition: 'A measure of investment return that accounts for the amount of risk taken to achieve that return. Higher risk-adjusted returns indicate more efficient use of risk.', example: 'A fund returning 15% with 10% volatility has better risk-adjusted returns than one returning 20% with 30% volatility.' },
-        { term: 'Law of Large Numbers', definition: 'The mathematical principle that as you repeat a random experiment more times, the average result converges toward the expected value.', example: 'A casino might lose money at one roulette table in an hour, but across 100 tables over a year, its actual returns converge almost exactly to the mathematical edge.' }
+        { term: 'Probability', definition: 'How likely something is, from 0% to 100%.', example: 'A coin has a 50% chance of heads.' },
+        { term: 'Expected Value (EV)', definition: 'What you’d make on average if you did it over and over.', example: 'Heads, you win $10. Tails, you lose $6. On average, you make $2 a flip.' },
+        { term: 'Risk-Adjusted Return', definition: 'How much you make for the risk you take.', example: 'Two jobs pay $20. One is mowing a lawn, and one is wrestling a bear.' },
+        { term: 'Law of Large Numbers', definition: 'The more times you try, the closer you get to the average.', example: 'Flip a coin 4 times, and you could get 4 heads. Flip it 4,000 times, and it’s about half.' }
       ],
       'Diagram showing expected value calculation: a decision tree branching into outcomes with probabilities, then collapsing to a single EV number. Casino roulette (-5.3% EV) vs diversified stock portfolio (+7-10% EV).',
       undefined,
       QA2_TEACH1,
       {
-        hint: 'Press either branch, the 70% rise or the 30% fall, to see how the probability shrinks its payout before the two get added into the net bar.',
-        recap: 'Expected value is a weighted average, not a forecast. This bet pays plus 15% or minus 10% and never 7.5%, yet 7.5% is what you actually end up with once you repeat it enough times. Lesson 1 said quants swap gut feeling for data, and this is the first number that does the swapping.',
+        recap: 'A good bet can still lose today. Take good bets over and over, and never bet so much that one loss knocks you out.',
       }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'A stock option has a 40% chance of returning +$5,000 and a 60% chance of losing $2,000. What is the expected value, and should you take this bet?',
-      ['EV = -$200, skip it, since the 60% loss chance outweighs the smaller 40% gain chance', 'EV = +$800, take it, it\'s positive expected value', 'EV = +$3,000, take it, because the upside payout of $5,000 is what really matters here', 'You can\'t compute an EV here, because the two outcomes have different dollar amounts'],
+      'You have a 40% chance to win $50, and a 60% chance to lose $20. What do you get on average?',
+      ['You lose $8, because you lose more often than you win', 'You make $8', 'You make $30, because $50 minus $20 is $30', 'Nothing, because it all evens out'],
       1,
-      'Correct! $EV = (0.40 \\times \\$5{,}000) + (0.60 \\times -\\$2{,}000) = \\$2{,}000 - \\$1{,}200 = +\\$800$. A positive expected value of $800 means this bet is worth taking on average. If you repeated this bet 100 times, you\'d expect to profit approximately $80,000.',
-      'The expected value is: $EV = (0.40 \\times \\$5{,}000) + (0.60 \\times -\\$2{,}000) = \\$2{,}000 - \\$1{,}200 = +\\$800$. Since the EV is positive, this bet is mathematically favorable. The key insight: you might lose $2,000 on any single bet, but over many repetitions, you profit $800 on average per bet.'
+      '40% of $50 is $20. 60% of $20 is $12. So you’re $8 ahead.',
+      '40% of $50 is $20. 60% of $20 is $12. So you’re $8 ahead.'
     ),
 
     // Step 5, Interactive Graph
@@ -562,24 +549,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order these investments from WORST to BEST expected value per $100 invested:',[
-      'Lottery ticket: -$50 EV per $100 (50% house edge)',
-      'American roulette: -$5.26 EV per $100 (5.26% house edge)',
-      'Savings account: +$1 EV per $100 (1% interest, no risk)',
-      'S&P 500 index: +$10 EV per $100 (10% historical average)',
-      'Ed Thorp\'s fund: +$20 EV per $100 (20% returns, low variance)',
-      'Medallion Fund: +$66 EV per $100 (66% returns, but you can\'t invest)'
+    ds('You put in $100. Go from the worst bet to the best.',[
+      'Throwing it in a fire',
+      'Lottery tickets',
+      'Roulette',
+      'Cash under your bed',
+      'A savings account',
+      'The stock market, for many years'
     ]),
 
     // Step 13, Scenario
-    sc('You\'re evaluating two investment strategies for your portfolio. Strategy A: 15% expected return, 30% volatility (Sharpe: 0.4). Strategy B: 10% expected return, 8% volatility (Sharpe: 0.88). Which should you choose?',[
-      {label:'Strategy A, higher expected return of 15% vs 10%',outcome:'Higher raw return doesn\'t mean better investment. At 30% volatility, you\'d experience regular 20-30% drawdowns. The low Sharpe ratio of 0.4 means you\'re not being adequately compensated for the risk.',correct:false},
-      {label:'Strategy B, better risk-adjusted returns (higher Sharpe ratio of 0.88)',outcome:'Correct. Strategy B delivers more return per unit of risk. With 8% volatility, drawdowns are manageable. You could even use moderate leverage on Strategy B to match Strategy A\'s return while still maintaining better risk-adjusted performance.',correct:true},
-      {label:'Neither, expected returns can\'t be predicted',outcome:'While exact returns can\'t be guaranteed, historical data and mathematical models can estimate expected returns and risk profiles. Making no decision is still a decision, with its own expected value implications.',correct:false}
+    sc('You need this money in a year. Fund A makes about 15% a year, but it could drop 30%. Fund B makes about 10%, and hardly ever drops (example).',[
+      {label:'Pick A, because 15% is more than 10%',outcome:'It might be. But if it drops 30% right before you need it, you’re stuck.',correct:false},
+      {label:'Pick B, because the ride is smoother',outcome:'Right. You give up a little, and you can count on the money being there.',correct:true},
+      {label:'Pick neither, because nobody knows the future',outcome:'That’s true, but you can still know which one is a safer bet.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('A bet with 60% win probability at even money (1:1 odds). What percentage of your bankroll should you wager according to the Kelly criterion?',0,50,20,'%'),
+    sl('You win 60 bets and lose 40. Each win makes you $1, and each loss costs you $1. How much are you ahead?', 0, 60, 20, '$', '$60 won minus $40 lost is $20.'),
 
     // Step 15, True/False
     tf([
@@ -603,15 +590,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario Question
-    q('Your friend says: "I made 50% on a single stock last year, my strategy is way better than your boring index fund that only made 10%." Using probability and risk-adjusted return concepts, what\'s the most accurate response?',
+    q('Your friend says, “I made 50% on one stock last year. I’m a genius!” What do you think?',
       [
-        'He\'s right, 50% beats 10% every single time, so a strategy that returns more this year is simply the better strategy and there is nothing further to analyze about how he actually got there',
-        'One year of high returns tells you nothing about the strategy\'s expected value or risk-adjusted quality, his Sharpe ratio is probably worse than the index fund, and he likely took massive concentrated risk to get that return',
-        'You should copy his strategy immediately and move your whole portfolio into the same stock, because a return that large is clear proof that he has found a repeatable edge worth following',
-        'Stock picking always beats index investing in the long run, so his result confirms the general rule that concentrated bets on single companies outperform broad diversified funds over time'
+        'They must be better at this than everybody else',
+        'One good year could be luck',
+        'That can’t be true, because nobody makes that much',
+        'They should put everything they have in that stock'
       ],
       1,
-      'A single year\'s return is one data point, useless for evaluating a strategy. His 50% return likely came from concentrating in one stock with enormous volatility. If that stock\'s expected return is 15% with 60% volatility, his Sharpe ratio is about 0.2, half the S&P 500\'s 0.4. He was lucky, not skilled. Over time, the law of large numbers will drag his actual returns toward the expected value, which is likely worse than the index on a risk-adjusted basis.'
+      'One flip can’t tell you if a coin is fair. One year can’t tell you if somebody’s good.'
     ),
 
     // Step 18, Simulation Finale
@@ -653,7 +640,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 20, Summary Cards
-    summaryCards('Probability & Expected Value', [
+    summaryCards('The Professor Who Beat Las Vegas', [
       { takeaway: 'Expected value is the foundation of rational investing', detail: 'EV = sum of (probability × outcome) for all possibilities. Positive EV means a decision is worth taking on average. Casinos, quant funds, and professional poker players all make decisions based on expected value.' },
       { takeaway: 'Risk-adjusted returns matter more than raw returns', detail: 'The Sharpe ratio measures return per unit of risk. A 12% return with 8% volatility (Sharpe: 1.0) is far better than 25% return with 50% volatility (Sharpe: 0.4). Ed Thorp\'s 20% return with minimal volatility produced one of the best Sharpe ratios in history.' },
       { takeaway: 'The Kelly criterion sizes bets optimally', detail: 'Kelly % = (bp - q) / b determines how much to risk on any positive-EV opportunity. Bet too little and you leave money on the table. Bet too much and you risk ruin. Most professionals use half-Kelly for extra safety.' }
@@ -661,7 +648,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 22, What's Next
     whatsNext(
-      'Probability & Expected Value',
+      'The Professor Who Beat Las Vegas',
       'Time Series Analysis',
       'You\'ll learn how to analyze financial data over time, stochastic processes, random walks, mean reversion, and the mathematical models that power quantitative trading strategies.',
       25
@@ -689,30 +676,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 3, TIME SERIES ANALYSIS
   // ═══════════════════════════════════════════════════════════════
-  L(3,'Time Series Analysis',40,[
+  L(3,'Why Wild Days Come in Bunches',40,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Time Series Analysis',
-      'In 2007, quant researchers at Goldman Sachs noticed that volatility clustering in credit default swap spreads was breaking historical patterns, a time series anomaly that foreshadowed the 2008 financial crisis months before it hit. Firms that read the signal early saved billions.',
-      'You\'ve learned what quant finance is and how probability gives you an edge. Now it\'s time to look at how data changes over time. You\'ll learn moving averages, trends, and how quants detect when market behavior is shifting, essential skills for turning historical data into predictions.',
+      'Why Wild Days Come in Bunches',
+      'On October 19, 1987, US stocks fell 20% in a day. The next day, they jumped 5%. The day after that, they jumped 9%.',
+      'Learn how to spot a pattern over time, and when it’s fake.',
       'S&P 500 daily returns with volatility clustering: calm periods interrupted by sudden high-volatility regimes (2005-2010)',
-      {
-        type: 'bars',
-        title: 'S&P 500 Daily Volatility (2005-2009)',
-        items: [
-          { label: '2005, Calm', value: 12, displayValue: '~0.6%', sprite: 'clock', explain: 'A typical day moved about six tenths of a percent, so a $10,000 position swung around $60 and back. A whole year of days like this is what teaches people that tomorrow looks like today.' },
-          { label: '2006, Calm', value: 15, displayValue: '~0.7%', sprite: 'hourglass', explain: 'Barely a hair above 2005, and that is the point: quiet years sit next to quiet years. If each day were truly independent of the last, calm would not stack up two years deep like this.' },
-          { label: '2007, Stirring', value: 32, displayValue: '~1.4%', sprite: 'crack', explain: 'Double 2006, in a year most people remember as normal. The size of the moves changed months before the direction did, which is the whole reason quants watch volatility as its own series.' },
-          { label: '2008, Cluster', value: 100, displayValue: '~4.2%', sprite: 'flame', explain: 'Seven times a 2005 day, and it did not arrive as one terrible afternoon. 4.2% was the average day for twelve months, so the crash was a season, not an event.' },
-          { label: '2009, Decay', value: 55, displayValue: '~2.0%', sprite: 'parachute', explain: 'Still triple 2005 a full year after the panic. Volatility does not snap back, it drains, and that slow drain is the part a model can actually forecast.' },
-        ],
-        footer: 'Big moves follow big moves, the GARCH effect.',
-        sentiment: 'negative', sprite: 'stock-ticker'
-      }
+      { type: 'bars', title: 'How Much Did Stocks Move?', items: [{ label: 'A normal day', value: 1, displayValue: 'About 1%', sprite: 'calendar', explain: 'Most days are kind of boring.' }, { label: 'October 19, 1987', value: 20, displayValue: 'Down 20%', sprite: 'chart-down', explain: 'It’s the worst day US stocks have ever had.' }, { label: 'October 20', value: 5, displayValue: 'Up 5%', sprite: 'chart-up', explain: 'That’s still huge.' }, { label: 'October 21', value: 9, displayValue: 'Up 9%', sprite: 'chart-up', explain: 'One wild day brings more wild days.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -754,44 +729,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Patterns in time',
-      'What Is Time Series Analysis?',
+      'Watch It Over Time',
       [
-        'A time series is data recorded over time: stock prices each day, GDP each quarter. Time series analysis hunts for patterns in it: trends, cycles, seasonality, and noise. Most finance data is time series data.',
-      'Prices are not purely random: returns show autocorrelation, so today\'s move hints at tomorrow\'s. Raw prices trend upward, but daily returns are roughly stationary, meaning steady average and spread. Converting prices to returns starts most quant models.'
+        'Write down a number every day, and you’ve got a time series. If its average stays about the same, it has stationarity.',
+        'If today looks like yesterday, that’s autocorrelation. And wild days come in bunches, like rainy days do. That’s volatility clustering.',
       ],
       [
-        { term: 'Time Series', definition: 'A sequence of data points indexed in time order. In finance, this includes daily stock prices, monthly economic indicators, or tick-by-tick trade data spanning milliseconds.', example: 'Apple\'s daily closing price from 2000 to 2025 is a time series of roughly 6,300 data points, each representing one trading day.' },
-        { term: 'Stationarity', definition: 'A statistical property where a time series has a constant mean, variance, and autocorrelation structure over time. Most statistical models require stationary input data.', example: 'S&P 500 prices are non-stationary (they trend upward), but daily log returns are approximately stationary, making them suitable for modeling.' },
-        { term: 'Autocorrelation', definition: 'The correlation of a time series with a lagged version of itself. Positive autocorrelation means today\'s high return predicts tomorrow\'s high return (momentum). Negative autocorrelation indicates mean reversion.', example: 'Daily stock returns show weak but significant autocorrelation. Monthly momentum (positive autocorrelation at 1-12 month lags) has been one of the most profitable quant strategies since the 1990s.' },
-        { term: 'Volatility Clustering', definition: 'The empirical observation that large price changes tend to follow large price changes, and small changes follow small changes, volatility is autocorrelated even when returns are not.', example: 'After a day where the S&P 500 moves 3%, the next several days are likely to see moves of 1-3% as well. This is why the 2008 crash wasn\'t a single day, it was months of elevated volatility.' }
+        { term: 'Time Series', definition: 'A number you write down over and over, like once a day.', example: 'Your parents mark your height on the wall every birthday.' },
+        { term: 'Stationarity', definition: 'The average and the ups and downs stay about the same over time.', example: 'July is about as hot every year. But you keep getting taller, so your height doesn’t count.' },
+        { term: 'Autocorrelation', definition: 'When today’s number gives you a hint about tomorrow’s.', example: 'If it’s 90 degrees today, it probably won’t snow tomorrow.' },
+        { term: 'Volatility Clustering', definition: 'Wild days follow wild days, and calm days follow calm days.', example: 'It’s like earthquakes. After a big one, you get more shaking.' }
       ],
       'Time series decomposition diagram: raw price series broken into trend component + seasonal component + cyclical component + residual noise. Arrows showing each component extracted.',
       undefined,
+      { type: 'comparison', title: 'Does the Average Stay Put?', rows: [{ label: 'Your height each year', value: 'No', explain: 'You keep growing.' }, { label: 'A stock’s price', value: 'No', explain: 'It can go from $1 to $200.' }, { label: 'How much a stock moves each day', value: 'Pretty much', explain: 'So that’s what people study.' }], sentiment: 'positive' },
       {
-        type: 'flow',
-        title: 'Time Series Decomposition',
-        nodes: [
-          { label: 'Raw price series', value: 'Messy, non-stationary', color: '#B862ED', sprite: 'bar-chart', explain: 'This is the only line anyone hands you, and it is the one no model can use. A price that climbs from $1 to $200 has a mean that never stops moving, so the average of the series says nothing about tomorrow.' },
-          { label: 'Trend component', value: 'Long-term direction', color: '#10B981', sprite: 'chart-up', explain: 'Pull this out and you have removed the exact thing that broke stationarity. What is left still wanders, but now it wanders around a fixed level instead of climbing away from you.' },
-          { label: 'Seasonal cycle', value: 'Repeating waves', color: '#F59E0B', sprite: 'calendar', explain: 'A wave with a length you already know: retail sales every December, gas demand every winter. Because the timing is public, it is the easiest piece to forecast and the hardest one to make money from.' },
-          { label: 'Residual noise', value: 'Random shocks', color: '#EF4444', sprite: 'dice', explain: 'Whatever survives after the other three are subtracted. Its sign has no memory, but its size does, and that leftover is precisely where the volatility clustering from the opening chart lives.' },
-        ],
-        footer: 'Raw = Trend + Season + Cycle + Noise',
-        sentiment: 'positive', sprite: 'arrow-split'
-      },
-      {
-        hint: 'Press each stage of the decomposition to see what gets pulled out of the raw price line and what is still sitting there afterwards.',
-        recap: 'One idea carries this lesson: the raw price series is unusable and its pieces are not. Split off the trend and the season and you are finally left with something that has a steady average, which is what every model from here needs. Lesson 2 gave you probability on independent draws. Time series is the case where the draws remember each other, and the proof is that the leftover noise still clusters long after the trend has been removed.',
+        recap: 'Look at how much things change, not just where they are. And if you find a pattern, test it on days you haven’t seen.',
       }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'Apple\'s stock price has risen from $1 to $200 over 25 years. Is this price series stationary? Why or why not?',
-      ['Yes, all price series are stationary because every stock trades around some long-run average value', 'No, the mean is constantly increasing (upward trend), violating the constant-mean requirement of stationarity', 'It depends entirely on the window you pick, since any series looks stationary over a short enough span', 'Yes, but only once you adjust the prices for inflation, which removes the upward drift from the data'],
+      'Apple’s stock went from $1 to $200 over 25 years. Did its average price stay about the same?',
+      ['Yes, because it’s still the same company', 'No, it kept on climbing', 'Yes, because $200 isn’t that much more', 'You can’t tell without a lot more math'],
       1,
-      'Correct! A stationary series must have a constant mean over time. Apple\'s price trend from $1 to $200 clearly violates this. To make it stationary, you would compute log returns (the percentage change each day), which fluctuate around a relatively stable mean. This is why quants model returns, not prices.',
-      'Not quite. Stationarity requires a constant mean, variance, and autocorrelation over time. Apple\'s price going from $1 to $200 means the mean is constantly rising, a clear violation. The fix: compute daily log returns, which are approximately stationary and suitable for modeling.'
+      'The average keeps going up. That’s why people look at how much it moved each day.',
+      'The average keeps going up. That’s why people look at how much it moved each day.'
     ),
   
     // Step 5, Interactive Graph
@@ -891,24 +854,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag & Sort
-    ds('Order the steps of a time series analysis workflow from first to last:',[
-      'Collect and clean the raw time series data (prices, volumes, etc.)',
-      'Test for stationarity using the Augmented Dickey-Fuller test',
-      'Apply differencing or log returns to achieve stationarity if needed',
-      'Analyze autocorrelation and partial autocorrelation functions (ACF/PACF)',
-      'Select and fit a model (e.g., ARIMA, GARCH) based on ACF/PACF patterns',
-      'Validate the model on out-of-sample data to check for overfitting'
+    ds('You want to find a pattern in a stock. What’s first?',[
+      'Collect the prices',
+      'Fix any mistakes in them',
+      'Work out how much it moved each day',
+      'Look for a pattern',
+      'Test it on days you haven’t seen',
+      'Keep checking that it still works'
     ]),
   
     // Step 13, Scenario
-    sc('You\'re a junior quant at a hedge fund. Your ARIMA model has been forecasting S&P 500 returns with a 52% accuracy rate, small but profitable at scale. Suddenly, the model\'s accuracy drops to 48% for two consecutive weeks. What should you do?',[
-      {label:'Ignore it, two weeks of underperformance is normal random variation',outcome:'Risky. While short-term underperformance can be noise, a sustained accuracy drop below 50% could signal a regime change. The 2007 Quant Meltdown started with similar subtle model degradation that was dismissed as noise.',correct:false},
-      {label:'Reduce position sizes while your team investigates whether market conditions have changed, preserve capital while diagnosing the issue',outcome:'Excellent. Reducing risk while investigating is the Renaissance approach. You preserve capital, maintain optionality, and can scale back up once you understand whether this is noise or a genuine regime change. This is exactly how top quant firms handled early 2020 COVID uncertainty.',correct:true},
-      {label:'Shut down the model completely and switch to a different strategy',outcome:'Overreaction. Abandoning a profitable model after two weeks of underperformance ignores the possibility of normal variation. Reducing position sizes is more measured than a complete shutdown.',correct:false}
+    sc('Your computer guesses if stocks will go up tomorrow. It’s usually right 52% of the time. For two weeks, it’s only been right 48% (example). What do you do?',[
+      {label:'Ignore it, because two weeks is nothing',outcome:'It could be bad luck. But if something changed, you’ll keep losing the same amount.',correct:false},
+      {label:'Bet less, and find out why',outcome:'Right. If it was bad luck, you can go back. If it’s broken, you saved your money.',correct:true},
+      {label:'Throw it out, and never use it again',outcome:'Two bad weeks can happen to a good plan. Look before you toss it.',correct:false}
     ]),
   
     // Step 14, Slider
-    sl('A stock\'s 50-day moving average just crossed above its 200-day moving average (a "golden cross"). Historically, what percentage of golden crosses have led to positive 6-month returns?',30,90,65,'%'),
+    sl('A stock was $10, $12, $14, $16 and $18 this week. What’s the average?', 5, 25, 14, '$', 'Add them up and you get $70. Split that by 5 days, and it’s $14.'),
   
     // Step 15, True/False
     tf([
@@ -933,15 +896,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('Your friend says: "I backtested a moving average crossover strategy and it returned 40% annually over the last 5 years. I\'m going to put my savings into it." What\'s the most important risk he\'s overlooking?',
+    q('Your friend says, “I tested my trick on the last 5 years. It made 40% a year!” What should worry you?',
       [
-        'Moving average crossover strategies simply do not work, so any backtest showing a 40% return must be a calculation error somewhere in his code rather than a real result he could ever repeat',
-        'Backtested returns often overstate real performance due to overfitting, look-ahead bias, and the absence of transaction costs, a model that works on historical data may fail in live trading',
-        'His only mistake is using too short a window, and the strategy is otherwise sound, so a backtest across thirty years instead of five would confirm the result and make it completely safe to fund',
-        'Five years is more than enough data for a reliable backtest, so the result is trustworthy and the only real risk he faces is not putting in enough money to take full advantage of the strategy'
+        'It doesn’t make enough money to be worth the work',
+        'They may have picked a trick that fit those years',
+        'Five years is too long, since stocks change every day',
+        'Nothing, because the test proves that it works'
       ],
       1,
-      'Backtesting is dangerously seductive. A strategy can appear profitable on historical data because: (1) overfitting, the parameters were tuned to match the specific historical pattern, which may not repeat, (2) look-ahead bias, using information that wasn\'t available at the time, (3) missing costs, real trading involves spreads, slippage, and commissions that erode returns. The 2007 Quant Meltdown proved that decades of backtested success could evaporate in days. Professional quants use rigorous out-of-sample testing and start with small live positions.'
+      'Try 100 tricks, and one will look great by luck. It has to work on days it’s never seen.'
     ),
   
     // Step 18, Simulation Finale
@@ -983,7 +946,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Time Series Analysis', [
+    summaryCards('Why Wild Days Come in Bunches', [
       { takeaway: 'Financial data is time-dependent', detail: 'Time series analysis reveals patterns invisible to point-in-time analysis: trends, autocorrelation, momentum, mean reversion, and volatility clustering. These patterns are small but exploitable at scale.' },
       { takeaway: 'Stationarity is the essential first step', detail: 'Raw prices are non-stationary (they trend). Converting to returns or applying differencing creates stationary data suitable for modeling. Skipping this step produces unreliable models.' },
       { takeaway: 'Backtesting is necessary but dangerous', detail: 'Models that look brilliant on historical data can fail catastrophically in live trading due to overfitting, regime changes, and crowded trades. Always validate on out-of-sample data and deploy gradually.' }
@@ -991,7 +954,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Time Series Analysis',
+      'Why Wild Days Come in Bunches',
       'Portfolio Optimization & Markowitz',
       'You\'ll learn how to combine multiple assets into an optimal portfolio using Harry Markowitz\'s Modern Portfolio Theory, the mathematical framework that won a Nobel Prize and revolutionized how trillions of dollars are invested.',
       35
@@ -1020,29 +983,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 4, PORTFOLIO OPTIMIZATION & MARKOWITZ
   // ═══════════════════════════════════════════════════════════════
-  L(4,'Portfolio Optimization & Markowitz',45,[
+  L(4,'Sell Ice Cream and Umbrellas',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Portfolio Optimization & Markowitz',
-      'In 1952, a 25-year-old PhD student named Harry Markowitz wrote a 14-page paper that would win the Nobel Prize and change how $100+ trillion in global assets are managed. His insight: diversification isn\'t just "don\'t put all your eggs in one basket", it can be mathematically optimized to get the maximum return for any level of risk.',
-      'You now understand expected value, probability, and how data changes over time. Next question: if you have multiple investments, how do you combine them for the best results? That\'s what portfolio optimization answers, and the math behind it won Harry Markowitz the Nobel Prize.',
+      'Sell Ice Cream and Umbrellas',
+      'In 1952, a 24-year-old student named Harry Markowitz wrote a short paper about mixing stocks. It won him a Nobel Prize.',
+      'Learn how two risky things can add up to a safer one.',
       'The efficient frontier: a curve showing optimal risk-return combinations, with individual assets scattered below',
-      {
-        type: 'comparison',
-        title: 'The Efficient Frontier',
-        rows: [
-          { label: 'Bonds (low risk)', value: '5% return / 5% σ', explain: 'Five points of return for five points of swing: one unit of risk buys exactly one unit of return. That ratio is the yardstick every other row here gets measured against.' },
-          { label: 'S&P 500', value: '10% / 15% σ', explain: 'Double the bond return costs you three times the swing. A 15 percent sigma means a normal year lands anywhere from minus 5 to plus 25, and you are expected to sit through all of it.' },
-          { label: 'Tech-heavy', value: '14% / 22% σ', explain: 'Four more points of return for seven more points of risk. Extra return keeps getting more expensive the higher you climb, which is what makes the last row look impossible.' },
-          { label: 'Markowitz Optimal', value: '12% / 9% σ ✦', explain: 'Set it beside the S&P row: two points more return with six points less risk. Nothing new was bought. The same assets were reweighted so their bad months stopped landing on the same dates.' },
-        ],
-        footer: 'Same risk, more return, math finds the curve.',
-        sentiment: 'positive',
-      }
+      { type: 'comparison', title: 'You Sell Ice Cream and Umbrellas', rows: [{ label: 'It’s sunny', value: 'You make $120', explain: '$100 from ice cream, and $20 from umbrellas.' }, { label: 'It’s raining', value: 'You make $120', explain: '$20 from ice cream, and $100 from umbrellas.' }, { label: 'You only sell ice cream', value: '$100, or $20', explain: 'Now you’re stuck checking the weather.' }], sentiment: 'positive' }
     ),
   
     // Step 2, Stakes Card
@@ -1087,33 +1039,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The frontier',
-      'Modern Portfolio Theory & The Efficient Frontier',
+      'Don’t Buy Things That Fall Together',
       [
-        'Before 1952, investors knew diversification helped but could not measure it. Harry Markowitz showed portfolio risk depends on correlation, how assets move together. Two risky assets can form a safer portfolio if their returns move in opposite directions.',
-      'The efficient frontier is the curve of best portfolios: highest return for each level of risk. Building it needs a covariance matrix, a table of how assets move together. For 500 stocks: 500 × 500 = 250,000 entries.'
+        'Do two things move together? That’s correlation. A table that checks every pair is a covariance matrix.',
+        'Mix things that don’t fall together, and you get a smoother ride. That’s modern portfolio theory (MPT). The best mix for each amount of risk is on the efficient frontier.',
       ],
       [
-        { term: 'Modern Portfolio Theory (MPT)', definition: 'The mathematical framework developed by Harry Markowitz in 1952 showing that an optimal portfolio maximizes expected return for a given level of risk by combining assets based on their expected returns, variances, and covariances.', example: 'A 60/40 stock/bond portfolio has historically delivered about 80% of stock returns with only 60% of the volatility, the "free lunch" of diversification.' },
-        { term: 'Efficient Frontier', definition: 'The set of portfolios that offer the highest expected return for every level of risk. Graphically, it\'s the upper boundary of the set of all possible portfolios plotted in risk-return space.', example: 'An investor wanting 10% expected return can find the portfolio on the efficient frontier that achieves this with the minimum possible risk, say 8% standard deviation instead of 15%.' },
-        { term: 'Covariance Matrix', definition: 'A matrix where each entry (i,j) represents the covariance between asset i and asset j. It captures how all assets in a portfolio move relative to each other, and is the fundamental input to portfolio optimization.', example: 'For 500 stocks, the covariance matrix has 250,000 entries. Estimating it from just 252 trading days of data creates huge estimation error, a key challenge in practice.' },
-        { term: 'Correlation', definition: 'A standardized measure of how two assets move together, ranging from -1 (perfect opposite movement) to +1 (perfect co-movement). 0 means no linear relationship.', example: 'Stocks and bonds have historically had a correlation around -0.2 to +0.3, meaning they often move in opposite directions, making the 60/40 portfolio an effective diversifier.' }
+        { term: 'Modern Portfolio Theory (MPT)', definition: 'Pick things that go well together, not just things that are good alone.', example: 'Five goalies is a bad soccer team, even if they’re all great.' },
+        { term: 'Efficient Frontier', definition: 'All the best mixes. You can’t make more without taking more risk.', example: 'It’s like the best deals in a store. For $5, nothing beats this one.' },
+        { term: 'Covariance Matrix', definition: 'A table that shows how every pair moves together.', example: 'It’s like a chart of who gets along with who at lunch.' },
+        { term: 'Correlation', definition: 'A score from -1 to 1 for how much two things move together.', example: 'Ice cream and sunscreen are close to 1. Ice cream and umbrellas are close to -1.' }
       ],
       'A scatter plot of many random portfolios in risk-return space, with the efficient frontier curve highlighted at the upper boundary. Individual assets plotted as labeled points below the frontier.',
       undefined,
       QA4_TEACH1,
       {
-        hint: 'Press any row in this table. Each number only means something next to the row above it, and I will tell you what that pair is actually trading away.',
-        recap: 'The line to keep: money adds up, risk does not. Lesson 2 gave you expected value, which you can add straight across, so a 50/50 mix of a 15 percent asset and a 10 percent asset expects 12.5 percent. Risk refuses to behave: that same 50/50 mix of a 25 and a 20 percent asset lands near 13.5 percent instead of 22.5, because correlation sits inside the formula and expected value has no such term. Everything Markowitz built stands in that gap.',
+        recap: 'Ask how things move together. A mix of things that don’t fall together gives you a smoother ride.',
       }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'Stock A has 15% expected return with 25% volatility. Stock B has 10% expected return with 20% volatility. Their correlation is -0.5. If you create a 50/50 portfolio, what happens to risk?',
-      ['Risk is exactly 22.5%, the simple average of the two volatilities, since correlation does not enter the formula', 'Risk is much lower than 22.5% because the negative correlation causes losses in one stock to be partially offset by gains in the other', 'Risk goes up, because holding two volatile assets always adds more uncertainty than holding just one of them', 'Risk falls to exactly 0%, because any negative correlation at all is enough to cancel out all portfolio risk'],
+      'Stock A swings 25%, and stock B swings 20%. They mostly move opposite ways. You own half of each. How much do you swing?',
+      ['22.5%, because that’s right in the middle', 'Less than 22.5%', '45%, because you add them together', '25%, the same as the wildest one'],
       1,
-      'Correct! With a correlation of -0.5, when Stock A falls, Stock B tends to rise (and vice versa). The portfolio risk is approximately 13.5%, far below the weighted average of 22.5%. This is the "free lunch" of diversification that Markowitz formalized. Negative correlation doesn\'t eliminate risk (that requires correlation of exactly -1), but it dramatically reduces it.',
-      'When two assets have negative correlation ($\\rho = -0.5$), their price movements partially cancel each other out. The portfolio standard deviation: $\\sigma_p = \\sqrt{w_A^2 \\sigma_A^2 + w_B^2 \\sigma_B^2 + 2 w_A w_B \\rho \\sigma_A \\sigma_B}$. The result (~13.5% risk) is much less than either asset alone. This is Markowitz\'s key insight, correlation determines how much diversification actually helps.'
+      'When one falls, the other one often goes up. They cancel some of it out.',
+      'When one falls, the other one often goes up. They cancel some of it out.'
     ),
   
     // Step 5, Interactive Graph
@@ -1212,24 +1163,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag & Sort
-    ds('Order the steps of Markowitz portfolio optimization from first to last:',[
-      'Estimate expected returns for each asset in the portfolio',
-      'Build the covariance matrix (how every asset pair moves together)',
-      'Define the optimization objective: maximize return for a given risk level',
-      'Solve the quadratic optimization problem to find optimal portfolio weights',
-      'Plot the efficient frontier showing all optimal risk-return combinations',
-      'Select a portfolio from the frontier based on your risk tolerance'
+    ds('You’re making a mix of stocks. What’s first?',[
+      'Guess how much each one could make',
+      'Check how they move together',
+      'Pick how much risk you can take',
+      'Find the best mix for that',
+      'Buy it',
+      'Check on it every year'
     ]),
   
     // Step 13, Scenario
-    sc('You manage a $10 million portfolio currently invested 100% in U.S. stocks. Your client wants to reduce risk by 30% while maintaining as much return as possible. Using Markowitz principles, what\'s the best approach?',[
-      {label:'Sell 30% of stocks and hold cash, this directly reduces risk by 30%',outcome:'Holding cash does reduce risk, but also reduces expected return proportionally. There\'s a better option: adding uncorrelated assets can reduce risk WITHOUT proportionally reducing return, the "free lunch" of diversification.',correct:false},
-      {label:'Add bonds, international stocks, and real estate to the portfolio, optimizing weights using the covariance matrix to minimize risk at the desired return level',outcome:'Perfect Markowitz application! By combining assets with low correlations, you can reduce portfolio risk by 30% while giving up far less than 30% in expected return. A well-constructed multi-asset portfolio might lose only 10-15% in return while achieving a 30% risk reduction.',correct:true},
-      {label:'Buy 30 different U.S. stocks instead of the current concentrated position',outcome:'Adding more U.S. stocks helps if you currently hold few stocks, but all U.S. equities are highly correlated (0.3-0.7). You\'d need to diversify across asset classes with low correlations to achieve significant risk reduction.',correct:false}
+    sc('All of your money is in US stocks. You want a smoother ride, but you still want it to grow. What do you do?',[
+      {label:'Sell a third of it, and keep the cash',outcome:'It’s smoother. But that cash hardly grows, so you give up a lot.',correct:false},
+      {label:'Mix in some bonds, and stocks from other places',outcome:'Right. They don’t all fall on the same day, so your ride gets smoother.',correct:true},
+      {label:'Buy 30 more US stocks',outcome:'On a bad day, most US stocks fall together. You’d have 30 more of the same thing.',correct:false}
     ]),
   
     // Step 14, Slider
-    sl('In a portfolio of 500 stocks, how many entries does the covariance matrix contain?',1000,500000,250000,' entries'),
+    sl('You own 10 stocks. You make a table with 10 rows and 10 columns to check every pair. How many boxes is that?', 10, 200, 100, ' boxes', '10 times 10 is 100. With 500 stocks, it’s 250,000!'),
   
     // Step 15, True/False
     tf([
@@ -1254,15 +1205,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('Your friend says: "I ran a Markowitz optimizer and it says to put 80% in one emerging market stock and 20% in gold. That\'s the optimal portfolio." What\'s most likely wrong?',
+    q('A computer says your best mix is 80% in one stock, and 20% in gold. What probably went wrong?',
       [
-        'Nothing is wrong, the optimizer is a mathematical tool and its output is always correct, so an 80% bet on one emerging market stock is genuinely the best portfolio he could possibly hold right now',
-        'The covariance matrix estimates are unreliable, likely based on too little data, causing the optimizer to produce extreme, unstable weights that will change dramatically with small input changes',
-        'Gold simply should never appear in any portfolio, so the real flaw is the 20% gold position and the 80% stock position is actually the sensible part of the optimizer\'s recommended allocation',
-        'Markowitz optimization only works for whole asset classes and never for individual stocks, so the entire result is meaningless and he should ignore the optimizer whenever single names are involved'
+        'Nothing, because computers don’t make mistakes',
+        'One bad guess gave you a crazy answer',
+        'It should have put more than half of it in gold',
+        'It forgot to look for stocks that pay you'
       ],
       1,
-      'This is a classic problem called "estimation error amplification." Markowitz optimization is extremely sensitive to input estimates. Small errors in expected returns or the covariance matrix get amplified into extreme portfolio weights. A slight overestimate of one stock\'s expected return or underestimate of its risk can cause the optimizer to allocate 80%+ to it. Professional quant firms use shrinkage estimators, position limits, and robust optimization to constrain weights and prevent this. If your optimizer produces extreme concentrated bets, the inputs are almost certainly wrong.'
+      'The computer believes whatever you tell it. If you guessed too high on one stock, it bets almost everything on it.'
     ),
   
     // Step 18, Simulation Finale
@@ -1304,7 +1255,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Portfolio Optimization & Markowitz', [
+    summaryCards('Sell Ice Cream and Umbrellas', [
       { takeaway: 'Diversification is mathematically provable', detail: 'Markowitz showed that combining assets with correlation < 1 reduces portfolio risk without proportionally reducing return. This "free lunch" depends on correlations, not just the number of holdings.' },
       { takeaway: 'The covariance matrix is everything', detail: 'Portfolio optimization outputs are only as good as the covariance matrix inputs. Estimation errors get amplified into extreme portfolio weights. Shrinkage estimators and position constraints are essential in practice.' },
       { takeaway: 'Crises break correlation assumptions', detail: 'LTCM proved that correlations spike during crises, exactly when diversification matters most. Modern practice requires stress-testing portfolios under crisis scenarios and using dynamic risk management.' }
@@ -1312,7 +1263,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Portfolio Optimization & Markowitz',
+      'Sell Ice Cream and Umbrellas',
       'Derivatives Pricing & Black-Scholes',
       'You\'ll learn the mathematical model that launched a trillion-dollar industry, the Black-Scholes equation for pricing options. Understand how a single formula transformed finance and earned the Nobel Prize.',
       40
@@ -1341,31 +1292,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 5, DERIVATIVES PRICING & BLACK-SCHOLES
   // ═══════════════════════════════════════════════════════════════
-  L(5,'Derivatives Pricing & Black-Scholes',50,[
+  L(5,'How to Put a Price on “Maybe”',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Derivatives Pricing & Black-Scholes',
-      'In 1973, Fischer Black, Myron Scholes, and Robert Merton published a formula that could price any option on any asset. Within a decade, the global derivatives market exploded from nearly nothing to trillions of dollars. Today, derivatives are a $600+ trillion market, larger than the entire global GDP, and the Black-Scholes formula remains at its core.',
-      'You\'ve built up probability, expected value, time series, and portfolio math. Now you\'re ready for the equation that changed everything: the Black-Scholes model. This is where quant finance really started, and understanding it unlocks how the $600 trillion derivatives market works.',
+      'How to Put a Price on “Maybe”',
+      'Pay $5, and a store holds $100 shoes for you for a month. What’s that promise worth? In 1973, three professors worked it out.',
+      'Learn what an option is, and why some cost so much.',
       'The Black-Scholes formula with its five inputs mapped to option price: stock price, strike price, time, risk-free rate, volatility',
-      {
-        type: 'grid',
-        title: 'Black-Scholes, 5 Inputs → 1 Fair Price',
-        items: [
-          { label: 'S, Stock price', value: 'underlying', color: '#10B981', sprite: 'stock-ticker', explain: 'S is the only input you can read off a screen this second. Everything else is either frozen into the contract or a guess about the future.' },
-          { label: 'K, Strike', value: 'agreed price', color: '#3B82F6', sprite: 'target', explain: 'K is written into the contract on day one and never moves again. The whole value of the option is just how far S ends up above this one frozen number.' },
-          { label: 'T, Time to expiry', value: 'years', color: '#F59E0B', sprite: 'hourglass', explain: 'T goes in as years, so 3 months is 0.25. Cutting the time in half does not cut the value in half: time value tracks the square root of T, so you keep about 70 percent of it.' },
-          { label: 'r, Risk-free rate', value: 'discounting', color: '#EF4444', sprite: 'bank', explain: 'At 4 percent, discounting a $100 strike three months out moves the price by about a dollar. That is why traders argue endlessly about volatility and almost never about r.' },
-          { label: 'σ, Volatility', value: 'the key input', color: '#B862ED', sprite: 'bolt', explain: 'Four of the five inputs are facts anyone can look up, and this one is not. So every disagreement about what an option is worth is really a disagreement about σ.' },
-          { label: 'C = SN(d₁) − Ke⁻ʳᵀN(d₂)', value: 'fair value', color: '#A451E6', sprite: 'scales', explain: 'Read it as two halves: SN(d₁) is the stock you expect to collect, Ke⁻ʳᵀN(d₂) is the cash you expect to hand over. The price is only the gap between them.' },
-        ],
-        footer: 'Revolutionized a $600+ trillion derivatives market.',
-        sentiment: 'positive', sprite: 'calculator'
-      }
+      { type: 'comparison', title: 'You Paid $5 to Hold $100 Shoes', rows: [{ label: 'Now they cost $130', value: 'You’re $25 ahead', explain: 'You buy them for $100, and you paid $5 to wait.' }, { label: 'They still cost $100', value: 'You lose $5', explain: 'You didn’t need to hold them.' }, { label: 'Now they cost $60', value: 'You lose $5', explain: 'Walk away! All you lose is the $5.' }], sentiment: 'positive' }
     ),
   
     // Step 2, Stakes Card
@@ -1399,45 +1337,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The equation',
-      'Understanding Options & Black-Scholes',
+      'Pay a Little to Decide Later',
       [
-        'An option is the right, not the duty, to buy (a call) or sell (a put) at a strike price before expiry. Apple at $180: a $200 call expiring in 3 months profits above $200, risking only the premium.',
-      'Black-Scholes prices a call from five inputs: stock price, strike, time, risk-free rate, volatility σ. Only σ is estimated. If 20% volatility matches the market price, implied volatility is 20%. The VIX tracks that across S&P 500 options.'
+        'Pay a little now, and you can buy later at today’s price, or walk away. That’s an option. The Black-Scholes model works out a fair price for it.',
+        'The jumpier the stock, the more it costs. How jumpy people think it’ll be is implied volatility. The Greeks show what moves the price.',
       ],
       [
-        { term: 'Option', definition: 'A derivative contract giving the holder the right, but not the obligation, to buy (call) or sell (put) an underlying asset at a specified strike price before or at expiration.', example: 'You buy a $150 call option on Apple expiring in June for $5. If Apple rises to $170, you profit $15 ($170-$150-$5). If Apple stays below $150, you lose only the $5 premium.' },
-        { term: 'Black-Scholes Model', definition: 'The Nobel Prize-winning mathematical formula for pricing European options based on five inputs: stock price, strike price, time to expiry, risk-free rate, and volatility.', example: 'With Apple at $180, strike $200, 3 months to expiry, 4% risk-free rate, and 25% volatility, Black-Scholes gives a call price of approximately $3.50.' },
-        { term: 'Implied Volatility', definition: 'The volatility level that, when plugged into the Black-Scholes formula, produces the current market price of an option. It represents the market\'s expectation of future volatility.', example: 'If a call option trades at $8 but Black-Scholes with 20% volatility prices it at $6, the implied volatility must be higher than 20%, perhaps 28%. The market is pricing in more expected movement.' },
-        { term: 'The Greeks', definition: 'Partial derivatives of the option price with respect to each input: Delta (stock price), Gamma (rate of delta change), Theta (time decay), Vega (volatility), Rho (interest rates).', example: 'A Delta of 0.60 means the option price moves $0.60 for every $1 move in the stock. Theta of -0.05 means the option loses $0.05 per day from time decay.' }
+        { term: 'Option', definition: 'The right to buy or sell at a set price later. You don’t have to.', example: 'You pay $5 to hold a pair of shoes. If you change your mind, you’re only out $5.' },
+        { term: 'Black-Scholes Model', definition: 'A famous formula for what an option should cost.', example: 'You put in the price, the time left and how jumpy it is. It gives you a number.' },
+        { term: 'Implied Volatility', definition: 'How much people think a stock will jump around.', example: 'Umbrellas cost more when everybody thinks it’s going to rain.' },
+        { term: 'The Greeks', definition: 'Numbers that show how an option’s price changes when something else does.', example: 'One of them, theta, shows how much you lose each day you wait.' }
       ],
       'Diagram showing the five Black-Scholes inputs flowing into the formula, with the option price as output. Below, a sensitivity chart showing how the option price changes as each input changes.',
       undefined,
+      { type: 'comparison', title: 'What Makes “Maybe” Cost More?', rows: [{ label: 'The stock jumps around more', value: 'It costs more', explain: 'You have a better shot at a big win.' }, { label: 'You get more time', value: 'It costs more', explain: 'A lot can happen in a year.' }, { label: 'Time’s running out', value: 'It costs less', explain: 'There aren’t many chances left.' }], sentiment: 'positive' },
       {
-        type: 'comparison',
-        title: 'Call Option Payoff (Strike $100)',
-        rows: [
-          { label: 'Stock at $80, OTM', value: '−$10 (premium lost)', explain: 'At $20 below the strike the option expires worthless and you are out the $10 premium. You lose the same $10 at $80, at $50 and at zero, so the floor is already in place here.' },
-          { label: 'Stock at $100, ATM', value: '−$10 (just premium)', explain: 'Landing exactly on the strike pays nothing: the right to buy at $100 when the stock is $100 is worth zero. Being perfectly right costs you the same $10 as being $20 wrong.' },
-          { label: 'Stock at $110, ITM', value: '+$0 (break-even)', explain: 'The option is finally worth $10, which is exactly what you paid for it. Break-even sits a full premium above the strike, so the stock has to clear $110, not $100, before you make a cent.' },
-          { label: 'Stock at $130, ITM', value: '+$20 profit', explain: 'The stock is 30 percent above the strike and $10 of risk turned into $20, a 200 percent return. That gearing is why a modest move in S throws the option price around so violently.' },
-          { label: 'Stock at $150, ITM', value: '+$40 profit', explain: 'Nothing caps this row: at $200 it is $90, at $300 it is $190. Compare the two ends of the column, the loss stops dead at $10 while the profit just keeps going.' },
-        ],
-        footer: 'Capped downside, unlimited upside.',
-        sentiment: 'positive',
-      },
-      {
-        hint: 'Press each row of this payoff table. It is the same $10 call every time, only the stock price changes, so watch where the loss stops and where the profit does not.',
-        recap: 'The loss is pinned at $10 across the first three rows and the last row has no ceiling, and that lopsided shape is what you are paying for. Four of the five inputs are facts you can look up, so the price of that shape comes down to σ. In lesson 4 volatility was the thing Markowitz taught you to diversify away. Here it is the product being sold.',
+        recap: 'An option is a small price for a “maybe.” You can be right about the stock, and still lose if you paid too much.',
       }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'The VIX ("fear index") jumps from 15 to 35 overnight. Based on what you know about implied volatility and Black-Scholes, what happens to option prices?',
-      ['Option prices fall, because rising fear scares buyers away and lower demand pushes premiums down', 'Option prices increase significantly, higher implied volatility is the key input driving option premiums higher', 'Nothing changes at all, since the VIX is just a sentiment gauge and is not actually a Black-Scholes input', 'Only put prices rise while call prices hold steady, because fear affects downside protection alone'],
+      'Everybody gets scared, and stocks start to jump around a lot. What happens to the price of options?',
+      ['It drops, because nobody wants to buy anything', 'It goes up, because a big jump is more likely', 'Nothing, because the stock is still the same', 'It goes to zero until people calm down'],
       1,
-      'Correct! The VIX is calculated from S&P 500 option implied volatilities. When it spikes from 15 to 35, it means the market expects much larger future price swings. In the Black-Scholes formula, higher volatility (σ) directly increases both call and put option prices because greater expected movement increases the probability of the option finishing profitably. Both calls and puts become more expensive.',
-      'The VIX measures implied volatility, the market\'s expectation of future price swings. In the Black-Scholes formula, volatility (σ) is the key driver of option prices. Higher volatility means greater expected movement, which increases the probability that options finish in-the-money. When VIX doubles, option premiums increase dramatically, both calls AND puts become more expensive.'
+      'The jumpier it is, the more a “maybe” is worth. It’s like buying an umbrella in a storm.',
+      'The jumpier it is, the more a “maybe” is worth. It’s like buying an umbrella in a storm.'
     ),
   
     // Step 5, Interactive Graph
@@ -1537,25 +1462,25 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag & Sort
-    ds('Order the evolution of derivatives pricing from earliest to most recent:',[
-      'Pre-1973: options priced by haggling and intuition, tiny illiquid market',
-      '1973: Black-Scholes formula published, CBOE opens for standardized options trading',
-      '1987: Black Monday, 22-sigma event proves fat tails exist, volatility smile emerges',
-      '1990s: Stochastic volatility models (Heston) developed to capture the smile',
-      '2000s: Exotic derivatives proliferate, CDOs, credit default swaps grow to trillions',
-      '2008: Financial crisis reveals mispriced derivatives, $600B+ in CDS losses',
-      '2010s, Now: Machine learning models refine volatility surfaces, $600T+ derivatives market'
+    ds('You can buy a $100 stock for $100. Which promise costs the least?',[
+      'One day, on a sleepy stock',
+      'One week, on a sleepy stock',
+      'One month, on a sleepy stock',
+      'Six months, on a sleepy stock',
+      'One year, on a sleepy stock',
+      'One year, on a jumpy stock',
+      'One year, on a wild stock'
     ]),
   
     // Step 13, Scenario
-    sc('You\'re an options trader. Apple stock is at $180 and earnings are in 3 days. Implied volatility on at-the-money options has spiked from 25% to 55%. A colleague says "Apple options are really expensive right now, we should sell them." What\'s the right analysis?',[
-      {label:'Agree, high implied volatility means options are overpriced and will decline after earnings due to "vol crush"',outcome:'This is the correct framework. Implied volatility typically overstates the actual post-earnings move. After earnings, whether Apple rises or falls, implied vol collapses to ~25-30%, crushing option prices. Selling options before earnings (via straddles/strangles) is a well-known strategy that profits from the volatility risk premium around events.',correct:true},
-      {label:'Disagree, high implied volatility means Apple will make a huge move, so buying options is the better trade',outcome:'High implied volatility doesn\'t guarantee a huge move, it means the market expects one. Historically, actual post-earnings moves tend to be smaller than what implied volatility prices in. Buying expensive options before earnings and watching them lose value from vol crush is a common retail trader mistake.',correct:false},
-      {label:'Ignore volatility entirely and just bet on whether Apple will beat earnings estimates',outcome:'Ignoring volatility when trading options is like ignoring temperature when cooking. The direction of the stock matters, but the change in implied volatility often matters more for option P&L. You could be right about Apple\'s direction and still lose money if vol crush erodes your option value.',correct:false}
+    sc('In 3 days, Apple will say how it’s doing. Options on it cost twice as much as usual. You think the news will be good. What should you know?',[
+      {label:'They’ll get cheaper once the news is out',outcome:'Right. After the news, there’s a lot less “maybe” left to pay for.',correct:true},
+      {label:'They cost a lot, so Apple will go up',outcome:'It only means people expect a big jump. It could go down just as fast.',correct:false},
+      {label:'The price doesn’t matter if you’re right',outcome:'It does. You can be right about Apple, and still lose because you paid too much.',correct:false}
     ]),
   
     // Step 14, Slider
-    sl('What was the approximate peak-to-trough VIX level during the 2020 COVID crash?',20,100,82,' VIX'),
+    sl('You pay $5 for the right to buy a stock for $100. How high does it have to go before you break even?', 90, 130, 105, '$', '$100 for the stock, plus the $5 you paid, is $105.'),
   
     // Step 15, True/False
     tf([
@@ -1580,15 +1505,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('An investor says: "I lost money on Tesla call options even though Tesla stock went up! That\'s impossible." Based on your understanding of the Greeks, what most likely happened?',
+    q('You bought an option on Tesla. Tesla went up a little, but you lost money! What happened?',
       [
-        'The broker must have made a booking error, because a call option simply cannot decline in value during a session where the underlying stock it tracks actually finished the day higher than it started',
-        'Implied volatility dropped (vol crush) and time decay (theta) together eroded more value than the stock\'s rise (delta) added, the investor was right on direction but wrong on volatility timing',
-        'Call options are mathematically guaranteed to gain value any time the stock rises, so a loss on a winning stock is impossible and the reported result has to be a mistake somewhere in the account',
-        'The option must have already expired worthless before the stock moved, since an expired contract is the only way a call position could ever show a loss while the underlying stock was climbing'
+        'The app must have made some kind of mistake',
+        'Time ran down, and it got less jumpy',
+        'Options only make money when a stock falls',
+        'You have to wait a whole year to get paid'
       ],
       1,
-      'This is extremely common and perfectly explains the loss. Suppose Tesla rises $5 (adding $2.50 via delta of 0.50). But simultaneously, implied volatility drops 10 points after an earnings announcement (subtracting $3.00 via vega of 0.30), and 5 days of time decay costs $1.00 (theta of -0.20). Net P&L: +$2.50 - $3.00 - $1.00 = -$1.50 loss despite the stock rising. This is why options traders must manage ALL the Greeks, not just directional exposure.'
+      'You paid for a “maybe.” Each day, there’s less of it left. A small move up couldn’t make up for that.'
     ),
   
     // Step 18, Simulation Finale
@@ -1630,7 +1555,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Derivatives Pricing & Black-Scholes', [
+    summaryCards('How to Put a Price on “Maybe”', [
       { takeaway: 'One formula launched a $600T market', detail: 'Black-Scholes prices European options using 5 inputs: stock price, strike, time, risk-free rate, and volatility. Before it, option prices were set by guesswork. After it, a trillion-dollar derivatives industry emerged.' },
       { takeaway: 'The Greeks are your risk dashboard', detail: 'Delta (price sensitivity), Theta (time decay), Vega (volatility sensitivity), and Gamma (delta acceleration) tell you exactly how an option position will behave. Managing all Greeks simultaneously is how professional market makers earn billions.' },
       { takeaway: 'The model is powerful but imperfect', detail: 'Black Monday proved that the normal distribution assumption underprices extreme events. The volatility smile is the market\'s permanent correction. Modern quant firms use Black-Scholes as a foundation and layer on stochastic volatility, jump-diffusion, and fat-tail adjustments.' }
@@ -1638,7 +1563,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Derivatives Pricing & Black-Scholes',
+      'How to Put a Price on “Maybe”',
       'Monte Carlo Methods in Finance',
       'You\'ll learn how to use random simulations to solve financial problems too complex for formulas, pricing exotic options, modeling portfolio risk, and stress-testing strategies across thousands of possible futures.',
       40
@@ -1667,30 +1592,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 6, MONTE CARLO METHODS IN FINANCE
   // ═══════════════════════════════════════════════════════════════
-  L(6,'Monte Carlo Methods in Finance',50,[
+  L(6,'Play It 10,000 Times and Count',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Monte Carlo Methods in Finance',
-      'When physicists working on the Manhattan Project needed to predict how neutrons would scatter through nuclear material, they invented a method of running thousands of random simulations and averaging the results. Decades later, Wall Street adopted the exact same technique to simulate thousands of possible market futures, and it now underpins trillions of dollars in risk management, options pricing, and portfolio analysis.',
-      'You\'ve learned to price options with Black-Scholes, but what about more complex scenarios with many possible outcomes? Monte Carlo simulation lets you model thousands of futures at once, think of it as stress-testing your portfolio against every possible version of tomorrow.',
+      'Play It 10,000 Times and Count',
+      'In 1946, a sick scientist was playing solitaire. What were his odds? The math was too hard. So why not play 100 games and count?',
+      'Learn how a computer can guess the future by playing it a lot.',
       'Monte Carlo simulation: 1,000 possible stock price paths fanning out from today, showing the full distribution of possible outcomes',
-      {
-        type: 'comparison',
-        title: 'Monte Carlo, 1,000 Simulated Paths',
-        rows: [
-          { label: 'Best 5% of paths', value: '+$180, $220', explain: 'Only 50 of the 1,000 paths land in this band. Nearly doubling your money is genuinely on the table, but it happens in one future out of twenty, so building a plan around it is building a plan around luck.' },
-          { label: 'Top quartile', value: '+$130, $180', explain: '250 paths finish in here. A gain of 30 to 80 percent is not exotic in this model, it is simply what one future in four looks like when the random draws break your way.' },
-          { label: 'Median path', value: '+$112', explain: 'This is the single number an ordinary forecast would report. Half of the 1,000 paths beat $112 and half fell short of it, so it marks the middle of the fan and promises nothing about where you actually land.' },
-          { label: 'Bottom quartile', value: '$70, $100', explain: '250 paths, a full quarter of the futures, finish below where they started. Same stock, same drift, same volatility as the winners above. The only difference is which random numbers came out.' },
-          { label: 'Worst 5%', value: '$40, $70', explain: '50 paths lose 30 to 60 percent of the money. A point forecast of $112 never shows you this row, and this row is the one that decides how much you can safely put in.' },
-        ],
-        footer: 'Each path = one possible future. Average = expected value.',
-        sentiment: 'positive',
-      }
+      { type: 'flow', title: 'How Often Do You Win? (Example)', nodes: [{ label: 'Play 1 game', value: 'You won!', sprite: 'dice', explain: 'So do you win 100% of the time? Nope.' }, { label: 'Play 10 games', value: 'You won 4', sprite: 'dice', explain: 'So it’s about 40%? Keep going.' }, { label: 'Play 100 games', value: 'You won 28', sprite: 'bar-chart', explain: 'Now you’re getting close.' }, { label: 'Play 10,000 games', value: 'You won 3,012', sprite: 'target', explain: 'It’s about 30%. Now you can trust it.' }] }
     ),
   
     // Step 2, Stakes Card
@@ -1724,45 +1637,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Random power',
-      'What Are Monte Carlo Methods?',
+      'Let the Computer Play',
       [
-        'Monte Carlo methods use repeated random sampling to solve mathematical problems that are too complex for analytical (closed-form) solutions. The core idea is beautifully simple: if you can simulate a process randomly, run the simulation thousands or millions of times, and average the results, you get an accurate answer. It\'s named after the Monte Carlo Casino in Monaco, a nod to the role of randomness.',
-        'In finance, Monte Carlo simulation models a stock\'s future price as a random process (typically GBM). For each time step: $$S_{t+\\Delta t} = S_t \\cdot \\exp\\left[(\\mu - \\tfrac{\\sigma^2}{2})\\Delta t + \\sigma\\sqrt{\\Delta t} \\cdot Z\\right]$$ where $Z \\sim N(0,1)$. Repeat this for 10,000 paths and you get 10,000 possible futures. The average of the final prices gives you the expected value; the distribution tells you the range of possible outcomes and their probabilities.',
-        'The power of Monte Carlo becomes apparent with complex problems. Consider pricing an option that depends on the average stock price over its lifetime (an "Asian option") or the maximum of 5 different stocks (a "rainbow option"). No closed-form formula exists for these. But with Monte Carlo, you just simulate 10,000 paths, compute the payoff for each path, and average them. The same technique handles portfolio risk, retirement planning, project valuation, and any problem where outcomes are uncertain.'
+        'Is the math too hard? Let a computer play it thousands of times, and count. That’s a Monte Carlo simulation. A random number generator rolls the dice.',
+        'For stocks, each day is a random step. That’s geometric Brownian motion (GBM). The more you play, the closer you get. That’s convergence.',
       ],
       [
-        { term: 'Monte Carlo Simulation', definition: 'A computational technique that uses repeated random sampling to model the probability of different outcomes in complex systems. Named after the Monte Carlo Casino for its reliance on randomness.', example: 'To price an exotic option, simulate 100,000 possible stock price paths, calculate the option payoff for each path, and average the results. The average converges to the true fair value as the number of simulations increases.' },
-        { term: 'Geometric Brownian Motion (GBM)', definition: 'The standard mathematical model for stock price movements in Monte Carlo simulation. Assumes returns are normally distributed with a drift (expected return) and volatility component, plus a random shock each time step.', example: 'Tomorrow\'s price = Today\'s price × e^(drift + volatility × random_number). Repeating this for 252 days creates one annual price path. Run it 10,000 times for a full simulation.' },
-        { term: 'Random Number Generator', definition: 'An algorithm that produces sequences of numbers that approximate the properties of truly random numbers. The quality of Monte Carlo results depends on the quality of random number generation.', example: 'The Mersenne Twister algorithm generates pseudo-random numbers with a period of 2^19937-1, so many unique numbers that the sequence won\'t repeat in the lifetime of the universe.' },
-        { term: 'Convergence', definition: 'The property that as the number of Monte Carlo simulations increases, the estimated value approaches the true value. Accuracy improves proportionally to the square root of the number of simulations.', example: '100 simulations might estimate an option price at $10 ± $2. 10,000 simulations narrow it to $10 ± $0.20. 1,000,000 simulations give $10 ± $0.02. Each 100x increase in simulations improves accuracy by 10x.' }
+        { term: 'Monte Carlo Simulation', definition: 'You play something out thousands of times, and see what usually happens.', example: 'It’s named after a casino in Monaco. The scientist’s uncle loved to gamble there.' },
+        { term: 'Geometric Brownian Motion (GBM)', definition: 'A simple way to fake a stock’s path, one random step at a time.', example: 'Flip a coin each day. Heads, the stock goes up 1%. Tails, it goes down 1%.' },
+        { term: 'Random Number Generator', definition: 'A program that rolls dice really, really fast.', example: 'It’s how a video game decides what’s in the chest.' },
+        { term: 'Convergence', definition: 'Your answer gets closer to the truth as you play more.', example: 'Ask 5 kids their favorite food, and you might miss. Ask 5,000, and you’ll be close.' }
       ],
       'Flowchart: Start → Generate random numbers → Simulate price path → Calculate payoff → Repeat N times → Average all payoffs → Option price. Arrow showing convergence as N increases.',
       undefined,
+      { type: 'bars', title: 'You Flip a Coin. How Far Off Are You?', items: [{ label: '100 flips', value: 5, displayValue: 'About 5%', sprite: 'coin', explain: 'You might get 45 heads, or 55.' }, { label: '400 flips', value: 2.5, displayValue: 'About 2.5%', sprite: 'coin', explain: 'It takes 4 times the flips to get twice as close.' }, { label: '10,000 flips', value: 0.5, displayValue: 'About 0.5%', sprite: 'coin', explain: 'Now you’re really close to half.' }], sentiment: 'positive' },
       {
-        type: 'comparison',
-        title: 'Monte Carlo Convergence',
-        rows: [
-          { label: 'N = 100 sims', value: '$10 ± $2.00', explain: 'A band of $2.00 around a $10 option is 20 percent wide. You cannot quote a price off this. All 100 runs told you is that the true answer sits somewhere between $8 and $12.' },
-          { label: 'N = 1,000 sims', value: '$10 ± $0.63', explain: 'Ten times the computing cut the error from $2.00 to $0.63, which is about 3.2 times better rather than 10 times better. The gap between 10 and 3.2 is the square root quietly taking its cut.' },
-          { label: 'N = 10,000 sims', value: '$10 ± $0.20', explain: 'Here is the whole rule in one row: 100 times the simulations of the first line bought exactly 10 times the accuracy, $2.00 down to $0.20. Accuracy is priced in squares.' },
-          { label: 'N = 100,000 sims', value: '$10 ± $0.06', explain: 'The last 90,000 runs bought you $0.14. You spent nine times more compute than the entire $0.20 estimate cost, just to pull the band from 20 cents in to 6.' },
-        ],
-        footer: 'Error ∝ 1/√N, 100× sims → 10× more accurate.',
-        sentiment: 'positive',
-      },
-      {
-        hint: 'Press any row of this table and I will show you what those extra simulations actually bought you in cents.',
-        recap: 'Every row is the same rule: error falls with the square root of the number of runs, so 100 times the compute buys 10 times the accuracy and never more than that. In lesson 5, Black-Scholes handed you the $10 in one line of algebra for free. Monte Carlo has to buy that same $10 one decimal at a time, which is why you reach for it only when no formula exists.',
+        recap: 'When the math’s too hard, play it out and count. But the answer is only as good as the rules you gave it.',
       }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'A Monte Carlo simulation using 100 trials estimates an option price at $10.00 with an error of ±$2.00. If you increase to 10,000 trials (100× more), what approximately happens to the error?',
-      ['Error stays near ±$2.00, since adding trials only changes which random paths you draw, not the precision', 'Error decreases to ±$0.20, accuracy improves by the square root of the increase in trials (√100 = 10× more accurate)', 'Error decreases to ±$0.02, accuracy improves proportionally to the number of trials, so 100× trials means 100× precision', 'Error increases because more random draws add more noise, so a larger simulation is actually a less reliable one'],
+      'You play it 100 times, and your answer is off by $2. Then you play it 10,000 times. About how far off are you now?',
+      ['Still $2, because it’s the same game', '20 cents', '2 cents, because you played 100 times more', 'Nothing, because 10,000 is a lot'],
       1,
-      'Correct! Monte Carlo error decreases proportionally to 1/√N, where N is the number of simulations. Going from 100 to 10,000 trials is a 100× increase, so accuracy improves by √100 = 10×. The error goes from ±$2.00 to ±$0.20. This "square root convergence" is a fundamental property of Monte Carlo methods, to cut error in half, you need 4× the simulations.',
-      'Monte Carlo accuracy follows the 1/√N rule. Increasing simulations by 100× (from 100 to 10,000) improves accuracy by √100 = 10×, reducing error from ±$2.00 to ±$0.20. This means cutting error in half requires quadrupling the number of simulations, a key practical consideration when deciding computational budgets.'
+      'Play 100 times more, and you get 10 times closer. $2 split by 10 is 20 cents.',
+      'Play 100 times more, and you get 10 times closer. $2 split by 10 is 20 cents.'
     ),
   
     // Step 5, Interactive Graph
@@ -1861,24 +1761,24 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag & Sort
-    ds('Order the steps of a Monte Carlo option pricing simulation from first to last:',[
-      'Define the model: choose geometric Brownian motion with drift μ and volatility σ',
-      'Generate random numbers from a standard normal distribution for each time step',
-      'Simulate one complete price path from today to option expiration',
-      'Calculate the option payoff at expiration for that simulated path',
-      'Repeat steps 2-4 for N = 10,000+ paths',
-      'Average all payoffs and discount to present value, this is the Monte Carlo option price'
+    ds('How do you play out the future on a computer? What’s first?',[
+      'Pick the rules',
+      'Roll the dice for one try',
+      'Write down how it ended',
+      'Do that 10,000 times',
+      'Take the average',
+      'Check it against real life'
     ]),
   
     // Step 13, Scenario
-    sc('You\'re a risk manager at a bank. Your Monte Carlo VaR model, using 10,000 simulations and normal distribution assumptions, reports a 1-day 99% VaR of $25 million. In the past quarter, there have been 3 days where losses exceeded $25 million (out of 63 trading days). What does this tell you?',[
-      {label:'Nothing unusual, 3 exceedances in 63 days is normal',outcome:'At 99% confidence, you\'d expect about 0.63 exceedances per quarter (1% × 63 days). Three exceedances is nearly 5× the expected rate, a strong signal that the model is underestimating risk. The model is almost certainly broken.',correct:false},
-      {label:'The model is significantly underestimating risk, 3 exceedances at 99% confidence in 63 days is ~5× the expected rate, suggesting the distribution assumptions are wrong (likely fat tails) or correlations have changed',outcome:'Excellent analysis. At 99% VaR, you expect ~0.63 exceedances per quarter. Three exceedances has a probability of roughly 1% under the model, strong evidence of model failure. The most common causes: (1) real returns have fatter tails than the assumed normal distribution, or (2) correlations have increased, compounding risk. You need to investigate and update the model immediately.',correct:true},
-      {label:'Increase the number of simulations from 10,000 to 100,000 to get a more accurate VaR',outcome:'More simulations improve the precision of the VaR estimate under the current model, but the problem isn\'t simulation precision, it\'s the model itself. If your model assumes normal distributions but reality has fat tails, 100,000 simulations of the wrong model will give you a very precise wrong answer.',correct:false}
+    sc('Your computer says you’ll lose $25 million only 1 day out of 100. It just happened 3 times in 3 months (example). What do you do?',[
+      {label:'Nothing, because bad luck happens',outcome:'You should see that less than once in 3 months. Three times is a warning.',correct:false},
+      {label:'Fix the rules, because real life is wilder',outcome:'Right. The computer thinks bad days are rare. They aren’t, so change what you tell it.',correct:true},
+      {label:'Play it a million times, not 10,000',outcome:'You’d get the same wrong answer, just with more numbers after the dot.',correct:false}
     ]),
   
     // Step 14, Slider
-    sl('JPMorgan runs Monte Carlo simulations nightly across their balance sheet. Approximately how many Monte Carlo scenarios does a major bank typically simulate for their firm-wide VaR calculation?',1000,1000000,100000,' scenarios'),
+    sl('You play out 1,000 futures. You lose money in 250 of them. What’s your chance of losing money?', 5, 60, 25, '%', '250 out of 1,000 is 1 out of 4. That’s 25%.'),
   
     // Step 15, True/False
     tf([
@@ -1903,15 +1803,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Applied Scenario Question
-    q('A quant says: "Our Monte Carlo model uses 1 million simulations with geometric Brownian motion and produces a VaR number with very tight confidence intervals. The model must be accurate." What\'s the critical flaw in this reasoning?',
+    q('Your friend says, “I ran it a million times, so I must be right!” What did they miss?',
       [
-        'One million simulations is too few for a real portfolio, a true VaR estimate needs at least a billion paths, and the tight confidence interval here is just an illusion created by an undersized and underpowered simulation run',
-        'A precise estimate of the wrong model is still wrong, if the model assumptions are flawed (e.g., normal distributions instead of fat tails, or constant correlations), 1 million simulations of the wrong model gives a very precise wrong answer',
-        'Monte Carlo can never produce tight confidence intervals no matter how many paths you run, so any model claiming a narrow VaR band must be reporting a fabricated number rather than a genuine simulation output you can trust',
-        'VaR is always accurate once you use geometric Brownian motion, because that model is mathematically exact, so the only thing that ever matters for accuracy is running enough simulations to shrink the confidence interval down'
+        'A million isn’t enough, so they need a billion',
+        'If the rules are wrong, so is the answer',
+        'They should have worked it out on paper first',
+        'Nothing, because a million is a lot of tries'
       ],
       1,
-      'This is the most important lesson in computational finance: precision is not the same as accuracy. Monte Carlo with 1 million simulations produces very precise estimates of whatever model you\'re simulating. But if the model assumes normally-distributed returns (ignoring fat tails) and constant correlations (ignoring crisis dynamics), the precise output is precisely wrong. As the saying goes: "All models are wrong, but some are useful." The 2008 crisis proved that precisely calibrated VaR models with flawed assumptions can produce catastrophically misleading risk estimates.'
+      'You can measure your room a million times. If the ruler’s broken, you’re still wrong.'
     ),
   
     // Step 18, Simulation Finale
@@ -1953,7 +1853,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 19, Summary Cards
-    summaryCards('Monte Carlo Methods in Finance', [
+    summaryCards('Play It 10,000 Times and Count', [
       { takeaway: 'Random simulation solves unsolvable problems', detail: 'Monte Carlo uses thousands of random simulations to solve problems too complex for formulas, pricing exotic options, calculating portfolio VaR, and stress-testing under thousands of possible futures. Born in nuclear physics, it\'s now essential on Wall Street.' },
       { takeaway: 'Accuracy costs computation: error ∝ 1/√N', detail: 'Halving the error requires 4× the simulations. This makes variance reduction techniques (antithetic variates, importance sampling) as valuable as raw computing power. Smart simulation design matters as much as simulation count.' },
       { takeaway: 'Precise doesn\'t mean accurate', detail: 'A million simulations of the wrong model gives a very precise wrong answer. The 2008 crisis and London Whale incident proved that model assumptions (fat tails, correlations, regime changes) matter far more than simulation count. Always question the model, not just the output.' }
@@ -1961,7 +1861,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 20, What's Next
     whatsNext(
-      'Monte Carlo Methods in Finance',
+      'Play It 10,000 Times and Count',
       'Factor Models & Alpha Generation',
       'You\'ll learn how quant funds decompose stock returns into systematic risk factors, value, momentum, size, quality, and how they isolate alpha (true skill) from beta (market exposure). This is how firms like AQR, Two Sigma, and Dimensional Fund Advisors build billion-dollar strategies.',
       40
@@ -1989,30 +1889,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 7, FACTOR MODELS & ALPHA GENERATION
   // ═══════════════════════════════════════════════════════════════
-  L(7,'Factor Models & Alpha Generation',50,[
+  L(7,'Good Surfer, or Big Wave?',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Factor Models & Alpha Generation',
-      'AQR Capital Management built a $140 billion empire by proving that most "genius" stock picks are actually just exposure to a handful of measurable risk factors, and that true alpha, the holy grail of investing, is far rarer than Wall Street wants you to believe.',
-      'You can now build optimized portfolios, price derivatives, and run simulations. But how do you know if your returns come from skill or just riding the market? Factor models decompose returns into their sources, separating genuine alpha from disguised beta. This is how quant funds prove their strategies actually work.',
+      'Good Surfer, or Big Wave?',
+      'A fund made 20% last year. Wow! But funds that just copy the market made 17%. So was it a good surfer, or a big wave?',
+      'Learn how to tell skill from a lucky ride.',
       'Decomposition chart showing a hedge fund\'s 18% return broken into market beta (8%), value factor (3%), momentum factor (4%), and true alpha (3%)',
-      {
-        type: 'stack',
-        title: 'Decomposing an 18% Hedge Fund Return',
-        total: 'Total Return: 18%',
-        segments: [
-          { label: 'Market beta', value: '+8%', percent: 44, color: '#3B82F6', explain: 'Eight of the eighteen points came from simply holding stocks while the market went up, so almost half the headline number was earned by showing up.' },
-          { label: 'Value factor', value: '+3%', percent: 17, color: '#A451E6', explain: 'This 3% came from leaning toward cheap stocks, and you can buy that same lean in a value ETF for about a tenth of a percent a year.' },
-          { label: 'Momentum factor', value: '+4%', percent: 22, color: '#B862ED', explain: 'Momentum paid more than value this year, 4% against 3%, and it is the line that flips fastest: in a different year this is often the negative one.' },
-          { label: 'True alpha', value: '+3%', percent: 17, color: '#10B981', explain: 'Only 3 points of the 18 are left once the three factors are counted, so about one sixth of that impressive return is what the manager actually added.' },
-        ],
-        footer: 'Only 3% is genuine skill, the rest is factor exposure.',
-        sentiment: 'positive',
-      }
+      { type: 'bars', title: 'Where Did the 20% Come From? (Example)', items: [{ label: 'The whole market', value: 10, displayValue: '10%', sprite: 'chart-up', explain: 'Everybody got this.' }, { label: 'Buying cheap stocks', value: 3, displayValue: '3%', sprite: 'price-tag', explain: 'Cheap stocks did well.' }, { label: 'Buying what’s hot', value: 4, displayValue: '4%', sprite: 'flame', explain: 'Stocks on a roll kept rolling.' }, { label: 'What’s left', value: 3, displayValue: '3%', sprite: 'star', explain: 'This could be skill.' }], sentiment: 'positive' }
     ),
   
     // Step 2, Stakes Card
@@ -2050,45 +1938,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide (Core Concept)
     teachingSlide(
       'The framework',
-      'Factor Models: The DNA of Returns',
+      'Take Away the Wave',
       [
-        'A factor model explains returns as exposure to common risk factors plus a leftover piece. The simplest is CAPM: return equals the risk-free rate plus beta times the market return, plus an error. One factor misses a lot.',
-      'Fama and French added size and value in 1993. Carhart added momentum in 1997. Alpha is what\'s left after factors: a 15% return with a 12% factor prediction means 3% alpha. Most hedge fund alpha vanishes once factors are counted.'
+        'A factor model splits up what a fund made. How much came from the market? How much came from buying cheap stocks, or small ones?',
+        'Beta is how hard the market pushes you. A factor loading is how hard anything else does. What’s left over is alpha. That could be skill.',
       ],
       [
-        { term: 'Factor Model', definition: 'A mathematical model that explains an asset\'s returns as the sum of exposures to common risk factors (like market, size, value, momentum) plus an idiosyncratic residual.', example: 'R = Rf + β₁(Market) + β₂(Size) + β₃(Value) + β₄(Momentum) + α. Each beta measures the portfolio\'s sensitivity to that factor.' },
-        { term: 'Alpha', definition: 'The excess return of an investment relative to what a factor model predicts. It represents the manager\'s skill, the return unexplained by systematic risk exposures.', example: 'A fund returning 14% when its factor exposures predict 11% has alpha of +3%. Renaissance\'s Medallion Fund has generated massive alpha, returns far exceeding any factor model\'s prediction.' },
-        { term: 'Beta', definition: 'A measure of an asset\'s sensitivity to a particular risk factor. A market beta of 1.2 means the asset moves 1.2% for every 1% move in the market.', example: 'A tech growth stock might have a market beta of 1.3, size beta of -0.4 (large cap), and value beta of -0.6 (growth not value), fully decomposing its risk profile.' },
-        { term: 'Factor Loading', definition: 'The coefficient (beta) measuring how much exposure a portfolio has to a given factor. Higher loadings mean more sensitivity to that factor\'s returns.', example: 'A small-cap value portfolio might have a size loading of +0.8 and a value loading of +0.6, meaning it\'s heavily tilted toward both factors.' }
+        { term: 'Factor Model', definition: 'A way to split up where your gains came from.', example: 'You ran fast today. How much was you, and how much was the wind?' },
+        { term: 'Alpha', definition: 'What’s left after you take away what the market gave you.', example: 'You made 12%. The market gave you 10%. So your alpha is 2%.' },
+        { term: 'Beta', definition: 'How much you move when the whole market moves.', example: 'Your beta is 2. When the market goes up 5%, you go up 10%.' },
+        { term: 'Factor Loading', definition: 'How much you move when one kind of stock does well.', example: 'You own a lot of small companies. When they do well, so do you.' }
       ],
       'Multi-factor regression diagram showing portfolio returns decomposed into market, size, value, momentum, and alpha components with coefficient weights',
       undefined,
+      { type: 'comparison', title: 'Beta: How Big Is Your Wave?', rows: [{ label: 'Beta of 0.5', value: 'Half as much', explain: 'The market falls 10%, and you fall 5%.' }, { label: 'Beta of 1', value: 'The same', explain: 'You move with the market.' }, { label: 'Beta of 2', value: 'Twice as much', explain: 'The market falls 10%, and you fall 20%. Ouch.' }], sentiment: 'positive' },
       {
-        type: 'comparison',
-        title: 'Multi-Factor Decomposition',
-        rows: [
-          { label: 'β₁ · Market', value: '1.1, systematic risk', explain: 'A beta of 1.1 means a 10% market year gives this portfolio 11% before anything else happens, and a 10% crash takes 11% back.' },
-          { label: 'β₂ · SMB (size)', value: '0.4, small-minus-big', explain: '0.4 is a partial tilt, not a full bet: if small caps beat large caps by 3%, this loading adds 1.2 points, not the whole 3.' },
-          { label: 'β₃ · HML (value)', value: '0.3, high-minus-low B/M', explain: 'Value is the lightest tilt here at 0.3, which is why the decade from 2010 to 2020, when value lost badly, would have scratched this portfolio rather than wrecked it.' },
-          { label: 'β₄ · MOM (momentum)', value: '0.2, winners minus losers', explain: 'A 0.2 loading against a 5% momentum year is worth 1 point. Four separate loadings stacked together explain far more than any one of them alone.' },
-          { label: 'α, Pure skill', value: '+2.1%', explain: 'Add the four factor contributions and 2.1% is all that is left unexplained. It is the smallest number on the board, and it is the only one you cannot buy somewhere else.' },
-        ],
-        footer: '85% of returns explained by factors, only 15% is true alpha.',
-        sentiment: 'positive',
-      },
-      {
-        hint: 'Press any of the four beta rows to see what that loading is actually worth in percentage points, then press the alpha row to see what is left over.',
-        recap: 'The lesson lives in the bottom row: loadings of 1.1, 0.4, 0.3 and 0.2 explain 85% of the return, and 2.1% is the remainder. Lesson 4 showed that shared movement between assets is the risk you cannot diversify away. Factor models take that same shared movement, give each piece a name and a price you can buy cheaply, and alpha is only whatever survives the subtraction.',
+        recap: 'Before you pay somebody for skill, take away what the market gave them. A big wave makes anybody look good.',
       }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'A hedge fund earned 20% last year. A factor model using market, size, value, and momentum factors predicts the fund should have earned 17% based on its exposures. What is the fund\'s alpha?',
+      'A fund made 20%. Anybody taking the same risks would’ve made 17%. What’s its alpha?',
       ['20%', '17%', '3%', '37%'],
       2,
-      'Correct! Alpha = Actual Return - Factor-Predicted Return = 20% - 17% = 3%. This 3% represents genuine skill, returns that can\'t be explained by exposure to known risk factors. The other 17% came from the fund\'s systematic risk exposures.',
-      'Not quite. Alpha is the residual return after subtracting what factor exposures predict. Alpha = 20% (actual) - 17% (predicted by factors) = 3%. The bulk of the return (17%) came from systematic risk factors, not manager skill.'
+      'Take away the 17% that anybody could get. The 3% that’s left is alpha.',
+      'Take away the 17% that anybody could get. The 3% that’s left is alpha.'
     ),
   
     // Step 5, Interactive Graph
@@ -2176,23 +2051,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag & Sort
-    ds('Rank these steps for decomposing a fund\'s returns using factor analysis (first to last):', [
-      'Collect the fund\'s historical returns and factor return data',
-      'Run a multi-factor regression of fund returns against factor returns',
-      'Extract the factor loadings (betas) from the regression coefficients',
-      'Calculate factor-predicted returns: sum of (beta × factor return) for each period',
-      'Compute alpha as the average difference between actual and predicted returns'
+    ds('Is a fund good, or just lucky? What do you do first?', [
+      'Get what the fund made each month',
+      'Get what the market made each month',
+      'See how much they move together',
+      'Take away what the market gave it',
+      'Look at what’s left'
     ]),
   
     // Step 13, Scenario Choice
-    sc('You manage a pension fund and a hedge fund pitches you their "alpha-generating" strategy. They earned 22% last year. How do you evaluate their claim?', [
-      { label: 'Invest immediately, 22% is amazing!', outcome: 'Without factor analysis, you might be paying 2-and-20 fees for returns you could replicate with cheap ETFs. The 22% could be 100% factor exposure.', correct: false },
-      { label: 'Run a factor regression to decompose the 22% into factor exposures and true alpha', outcome: 'Smart! The regression reveals 19% comes from market, size, and momentum factors, the true alpha is only 3%. You could replicate 19% with ETFs at 0.1% fees and only pay hedge fund fees for the 3% genuine alpha.', correct: true },
-      { label: 'Compare to the S&P 500, if it beat the index, it\'s a good fund', outcome: 'A single benchmark comparison misses the point. A high-beta fund will beat the S&P in up markets but that\'s just leverage, not skill. Factor models provide a far more precise evaluation.', correct: false }
+    sc('Somebody wants to run your money. “We made 22% last year!” They charge a lot. What do you do?', [
+      { label: 'Sign up right now, because 22% is amazing', outcome: 'It might’ve been a big wave. You could be paying a lot for a cheap ride.', correct: false },
+      { label: 'Ask what you’d get with the same risk', outcome: 'Right. If a cheap fund could’ve made 19%, they only added 3%. Is that worth it?', correct: true },
+      { label: 'Just check that they beat the market', outcome: 'That’s not enough. If they take twice the risk, they’ll beat it in every good year.', correct: false }
     ]),
   
     // Step 14, Slider
-    sl('If the value factor premium is 4% per year and a fund has a value factor loading (beta) of 0.75, how much annual return comes from the value factor?', 0, 8, 3, '%'),
+    sl('The market goes up 10%. Your fund has a beta of 0.5, so it moves half as much. How much did the market give you?', 1, 15, 5, '%', 'Half of 10% is 5%.'),
   
     // Step 15, True/False
     tf([
@@ -2217,10 +2092,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Application Quiz
-    q('Two Sigma\'s flagship fund returned 15% net in a year when the market returned 10%, the size factor returned -2%, and the value factor returned 4%. If Two Sigma\'s factor loadings are market=0.8, size=0.3, value=0.2, what is their approximate alpha?',
-      ['15%','5.6%','6.4%','8.0%'],
+    q('The market made 10%. A fund with a beta of 1.5 made 15%. How good is the person running it?',
+      ['Amazing, because 15% is so much more than 10%','Pretty good, because they beat the market by 5%','We can’t see any skill yet','Terrible, because they should have made 25%'],
       2,
-      'Factor-predicted return = 0.8(10%) + 0.3(-2%) + 0.2(4%) = 8.0% - 0.6% + 0.8% = 8.2%. Alpha = Actual (15%) - Predicted (8.2%) = 6.8% ≈ 6.4% allowing for rounding and risk-free rate adjustment. That\'s exceptionally high true alpha.'),
+      '1.5 times 10% is 15%. All of it came from the wave. In a bad year, it falls harder, too.'),
   
     // Step 18, Simulation Finale
     simulationFinale(
@@ -2252,7 +2127,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 20, Summary Cards
-    summaryCards('Factor Models & Alpha Generation', [
+    summaryCards('Good Surfer, or Big Wave?', [
       { takeaway: 'Factor models decompose returns into systematic exposures and alpha', detail: 'Every portfolio\'s return can be broken into exposure to market, size, value, momentum, and other factors, plus a residual alpha. The Fama-French model explains ~90% of diversified portfolio return variation.' },
       { takeaway: 'True alpha is exceedingly rare', detail: '85% of active managers fail to generate alpha after factor adjustment. Most hedge fund "skill" is actually repackaged factor exposure that can be replicated with cheap ETFs. Only firms like Renaissance consistently produce massive true alpha.' },
       { takeaway: 'Factor premiums are powerful but cyclical', detail: 'Value, momentum, quality, and low-volatility factors offer 2-8% annual premiums over the long run. But each factor has periods of severe underperformance, the key is combining multiple factors to smooth returns across market regimes.' }
@@ -2260,7 +2135,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 22, What's Next
     whatsNext(
-      'Factor Models & Alpha Generation',
+      'Good Surfer, or Big Wave?',
       'Statistical Arbitrage',
       'You\'ll learn how quant funds like DE Shaw and Two Sigma use pairs trading, cointegration, and mean-reversion strategies to extract profits from relative mispricings, the bread and butter of market-neutral hedge funds.',
       15
@@ -2294,29 +2169,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 8, STATISTICAL ARBITRAGE
   // ═══════════════════════════════════════════════════════════════
-  L(8,'Statistical Arbitrage',55,[
+  L(8,'Coke, Pepsi and a Rubber Band',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Statistical Arbitrage',
-      'DE Shaw\'s statistical arbitrage desk made $28 million in its first year with a strategy so revolutionary that when David Shaw explained it to Morgan Stanley, they immediately offered him $100 million to manage. His insight: stocks that should move together sometimes diverge, and math can profit when they snap back.',
-      'You\'ve learned probability, portfolio theory, pricing, simulation, and factor models. Now you\'ll see how quants combine these tools into real trading strategies. Statistical arbitrage uses everything you\'ve learned to find and exploit price relationships between related securities, profiting whether markets go up or down.',
+      'Coke, Pepsi and a Rubber Band',
+      'In 1987, a team of scientists at Morgan Stanley reportedly made $50 million. Their trick? Find two stocks that stick together, and wait for a gap.',
+      'Learn how to bet on a gap, and when to run.',
       'Pairs trading visualization: two correlated stocks diverging then converging, with profit captured from the spread',
-      {
-        type: 'flow',
-        title: 'Pairs Trade, Coca-Cola vs PepsiCo',
-        nodes: [
-          { label: 'KO and PEP track each other for years', value: 'Cointegrated', color: '#3B82F6', sprite: 'network', explain: 'Neither price is predictable on its own, and that is the point. What holds still is the distance between them, so the number you are actually trading is not KO and it is not PEP, it is the gap.' },
-          { label: 'Spread widens, KO overpriced, PEP cheap', value: '+2σ signal', color: '#F59E0B', sprite: 'chain-break', explain: 'A +2σ gap is twice as far from normal as the spread usually wobbles, which puts it in the widest 2 or 3 days out of every hundred. Rare enough to mean something, common enough to show up several times a year.' },
-          { label: 'Short KO, Long PEP, market-neutral', value: 'Bet on convergence', color: '#B862ED', sprite: 'shield', explain: 'Both legs go on at the same moment, so if the whole market drops 5 percent the short leg gains back roughly what the long leg loses. What survives that cancellation is the gap alone, which is the only thing you claimed to have a view on.' },
-          { label: 'Spread snaps back to mean', value: 'Profit captured', color: '#10B981', sprite: 'magnet', explain: 'You never needed KO to fall or PEP to rise. The profit is the width of the gap you sold, collected when the two come back level, and it is the same profit whether both stocks doubled or both halved on the way.' },
-        ],
-        footer: 'Profit whether the market goes up, down, or sideways.',
-        sentiment: 'positive', sprite: 'scales'
-      }
+      { type: 'flow', title: 'A Bet on the Gap (Example)', nodes: [{ label: 'Coke and Pepsi stick together', value: 'They’re $5 apart', sprite: 'chain-break', explain: 'They sell the same kind of stuff.' }, { label: 'One day, the gap grows', value: 'They’re $9 apart', sprite: 'arrow-split', explain: 'The rubber band is stretched.' }, { label: 'You bet it’ll shrink', value: 'Buy one, bet against one', sprite: 'scale-tip', explain: 'You don’t care if soda goes up or down.' }, { label: 'It snaps back', value: 'They’re $5 apart', sprite: 'coin', explain: 'You made $4 a share.' }] }
     ),
   
     // Step 2, Stakes Card
@@ -2356,45 +2220,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide (Core Concept)
     teachingSlide(
       'The strategy',
-      'Statistical Arbitrage: Profiting from Relative Mispricings',
+      'It Stretches, Then Snaps Back',
       [
-        'Statistical arbitrage, or stat arb, bets that related prices snap back together. Coca-Cola (KO) and PepsiCo (PEP) usually move together. If the gap between them widens past normal, short the pricey one, buy the cheap one.',
-      'Cointegration means two prices drift randomly but their gap keeps returning to an average. Quant funds like DE Shaw and Two Sigma scale this up: long 2,000 stocks, short 2,000 stocks, holding minutes to weeks.'
+        'Some stocks act like they’re tied with a rubber band. That’s cointegration. If it stretches, it tends to snap back. That’s mean reversion.',
+        'Pairs trading bets on the snap. You buy the cheap one, and bet against the pricey one. Do it with thousands of stocks, and it’s statistical arbitrage.',
       ],
       [
-        { term: 'Statistical Arbitrage', definition: 'A market-neutral strategy that identifies temporary mispricings between related securities and profits from their convergence, using statistical models to manage thousands of simultaneous positions.', example: 'DE Shaw runs stat arb strategies with 4,000+ simultaneous positions, each tiny, collectively generating stable returns regardless of market direction.' },
-        { term: 'Cointegration', definition: 'A statistical property where two or more time series share a long-run equilibrium relationship, they may wander individually, but the spread between them mean-reverts.', example: 'Coca-Cola and PepsiCo stock prices are cointegrated: individually unpredictable, but their price ratio stays within a stable range and reverts when it deviates.' },
-        { term: 'Mean Reversion', definition: 'The tendency of a variable (like a price spread) to return toward its historical average over time, creating profit opportunities when it deviates.', example: 'If the KO/PEP spread is historically $5 and widens to $8, a mean-reversion strategy shorts KO and longs PEP, profiting when the spread narrows back toward $5.' },
-        { term: 'Pairs Trading', definition: 'The simplest form of stat arb: identifying two correlated securities, monitoring their price spread, and trading the divergence.', example: 'Long Ford / Short GM when their spread widens beyond 2 standard deviations, a classic pairs trade that hedge funds have used since the 1980s.' }
+        { term: 'Coke, Pepsi and a Rubber Band', definition: 'Lots of small bets that prices will go back to normal.', example: 'You flip a coin that lands heads 55% of the time. You flip it 10,000 times.' },
+        { term: 'Cointegration', definition: 'Two prices wander around, but the gap between them stays about the same.', example: 'It’s like a kid and a dog on a leash. They both wander, but never far apart.' },
+        { term: 'Mean Reversion', definition: 'Things that get too far from normal tend to come back.', example: 'You bowl a 200 one night. Next week, you’re back to your usual 120.' },
+        { term: 'Pairs Trading', definition: 'You buy one stock and bet against its twin, until the gap closes.', example: 'Two gas stations usually charge the same. One’s 50 cents higher today. That won’t last.' }
       ],
       'Diagram showing two cointegrated price series, their spread oscillating around a mean, with buy/sell signals at ±2 standard deviations',
       undefined,
+      { type: 'comparison', title: 'What Do You Do With the Gap?', rows: [{ label: 'It’s normal', value: 'Wait', explain: 'There’s nothing to bet on yet.' }, { label: 'It’s way too big', value: 'Bet it’ll shrink', explain: 'Buy the cheap one, and bet against the other.' }, { label: 'It’s back to normal', value: 'Take your money', explain: 'You’re done.' }, { label: 'It keeps on growing', value: 'Get out', explain: 'The rubber band may have snapped.' }], sentiment: 'positive' },
       {
-        type: 'comparison',
-        title: 'Mean-Reverting Spread Signals',
-        rows: [
-          { label: 'Spread > +2σ', value: 'SELL, short KO / long PEP', explain: 'The gap sits inside 2σ on about 95 days out of 100, which is exactly why 2σ is the trigger. Note what you are selling: the expensive leg of a pair, not KO because you have a view on Coca-Cola.' },
-          { label: 'Spread > +1σ', value: 'Watch, building position', explain: 'Counting both directions, a gap of 1σ or wider turns up on roughly a third of all days, far too often to be news. Trade every one of those and you pay commissions and borrow costs on noise while the edge stays the same size.' },
-          { label: 'Spread ≈ Mean', value: 'EXIT, book the profit', explain: 'You leave at zero rather than riding to the far side, because the mean is the only level the maths actually predicts. Holding on for −2σ is a second bet, and you have no evidence for it.' },
-          { label: 'Spread < −1σ', value: 'Watch, opposite side', explain: 'Same rule, mirrored. Nothing has changed about either company, only which ticker is currently the expensive one, so the two roles simply swap.' },
-          { label: 'Spread < −2σ', value: 'BUY, long KO / short PEP', explain: 'This row is the exact reverse of the top row, and that symmetry is where the volume comes from. One pair hands you setups on both sides of the mean, which is how 3,000 pairs turn into roughly 150,000 trades a year.' },
-        ],
-        footer: 'Trade the tails, exit at the mean, repeat thousands of times.',
-        sentiment: 'positive',
-      },
-      {
-        hint: 'Press any band on this ladder, from +2σ down to −2σ, to see why that row fires a trade and the row right next to it only waits.',
-        recap: 'The whole strategy rests on one number, the gap, and on that gap being stationary. That is the same stationarity you tested back in lesson 3, except here a failed ADF test is not an academic footnote: it is the difference between a pair that snaps back to you and a pair that walks away and never returns.',
+        recap: 'Bet that a stretched gap will close, and make lots of small bets. But if the band breaks, let go.',
       }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'Coca-Cola and PepsiCo have a historically stable price spread that averages $5. Today the spread widens to $9. In a pairs trade, what do you do?',
-      ['Buy both Coca-Cola and PepsiCo, since a wide spread signals the whole beverage sector is undervalued today', 'Short Coca-Cola (the relatively expensive one) and long PepsiCo (the relatively cheap one)', 'Sell both Coca-Cola and PepsiCo short, since a wider spread means both stocks are about to fall together', 'Wait for more data, a $9 spread is normal noise and not yet a strong enough signal to open a trade'],
+      'Coke and Pepsi are usually $5 apart. Today, they’re $9 apart. What do you do?',
+      ['Buy both of them, because soda’s popular today', 'Buy the cheap one, and bet against the other', 'Sell both of them, because something’s wrong', 'Wait until the gap gets all the way to $20'],
       1,
-      'Correct! When the spread widens, you short the relatively expensive stock and long the relatively cheap one, betting the spread will revert to its historical mean of $5. Your profit is the convergence of the spread, regardless of whether both stocks go up or down.',
-      'Not quite. In pairs trading, when the spread widens beyond its historical norm, you short the overpriced security and long the underpriced one. The profit comes from the spread narrowing back to its mean, making this a market-neutral bet on convergence, not market direction.'
+      'You’re betting that the gap goes back to $5. It doesn’t matter which way soda goes.',
+      'You’re betting that the gap goes back to $5. It doesn’t matter which way soda goes.'
     ),
   
     // Step 5, Interactive Graph
@@ -2450,7 +2301,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 8, Key Terms Cards
     keyTermsCards([
-      { term: 'Statistical Arbitrage', definition: 'Market-neutral strategy exploiting temporary mispricings between related securities using statistical models.', example: 'DE Shaw runs 4,000+ simultaneous stat arb positions', sentence: 'The fund\'s _____ strategy was delta-neutral, profiting only from spread convergence.' },
+      { term: 'Coke, Pepsi and a Rubber Band', definition: 'Market-neutral strategy exploiting temporary mispricings between related securities using statistical models.', example: 'DE Shaw runs 4,000+ simultaneous stat arb positions', sentence: 'The fund\'s _____ strategy was delta-neutral, profiting only from spread convergence.' },
       { term: 'Cointegration', definition: 'Statistical property where two time series share a stable long-run relationship despite individual random movements.', example: 'KO and PEP are cointegrated, their ratio mean-reverts', sentence: 'The ADF test confirmed _____ between the two securities with p-value < 0.01.' },
       { term: 'Mean Reversion', definition: 'The tendency of a price or spread to return toward its historical average over time.', example: 'A spread at +2σ is expected to revert toward zero', sentence: 'The trading signal fired when the spread deviated 2.5σ from its _____ level.' },
       { term: 'Pairs Trading', definition: 'The simplest stat arb form: trading the spread between two cointegrated securities.', example: 'Long PEP / Short KO when their spread widens beyond historical norms', sentence: 'The classic _____ strategy shorts the expensive leg and longs the cheap leg.' },
@@ -2482,23 +2333,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag & Sort
-    ds('Order the pairs trading process from start to finish:', [
-      'Screen the universe for potentially cointegrated stock pairs',
-      'Run ADF test to confirm statistical cointegration',
-      'Calculate the spread\'s mean, standard deviation, and half-life',
-      'Monitor z-score and enter trade when it exceeds threshold (e.g., ±2σ)',
-      'Exit trade when z-score reverts to zero (spread returns to mean)'
+    ds('How do you bet on a gap? What’s first?', [
+      'Find two stocks that stick together',
+      'Learn how far apart they usually are',
+      'Wait for the gap to get too big',
+      'Bet that it’ll shrink',
+      'Get out when it’s back to normal'
     ]),
   
     // Step 13, Scenario Choice
-    sc('You\'re running a stat arb fund and notice that your spread on a popular pair (JPM/BAC) has been at +3σ for 15 days without reverting, far longer than the historical half-life of 5 days. What do you do?', [
-      { label: 'Double down, it HAS to revert eventually, the math says so', outcome: 'Dangerous! Extended divergence may signal a regime change, fundamentals have shifted (maybe one bank has unique exposure to a new risk). Adding to a losing position with leverage can be catastrophic, as the 2007 quant meltdown proved.', correct: false },
-      { label: 'Cut the position and investigate, the cointegration relationship may have broken', outcome: 'Smart risk management! When a spread stays at extreme levels beyond its expected half-life, the cointegration relationship may have structurally changed. Cut losses, re-run the ADF test with recent data, and investigate if something fundamental has shifted.', correct: true },
-      { label: 'Ignore it, stat arb always works over the long run', outcome: 'Stat arb works on AVERAGE over many trades, not on every individual trade. Ignoring warning signs is how funds blow up. Risk management is paramount.', correct: false }
+    sc('You bet that a gap will close. That usually takes 5 days. It’s been 15 days, and the gap is getting bigger. What do you do?', [
+      { label: 'Bet twice as much, because it has to come back', outcome: 'It doesn’t have to do anything. Big funds have gone broke waiting for that.', correct: false },
+      { label: 'Get out, and find out what changed', outcome: 'Right. Maybe one company really is in trouble. Then the old gap doesn’t mean a thing.', correct: true },
+      { label: 'Do nothing, because it always works', outcome: 'It works most of the time. This may be one of the other times.', correct: false }
     ]),
   
     // Step 14, Slider
-    sl('If a spread has a mean of $5 and a standard deviation of $1.50, at what dollar spread would the z-score equal +2.0?', 4, 12, 8, '$'),
+    sl('Two stocks are usually $5 apart. You bet when they’re $11 apart, and they go back to $5. How much do you make a share?', 1, 12, 6, '$', 'The gap shrank from $11 to $5. That’s $6.'),
   
     // Step 15, True/False
     tf([
@@ -2523,10 +2374,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Application Quiz
-    q('A stat arb fund holds 3,000 pairs with an average edge of 0.5% per trade, average holding period of 10 days, and 50 trades per pair per year. If the win rate is 55%, roughly how does the fund generate consistent annual returns?',
-      ['By concentrating capital into one high-conviction pair each year and letting that single bet pay off big','By having thousands of small uncorrelated bets whose edges compound via the law of large numbers','By correctly timing the overall market direction and shifting the whole book in and out of stocks','By holding every pair for several years until the spreads slowly grind back to their long-run mean'],
+    q('A fund is right 55% of the time. That’s not much better than a coin. How does it make money almost every year?',
+      ['It puts everything it has into one great idea','It makes thousands of small bets','It only trades on days when stocks go up','It has to be cheating, because 55% isn’t enough'],
       1,
-      'The law of large numbers is the engine. With 3,000 pairs × 50 trades = 150,000 trades per year, each with a small 0.5% edge and 55% win rate, the aggregate return converges reliably to the expected value. No single trade matters, the statistical edge over massive volume creates consistent profits.'),
+      'One bet is luck. Make thousands, and being a little bit better than a coin adds up.'),
   
     // Step 18, Simulation Finale
     simulationFinale(
@@ -2558,7 +2409,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 20, Summary Cards
-    summaryCards('Statistical Arbitrage', [
+    summaryCards('Coke, Pepsi and a Rubber Band', [
       { takeaway: 'Stat arb profits from relative mispricings, not market direction', detail: 'By going long underpriced securities and short overpriced ones, stat arb creates market-neutral portfolios that profit from spread convergence. The law of large numbers turns small edges across thousands of trades into consistent returns.' },
       { takeaway: 'Cointegration is the mathematical foundation', detail: 'Two securities are cointegrated when their spread mean-reverts despite individual random walks. The ADF test confirms cointegration; the half-life determines how fast spreads revert. Only trade pairs that pass rigorous statistical tests.' },
       { takeaway: 'Crowding and leverage are the silent killers', detail: 'The 2007 quant meltdown proved that when too many funds run the same stat arb strategies with high leverage, the unwind can be catastrophic. Risk management, strict thresholds, and continuous innovation are essential for survival.' }
@@ -2566,7 +2417,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 22, What's Next
     whatsNext(
-      'Statistical Arbitrage',
+      'Coke, Pepsi and a Rubber Band',
       'Algorithmic Trading Systems',
       'You\'ll learn how to build the execution infrastructure that brings quant strategies to life, order management systems, execution algorithms, latency optimization, and the technology stack that powers firms like Citadel and Jane Street.',
       15
@@ -2600,30 +2451,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 9, ALGORITHMIC TRADING SYSTEMS
   // ═══════════════════════════════════════════════════════════════
-  L(9,'Algorithmic Trading Systems',55,[
+  L(9,'The Robot That Sold Too Fast',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Algorithmic Trading Systems',
-      'Jane Street trades over $21 billion worth of securities EVERY DAY using algorithms so fast they can react to market events in under 5 microseconds, 60,000 times faster than a human blink. Their trading infrastructure is so critical that they have redundant data centers connected by private fiber optic cables spanning entire continents.',
-      'You know the math, the models, and the strategies. But how does a quant strategy actually run in the real world? This lesson covers the technology: order management systems, execution algorithms, and the infrastructure that turns mathematical signals into real trades in microseconds.',
+      'The Robot That Sold Too Fast',
+      'On May 6, 2010, a company’s computer started to sell $4.1 billion of stock bets. It took about 20 minutes. Stocks crashed, then bounced back.',
+      'Learn how computers trade, and why slow can be smart.',
       'Architecture diagram of a modern algo trading system: data feeds → signal engine → risk checks → order management → exchange connectivity',
-      {
-        type: 'flow',
-        title: 'Algo Trading System Architecture',
-        nodes: [
-          { label: 'Market Data Handler', value: 'millions of msgs/sec', color: '#B862ED', sprite: 'stock-ticker', explain: 'Millions of messages a second is not a figure of speech. At the open the US feeds push tens of millions of quote updates every second, and this box has to read every one of them before your strategy is allowed an opinion.' },
-          { label: 'Signal Engine', value: 'alpha models fire', color: '#3B82F6', sprite: 'lightbulb', explain: 'This is the only box in the row that holds your actual idea. Everything to the left of it is plumbing and everything to the right is delivery, which is why a fund can have a brilliant signal and still lose money.' },
-          { label: 'Risk Engine', value: 'pre-trade checks', color: '#F59E0B', sprite: 'shield', explain: 'It sits between your idea and the exchange because a bug that reaches the market spends real cash. Knight Capital pushed orders past a broken check in 2012 and lost about $440 million in 45 minutes.' },
-          { label: 'Order Management System', value: 'route + track', color: '#10B981', sprite: 'arrow-split', explain: 'Route plus track sounds small until you count: one order to sell 500,000 shares leaves here as hundreds of child orders on different venues, and every single fill has to be matched back to the parent.' },
-          { label: 'Exchange (NYSE / NASDAQ)', value: '< 10μs round trip', color: '#EF4444', sprite: 'bank', explain: 'Under 10 microseconds is the whole loop, order out to the matching engine and confirmation back. A blink takes roughly 300,000 microseconds, so that loop closes about 30,000 times while your eyelid is down.' },
-        ],
-        footer: 'C++ / FPGA · kernel bypass · co-located servers, microseconds = millions',
-        sentiment: 'positive', sprite: 'network'
-      }
+      { type: 'flow', title: 'A Very Weird 35 Minutes', nodes: [{ label: '2:32 p.m.', value: 'The computer starts selling', sprite: 'bolt', explain: 'A sale that big would normally take hours.' }, { label: '2:45 p.m.', value: 'Trading stops for 5 seconds', sprite: 'stopwatch', explain: 'It’s a timeout for the robots.' }, { label: '3:07 p.m.', value: 'Prices are mostly back', sprite: 'chart-up', explain: 'Everybody asks, “What was that?”' }] }
     ),
   
     // Step 2, Stakes Card
@@ -2663,44 +2502,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide (Core Concept)
     teachingSlide(
       'The architecture',
-      'Inside an Algorithmic Trading System',
+      'Don’t Make a Splash',
       [
-        'Five parts. The Market Data Handler takes in prices, millions of messages per second. The Signal Engine picks trades. The Risk Engine blocks orders that break limits, in microseconds. The Order Management System (OMS) routes the rest to exchanges.',
-      'The Execution Engine splits big orders into hundreds of small child orders, across time and venues. VWAP, TWAP and Implementation Shortfall are the algorithms that do this. Citadel Securities and Jane Street spent billions. Microseconds mean millions of dollars.'
+        'Sell a lot at once, and you push the price down on yourself. That’s market impact. A VWAP algorithm sells a little at a time, all day long.',
+        'An order management system (OMS) keeps track of every order. Latency is how long it takes for yours to get there.',
       ],
       [
-        { term: 'Order Management System (OMS)', definition: 'The central nervous system of a trading operation, manages the lifecycle of every order from creation through execution, routing, and settlement.', example: 'Jane Street\'s OMS tracks millions of live orders across 200+ venues globally, ensuring every order is properly routed, filled, and reconciled in real-time.' },
-        { term: 'VWAP Algorithm', definition: 'Volume Weighted Average Price, an execution algorithm that spreads a large order throughout the day in proportion to historical volume patterns, minimizing market impact.', example: 'To sell 500,000 shares of Apple, a VWAP algo might execute 40% in the first hour (high volume), 15% midday (low volume), and 30% in the closing auction.' },
-        { term: 'Market Impact', definition: 'The adverse price movement caused by your own trading activity. Large orders push prices against you, buys push prices up, sells push them down.', example: 'A $100M sell order executed all at once might push the stock down 1.5%, losing $1.5M. The same order via a smart execution algorithm might only impact 0.1%, saving $1.4M.' },
-        { term: 'Latency', definition: 'The time delay between receiving market data and sending an order to the exchange, measured in microseconds for competitive algo trading firms.', example: 'Citadel Securities has achieved single-digit microsecond latency through FPGA hardware, kernel-bypass networking, and co-located servers literally inside exchange buildings.' }
+        { term: 'Order Management System (OMS)', definition: 'The program that sends out orders, and keeps track of them.', example: 'It’s like the screen at a pizza place that shows every order.' },
+        { term: 'VWAP Algorithm', definition: 'A program that splits a big order into small ones, and spreads them over the day.', example: 'You eat a big pizza one slice at a time. Nobody swallows it whole.' },
+        { term: 'Market Impact', definition: 'How much your own order moves the price.', example: 'You try to sell 100 used bikes on your street today. By noon, they’re going for $5.' },
+        { term: 'Latency', definition: 'The time between when you press the button and when it happens.', example: 'You press jump, and your guy jumps half a second later. Now he’s in the lava.' }
       ],
       'Pipeline architecture: Data Feed Handler → Signal Generator → Risk Checks → Execution Algorithms → Smart Order Router → Exchange',
       undefined,
+      { type: 'comparison', title: 'Jump In, or Ease In?', rows: [{ label: 'Sell 1 million shares now', value: 'A huge splash', explain: 'You run out of buyers, so the price drops.' }, { label: 'Sell a little all day', value: 'Barely a ripple', explain: 'New buyers keep showing up.' }, { label: 'Sell a little all week', value: 'No splash at all', explain: 'But the price could move while you wait.' }], sentiment: 'positive' },
       {
-        type: 'comparison',
-        title: 'Execution Algos, $100M Order Cost',
-        rows: [
-          { label: 'Manual market order', value: '~$1,500,000 impact', explain: 'One click and a million and a half dollars is gone before the fill is even confirmed. None of that is a commission: it is the price running away from you because every other trader saw the size arrive at once.' },
-          { label: 'TWAP (equal slices)', value: '~$300,000', explain: 'Chopping the same order into equal slices across the day cuts the bill to a fifth, $1.2 million saved. TWAP knows nothing clever about the market, it simply refuses to be in a hurry.' },
-          { label: 'VWAP (volume-weighted)', value: '~$200,000', explain: 'VWAP takes another $100,000 off TWAP by trading heavier in the busy hours and lighter at lunch, so your shares hide inside volume somebody else was already creating.' },
-          { label: 'Implementation Shortfall', value: '~$100,000 ✦', explain: 'The winner costs one fifteenth of the market order, $100,000 against $1,500,000. It speeds up when the price is drifting away from you and slows down when the market is calm, so it pays for urgency only when urgency is actually worth something.' },
-        ],
-        footer: 'Algo execution saves 90%+ in market impact costs.',
-        sentiment: 'positive',
-      },
-      {
-        hint: 'Every row is the same $100 million of stock. Press one to see what that particular way of feeding it to the market costs you.',
-        recap: 'The order costs money to place, not only to hold. Identical shares cost $1,500,000 through a market order and $100,000 through Implementation Shortfall, and the difference is pure execution. The statistical arbitrage edges you built in lesson 8 are worth tenths of a percent per trade, so a desk that hands 1.5 percent to the market turns a genuinely profitable signal into a losing fund.',
+        recap: 'A big order moves the price, so break it up. And a fast computer needs a stop button.',
       }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'A portfolio manager needs to sell 1 million shares of a stock that trades 5 million shares per day. Why is a VWAP algorithm better than a single large market order?',
-      ['VWAP is always cheaper','VWAP spreads the order across the day proportional to volume, minimizing the price impact that a large single order would create','VWAP guarantees a better price','There\'s no difference'],
+      'You have 1 million shares to sell. On a normal day, people trade 5 million. Why should you go slowly?',
+      ['Because it’s free to sell slowly, but not fast','So you don’t push the price down','Because it’s against the law to sell that many','So the price has more time to go up'],
       1,
-      'Correct! Selling 1M shares (20% of daily volume) all at once would crash the price as the market absorbs the massive sell pressure. VWAP slices the order into small pieces throughout the day, matching the natural volume pattern, so each slice has minimal impact. The total market impact might be 0.1% instead of 1-2%.',
-      'Not quite. A single large order representing 20% of daily volume would cause massive selling pressure, crashing the stock price as the market tries to absorb it. VWAP solves this by spreading the order proportionally to the market\'s natural volume rhythm, executing more when volume is high and less when it\'s low, dramatically reducing market impact.'
+      'You’d be 1 out of every 5 shares that day. Rush it, and you’ll run out of buyers.',
+      'You’d be 1 out of every 5 shares that day. Rush it, and you’ll run out of buyers.'
     ),
   
     // Step 5, Interactive Graph
@@ -2788,23 +2615,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag & Sort
-    ds('Order these events from the 2010 Flash Crash chronologically:', [
-      'Large mutual fund initiates $4.1 billion sell program with volume-only algorithm',
-      'HFT market makers detect toxic flow and withdraw liquidity from the market',
-      'Algorithmic feedback loops cause the Dow to drop 1,000 points in minutes',
-      'Stocks trade at absurd prices, Accenture at $0.01, some stocks at $100,000',
-      'CME halts trading for 5 seconds, breaking the feedback loop, and markets recover'
+    ds('How does a computer make a trade? What’s first?', [
+      'It reads the prices',
+      'It picks something to buy',
+      'A safety check looks for mistakes',
+      'The order goes out',
+      'You get your shares'
     ]),
   
     // Step 13, Scenario Choice
-    sc('You\'re the head of technology at a quant fund. A competitor just reduced their latency from 10μs to 3μs. Your firm trades medium-frequency stat arb with average holding periods of 5 days. Your CEO wants to spend $50 million matching their latency. What do you recommend?', [
-      { label: 'Spend the $50M, we need to stay competitive on speed', outcome: 'For a 5-day holding period strategy, the difference between 10μs and 3μs latency is irrelevant. You\'d waste $50M on infrastructure that doesn\'t affect your strategy\'s returns at all.', correct: false },
-      { label: 'Invest the $50M in better alpha research and data, our edge is signals, not speed', outcome: 'Excellent judgment! With 5-day holding periods, your profits come from signal quality, not execution speed. $50M spent on better data, more researchers, and improved models will generate far more alpha than saving 7 microseconds.', correct: true },
-      { label: 'Split the budget: $25M on speed, $25M on research', outcome: 'The speed investment is still wasteful for your strategy\'s time horizon. Medium-frequency stat arb needs better signals, not faster wires. Allocate the full budget to alpha research.', correct: false }
+    sc('Another fund spent $50 million to make its computers a tiny bit faster. You hold on to stocks for about 5 days. What do you do?', [
+      { label: 'Spend $50 million too, so you can keep up', outcome: 'You hold for 5 days. Saving a millionth of a second won’t help you at all.', correct: false },
+      { label: 'Spend it on finding better ideas', outcome: 'Right. You win by picking well, not by being first.', correct: true },
+      { label: 'Spend half on speed, and half on ideas', outcome: 'The half you spend on speed does nothing for you. That’s $25 million gone.', correct: false }
     ]),
   
     // Step 14, Slider
-    sl('If a VWAP algorithm executes a $100 million order with 0.15% market impact instead of the 1.5% impact of a manual block trade, how much money does the algorithm save?', 0, 3, 1.35, '$M'),
+    sl('You have 1,000 shares to sell. You spread them out evenly over 5 hours. How many do you sell each hour?', 50, 500, 200, ' shares', '1,000 split over 5 hours is 200 an hour.'),
   
     // Step 15, True/False
     tf([
@@ -2829,10 +2656,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Application Quiz
-    q('Jane Street uses OCaml (a functional programming language) for their trading systems instead of C++, which is more common in HFT. What does this strategic choice reveal about their competitive edge?',
-      ['They couldn\'t find C++ developers','Their edge comes from correctness and rapid strategy iteration through OCaml\'s type system, not raw execution speed, model quality matters more than nanoseconds','OCaml is faster than C++','It\'s just a preference with no strategic implications'],
+    q('In 2012, a broken program cost Knight Capital $440 million in about 45 minutes. What would have helped the most?',
+      ['A faster computer, so it could trade even more','A switch to turn it off','More people to watch the news every morning','More cash in the bank to pay for mistakes'],
       1,
-      'Jane Street\'s choice of OCaml reveals that their competitive advantage is in pricing intelligence and model correctness, not raw speed. OCaml\'s strong type system catches bugs at compile time, enabling rapid deployment of correct strategies. This aligns with the lesson that for most quant firms, signal quality and risk management matter more than shaving nanoseconds.'),
+      'Fast is great, until you’re going the wrong way. Every robot needs a stop button.'),
   
     // Step 18, Simulation Finale
     simulationFinale(
@@ -2864,7 +2691,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 20, Summary Cards
-    summaryCards('Algorithmic Trading Systems', [
+    summaryCards('The Robot That Sold Too Fast', [
       { takeaway: 'Five components define every algo trading system', detail: 'Market Data Handler (ingestion) → Signal Engine (alpha models) → Risk Engine (pre-trade checks) → OMS (order lifecycle) → Execution Algorithms (VWAP, TWAP, IS). Each component must work flawlessly, a failure in any link breaks the chain.' },
       { takeaway: 'Speed matters less than you think for most strategies', detail: 'Microsecond latency is critical for HFT market making but irrelevant for strategies with multi-day holding periods. Renaissance\'s edge is signal quality, not speed. Jane Street\'s edge is pricing intelligence. Match your infrastructure investment to your strategy\'s actual requirements.' },
       { takeaway: 'Execution quality directly impacts alpha', detail: 'Smart execution algorithms (VWAP, IS) can reduce market impact by 90%+ versus manual trading. On a $500M portfolio, saving even 10 basis points in execution costs equals $500K annually. Every basis point matters at institutional scale.' }
@@ -2872,7 +2699,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 22, What's Next
     whatsNext(
-      'Algorithmic Trading Systems',
+      'The Robot That Sold Too Fast',
       'Quantitative Analysis Foundations Checkpoint',
       'You\'ll bring everything together, factor models, statistical arbitrage, and algorithmic systems, in a comprehensive capstone that tests your ability to design, backtest, and deploy a complete quantitative trading strategy.',
       15
@@ -2906,32 +2733,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 10, QUANTITATIVE ANALYSIS CAPSTONE
   // ═══════════════════════════════════════════════════════════════
-  L(10,'Quantitative Analysis Foundations Checkpoint',60,[
+  L(10,'Up 76%, and Down 19%',60,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
   
     // Step 1, Real-World Opener
     hookOpener(
-      'Quantitative Analysis Foundations Checkpoint',
-      'In 2020, Renaissance Technologies\' Medallion Fund returned +76% while their public-facing RIEF fund lost money, both run by the same firm. The difference? Medallion combines every quant discipline, factor models, stat arb, algorithmic execution, and risk management, into a unified system that operates as more than the sum of its parts.',
-      'In this capstone, you\'ll synthesize everything you\'ve learned, probability, time series, factor models, statistical arbitrage, and algorithmic trading systems, to design and evaluate a complete quantitative trading strategy from signal generation to live execution.',
+      'Up 76%, and Down 19%',
+      'In 2020, one company had two funds. Its secret fund made 76%. The one that other people could buy lost 19%.',
+      'Learn how to test a trading plan before you trust it.',
       'Full quant pipeline: Signal Research → Factor Model → Stat Arb Strategy → Backtest → Risk Management → Algo Execution → Live Trading',
-      {
-        type: 'flow',
-        title: 'The Complete Quant Pipeline',
-        nodes: [
-          { label: 'Signal Research', value: 'mine for alpha', color: '#B862ED', sprite: 'magnifier', explain: 'This is where all 1,000 hypotheses in the funnel are born. It is the cheapest stage in the pipeline and the only one allowed to be wrong almost every time, so a desk that produces ten ideas a year has already lost.' },
-          { label: 'Factor Model', value: 'strip out beta', color: '#3B82F6', sprite: 'arrow-split', explain: 'Lesson 7 taught this move: subtract market, size, value and momentum, then look at what is left. In the funnel it cuts 200 candidates down to 50, which makes it the deadliest gate in the whole pipeline.' },
-          { label: 'Stat Arb Strategy', value: 'market-neutral', color: '#10B981', sprite: 'scales', explain: 'Market-neutral means the longs and the shorts cancel out the market exposure, so an index falling 20 percent barely touches you. You give up the market return on purpose to keep only the part you can explain.' },
-          { label: 'Backtest', value: 'walk-forward, OOS', color: '#F59E0B', sprite: 'calendar', explain: 'OOS means out of sample: the model is scored on data it never trained on. It is the only stage that can prove a 40 percent backtest was memorisation, and it kills 40 of every 50 candidates that reach it.' },
-          { label: 'Risk Engine', value: 'limits + kill switch', color: '#EF4444', sprite: 'shield', explain: 'The kill switch is the piece people skip because it never makes money. Knight Capital shipped one bad deployment with nothing to stop it automatically, and 45 minutes cost 440 million dollars, more than the whole firm was worth.' },
-          { label: 'Algo Execution', value: 'VWAP / IS', color: '#A451E6', sprite: 'stopwatch', explain: 'VWAP and implementation shortfall are the two ways lesson 9 showed you to hide a large order. Leak 50 basis points per trade on a book that turns over monthly and you hand back 6 percent a year, which is most of what a good signal earns.' },
-          { label: 'Live Trading', value: 'monitor + scale', color: '#10B981', sprite: 'stock-ticker', explain: 'You start small on purpose, so the gap between live results and the backtest is cheap to discover. Only 3 of the original 1,000 ideas ever reach this box, and some of those get switched off in the first month.' },
-        ],
-        footer: 'Renaissance hits Sharpe > 6, alpha > 30%, max DD < 5%, every stage world-class.',
-        sentiment: 'positive', sprite: 'network'
-      }
+      { type: 'comparison', title: 'Two Funds From Renaissance (2020)', rows: [{ label: 'The secret one', value: 'Up 76%', explain: 'It’s mostly for people who work there.' }, { label: 'The one for everybody else', value: 'Down 19%', explain: 'It’s the same company, but a very different plan.' }], sentiment: 'negative' }
     ),
   
     // Step 2, Stakes Card
@@ -2973,46 +2786,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, Teaching Slide (Core Concept)
     teachingSlide(
       'The full picture',
-      'Building a Complete Quantitative Trading Strategy',
+      'Did It Learn, or Just Memorize?',
       [
-        'A quant strategy has seven stages. 1: signal research, find patterns that predict returns. 2: factor models, check your edge is not just momentum. 3: design entry and exit rules. 4: backtest on past data with realistic trading costs.',
-      '5: risk management, set loss limits. 6: execution, pick trading algorithms like VWAP. 7: go live small, scale only if results match. A backtest that looks too good usually is. Renaissance, Two Sigma, Citadel and DE Shaw last.'
+        'Memorize the answers, and you’ll fail a new test. A trading plan can do that, too. It’s called overfitting. So use new days, over and over. That’s walk-forward analysis.',
+        'Your Sharpe ratio is what you make for your risk. Your maximum drawdown is your worst drop.',
       ],
       [
-        { term: 'Walk-Forward Analysis', definition: 'A backtesting methodology where you train the model on a historical window, test on the next period, then roll forward, simulating how the strategy would perform in real-time.', example: 'Train on 2010-2015, test on 2016. Then train on 2011-2016, test on 2017. Continue rolling forward. This prevents look-ahead bias and tests the strategy\'s robustness across different market regimes.' },
-        { term: 'Overfitting', definition: 'When a model captures noise rather than genuine signal in historical data, producing spectacular backtests that fail catastrophically in live trading.', example: 'A model with 50 parameters optimized on 5 years of data might achieve 100% annual returns in backtest but 0% live, it memorized the past rather than learning generalizable patterns.' },
-        { term: 'Sharpe Ratio', definition: 'Risk-adjusted return metric: (Return - Risk-Free Rate) / Volatility. A Sharpe above 2.0 is excellent; Medallion\'s is estimated above 6.', example: 'Strategy A: 20% return, 15% vol → Sharpe 1.2. Strategy B: 12% return, 4% vol → Sharpe 2.5. Strategy B is far better risk-adjusted despite lower raw returns.' },
-        { term: 'Maximum Drawdown', definition: 'The largest peak-to-trough decline in portfolio value, measures the worst-case loss an investor would experience.', example: 'A fund that grew from $100M to $150M then fell to $120M has a max drawdown of -20% ($150M to $120M). Institutional investors often reject funds with max drawdowns exceeding 15-20%.' }
+        { term: 'Walk-Forward Analysis', definition: 'You build a plan on old days, then test it on the days that came next.', example: 'You study chapters 1 to 5. Then you take a quiz on chapter 6.' },
+        { term: 'Overfitting', definition: 'A plan that memorized the past, so it falls apart on new days.', example: 'You memorize last year’s test. Then the teacher changes the questions.' },
+        { term: 'Sharpe Ratio', definition: 'What you make above a safe account, split by how much you swing.', example: 'You make 9% more than a savings account, and swing 9%. That’s a 1.' },
+        { term: 'Maximum Drawdown', definition: 'The biggest fall from a high point to a low point.', example: 'You had $100. It went up to $200, then down to $120. That’s a 40% drop.' }
       ],
       'Seven-stage pipeline from Signal Research through Live Deployment, with validation gates between each stage',
       undefined,
+      { type: 'flow', title: 'Most Ideas Don’t Make It (Example)', nodes: [{ label: '1,000 ideas', value: 'They all sound smart', sprite: 'lightbulb', explain: 'That’s the easy part.' }, { label: '200 work on old days', value: 'Looking good!', sprite: 'chart-up', explain: 'Some of them just got lucky.' }, { label: '10 work on new days', value: 'Uh oh', sprite: 'funnel', explain: 'This is where most of them die.' }, { label: '3 get real money', value: 'Start small', sprite: 'coin', explain: 'Add more if they still work.' }] },
       {
-        // A funnel, not a bar chart: 3 survivors out of 1,000 renders as an
-        // invisible sliver against the first bar. Flow shows the drop honestly.
-        type: 'flow',
-        title: 'Strategy validation funnel',
-        nodes: [
-          { label: 'Hypotheses tested', value: '1,000', sprite: 'question', explain: 'Every one of these 1,000 was somebody\'s real idea with a story behind it. The funnel is not filtering out lazy work, it is filtering out work that already looked good.' },
-          { label: 'Pass statistical tests', value: '200', sprite: 'calculator', explain: 'Test 1,000 ideas at the usual 5 percent threshold and about 50 pass on luck alone. So roughly a quarter of these 200 are noise wearing a p-value.' },
-          { label: 'Survive factor adjustment', value: '50', sprite: 'pie-slice', explain: 'Three quarters of the survivors die right here. They predicted returns for real, they just turned out to be momentum or value in a new costume.' },
-          { label: 'Pass walk-forward', value: '10', sprite: 'hourglass', explain: 'Only 1 in 5 still works on data it never saw while training. The other 40 fit the past beautifully and the future not at all.' },
-          { label: 'Go live', value: '3', sprite: 'rocket', explain: '3 out of 1,000 is 0.3 percent. The 7 that died at this last gate were genuine signals that could not carry enough capital to be worth the desk space.' },
-        ],
-        footer: '99.7% of ideas die in the funnel. That rigor is the edge.', sprite: 'funnel'
-      },
-      {
-        hint: 'Press each stage of the funnel. A thousand ideas walk in at the top and you can see exactly which gate kills how many of them.',
-        recap: 'A strategy is only as strong as its weakest stage, and the funnel is where that gets enforced. Lesson 7 taught you to strip the known factors out of a signal and lesson 9 taught you to trade it without leaking the edge at the fill. Here is the price of both: 997 of every 1,000 ideas deserved to die, and being willing to kill them is the actual edge.',
+        recap: 'A test that looks too good probably is. Test your plan on days it’s never seen, then start small.',
       }
     ),
   
     // Step 4, Micro-Check
     microCheck(
-      'A quant researcher discovers a signal that earns 40% annually in backtesting with a Sharpe ratio of 4.0. The backtest uses 3 years of data and the model has 25 tunable parameters. What should you be most concerned about?',
-      ['The returns are far too low, a real quant signal worth deploying should be earning well above 40% per year', 'The Sharpe ratio is too good, but the only fix needed is to add even more parameters to smooth the curve', 'Severe overfitting, 25 parameters on 3 years of data likely captured noise, not signal', 'Nothing at all, the results look excellent and the signal should be deployed with live capital right away'],
+      'A plan made 40% a year in a test. It has 25 settings you can change, and it only saw 3 years. What’s the worry?',
+      ['It doesn’t make enough money to be worth it', 'It needs even more settings, so it fits better', 'It may have memorized those 3 years', 'There isn’t one, because 40% is great'],
       2,
-      'Correct! A model with 25 parameters trained on only 3 years of data is almost certainly overfit. It has enough flexibility to memorize the noise in the training data, producing spectacular backtest results that will fail in live trading. Rule of thumb: you need at least 10x more data points than parameters, and walk-forward testing is essential to detect overfitting.',
-      'Not quite. The huge red flag is overfitting. With 25 tunable parameters and only 3 years of data, the model has enough degrees of freedom to "memorize" the historical data rather than learn genuine patterns. This is why walk-forward analysis and out-of-sample testing are critical, they reveal whether backtest performance is real or an artifact of overfitting.'
+      'With 25 settings, you can make almost anything look good on just 3 years.',
+      'With 25 settings, you can make almost anything look good on just 3 years.'
     ),
   
     // Step 5, Interactive Graph
@@ -3102,23 +2901,23 @@ const lessons: PathwayLesson[] = [
     ]),
   
     // Step 12, Drag & Sort
-    ds('Rank these quant fund failures by their primary cause (most avoidable to least avoidable):', [
-      'Knight Capital: software deployment bug ($440M lost), avoidable with proper testing procedures',
-      'LTCM: excessive leverage on concentrated positions ($4.6B lost), avoidable with prudent risk limits',
-      'August 2007 Quant Meltdown: crowded trades unwinding, partially avoidable with position uniqueness monitoring',
-      'Renaissance RIEF in 2020: wrong strategy for the regime, difficult to predict, even for the best',
-      'Black Swan events: truly unprecedented market conditions, unavoidable but manageable with position sizing'
+    ds('You have a new trading idea. What do you do first?', [
+      'Say why it should work',
+      'Test it on old days',
+      'Test it on days it hasn’t seen',
+      'Try it with a little money',
+      'Add more if it still works'
     ]),
   
     // Step 13, Scenario Choice
-    sc('You\'ve completed your capstone project and are evaluating two strategy proposals for your fund. Strategy A: Sharpe 3.5 in backtest, 30 parameters, tested on 4 years of data, no walk-forward analysis. Strategy B: Sharpe 1.8 in backtest, 5 parameters, tested on 15 years with walk-forward validation. Which do you deploy?', [
-      { label: 'Strategy A, the Sharpe ratio is almost double', outcome: 'A Sharpe of 3.5 with 30 parameters on 4 years of data screams overfitting. The strategy almost certainly memorized the training data. Without walk-forward validation, there\'s no evidence it works out-of-sample. This backtest is worthless.', correct: false },
-      { label: 'Strategy B, robust methodology matters more than headline numbers', outcome: 'Excellent! Strategy B\'s lower but realistic Sharpe (1.8) with only 5 parameters, 15 years of data, and walk-forward validation gives high confidence the signal is genuine. In live trading, B will likely outperform A because its edge is real, not overfit.', correct: true },
-      { label: 'Deploy both with equal capital and see which performs better', outcome: 'You\'d be risking capital on Strategy A which has strong signs of overfitting. Better to deploy B and use A as a research lead, test A with walk-forward analysis before risking real money.', correct: false }
+    sc('Plan A did great in its test. It has 30 settings, and saw 4 years. Plan B did okay. It has 5 settings, and saw 15 years. Which one gets your money?', [
+      { label: 'Plan A, because it made a lot more', outcome: 'With 30 settings and only 4 years, it probably just memorized the answers.', correct: false },
+      { label: 'Plan B, because the test was harder', outcome: 'Right. It’s simple, and it worked for 15 years. You can trust that more.', correct: true },
+      { label: 'Half in each one, and see who wins', outcome: 'You’d be putting half your money on a plan that’s probably broken.', correct: false }
     ]),
   
     // Step 14, Slider
-    sl('If a strategy generates 15% annual returns with 8% volatility, and the risk-free rate is 3%, what is the Sharpe ratio?', 0, 4, 1.5, ''),
+    sl('You make 12% more than a savings account, and you swing 8% a year. Split the first number by the second. What’s your Sharpe ratio?', 0, 4, 1.5, '', '12 split by 8 is 1.5. Over 1 is good.'),
   
     // Step 15, True/False
     tf([
@@ -3143,10 +2942,10 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 17, Application Quiz
-    q('Renaissance\'s Medallion Fund returned +76% in 2020 while their public RIEF fund lost money. Both are run by the same firm with the same talent. What best explains this divergence?',
-      ['RIEF had bad luck','Medallion uses the complete quant pipeline (short-duration signals + stat arb + strict risk management + optimized execution) while RIEF uses different, longer-duration strategies without the same level of integration','Medallion had insider information','RIEF invested in different asset classes'],
+    q('One company ran two funds in 2020. One made 76%, and the other lost 19%. Why were they so different?',
+      ['The second one just had a lot of bad luck','They followed very different plans','Only the first one was run by smart people','The second one wasn’t allowed to use computers'],
       1,
-      'The Medallion-RIEF divergence proves that the SYSTEM matters, not just the brand. Medallion\'s short-duration, market-neutral, massively diversified strategy with strict risk controls thrives in volatility. RIEF\'s longer-duration strategies with different construction are a fundamentally different system, and 2020\'s unprecedented regime tested them differently. Integration of the complete pipeline is the moat.'),
+      'The secret one trades fast. The other one holds on for much longer. A famous name can’t save a bad fit.'),
   
     // Step 18, Simulation Finale
     simulationFinale(
@@ -3178,7 +2977,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
   
     // Step 20, Summary Cards
-    summaryCards('Quantitative Analysis Foundations Checkpoint', [
+    summaryCards('Up 76%, and Down 19%', [
       { takeaway: 'The complete quant pipeline has 7 stages, each is essential', detail: 'Signal Research → Factor Decomposition → Strategy Design → Backtesting → Risk Management → Execution Design → Live Deployment. A failure in any stage can destroy the entire strategy. Renaissance masters all 7; LTCM mastered only 3 (signals, factors, strategy) and collapsed.' },
       { takeaway: 'Overfitting is the silent killer of quant strategies', detail: 'More parameters + less data = overfitting. Walk-forward analysis, out-of-sample testing, and multiple testing corrections are essential safeguards. If a backtest looks too good, it almost certainly IS too good. Assume every backtest is overfit until proven otherwise.' },
       { takeaway: 'Integration is the ultimate moat', detail: 'Renaissance\'s edge isn\'t any single component, it\'s that their signal research, factor models, stat arb construction, risk management, and execution algorithms all reinforce each other as a unified system. The whole is greater than the sum of its parts. This integration is what you should aspire to build.' }
@@ -3186,7 +2985,7 @@ const lessons: PathwayLesson[] = [
   
     // Step 22, What's Next
     whatsNext(
-      'Quantitative Analysis Foundations Checkpoint',
+      'Up 76%, and Down 19%',
       'Stochastic Calculus Foundations',
       'You have completed the foundations block. The course now continues into its advanced block, starting with stochastic calculus, the math behind option pricing and continuous-time models.',
       15
@@ -3219,29 +3018,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 11, STOCHASTIC CALCULUS FOUNDATIONS
   // ═══════════════════════════════════════════════════════════════
-  L(11,'Stochastic Calculus Foundations',45,[
+  L(11,'Up 50%, Then Down 50%',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Stochastic Calculus Foundations',
-      'Every options contract traded on earth, over $600 trillion in notional value, is priced using stochastic calculus. The Black-Scholes equation, the foundational pricing formula, is literally a stochastic differential equation solved with Itô\'s lemma.',
-      'You\'ve mastered the first 10 lessons, from probability to full trading systems. Now we go deeper into the mathematical foundations. Stochastic calculus is the advanced math behind Black-Scholes and every modern pricing model. Don\'t worry, we\'ll build up step by step from ideas you already know.',
+      'Up 50%, Then Down 50%',
+      'Your $100 goes up 50%. Then it drops 50%. So you’re back to $100, right? Nope. You have $75.',
+      'Learn why bumpy money grows slower than smooth money.',
       'Brownian motion sample paths diverging over time with drift and volatility bands',
-      {
-        type: 'comparison',
-        title: 'Brownian Motion, Random Walks in Continuous Time',
-        rows: [
-          { label: 'Path A, bullish drift', value: 'ends at +3σ', explain: 'All three paths came out of the same equation with the same μ and the same σ. Path A did not have better odds written into it, it just drew a run of positive shocks.' },
-          { label: 'Path B, flat', value: 'ends near μ', explain: 'This is the path people picture when they hear 8% a year, and it is the rarest of the three. The average is where the middle of the fan sits, not where any single future usually lands.' },
-          { label: 'Path C, bearish', value: 'ends at −3σ', explain: 'Same stock, same drift, and it finished as far below the middle as Path A finished above it. Nothing broke: a −3σ ending is a legal output of the model, not a bug in it.' },
-          { label: '99.7% confidence band', value: 'μ ± 3σ', explain: 'Three standard deviations wide catches 997 of every 1,000 paths, so the 3 that escape are the crashes. The 1987 drop was over 20σ, which a normal curve says should not happen once in the age of the universe.' },
-        ],
-        footer: 'Each path is one possible future, stochastic calculus prices them all.',
-        sentiment: 'positive',
-      }
+      { type: 'flow', title: 'Where Did the $25 Go?', nodes: [{ label: 'You start', value: '$100', sprite: 'coin', explain: 'So far, so good.' }, { label: 'It goes up 50%', value: '$150', sprite: 'chart-up', explain: 'Half of $100 is $50, so you add that.' }, { label: 'It drops 50%', value: '$75', sprite: 'chart-down', explain: 'But now it’s half of $150! That’s $75 gone.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -3275,16 +3063,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The random walk',
-      'Brownian Motion & Geometric Brownian Motion',
+      'One Random Step at a Time',
       [
-        'Brownian motion, a random path also called a Wiener process, starts at $W(0) = 0$. Each increment is normally distributed with mean 0 and variance $(t - s)$, and separate increments are independent.',
-      'Stock prices use geometric Brownian motion: $dS = \\mu S dt + \\sigma S dW$, which keeps prices positive. A stock with drift (average return) $\\mu = 8\\%$ and volatility (swing size) $\\sigma = 20\\%$ gains 8% yearly.'
+        'Flip a coin for each step you take. That wobbly path is Brownian motion. A stock can’t go below zero, so it uses geometric Brownian motion.',
+        'It has two parts. Drift (μ) is the slow push up. Volatility (σ) is how big the wobbles are.',
       ],
       [
-        { term: 'Brownian Motion', definition: 'A continuous-time stochastic process with independent, normally distributed increments. The mathematical model of pure randomness in continuous time.', example: 'The position of a pollen grain in water follows Brownian motion, Robert Brown observed this in 1827, and Einstein explained it mathematically in 1905.' },
-        { term: 'Geometric Brownian Motion', definition: 'The standard model for stock prices: dS = μS dt + σS dW. Returns are proportional to the current price, ensuring prices stay positive.', example: 'A $100 stock with μ=10%, σ=25% follows GBM. After one year, the price is log-normally distributed with most probable value around $110 but with significant spread.' },
-        { term: 'Drift (μ)', definition: 'The deterministic trend component in a stochastic process. In GBM, it represents the expected rate of return of the asset.', example: 'If μ = 8%, the stock price tends to grow at 8% per year on average, though actual paths will deviate substantially due to volatility.' },
-        { term: 'Volatility (σ)', definition: 'The magnitude of random fluctuations in the stochastic process. Higher σ means wider price swings and more uncertainty.', example: 'Tesla with σ ≈ 55% has three times the randomness of Coca-Cola with σ ≈ 18%. Tesla\'s price paths spread out much faster.' }
+        { term: 'Brownian Motion', definition: 'A path made of random little steps.', example: 'Watch a speck of dust in the sunlight. It never goes in a straight line.' },
+        { term: 'Geometric Brownian Motion', definition: 'A random path that moves by percents, so it never hits zero.', example: 'A $100 stock drops by half, to $50. Then it’s $25. It keeps getting smaller, but it’s never $0.' },
+        { term: 'Drift (μ)', definition: 'The slow, steady push under all the wobbles.', example: 'You’re walking home with a dog on a leash. Drift is you.' },
+        { term: 'Volatility (σ)', definition: 'How big the wobbles are.', example: 'You’re walking home with a dog on a leash. This is the dog.' }
       ],
       'GBM equation with arrows pointing to each component: drift term μS dt (deterministic trend) and diffusion term σS dW (random fluctuations)',
       undefined,
@@ -3293,11 +3081,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Micro-Check
     microCheck(
-      'In the GBM equation dS = μS dt + σS dW, what does the term σS dW represent?',
-      ['The expected return of the stock, since the term carries the drift that pushes the price upward over time', 'The random fluctuation component scaled by volatility and current price', 'The risk-free interest rate, since every GBM model anchors its growth to the rate paid on Treasury bills', 'The dividend yield, since the term subtracts the cash payouts that reduce the stock price after each payment'],
+      'Your $100 goes up 20%. Then it drops 20%. What do you have?',
+      ['$100, because they cancel each other out', '$96', '$104, because the climb came first', '$80, because it dropped 20%'],
       1,
-      'Correct! σS dW is the diffusion term, it represents random price fluctuations. σ controls the magnitude of randomness, S scales it to the current price level, and dW is the Brownian motion increment (a random normal shock).',
-      'The term σS dW is the diffusion (randomness) component. σ is volatility, S is current price, and dW is the Brownian increment. The drift term μS dt represents the expected return, the deterministic component.'
+      'You go up to $120. Then you lose 20% of $120, and that’s $24. So you have $96.',
+      'You go up to $120. Then you lose 20% of $120, and that’s $24. So you have $96.'
     ),
 
     // Step 5, Interactive Graph
@@ -3333,22 +3121,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Stochastic differential equations',
-      'SDEs: The Language of Quantitative Finance',
+      'Teach It to a Computer',
       [
-        'A stochastic differential equation (SDE) tracks a random quantity over time: $dX = a(X,t) dt + b(X,t) dW$. $a$ is drift, the average pull, $b$ is diffusion, the randomness. GBM sets $a = \\mu S$, $b = \\sigma S$.',
-      'Solve SDEs with Itô\'s lemma or Euler-Maruyama steps. Ornstein-Uhlenbeck, $dX = \\theta(\\mu - X) dt + \\sigma dW$, pulls $X$ back toward $\\mu$ at strength $\\theta$: Vasicek models rates, Cox-Ingersoll-Ross keeps them positive, Heston models volatility.'
+        'A rule for “a push plus a wobble” is a stochastic differential equation. A computer walks through it one step at a time with the euler-maruyama method.',
+        'Some things get pulled back to normal, like interest rates. That’s an ornstein-uhlenbeck process.',
       ],
       [
-        { term: 'Stochastic Differential Equation', definition: 'An equation describing the evolution of a random variable: dX = a(X,t)dt + b(X,t)dW. The drift a controls the trend; the diffusion b controls randomness.', example: 'GBM: dS = μS dt + σS dW. Vasicek: dr = θ(μ-r)dt + σdW. Heston: dv = κ(θ-v)dt + ξ√v dW.' },
-        { term: 'Ornstein-Uhlenbeck Process', definition: 'A mean-reverting SDE: dX = θ(μ - X) dt + σ dW. The process is pulled back toward the long-run mean μ with speed θ.', example: 'Interest rates modeled as OU processes: if the rate drifts above the long-run mean, the drift term becomes negative, pulling it back down.' },
-        { term: 'Euler-Maruyama Method', definition: 'A numerical method for simulating SDEs: X(t+Δt) = X(t) + a(X,t)Δt + b(X,t)√Δt × Z, where Z is a standard normal random variable.', example: 'To simulate GBM with daily steps: S(t+1) = S(t) + μS(t)(1/252) + σS(t)√(1/252) × Z, generating one price path.' }
+        { term: 'Stochastic Differential Equation', definition: 'A rule for how something moves when part of it is random.', example: '“Go up a little each day, then add a random bump.”' },
+        { term: 'Ornstein-Uhlenbeck Process', definition: 'A random path that keeps getting pulled back to normal.', example: 'You’re on a swing. You go far out, and you always come back to the middle.' },
+        { term: 'Euler-Maruyama Method', definition: 'You work out a random path one small step at a time.', example: 'It’s like a flip book. You draw one page, then the next one.' }
       ],
       'Three SDE types side by side: GBM (trending upward with noise), OU process (oscillating around mean), CIR process (mean-reverting but strictly positive)',
       undefined,
       QA11_TEACH2,
       {
-        hint: 'Press each of the four SDEs. Every one has the same two-part shape, drift plus diffusion, and the whole difference between a stock and an interest rate is what sits in front of dW.',
-        recap: 'The number to carry out of here is σ²/2. It is why compound growth is μ − σ²/2 rather than μ, and it is the same correction sitting inside the Black-Scholes formula you used in lesson 5. So when lesson 4\'s Markowitz work told you diversification lowers portfolio σ, it was not only smoothing the ride: at 40% volatility the drag is 8% a year, and cutting σ to 20% hands 6 of those points straight back as growth.',
+        recap: 'A drop hurts more than the same climb helps. So bumpy money grows slower, even with the same average.',
       }
     ),
 
@@ -3410,24 +3197,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order the historical development of stochastic calculus in finance:',[
-      'Bachelier models stock prices with Brownian motion (1900)',
-      'Einstein explains physical Brownian motion (1905)',
-      'Itô develops stochastic integral and Itô\'s lemma (1944)',
-      'Samuelson proposes Geometric Brownian Motion for stocks (1965)',
-      'Black-Scholes-Merton derive options pricing formula using Itô\'s lemma (1973)',
-      'Heston publishes stochastic volatility model extending GBM (1993)'
+    ds('How does a computer make up a stock’s path? What’s first?',[
+      'Start with today’s price',
+      'Add a small push up',
+      'Roll the dice for a wobble',
+      'Write down the new price',
+      'Do it again for the next day',
+      'Do it all over, for thousands of paths'
     ]),
 
     // Step 13, Scenario
-    sc('You\'re modeling a stock with μ = 15% and σ = 40%. A colleague says the expected compound growth rate is 15%. Is this correct?',[
-      {label:'Yes, the drift μ = 15% is the expected growth rate',outcome:'Incorrect. The arithmetic mean return is 15%, but the compound (geometric) growth rate is μ - σ²/2 = 15% - 8% = 7%. Itô\'s lemma reveals this critical distinction. Ignoring volatility drag leads to systematically overestimating long-term wealth accumulation.',correct:false},
-      {label:'No, Itô\'s lemma shows compound growth is μ - σ²/2 = 7%',outcome:'Correct! Applying Itô\'s lemma to ln(S) reveals that log-returns drift at μ - σ²/2 = 15% - 8% = 7%. The 8% volatility drag means this high-volatility stock compounds far slower than its arithmetic mean suggests. This is why reducing portfolio volatility through diversification increases actual wealth growth.',correct:true},
-      {label:'It depends on the time horizon',outcome:'The relationship μ - σ²/2 holds regardless of time horizon. Volatility drag always reduces compound growth below arithmetic mean return. With σ = 40%, the drag is a massive 8% per year.',correct:false}
+    sc('A fund moves 3 times as much as the market each day. The market makes about 10% a year. Your friend says, “So I’ll make 30%!” What do you say?',[
+      {label:'“Yes, because 3 times 10% is 30%”',outcome:'That only works on a smooth road. Three times the bumps will eat a lot of it.',correct:false},
+      {label:'“Maybe not, the bumps will eat some of it”',outcome:'Right. If the market drops 10% and climbs back, this fund doesn’t get all the way back.',correct:true},
+      {label:'“No, you’ll lose money no matter what”',outcome:'Not always. In a smooth year, it could do great. But not many years are smooth.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('If a stock has σ = 30% annual volatility, what is the volatility drag (σ²/2) that reduces its compound growth rate?',0,20,4.5,'%'),
+    sl('Your $100 drops 50%. What percent does it have to go up to get back to $100?', 20, 150, 100, '%', 'You have $50, and you need $50 more. That’s 100% of what you have. It has to double!'),
 
     // Step 15, True/False
     tf([
@@ -3451,15 +3238,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('A portfolio manager argues that a leveraged 3x S&P 500 ETF (σ ≈ 60%) should return 3× the S&P\'s long-term 10% return = 30%. Using stochastic calculus, what\'s wrong with this reasoning?',
+    q('Two funds both average 10% a year. One’s smooth, and one’s really bumpy. Which has more after 20 years?',
       [
-        'Nothing is wrong, a 3x ETF simply delivers 3x the index return over any holding period, short or long',
-        'Volatility drag of σ²/2 = 18% reduces the compound return to roughly 30% - 18% = 12%, far less than the expected 30%',
-        'Leveraged ETFs can only ever lose money, so the manager should expect a negative return rather than 30%',
-        'The risk-free rate must first be subtracted from the 30%, and that single adjustment fully explains the gap'
+        'They’re the same, because the average is the same',
+        'The smooth one',
+        'The bumpy one, because it has bigger jumps',
+        'You can’t tell unless you know what they own'
       ],
       1,
-      'Itô\'s lemma reveals that compound growth = arithmetic return - σ²/2. For a 3x leveraged ETF: arithmetic return ≈ 30%, but σ ≈ 60%, so volatility drag = (0.60²)/2 = 18%. Compound growth ≈ 30% - 18% = 12%. The 3x leverage triples both the return AND the volatility, but volatility drag scales with σ², quadratically, destroying most of the extra return. This is why leveraged ETFs underperform over long periods.'
+      'After each big drop, you need an even bigger climb to get back. The bumps slow you down.'
     ),
 
     // Step 18, Simulation Finale
@@ -3501,7 +3288,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Stochastic Calculus Foundations', [
+    summaryCards('Up 50%, Then Down 50%', [
       { takeaway: 'Brownian motion is the mathematical model of randomness in continuous time', detail: 'GBM (dS = μS dt + σS dW) models stock prices by making returns proportional to price, ensuring positivity and log-normal distributions. The drift μ controls the trend; volatility σ controls the randomness.' },
       { takeaway: 'Itô\'s lemma is the chain rule for stochastic processes, with a crucial correction', detail: 'The extra term ½σ²S²(∂²f/∂S²) arises from (dW)² = dt. This correction gives us volatility drag (σ²/2), makes Black-Scholes possible, and fundamentally changes how we compute transformations of random processes.' },
       { takeaway: 'Different SDEs model different financial quantities', detail: 'GBM for stocks, Ornstein-Uhlenbeck/Vasicek for rates, CIR for positive rates, Heston for stochastic volatility. Choosing the right SDE is a critical modeling decision that determines pricing accuracy and hedging effectiveness.' }
@@ -3509,7 +3296,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Stochastic Calculus Foundations',
+      'Up 50%, Then Down 50%',
       'Volatility Modeling & GARCH',
       'Discover how volatility clusters, smiles, and surfaces are modeled, from GARCH time series to the Heston stochastic volatility framework that powers modern options desks.',
       15
@@ -3542,31 +3329,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 12, VOLATILITY MODELING & GARCH
   // ═══════════════════════════════════════════════════════════════
-  L(12,'Volatility Modeling & GARCH',45,[
+  L(12,'The Day Fear Doubled',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Volatility Modeling & GARCH',
-      'On February 5, 2018, the VIX spiked 116% in a single day, the largest percentage jump in history, destroying $2 billion in the XIV inverse volatility ETN overnight. Investors who treated volatility as constant lost everything.',
-      'In Black-Scholes, we assumed volatility was constant, but you\'ve seen in time series analysis that it isn\'t. Volatility clusters, spikes, and shifts. This lesson teaches you how to model volatility as a dynamic process using GARCH and stochastic volatility, essential for pricing options correctly.',
+      'The Day Fear Doubled',
+      'On February 5, 2018, the “fear number” for stocks doubled in a day. A fund that bet on calm went from $1.9 billion to $63 million.',
+      'Learn why calm never lasts, and what fear costs.',
       'VIX spike chart showing the February 2018 "Volmageddon" event',
-      {
-        type: 'line',
-        title: 'Volmageddon, VIX Spike Feb 5, 2018',
-        points: [
-          { label: 'Jan 15', value: '11', explain: 'A VIX of 11 means the market is pricing daily S&P moves of about 0.7 percent for the next month. That is close to the calmest this index has ever been.' },
-          { label: 'Jan 29', value: '14', explain: 'Three points higher in two weeks and nobody flinched, because 14 is still under the long run average of roughly 19. The quiet was ending quietly.' },
-          { label: 'Feb 2', value: '17', explain: 'Seventeen is an ordinary Friday. Nothing in this number tells you what happens on Monday, which is exactly why reading volatility one day at a time fails.' },
-          { label: 'Feb 5', value: '50 ⚡', explain: 'From 17 to 50 in a single session. Because the VIX is an annualised percentage, the market went from pricing a 1.1 percent daily move to a 3.1 percent daily move inside one afternoon.' },
-          { label: 'Feb 10', value: '32', explain: 'It did not snap back to 17. Five days later volatility was still nearly triple its January level, which is what mean reversion actually looks like: slow, not instant.' },
-        ],
-        trend: 'up',
-        footer: 'VIX +116% in one day, XIV ETN: $2B → $0 in hours.',
-        sentiment: 'negative',
-      }
+      { type: 'bars', title: 'The Fear Number', items: [{ label: 'Friday', value: 17, displayValue: '17', sprite: 'calendar', explain: 'Everybody’s relaxed.' }, { label: 'Monday, February 5, 2018', value: 37, displayValue: '37', sprite: 'bolt', explain: 'It’s the biggest one-day jump the VIX had ever had.' }, { label: 'March 16, 2020', value: 83, displayValue: '83', sprite: 'flame', explain: 'COVID shut everything down. It’s never closed higher.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -3606,33 +3380,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Volatility clustering',
-      'Why Volatility Is Not Constant',
+      'Calm and Wild Take Turns',
       [
-        'Volatility clusters: big price moves tend to follow big moves, and small follow small. Mandelbrot documented this in 1963. Today\'s volatility is the best predictor of tomorrow\'s, so the constant sigma in GBM, geometric Brownian motion, is wrong.',
-      'The VIX, implied volatility on the S&P 500, has ranged from 9 to 80; in 2008 realized volatility passed 80% annualized, four times its average. Volatility clusters, mean reverts, and rises more after negative returns: the leverage effect.'
+        'Wild days come in bunches. That’s volatility clustering. But things calm down in the end. That’s mean reversion of volatility.',
+        'Stocks get jumpier after a drop than after a climb. That’s the leverage effect. The VIX index shows how scared people are.',
       ],
       [
-        { term: 'Volatility Clustering', definition: 'The empirical tendency of large price changes to be followed by large price changes, creating periods of high and low volatility. It implies volatility is autocorrelated.', example: 'After the March 2020 COVID crash, volatility remained elevated for months. Daily moves of 3-5% were common for weeks, even as markets recovered.' },
-        { term: 'Mean Reversion of Volatility', definition: 'The tendency of volatility to revert to a long-run average over time. Spikes in vol are temporary; periods of extreme calm also don\'t last forever.', example: 'The VIX spiked to 80 in 2008 but reverted below 20 within 2 years. Conversely, the VIX at 9 in 2017 (extreme calm) preceded the 2018 Volmageddon spike.' },
-        { term: 'Leverage Effect', definition: 'The asymmetry where negative returns increase volatility more than equally-sized positive returns. Named because falling prices increase a firm\'s leverage ratio.', example: 'A 5% market drop typically increases the VIX by 3-4 points. A 5% market rally typically decreases the VIX by only 1-2 points. This asymmetry creates the volatility skew in options.' },
-        { term: 'VIX Index', definition: 'The CBOE Volatility Index, measuring the market\'s expectation of 30-day S&P 500 volatility implied by option prices. Often called the "fear gauge."', example: 'VIX below 15 = calm markets. VIX 20-30 = moderate concern. VIX above 40 = crisis. VIX hit 80 in October 2008 and 82 in March 2020.' }
+        { term: 'Volatility Clustering', definition: 'Wild days follow wild days, and calm days follow calm days.', example: 'It’s like hiccups. If you had one a minute ago, here comes another.' },
+        { term: 'Mean Reversion of Volatility', definition: 'After a wild time, things slowly go back to normal.', example: 'You jump in a pool and make huge waves. Give it a while, and it’s flat again.' },
+        { term: 'Leverage Effect', definition: 'A drop makes stocks jumpier than a climb does.', example: 'One bad night with a scary movie, and you check under the bed for a week.' },
+        { term: 'VIX Index', definition: 'A number for how much people think US stocks will jump around soon.', example: 'A 12 is a nap. An 80 is a fire drill.' }
       ],
       'Time series of S&P 500 daily returns showing clear volatility clustering: quiet periods alternating with turbulent periods',
       undefined,
       QA12_TEACH1,
       {
-        hint: 'Press each of the three facts to get the number behind it, including the 15 days out of 22 that made March 2020 the textbook case of clustering.',
-        recap: 'The single sigma you typed into Black-Scholes in lesson 5 was a convenience, never a measurement. Volatility has memory: today\'s variance is mostly yesterday\'s variance plus a kick from yesterday\'s shock, and that one sentence is all GARCH(1,1) says. Once you model the memory, the smile stops being an anomaly and starts being the price of it.',
+        recap: 'Calm doesn’t last, and neither does fear. If you make money by betting on calm, one wild day can take it all.',
       }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'Which of the following is NOT a documented stylized fact about financial volatility?',
-      ['Volatility clusters, high vol follows high vol', 'Volatility is constant over time', 'Volatility mean-reverts to a long-run average', 'Negative returns increase volatility more than positive returns (leverage effect)'],
+      'Stocks just had a really wild day. What will tomorrow probably be like?',
+      ['Calm, because they got it out of their system', 'Wild, too', 'The same as any other day of the year', 'Closed, because today was too wild'],
       1,
-      'Correct! Constant volatility is an ASSUMPTION of the basic Black-Scholes model, not an empirical fact. In reality, volatility is highly time-varying, exhibiting clustering, mean reversion, and asymmetric responses to positive vs negative returns.',
-      'Volatility is NOT constant, this is an assumption of basic Black-Scholes that is violated in practice. Real volatility exhibits clustering, mean reversion, and leverage effects.'
+      'Wild days come in bunches. It takes a while for things to calm down.',
+      'Wild days come in bunches. It takes a while for things to calm down.'
     ),
 
     // Step 5, Interactive Graph
@@ -3668,15 +3441,15 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Implied vs realized',
-      'The Volatility Smile and Surface',
+      'Crash Insurance Costs Extra',
       [
-        'Implied volatility is the sigma that makes the Black-Scholes formula match an option\'s market price. If Black-Scholes were right, every option on a stock would share one implied volatility. They don\'t; the pattern is called the volatility smile.',
-      'Out of the money puts, bets on big drops, carry higher implied volatility: crash protection costs extra. The smile steepened after the 1987 crash. The full 3D surface maps implied volatility across strike price and time to expiry.'
+        'How much jumping is built into an option’s price? That’s implied volatility. Insurance against a crash costs extra, and that makes a volatility smile/skew.',
+        'Show it for every price and every date, and you get a volatility surface.',
       ],
       [
-        { term: 'Implied Volatility', definition: 'The volatility value that equates the Black-Scholes theoretical price with the observed market price. It represents the market\'s expectation of future volatility.', example: 'If a call option trades at $5.50 and Black-Scholes with σ=25% gives $5.50, then the implied volatility is 25%, regardless of the stock\'s historical (realized) volatility.' },
-        { term: 'Volatility Smile/Skew', definition: 'The pattern where out-of-the-money options have higher implied volatility than at-the-money options. Equity markets show a "skew" (puts have higher IV); FX markets show a symmetric "smile."', example: 'An ATM S&P 500 option might have 18% IV while a 10% OTM put has 28% IV, the market charges more for crash protection because real crashes are more frequent than GBM predicts.' },
-        { term: 'Volatility Surface', definition: 'The 3D mapping of implied volatility across all strike prices and expirations. It is the complete market consensus on future volatility dynamics.', example: 'A vol surface might show 20% IV for 1-month ATM options, 18% for 6-month ATM options, 30% for 1-month deep OTM puts, and 25% for 6-month deep OTM puts.' }
+        { term: 'Implied Volatility', definition: 'How jumpy a stock would have to be for an option’s price to be fair.', example: 'Flood insurance gets pricey. So people must think a flood is coming.' },
+        { term: 'Volatility Smile/Skew', definition: 'Options that pay in a crash cost extra. On a chart, the line bends.', example: 'Insuring your house for a fire costs more if your street has had one.' },
+        { term: 'Volatility Surface', definition: 'A 3D map of how much jumping people expect.', example: 'It’s like a map with hills. The high spots are what people are scared of.' }
       ],
       'Volatility smile curve showing IV on Y-axis vs moneyness on X-axis, with higher IV for OTM puts and OTM calls vs ATM options',
       undefined,
@@ -3738,24 +3511,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order these events in the history of volatility modeling:',[
-      'Mandelbrot observes volatility clustering in cotton prices (1963)',
-      'Engle develops the ARCH model for time-varying volatility (1982)',
-      'Bollerslev generalizes ARCH to GARCH (1986)',
-      'Black Monday crash steepens the volatility smile permanently (1987)',
-      'Heston publishes the stochastic volatility model (1993)',
-      'Volmageddon: VIX spikes 116%, destroying XIV ETN (2018)'
+    ds('How does a scary month usually go? What’s first?',[
+      'Everybody’s calm',
+      'Bad news comes out',
+      'Stocks drop, and the fear number jumps',
+      'More wild days follow',
+      'Each day gets a bit calmer',
+      'Everybody’s calm again'
     ]),
 
     // Step 13, Scenario
-    sc('You\'re pricing S&P 500 options. An ATM 1-month put has 20% implied volatility, but a 10% OTM 1-month put has 32% implied volatility. A junior trader says this is an arbitrage, the OTM put is "overpriced." Is she correct?',[
-      {label:'Yes, the OTM put is clearly overpriced relative to the ATM put',outcome:'Incorrect. This is the normal volatility skew, not mispricing. The higher IV for OTM puts reflects the market\'s correct assessment that real-world crash probabilities exceed GBM predictions. The 1987 crash (20.5% in one day) proved this. The skew is a feature, not a bug.',correct:false},
-      {label:'No, the skew reflects the market pricing in higher crash probabilities than the log-normal distribution suggests',outcome:'Correct! The volatility skew reflects fat tails, real crashes are far more frequent and severe than GBM/log-normal models predict. OTM puts price this tail risk appropriately. Selling them ("harvesting the skew") is profitable on average but catastrophic during actual crashes, exactly the risk the premium compensates for.',correct:true},
-      {label:'It depends on realized volatility over the next month',outcome:'While the OTM put\'s profitability depends on what happens, the elevated IV itself is not mispricing, it reflects genuine tail risk. Even if realized vol turns out to be 18%, the higher IV for OTM puts was justified ex ante by the possibility of a crash.',correct:false}
+    sc('Insurance that pays if stocks crash costs more than the math says it should. Your friend says, “That’s a rip-off! Let’s sell it to everybody!” What do you say?',[
+      {label:'“Great idea, that’s free money”',outcome:'It’s free until there’s a crash. Then you have to pay everybody on the same day.',correct:false},
+      {label:'“It costs more because crashes happen”',outcome:'Right. They happen more than the simple math says, so the price is there for a reason.',correct:true},
+      {label:'“Nobody should ever buy that”',outcome:'Some people need it, like somebody who’s about to retire.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('In a GARCH(1,1) model with α = 0.08 and β = 0.91, what is the persistence parameter (α + β)?',0.80,1.00,0.99,''),
+    sl('Your plan says stocks swing 20% a year. In March 2020, they swung about 80%. How many times more is that?', 1, 10, 4, ' times', '80 split by 20 is 4. A $1,000 bad day in your plan is really $4,000.'),
 
     // Step 15, True/False
     tf([
@@ -3779,15 +3552,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('Your risk model uses constant 20% volatility. During the COVID crash in March 2020, realized volatility hit 80%. By how much did your risk model underestimate daily Value-at-Risk?',
+    q('A fund bets that stocks will stay calm. It’s made money every month for years. What should worry you?',
       [
-        'By 50%, risk was only moderately understated, since VaR rises by half of the gap between the two volatilities',
-        'By 4x, 80%/20% = 4, so VaR was roughly 4x larger than the model predicted',
-        'By 20%, the difference is purely additive, so the true VaR is just the model VaR plus 20 percentage points',
-        'Not at all, VaR depends only on the size of the position and never on the volatility used in the model'
+        'Nothing, because it’s never had a bad month',
+        'One wild day could wipe it out',
+        'It should be making a lot more than it does',
+        'It’ll run out of people to bet with'
       ],
       1,
-      'VaR scales linearly with volatility. If your model assumes σ=20% but actual σ=80%, your VaR estimate is off by 80/20 = 4x. A position that your model said could lose $1M in a day could actually lose $4M. This is exactly why GARCH-based dynamic volatility models are essential, they would have detected the volatility surge and updated VaR in real-time.'
+      'That’s what happened in 2018. It won a little, over and over, and then it lost almost everything in a day.'
     ),
 
     // Step 18, Simulation Finale
@@ -3829,7 +3602,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Volatility Modeling & GARCH', [
+    summaryCards('The Day Fear Doubled', [
       { takeaway: 'Volatility clusters, mean-reverts, and responds asymmetrically to returns', detail: 'Large moves follow large moves (clustering). Extreme vol always reverts to normal. Drops increase vol more than rallies (leverage effect). These three stylized facts are the foundation of all volatility modeling.' },
       { takeaway: 'GARCH(1,1) captures volatility dynamics with just three parameters', detail: 'σ²(t) = ω + α·r²(t-1) + β·σ²(t-1). The shock parameter α captures clustering; persistence β captures slow decay; ω/(1-α-β) gives the long-run level. It remains the industry standard for risk forecasting.' },
       { takeaway: 'The volatility surface is the most important object on a derivatives desk', detail: 'Implied volatility varies across strikes (smile/skew) and expirations (term structure). The surface encodes the market\'s complete volatility forecast. Models that match the full surface (Heston, local vol) produce accurate prices and hedges.' }
@@ -3837,7 +3610,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Volatility Modeling & GARCH',
+      'The Day Fear Doubled',
       'Fixed Income Analytics',
       'Dive into the world of bonds, yield curves, duration, convexity, and the analytics that power the $130 trillion global fixed income market.',
       15
@@ -3870,29 +3643,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 13, FIXED INCOME ANALYTICS
   // ═══════════════════════════════════════════════════════════════
-  L(13,'Fixed Income Analytics',45,[
+  L(13,'The 100-Year Loan',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Fixed Income Analytics',
-      'The global bond market is worth $130 trillion, larger than all stock markets combined. In 2022, rising interest rates wiped $10 trillion from global bond portfolios, the worst bond crash in 250 years. The quants who understood duration and convexity saw it coming.',
-      'So far we\'ve focused on stocks and derivatives. But the bond market is actually larger, and it has its own quantitative toolkit. You\'ll learn yield curves, duration, and convexity, building on the pricing and risk concepts from previous lessons but applied to the world\'s biggest asset class.',
+      'The 100-Year Loan',
+      'In 2020, people lent money to Austria for 100 years, for less than 1% a year. Then rates went up, and the price crashed.',
+      'Learn why bonds drop when rates go up.',
       'Yield curve inversion chart showing the predictive power for recessions',
-      {
-        type: 'comparison',
-        title: 'Yield Curve, Normal vs Inverted',
-        rows: [
-          { label: 'Normal: 1Y → 30Y', value: '1.5% → 4.8% (rising)', explain: 'Lending for thirty years pays 3.3 percentage points more than lending for one. That gap is your fee for being locked in while inflation does whatever it wants for three decades.' },
-          { label: 'Inverted: 1Y → 30Y', value: '5.2% → 3.8% (falling) ⚠', explain: 'Getting paid 5.2% to wait one year and only 3.8% to wait thirty is backwards. It only makes sense if lenders are convinced rates are about to be cut, and rates get cut when something breaks.' },
-          { label: 'Recession signal', value: '10/10 since 1970', explain: 'Ten calls, ten hits, across 55 years. Almost nothing in finance has that record, which is why a shape on a chart gets watched harder than most economic forecasts.' },
-          { label: 'Avg lead time', value: '12-18 months', explain: 'The alarm goes off more than a year early, so it fires while the news still sounds fine and unemployment is still low. That delay is exactly why people talk themselves out of it every time.' },
-        ],
-        footer: 'Inverted curve has predicted every US recession since 1970.',
-        sentiment: 'negative',
-      }
+      { type: 'comparison', title: 'It Works Like a Seesaw', rows: [{ label: 'Rates go up', value: 'Your old bond drops', explain: 'Who wants your 1% bond when a new one pays 4%?' }, { label: 'Rates go down', value: 'Your old bond climbs', explain: 'Now everybody wants your 4% bond.' }, { label: 'Rates stay the same', value: 'Nothing happens', explain: 'You just get paid.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -3926,16 +3688,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Bond pricing fundamentals',
-      'How Bonds Are Priced and Yield Curves Work',
+      'What’s Later Money Worth?',
       [
-        'A bond\'s price is the present value of its future cash flows: $$P = \\sum_{t=1}^{n} \\frac{C}{(1+y)^t} + \\frac{F}{(1+y)^n}$$ where $C$ is the coupon, $F$ the face value, $y$ the yield, $n$ the periods. When yields rise, prices fall.',
-      'The yield curve plots yields against maturity. It normally slopes up. Inverted curves, short rates above long rates, preceded every U.S. recession since 1970. Zero-coupon bonds pay no coupon: $100 in 10 years at 5% costs $\\$100/(1.05)^{10} = \\$61.39$.'
+        'What’s $100 in ten years worth today? That’s its present value. What a bond makes you each year, if you keep it to the end, is its yield to maturity (YTM).',
+        'A spot rate is the rate for one date. Line up all the dates, and you get the yield curve.',
       ],
       [
-        { term: 'Yield to Maturity (YTM)', definition: 'The single discount rate that equates a bond\'s price with the present value of all its future cash flows. It is the bond\'s internal rate of return if held to maturity.', example: 'A 10-year bond with 4% coupon trading at $92 has a YTM of approximately 5%, the rate that discounts its cash flows back to $92.' },
-        { term: 'Yield Curve', definition: 'A graph plotting yields (YTM) against maturity for government bonds. Its shape reflects expectations about future rates, inflation, and economic growth.', example: 'A normal yield curve might show: 1Y = 3.5%, 5Y = 4.0%, 10Y = 4.3%, 30Y = 4.5%. An inverted curve would show 1Y = 5.0%, 10Y = 4.0%.' },
-        { term: 'Spot Rate', definition: 'The yield on a zero-coupon bond for a specific maturity. The spot rate curve is the fundamental building block for pricing all fixed income securities.', example: 'If the 5-year spot rate is 4.2%, a zero-coupon bond paying $100 in 5 years is worth $100/(1.042)^5 = $81.39.' },
-        { term: 'Present Value', definition: 'The current worth of future cash flows, discounted at an appropriate rate. Bond price = sum of present values of all coupons plus present value of face value at maturity.', example: 'A $100 payment in 3 years at 5% discount rate has PV = $100/(1.05)^3 = $86.38.' }
+        { term: 'Yield to Maturity (YTM)', definition: 'What you’ll make a year if you buy a bond and keep it to the end.', example: 'You pay $95 for a bond. In a year, you get $100. You made a bit over 5%.' },
+        { term: 'Yield Curve', definition: 'A line that shows the rate for short loans, long loans and everything in between.', example: 'Lend for 1 year, and get 4%. Lend for 10 years, and get 5%. Draw a line.' },
+        { term: 'Spot Rate', definition: 'Today’s rate for money you get back on one date.', example: 'The rate for money you get back in exactly 3 years.' },
+        { term: 'Present Value', definition: 'What money you’ll get later is worth right now.', example: 'At 5% a year, $61 today grows into $100 in ten years. So that $100 is worth $61 now.' }
       ],
       'Bond pricing diagram showing coupon payments as arrows along a timeline, each discounted back to present value, summing to the bond price',
       undefined,
@@ -3944,11 +3706,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Micro-Check
     microCheck(
-      'If interest rates rise by 1%, what happens to bond prices?',
-      ['Bond prices rise, since a higher market rate means each bond now pays its holder more interest income', 'Bond prices fall because future cash flows are discounted at a higher rate', 'Nothing happens, bond prices are locked at face value and do not move when market rates change', 'It depends entirely on the bond\'s credit rating, since rate moves only affect lower-rated issuers'],
+      'You own a bond that pays 2%. New ones now pay 4%. What happens to the price of yours?',
+      ['It goes up, because rates went up', 'It goes down', 'Nothing, because it still pays you 2%', 'It goes to zero, because nobody wants it'],
       1,
-      'Correct! Bond prices and yields have an inverse relationship. When rates rise, each future cash flow is discounted more heavily, reducing the present value (price) of the bond. This is the fundamental relationship in fixed income.',
-      'Bond prices fall when rates rise because the discounting formula P = CF/(1+y)^t produces a lower value when y increases. This inverse relationship is the single most important fact in fixed income.'
+      'If you want to sell it, you have to cut the price. Somebody could get 4% on a new one.',
+      'If you want to sell it, you have to cut the price. Somebody could get 4% on a new one.'
     ),
 
     // Step 5, Interactive Graph
@@ -3984,22 +3746,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Yield curve analytics',
-      'Reading the Yield Curve & Spread Analysis',
+      'What the Curve Is Telling You',
       [
-        'A steepening curve, long rates rising faster than short rates, signals growth. Flattening signals slowdown. Inversion, short rates above long rates, has preceded every U.S. recession since 1970 by 6-18 months.',
-      'Credit spreads, the yield gap between corporate bonds and Treasuries, measure default risk: 0.8-2.0% investment grade, 3-8% high yield, 10-20% in crises (2008: 22%). The term premium, extra yield for holding long bonds, turned negative in 2020-2022, signaling caution.'
+        'A risky company pays you more than the government does. That extra is the credit spread. Waiting longer can pay extra, too. That’s the term premium.',
+        'If short loans pay more than long ones, it’s a yield curve inversion. A recession often comes next.',
       ],
       [
-        { term: 'Credit Spread', definition: 'The yield difference between a corporate bond and a Treasury of the same maturity. It compensates for default risk, liquidity risk, and credit migration risk.', example: 'A BBB-rated corporate bond yielding 5.5% vs a 10-year Treasury at 4.0% has a credit spread of 1.5% (150 basis points).' },
-        { term: 'Term Premium', definition: 'The extra yield investors demand for holding longer-maturity bonds versus rolling short-term bonds. It compensates for the additional duration risk.', example: 'If the market expects the average short rate to be 3% over the next 10 years but the 10-year yield is 4%, the term premium is approximately 1%.' },
-        { term: 'Yield Curve Inversion', definition: 'When short-term yields exceed long-term yields, signaling that the market expects future rate cuts (typically due to recession). Has predicted every US recession since 1970.', example: 'In 2022-2023, the 2-year yield exceeded the 10-year yield by over 100bps, the deepest inversion since 1981, signaling significant recession risk.' }
+        { term: 'Credit Spread', definition: 'The extra you get for lending to somebody riskier.', example: 'The government pays 4%. A shaky company pays 9%. The spread is 5%.' },
+        { term: 'Term Premium', definition: 'The extra you get for lending your money for longer.', example: 'You’d want more to lend your bike for a year than for a day.' },
+        { term: 'Yield Curve Inversion', definition: 'When short loans pay more than long ones. It’s backwards.', example: 'A 1-year loan pays 5%, and a 10-year loan pays 4%. People think rates will fall.' }
       ],
       'Credit spread comparison: IG spreads (tight) vs HY spreads (wide) vs distressed spreads (very wide), shown as horizontal bars',
       undefined,
       QA13_TEACH2,
       {
-        hint: 'Press each row here. Every number is a spread, meaning extra yield over a Treasury, and it is the market\'s price tag on a borrower it does not fully trust.',
-        recap: 'A credit spread is a probability quote wearing a percent sign. The same high-yield bonds paid 3 to 8 points extra in calm years and about 22 points in 2008, and nothing about the companies changed that fast: the market simply moved from pricing a small chance of default to a huge one. That is lesson 2\'s expected value in market form, default odds times what you lose, quoted back to you as yield. So when a bond offers you more, the honest question is never how much extra you earn, it is what the market knows about the odds that you do not.',
+        recap: 'When rates go up, old bonds drop. The longer you’re stuck with the old rate, the more it hurts.',
       }
     ),
 
@@ -4061,24 +3822,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order these bonds from SHORTEST to LONGEST duration:',[
-      '3-month Treasury bill (duration ≈ 0.25 years)',
-      '2-year Treasury note with 4% coupon (duration ≈ 1.9 years)',
-      '10-year Treasury note with 3% coupon (duration ≈ 8.5 years)',
-      '20-year corporate bond with 5% coupon (duration ≈ 13 years)',
-      '30-year Treasury bond with 2% coupon (duration ≈ 22 years)',
-      '30-year zero-coupon Treasury STRIP (duration = 30 years)'
+    ds('Rates jump. Which one loses the least?',[
+      'A 3-month loan',
+      'A 2-year bond',
+      'A 5-year bond',
+      'A 10-year bond',
+      'A 30-year bond',
+      'A 100-year bond'
     ]),
 
     // Step 13, Scenario
-    sc('It\'s January 2022. The 30-year Treasury yields 2.0% and has duration of 22 years. You expect the Fed to raise rates by 3-4% over the next year. What do you do with your long-bond allocation?',[
-      {label:'Hold, Treasuries are safe and you\'ll earn the 2% coupon',outcome:'Catastrophic. Duration 22 × 3.5% rate rise = 77% potential price decline. Even with convexity cushioning, you\'re looking at 35-40% losses. The 2% coupon provides negligible offset. This is exactly what happened in 2022.',correct:false},
-      {label:'Dramatically shorten duration, move to 1-3 year bonds or cash to minimize rate sensitivity',outcome:'Excellent. With duration 1-2 years, a 3.5% rate rise causes only 2-7% losses, manageable. Meanwhile, as rates rise, you can reinvest at much higher yields. This was the correct trade in 2022, short-duration funds outperformed long-duration by 30+ percentage points.',correct:true},
-      {label:'Buy more long bonds, higher yields mean better future returns',outcome:'While higher yields DO improve future returns for new purchases, existing holdings with duration 22 will be crushed by the rate rise first. The correct sequence is: shorten duration before rates rise, then extend duration after rates have risen and stabilized.',correct:false}
+    sc('It’s January 2022. You think rates are about to jump. All of your money is in 30-year bonds. What do you do?',[
+      {label:'Keep them, because the government always pays',outcome:'It does pay. But if you have to sell before then, you could lose a lot.',correct:false},
+      {label:'Switch to bonds that end in a year or two',outcome:'Right. They hardly drop, and soon you can buy new ones that pay more.',correct:true},
+      {label:'Buy even more 30-year bonds',outcome:'You’d be stuck with a low rate for 30 years. Wait until rates are high.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('A bond has duration 10 years. If yields rise by 1.5%, what is the approximate percentage price change (using duration only)?',0,25,15,'%'),
+    sl('A bond drops about 10% for every 1% that rates go up. Rates go up 1.5%. About how much does it drop?', 1, 25, 15, '%', '10 times 1.5 is 15.'),
 
     // Step 15, True/False
     tf([
@@ -4102,15 +3863,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('A pension fund has $10 billion in liabilities with duration 15 years. It holds $10 billion in bonds with average duration 8 years. If rates drop 1%, what happens to the fund\'s surplus/deficit?',
+    q('Which one of these has come before most US recessions?',
       [
-        'No change, since assets and liabilities are both worth $10 billion and a rate move affects them equally',
-        'Surplus improves, because the bonds the fund holds gain value when rates drop while the liabilities do not',
-        'Deficit worsens: liabilities increase by ~15% ($1.5B) but assets increase by only ~8% ($0.8B), creating a $700M deficit',
-        'It is impossible to calculate without first knowing the coupon rates on both the bonds and the liabilities'
+        'Long loans pay a lot more than short ones',
+        'Every kind of loan pays the same as cash',
+        'Short loans pay more than long ones',
+        'The government stops selling bonds for a year'
       ],
       2,
-      'The duration mismatch is the problem. Assets (D=8) gain 8×1% = 8% = $800M. Liabilities (D=15) increase 15×1% = 15% = $1.5B. Net impact: $800M - $1.5B = -$700M deficit. This is exactly the type of duration mismatch that devastated UK pension funds in 2022. The fix: match asset duration to liability duration (immunization) or use interest rate swaps to close the gap.'
+      'It’s backwards. It means people think rates will fall, and that mostly happens when things go bad.'
     ),
 
     // Step 18, Simulation Finale
@@ -4152,7 +3913,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Fixed Income Analytics', [
+    summaryCards('The 100-Year Loan', [
       { takeaway: 'Duration is the most important risk metric in fixed income', detail: 'ΔP/P ≈ -D × Δy. Duration tells you exactly how much a bond loses per 1% rate increase. A duration-20 bond lost ~40% in 2022 when rates rose ~2%. Understanding duration is non-negotiable for any fixed income investor.' },
       { takeaway: 'Convexity provides the second-order correction for large rate moves', detail: 'ΔP/P ≈ -D×Δy + ½×C×(Δy)². Positive convexity benefits bondholders: they gain more from rate drops than they lose from equal rate increases. For large rate changes (>1%), ignoring convexity produces materially wrong estimates.' },
       { takeaway: 'The yield curve is the most reliable recession predictor in finance', detail: 'Yield curve inversion (2-year yield > 10-year yield) has predicted every US recession since 1970 with only one false positive. Credit spreads add another signal: widening spreads confirm deteriorating credit conditions that accompany recessions.' }
@@ -4160,7 +3921,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Fixed Income Analytics',
+      'The 100-Year Loan',
       'Exotic Options & Path-Dependent Derivatives',
       'Explore the fascinating world of barrier options, Asian options, lookback options, and the path-dependent derivatives that push quantitative methods to their limits.',
       15
@@ -4193,30 +3954,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 14, EXOTIC OPTIONS & PATH-DEPENDENT DERIVATIVES
   // ═══════════════════════════════════════════════════════════════
-  L(14,'Exotic Options & Path-Dependent Derivatives',45,[
+  L(14,'The Promise That Can Break',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Exotic Options & Path-Dependent Derivatives',
-      'In 2008, structured exotic derivatives with embedded barrier and path-dependent features amplified the financial crisis, contributing to $500 billion in bank losses. Understanding these instruments is the difference between mastering complexity and being destroyed by it.',
-      'You\'ve priced vanilla options with Black-Scholes and learned stochastic calculus foundations. Now we explore exotic options, derivatives whose payoff depends on the entire price path, not just the final price. These require the Monte Carlo methods and stochastic calculus you\'ve already learned.',
+      'The Promise That Can Break',
+      'You buy insurance for your phone, and it’s really cheap. But if your phone ever gets a scratch, the insurance is gone. Would you take it?',
+      'Learn why a cheap option can leave you with nothing.',
       'Payoff diagrams comparing vanilla options, barrier options, and Asian options',
-      {
-        type: 'pie',
-        title: 'OTC Exotic Options Market, ~$50T Notional',
-        segments: [
-          { label: 'Barrier options', percent: 40, color: '#10B981', explain: 'Forty percent of $50 trillion is $20 trillion of notional riding on contracts that one price touch can cancel. Barriers lead the market because they are the cheapest way to buy a hedge.' },
-          { label: 'Asian options', percent: 25, color: '#F59E0B', explain: '$12.5 trillion, and it is airlines and refiners driving it. They buy fuel every month, so the number they need protected is the average price, not one closing print.' },
-          { label: 'Structured products', percent: 25, color: '#B862ED', explain: 'Another $12.5 trillion of notes sold to companies and savers with an exotic bolted inside. The buyer sees a headline coupon, the barrier is on page 40 of the term sheet.' },
-          { label: 'Lookbacks', percent: 10, color: '#3B82F6', explain: 'The smallest slice at $5 trillion, and price is the reason. A contract that pays off the best price of the entire year costs so much that few buyers will fund one.' },
-        ],
-        centerLabel: '$50T',
-        footer: 'Path-dependent: payoff depends on HOW the price got there, not just WHERE it ended.',
-        sentiment: 'positive',
-      }
+      { type: 'flow', title: 'This Option Breaks at $85', nodes: [{ label: 'Day 1', value: 'The stock’s at $100', sprite: 'handshake', explain: 'You can buy it for $100 later on.' }, { label: 'Day 30', value: 'It drops to $84', sprite: 'crack', explain: 'It touched $85, so your option’s gone.' }, { label: 'Day 60', value: 'It climbs to $120', sprite: 'chart-up', explain: 'You would’ve made $20!' }, { label: 'What you get', value: '$0', sprite: 'wallet', explain: 'It broke, and it doesn’t come back.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -4254,16 +4003,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Path dependence',
-      'Barrier Options: Knock-In and Knock-Out',
+      'Don’t Touch the Line',
       [
-        'A barrier option is a normal option that switches on (knock-in) or dies (knock-out) if the price touches a set barrier level. A down-and-out call is worthless once the stock falls below the barrier, even if it recovers.',
-      'There are eight types: up and down, in and out, calls and puts. Knock-out risk makes barriers cheaper than vanilla options. Over 50% of FX option volume involves barriers, but delta and gamma spike near the barrier, making hedging treacherous.'
+        'A barrier option has a line. Touch it, and a knock-out option is gone for good. A knock-in option is the opposite. It only starts to work if you touch the line.',
+        'Own both kinds, and it’s just like a normal option. That’s in-out parity.',
       ],
       [
-        { term: 'Barrier Option', definition: 'An option that activates (knock-in) or deactivates (knock-out) when the underlying price touches a barrier level. Its payoff depends on the entire price path, not just the final price.', example: 'A down-and-out call with strike $100 and barrier $80: if the stock never goes below $80, it pays max(S-100, 0) at expiry. If the stock touches $80 at any point, the option dies, even if the stock later rallies to $150.' },
-        { term: 'Knock-In Option', definition: 'A barrier option that only becomes active (comes into existence) if the underlying price hits the barrier during the option\'s life.', example: 'An up-and-in call with strike $100 and barrier $120: it only becomes a live call option if the stock reaches $120 first. If the stock stays below $120, the option expires worthless regardless of the final price.' },
-        { term: 'Knock-Out Option', definition: 'A barrier option that ceases to exist (is extinguished) if the underlying price hits the barrier during the option\'s life.', example: 'A down-and-out put with strike $100 and barrier $70: if the stock drops below $70, the put dies. Paradoxically, the deeper the stock falls, the more likely the put is killed, just when protection is most needed.' },
-        { term: 'In-Out Parity', definition: 'A fundamental relationship: knock-in option + knock-out option = vanilla option (same strike, same barrier). This allows pricing one from the other.', example: 'If a vanilla call costs $10 and the down-and-out call costs $7, then the down-and-in call must cost $3 (10 - 7 = 3).' }
+        { term: 'Barrier Option', definition: 'An option where something happens if the price touches a line.', example: 'It’s like the floor is lava. One touch changes the game.' },
+        { term: 'Knock-In Option', definition: 'It does nothing until the price touches the line. Then it turns on.', example: 'It’s like a smoke alarm. It sits there until there’s smoke.' },
+        { term: 'Knock-Out Option', definition: 'It works until the price touches the line. Then it’s gone.', example: 'It’s like a balloon. One touch of a pin, and that’s it.' },
+        { term: 'In-Out Parity', definition: 'One that turns on plus one that breaks add up to a normal option.', example: 'Either you touch the line, or you don’t. So one of the two always works.' }
       ],
       'Barrier option diagram showing a stock price path that hits the barrier, causing knock-out, vs a path that stays above the barrier and receives the full payoff',
       undefined,
@@ -4272,11 +4021,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Micro-Check
     microCheck(
-      'A down-and-out call has strike $100 and barrier $85. The stock drops to $84 on Day 30, then rallies to $120 at expiry. What is the payoff?',
-      ['$20, since the stock finished at $120, well above the $100 strike, so the call pays its full intrinsic value', '$0, the option was knocked out when the stock hit $84, below the $85 barrier', '$36, the final price of $120 minus the $85 barrier level, since the barrier sets the payoff floor', 'Cannot be determined without first knowing the premium that was originally paid for the option'],
+      'Your option breaks if a stock touches $90. It drops to $89, then climbs to $130. You could’ve bought it for $100. What do you get?',
+      ['$30, because it ended way over $100', '$0', '$41, because that’s how much it climbed', '$10, because it only dropped a little'],
       1,
-      'Correct! Once the stock touched $84 (below the $85 barrier), the option was knocked out, permanently terminated. It doesn\'t matter that the stock recovered to $120. This is path dependence: the payoff depends on the entire path, not just the final price.',
-      'The option pays $0 because it was knocked out when the stock dropped below the $85 barrier on Day 30. Once knocked out, the option ceases to exist permanently. This is the key risk of barrier options, protection disappears exactly when volatility is highest.'
+      'It touched $90, so your option was gone. What happened next doesn’t matter.',
+      'It touched $90, so your option was gone. What happened next doesn’t matter.'
     ),
 
     // Step 5, Interactive Graph
@@ -4312,22 +4061,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Pricing exotics',
-      'Monte Carlo and Numerical Methods for Path-Dependent Derivatives',
+      'The Whole Trip Matters',
       [
-        'Path-dependent payoffs need the whole price path, not just the final price, so Black-Scholes formulas fail. Monte Carlo simulation generates thousands of random paths, prices each payoff, then averages and discounts them. It is the most versatile pricing tool available.',
-      'Finite difference methods solve the pricing equation on a grid: fast for 1-2 underlyings, poor in higher dimensions. The bigger danger is model risk: GBM, local volatility and stochastic volatility can price the same exotic very differently.'
+        'These look at the whole trip, not just the end. So play out thousands of trips with a Monte Carlo simulation, or fill in a grid with the finite difference method.',
+        'If your rules are wrong, so is your price. That’s model risk.',
       ],
       [
-        { term: 'Monte Carlo Simulation', definition: 'A numerical method that prices derivatives by simulating many random price paths, computing the payoff for each, and averaging the discounted results.', example: 'To price an Asian option: simulate 100,000 stock price paths, compute the average price for each path, calculate max(avg - K, 0) for each, then average all payoffs and discount.' },
-        { term: 'Model Risk', definition: 'The risk that the chosen pricing model (GBM, Heston, local vol) gives incorrect prices because its assumptions don\'t match reality. Especially severe for exotic options.', example: 'A barrier option at $95 barrier with the stock at $97: GBM prices it at $3.20, local vol at $4.10, and Heston at $3.65. The 28% price range is pure model risk.' },
-        { term: 'Finite Difference Method', definition: 'A numerical technique that solves the pricing PDE by discretizing time and price on a grid. Efficient for 1-2 dimensional problems.', example: 'A 1000×500 grid (time × price) solves the Black-Scholes PDE for a barrier option in milliseconds, automatically handling the boundary condition at the barrier.' }
+        { term: 'Monte Carlo Simulation', definition: 'You play something out thousands of times, and take the average.', example: 'You play 10,000 games, and the balloon pops in 3,000 of them.' },
+        { term: 'Model Risk', definition: 'The chance that your math doesn’t match real life.', example: 'Your map says there’s a bridge. There isn’t a bridge.' },
+        { term: 'Finite Difference Method', definition: 'You find a price by filling in a grid, one box at a time.', example: 'It’s like a sudoku. The boxes you know help you fill in the rest.' }
       ],
       'Comparison diagram: Monte Carlo (many simulated paths converging to a price) vs finite differences (grid with PDE solved at each node)',
       undefined,
       QA14_TEACH2,
       {
-        hint: 'Press each of the three prices, then the range at the bottom. Same option, same $85 barrier, and each row tells you which assumption moved the number.',
-        recap: 'One barrier option, three defensible models, 90 cents apart. Nothing in the market moved between $3.20 and $4.10, only the volatility assumption you carried in from lesson 12, so on an exotic the model is not a technical detail, it is most of the price. Price with every model you have, quote the range, and hedge to the expensive end of it.',
+        recap: 'When something’s really cheap, find out what breaks it. It might break right when you need it.',
       }
     ),
 
@@ -4389,23 +4137,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order these options from CHEAPEST to MOST EXPENSIVE (same underlying, strike, and maturity):',[
-      'Down-and-out call (can be knocked out, cheapest)',
-      'Asian call (averaging reduces volatility, cheaper than vanilla)',
-      'Vanilla European call (standard Black-Scholes pricing)',
-      'American call on dividend-paying stock (early exercise adds value)',
-      'Lookback call (perfect hindsight on entry point, most expensive)'
+    ds('They’re all on the same stock. Which option costs the least?',[
+      'One that breaks if the stock drops 1%',
+      'One that uses the average price',
+      'A normal one',
+      'One you can use any day you want',
+      'One that uses the best price it ever hit'
     ]),
 
     // Step 13, Scenario
-    sc('You\'re a corporate treasurer hedging $100M in euro revenue. A bank offers two options: (A) Vanilla EUR/USD put for $3M premium. (B) Down-and-out EUR/USD put (barrier 5% below spot) for $1.8M. Which do you choose?',[
-      {label:'Option B, save $1.2M on the premium while getting similar protection',outcome:'Risky choice. If EUR/USD drops 5% and hits the barrier, your hedge vanishes, and you\'re unprotected for the remaining decline. If the euro crashes 15%, you\'ve saved $1.2M on premium but lost $15M in unhedged currency losses. The barrier option removes protection exactly when you need it most.',correct:false},
-      {label:'Option A, the vanilla put guarantees protection regardless of the path',outcome:'Correct for critical revenue hedging. The extra $1.2M premium buys certainty: no matter how the euro moves, your downside is protected. For corporate treasury hedging $100M in revenue, the 1.2% cost of guaranteed protection is far more prudent than saving 1.2% and risking total hedge failure.',correct:true},
-      {label:'Neither, don\'t hedge currency risk at all',outcome:'Leaving $100M in revenue unhedged exposes the company to potentially 10-20% swings in EUR/USD. If the euro drops 10%, you lose $10M, far more than either hedge cost. Not hedging is a speculative bet on currency direction.',correct:false}
+    sc('You sell toys in Europe. If the euro crashes, you’re in trouble. Normal insurance costs $3,000. Another kind costs $1,800, but it breaks if the euro drops 5%.',[
+      {label:'Buy the cheap one, and save $1,200',outcome:'It breaks when the euro drops. That’s exactly when you need it!',correct:false},
+      {label:'Buy the normal one',outcome:'Right. You pay $1,200 more, and it works no matter how the euro gets there.',correct:true},
+      {label:'Don’t buy any, and hope for the best',outcome:'One bad month for the euro could shut you down. $3,000 is cheap for that.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('An Asian call option typically costs what percentage of an equivalent vanilla call option price?',40,100,72,'%'),
+    sl('A normal option costs $10. One that can break costs 40% less. How much is that?', 1, 12, 6, '$', '40% of $10 is $4. So it’s $4 cheaper, and costs $6.'),
 
     // Step 15, True/False
     tf([
@@ -4429,15 +4177,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('A client asks you to price a down-and-out call with a barrier just 3% below the current stock price. The stock is at $100, strike is $100, and barrier is $97. What key risk should you warn the client about?',
+    q('A stock’s at $100. You find a really cheap option on it. But it breaks if the stock touches $97. What’s the worry?',
       [
-        'The option is too expensive',
-        'The option has extreme barrier proximity risk: with the barrier only 3% away, there is a high probability of knock-out, and near the barrier, the option\'s delta and gamma become extremely unstable, making hedging nearly impossible',
-        'The option cannot be priced',
-        'The strike should be lower'
+        'It costs way too much for what you’d get',
+        'It’ll probably break',
+        'It only works if the stock goes down first',
+        'You have to wait for years to use it'
       ],
       1,
-      'With the barrier at $97 and the stock at $100, the option is only 3% from knock-out. The knock-out probability is very high, making the option cheap but likely worthless. Near the barrier, delta swings violently (barrier gamma), making dynamic hedging extremely difficult. Any transaction costs or discrete hedging errors are amplified. This is a dangerous product for both buyer and seller.'
+      'Lots of stocks move 3% in a normal week. It’s cheap because it probably won’t last.'
     ),
 
     // Step 18, Simulation Finale
@@ -4479,7 +4227,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Exotic Options & Path-Dependent Derivatives', [
+    summaryCards('The Promise That Can Break', [
       { takeaway: 'Path dependence means the journey matters, not just the destination', detail: 'Barrier options, Asian options, and lookback options all depend on the entire price path. Two stocks ending at the same price can produce completely different exotic payoffs. This path dependence is why Monte Carlo simulation is the primary pricing tool.' },
       { takeaway: 'Exotics trade cheapness for risk in specific scenarios', detail: 'Barrier options are cheaper than vanilla because knock-out risk reduces value. Asian options are cheaper because averaging reduces volatility. These discounts reflect genuine loss of protection in specific scenarios, not free value.' },
       { takeaway: 'Model risk dominates market risk for exotic derivatives', detail: 'Different pricing models (GBM, local vol, stochastic vol) can produce 10-30% price differences for the same exotic. Near barriers, model sensitivity is extreme. Professional exotic pricing always involves multi-model analysis and transparent communication of model uncertainty.' }
@@ -4487,7 +4235,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Exotic Options & Path-Dependent Derivatives',
+      'The Promise That Can Break',
       'Credit Derivatives & CDS Pricing',
       'Enter the world of credit default swaps, CDO tranches, and the credit derivatives that played a central role in the 2008 financial crisis, and still power a $10 trillion market.',
       15
@@ -4520,31 +4268,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 15, CREDIT DERIVATIVES & CDS PRICING
   // ═══════════════════════════════════════════════════════════════
-  L(15,'Credit Derivatives & CDS Pricing',45,[
+  L(15,'Insurance on Somebody Else’s Loan',45,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Credit Derivatives & CDS Pricing',
-      'AIG sold $440 billion in credit default swaps and collected billions in premiums, until 2008, when the housing market collapsed, defaults surged, and AIG owed more than it could pay. The U.S. government bailed out AIG for $182 billion, the largest bailout in history, because its CDS obligations threatened to bring down the entire financial system.',
-      'You\'ve learned to price equity derivatives, model volatility, and analyze bonds. Credit derivatives are where it all intersects, and where the 2008 crisis was born. You\'ll apply your probability and pricing knowledge to understand CDS, CDOs, and why mispricing credit risk nearly collapsed the global economy.',
+      'Insurance on Somebody Else’s Loan',
+      'AIG sold insurance on other people’s loans, for hundreds of billions. In 2008, the loans went bad. The government had to step in with $182 billion.',
+      'Learn how to insure a loan, and what the price tells you.',
       'CDS spread chart spiking during the 2008 crisis',
-      {
-        type: 'line',
-        title: 'CDS Spreads, The 2008 Credit Crisis',
-        points: [
-          { label: '2006', value: '50 bp', explain: '50 basis points is half a percent, so insuring $10M of debt for a year cost $50,000. Divide 50 by the 60 cents you lose in a default and the market was pricing under a 1% chance of default per year.' },
-          { label: '2007', value: '80 bp', explain: 'Thirty basis points more, while stock indexes were still setting records. Credit protection got 60% more expensive over a year that most people remember as calm.' },
-          { label: 'Mar 2008', value: '250 bp', explain: 'This is the month Bear Stearns collapsed. At 250 bp the implied default odds are about 4.2% a year, five times what the same protection was signalling in 2006.' },
-          { label: 'Sep 2008', value: '950 bp', explain: '9.5% of the insured amount, every year. Nobody pays a tenth of the notional to hedge a maybe, so this price says buyers thought default was close rather than possible.' },
-          { label: '2009', value: '450 bp', explain: 'The fall looks like recovery until you compare it with the first point. 450 is still nine times the 50 bp of 2006, so the market never went back to believing what it believed before.' },
-        ],
-        trend: 'up',
-        footer: 'AIG bailout: $182B, largest in US history.',
-        sentiment: 'negative',
-      }
+      { type: 'flow', title: 'How Loan Insurance Works (Example)', nodes: [{ label: 'You lend $1,000', value: 'They might not pay', sprite: 'handshake', explain: 'That’s a lot to lose.' }, { label: 'You buy insurance', value: '$20 a year', sprite: 'umbrella', explain: 'Now somebody else has the worry.' }, { label: 'They pay you back', value: 'You spent the $20s', sprite: 'check-badge', explain: 'It’s like car insurance when you never crash.' }, { label: 'They go broke', value: 'You still get paid', sprite: 'crack', explain: 'The insurance covers what you lost.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -4584,41 +4319,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Credit default swaps',
-      'How CDS Work: The Insurance Contract of Finance',
+      'What Does It Cost?',
       [
-        'A credit default swap, or CDS, insures against a borrower defaulting. The buyer pays a yearly premium, the CDS spread: 200 basis points means 2% of the insured amount. At default, the seller pays face value minus recovery value.',
-      'Pricing uses the hazard rate, the yearly default chance, and the recovery rate, usually 40%: spread is hazard rate times 1 minus recovery rate. Lehman Brothers\' spread jumped from 150 bps to 700 bps in September 2008.'
+        'A credit default swap is insurance on a loan. What you pay each year is the CDS spread. The riskier the loan, the more it costs.',
+        'Two things set the price. The hazard rate is the chance they go broke this year. The recovery rate is how much you’d still get back.',
       ],
       [
-        { term: 'Credit Default Swap', definition: 'A derivative contract where the protection buyer pays periodic premiums and the protection seller pays the loss if the reference entity defaults. Functionally, it is default insurance.', example: 'You own $10M of Ford bonds and buy CDS at 150 bps. You pay $150,000/year in premiums. If Ford defaults and bonds recover $4M, the CDS seller pays you $6M (the loss).' },
-        { term: 'Hazard Rate', definition: 'The instantaneous probability of default per unit time, conditional on survival to that point. It is the key parameter for pricing CDS and credit-sensitive instruments.', example: 'A hazard rate of 2% per year means that, conditional on surviving to any given point, there\'s a 2% probability of defaulting in the next year. The 5-year survival probability is e^(-0.02×5) = 90.5%.' },
-        { term: 'Recovery Rate', definition: 'The fraction of face value that creditors receive after a default. Typically assumed 40% for senior unsecured bonds in CDS pricing.', example: 'Lehman Brothers\' recovery rate was approximately 8.6 cents on the dollar, far below the standard 40% assumption, causing massive unexpected losses for CDS sellers.' },
-        { term: 'CDS Spread', definition: 'The annual premium paid by the protection buyer, quoted in basis points. It reflects the market\'s assessment of the reference entity\'s credit risk.', example: 'CDS spread of 500 bps on a $10M notional means the buyer pays $500,000/year for default protection. High spreads = high perceived default risk.' }
+        { term: 'Credit Default Swap', definition: 'Insurance that pays you if somebody can’t pay back a loan.', example: 'You lend Sam $100. For $2 a year, Alex promises to pay you if Sam doesn’t.' },
+        { term: 'Hazard Rate', definition: 'The chance that they’ll go broke this year.', example: '4 out of 100 companies like this go broke each year. So it’s 4%.' },
+        { term: 'Recovery Rate', definition: 'How much of your money you still get back if they do.', example: 'You lent $100. They go broke, sell the furniture and give you $40.' },
+        { term: 'CDS Spread', definition: 'What the insurance costs you each year.', example: 'You pay $20 a year to insure $1,000. That’s 2%.' }
       ],
       'CDS cash flow diagram: protection buyer pays periodic premiums (regular arrows) to seller; if default occurs, seller pays loss amount (one large arrow)',
       undefined,
-      {
-        type: 'comparison',
-        title: 'CDS Cash Flows',
-        rows: [
-          { label: 'Buyer pays seller', value: '200 bps / yr (premiums)', explain: '200 basis points is 2%, so on $10M the premium is $200,000 a year, usually paid quarterly, and it keeps going out whether anything happens or not.' },
-          { label: 'If no default', value: 'Seller keeps premiums', explain: 'Five quiet years and the seller banks $1M for writing a contract. That is why selling protection feels like free money, and it is the exact trade AIG scaled to $440 billion.' },
-          { label: 'If default', value: 'Seller pays (1 − R) × Notional', explain: 'R is the recovery rate. At the standard 40%, the seller pays $6M on $10M of notional, which is thirty years of those $200,000 premiums handed back in a single payment.' },
-          { label: 'Pricing', value: 'Spread ≈ Hazard × (1 − R)', explain: 'Read the whole thing as expected loss per year: the chance of default multiplied by the fraction you lose when it happens. It is the expected value calculation from lesson 2, quoted in basis points.' },
-          { label: 'Worked example', value: '200 bp ≈ 3.3% × (1 − 40%)', explain: 'Run it backwards and the quote hands you a belief: 200 divided by 60% gives a 3.3% chance of default per year. Every CDS spread on a screen is a probability wearing a price tag.' },
-        ],
-        footer: 'Insurance contract, priced in basis points per year.',
-        sentiment: 'positive',
-      }
+      { type: 'bars', title: 'Insure $1,000 for a Year (Example)', items: [{ label: 'A safe company, 1% chance', value: 6, displayValue: '$6', sprite: 'shield', explain: 'It’ll almost surely pay you back.' }, { label: 'An okay one, 4% chance', value: 24, displayValue: '$24', sprite: 'briefcase', explain: 'It’s a bit risky.' }, { label: 'A shaky one, 15% chance', value: 90, displayValue: '$90', sprite: 'crack', explain: 'It could go broke, so you pay up.' }], sentiment: 'negative' }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'A company\'s CDS spread widens from 100 bps to 400 bps. What does this signal?',
-      ['The company\'s stock price is rising', 'The market perceives significantly higher default risk, the cost of default insurance has quadrupled', 'The company is improving its credit quality', 'Interest rates are falling'],
+      'It used to cost $10 a year to insure a company’s loan. Now it’s $40. What does that tell you?',
+      ['The company must be doing really well', 'People think it could go broke', 'The insurance got a whole lot better', 'Nothing, because prices always go up'],
       1,
-      'Correct! CDS spreads reflect the market\'s real-time assessment of default risk. A widening from 100 to 400 bps means the market now believes the company is four times riskier. Protection buyers are willing to pay 4× more for default insurance, a severe deterioration in perceived credit quality.',
-      'Wider CDS spreads = higher perceived default risk. Going from 100 to 400 bps means the annual cost of insuring $10M of bonds jumped from $100K to $400K, the market sees much higher default probability.'
+      'It costs 4 times as much, because people think it’s a lot riskier now.',
+      'It costs 4 times as much, because people think it’s a lot riskier now.'
     ),
 
     // Step 5, Interactive Graph
@@ -4654,22 +4377,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Pricing framework',
-      'CDS Valuation and Credit Curve Construction',
+      'Two Sides of the Deal',
       [
-        'A CDS price balances two legs: premiums paid over time, weighted by the chance the borrower survives, against the expected payout at default, which is 1 minus recovery times notional, the insured amount, discounted to today.',
-      'The credit curve gives spreads at 1Y, 3Y, 5Y, 7Y and 10Y. Inverted, meaning short term costs more, it warns of default soon. Since 2008, credit value adjustment, CVA, discounts derivatives for counterparty default risk.'
+        'What you pay in is the premium leg. What you’d get if they go broke is the protection leg. A fair price makes the two sides even.',
+        'What if the insurer goes broke? Taking money off for that is a credit value adjustment (CVA).',
       ],
       [
-        { term: 'Premium Leg', definition: 'The stream of periodic payments from the CDS buyer to seller. Its present value depends on the survival probability curve and discount factors.', example: 'A 5-year CDS at 200 bps on $10M: the premium leg PV = Σ 200bps × $10M × survival_prob(t) × discount(t) × Δt for each payment period.' },
-        { term: 'Protection Leg', definition: 'The contingent payment from CDS seller to buyer upon default: (1 - recovery) × notional. Its expected PV depends on the hazard rate and timing of default.', example: 'With 40% recovery on $10M notional, the protection payment upon default is $6M. The expected PV weights this by the probability of default at each time point.' },
-        { term: 'Credit Value Adjustment (CVA)', definition: 'The adjustment to a derivative\'s price that accounts for counterparty default risk. CVA = Expected loss from counterparty default over the derivative\'s life.', example: 'A $5M interest rate swap with a BB-rated counterparty has CVA of $150K, meaning the swap is worth $4.85M after accounting for the probability that the counterparty defaults before maturity.' }
+        { term: 'Premium Leg', definition: 'All of the payments you make for the insurance.', example: '$20 a year for 5 years. That’s $100.' },
+        { term: 'Protection Leg', definition: 'The money you’d get if the loan goes bad.', example: 'The loan goes bad, and you lost $600. They pay you $600.' },
+        { term: 'Credit Value Adjustment (CVA)', definition: 'Money you take off because the other side might not pay you.', example: 'Your friend owes you $10. But they always forget, so you only count on $8.' }
       ],
       'Credit curve diagram showing CDS spreads at different maturities: normal upward-sloping vs inverted (signaling imminent default)',
       undefined,
       QA15_TEACH2,
       {
-        hint: 'Press any row of the Lehman curve. All four describe the same bank in the same week, and they do not agree with each other.',
-        recap: 'A CDS spread is a default probability with a price tag on it: divide the spread by the loss you take in a default and you get the odds the market is quoting. That is the expected value machinery from lesson 2, only now it is posted on a screen every morning. Lehman is the proof of what that is worth. The spread ran 150 to 700 in a week while the rating sat at A2, so the traded number moved and the published opinion did not. When a price and a rating disagree, the price is the one with money behind it.',
+        recap: 'The price of insurance tells you how scared people are. And insurance is only as good as whoever sold it to you.',
       }
     ),
 
@@ -4731,23 +4453,23 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order CDO tranches from FIRST to absorb losses (riskiest) to LAST (safest):',[
-      'Equity tranche (0-3%), first loss, highest yield',
-      'Mezzanine tranche (3-7%), absorbs losses after equity is wiped out',
-      'Senior tranche (7-15%), protected by equity and mezzanine',
-      'Super-senior tranche (15-100%), last to absorb losses, lowest yield',
-      'AAA government bond, no subordination needed, backed by sovereign'
+    ds('A big pile of loans is cut into slices. Who loses money first?',[
+      'The bottom slice',
+      'The slice above it',
+      'The middle slice',
+      'The slice under the top',
+      'The top slice'
     ]),
 
     // Step 13, Scenario
-    sc('You manage a $1 billion corporate bond portfolio. A major holding (5% of portfolio) has seen its CDS spread widen from 100 bps to 500 bps in two weeks. Rating agencies still rate it investment-grade. What do you do?',[
-      {label:'Trust the rating agency, they have more information and the IG rating means it\'s safe',outcome:'Dangerous. CDS markets have repeatedly signaled distress months before rating downgrades. Lehman was rated A2 the week before bankruptcy. The CDS market reflects real-time trading by informed participants; rating agencies are notoriously slow to act.',correct:false},
-      {label:'Act on the CDS signal, buy CDS protection on the holding or reduce the position, since the market is pricing in serious credit deterioration',outcome:'Correct. A 5x widening in CDS spreads is an urgent warning. The market is pricing in a ~8% annual default probability (500 bps / 60% LGD). Either buy CDS protection to hedge the $50M exposure or reduce the position. The cost of protection ($2.5M/year at 500 bps on $50M) is far less than potential default losses.',correct:true},
-      {label:'Buy more of the bond, wider spreads mean higher yields and better value',outcome:'Catching a falling knife. A 5x spread widening signals serious fundamental deterioration. While distressed debt investing can be profitable, it requires deep credit analysis, not blind contrarianism. Without understanding WHY spreads widened, adding to the position is reckless.',correct:false}
+    sc('You lent money to a company. Its rating says it’s safe. But the price to insure that loan just went up 5 times. What do you do?',[
+      {label:'Trust the rating, because experts made it',outcome:'Ratings can be slow. The price changes every day, and it’s screaming at you.',correct:false},
+      {label:'Look closer, and lend it less',outcome:'Right. Something scared a lot of people. Find out what it was.',correct:true},
+      {label:'Lend it more, because it’ll pay you more',outcome:'It pays more because it might not pay you back at all.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('If a company has a 4% annual hazard rate and 40% recovery rate, what is the approximate CDS spread in basis points?',0,500,240,'bps'),
+    sl('A loan has a 4% chance of going bad this year. If it does, you lose $600. What’s a fair price to insure it?', 5, 60, 24, '$', '4% of $600 is $24.'),
 
     // Step 15, True/False
     tf([
@@ -4771,15 +4493,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('A CDO has equity tranche 0-3%, mezzanine 3-7%, and senior 7-15%. If the portfolio suffers 5% losses, what happens to each tranche?',
+    q('One company insures every house on your street. A fire burns all of them down. What’s the problem?',
       [
-        'All tranches share losses equally',
-        'Equity tranche is completely wiped out (3% absorbed), mezzanine absorbs the remaining 2% loss (losing 50% of its value), senior tranche is untouched',
-        'Only the senior tranche is affected',
-        'Mezzanine absorbs all 5% of losses'
+        'Nothing, because that’s what insurance is for',
+        'It may not have enough to pay everybody',
+        'The houses weren’t worth that much anyway',
+        'You should have bought the insurance twice'
       ],
       1,
-      'Losses flow bottom-up. The equity tranche (0-3%) absorbs the first 3%, it is completely wiped out (100% loss). The remaining 2% of losses flows to the mezzanine tranche (3-7%), which absorbs 2 out of its 4 percentage points of capacity, losing 50% of its value. The senior tranche (7-15%) is untouched because total losses haven\'t reached its 7% attachment point. This waterfall is the core mechanic of CDO tranching.'
+      'That’s what happened to AIG. Too many loans went bad at once. It did pay the government back by 2012.'
     ),
 
     // Step 18, Simulation Finale
@@ -4821,7 +4543,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Credit Derivatives & CDS Pricing', [
+    summaryCards('Insurance on Somebody Else’s Loan', [
       { takeaway: 'CDS spreads are the market\'s real-time credit risk gauge', detail: 'CDS spread ≈ hazard rate × (1 - recovery rate). Widening spreads signal deteriorating credit; inverted credit curves signal imminent default. CDS markets consistently lead rating agencies in identifying distress, they signaled Lehman\'s danger months before the bankruptcy.' },
       { takeaway: 'CDO tranching redistributes risk, but depends critically on correlation models', detail: 'Losses flow bottom-up through CDO tranches: equity absorbs first, then mezzanine, then senior. Tranche pricing depends on default correlations. The Gaussian copula\'s failure to capture tail correlations caused 28% of AAA CDO tranches to be downgraded to junk in 2008.' },
       { takeaway: 'The 2008 crisis was a failure of risk management, not of instruments', detail: 'CDS and CDOs serve legitimate hedging purposes. The crisis stemmed from selling protection without capital (AIG), flawed correlation models (Gaussian copula), and inadequate regulation. Post-crisis reforms (central clearing, margins, transparency) addressed the key structural failures.' }
@@ -4829,7 +4551,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Credit Derivatives & CDS Pricing',
+      'Insurance on Somebody Else’s Loan',
       'Interest Rate Models',
       'Explore the mathematical models that drive the $500+ trillion interest rate derivatives market, from Vasicek and CIR to the HJM framework and LIBOR market models.',
       15
@@ -4862,30 +4584,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 16, INTEREST RATE MODELS
   // ═══════════════════════════════════════════════════════════════
-  L(16,'Interest Rate Models',50,[
+  L(16,'The Bank That Paid You to Borrow',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Interest Rate Models',
-      'The global interest rate derivatives market exceeds $500 trillion in notional value, the largest derivatives market on earth. Every swap, swaption, cap, and floor is priced using mathematical models of how interest rates evolve. Getting the model right is worth billions; getting it wrong can be catastrophic.',
-      'Building on fixed income analytics and stochastic calculus, you\'ll now model how interest rates themselves evolve over time. These rate models (Vasicek, Hull-White, HJM) connect everything you\'ve learned about SDEs, bond pricing, and volatility modeling.',
+      'The Bank That Paid You to Borrow',
+      'In 2019, a bank in Denmark offered home loans at -0.5%, before fees. Rates aren’t supposed to go below zero! Some computer models couldn’t handle it.',
+      'Learn how people guess where rates will go.',
       'Interest rate model comparison: short-rate models vs forward-rate models',
-      {
-        type: 'flow',
-        title: 'Evolution of Rate Models, $500T+ Market',
-        nodes: [
-          { label: 'Vasicek (1977)', value: 'first SDE for rates', color: '#B862ED', sprite: 'seedling', explain: 'One equation started all of this in 1977: pull the rate toward a mean, add noise. It is 49 years old and every swaptions desk still teaches it first.' },
-          { label: 'CIR (1985)', value: 'no-negative-rates', color: '#B862ED', sprite: 'shield', explain: 'The fix took eight years. Multiply the noise by the square root of r and the shaking dies out as the rate nears zero, so a path cannot step across into negative territory.' },
-          { label: 'HJM (1992)', value: 'forward-rate framework', color: '#F59E0B', sprite: 'network', explain: 'This one flipped the question. Instead of tracking one rate, track all of them at once, and no-arbitrage hands you the drift for free the moment you pick a volatility.' },
-          { label: 'LIBOR Market Model (1997)', value: 'fits caps + swaptions', color: '#10B981', sprite: 'handshake', explain: 'The first model built around things you can actually trade: 3 month forward rates at quarterly resets, so caplet prices fall straight out of Black\'s formula instead of needing a translation.' },
-          { label: 'SABR (2002)', value: 'captures vol smile', color: '#10B981', sprite: 'arrow-split', explain: 'Four parameters, one smile. SABR is the only model on this line that admits volatility is itself random, which is why every strike gets to have its own vol number.' },
-        ],
-        footer: 'From single-factor equilibrium → multi-factor market-consistent models.',
-        sentiment: 'positive', sprite: 'ladder'
-      }
+      { type: 'flow', title: 'A Rate on a Rubber Band (Example)', nodes: [{ label: 'Normal', value: '4%', sprite: 'scales', explain: 'This is where rates like to be.' }, { label: 'They jump', value: '8%', sprite: 'chart-up', explain: 'The rubber band is stretched.' }, { label: 'Time goes by', value: '6%', sprite: 'hourglass', explain: 'They’re halfway back.' }, { label: 'More time', value: 'Close to 4%', sprite: 'scales', explain: 'They’re almost back to normal.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -4919,16 +4629,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Short-rate models',
-      'Vasicek, CIR, and Hull-White',
+      'They Get Pulled Back',
       [
-        'Vasicek (1977), dr = θ(μ - r) dt + σ dW, pulls the short rate, today\'s instant rate, toward mean μ at speed θ, volatility σ. It gives closed form bond prices, but allows negative rates.',
-      'CIR (1985), dr = θ(μ - r) dt + σ√r dW, keeps rates positive: noise shrinks near zero if 2θμ ≥ σ², Feller\'s condition. Hull-White (1990), dr = (θ(t) - ar) dt + σ dW, fits today\'s yield curve exactly.'
+        'Rates wander, then get pulled back to normal. The vasicek model was one of the first to show that. The CIR model adds a rule: never go below zero.',
+        'The Hull-White model matches today’s real rates, too. All three have simple formulas, so they’re called affine term structure models.',
       ],
       [
-        { term: 'Vasicek Model', definition: 'dr = θ(μ-r)dt + σdW. Mean-reverting short-rate model with constant parameters. Gives closed-form bond prices but allows negative rates.', example: 'With θ=0.5, μ=5%, σ=1%: if the rate is at 7%, the drift is 0.5×(5%-7%) = -1%/year, pulling the rate back toward 5%. Bond prices are exponential-affine in r.' },
-        { term: 'CIR Model', definition: 'dr = θ(μ-r)dt + σ√r dW. Mean-reverting with √r diffusion ensuring non-negative rates. The Feller condition 2θμ ≥ σ² guarantees rates stay positive.', example: 'CIR is the standard for modeling strictly positive rates: as r → 0, the σ√r diffusion shrinks, creating a "reflecting barrier" at zero.' },
-        { term: 'Hull-White Model', definition: 'dr = (θ(t)-ar)dt + σdW. Time-dependent θ(t) calibrated to fit today\'s yield curve exactly. The most widely used short-rate model in practice.', example: 'θ(t) is chosen so the model reproduces all observed zero-coupon bond prices. This ensures all derivative prices are consistent with the observed yield curve.' },
-        { term: 'Affine Term Structure', definition: 'A class of models where bond prices have the form P(t,T) = exp(A(t,T) - B(t,T)r(t)). Vasicek, CIR, and Hull-White all have affine structure, enabling fast bond pricing.', example: 'With affine structure, you can price a bond instantly by computing A and B functions and plugging in the current short rate, no simulation needed.' }
+        { term: 'Vasicek Model', definition: 'A model where rates get pulled back to normal. They can go below zero.', example: 'It’s a dog on a leash. It can still run into the street.' },
+        { term: 'CIR Model', definition: 'The same idea, but rates can’t go below zero.', example: 'It’s a dog on a leash, with a fence. It can’t go past the fence.' },
+        { term: 'Hull-White Model', definition: 'A model you can set up to match today’s real rates.', example: 'You set your watch to the right time before you leave the house.' },
+        { term: 'Affine Term Structure', definition: 'A family of rate models with formulas that are easy to solve.', example: 'It’s like a recipe with 4 steps, not 400.' }
       ],
       'Three rate paths: Vasicek (can go negative), CIR (bounces off zero), Hull-White (matches initial yield curve exactly)',
       undefined,
@@ -4937,11 +4647,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Micro-Check
     microCheck(
-      'What is the key advantage of the Hull-White model over the Vasicek model?',
-      ['Hull-White prevents negative rates', 'Hull-White has a time-dependent drift θ(t) that can be calibrated to fit today\'s yield curve exactly', 'Hull-White is simpler to implement', 'Hull-White has lower volatility'],
+      'Rates are usually around 4%. Today, they’re at 8%. What would these models guess?',
+      ['They’ll go even higher, because they’re on a roll', 'They’ll drift back toward 4%', 'They’ll stay at 8% from now on', 'They’ll be at zero by next week'],
       1,
-      'Correct! Hull-White\'s time-dependent θ(t) is calibrated to match today\'s observed bond prices. This means all derivative prices start from a market-consistent yield curve. Vasicek with constant parameters cannot fit an arbitrary yield curve, leading to mispricing of derivatives.',
-      'Hull-White\'s key innovation is the time-dependent drift θ(t), calibrated to today\'s yield curve. This ensures the model reproduces all market-observed bond prices, a critical requirement for derivative pricing consistency.'
+      'The farther they stretch from normal, the harder they get pulled back.',
+      'The farther they stretch from normal, the harder they get pulled back.'
     ),
 
     // Step 5, Interactive Graph
@@ -4977,22 +4687,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Model calibration',
-      'Fitting Models to Market Data',
+      'Make It Match Real Life',
       [
-        'Calibration means picking parameters so a model matches market prices. Hull-White: θ(t) fits the yield curve, while a (mean reversion) and σ (volatility) fit swaption prices. SABR: α, β, ρ and ν fit the volatility smile at each expiry-tenor pair.',
-      'You minimize min_params Σ(P_model - P_market)², a nonlinear problem with many local minima. Robust parameters matter as much as small errors. Vasicek and Hull-White calibrate fast but miss smiles; SABR and stochastic vol LMM fit smiles more slowly.'
+        'Change the settings until your model gets today’s prices right. That’s calibration. It’s like tuning a guitar.',
+        'Then use it to price a cap/floor, which stops a rate from going too high or too low. Or a swaption, the right to swap rates later.',
       ],
       [
-        { term: 'Calibration', definition: 'The process of determining model parameters by matching model prices to observed market prices. The model is "fitted" to current market data.', example: 'Calibrating Hull-White to 10 swaptions might yield a=0.03 and σ=0.8%. These parameters are then used to price exotic rate products consistently with the observed swaption market.' },
-        { term: 'Swaption', definition: 'An option to enter into an interest rate swap. It is the primary calibration instrument for rate models because swaptions span a wide range of expiries and tenors.', example: 'A 5Y×10Y swaption gives the right to enter a 10-year swap in 5 years. Its price depends on future rate distributions, making it ideal for testing rate models.' },
-        { term: 'Cap/Floor', definition: 'A series of interest rate options (caplets/floorlets) that pay when the rate exceeds the cap strike or falls below the floor strike. Used for calibrating rate volatility.', example: 'A 5-year cap at 5% pays the holder whenever 3-month LIBOR exceeds 5% at each quarterly reset. It protects borrowers against rate increases.' }
+        { term: 'Calibration', definition: 'You change a model’s settings until it matches real prices.', example: 'Your scale says 2 pounds when it’s empty. So you set it back to zero.' },
+        { term: 'Swaption', definition: 'The right to trade a rate that changes for one that doesn’t, later on.', example: 'You pay a little now. If rates jump next year, you can switch to 5%.' },
+        { term: 'Cap/Floor', definition: 'A cap is the highest a rate can go. A floor is the lowest.', example: 'Your loan’s rate can change, but it can’t go over 5%. That’s a cap.' }
       ],
       'Calibration diagram: market swaption prices as targets, optimization finding model parameters that minimize pricing errors',
       undefined,
       QA16_TEACH2,
       {
-        hint: 'Press each box in the calibration flow. Market prices go in on the left, and the three numbers that come out on the right are the only things the model is allowed to choose for itself.',
-        recap: 'Here is the whole lesson in one line: a rate model is not a forecast, it is a machine for pricing the contracts nobody quotes. Lesson 13 handed you today\'s yield curve as raw data. Hull-White\'s θ(t) bends until the model reprices that exact curve to within a basis point, and only then is it trusted with a Bermudan swaption. Notice which way the arrows run: the market is never wrong here, the parameters are.',
+        recap: 'Rates wander, but they mostly come back. A model is only good if it can handle what really happens, even the weird stuff.',
       }
     ),
 
@@ -5040,24 +4749,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order the development of interest rate models chronologically:',[
-      'Vasicek: first continuous-time mean-reverting rate model (1977)',
-      'CIR: ensures positive rates with √r diffusion (1985)',
-      'Hull-White: time-dependent drift fits yield curve exactly (1990)',
-      'HJM: forward rate framework with no-arbitrage drift restriction (1992)',
-      'BGM/LMM: LIBOR Market Model for discrete forward rates (1997)',
-      'SABR: stochastic volatility for swaption smiles (2002)'
+    ds('How do you build a model for rates? What’s first?',[
+      'Look at how rates moved in the past',
+      'Pick what “normal” is',
+      'Pick how hard they get pulled back',
+      'Check it against today’s prices',
+      'Change the settings until it matches',
+      'Use it to price something new'
     ]),
 
     // Step 13, Scenario
-    sc('You need to price a 10-year Bermudan swaption (exercisable at multiple dates). Which model framework should you use?',[
-      {label:'Black-Scholes, it prices all options',outcome:'Black-Scholes assumes a single underlying following GBM. Swaptions involve the entire yield curve evolution, and Bermudan exercise requires modeling at multiple time points. Black-Scholes is completely inadequate for this product.',correct:false},
-      {label:'Hull-White or LMM with early exercise, these models can simulate yield curve evolution at each exercise date and determine the optimal exercise strategy',outcome:'Correct. Bermudan swaptions require modeling the yield curve at each exercise date and solving the optimal exercise problem (typically via least-squares Monte Carlo or tree methods). Hull-White is faster but less smile-consistent; LMM is slower but captures multi-factor dynamics and can be calibrated to the full swaption matrix. Both are standard approaches.',correct:true},
-      {label:'Vasicek, it\'s the simplest rate model',outcome:'Vasicek can\'t fit the yield curve, doesn\'t capture volatility smiles, and would misprice the Bermudan swaption significantly. While simple, it\'s inadequate for exotic rate products that depend on accurate yield curve dynamics.',correct:false}
+    sc('Your model says rates can’t go below zero. Then, in Europe, they do. What do you do?',[
+      {label:'Keep using it, because it’s never been wrong',outcome:'It’s wrong now. Every price it gives you is off.',correct:false},
+      {label:'Switch to one that can go below zero',outcome:'Right. When real life breaks your rule, change the rule.',correct:true},
+      {label:'Type in zero, and don’t tell anybody',outcome:'You’d get wrong prices, and nobody would know why.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('In the Vasicek model with mean reversion speed θ = 0.05, what is the approximate half-life of a rate shock in years?',0,50,14,'years'),
+    sl('Normal is 4%, and rates are at 8%. In 5 years, they’ll be halfway back. What will they be?', 1, 10, 6, '%', 'They’re 4% too high. Half of that is 2%, so they’ll be at 6%.'),
 
     // Step 15, True/False
     tf([
@@ -5081,15 +4790,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('European interest rates went negative in 2014 (ECB rate = -0.5%). Your bank\'s pricing system uses a CIR model (which ensures rates stay positive). What is the immediate problem?',
+    q('Your loan’s rate can change, but it has a 6% cap. Rates jump to 9%. What do you pay?',
       [
-        'No problem, CIR handles negative rates fine',
-        'The CIR model cannot produce negative rates due to the √r diffusion, so it is fundamentally unable to model the current rate environment, all derivative prices will be wrong',
-        'The model just needs more parameters',
-        'Negative rates don\'t affect derivative pricing'
+        '9%, because that’s what rates are now',
+        '6%',
+        '3%, because that’s the difference',
+        '7.5%, because you split it with the bank'
       ],
       1,
-      'CIR\'s √r diffusion ensures rates stay positive, a feature that becomes a fatal bug when actual rates are negative. The model literally cannot represent the current state of the world. All derivative prices, hedges, and risk measures produced by CIR are wrong. The fix: switch to Hull-White or shifted models that allow negative rates. This exact problem forced an industry-wide model migration when European rates went negative.'
+      'The cap is the most you’ll ever pay. Somebody else has to cover the rest.'
     ),
 
     // Step 18, Simulation Finale
@@ -5131,7 +4840,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Interest Rate Models', [
+    summaryCards('The Bank That Paid You to Borrow', [
       { takeaway: 'Short-rate models evolve from Vasicek to Hull-White with increasing practical utility', detail: 'Vasicek: mean-reverting but allows negative rates. CIR: positive rates via √r. Hull-White: time-dependent drift fits the yield curve exactly. Hull-White is the production standard for vanilla rate derivatives because it combines analytical tractability with market consistency.' },
       { takeaway: 'HJM and LMM model the entire forward rate curve for exotic pricing', detail: 'HJM\'s insight: forward rate drift is determined by volatility alone (no-arbitrage). LMM implements this for discrete LIBOR/SOFR rates matching market instruments. Multi-factor LMM captures the term structure dynamics essential for pricing exotic rate products.' },
       { takeaway: 'Calibration quality determines pricing accuracy across the entire portfolio', detail: 'A model is only as good as its calibration. Hull-White must match the yield curve. SABR must match the swaption smile. LMM must match the full swaption matrix. Poor calibration creates systematic mispricing and hedging errors across potentially hundreds of billions in notional.' }
@@ -5139,7 +4848,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Interest Rate Models',
+      'The Bank That Paid You to Borrow',
       'Machine Learning for Quant Trading',
       'Discover how machine learning and AI are transforming quantitative trading, from feature engineering and signal generation to neural networks that learn market patterns too complex for traditional models.',
       15
@@ -5172,30 +4881,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 17, MACHINE LEARNING FOR QUANT TRADING
   // ═══════════════════════════════════════════════════════════════
-  L(17,'Machine Learning for Quant Trading',50,[
+  L(17,'Counting Cars From Space',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Machine Learning for Quant Trading',
-      'Two Sigma manages $60 billion using machine learning algorithms that process satellite imagery, credit card data, and social media sentiment to predict stock prices. Their systems find patterns in data that no human analyst could ever detect, and they\'re hiring more ML engineers than traditional quants.',
-      'You\'ve built quant strategies using statistical models and mathematical formulas. Now you\'ll see how machine learning takes this further, letting algorithms discover patterns you\'d never think to look for. But ML in finance is tricky: overfitting is the #1 killer. This lesson shows how to use ML rigorously.',
+      'Counting Cars From Space',
+      'Some funds buy satellite photos of store parking lots. More cars mean more shoppers. So they know how a store did before it says so.',
+      'Learn how computers hunt for clues, and how they get fooled.',
       'ML pipeline for quant trading: data → features → model → signals → execution',
-      {
-        type: 'flow',
-        title: 'ML Pipeline for Quant Trading',
-        nodes: [
-          { label: 'Raw Data', value: 'prices, satellite, NLP, alt-data', color: '#B862ED', sprite: 'globe', explain: 'Prices are the free part, and everyone on the planet already has them. The satellite shots and card receipts are what funds pay millions for, because that is the only column of this box a rival might be missing.' },
-          { label: 'Features', value: 'momentum, vol, sentiment, flow', color: '#F59E0B', sprite: 'funnel', explain: 'Nobody feeds raw prices into a model. A year of daily closes, 252 separate numbers, gets squeezed down to one momentum figure here, and that squeezing decides more about the result than the model does.' },
-          { label: 'ML Model', value: 'XGBoost / LSTM / Transformer', color: '#10B981', sprite: 'network', explain: 'This is the box everyone argues about and the box that changes the answer least. Swapping XGBoost for a Transformer typically moves live accuracy by a fraction of one percent, while a better feature moves it by a whole point.' },
-          { label: 'Signals', value: 'alpha forecasts + sizing', color: '#EF4444', sprite: 'bolt', explain: 'Notice this box has two jobs, not one. A forecast that is right 51 percent of the time still loses money if you bet the same amount whether the model is barely leaning or nearly certain.' },
-          { label: 'Live trade', value: 'walk-forward validated', color: '#3B82F6', sprite: 'check-badge', explain: 'Nothing reaches this last box until it has been scored on years it never trained on. That single gate is the whole difference between the plus 9 percent and the minus 15 percent you are about to see.' },
-        ],
-        footer: '90% of ML strategies fail live due to overfitting, rigor wins.',
-        sentiment: 'positive', sprite: 'factory'
-      }
+      { type: 'comparison', title: 'Clues a Computer Can Use', rows: [{ label: 'Cars in a parking lot', value: 'Is the store busy?', explain: 'A full lot is a good sign.' }, { label: 'What people buy with cards', value: 'What’s selling?', explain: 'You don’t have to wait for the news.' }, { label: 'Ships out at sea', value: 'How much oil is moving?', explain: 'You can count them from space, too.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -5235,16 +4932,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Feature engineering',
-      'Turning Raw Data Into Predictive Signals',
+      'Give It Good Clues',
       [
-        'Feature engineering turns raw data into model inputs, and it matters more than picking a model. Prices and volumes become features like momentum (12-month return), volatility (30-day realized vol), value (price-to-book), quality (ROE stability), and sentiment from earnings calls.',
-      'Alternative data adds edge: satellite images of parking lots predict retail sales, card transactions show spending, ship tracking forecasts commodity flows. Two Sigma, WorldQuant and Citadel lead here. Good features beat complex models, but only with economic reasoning behind them.'
+        'Clues that most people don’t look at are alternative data. Turning them into numbers a computer can use is feature engineering. Feature importance shows which ones helped the most.',
+        'But don’t let it peek at the future. That’s look-ahead bias.',
       ],
       [
-        { term: 'Feature Engineering', definition: 'The process of transforming raw data into informative input variables for ML models. In finance, this includes computing technical indicators, fundamental ratios, sentiment scores, and alternative data signals.', example: 'Turning raw price data into features: 12-month momentum, 30-day volatility, RSI, volume-weighted price deviation, earnings surprise score, NLP sentiment on recent news.' },
-        { term: 'Alternative Data', definition: 'Non-traditional data sources used for generating investment signals: satellite imagery, credit card data, social media, web scraping, sensor data, patent filings, etc.', example: 'Satellite images of Walmart parking lots counted cars to predict quarterly revenue before the earnings announcement, an edge that generated alpha before satellite data became widely available.' },
-        { term: 'Feature Importance', definition: 'A measure of how much each input feature contributes to model predictions. Used to select the most relevant features and remove noise.', example: 'Random forest feature importance might reveal that 12-month momentum, earnings surprise, and credit card spending are the top 3 predictors, while astrological signs and weather have zero importance.' },
-        { term: 'Look-Ahead Bias', definition: 'Using information that was not available at the time of the prediction, a fatal error that makes backtests unrealistically optimistic.', example: 'Using the full annual revenue to predict January stock returns is look-ahead bias, the annual revenue wasn\'t known in January. Always use point-in-time data.' }
+        { term: 'Feature Engineering', definition: 'Turning messy clues into numbers a computer can use.', example: 'A photo becomes “312 cars, up 20% from last week.”' },
+        { term: 'Alternative Data', definition: 'Clues that aren’t in the usual reports, like photos from space.', example: 'You guess how a pizza place is doing by counting the boxes in its trash.' },
+        { term: 'Feature Importance', definition: 'A score for how much each clue helped.', example: 'The car count helped a lot. The weather didn’t.' },
+        { term: 'Look-Ahead Bias', definition: 'Your test used something you couldn’t have known yet.', example: 'You “guess” the score of last night’s game after you watched it.' }
       ],
       'Feature engineering pipeline: raw data sources feeding into feature computations, then feature selection/importance ranking, then ML model input',
       undefined,
@@ -5253,11 +4950,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Micro-Check
     microCheck(
-      'Why is feature engineering often more important than model selection in financial ML?',
-      ['Models don\'t matter at all', 'Great features with a simple model outperform bad features with a complex model, the quality of input data and signals determines the ceiling of prediction accuracy', 'Feature engineering is easier than model building', 'It saves computation time'],
+      'You want to guess how a store did this month. What would help your computer the most?',
+      ['How its stock did ten years ago', 'How many cars were in its parking lot', 'What color the sign out front is', 'How many letters are in its name'],
       1,
-      'Correct! The quality of features determines the ceiling of what any model can achieve. A simple linear regression with features like momentum, value, quality, and earnings surprise will outperform a deep neural network fed raw prices. In finance, the signal-to-noise ratio is extremely low, only well-engineered features extract the tiny genuine signals from overwhelming noise.',
-      'Feature quality trumps model complexity. Raw prices contain almost no predictive information directly. Transforming them into momentum, volatility, value, and sentiment signals extracts the tiny genuine patterns that ML models can then learn and exploit.'
+      'More cars mean more shoppers. The other clues have nothing to do with this month.',
+      'More cars mean more shoppers. The other clues have nothing to do with this month.'
     ),
 
     // Step 5, Interactive Graph
@@ -5293,22 +4990,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'The overfitting challenge',
-      'Why 90% of ML Trading Strategies Fail',
+      'Don’t Let It Memorize',
       [
-        'Overfitting means the model memorizes past noise instead of real patterns. Financial signal is tiny: daily stock returns have R² < 0.01 against any known predictor, so 99%+ of price movement is noise a model can happily memorize.',
-      ' Walk-forward validation is the fix: train on data up to time T, test on T to T+1, then step forward. That mimics live trading. Regularization helps too: L1/L2 penalties, dropout, early stopping, simpler models, and fewer features with economic rationale.'
+        'A computer can memorize old days and learn nothing. That’s overfitting. Making it keep things simple is regularization.',
+        'Teach it on old days, then quiz it on the days that came next. Do that over and over. That’s walk-forward validation.',
       ],
       [
-        { term: 'Overfitting', definition: 'When a model learns patterns specific to the training data (noise) rather than generalizable relationships. The model performs well in-sample but poorly out-of-sample.', example: 'A neural network achieves 70% accuracy predicting next-day returns in backtesting but only 50.1% in live trading, it memorized historical noise patterns that don\'t recur.' },
-        { term: 'Walk-Forward Validation', definition: 'A time-series-aware validation method: train on data up to time T, predict from T to T+1, walk forward. Prevents future information leakage and simulates real-time prediction.', example: 'Train on 2010-2019, test on 2020. Then train on 2010-2020, test on 2021. Each test period uses only data available at prediction time.' },
-        { term: 'Regularization', definition: 'Techniques that prevent overfitting by constraining model complexity: L1/L2 penalties, dropout, early stopping, feature selection, and parameter limits.', example: 'L1 regularization (Lasso) sets many feature coefficients to exactly zero, automatically selecting the most important features and discarding noise.' }
+        { term: 'Overfitting', definition: 'It memorized the past, so it falls apart on new days.', example: 'You memorize that the answer to number 3 is “B.” Then the test changes.' },
+        { term: 'Walk-Forward Validation', definition: 'You teach it on old days, quiz it on the next ones, then move ahead.', example: 'Study January, then quiz on February. Study both, then quiz on March.' },
+        { term: 'Regularization', definition: 'A rule that makes a computer pick simple answers.', example: '“You can only bring one page of notes.” So you write down what matters.' }
       ],
       'Overfitting diagram: two curves, training error decreasing monotonically, validation error first decreasing then increasing as complexity grows. The sweet spot is where validation error is minimized.',
       undefined,
       QA17_TEACH2,
       {
-        hint: 'Press each row of this failure table, starting with the R squared under 0.01, to watch a 70 percent backtest turn into a 50.1 percent coin flip.',
-        recap: 'Keep one number from this lesson: 50.1 percent. Because daily returns are about 99 percent noise, a high backtest score is evidence that a model memorized history, not evidence that it has an edge, and the only score worth trusting is one earned on years the model never trained on. The features you feed it, momentum and value and quality, are the same factors you built by hand in lesson 7. Machine learning does not hand you a new edge, it combines old ones at scale, and it will happily invent a fake one the moment you stop checking it against unseen time.',
+        recap: 'Good clues beat a fancy computer. And the only score that counts is the one on days it’s never seen.',
       }
     ),
 
@@ -5370,24 +5066,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order the ML pipeline for quantitative trading:',[
-      'Collect and clean data (prices, fundamentals, alternative data)',
-      'Engineer features (momentum, value, sentiment, volatility signals)',
-      'Select and train ML models with walk-forward validation',
-      'Evaluate out-of-sample performance with realistic transaction costs',
-      'Deploy with risk limits and real-time monitoring',
-      'Continuously retrain and monitor for signal decay'
+    ds('How do you teach a computer to pick stocks? What’s first?',[
+      'Collect the clues',
+      'Clean them up',
+      'Turn them into numbers',
+      'Teach it on old days',
+      'Quiz it on new days',
+      'Try it with a little money'
     ]),
 
     // Step 13, Scenario
-    sc('You\'ve built an ML model predicting monthly stock returns. It achieves 62% accuracy in backtesting. Your manager is excited and wants to deploy it immediately. What\'s your response?',[
-      {label:'Agree, 62% accuracy is excellent and the model is ready for deployment',outcome:'62% monthly accuracy is almost certainly overfit. Even the best quant funds barely exceed 52-53% on monthly predictions. This accuracy level is a red flag, not a green light. Deploying this model will likely lose money as the overfitting unwinds in live markets.',correct:false},
-      {label:'Caution, 62% accuracy is suspiciously high for monthly stock prediction. Recommend walk-forward validation, transaction cost analysis, and out-of-sample testing before any deployment decision',outcome:'Correct. A 62% hit rate on monthly stock returns is almost impossible with genuine alpha, it strongly suggests overfitting, data snooping, or look-ahead bias. Walk-forward validation will likely reveal much lower out-of-sample accuracy (probably 51-53%). Only deploy after rigorous validation shows consistent out-of-sample performance with realistic costs.',correct:true},
-      {label:'Deploy with a small allocation to test it in live markets',outcome:'While live testing is ultimately necessary, deploying a likely-overfit model wastes capital and time. First fix the validation methodology to get an honest assessment. If walk-forward testing confirms alpha (likely at much lower accuracy), then small-scale live testing is appropriate.',correct:false}
+    sc('Your computer picks next month’s best stocks. On old days, it was right 90% of the time. Your boss says, “Let’s use it today!” What do you do?',[
+      {label:'Go for it, because 90% is amazing',outcome:'It’s too amazing. The best funds in the world aren’t even close to that.',correct:false},
+      {label:'Quiz it on days it’s never seen',outcome:'Right. If it’s still good, great. If it drops to 50%, you just saved a lot of money.',correct:true},
+      {label:'Use it, but only with some of the money',outcome:'You’d still be betting on something that’s probably broken. Test it first. That’s free.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('What is the approximate realistic ceiling for daily stock return prediction accuracy using the best ML methods?',50,65,52,'%'),
+    sl('Your computer made 200 guesses, and got 104 right. What percent is that?', 40, 70, 52, '%', '104 out of 200 is 52 out of 100. For stocks, that’s pretty good!'),
 
     // Step 15, True/False
     tf([
@@ -5411,15 +5107,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('A data scientist joins your quant team and proposes training a 100-million parameter Transformer model on 20 years of daily stock data (about 5,000 training samples per stock). What is the fundamental problem?',
+    q('Your computer got 99% on old days, and 51% on new ones. What happened?',
       [
-        'The model is too slow to train',
-        'Massive parameter-to-sample ratio: 100M parameters learning from ~5,000 samples will memorize every pattern in the data, including noise. The model has 20,000× more parameters than data points, extreme overfitting is virtually guaranteed',
-        'Transformers don\'t work on financial data',
-        'Twenty years isn\'t enough data'
+        'It needs to study those old days some more',
+        'It memorized the old days',
+        'The new days were a lot harder than normal',
+        'It’s doing great, because 99% is really high'
       ],
       1,
-      'With 100M parameters and ~5,000 samples per stock, the model has roughly 20,000 parameters per data point, it can trivially memorize the entire training set. In ML, you need many more samples than parameters for generalization. The model will achieve near-perfect training accuracy but near-random test accuracy. The fix: either massively reduce parameters (use LightGBM with 50 features) or massively increase data (use tick data with millions of samples).'
+      '51% is about as good as a coin. It never learned a pattern. It just remembered the answers.'
     ),
 
     // Step 18, Simulation Finale
@@ -5461,7 +5157,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Machine Learning for Quant Trading', [
+    summaryCards('Counting Cars From Space', [
       { takeaway: 'Feature engineering matters more than model selection', detail: 'Great features (momentum, value, sentiment, alternative data) with simple models outperform complex deep learning on raw data. Economic intuition guides feature selection; feature importance validates it. Alternative data (satellite, NLP, transactions) provides genuine alpha.' },
       { takeaway: 'Overfitting is the central challenge, 90%+ of ML strategies fail in live trading', detail: 'The signal-to-noise ratio in financial data is extremely low (R² < 0.01). Walk-forward validation, regularization, modest model complexity, and multiple testing corrections are essential. Suspiciously high backtest accuracy is a red flag, not a green light.' },
       { takeaway: 'Gradient boosting dominates; deep learning excels only in specific domains', detail: 'XGBoost/LightGBM consistently outperform neural networks for tabular financial prediction. Deep learning excels in NLP (earnings calls, news) and high-frequency order flow where data is abundant. Ensemble methods combining diverse models provide the most robust predictions.' }
@@ -5469,7 +5165,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Machine Learning for Quant Trading',
+      'Counting Cars From Space',
       'High-Frequency Trading & Market Microstructure',
       'Enter the world of microsecond trading, order books, market making, latency arbitrage, and the strategies that generate billions by operating at speeds invisible to human perception.',
       15
@@ -5502,31 +5198,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 18, HIGH-FREQUENCY TRADING & MARKET MICROSTRUCTURE
   // ═══════════════════════════════════════════════════════════════
-  L(18,'High-Frequency Trading & Market Microstructure',50,[
+  L(18,'Racing for a Thousandth of a Second',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'High-Frequency Trading & Market Microstructure',
-      'On May 6, 2010, the Dow Jones plunged 1,000 points in minutes, then recovered just as quickly, in the "Flash Crash." High-frequency trading firms were both blamed and credited: some amplified the crash through rapid selling, while others provided liquidity that helped recovery. HFT now accounts for over 50% of US equity volume.',
-      'You\'ve learned algo trading systems from the strategy side. Now zoom into the microsecond level, how prices actually form in electronic markets, how order books work, and why HFT firms spend millions to shave microseconds off their execution speed.',
+      'Racing for a Thousandth of a Second',
+      'In 2010, a company blasted through rock to lay a straighter cable from Chicago to New York. It saved a few thousandths of a second.',
+      'Learn how the fastest traders make money, a penny at a time.',
       'Flash Crash visualization: Dow Jones intraday on May 6, 2010',
-      {
-        type: 'line',
-        title: 'The Flash Crash, May 6, 2010',
-        points: [
-          { label: '2:30 PM', value: '10,700', explain: 'The Dow is already sliding on European debt fears, so the book is thinner than normal before anything strange happens.' },
-          { label: '2:40 PM', value: '10,500', explain: '200 points gone in ten minutes, and the selling algorithm is keyed to volume, not price. Its own selling creates volume, which tells it to sell faster.' },
-          { label: '2:45 PM', value: '9,800 ⚡', explain: '700 points in five minutes. Accenture printed at $0.01 inside this window, not because anyone valued it at a penny, but because a penny bid was the only bid left in the book.' },
-          { label: '2:55 PM', value: '10,300', explain: 'Up 500 points in ten minutes on zero news. Nothing about the companies changed in either direction, only who was willing to post a quote.' },
-          { label: '3:00 PM', value: '10,500', explain: 'Back within 200 points of the start. A 900 point drop that unwinds almost entirely in fifteen minutes is a liquidity failure, not the market repricing anything.' },
-        ],
-        trend: 'down',
-        footer: '−1,000 pts in 5 min, HFT now 50%+ of US equity volume.',
-        sentiment: 'negative',
-      }
+      { type: 'bars', title: 'How Fast Is Fast?', items: [{ label: 'You blink', value: 300, displayValue: 'About 300', sprite: 'stopwatch', explain: 'We’re counting thousandths of a second.' }, { label: 'You hear a beep and tap', value: 200, displayValue: 'About 200', sprite: 'phone', explain: 'That’s if you’re quick.' }, { label: 'Chicago to New York and back', value: 13, displayValue: 'About 13', sprite: 'bolt', explain: 'It can go there and back 20 times while you blink.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -5560,42 +5243,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The order book',
-      'How Prices Form in Electronic Markets',
+      'A List of Buyers and Sellers',
       [
-        'The limit order book (LOB) is the fundamental data structure of modern markets. It lists all outstanding buy orders (bids) and sell orders (asks) at every price level. The best bid is the highest price someone is willing to pay; the best ask is the lowest price someone is willing to sell. The difference, the bid-ask spread, is the market\'s transaction cost and the market maker\'s potential profit.',
-        'Price formation occurs through order matching: when a buy market order arrives, it matches against the best ask (lowest sell price). When a sell market order arrives, it matches against the best bid. Limit orders rest in the book waiting to be matched; market orders demand immediate execution. The interplay between patient limit orders (providing liquidity) and urgent market orders (consuming liquidity) determines moment-to-moment price changes.',
-        'Order book depth, how many shares are available at each price level, determines the market\'s capacity to absorb large orders. A "deep" book (lots of orders at many levels) can absorb large trades with minimal price impact. A "thin" book means even moderate trades can move the price significantly. During the Flash Crash, order book depth evaporated as market makers withdrew, causing extreme price moves from relatively small order imbalances.'
+        'Everybody’s offers sit in a list, called the limit order book. The gap between the best buyer and the best seller is the bid-ask spread.',
+        'A big order moves the price. That’s market impact. How long yours takes to get there is latency. The first one there gets the deal.',
       ],
       [
-        { term: 'Limit Order Book', definition: 'The electronic record of all outstanding buy and sell orders at every price level. It is the fundamental mechanism for price discovery in modern electronic markets.', example: 'Stock XYZ order book: Bids at $100.00 (500 shares), $99.99 (1,200 shares), $99.98 (800 shares). Asks at $100.01 (300 shares), $100.02 (900 shares).' },
-        { term: 'Bid-Ask Spread', definition: 'The difference between the best bid (highest buy price) and best ask (lowest sell price). It is the fundamental transaction cost in financial markets and the market maker\'s primary revenue source.', example: 'If the best bid is $100.00 and best ask is $100.02, the spread is $0.02 (2 cents). A round trip (buy then sell) costs at least $0.02 per share.' },
-        { term: 'Market Impact', definition: 'The price change caused by executing a trade. Large orders push prices against the trader, buying pushes prices up, selling pushes them down.', example: 'Buying 100,000 shares of a stock trading 500,000 shares/day might move the price 0.5% against you. This "impact cost" is often larger than the bid-ask spread.' },
-        { term: 'Latency', definition: 'The time delay between sending an order and receiving confirmation. HFT firms minimize latency to microseconds using co-location, specialized hardware, and fiber/microwave networks.', example: 'A standard retail order takes 50-100 milliseconds. An HFT firm co-located at the exchange completes the round trip in 10-50 microseconds, 1,000× faster.' }
+        { term: 'Limit Order Book', definition: 'A list of who wants to buy and who wants to sell, and at what price.', example: '“I’ll pay $98.” “I’ll pay $97.” “I’ll sell for $102.” Write them all down.' },
+        { term: 'Bid-Ask Spread', definition: 'The gap between the most a buyer will pay and the least a seller will take.', example: 'You’ll pay $98 for the shoes. They want $102. The spread is $4.' },
+        { term: 'Market Impact', definition: 'How much your own order moves the price.', example: 'You want 50 pairs. The cheap ones run out, so you pay more and more.' },
+        { term: 'Latency', definition: 'How long it takes for your order to get there.', example: 'Two kids run for the last cookie. The faster one gets it.' }
       ],
       'Order book visualization: price on Y-axis, volume on X-axis. Bids (green) stacked below, asks (red) stacked above. Bid-ask spread in the middle.',
       undefined,
-      {
-        type: 'comparison',
-        title: 'Limit Order Book Snapshot',
-        rows: [
-          { label: 'Best Ask $100.01', value: '300 shares (sell side)', explain: 'Only 300 shares sit at the cheapest ask. Ask for 1,000 and you clear all 300 here, then pay $100.02 for the other 700.' },
-          { label: 'Ask $100.02', value: '900 shares', explain: 'Three times the size one cent further out. Depth almost always grows as you walk away from the touch, which is why your average fill gets worse the bigger your order is.' },
-          { label: 'Spread', value: '$0.01 = 1 bp', explain: 'A penny on a $100 stock is one hundredth of one percent. Buy and instantly sell and you are down that penny before the price has moved at all.' },
-          { label: 'Best Bid $100.00', value: '500 shares (buy side)', explain: '500 shares is everything the market will take from a seller at a round $100.00. Share number 501 gets $99.99, and that is with a healthy book.' },
-          { label: 'Bid $99.99', value: '1,200 shares', explain: 'These 1,200 shares are the cushion under the price. On May 6 levels like this one disappeared, so a sell order had nothing to land on until a penny.' },
-        ],
-        footer: 'Market makers earn the spread millions of times per day.',
-        sentiment: 'positive',
-      }
+      { type: 'comparison', title: 'Who Wants to Trade? (Example)', rows: [{ label: 'The best buyer', value: '“I’ll pay $10.00”', explain: 'Nobody else will pay more.' }, { label: 'The best seller', value: '“I’ll take $10.02”', explain: 'Nobody else will take less.' }, { label: 'The gap', value: '2 cents', explain: 'That’s the bid-ask spread.' }], sentiment: 'positive' }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'In a limit order book, what is the bid-ask spread?',
-      ['The total volume of orders in the book', 'The difference between the highest buy price (best bid) and the lowest sell price (best ask)', 'The average price of all orders', 'The speed of order execution'],
+      'The best buyer will pay $98. The best seller wants $102. What’s the bid-ask spread?',
+      ['$100, because that’s right in the middle', '$4', '$200, because you add them together', '$98, because that’s the lowest one'],
       1,
-      'Correct! The bid-ask spread is the gap between the best bid and best ask. It represents the minimum cost of a round-trip trade and is the primary revenue source for market makers who buy at the bid and sell at the ask.',
-      'The bid-ask spread = best ask - best bid. If the best bid is $100.00 and the best ask is $100.02, the spread is $0.02. This is the fundamental transaction cost in electronic markets.'
+      '$102 minus $98 is $4. If you buy and then sell right away, that’s what you lose.',
+      '$102 minus $98 is $4. If you buy and then sell right away, that’s what you lose.'
     ),
 
     // Step 5, Interactive Graph
@@ -5631,23 +5301,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Market microstructure theory',
-      'Information, Adverse Selection, and Price Discovery',
+      'What Do They Know?',
       [
-        'The Kyle model (1985) formalized how informed trading moves prices. An informed trader (who knows the true value) trades alongside uninformed noise traders. The market maker observes order flow but can\'t distinguish informed from uninformed orders. Kyle showed that the informed trader optimizes by trading gradually, hiding in the noise. The permanent price impact is proportional to the informed trader\'s signal, this is the foundation of market impact modeling.',
-        'The Glosten-Milgrom model (1985) explains the bid-ask spread through adverse selection. Market makers know that some traders have superior information. The spread compensates for the expected loss to informed traders: wider spreads protect against adverse selection but reduce trading volume. In equilibrium, the spread exactly compensates the market maker for the information disadvantage.',
-        'The information share concept measures how much of price discovery occurs on different venues. If NYSE contributes 60% of price discovery and NASDAQ 40%, the information share tells you which exchange leads in incorporating new information. HFT firms exploit lead-lag relationships between venues with different information shares, buying on the lagging exchange and selling on the leading one.'
+        'Sell to somebody who knows more than you, and you lose. That’s adverse selection. The kyle model shows how they hide it: lots of small orders.',
+        'But every trade is a clue, so the price gets closer to the truth. That’s price discovery.',
       ],
       [
-        { term: 'Kyle Model', definition: 'A model of informed trading where a strategic insider trades gradually to maximize profit while minimizing price impact. Shows that permanent price impact is proportional to order flow.', example: 'An insider knowing a stock is worth $105 doesn\'t buy everything at $100, they buy gradually, blending with noise traders, to extract maximum profit before the price reaches $105.' },
-        { term: 'Adverse Selection', definition: 'The risk of trading against better-informed counterparties. Market makers widen spreads to compensate for expected losses to informed traders.', example: 'If 10% of order flow is informed and informed trades lose the market maker $0.50/share on average, the spread must be at least $0.05 (10% × $0.50) to break even on adverse selection.' },
-        { term: 'Price Discovery', definition: 'The process by which markets incorporate new information into prices. Measured by information shares across venues and the speed of price adjustment to news.', example: 'After an earnings announcement, the stock price adjusts to the new information within seconds. HFT market makers update quotes in microseconds; slower participants take minutes.' }
+        { term: 'Kyle Model', definition: 'A model of how somebody with a secret trades slowly, so nobody notices.', example: 'You know your friend’s old card is worth a lot. So you don’t look too excited.' },
+        { term: 'Adverse Selection', definition: 'The people who want your deal most may know something you don’t.', example: 'You sell a “junk” card for $5. A card expert buys it really fast. Uh oh.' },
+        { term: 'Price Discovery', definition: 'How buying and selling lead everybody to the right price.', example: 'Guess the jellybeans in a jar. The more people guess, the closer you get.' }
       ],
       'Kyle model diagram: informed trader + noise traders → market maker observes aggregate order flow → sets price = prior + λ × order flow imbalance',
       undefined,
       QA18_TEACH2,
       {
-        hint: 'Press each box in the chain. The middle one is where the model actually lives: the market maker sees the order, never the person behind it.',
-        recap: 'The spread is not free money, it is rent for a risk. Every quote you post can be taken by someone who already knows where the price is going, and lambda is the price you charge per unit of that danger. This is the expected value math from lesson 2 run a million times a day: a penny of edge and a small chance of being picked off, repeated until the average becomes almost certain. That is how a market maker quotes a one cent spread and still has only one losing day in 1,238.',
+        recap: 'Fast traders make a tiny bit, a huge number of times. Their biggest fear is trading with somebody who knows more.',
       }
     ),
 
@@ -5709,24 +5377,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order the events of the May 6, 2010 Flash Crash chronologically:',[
-      'Waddell & Reed initiates $4.1B sell algorithm based on volume (2:32 PM)',
-      'HFT market makers begin detecting persistent toxic selling pressure',
-      'HFT firms withdraw from market making, order book depth collapses',
-      'Dow crashes 1,000 points (9.2%); some stocks trade at $0.01 (2:45 PM)',
-      'HFT firms re-enter, providing liquidity; prices begin rapid recovery',
-      'Markets recover most losses within 20 minutes; SEC initiates investigation'
+    ds('You buy a share. What happens first?',[
+      'Somebody says, “I’ll sell for $100”',
+      'It goes on the list',
+      'You say, “I’ll take it!”',
+      'Your order races to the market',
+      'A computer matches you two',
+      'The share is yours'
     ]),
 
     // Step 13, Scenario
-    sc('You need to sell $50 million of a stock that trades $200 million per day. Your order represents 25% of daily volume. How should you execute?',[
-      {label:'Place a single market order for the full $50M immediately',outcome:'Catastrophic execution. Dumping 25% of daily volume at once would move the price significantly against you, potentially 1-2% or more in market impact. On $50M, that\'s $500K-$1M in unnecessary costs. This is essentially what Waddell & Reed did during the Flash Crash.',correct:false},
-      {label:'Use a VWAP or TWAP algorithm to slice the order into hundreds of small pieces executed over the full trading day',outcome:'Correct. A VWAP (Volume-Weighted Average Price) algorithm breaks the $50M into hundreds of small orders spread across the day, proportional to typical volume patterns. This minimizes market impact by disguising the large order as normal flow. Expected savings: 60-80% reduction in market impact vs a single large order.',correct:true},
-      {label:'Place a single limit order at the current price and wait',outcome:'A $50M limit order sitting in the book signals your intention to sell. Other participants will front-run this large visible order, trading ahead of you and worsening your execution. Large orders must be hidden, sliced, and distributed over time.',correct:false}
+    sc('You buy and sell cards all day, and make 10 cents each time. Suddenly, everybody wants to buy the same card from you. What do you do?',[
+      {label:'Keep selling, because business is great',outcome:'They might know that card’s about to be worth a lot. You’re giving it away.',correct:false},
+      {label:'Raise your price, and find out why',outcome:'Right. When everybody wants the same thing, somebody probably knows something.',correct:true},
+      {label:'Shut your store for the rest of the day',outcome:'You’d miss all your other sales. A higher price keeps you safe, too.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('Before HFT and decimalization, NYSE spreads were typically 12.5 cents. Today\'s typical spread for large-cap stocks is approximately:',0,15,1,'cent'),
+    sl('You buy for $9.98 and sell for $10. You do that 1,000 times today. How much do you make?', 5, 50, 20, '$', 'You make 2 cents each time. 1,000 times that is $20.'),
 
     // Step 15, True/False
     tf([
@@ -5750,15 +5418,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('You\'re a market maker quoting a $0.02 spread. Suddenly, order flow shifts heavily to the buy side, 80% of incoming orders are buys. What should you do?',
+    q('A fund makes just 1 penny on each trade. How can it get rich?',
       [
-        'Keep quoting the same spread, more volume means more profit',
-        'Widen the spread and shift quotes upward, heavy buy-side flow suggests informed buying (adverse selection), so increase your ask price to protect against trading at stale prices',
-        'Narrow the spread to attract more sellers',
-        'Stop quoting entirely'
+        'It charges people a lot of money to join',
+        'It makes millions of trades',
+        'It waits for one trade that pays a million',
+        'It can’t, because a penny isn’t enough'
       ],
       1,
-      'Persistent one-sided order flow (80% buys) is a strong signal of informed trading. Someone likely knows the stock should be priced higher. If you keep selling at your current ask, you\'ll be "run over", selling at $100.02 to informed buyers who know the stock is worth $101. The correct response: widen the spread and shift quotes upward, reflecting the increased adverse selection risk. This is exactly what HFT algorithms do in real-time.'
+      'A penny times 1 million trades is $10,000. And it does that every day.'
     ),
 
     // Step 18, Simulation Finale
@@ -5800,7 +5468,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('High-Frequency Trading & Market Microstructure', [
+    summaryCards('Racing for a Thousandth of a Second', [
       { takeaway: 'The order book is the fundamental mechanism of modern price discovery', detail: 'Bids and asks interact through order matching. The bid-ask spread is the primary transaction cost and market maker revenue. Order book depth determines market resilience, when depth evaporates (Flash Crash), prices can move dramatically from small order imbalances.' },
       { takeaway: 'HFT provides most market liquidity but can withdraw rapidly in stress', detail: 'HFT firms account for 50%+ of equity volume, providing tight spreads and deep liquidity in normal conditions. But HFT liquidity is not committed, market makers withdraw when adverse selection risk spikes. Markets are more liquid than ever normally but potentially fragile in crises.' },
       { takeaway: 'Execution quality is a critical determinant of investment performance', detail: 'Market impact from poor execution can cost institutional investors billions annually. VWAP/TWAP algorithms, optimal order scheduling, and microstructure awareness reduce impact costs by 60-80% vs naive execution. How you trade matters as much as what you trade.' }
@@ -5808,7 +5476,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'High-Frequency Trading & Market Microstructure',
+      'Racing for a Thousandth of a Second',
       'Backtesting & Strategy Validation',
       'Master the rigorous methodology of backtesting quantitative strategies, avoiding look-ahead bias, controlling for overfitting, and validating that your strategy\'s edge is real, not an illusion of historical noise.',
       15
@@ -5841,29 +5509,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 19, BACKTESTING & STRATEGY VALIDATION
   // ═══════════════════════════════════════════════════════════════
-  L(19,'Backtesting & Strategy Validation',50,[
+  L(19,'The Planes That Didn’t Come Back',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Backtesting & Strategy Validation',
-      'A famous study found that out of 400 published trading strategies tested in academic papers, fewer than 10% replicated profitably out-of-sample. The rest were artifacts of data mining, look-ahead bias, survivorship bias, or overfitting. The backtest was the lie; the live market was the truth.',
-      'You\'ve built models, strategies, and ML systems. But how do you know they actually work? Backtesting is where most quant strategies fail, not because the math is wrong, but because the testing methodology is flawed. This lesson teaches you to validate strategies rigorously before risking real money.',
+      'The Planes That Didn’t Come Back',
+      'Planes come back from a war with holes in their wings. Where do you add armor? The engine! The ones hit there never made it home.',
+      'Learn how a test can fool you, and how to catch it.',
       'Backtest vs live performance gap visualization',
-      {
-        type: 'comparison',
-        title: 'Backtest vs Reality',
-        rows: [
-          { label: 'Backtest (in-sample)', value: '+35% / yr 🤩', explain: 'Plus 35 percent a year doubles money in about two and a half years. But this score was earned on the same history the rules were tuned on, which is grading your own homework with the answer key open.' },
-          { label: 'Paper trade (forward)', value: '+8%', explain: 'Same code, same rules, prices nobody had seen yet: 35 becomes 8. About three quarters of the edge disappeared the moment the data was new, and not one line of the strategy changed.' },
-          { label: 'Live trading', value: '−5% 💀', explain: 'Paper orders cost nothing to be wrong. Real ones pay the spread and push the price, and that last step alone knocked 13 points off, from plus 8 to a loss.' },
-          { label: 'Cause', value: 'overfitting + data snooping', explain: 'Nothing broke in the market between the backtest and the loss. The strategy got picked because it happened to fit old noise, so the 35 percent was never there to lose.' },
-        ],
-        footer: 'The backtest was a beautiful fiction.',
-        sentiment: 'negative',
-      }
+      { type: 'comparison', title: 'Where Do You Add Armor?', rows: [{ label: 'Lots of holes in the wings', value: 'They still made it home', explain: 'So a plane can live with that.' }, { label: 'No holes in the engine', value: 'That’s the scary part', explain: 'Planes with a hole there never came back for you to see.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -5897,16 +5554,16 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The seven deadly sins',
-      'Common Backtesting Pitfalls That Destroy Strategies',
+      'Three Ways to Fool Yourself',
       [
-        'Seven traps: using data you would not have had yet; testing only S&P 500 firms alive today, which drops 2000\'s Enron, WorldCom and Bear Stearns; trying many strategies, then keeping the luckiest.',
-      'Also dream fill prices, costs (0.1% edge, 0.15% fees), size ($1M works, $100M moves the market), and change. Deflated Sharpe (Bailey and Lopez de Prado) trims a 2.0 return-per-risk score from 100 tries to 0.5.'
+        'You only count the winners. That’s survivorship bias. You peek at the future. That’s look-ahead bias. You try so many ideas that one gets lucky. That’s data snooping.',
+        'A deflated Sharpe ratio lowers your score for every idea you tried.',
       ],
       [
-        { term: 'Look-Ahead Bias', definition: 'Using information in backtesting that would not have been available at the time of the trading decision. It makes backtests unrealistically optimistic.', example: 'Using the final quarterly earnings number to trade on the day before the announcement. The number wasn\'t known yet, this inflates backtest returns.' },
-        { term: 'Survivorship Bias', definition: 'Testing strategies only on securities that still exist, ignoring those that were delisted or went bankrupt. This upwardly biases returns.', example: 'Backtesting a buy-and-hold strategy on today\'s S&P 500 members ignores Lehman Brothers, Enron, and hundreds of other companies that failed and were removed from the index.' },
-        { term: 'Data Snooping', definition: 'The practice of testing many strategy variations and selecting the best one, inflating apparent performance through multiple testing.', example: 'Testing 500 parameter combinations and reporting only the best: with 500 trials at 5% significance, you expect 25 strategies to appear profitable by chance alone.' },
-        { term: 'Deflated Sharpe Ratio', definition: 'An adjustment to the backtest Sharpe ratio that accounts for the number of strategies tested. It prevents multiple testing bias from inflating performance claims.', example: 'You test 200 strategies and the best has Sharpe 1.8. The deflated Sharpe (accounting for 200 trials) is 0.4, the "alpha" was mostly selection bias, not genuine skill.' }
+        { term: 'Look-Ahead Bias', definition: 'Your test used something you couldn’t have known yet.', example: 'You “pick” last year’s best stock, using this year’s newspaper.' },
+        { term: 'Survivorship Bias', definition: 'You only looked at the ones that made it.', example: 'Every lottery winner says, “Just buy a ticket!” Nobody asks the losers.' },
+        { term: 'Data Snooping', definition: 'You tried so many ideas that one looked good by luck.', example: 'Shoot 100 arrows at a wall. Draw a target around the best one. Bullseye!' },
+        { term: 'Deflated Sharpe Ratio', definition: 'A score that gets lower the more ideas you tried.', example: 'You hit a bullseye. “How many tries did it take?” “Uh, 300.”' }
       ],
       'Seven deadly sins of backtesting listed as warning signs, with each inflating the gap between backtest and reality',
       undefined,
@@ -5915,11 +5572,11 @@ const lessons: PathwayLesson[] = [
 
     // Step 4, Micro-Check
     microCheck(
-      'You backtest a strategy using today\'s S&P 500 member list, starting from the year 2000. What bias have you introduced?',
-      ['Look-ahead bias', 'Survivorship bias, you excluded companies like Lehman, Enron, and Bear Stearns that were in the index in 2000 but later failed and were removed', 'Data snooping', 'Transaction cost bias'],
+      'You test a plan on today’s 500 biggest companies, starting in the year 2000. Who did you leave out?',
+      ['Nobody, because those are the biggest ones', 'The companies that went broke', 'The ones that are too small to matter', 'The companies that aren’t in the US'],
       1,
-      'Correct! Survivorship bias excludes the worst-performing stocks, those that went bankrupt or were delisted. By testing only on today\'s survivors, you\'re testing on a set pre-selected for success. The actual S&P 500 in 2000 included many companies that subsequently failed catastrophically.',
-      'Survivorship bias occurs when you test on today\'s universe, ignoring stocks that were delisted, bankrupted, or removed. This excludes the worst outcomes and inflates backtest returns.'
+      'Enron was huge in 2000, and it was gone by the end of 2001. Leave out the losers, and any plan looks good.',
+      'Enron was huge in 2000, and it was gone by the end of 2001. Leave out the losers, and any plan looks good.'
     ),
 
     // Step 5, Interactive Graph
@@ -5955,22 +5612,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Robustness testing',
-      'Stress Tests, Sensitivity Analysis, and Out-of-Sample Validation',
+      'Try to Break It',
       [
-        'Robust means results survive small changes. Ask what happens if costs are 2× higher, if you hold 3 days instead of 5, or if you start 6 months later. Fragile strategies collapse. Robust ones just fade.',
-      'Test across bull and bear markets too: a bull-only strategy is just market beta, ordinary market movement. LTCM worked for 5 years, then blew up. Finally, paper trade, meaning fake trades at live prices, for 3 to 6 months.'
+        'Change one setting a little. Does your plan fall apart? That’s sensitivity analysis. Does it work in good years and bad ones? That’s regime analysis.',
+        'Then try it live, with fake money. That’s paper trading.',
       ],
       [
-        { term: 'Sensitivity Analysis', definition: 'Systematically varying strategy inputs (parameters, costs, timing) to test robustness. A robust strategy degrades gracefully; a fragile one collapses under perturbation.', example: 'A momentum strategy with 12-month lookback is tested with 9, 10, 11, 13, 14, 15-month lookbacks. If performance is similar across all, the strategy is robust. If only 12 months works, it\'s likely overfit to that specific parameter.' },
-        { term: 'Regime Analysis', definition: 'Testing strategy performance across different market environments (bull/bear, high/low volatility, different rate environments) to ensure alpha is genuine and not regime-dependent.', example: 'A value strategy tested in 2000-2006 (value outperforms), 2007-2009 (crisis), 2010-2020 (growth dominates), and 2022+ (value returns). Consistent performance across regimes suggests genuine alpha.' },
-        { term: 'Paper Trading', definition: 'Running a strategy on live market data with simulated (not real) trades. The ultimate out-of-sample test that reveals execution issues and real-time performance.', example: 'After backtesting shows 15% annual returns, paper trade for 6 months. If paper trading shows 11%, the 4% gap is due to execution realities. If it shows -2%, the backtest was compromised.' }
+        { term: 'Sensitivity Analysis', definition: 'You change one thing a little, and see if it still works.', example: 'A good cake is still good with a bit less sugar.' },
+        { term: 'Regime Analysis', definition: 'You check your plan in good times, bad times and boring times.', example: 'Your lemonade stand does great in July. How about in January?' },
+        { term: 'Paper Trading', definition: 'You trade for real, but with pretend money.', example: 'It’s like practicing in a flight simulator before you fly a plane.' }
       ],
       'Robustness testing framework: sensitivity tornado chart showing how performance changes with each input variation',
       undefined,
       QA19_TEACH2,
       {
-        hint: 'Press each of the three tests to see what that one catches that a clean backtest is happy to hide from you.',
-        recap: 'Robustness is not one more test to pass, it is asking whether the result survives being nudged. The number worth trusting is the small one: a 12 percent backtest that still pays 9 percent live beats a 35 percent backtest that ends at a loss, because only the honest one ever met data it had not seen. Lesson 7 taught you to hunt for alpha. This is the test that decides whether the alpha was ever there.',
+        recap: 'Ask who’s missing, and how many ideas you tried. Then try to break your own plan before the market does.',
       }
     ),
 
@@ -6029,24 +5685,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order the correct strategy validation workflow:',[
-      'Develop hypothesis with economic rationale (WHY should this work?)',
-      'Define strategy rules without looking at test data',
-      'Backtest with walk-forward analysis on historical data',
-      'Test robustness: sensitivity analysis, regime analysis, transaction costs',
-      'Paper trade on live data for 3-6 months',
-      'Deploy with small capital, scale up only after confirming live performance'
+    ds('You have a new trading idea. What do you do first?',[
+      'Say why it should work',
+      'Write down the rules',
+      'Test it on old days',
+      'Try to break it',
+      'Try it live with fake money',
+      'Use a little real money'
     ]),
 
     // Step 13, Scenario
-    sc('A colleague shows you a strategy that "returned 45% annually in backtesting." He tested 300 parameter combinations over 10 years of daily data. Should you deploy it?',[
-      {label:'Yes, 45% annual return is outstanding performance',outcome:'With 300 trials, the deflated Sharpe ratio is probably near zero. The 45% "return" is almost certainly a data mining artifact. The best of 300 random strategies would also show impressive backtests by pure chance. This strategy will almost certainly lose money in live trading.',correct:false},
-      {label:'No, 300 parameter combinations means extreme data snooping. Apply the deflated Sharpe ratio to assess genuine alpha, then require walk-forward validation on unseen data',outcome:'Correct. With 300 trials, the multiple testing bias is enormous. The deflated Sharpe adjusts for this and will likely show negligible genuine alpha. Even if some alpha remains, it must survive walk-forward validation, sensitivity analysis, and paper trading before deployment. The 45% headline number is a statistical illusion.',correct:true},
-      {label:'Deploy with a small allocation to see if it works',outcome:'Deploying a likely-overfit strategy wastes capital and time. Fix the validation methodology first. If the deflated Sharpe shows genuine alpha (unlikely with 300 trials) and walk-forward confirms it, THEN small-scale testing is appropriate.',correct:false}
+    sc('Your friend tried 300 plans on the last 10 years. The best one made 45% a year! They want some of your money. What do you do?',[
+      {label:'Give them some, because 45% is amazing',outcome:'Try 300 plans, and one will look amazing by luck.',correct:false},
+      {label:'Ask how it does on days it’s never seen',outcome:'Right. If it was luck, it’ll fall apart on new days.',correct:true},
+      {label:'Give them just a little, to see if it works',outcome:'You can find out for free. Test it on new days, or with fake money.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('Walk-forward analysis typically reduces the apparent Sharpe ratio of an optimized backtest by what percentage?',20,90,60,'%'),
+    sl('A bad plan has a 5% chance of looking good by luck. You try 200 bad plans. About how many look good?', 1, 40, 10, ' plans', '5% of 200 is 10. That’s 10 “great” plans, and they’re all junk.'),
 
     // Step 15, True/False
     tf([
@@ -6070,15 +5726,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('Your backtest shows 20% annual returns with a Sharpe of 1.5. Paper trading for 3 months shows -2% returns. What\'s the most likely explanation?',
+    q('On old days, your plan made 20% a year. You try it live for 3 months with fake money, and it loses 2%. What’s the best guess?',
       [
-        'Three months is too short to evaluate, keep trading',
-        'The backtest likely contained look-ahead bias, survivorship bias, or data snooping that inflated returns. The paper trading result, while short, is a strong warning that the backtest was compromised',
-        'Market conditions were unusually bad during those 3 months',
-        'The execution system has bugs'
+        'The market isn’t working right at the moment',
+        'The old test was too good to be true',
+        'You should’ve used real money, not fake money',
+        'It’ll make it all back by next month'
       ],
       1,
-      'A 20% backtest vs -2% live gap over 3 months is a major red flag. While short-term underperformance is possible from bad luck, a complete sign reversal (positive to negative) strongly suggests the backtest was compromised, most likely through look-ahead bias, survivorship bias, or selection from multiple tested strategies. Investigate the backtest methodology before continuing. The paper trading result is far more informative than the backtest.'
+      'It could be bad luck. But a plan that shines on old days and flops on new ones usually had a bad test.'
     ),
 
     // Step 18, Simulation Finale
@@ -6120,7 +5776,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Backtesting & Strategy Validation', [
+    summaryCards('The Planes That Didn’t Come Back', [
       { takeaway: 'The seven deadly sins of backtesting inflate returns and destroy strategies', detail: 'Look-ahead bias, survivorship bias, data snooping, unrealistic fills, ignored transaction costs, ignored market impact, and non-stationarity, each can inflate backtest returns by 1-5% annually. A strategy that "returns 30%" might genuinely return 5% after all corrections.' },
       { takeaway: 'Walk-forward analysis and deflated Sharpe are the essential validation tools', detail: 'Walk-forward simulates real-time decision making, reducing overfitting. The deflated Sharpe ratio accounts for multiple testing, if you test N strategies and pick the best, most of the apparent alpha is selection bias. Together, they separate genuine alpha from statistical illusions.' },
       { takeaway: 'Paper trading is the ultimate test, real data, no historical artifacts', detail: 'Paper trading reveals look-ahead bias, execution issues, and real-time performance that backtests hide. If paper trading results are dramatically worse than backtesting, the backtest was compromised. Only deploy strategies that perform consistently from backtest through paper trading to live execution.' }
@@ -6128,7 +5784,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Backtesting & Strategy Validation',
+      'The Planes That Didn’t Come Back',
       'Execution Algorithms & Transaction Costs',
       'Master the algorithms that execute billions in trades daily, VWAP, TWAP, implementation shortfall, and the optimization of execution that can add or destroy percentage points of portfolio performance.',
       15
@@ -6161,30 +5817,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 20, EXECUTION ALGORITHMS & TRANSACTION COSTS
   // ═══════════════════════════════════════════════════════════════
-  L(20,'Execution Algorithms & Transaction Costs',50,[
+  L(20,'The $450 You Didn’t See',50,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Execution Algorithms & Transaction Costs',
-      'In 2020, Dimensional Fund Advisors estimated that poor execution costs institutional investors $28 billion per year globally. A single poorly executed block trade can erase months of alpha. The difference between a naive market order and an optimized execution algorithm can be 50-200 basis points on a large trade, more than many strategies generate in total alpha.',
-      'Your strategy is validated and ready. But executing trades has its own costs, market impact, slippage, and information leakage can eat your alpha. This lesson covers execution algorithms (VWAP, TWAP) and optimal execution theory, the final link between your signal and your P&L.',
+      'The $450 You Didn’t See',
+      'You see a stock at $100, and tap “buy” for 1,000 shares. You end up paying $100.45 each. That’s $450 gone, and nobody told you.',
+      'Learn what a trade really costs, and how to pay less.',
       'Transaction cost decomposition: explicit costs vs implicit costs vs opportunity costs',
-      {
-        type: 'stack',
-        title: 'Transaction Cost Iceberg',
-        total: 'Total: ~50-170 bps',
-        segments: [
-          { label: 'Commissions', value: '~2 bps', percent: 3, color: '#B862ED', explain: 'Two basis points is two cents on every hundred dollars traded, and it is the only line here that arrives as an actual invoice. It is 3 percent of the bar, which is exactly why a broker can advertise zero commissions and lose almost nothing.' },
-          { label: 'Spread', value: '5-20 bps', percent: 17, color: '#3B82F6', explain: 'You pay this the instant you cross from the bid to the ask, before the price has moved a cent. At the top of the range, 20 bps on a 10 million dollar order is 20,000 dollars handed over for the privilege of trading right now instead of waiting.' },
-          { label: 'Market impact', value: '10-100 bps', percent: 60, color: '#EF4444', explain: 'Sixty percent of the iceberg, and it is self inflicted: the price runs away from you because you are the one buying. Nobody sends you a bill for it, which is the reason most traders never notice the biggest cost they pay.' },
-          { label: 'Delay + opportunity', value: '5-50 bps', percent: 20, color: '#F59E0B', explain: 'This block is made of drift while you got ready plus the shares you never managed to buy. It is invisible in a fill report by definition, because a fill report only lists trades that happened.' },
-        ],
-        footer: 'Hidden costs are 10-50× larger than commissions.',
-        sentiment: 'negative',
-      }
+      { type: 'flow', title: 'Where Did the $450 Go? (Example)', nodes: [{ label: 'You decide to buy', value: '$100', sprite: 'lightbulb', explain: 'This is the price you wanted.' }, { label: 'You take 30 minutes', value: '$100.15', sprite: 'hourglass', explain: 'It moved while you got ready.' }, { label: 'You buy 1,000 shares', value: '$100.45', sprite: 'cart', explain: 'You bought so many that you pushed it up.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -6224,40 +5868,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Cost decomposition',
-      'Anatomy of Transaction Costs',
+      'The Price You Wanted',
       [
-        'Trading costs have four parts: explicit fees like commissions, 1-5 bps (a bps is one hundredth of a percent); spread cost, 1-20 bps; market impact from your own trading, 10-200 bps; and opportunity cost while you wait.',
-      'Almgren and Chriss (2000) showed the tradeoff: trade fast and you push the price, trade slow and prices may drift away. Perold (1988) named the gap implementation shortfall: buy signal at $100, fill at $100.50, 50 bps.'
+        'The gap between the price you wanted and the price you got is your implementation shortfall. Some of it’s market impact, which is your own order moving the price.',
+        'A VWAP algorithm spreads your order over the day. The almgren-chriss model finds the best speed.',
       ],
       [
-        { term: 'Implementation Shortfall', definition: 'The difference between the theoretical paper portfolio return and the actual portfolio return after all execution costs. The comprehensive measure of total trading cost.', example: 'Model signals buy at $100 at 9:30 AM. Trading begins at 10:00 AM (price now $100.10-10 bps delay cost). Average fill is $100.35 (25 bps impact). Total IS = 35 bps.' },
-        { term: 'VWAP Algorithm', definition: 'Volume-Weighted Average Price algorithm that distributes execution across the day proportional to historical volume patterns, aiming to match the day\'s VWAP benchmark.', example: 'A VWAP algo for 500K shares distributes: 15% in the first hour (high volume), 8% mid-morning (low volume), 12% at close (high volume), matching the U-shaped volume curve.' },
-        { term: 'Almgren-Chriss Model', definition: 'The foundational optimal execution framework that minimizes expected cost plus a risk penalty, producing a curved execution trajectory that trades off impact versus timing risk.', example: 'For a risk-averse trader, Almgren-Chriss says trade 40% in the first quarter of the horizon, 30% in the second, 20% in the third, and 10% in the last, front-loaded to reduce timing risk.' },
-        { term: 'Market Impact', definition: 'The price change caused by your own trading activity. Decomposes into temporary impact (order book displacement, reverts) and permanent impact (information revealed by trading, persists).', example: 'Buying 100K shares in a stock trading 500K/day: temporary impact might be 15 bps (price reverts after you stop), permanent impact 10 bps (market learns about demand). Total impact: 25 bps.' }
+        { term: 'Implementation Shortfall', definition: 'The gap between the price you wanted and the price you got.', example: 'The shoes said $50. By the time you got to the register, they were $53.' },
+        { term: 'VWAP Algorithm', definition: 'A program that breaks up a big order, and spreads it over the day.', example: 'You want 100 cookies. You buy a few every hour, so the baker doesn’t raise the price.' },
+        { term: 'Almgren-Chriss Model', definition: 'Math that finds the best speed: not too fast, and not too slow.', example: 'Drive too fast, and you get a ticket. Drive too slow, and you miss the movie.' },
+        { term: 'Market Impact', definition: 'How much your own order moves the price.', example: 'You buy every lemon in town. The last ones cost you a lot.' }
       ],
       'Cost decomposition waterfall: Gross Alpha → minus commissions → minus spread → minus impact → minus opportunity cost → Net Alpha',
       undefined,
-      {
-        type: 'comparison',
-        title: 'Almgren-Chriss, Speed vs Cost',
-        rows: [
-          { label: 'Trade fast', value: 'high impact, low timing risk', explain: 'Push the whole order through in ten minutes and you end up bidding against yourself, so every cent of impact is yours. What that buys is certainty: the price cannot drift away from you once you are already finished.' },
-          { label: 'Trade slow', value: 'low impact, high timing risk', explain: 'Stretch the same order over three days and each slice is small enough to hide inside normal volume, so impact nearly disappears. What replaces it is the price wandering while you wait, and that risk grows with the square root of the time you take.' },
-          { label: 'Optimal trajectory', value: 'front-loaded curve ✦', explain: 'The answer is neither speed nor patience, it is a curve that starts quick and tapers off. You clear the biggest part of the order while your exposure is largest, because that is precisely when a price drift costs you the most.' },
-          { label: 'Risk-averse trader', value: '40% / 30% / 20% / 10%', explain: 'Read the four numbers across: the first quarter of the clock does four times the work of the last. By the halfway point 70 percent is already filled, and only 10 percent of the order is still sitting exposed at the end.' },
-        ],
-        footer: 'Minimize Impact + Risk Penalty, the optimal curve.',
-        sentiment: 'positive',
-      }
+      { type: 'comparison', title: 'You Buy 1,000 Shares (Example)', rows: [{ label: 'You wanted to pay', value: '$20,000', explain: 'That’s $20 each.' }, { label: 'You paid', value: '$20,300', explain: 'It crept up to $20.30 while you bought.' }, { label: 'The gap', value: '$300', explain: 'That’s your implementation shortfall.' }], sentiment: 'negative' }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'A portfolio manager\'s model signals "buy at $100." Trading begins 30 minutes later at $100.15, and the average fill price is $100.45. What is the total implementation shortfall?',
-      ['15 bps (the delay only)', '30 bps (the impact only)', '45 bps, the full difference between the decision price ($100) and the average execution price ($100.45)', '0 bps, the trade was executed successfully'],
+      'You want 100 shares at $20 each. By the time you’re done, you paid $20.30 each. How much extra did that cost you?',
+      ['$3', '$20', '$30', '$300'],
       2,
-      'Correct! Implementation shortfall = decision price - execution price = $100.45 - $100.00 = $0.45, or 45 bps. This decomposes into 15 bps delay cost ($100 to $100.15) and 30 bps market impact ($100.15 to $100.45). IS captures the TOTAL cost of the investment decision.',
-      'Implementation shortfall measures the total gap: $100.45 (actual fill) - $100.00 (decision price) = $0.45, or 45 bps. It includes both the 15 bps delay cost and the 30 bps execution impact. IS is the comprehensive cost measure.'
+      'You paid 30 cents extra on each one. 100 times 30 cents is $30.',
+      'You paid 30 cents extra on each one. 100 times 30 cents is $30.'
     ),
 
     // Step 5, Interactive Graph
@@ -6293,33 +5926,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Advanced execution',
-      'Market Impact Models and Optimal Scheduling',
+      'Hide, and Don’t Rush',
       [
-        'Impact has two parts: a temporary price move that reverts, and a permanent one that sticks. The square-root law: Impact ≈ σ × √(Q/V), with σ volatility, Q order size, V daily volume. Trading 4× more doubles impact.',
-      'Almgren-Chriss scheduling: risk-neutral traders trade evenly, risk-averse traders trade more early, and λ sets how aggressive. Dark pools hide orders and save half the spread at the NBBO midpoint, the best public quote, but you may face informed traders.'
+        'Trade 4 times as much, and the price moves about 2 times as much. That’s the square-root law. In a dark pool, nobody sees your order.',
+        'Some of your push fades away, and some of it stays. That’s temporary vs permanent impact.',
       ],
       [
-        { term: 'Square-Root Law', definition: 'The empirical relationship that market impact scales with the square root of order size relative to volume: Impact ≈ σ × √(Q/V). Doubling order size increases impact by ~41%, not 100%.', example: 'Trading 1% of daily volume causes ~10 bps impact. Trading 4% causes ~20 bps (2× impact for 4× size). Trading 16% causes ~40 bps. The square-root relationship is remarkably consistent across markets.' },
-        { term: 'Dark Pool', definition: 'A non-displayed trading venue where orders are matched without revealing price or size information. Reduces information leakage but introduces adverse selection risk.', example: 'A $50M buy order placed in a dark pool might find $5-10M of matching sell interest at the midpoint, saving half the spread on that portion. The remaining $40-45M must execute on lit exchanges.' },
-        { term: 'Temporary vs Permanent Impact', definition: 'Temporary impact is the transient price displacement that reverts after trading stops. Permanent impact is the lasting price change reflecting information revealed by trading.', example: 'Buying 50K shares pushes the price up 30 bps during execution (temporary + permanent). After you stop, the price settles back 15 bps, the remaining 15 bps is permanent impact (the market learned about buying demand).' }
+        { term: 'Square-Root Law', definition: 'Bigger orders move the price more, but not as much as you’d think.', example: 'Order 4 times as many shares, and you only push it 2 times as far.' },
+        { term: 'Dark Pool', definition: 'A private place to trade, where nobody sees your order first.', example: 'You sell your bike to a friend, and don’t put up a sign.' },
+        { term: 'Temporary vs Permanent Impact', definition: 'The part of your push that fades, and the part that sticks.', example: 'Sit on a couch, and it sinks. Get up, and most of it pops back.' }
       ],
       'Square-root impact model: chart showing impact (bps) vs order size (% ADV), with the characteristic concave square-root curve',
       undefined,
+      { type: 'comparison', title: 'How Fast Should You Buy?', rows: [{ label: 'All at once', value: 'You push the price up', explain: 'You run out of cheap sellers.' }, { label: 'Over a whole month', value: 'It could run away', explain: 'By then, everybody knows it’s a good deal.' }, { label: 'Over a few hours', value: 'Just right', explain: 'You don’t push it much, and it doesn’t get away.' }], sentiment: 'negative' },
       {
-        type: 'bars',
-        title: 'Square-Root Impact Law (impact bps vs % ADV)',
-        items: [
-          { label: '5% of ADV', value: 22, displayValue: '22 bps', sprite: 'seedling', explain: 'Five percent of one day\'s volume already costs 22 bps, roughly eleven times the commission on the very same trade. The cheapest bar on this chart is still far and away the largest bill you pay.' },
-          { label: '15% of ADV', value: 38, displayValue: '38 bps', sprite: 'ladder', explain: 'Triple the order from 5 percent to 15 and the cost goes 22 to 38, not 22 to 66. Three times the shares for 1.7 times the cost is the square root doing its work.' },
-          { label: '25% of ADV', value: 50, displayValue: '50 bps', sprite: 'magnet', explain: 'This bar is five times the order of the first one and only 2.3 times the cost. Even so, half a percent of the trade value is gone before the position has earned you anything at all.' },
-          { label: '35% of ADV', value: 60, displayValue: '60 bps', sprite: 'flame', explain: 'Going from 25 percent to 35 percent of a day\'s volume buys only 10 more bps, the flattest step on the chart. Seven times the first order for 2.7 times its cost is why splitting helps, and why it stops helping once the pieces are already small.' },
-        ],
-        footer: 'Impact ∝ √(size), splitting orders has diminishing returns.',
-        sentiment: 'negative', sprite: 'chart-up'
-      },
-      {
-        hint: 'Press any of the four bars. Each one is the same trade at a different size, and I will tell you why seven times as many shares does not cost seven times as much.',
-        recap: 'One rule runs this whole chart: impact grows with the square root of size, so seven times the order costs 2.7 times the impact rather than seven times. That is good news going down, since slicing a block really does save money, and it is brutal news going up, since the cost never stops climbing. Lesson 19 taught you to distrust a backtest that looks too clean, and this is the assumption it hides most often: that the fills were free. Every strategy has a size where this curve finally catches its alpha, and that size, not the backtest return, is its real capacity.',
+        recap: 'A trade costs more than the price on the screen. Don’t rush a big order, but don’t take forever.',
       }
     ),
 
@@ -6381,24 +6002,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order the components of implementation shortfall from decision to completion:',[
-      'Investment decision made (decision price recorded)',
-      'Delay cost: price drifts while preparing to trade',
-      'Spread cost: crossing the bid-ask to initiate execution',
-      'Market impact: price moves from your own trading activity',
-      'Timing cost: price drift during multi-period execution',
-      'Opportunity cost: portion of order left unexecuted due to price limits'
+    ds('Where do the hidden costs come from? What happens first?',[
+      'You decide to buy at $100',
+      'The price moves while you get ready',
+      'You pay a bit extra to buy right now',
+      'Your big order pushes the price up',
+      'It moves again while you finish',
+      'A few shares never get bought'
     ]),
 
     // Step 13, Scenario
-    sc('You need to buy $30M of a mid-cap stock (ADV = $60M). Your alpha signal has a 3-day half-life. Which execution approach do you choose?',[
-      {label:'VWAP over the full day, minimize impact by blending with volume',outcome:'VWAP spreads execution evenly across the day proportional to volume. With a 3-day alpha half-life, there\'s moderate urgency. VWAP would work but ignores the alpha decay, front-loading execution would capture more alpha before it decays.',correct:false},
-      {label:'IS algorithm with moderate urgency, front-load execution in the first 2-3 hours to capture alpha before it decays, while managing impact on the 50% ADV order',outcome:'Correct. With a 3-day alpha half-life and a trade representing 50% of daily volume, an IS algorithm with moderate urgency is optimal. Front-loading captures alpha before it decays (each hour of delay costs roughly 1% of the signal). The IS algorithm balances this urgency against the impact of trading 50% of volume. Expected completion: 60-70% in the first half of the day.',correct:true},
-      {label:'Immediate market order for the full $30M at market open',outcome:'A $30M market order at the open would consume available liquidity and cause massive impact, potentially 50-100 bps. Even with a 3-day alpha signal, this urgency is excessive. The IS algorithm achieves nearly the same timing benefit with far less impact.',correct:false}
+    sc('You found a great deal on a stock. In 3 days, everybody will know about it. You need a lot of shares. How fast do you buy?',[
+      {label:'Slowly, over the next month',outcome:'By then, the deal’s gone. You’d pay what everybody else pays.',correct:false},
+      {label:'Over the next few hours',outcome:'Right. You beat the crowd, and you don’t push the price up too much.',correct:true},
+      {label:'Every share, this very second',outcome:'You’d push the price way up. There goes your great deal.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('Using the square-root impact law, if trading 1% of daily volume costs 10 bps, trading 25% of daily volume costs approximately:',10,100,50,'bps'),
+    sl('Trade 4 times as much, and the price moves 2 times as much. What if you trade 25 times as much?', 1, 25, 5, ' times', 'It’s the square root. 5 times 5 is 25, so it moves 5 times as much.'),
 
     // Step 15, True/False
     tf([
@@ -6422,15 +6043,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('Your execution analysis shows that Strategy A generates 4% gross alpha with 2% execution costs (net 2%), while Strategy B generates 2.5% gross alpha with 0.5% execution costs (net 2%). How should you compare them?',
+    q('Plan A makes 4%, and costs 2% to trade. Plan B makes 2.5%, and costs 0.5%. Which one would you rather have?',
       [
-        'Strategy A is better, higher gross alpha indicates a stronger signal',
-        'They\'re identical, both net 2% after costs',
-        'Strategy B is superior, it achieves the same net alpha with far less execution risk, lower turnover, and more room to scale. Strategy A consumes 50% of alpha in execution, making it fragile to any increase in costs',
-        'Need more information'
+        'Plan A, because 4% is a lot more than 2.5%',
+        'Either one, because you keep 2% both ways',
+        'Plan B, because it costs less',
+        'Neither, because they both cost you money'
       ],
       2,
-      'Strategy B is clearly superior despite equal net alpha. Strategy A\'s 50% cost-to-alpha ratio means any small increase in costs (wider spreads, more impact from scaling, market regime change) could eliminate its edge. Strategy B\'s 20% cost ratio is robust, it can absorb cost increases, scale to larger size, and remains profitable even if execution degrades moderately. In practice, strategies with lower cost-to-alpha ratios are more persistent and scalable.'
+      'You keep 2% with each. But if costs double, Plan A makes nothing, and Plan B still makes 1.5%.'
     ),
 
     // Step 18, Simulation Finale
@@ -6472,7 +6093,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Execution Algorithms & Transaction Costs', [
+    summaryCards('The $450 You Didn’t See', [
       { takeaway: 'Implementation shortfall measures the total cost from decision to execution', detail: 'IS = decision price - execution price. It decomposes into delay cost, spread cost, market impact, and opportunity cost. IS is the gold standard for execution quality analysis and typically ranges from 20-100 bps for institutional orders.' },
       { takeaway: 'The square-root impact law governs execution costs and strategy capacity', detail: 'Impact ≈ σ × √(Q/V). This sub-linear scaling means splitting orders is effective, but also means strategy capacity has hard limits, costs grow with √AUM until they exceed alpha. Every strategy has a maximum capacity beyond which it\'s unprofitable.' },
       { takeaway: 'Algorithm choice depends on urgency: VWAP for patience, IS for speed', detail: 'VWAP minimizes benchmark deviation for patient orders. IS front-loads execution to capture fast-decaying alpha. TWAP provides unpredictability. The optimal choice depends on alpha half-life, order size relative to volume, and information leakage concerns.' }
@@ -6480,7 +6101,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Execution Algorithms & Transaction Costs',
+      'The $450 You Didn’t See',
       'Risk-Neutral Pricing & Measure Theory',
       'Explore the mathematical foundation of derivatives pricing, how changing probability measures transforms complex pricing problems into elegant expectations, and why the "risk-neutral world" is the most powerful concept in quantitative finance.',
       15
@@ -6513,30 +6134,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 21, RISK-NEUTRAL PRICING & MEASURE THEORY
   // ═══════════════════════════════════════════════════════════════
-  L(21,'Risk-Neutral Pricing & Measure Theory',55,[
+  L(21,'Good News Doesn’t Change the Price',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Risk-Neutral Pricing & Measure Theory',
-      'The Black-Scholes formula prices trillions of dollars in derivatives daily, yet it assumes investors are indifferent to risk, which is obviously false. The mathematical trick that makes this work, changing the probability measure, is the most elegant and powerful idea in quantitative finance. It earned Merton and Scholes the Nobel Prize and underpins the entire $640 trillion derivatives market.',
-      'You\'ve used risk-neutral pricing in Black-Scholes without diving deep into why it works. Now we formalize it. This is the theoretical bedrock, the fundamental theorem of asset pricing explains why the Q-measure framework lets us price any derivative. It ties together everything from stochastic calculus to option pricing.',
+      'Good News Doesn’t Change the Price',
+      'Everybody’s sure a stock will go up. So the right to buy it later should cost more, right? Nope. It doesn’t matter at all.',
+      'Learn how to find a fair price without guessing the future.',
       'Real-world (P) vs risk-neutral (Q) probability distributions for a stock price',
-      {
-        type: 'comparison',
-        title: 'Real-World (P) vs Risk-Neutral (Q)',
-        rows: [
-          { label: 'P-measure drift', value: 'μ = 10% (real return)', explain: 'This 10% is the number nobody can agree on. Ask three analysts what this stock returns next year and you get three answers, so any option price built on top of it is a price only one desk believes.' },
-          { label: 'Q-measure drift', value: 'r = 5% (risk-free)', explain: 'Five percent is not a forecast, it is a quote you can read off a Treasury screen. Trading an argued number for a posted one is the whole maneuver, and it is why every desk lands on the same option price.' },
-          { label: 'P probability mass', value: 'leans toward higher prices', explain: 'Under P a $100 stock is expected at $110 in a year, so the fat part of the curve sits above the price today. That optimism is real and it is also personal, which makes it useless for quoting to a stranger.' },
-          { label: 'Q probability mass', value: 'shifted left, fatter tail', explain: 'Same stock, same σ, but the mass slides down to center on $105 and the left tail thickens. Nobody suddenly believes crashes got more likely: the shift is bookkeeping that pays for the 5 points of risk premium you just deleted.' },
-          { label: 'Pricing rule', value: 'Price = e⁻ʳᵀ · E^Q[payoff]', explain: 'Read it right to left: average the payoff under Q, then shrink it at 5% for the waiting. There is no μ anywhere in the line, and that missing letter is why a $640 trillion market can agree on numbers at all.' },
-        ],
-        footer: 'Under Q, all assets earn r, enabling pricing by expectation.',
-        sentiment: 'positive',
-      }
+      { type: 'comparison', title: 'Buy Half a Share, and Sell an Option', rows: [{ label: 'The stock goes from $100 to $120', value: 'You have $40', explain: 'Your half is worth $60, and you owe $20.' }, { label: 'The stock drops to $80', value: 'You have $40', explain: 'Your half is worth $40, and you owe nothing.' }, { label: 'So what’s the option worth?', value: '$10', explain: 'Half a share costs $50. It’s $40 either way, so the option makes up the $10.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -6570,41 +6179,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The big idea',
-      'Risk-Neutral Pricing and the Change of Measure',
+      'There’s No Free Money',
       [
-        'The fundamental problem of derivative pricing: a call option\'s value depends on the expected future stock price, which depends on the stock\'s expected return μ, which depends on investor risk preferences. Different investors have different risk preferences, so they\'d assign different values to the same option. This seems to make objective pricing impossible.',
-        'The breakthrough insight of Black-Scholes-Merton: because you can hedge a derivative by trading the underlying asset, the derivative\'s price does NOT depend on the stock\'s expected return μ. By constructing a portfolio of the option and the stock that is riskless, you eliminate dependence on risk preferences entirely. The resulting price is the same for all investors, risk-averse or risk-loving.',
-        'Mathematically, this is expressed as a change of probability measure from the "real-world" measure P (where stocks earn μ) to the "risk-neutral" measure Q (where all assets earn the risk-free rate r). Under Q, the derivative price is simply the discounted expected payoff: Price = e^(-rT) × E^Q[payoff]. The Girsanov theorem provides the precise mathematical transformation from P to Q, and the Fundamental Theorem of Asset Pricing proves that the absence of arbitrage is equivalent to the existence of Q.'
+        'If two things pay the same, they have to cost the same. If not, there’d be free money. That’s the fundamental theorem of asset pricing.',
+        'So pretend everything grows like a savings account. That’s the risk-neutral measure (q). The girsanov theorem gets you there. A fair game is a martingale.',
       ],
       [
-        { term: 'Risk-Neutral Measure (Q)', definition: 'A probability measure under which all assets earn the risk-free rate in expectation. Derivative prices equal discounted expected payoffs under Q. Q exists if and only if the market is arbitrage-free.', example: 'Under P, a stock has 10% expected return. Under Q, the same stock has 5% expected return (the risk-free rate). The option price is E^Q[e^(-rT) × max(S_T - K, 0)], computed using Q probabilities, not P.' },
-        { term: 'Fundamental Theorem of Asset Pricing', definition: 'A market is arbitrage-free if and only if there exists an equivalent martingale measure (risk-neutral measure Q). If the market is also complete, Q is unique.', example: 'In the Black-Scholes model, markets are complete (you can hedge any option with the stock and bond), so Q is unique, giving one unambiguous price for every derivative.' },
-        { term: 'Girsanov Theorem', definition: 'The mathematical result that transforms Brownian motion under P (with drift μ) into Brownian motion under Q (with drift r) by changing the probability measure via the Radon-Nikodym derivative.', example: 'Under P: dS = μS dt + σS dW^P. Under Q: dS = rS dt + σS dW^Q. The Girsanov theorem connects W^P and W^Q: dW^Q = dW^P + [(μ-r)/σ] dt. The market price of risk (μ-r)/σ drives the measure change.' },
-        { term: 'Martingale', definition: 'A stochastic process whose expected future value, given all current information, equals its current value. Under Q, discounted asset prices are martingales, they have no predictable drift.', example: 'The discounted stock price S_t × e^(-rt) is a martingale under Q: E^Q[S_T × e^(-rT) | S_t] = S_t × e^(-rt). This "no-drift" property makes expectations easy to compute.' }
+        { term: 'Risk-Neutral Measure (Q)', definition: 'A pretend world where every stock grows like a savings account.', example: 'It’s like doing math with x. You pretend, and you still get the right answer.' },
+        { term: 'Fundamental Theorem of Asset Pricing', definition: 'If there’s no free money, there’s a fair way to price everything.', example: 'A $20 gift card won’t sell for $15 for long.' },
+        { term: 'Girsanov Theorem', definition: 'The math that takes you from the real world to the pretend one.', example: 'It’s like changing miles into kilometers. It’s the same trip, with new numbers.' },
+        { term: 'Martingale', definition: 'A fair game. On average, you end up where you started.', example: 'Win $1 on heads, and lose $1 on tails. On average, you make nothing.' }
       ],
       'Diagram: P-world (stocks drift at μ, hard to price) → Girsanov transform → Q-world (stocks drift at r, easy to price)',
       undefined,
-      {
-        type: 'flow',
-        title: 'The Measure Change, P → Q',
-        nodes: [
-          { label: 'P-World', value: 'dS = μS dt + σS dW (μ unknown)', color: '#B862ED', sprite: 'question', explain: 'The μ in this line is the problem, not the maths. Every trader plugs in a different μ, so this one equation quietly produces as many option prices as there are opinions in the room.' },
-          { label: 'Girsanov transform', value: 'λ = (μ − r) / σ', color: '#F59E0B', sprite: 'bolt', explain: 'Put the opener numbers in: (10 − 5) / 20 = 0.25. That single 0.25 is the entire distance between the two worlds, and you have met it before, it is the Sharpe ratio wearing a different name.' },
-          { label: 'Q-World', value: 'dS = rS dt + σS dW (r known)', color: '#10B981', sprite: 'bank', explain: 'μ is gone and r has taken its seat. Notice σ never moved: volatility is the one input the measure change leaves completely untouched, which is why implied vol ends up being the only thing traders argue about.' },
-          { label: 'Pricing formula', value: 'e⁻ʳᵀ · E^Q[payoff]', color: '#3B82F6', sprite: 'calculator', explain: 'Two ingredients left, r and σ, and both are observable. That is the payoff for the whole detour through Girsanov: pricing collapses into averaging and discounting, work a machine does a million times a second.' },
-        ],
-        footer: 'No μ needed, price independent of risk preferences.',
-        sentiment: 'positive', sprite: 'key'
-      }
+      { type: 'comparison', title: 'Is It a Fair Game?', rows: [{ label: 'Win $1 on heads, lose $1 on tails', value: 'Yes', explain: 'On average, you end up where you started.' }, { label: 'Win $2 on heads, lose $1 on tails', value: 'No', explain: 'Everybody would want to play, so it’d cost more to get in.' }, { label: 'A stock in the pretend world', value: 'Yes', explain: 'It grows like a savings account, and no faster.' }], sentiment: 'positive' }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'Why does risk-neutral pricing work even though investors are clearly NOT risk-neutral in the real world?',
-      ['Investors become risk-neutral when trading derivatives', 'Because derivatives can be hedged using the underlying asset, their price doesn\'t depend on risk preferences, the hedge portfolio eliminates all risk, making the expected return equal to the risk-free rate regardless of investor attitudes toward risk', 'The math only works if you assume risk neutrality', 'Risk-neutral pricing is just an approximation'],
+      'A store sells $50 gift cards for $40. What happens next?',
+      ['Nothing, so they’ll cost $40 for years', 'People buy them until the price goes up', 'The store shuts down the very next day', 'A $50 gift card is only worth $40 now'],
       1,
-      'Correct! The key insight is hedging. Because you can construct a riskless hedge portfolio (option + stock), the portfolio must earn the risk-free rate (no arbitrage). This means the option price is determined by the hedging argument alone, investor risk preferences are irrelevant. The "risk-neutral" measure Q is a mathematical convenience, not a claim about investor behavior.',
-      'Risk-neutral pricing works because of hedging, not because investors are actually risk-neutral. Since you can hedge the option with the stock, creating a riskless portfolio, the option price is pinned down by no-arbitrage regardless of risk preferences. The Q measure is a mathematical tool that simplifies this hedging argument into a single expectation formula.'
+      'It’s $10 of free money each time. That never lasts.',
+      'It’s $10 of free money each time. That never lasts.'
     ),
 
     // Step 5, Interactive Graph
@@ -6639,35 +6236,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'APPLICATIONS & LIMITS',
-      'Risk-Neutral Pricing in Practice',
+      'What the Price Tells You',
       [
-        'The risk-neutral framework prices any derivative as Price = e^(-rT) × E^Q[payoff(S_T)]. For European options, this leads to the Black-Scholes formula. For path-dependent options (Asian, barrier, lookback), it leads to Monte Carlo simulation under Q dynamics: simulate dS = rS dt + σS dW^Q for thousands of paths, compute the payoff on each path, average, and discount. The elegance: the same framework prices everything.',
-        'Implied volatility is the market\'s message about Q-measure dynamics. When you observe an option price and back out the volatility that makes Black-Scholes match that price, you get implied volatility. The volatility smile/skew (different implied vols at different strikes) tells you that the market\'s Q-measure is not lognormal, it has fatter tails and negative skew. This is crucial information about market risk perceptions.',
-        'The limitations of risk-neutral pricing are real and important. It requires: (1) no arbitrage (generally satisfied), (2) the ability to continuously hedge (violated during crises, illiquid markets, and for exotic products), (3) known volatility (violated, vol is stochastic and uncertain), and (4) complete markets (violated for many real-world risks). When these assumptions break, as in LTCM\'s collapse or the 2008 crisis, risk-neutral prices can diverge dramatically from reality. Understanding the assumptions is as important as understanding the framework.'
+        'Work backwards from an option’s price to see how much jumping people expect. That’s implied volatility. Crash insurance costs extra, which makes a volatility smile.',
+        'If you can copy any bet using stocks and cash, that’s a complete market.',
       ],
       [
-        { term: 'Implied Volatility', definition: 'The volatility parameter that makes the Black-Scholes formula match the observed market price of an option. It reveals the market\'s Q-measure assessment of future uncertainty.', example: 'A call option trades at $5.50. The Black-Scholes formula with σ = 25% gives $5.50. So implied volatility is 25%. If the stock\'s historical volatility is 20%, the market is pricing in higher future uncertainty.' },
-        { term: 'Volatility Smile', definition: 'The pattern of implied volatility being higher for deep out-of-the-money and deep in-the-money options than for at-the-money options. It indicates the market believes in fatter tails than lognormal.', example: 'ATM options: implied vol = 20%. OTM puts (K = 80): implied vol = 30%. The smile shows the market assigns higher probability to extreme moves than Black-Scholes assumes.' },
-        { term: 'Complete Market', definition: 'A market where every contingent claim can be perfectly replicated by trading existing assets. In a complete market, the risk-neutral measure Q is unique and every derivative has one unambiguous price.', example: 'The Black-Scholes model is complete: any option payoff can be replicated by dynamic trading in the stock and bond. Adding stochastic volatility makes the market incomplete, you need vol derivatives to complete it.' }
+        { term: 'Implied Volatility', definition: 'How jumpy a stock would have to be for an option’s price to be fair.', example: 'Umbrellas cost twice as much today. So people must think it’ll rain.' },
+        { term: 'Volatility Smile', definition: 'Options that pay in a crash cost extra, so the line on a chart bends.', example: 'After the 1987 crash, people started to pay up for crash insurance. They still do.' },
+        { term: 'Complete Market', definition: 'A market where you can copy any bet with things you can buy.', example: 'You can make any color you want with red, yellow and blue paint.' }
       ],
       'Volatility smile: implied vol (Y-axis) vs strike price (X-axis), showing the characteristic U-shape with higher vols for OTM options',
       undefined,
+      { type: 'flow', title: 'Why Free Money Doesn’t Last', nodes: [{ label: 'A $20 gift card costs $15', value: 'That’s $5 free!', sprite: 'price-tag', explain: 'You buy as many as you can.' }, { label: 'Everybody finds out', value: 'The line goes out the door', sprite: 'crowd', explain: 'They all want one.' }, { label: 'The price climbs', value: '$17, $18, $19', sprite: 'chart-up', explain: 'The deal gets worse and worse.' }, { label: 'It costs $20', value: 'No more free money', sprite: 'scales', explain: 'Now it’s a fair price.' }] },
       {
-        type: 'comparison',
-        title: 'Volatility Smile (post-1987)',
-        rows: [
-          { label: 'Strike $80 (deep OTM put)', value: '32% IV', explain: 'Nine points above the at-the-money reading, same stock, same expiry. Black-Scholes says all five of these should print 23, so crash buyers are paying roughly 40% more per unit of risk than the formula thinks it is worth.' },
-          { label: 'Strike $90', value: '27% IV', explain: 'Halfway down to $80 and you have already collected 4 of the 9 extra points. The curve steepens as it falls, so the market is not just adding fear, it is adding it faster the further down you look.' },
-          { label: 'Strike $100 (ATM)', value: '23% IV', explain: 'The floor of the whole curve, and the only number most people ever quote. If someone tells you implied vol is 23%, they have handed you one point of a five point curve and dropped everything interesting.' },
-          { label: 'Strike $110', value: '24% IV', explain: 'One point above the floor, against four points at the equally distant $90 strike. That 4 to 1 gap is the skew: the same distance costs four times as much on the downside.' },
-          { label: 'Strike $120 (deep OTM call)', value: '26% IV', explain: 'Even a melt up costs extra, 3 points over the middle. Both wings lift off 23, so the Q-measure carries fatter tails than a lognormal on both sides, it is simply far fatter on the left.' },
-        ],
-        footer: 'The skew is the market\'s Q-measure memory of crash risk.',
-        sentiment: 'negative',
-      },
-      {
-        hint: 'Press each strike along the smile. The gap between its implied vol and the 23% at-the-money is the market telling you what Black-Scholes left out.',
-        recap: 'Keep one line from this lesson: swapping μ for r is legal only because you can hedge, so Q is a bookkeeping device, not a belief that crashes got likelier. The smile is where the device shows its seams. Lesson 5 built Black-Scholes on one flat volatility, and these five strikes on one stock print 23, 24, 26, 27 and 32, which is the market quoting a Q-measure with fatter tails than the formula was ever handed.',
+        recap: 'You don’t have to guess where a stock is going. Copy the bet with stocks and cash, and see what the copy costs.',
       }
     ),
 
@@ -6715,24 +6298,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order the logical steps of risk-neutral derivative pricing:',[
-      'Assume no arbitrage exists in the market',
-      'By the Fundamental Theorem, an equivalent martingale measure Q must exist',
-      'Under Q, the stock dynamics become dS = rS dt + σS dW^Q (drift = r, not μ)',
-      'Compute the expected payoff E^Q[payoff(S_T)] using Q-measure probabilities',
-      'Discount the expected payoff at the risk-free rate: Price = e^(-rT) × E^Q[payoff]',
-      'The resulting price is independent of risk preferences, universal for all investors'
+    ds('How do you find a fair price for an option? What’s first?',[
+      'See how high and how low the stock could go',
+      'Mix stock and cash to copy the option',
+      'Add up what that mix costs',
+      'The option should cost the same',
+      'If it doesn’t, somebody grabs the free money',
+      'The price goes back to fair'
     ]),
 
     // Step 13, Scenario
-    sc('You\'re pricing a European call option. Your colleague says "the stock has 12% expected return, so we should use 12% drift in our pricing model." Is this correct?',[
-      {label:'Yes, use the real-world expected return for pricing',outcome:'Using μ = 12% in pricing would give the WRONG price. Different investors have different μ estimates, so they\'d get different prices. Moreover, the hedging argument shows that the option price doesn\'t depend on μ at all. Using the real-world drift is the most common error in derivative pricing.',correct:false},
-      {label:'No, under risk-neutral pricing, use the risk-free rate r as the drift, regardless of the stock\'s actual expected return. The option price is independent of μ because it can be hedged',outcome:'Correct. The entire point of risk-neutral pricing is that the derivative\'s hedged value doesn\'t depend on μ. Use dS = rS dt + σS dW^Q for pricing. The stock\'s real-world expected return is irrelevant for derivative pricing. Only r and σ matter.',correct:true},
-      {label:'Use the average of μ and r as a compromise',outcome:'There is no compromise needed, the mathematics is precise. The hedging argument proves that the price depends on r and σ only. Using anything other than r for the drift produces an arbitrage opportunity. The risk-neutral drift IS the risk-free rate, period.',correct:false}
+    sc('You’re setting a price for an option. Your friend says, “This stock’s about to go way up, so charge a lot more!” What do you do?',[
+      {label:'Charge more, because they’re probably right',outcome:'Then people will just copy your option for less, using the stock.',correct:false},
+      {label:'Stick with the fair price',outcome:'Right. If people think it’ll go up, that’s in the stock’s price already. Don’t count it twice.',correct:true},
+      {label:'Charge less, in case they’re wrong',outcome:'Then somebody buys all of yours, and the free money comes out of your pocket.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('In the Black-Scholes framework, the market price of risk λ = (μ - r)/σ. If μ = 10%, r = 3%, and σ = 20%, what is λ?',0,1,0.35,''),
+    sl('A stock costs $80. You buy half a share, and sell an option for $10. How much did you spend?', 10, 80, 30, '$', 'Half a share is $40. You got $10 back, so you spent $30.'),
 
     // Step 15, True/False
     tf([
@@ -6756,15 +6339,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('After the 1987 crash, the volatility smile became permanently skewed, OTM put implied vols are much higher than ATM vols. What does this tell us about the market\'s Q-measure?',
+    q('Two bets pay the exact same thing, no matter what. One costs $10, and the other costs $12. What do you do?',
       [
-        'The market is inefficient and OTM puts are overpriced',
-        'The market\'s Q-measure assigns significantly higher probability to large downward moves than a lognormal distribution, reflecting the permanent incorporation of crash risk into pricing after experiencing a 22% single-day decline',
-        'Volatility is constant as Black-Scholes assumes',
-        'The Q-measure and P-measure are identical'
+        'Buy the $12 one, because it must be better',
+        'Buy the $10 one, and sell the $12 one',
+        'Buy both of them, so you’re covered',
+        'Wait until they both cost $15'
       ],
       1,
-      'The post-1987 volatility skew is the market\'s Q-measure telling us: "We believe large crashes are much more likely than lognormal models suggest." Before 1987, the smile was nearly flat (Q ≈ lognormal). After experiencing a 20+ sigma event, the market permanently increased Q-probability of extreme downward moves. This makes OTM puts expensive, not because they\'re "overpriced" but because the market\'s risk assessment fundamentally changed. The skew IS the Q-measure adjustment for crash risk.'
+      'You keep $2, and the two bets cancel out. People will do that until the prices match.'
     ),
 
     // Step 18, Simulation Finale
@@ -6806,7 +6389,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Risk-Neutral Pricing & Measure Theory', [
+    summaryCards('Good News Doesn’t Change the Price', [
       { takeaway: 'Risk-neutral pricing enables universal derivative valuation without risk preferences', detail: 'By changing from the real-world measure P to the risk-neutral measure Q (where all assets earn the risk-free rate), derivative prices become simple discounted expectations: Price = e^(-rT) × E^Q[payoff]. This works because hedging eliminates dependence on the stock\'s expected return μ.' },
       { takeaway: 'The Fundamental Theorem links no-arbitrage to the existence of Q', detail: 'No arbitrage ⟺ Q exists. Complete markets ⟹ Q is unique. This theorem is the mathematical foundation of the derivatives industry. The volatility smile reveals the market\'s Q-measure, which differs from lognormal, especially after the 1987 crash added permanent skew.' },
       { takeaway: 'Risk-neutral pricing is exact within its assumptions, and fails when assumptions break', detail: 'The framework requires continuous hedging, liquid markets, and known dynamics. LTCM\'s collapse demonstrated that when these assumptions fail (illiquid markets, volatile spreads), risk-neutral prices diverge from reality. Understanding the limits is as important as understanding the theory.' }
@@ -6814,7 +6397,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Risk-Neutral Pricing & Measure Theory',
+      'Good News Doesn’t Change the Price',
       'Copulas & Dependency Modeling',
       'Discover how copulas model the dependency structure between financial assets, separating marginal distributions from their joint behavior, and why getting dependency wrong caused the 2008 financial crisis.',
       15
@@ -6847,29 +6430,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 22, COPULAS & DEPENDENCY MODELING
   // ═══════════════════════════════════════════════════════════════
-  L(22,'Copulas & Dependency Modeling',55,[
+  L(22,'They Can’t All Go Bad at Once',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Copulas & Dependency Modeling',
-      'In 2000, David Li published "On Default Correlation: A Copula Function Approach", a 10-page paper that became the most widely used model on Wall Street. The Gaussian copula enabled the pricing of $62 trillion in credit derivatives. Then, in 2008, its misuse contributed to the worst financial crisis in 80 years. The Financial Times called it "the formula that killed Wall Street."',
-      'Portfolio theory taught you correlation. Credit derivatives showed you joint default risk. But correlation only tells part of the story, copulas capture how assets behave together in extreme scenarios (crashes). Getting dependency modeling wrong was the key mathematical error behind the 2008 crisis.',
+      'They Can’t All Go Bad at Once',
+      'Banks put thousands of home loans in one pile. “They can’t all go bad at once!” they said. In 2008, a lot of them did.',
+      'Learn why things that look separate can fall together.',
       'Joint distribution decomposed: marginals + copula = full joint behavior',
-      {
-        type: 'flow',
-        title: 'Sklar\'s Theorem, Joint = Marginals + Copula',
-        nodes: [
-          { label: 'Marginal X', value: 'F_X(x)', color: '#B862ED', sprite: 'bar-chart', explain: 'This box is asset X alone: how often it gains 1%, how often it drops 10%. It says nothing whatsoever about asset Y.' },
-          { label: '⊕ Copula C', value: 'dependency structure', color: '#10B981', sprite: 'magnet', explain: 'Every scrap of togetherness lives in this one function. Swap it and the two outer boxes do not change by a hair, but the odds of both assets crashing on the same day can jump from 2% to 15%.' },
-          { label: 'Marginal Y', value: 'F_Y(y)', color: '#3B82F6', sprite: 'stock-ticker', explain: 'Asset Y\'s own shape, measured separately. Two portfolios can have identical marginals here and still carry wildly different crash risk, because the middle box is different.' },
-          { label: '= Joint distribution', value: 'F(x,y) = C(F_X, F_Y)', color: '#EF4444', sprite: 'network', explain: 'Sklar proved this split always works, and that for continuous marginals only one C fits. So dependency is a choice you make on purpose, not something that quietly falls out of the data.' },
-        ],
-        footer: 'Wrong copula choice → catastrophic risk underestimation (2008).',
-        sentiment: 'positive', sprite: 'arrow-split'
-      }
+      { type: 'comparison', title: 'Will They All Get Sick?', rows: [{ label: 'Ten kids in ten towns', value: 'Maybe one will', explain: 'They’ve never even met.' }, { label: 'Ten kids in one class', value: 'A few might', explain: 'Germs spread.' }, { label: 'Ten kids who shared a bad pizza', value: 'All of them', explain: 'That was 2008. The loans all needed one thing: house prices going up.' }], sentiment: 'negative' }
     ),
 
     // Step 2, Stakes Card
@@ -6903,39 +6475,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'SKLAR\'S THEOREM',
-      'The Mathematical Foundation of Copulas',
+      'Falling Together',
       [
-        'Sklar\'s theorem (1959) says any joint distribution splits into two parts: the marginals, meaning each asset\'s own behavior, and a copula, the function holding all the dependency. So you model each separately.',
-      'Wall Street\'s default was the Gaussian copula, which has zero tail dependency: it assumes two banks defaulting makes a third no likelier to fail. Student\'s t, Clayton and Gumbel copulas link extreme events instead.'
+        'A copula shows how things move together. Sklar\'s theorem says you can always split that from how each one moves alone.',
+        'When things crash at the same time, it’s called tail dependency. The Gaussian copula says that almost never happens. It was very wrong.',
       ],
       [
-        { term: 'Copula', definition: 'A multivariate distribution function on [0,1]ⁿ that captures the dependency structure between random variables, separate from their marginal distributions. It is the mathematical "glue" connecting marginals into a joint distribution.', example: 'Two stocks each follow a lognormal distribution (marginals). The copula determines: when stock A crashes, does stock B also crash? Gaussian copula says "not particularly." Clayton copula says "very likely."' },
-        { term: 'Tail Dependency', definition: 'The probability that one variable takes an extreme value given that another variable is also extreme. Measured by the tail dependence coefficient λ ∈ [0,1]. λ = 0 means asymptotically independent tails (Gaussian). λ > 0 means extremes cluster together.', example: 'Lower tail dependence λ_L = 0.4 means: given that stock A is in its worst 1% of outcomes, there\'s a 40% probability stock B is also in its worst 1%. The Gaussian copula always gives λ_L = 0.' },
-        { term: 'Gaussian Copula', definition: 'A copula based on the multivariate normal distribution. Parameterized by a correlation matrix. Simple and widely used but has zero tail dependence, extremes are asymptotically independent.', example: 'With ρ = 0.5 Gaussian copula: P(Y < -3σ | X < -3σ) ≈ 2%. With t-copula (ν=4, ρ=0.5): P(Y < -3σ | X < -3σ) ≈ 15%. The t-copula assigns 7× more probability to joint extremes.' },
-        { term: 'Sklar\'s Theorem', definition: 'The fundamental theorem of copulas: every multivariate CDF can be written as F(x₁...,xₙ) = C(F₁(x₁)...,Fₙ(xₙ)) where C is the copula and Fᵢ are marginal CDFs. If marginals are continuous, C is unique.', example: 'To model the joint distribution of oil and gas prices: first model each price\'s marginal (perhaps GBM), then choose a copula (perhaps Clayton for crash dependency), and combine them via Sklar\'s theorem.' }
+        { term: 'Copula', definition: 'Math for how things move together.', example: 'You know how each kid acts alone. A copula is how they act as a group.' },
+        { term: 'Tail Dependency', definition: 'How often things have their worst days on the same day.', example: 'Your phone, your lamp and your fridge all work fine. Then the power goes out.' },
+        { term: 'Gaussian Copula', definition: 'A simple formula that treats big crashes as mostly separate.', example: 'It’s like planning for one sick kid, not for the bad pizza.' },
+        { term: 'Sklar\'s Theorem', definition: 'You can split any group into two parts: each one alone, and how they’re linked.', example: 'It’s like a band. Study each player, then study how they play together.' }
       ],
       'Scatter plots showing joint draws from Gaussian vs t vs Clayton copulas, highlighting tail clustering differences',
       undefined,
-      {
-        type: 'comparison',
-        title: 'Tail Dependence: Gaussian vs t-Copula',
-        rows: [
-          { label: 'Gaussian, ρ = 0.5', value: 'P(Y < −3σ | X < −3σ) ≈ 2%', explain: 'Both assets three standard deviations down on the same day: 2 times in 100. Push the threshold further out and Gaussian drives that toward zero, as though the two assets stop knowing each other exactly when it matters.' },
-          { label: 't-Copula, ν=4, ρ = 0.5', value: 'P(Y < −3σ | X < −3σ) ≈ 15%', explain: 'Same 0.5 correlation, same marginals, and the joint crash is now 15 in 100. The only thing that changed is the glue in the middle.' },
-          { label: 'Multiplier', value: '7.5× more joint extremes', explain: '7.5 times is the gap between two models a risk report cannot tell apart, because both of them truthfully print rho = 0.5. The number everyone quotes is blind to this.' },
-        ],
-        footer: 't-copula catches what Gaussian misses, extremes cluster.',
-        sentiment: 'positive',
-      }
+      { type: 'comparison', title: 'A Normal Day, and an Awful One', rows: [{ label: 'A normal day', value: 'They do their own thing', explain: 'One goes up, and another goes down.' }, { label: 'An awful day', value: 'They all crash', explain: 'That’s tail dependency.' }, { label: 'What the formula planned for', value: 'Just the normal day', explain: 'That’s why it was so wrong.' }], sentiment: 'negative' }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'What is the critical flaw of the Gaussian copula for credit risk modeling?',
-      ['It\'s too complex to compute', 'It has zero tail dependence, it assumes extreme events (like defaults) become increasingly independent at extreme levels, catastrophically underestimating the probability of correlated defaults', 'It overestimates risk', 'It requires too many parameters'],
+      'A formula says ten loans will almost never go bad together. Then house prices drop everywhere. What happens?',
+      ['One goes bad, and the other nine are fine', 'Lots of them go bad together', 'None of them do, because the formula said so', 'They all get paid back early'],
       1,
-      'Correct! The Gaussian copula\'s zero tail dependence means: as you move further into the tails (more extreme events), the variables behave as if independent. For credit risk, this means the model predicts that even if many borrowers have defaulted, the remaining borrowers are no more likely to default. This is disastrously wrong, defaults cascade through interconnected systems.',
-      'The Gaussian copula has zero tail dependence (λ_L = λ_U = 0). In financial terms, this means the model assumes extreme events don\'t cluster. For credit risk, it predicts correlated defaults are essentially impossible, exactly what happened in 2008 and exactly what the model missed.'
+      'They all needed the same thing: house prices going up. When that broke, they broke together.',
+      'They all needed the same thing: house prices going up. When that broke, they broke together.'
     ),
 
     // Step 5, Interactive Graph
@@ -6970,34 +6532,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'The CDO catastrophe',
-      'How Copula Misuse Caused the 2008 Crisis',
+      'One Formula, a Big Mess',
       [
-        'A CDO, or collateralized debt obligation, pools mortgages and slices them into tranches ranked by who takes losses first. The Gaussian copula, with correlations ρ = 0.2-0.3, said the safest AAA tranche was near untouchable.',
-      'Its logic: even if 10% of mortgages default, the other 90% are fine. They were not. A Clayton copula with tail dependence λ = 0.3 gives senior losses of 5-15%, not 0.01%.'
+        'Banks sliced piles of loans into CDO deals, and used that formula to price them. The top slices got called super safe.',
+        'But real prices didn’t fit. Each slice needed its own number. That’s the correlation smile. Base correlation was the patch.',
       ],
       [
-        { term: 'CDO', definition: 'Collateralized Debt Obligation, a structured product that pools credit assets (mortgages, bonds, loans) and issues tranches with different seniority. Senior tranches are protected by subordination but exposed to correlated defaults.', example: 'A CDO pools 1,000 mortgages. The equity tranche absorbs the first 3% of losses, mezzanine absorbs 3-10%, and senior absorbs 10%+. If defaults exceed 10%, even senior (AAA) tranches lose money.' },
-        { term: 'Correlation Smile', definition: 'The implied correlation extracted from CDO tranche prices varies across tranches, equity tranches imply low correlation while senior tranches imply high correlation. This inconsistency reveals the Gaussian copula\'s failure to capture tail dependency.', example: 'Equity tranche implies ρ = 15%. Senior tranche implies ρ = 60%. If the Gaussian copula were correct, one ρ would price all tranches. The "smile" shows the market knows Gaussian is wrong.' },
-        { term: 'Base Correlation', definition: 'A mapping that assigns a different Gaussian copula correlation to each detachment point, effectively using a different model for each tranche. A practical patch for the Gaussian copula\'s deficiency.', example: 'Instead of one ρ for the whole CDO, base correlation uses ρ = 10% for 0-3% tranche, ρ = 25% for 0-7%, ρ = 40% for 0-15%. Each "base" tranche gets its own correlation, improving fit.' }
+        { term: 'CDO', definition: 'A pile of loans, cut into slices. The bottom slice loses money first.', example: 'It’s like a building in a flood. The bottom floor gets wet first.' },
+        { term: 'Correlation Smile', definition: 'A sign that one number can’t explain the price of every slice.', example: 'One shoe size doesn’t fit everybody in your family.' },
+        { term: 'Base Correlation', definition: 'A way to force the formula to match real prices.', example: 'Your shoe doesn’t fit, so you stuff a sock in it.' }
       ],
       'CDO tranche loss probabilities: Gaussian copula (near zero for senior) vs t-copula (material for senior)',
       undefined,
+      { type: 'flow', title: 'How It Fell Apart', nodes: [{ label: 'Home loans go in a pile', value: '“It’s safe!”', sprite: 'house', explain: 'Only a few go bad each year.' }, { label: 'The top slices look perfect', value: '“Super safe!”', sprite: 'certificate', explain: 'The formula said so.' }, { label: 'House prices drop', value: 'All over the US', sprite: 'chart-down', explain: 'That’s the bad pizza.' }, { label: 'Loans go bad together', value: 'So do the top slices', sprite: 'crack', explain: 'Nobody had planned for that.' }] },
       {
-        type: 'comparison',
-        title: 'CDO Tranche Loss Probability, Copula Choice',
-        rows: [
-          { label: 'Senior · Gaussian', value: '0.01%', explain: 'One chance in 10,000. That is the figure that bought AAA ratings, and it comes from assuming the surviving 90% of borrowers do not care that the first 10% already defaulted.' },
-          { label: 'Senior · t-Copula', value: '8% (800× higher!) ⚠', explain: '8% is one in 12. Rating a one-in-12 loss as AAA is not a rounding error, it is a different asset. Same mortgages, same correlation, one swapped function.' },
-          { label: 'Mezzanine · Gaussian', value: '2%', explain: 'Mezzanine only starts losing once defaults chew past the 3% equity slice below it. Gaussian says that happens 2 times in 100.' },
-          { label: 'Mezzanine · t-Copula', value: '18%', explain: '18% against 2% is nine times worse, and notice it is a far smaller multiple than senior\'s 800×. The deeper into the tail you sit, the more the copula alone decides your answer.' },
-          { label: 'Equity · t-Copula', value: '40%', explain: 'Equity eats the first losses, so both models agree it is dangerous and nobody was fooled about it. The mispricing hid precisely where the model claimed there was nothing to see.' },
-        ],
-        footer: 'Same data, different copula → 800× difference in senior risk.',
-        sentiment: 'negative',
-      },
-      {
-        hint: 'Press any row. Each one is the same pool of mortgages run through a different copula, and the distance between a pair of rows is where the AAA rating came from.',
-        recap: 'Read down the senior rows: 0.01% and 8%, one pool, one correlation, two copulas. The covariance matrix you built in lesson 4 gives you a single number per pair, and that number cannot tell these two models apart. Choose the copula deliberately and check what it claims about the tail you are actually exposed to.',
+        recap: 'Things that look separate can fall together. Always ask, “What one thing could hit all of them?”',
       }
     ),
 
@@ -7059,24 +6608,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order copula families by increasing lower-tail dependency strength:',[
-      'Independence copula (no dependency at all)',
-      'Gaussian copula (zero tail dependency, only linear correlation)',
-      'Student\'s t-copula ν = 10 (weak symmetric tail dependency)',
-      'Student\'s t-copula ν = 3 (strong symmetric tail dependency)',
-      'Clayton copula θ = 2 (strong lower-tail dependency, zero upper-tail)',
-      'Co-monotonic copula (perfect dependency, worst case)'
+    ds('Who’s most likely to get sick together? Start with the least.',[
+      'Ten kids in ten countries',
+      'Ten kids in the same city',
+      'Ten kids at the same school',
+      'Ten kids in the same class',
+      'Ten kids at one sleepover',
+      'Ten kids who shared a bad pizza'
     ]),
 
     // Step 13, Scenario
-    sc('You\'re pricing a CDO with 1,000 corporate bonds. Your colleague uses a Gaussian copula with ρ = 0.3, showing the senior tranche has a 0.02% loss probability (AAA rating). What do you do?',[
-      {label:'Approve, the Gaussian copula is industry standard and ρ = 0.3 is reasonable',outcome:'This is exactly the reasoning that caused the 2008 crisis. The Gaussian copula systematically understates tail risk. With zero tail dependency, it predicts that even during a severe recession, defaults remain largely independent. History shows this is catastrophically wrong.',correct:false},
-      {label:'Reject the Gaussian copula for senior tranche pricing. Require a t-copula or Clayton copula analysis with calibrated tail dependency to see the true senior tranche risk, which is likely 50-100× higher than the Gaussian estimate',outcome:'Correct. Senior tranche risk is dominated by tail dependency, exactly what Gaussian misses. With a t-copula (ν=5, ρ=0.3), senior tranche loss probability might be 1-5% instead of 0.02%. With Clayton copula (θ=1.5), it might be 3-10%. The 50-1000× difference determines whether the tranche is truly AAA or fundamentally mispriced. This analysis would have prevented the worst CDO losses.',correct:true},
-      {label:'Use the Gaussian copula but increase ρ to 0.8 to be conservative',outcome:'Increasing ρ within the Gaussian copula increases dependency on average but STILL produces zero tail dependency. The Gaussian copula at ρ = 0.8 understates tail risk compared to the t-copula at ρ = 0.3 with ν = 4. The problem is the copula FAMILY (Gaussian), not the correlation parameter.',correct:false}
+    sc('Your computer says a pile of 1,000 home loans is almost perfectly safe. Your boss wants to buy it. What do you do?',[
+      {label:'Buy it, because everybody uses that formula',outcome:'That’s what people said in 2007. They were all wrong together.',correct:false},
+      {label:'Ask, “What could hit all of them at once?”',outcome:'Right. If they’re all in one city, one bad year there could sink the whole pile.',correct:true},
+      {label:'Buy it, and add 1,000 more just like them',outcome:'More of the same thing doesn’t help. That’s just more of the same pizza.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('The Gaussian copula with ρ = 0.5 gives a joint extreme probability of ~2%. The t-copula (ν=4, ρ=0.5) gives approximately:',2,30,15,'%'),
+    sl('Two loans each have a 10% chance of going bad. If they’re totally separate, what’s the chance they both do?', 0, 10, 1, '%', '10% of 10% is 1%. But if one thing can hit both of them, it could be close to 10%.'),
 
     // Step 15, True/False
     tf([
@@ -7100,15 +6649,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('Your risk model uses a Gaussian copula for portfolio risk. During the 2020 COVID crash, ALL your asset classes declined simultaneously, far exceeding model predictions. What is the structural explanation?',
+    q('In March 2020, stocks, oil and gold all dropped in the same week. Your plan said that could hardly ever happen. What went wrong?',
       [
-        'COVID was an unpredictable black swan, no model could have captured it',
-        'The Gaussian copula\'s zero tail dependency meant the model assumed that in extreme scenarios, assets become more independent, the exact opposite of reality. During crises, correlations increase dramatically as systemic risk dominates, and all assets sell off together. A copula with tail dependency (t or Clayton) would have predicted the co-movement',
-        'Your correlation estimates were too low',
-        'Gaussian models don\'t work for pandemics'
+        'Nothing, because it was just really bad luck',
+        'It thought they’d stay separate in a crash',
+        'It should have owned a lot more oil',
+        'It forgot to count how much cash you had'
       ],
       1,
-      'The Gaussian copula predicted that extreme moves in different assets would be nearly independent, when in fact they were highly correlated. During COVID, correlations between stocks, bonds, commodities, and even crypto spiked to near 1.0 as investors liquidated everything simultaneously. A t-copula would have assigned much higher probability to this "everything crashes together" scenario. The key lesson: tail dependency matters most when it\'s most dangerous, during systemic crises.'
+      'In a panic, people sell whatever they can. Things that never move together suddenly do.'
     ),
 
     // Step 18, Simulation Finale
@@ -7150,7 +6699,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Copulas & Dependency Modeling', [
+    summaryCards('They Can’t All Go Bad at Once', [
       { takeaway: 'Sklar\'s theorem separates marginals from dependency, enabling flexible modeling', detail: 'Any joint distribution = copula(marginals). This decomposition lets you model each asset\'s behavior independently, then choose a copula that captures the right dependency structure. The copula IS the dependency, correlation is just one summary statistic of it.' },
       { takeaway: 'The Gaussian copula\'s zero tail dependency caused the 2008 crisis', detail: 'By assuming extreme events are independent, the Gaussian copula understated CDO senior tranche risk by 100-1000×, enabling AAA ratings on products that would lose 50-100% of value. The t-copula and Clayton copula capture tail dependency that Gaussian misses.' },
       { takeaway: 'Copula choice determines whether risk models capture or miss catastrophic events', detail: 'The difference between Gaussian and t-copula for joint crash probability can be 7-10× at the 3-sigma level. For credit portfolios, the difference in senior tranche risk can be 100-1000×. Choosing the wrong copula doesn\'t just introduce small errors, it can make risk invisible.' }
@@ -7158,7 +6707,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Copulas & Dependency Modeling',
+      'They Can’t All Go Bad at Once',
       'Bayesian Methods in Finance',
       'Learn how Bayesian statistics revolutionizes quantitative finance, updating beliefs with data, incorporating prior knowledge, handling parameter uncertainty, and building models that adapt to changing market regimes.',
       15
@@ -7191,28 +6740,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 23, BAYESIAN METHODS IN FINANCE
   // ═══════════════════════════════════════════════════════════════
-  L(23,'Bayesian Methods in Finance',55,[
+  L(23,'The Test Says Yes. Is It Right?',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Bayesian Methods in Finance',
-      'James Simons\' Renaissance Technologies uses Bayesian methods to continuously update trading models as new data arrives, one reason Medallion has never had a losing year. Bayesian statistics treats parameters as uncertain (which they are), incorporates prior knowledge (which frequentist methods ignore), and naturally adapts to changing market regimes. In a world where markets constantly evolve, the Bayesian approach of "update your beliefs" is becoming the dominant paradigm in quantitative finance.',
-      'Throughout this course, you\'ve estimated parameters from data (returns, volatility, correlations). Bayesian methods let you quantify how uncertain those estimates are and update them as new data arrives. This is how cutting-edge quant models adapt to changing markets instead of breaking.',
+      'The Test Says Yes. Is It Right?',
+      'A sickness hits 1 in 100 people. The test is right 99% of the time, and it says you have it. Your real chance? 50%.',
+      'Learn how to change your mind by the right amount.',
       'Prior + Data → Posterior: how Bayesian updating works for financial parameters',
-      {
-        type: 'flow',
-        title: 'Bayesian Updating, Prior → Posterior',
-        nodes: [
-          { label: 'Prior P(θ)', value: 'wide, uncertain', color: '#B862ED', sprite: 'question', explain: 'Wide is the point. You are admitting up front that the true number could sit anywhere in a broad band, which is what stops the first ten data points from owning your entire answer.' },
-          { label: '× Likelihood L(data|θ)', value: 'how data fits θ', color: '#10B981', sprite: 'magnifier', explain: 'This is the only piece that ever touches the data. It scores every candidate value of theta by how likely that value was to produce the returns you actually saw.' },
-          { label: '= Posterior P(θ|data)', value: 'narrower, confident', color: '#EF4444', sprite: 'target', explain: 'Once the data is broadly consistent with the prior, the posterior comes out tighter than either piece alone, because the two sources of information stack. That is why confidence grows as observations pile up.' },
-        ],
-        footer: 'P(θ|data) ∝ P(data|θ) × P(θ), more data, narrower beliefs.',
-        sentiment: 'positive', sprite: 'funnel'
-      }
+      { type: 'flow', title: 'Test 10,000 People', nodes: [{ label: '100 are sick', value: '99 test “yes”', sprite: 'first-aid', explain: 'The test catches almost all of them.' }, { label: '9,900 are healthy', value: '99 test “yes,” too', sprite: 'crowd', explain: 'It’s wrong 1% of the time, and that’s a lot of people.' }, { label: 'You tested “yes”', value: 'It’s a coin flip', sprite: 'coin', explain: '99 are sick, and 99 aren’t. You could be either one.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -7246,44 +6785,32 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'BAYES\' THEOREM',
-      'The Foundation of Bayesian Finance',
+      'Start With a Guess, Then Fix It',
       [
-        'Bayes\' theorem updates beliefs with evidence: P(θ|data) = P(data|θ) × P(θ) / P(data). Your prior is what you believed before the data. The likelihood shows how well data fits. The posterior is your updated belief.',
-      'A frequentist, who reports one number, says a stock\'s expected return is 8.2%. A Bayesian reports a range: centered on 7.5%, standard deviation 2.1%. Black-Litterman (1990) used that uncertainty to fix Markowitz\'s unstable weights.'
+        'Before you see any proof, you have a guess. That’s your prior distribution. See some proof, and fix it. That’s your posterior distribution.',
+        'For hard math, a computer tries tons of guesses with MCMC. The Black-Litterman model starts with what the market thinks, then adds your ideas.',
       ],
       [
-        { term: 'Prior Distribution', definition: 'The probability distribution over parameter values BEFORE observing data. It encodes existing knowledge, economic theory, or historical information. In finance, priors regularize estimates and prevent overfitting.', example: 'Prior for equity risk premium: N(5%, 2%). This says "before seeing data, we believe the equity premium is around 5% with substantial uncertainty." If data shows 8%, the posterior will be between 5% and 8%, weighted by relative precision.' },
-        { term: 'Posterior Distribution', definition: 'The updated probability distribution over parameter values AFTER observing data. Posterior ∝ Likelihood × Prior. As more data arrives, the posterior narrows and becomes dominated by the data rather than the prior.', example: 'After observing 50 years of returns with sample mean 8%, the posterior for equity premium might be N(6.8%, 1.5%), a compromise between the prior (5%) and the data (8%), with reduced uncertainty.' },
-        { term: 'MCMC', definition: 'Markov Chain Monte Carlo, computational methods (Metropolis-Hastings, Gibbs sampling, Hamiltonian MC) for sampling from complex posterior distributions that cannot be computed analytically.', example: 'A regime-switching model has 12 parameters with a complex posterior. MCMC generates 10,000 samples from this posterior, enabling estimation of means, credible intervals, and predictive distributions for all parameters simultaneously.' },
-        { term: 'Black-Litterman Model', definition: 'A Bayesian portfolio optimization framework that starts with market-implied equilibrium returns (prior) and updates with investor views (likelihood) to produce stable posterior return estimates for portfolio construction.', example: 'Market implies US equities return 7%. You believe tech will outperform by 2% (with uncertainty). Black-Litterman blends these: posterior US equity return might be 7.8%, tilted toward your view but anchored by the market equilibrium.' }
+        { term: 'Prior Distribution', definition: 'What you think before you see any proof.', example: '“It hardly ever rains here in July.”' },
+        { term: 'Posterior Distribution', definition: 'What you think after you see the proof.', example: '“But those clouds are really dark. I’ll bring an umbrella.”' },
+        { term: 'MCMC', definition: 'A way for a computer to find good answers by trying lots of guesses.', example: 'You’re in a dark room, feeling around for the light switch. You keep going where it’s warmer.' },
+        { term: 'Black-Litterman Model', definition: 'You start with what the market thinks, then lean toward your own ideas.', example: 'Everybody picks the Lakers. You like the Mavs a bit more, so you lean that way.' }
       ],
       'Bayesian updating animation: wide prior → data arrives → narrower posterior → more data → very narrow posterior',
       undefined,
+      { type: 'comparison', title: 'Is Your Friend Mad at You? (Example)', rows: [{ label: 'Before you know anything', value: '5%', explain: 'They’re almost never mad. That’s your prior.' }, { label: 'They didn’t text back', value: '15%', explain: 'Maybe their phone died. It’s weak proof.' }, { label: 'They walked right past you', value: '60%', explain: 'That’s your posterior. You’d better ask.' }], sentiment: 'positive' },
       {
-        type: 'comparison',
-        title: 'Bayesian Updating, Posterior Width vs Data',
-        rows: [
-          { label: 'Prior (no data)', value: 'σ_post = 4.0% (wide)', explain: 'Before a single return arrives you are saying the true mean could plausibly sit 4% either side of your guess. That band is wide enough to hold a great asset and a dud at the same time.' },
-          { label: '+10 observations', value: 'σ_post = 1.8%', explain: 'Ten numbers took 4.0% down to 1.8%, cutting the band by more than half. The first scraps of data are the cheapest and they buy the most, because you started from knowing almost nothing.' },
-          { label: '+100 observations', value: 'σ_post = 0.6%', explain: 'Ten times more data only cut the band to a third, 1.8% to 0.6%, not to a tenth. That is the 1 over root N rule biting: every halving of the band costs you four times the data.' },
-          { label: '+1000 observations', value: 'σ_post = 0.2% (sharp)', explain: 'Reaching 0.2% took 1000 observations, roughly four years of daily returns. And if the regime flipped somewhere in the middle of those four years, that sharp number is confidently describing a market that no longer exists.' },
-        ],
-        footer: 'σ_posterior shrinks like 1/√N, data dominates the prior with scale.',
-        sentiment: 'positive',
-      },
-      {
-        hint: 'Press each row to see how much of your uncertainty that batch of data actually bought you, starting from a prior 4.0% wide.',
-        recap: 'The width column is the lesson. Your posterior narrows like 1 over the square root of N, so getting from 1.8% down to 0.2% cost you a hundred times more data. In Lesson 4 the Markowitz optimizer blew up because it swallowed a noisy sample mean as if it were a fact. Bayes does not delete that noise, it forces you to carry it, and the thinner your data the more of the answer your prior is quietly supplying.',
+        recap: 'Start with a guess, and change it when you see proof. Strong proof should move you a lot. Weak proof should only move you a little.',
       }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'The Black-Litterman model starts with market-implied equilibrium returns as the prior. Why is this better than using historical sample returns as the starting point?',
-      ['Historical returns are more accurate', 'Market-implied returns are derived from current market capitalization weights (which represent aggregate investor beliefs) and are more stable than noisy historical sample means, providing a robust, well-diversified prior that anchors the posterior against extreme positions', 'Market-implied returns are always higher', 'There is no difference'],
+      'A new player makes their first 3 shots. What’s your best guess for the rest of the season?',
+      ['They’ll make every shot, because they’re 3 for 3', 'They’re a bit better than most players', 'They’ll miss every shot from now on', 'You can’t make any kind of guess yet'],
       1,
-      'Correct! Historical sample means are extremely noisy, small estimation errors lead to extreme portfolio weights. Market-implied returns, derived from inverting the Markowitz optimization given market cap weights, represent the consensus of all investors and are much more stable. Using them as a Bayesian prior anchors the portfolio toward diversification, and investor views tilt it modestly from that baseline.',
-      'Market-implied returns are derived from the observed equilibrium (market cap weights). They represent what returns MUST be for the current market portfolio to be optimal. These are much more stable than historical means and provide a principled, diversified prior for Bayesian portfolio construction.'
+      '3 shots is weak proof. Move your guess up a little, not all the way.',
+      '3 shots is weak proof. Move your guess up a little, not all the way.'
     ),
 
     // Step 5, Interactive Graph
@@ -7318,19 +6845,19 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'Advanced Bayesian methods',
-      'Regime Detection, Shrinkage, and Model Uncertainty',
+      'Don’t Overreact',
       [
-        'A Hidden Markov Model (HMM) estimates hidden market states, like bull and bear, and updates the odds daily. When the posterior shifts from 90% bull to 60% bear, it flags a regime change.',
-      'Shrinkage pulls noisy estimates toward a simple target: see Ledoit-Wolf for covariance and James-Stein for means (dimensions ≥ 3). Bayesian Model Averaging blends models by probability: momentum 30%, value 40%, mean-reversion 30%.'
+        'Is the market turning bad? Bayesian regime-switching gives you a percent, not a yes or no. Bayesian model averaging mixes a few models, so you don’t bet on one.',
+        'A wild guess gets pulled toward the average. That’s shrinkage estimation.',
       ],
       [
-        { term: 'Bayesian Regime-Switching', definition: 'A model that identifies latent market states (regimes) with different return distributions, using Bayesian inference to compute posterior probabilities of being in each regime at each time point.', example: 'A 2-regime model: Bull (μ=12%, σ=15%) and Bear (μ=-5%, σ=30%). Today\'s posterior: P(Bull) = 0.72, P(Bear) = 0.28. As volatility spikes, the posterior shifts toward Bear, signaling regime change.' },
-        { term: 'Shrinkage Estimation', definition: 'Bayesian technique that pulls noisy estimates toward a structured prior, reducing estimation error. Optimal shrinkage intensity balances bias (from the prior) against variance (from the noisy estimate).', example: 'The sample covariance matrix of 500 stocks from 250 days of data is extremely noisy (more parameters than observations). Shrinkage toward a single-factor model reduces noise while preserving key structure, improving portfolio performance.' },
-        { term: 'Bayesian Model Averaging', definition: 'Combining predictions from multiple models weighted by their posterior model probabilities. Addresses model uncertainty by averaging over the "model space" rather than selecting a single model.', example: 'Three return models: CAPM (posterior P = 0.2), Fama-French (P = 0.5), momentum-enhanced (P = 0.3). BMA forecast = 0.2 × CAPM_forecast + 0.5 × FF_forecast + 0.3 × Mom_forecast.' }
+        { term: 'Bayesian Regime-Switching', definition: 'A model that says how likely it is that the market’s mood has changed.', example: '“There’s a 70% chance that summer’s over.”' },
+        { term: 'Shrinkage Estimation', definition: 'You pull wild guesses back toward the average.', example: 'A new player makes 3 out of 3 shots. You still don’t think they’ll make them all.' },
+        { term: 'Bayesian Model Averaging', definition: 'You mix the answers from a few models. The better ones count more.', example: 'You ask 5 friends for directions, and trust the one who lives there the most.' }
       ],
       'Regime-switching posterior: probability of bull vs bear regime over time, with regime transitions highlighted',
       undefined,
-      '<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#0F172A" rx="8"/><text x="200" y="20" text-anchor="middle" fill="#f5f5f5" font-size="12" font-weight="bold">Bayesian Regime Detection</text><line x1="50" y1="170" x2="370" y2="170" stroke="#334155" stroke-width="1"/><text x="210" y="190" text-anchor="middle" fill="#94A3B8" font-size="9">Time</text><text x="35" y="55" text-anchor="end" fill="#94A3B8" font-size="8">100%</text><text x="35" y="120" text-anchor="end" fill="#94A3B8" font-size="8">50%</text><text x="35" y="170" text-anchor="end" fill="#94A3B8" font-size="8">0%</text><text x="18" y="110" text-anchor="middle" fill="#94A3B8" font-size="7" transform="rotate(-90,18,110)">P(Bull)</text><rect x="50" y="40" width="100" height="130" fill="#10B981" opacity="0.08" rx="0"/><rect x="150" y="40" width="60" height="130" fill="#EF4444" opacity="0.08" rx="0"/><rect x="210" y="40" width="120" height="130" fill="#10B981" opacity="0.08" rx="0"/><rect x="330" y="40" width="40" height="130" fill="#EF4444" opacity="0.08" rx="0"/><path d="M50,50 L80,48 L110,52 L130,55 L150,70 L165,130 L180,145 L195,120 L210,75 L240,55 L270,50 L300,48 L330,60 L350,120 L370,150" fill="none" stroke="#B862ED" stroke-width="2.5"/><line x1="50" y1="105" x2="370" y2="105" stroke="#F59E0B" stroke-width="1" stroke-dasharray="3,3"/><text x="375" y="108" fill="#F59E0B" font-size="7">50%</text><text x="100" y="38" text-anchor="middle" fill="#10B981" font-size="8">Bull</text><text x="175" y="38" text-anchor="middle" fill="#EF4444" font-size="8">Bear</text><text x="270" y="38" text-anchor="middle" fill="#10B981" font-size="8">Bull</text><text x="350" y="38" text-anchor="middle" fill="#EF4444" font-size="8">Bear</text></svg>'
+      { type: 'comparison', title: 'How Much Do You Change Your Mind?', rows: [{ label: 'Your friend says it might rain', value: 'A little', explain: 'They say that every day.' }, { label: 'You see dark clouds', value: 'More', explain: 'That’s better proof.' }, { label: 'You feel a drop', value: 'A lot', explain: 'Run!' }], sentiment: 'positive' }
     ),
 
     // Step 7, Case Study
@@ -7391,24 +6918,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order the steps of Black-Litterman portfolio construction:',[
-      'Compute the market equilibrium returns via reverse optimization: μ_eq = δΣw_mkt',
-      'Express investor views as uncertain linear forecasts: Pμ = q + ε, ε ~ N(0, Ω)',
-      'Combine equilibrium prior with views via Bayes\' theorem to get posterior μ_BL',
-      'The posterior tilts toward views proportional to view confidence (inverse of Ω)',
-      'Compute optimal portfolio weights using the posterior returns: w_BL = (δΣ)⁻¹ × μ_BL',
-      'With zero views, the portfolio equals the market portfolio, a sensible default'
+    ds('How do you use your own idea without going crazy? What’s first?',[
+      'Start with what the market thinks',
+      'Say what you think',
+      'Say how sure you are',
+      'Mix the two together',
+      'Look for new proof',
+      'Change your mind a bit'
     ]),
 
     // Step 13, Scenario
-    sc('You\'re building a return forecasting model with 3 years of daily data for 200 stocks. The sample mean returns are extremely noisy. A colleague suggests using raw sample means in a Markowitz optimizer. What do you recommend?',[
-      {label:'Use the sample means, they\'re the best unbiased estimates',outcome:'Sample means from 3 years (750 observations) for 200 stocks are incredibly noisy, the standard error of each mean is about 1-2%, dwarfing the true mean differences between stocks. Using these in a Markowitz optimizer produces extreme, concentrated, unstable portfolios that perform poorly out of sample. This is the classic Markowitz curse.',correct:false},
-      {label:'Use Black-Litterman: start with market-implied equilibrium returns as the Bayesian prior, then incorporate any confident views as uncertain forecasts. The posterior returns will be stable, well-diversified, and resistant to estimation noise',outcome:'Correct. Market-implied equilibrium returns are far more stable than sample means and represent the consensus of all investors. Using them as a prior anchors the portfolio to a diversified baseline. Investor views tilt the portfolio modestly, with the tilt proportional to confidence. The result: stable portfolios that avoid the extreme positions caused by noisy sample means.',correct:true},
-      {label:'Use equal-weighted portfolio instead of optimization',outcome:'Equal weighting avoids estimation risk entirely but ignores all information about returns and covariances. It\'s a reasonable default but leaves money on the table. Black-Litterman provides a principled way to incorporate information while managing estimation risk, it\'s strictly better than equal weighting when you have any useful views.',correct:false}
+    sc('You think one stock will beat all the others. You’re pretty sure, but not totally. How much of it do you buy?',[
+      {label:'Put everything you have into it',outcome:'You said you’re not totally sure. So don’t bet like you are.',correct:false},
+      {label:'Buy a bit more than you normally would',outcome:'Right. You lean toward your idea, and you’re okay if you’re wrong.',correct:true},
+      {label:'Don’t buy any, because you could be wrong',outcome:'You’re pretty sure, and that’s worth something. Use it a little.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('The Ledoit-Wolf shrinkage estimator typically reduces the estimation error of covariance matrices by approximately:',10,80,50,'%'),
+    sl('40 people tested “yes.” Only 10 of them were really sick. You tested “yes,” too. What’s your chance of being sick?', 5, 95, 25, '%', '10 out of 40 is 1 out of 4. That’s 25%.'),
 
     // Step 15, True/False
     tf([
@@ -7432,15 +6959,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('Your Bayesian regime-switching model shows P(Bear) jumping from 15% to 65% over the past week. How should you respond?',
+    q('Last week, your model saw a 15% chance of a bad market. Now it says 65%. What do you do?',
       [
-        'Ignore it, 65% is not 100%',
-        'The substantial probability shift warrants portfolio adjustment: reduce equity exposure proportionally to the regime change, increase hedges, and tighten risk limits. A 65% bear probability means the expected return distribution has shifted dramatically toward lower returns and higher volatility, even though it\'s not certain',
-        'Go to 100% cash immediately',
-        'Wait for P(Bear) to reach 90% before acting'
+        'Nothing, because it isn’t 100% yet',
+        'Take less risk, but don’t sell it all',
+        'Sell every single thing you own today',
+        'Buy a lot more, because it’s probably wrong'
       ],
       1,
-      'The beauty of Bayesian regime detection is that it provides GRADED responses, not binary signals. At P(Bear) = 65%, the expected return is a 65/35 weighted average of bear and bull returns, significantly worse than pure bull but not catastrophic. The appropriate response: reduce equity exposure by roughly 50% of the shift (not fully bear-positioned but significantly more defensive), increase tail hedges, and monitor the posterior closely. This proportional response avoids the whipsaw of binary regime signals.'
+      'It’s more likely than not, but it’s not for sure. So make a medium move.'
     ),
 
     // Step 18, Simulation Finale
@@ -7482,7 +7009,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Bayesian Methods in Finance', [
+    summaryCards('The Test Says Yes. Is It Right?', [
       { takeaway: 'Black-Litterman solved portfolio optimization by treating returns as uncertain Bayesian distributions', detail: 'Starting with market-implied equilibrium returns (prior) and updating with investor views (likelihood), Black-Litterman produces stable, diversified portfolios. It reduces turnover by 60-80% vs traditional Markowitz and is the industry standard for institutional portfolio construction.' },
       { takeaway: 'Bayesian shrinkage and model averaging produce more robust estimates than pure frequentist methods', detail: 'Shrinkage pulls noisy estimates toward structured priors, reducing estimation error by ~50%. Model averaging hedges against model misspecification by weighting multiple models by evidence. Both techniques are essential when data is limited and parameters are uncertain, the standard financial context.' },
       { takeaway: 'Bayesian regime-switching provides probabilistic market state assessment for adaptive allocation', detail: 'Rather than binary bull/bear signals, Bayesian regime models give posterior probabilities of each state, enabling proportional portfolio responses. As the posterior shifts, positions adjust gradually, avoiding the whipsaw of threshold-based signals while capturing genuine regime changes.' }
@@ -7490,7 +7017,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Bayesian Methods in Finance',
+      'The Test Says Yes. Is It Right?',
       'Quantum Computing & Future of Quant Finance',
       'Explore the frontier of quantitative finance, quantum computing for portfolio optimization, quantum Monte Carlo for derivatives pricing, AI/ML advances, and what the next decade holds for quant strategies.',
       15
@@ -7523,18 +7050,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 24, QUANTUM COMPUTING & FUTURE OF QUANT FINANCE
   // ═══════════════════════════════════════════════════════════════
-  L(24,'Quantum Computing & Future of Quant Finance',55,[
+  L(24,'The Computer That Isn’t Ready Yet',55,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Quantum Computing & Future of Quant Finance',
-      'Goldman Sachs and IBM demonstrated that a quantum computer could price derivatives using Monte Carlo simulation up to 1,000× faster than classical computers. JPMorgan\'s quantum research team has published papers on quantum portfolio optimization that could solve in minutes what takes classical supercomputers hours. The quantum computing revolution is not science fiction, it is the next frontier of quantitative finance.',
-      'You\'ve mastered the full quant toolkit, from basic probability to copulas and Bayesian methods. This final frontier explores what comes next: quantum computing for finance, advanced AI, alternative data, and how the field will evolve. You\'ll see how everything you\'ve learned connects to the future of quantitative finance.',
+      'The Computer That Isn’t Ready Yet',
+      'In 2025, HSBC and IBM used a quantum computer to help guess bond trades. It did up to 34% better. But it was only a test.',
+      'Learn what new computers might do, and what they can’t.',
       'Quantum advantage timeline: current noisy intermediate-scale quantum (NISQ) era through fault-tolerant quantum computing',
-      '<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="240" fill="#0F172A" rx="8"/><text x="200" y="22" text-anchor="middle" fill="#f5f5f5" font-size="13" font-weight="bold">Quantum Computing in Finance: Timeline</text><line x1="50" y1="110" x2="370" y2="110" stroke="#B862ED" stroke-width="2"/><circle cx="80" cy="110" r="7" fill="#F59E0B"/><text x="80" y="95" text-anchor="middle" fill="#F59E0B" font-size="9" font-weight="bold">2024</text><text x="80" y="130" text-anchor="middle" fill="#94A3B8" font-size="8">NISQ Era</text><text x="80" y="142" text-anchor="middle" fill="#94A3B8" font-size="7">50-1000 qubits</text><circle cx="170" cy="110" r="7" fill="#B862ED"/><text x="170" y="95" text-anchor="middle" fill="#B862ED" font-size="9" font-weight="bold">2027</text><text x="170" y="130" text-anchor="middle" fill="#94A3B8" font-size="8">Error Correction</text><text x="170" y="142" text-anchor="middle" fill="#94A3B8" font-size="7">Logical qubits</text><circle cx="260" cy="110" r="7" fill="#10B981"/><text x="260" y="95" text-anchor="middle" fill="#10B981" font-size="9" font-weight="bold">2030+</text><text x="260" y="130" text-anchor="middle" fill="#94A3B8" font-size="8">Quantum Advantage</text><text x="260" y="142" text-anchor="middle" fill="#94A3B8" font-size="7">Finance applications</text><circle cx="345" cy="110" r="7" fill="#EF4444"/><text x="345" y="95" text-anchor="middle" fill="#EF4444" font-size="9" font-weight="bold">2035+</text><text x="345" y="130" text-anchor="middle" fill="#94A3B8" font-size="8">Fault Tolerant</text><text x="345" y="142" text-anchor="middle" fill="#94A3B8" font-size="7">1000× speedup</text><rect x="40" y="160" width="155" height="30" fill="#1E293B" rx="4"/><text x="117" y="178" text-anchor="middle" fill="#B862ED" font-size="9">Quantum Monte Carlo: 1000× faster pricing</text><rect x="210" y="160" width="155" height="30" fill="#1E293B" rx="4"/><text x="287" y="178" text-anchor="middle" fill="#10B981" font-size="9">Quantum Optimization: NP-hard portfolios</text><rect x="80" y="200" width="240" height="30" fill="#1E293B" rx="4"/><text x="200" y="218" text-anchor="middle" fill="#F59E0B" font-size="9">Goldman, JPMorgan, Citadel investing hundreds of millions in quantum research</text></svg>'
+      { type: 'bars', title: 'To Get 10 Times Closer to the Answer', items: [{ label: 'A normal computer', value: 100, displayValue: '100 times the work', sprite: 'calculator', explain: 'It has to try 100 times as much.' }, { label: 'A quantum one, on paper', value: 10, displayValue: '10 times the work', sprite: 'gem', explain: 'That’s if it doesn’t make mistakes. It makes a lot of them.' }], sentiment: 'positive' }
     ),
 
     // Step 2, Stakes Card
@@ -7554,29 +7081,29 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'Quantum fundamentals',
-      'Qubits, Superposition, and Quantum Advantage',
+      'It’s Both, Until You Look',
       [
-        'Normal computers use bits, which are 0 or 1. Quantum computers use qubits, which can be 0 and 1 at once. With 50 qubits, that is 2^50 ≈ 10^15 states at the same time.',
-      'Three uses in finance: QAE prices derivatives in ~1,000 steps instead of 1,000,000. QAOA picks portfolios. QML spots patterns. Today\'s machines have 50-1,000 noisy qubits, so real payoff arrives 2028-2035. Goldman, JPMorgan, Citadel and Two Sigma are already building.'
+        'A normal bit is a 0 or a 1. A qubit can be a mix of both. With quantum amplitude estimation, it could find an answer in far fewer tries.',
+        'QAOA hunts for the best mix out of millions. But today’s machines make mistakes. That’s why it’s called the NISQ age.',
       ],
       [
-        { term: 'Qubit', definition: 'The quantum analog of a classical bit. A qubit can exist in a superposition of |0⟩ and |1⟩ states simultaneously: |ψ⟩ = α|0⟩ + β|1⟩ where |α|² + |β|² = 1. This superposition enables quantum parallelism.', example: '3 classical bits represent ONE of 8 states (000, 001 ..., 111). 3 qubits in superposition represent ALL 8 states simultaneously, enabling parallel evaluation of all possibilities.' },
-        { term: 'Quantum Amplitude Estimation', definition: 'A quantum algorithm that estimates the expected value of a function with quadratic speedup: O(1/ε) quantum queries vs O(1/ε²) classical samples for precision ε. Applied to Monte Carlo, it turns millions of simulations into thousands.', example: 'Pricing an exotic option classically requires 10⁶ Monte Carlo paths for 0.1% precision. QAE achieves the same precision with ~10³ quantum iterations, a 1,000× speedup.' },
-        { term: 'QAOA', definition: 'Quantum Approximate Optimization Algorithm, a variational quantum algorithm for combinatorial optimization problems. It encodes the optimization objective into a quantum circuit and iteratively improves the solution.', example: 'Select the optimal 50-stock portfolio from 500 candidates with cardinality, turnover, and sector constraints. Classically NP-hard (2^500 combinations). QAOA explores the solution space in superposition.' },
-        { term: 'NISQ', definition: 'Noisy Intermediate-Scale Quantum, the current era of quantum computing with 50-1,000 physical qubits that have significant error rates. Useful for proof-of-concept but not yet for production financial applications.', example: 'IBM\'s Heron processor has 133 qubits. For a useful quantum Monte Carlo, we likely need 5,000-10,000 error-corrected logical qubits. At ~1,000 physical qubits per logical qubit, that\'s 5-10 million physical qubits, expected around 2033-2035.' }
+        { term: 'Qubit', definition: 'The tiny piece inside a quantum computer. It can be a mix of 0 and 1.', example: 'It’s like a spinning coin. It’s not heads or tails until it lands.' },
+        { term: 'Quantum Amplitude Estimation', definition: 'A quantum way to find an answer with fewer tries.', example: 'A normal computer needs 1 million tries. This could need about 1,000.' },
+        { term: 'QAOA', definition: 'A quantum way to hunt for the best choice out of a huge pile.', example: 'You have 50 toys, and room for 10. Which 10 are the most fun together?' },
+        { term: 'NISQ', definition: 'Today’s quantum computers. They’re small, and they make mistakes.', example: 'It’s like a kid learning to ride a bike. They’re moving, but they fall a lot.' }
       ],
       'Comparison: classical bit (0 or 1) vs qubit (superposition of 0 and 1, represented on the Bloch sphere)',
       undefined,
-      '<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#0F172A" rx="8"/><text x="200" y="20" text-anchor="middle" fill="#f5f5f5" font-size="12" font-weight="bold">Classical vs Quantum Monte Carlo</text><rect x="30" y="40" width="160" height="130" fill="#1E293B" rx="6"/><text x="110" y="60" text-anchor="middle" fill="#EF4444" font-size="10" font-weight="bold">Classical MC</text><text x="110" y="80" text-anchor="middle" fill="#94A3B8" font-size="9">Error ∝ 1/√N</text><text x="110" y="100" text-anchor="middle" fill="#94A3B8" font-size="9">0.1% precision needs</text><text x="110" y="115" text-anchor="middle" fill="#EF4444" font-size="11" font-weight="bold">1,000,000 paths</text><text x="110" y="135" text-anchor="middle" fill="#94A3B8" font-size="9">Time: hours</text><text x="110" y="155" text-anchor="middle" fill="#94A3B8" font-size="8">Supercomputer required</text><rect x="210" y="40" width="160" height="130" fill="#1E293B" rx="6"/><text x="290" y="60" text-anchor="middle" fill="#10B981" font-size="10" font-weight="bold">Quantum MC (QAE)</text><text x="290" y="80" text-anchor="middle" fill="#94A3B8" font-size="9">Error ∝ 1/N</text><text x="290" y="100" text-anchor="middle" fill="#94A3B8" font-size="9">0.1% precision needs</text><text x="290" y="115" text-anchor="middle" fill="#10B981" font-size="11" font-weight="bold">~1,000 iterations</text><text x="290" y="135" text-anchor="middle" fill="#94A3B8" font-size="9">Time: seconds</text><text x="290" y="155" text-anchor="middle" fill="#94A3B8" font-size="8">Quantum computer</text><text x="200" y="190" text-anchor="middle" fill="#F59E0B" font-size="10" font-weight="bold">Quadratic speedup: √N improvement</text></svg>'
+      { type: 'comparison', title: 'Heads, Tails, or Both?', rows: [{ label: 'A normal bit', value: '0 or 1', explain: 'It’s like a coin on a table.' }, { label: 'A qubit', value: 'A mix of both', explain: 'It’s like a coin that’s still spinning.' }, { label: 'You look at it', value: 'It picks one', explain: 'The coin lands.' }], sentiment: 'positive' }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'Why is quantum amplitude estimation particularly valuable for derivatives pricing?',
-      ['Quantum computers are cheaper than classical ones', 'Classical Monte Carlo convergence scales as O(1/√N), needing N² more samples for 10× better precision. Quantum amplitude estimation converges as O(1/N), needing only 10× more iterations for 10× better precision. This quadratic speedup turns hours-long pricing into seconds-long quantum computations', 'Quantum computers give exact prices instead of estimates', 'Quantum pricing uses different financial models'],
+      'A normal computer needs 1 million tries. A quantum one may need the square root of that. How many is that?',
+      ['500,000, because it’s twice as fast', '1,000', '10, because it’s basically magic', 'A million, because the math is the same'],
       1,
-      'Correct! The quadratic speedup is the key. Classical MC: for precision ε, you need O(1/ε²) samples. Quantum AE: for precision ε, you need O(1/ε) iterations. To go from 1% precision to 0.01% precision: classical needs 10,000× more samples, quantum needs only 100× more iterations. For exotic derivatives that currently require millions of paths and hours of compute time, this transforms the problem from intractable to trivial.',
-      'Quantum amplitude estimation provides a quadratic speedup over classical Monte Carlo: O(1/ε) vs O(1/ε²) for precision ε. This means the expensive part of derivatives pricing (running millions of MC paths) can be done with only thousands of quantum iterations, a 1,000× improvement for typical precision requirements.'
+      '1,000 times 1,000 is a million. So the square root is 1,000.',
+      '1,000 times 1,000 is a million. So the square root is 1,000.'
     ),
 
     // Step 5, Interactive Graph
@@ -7611,22 +7138,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'AI, ML & the next decade',
-      'How Machine Learning Is Transforming Quant Strategies',
+      'What’s Working Right Now',
       [
-        'Deep learning now hunts for profit, not just cat photos. Neural networks like LSTMs and Transformers find patterns in price and order data that simple models miss. The catch: they need huge data, overfit easily, and cannot explain themselves.',
-      ' Reinforcement learning agents learn by trial in market simulators: trade fast when the edge is fading, wait when trading would move the price. By 2035, quant firms will differ from today as much as today differs from 1990 floor traders.'
+        'AI is already here. Transformer models read the news and long reports. Reinforcement learning gets better by trying, like you do in a video game.',
+        'Graph neural networks look at who’s connected. If one company’s in trouble, who’s next?',
       ],
       [
-        { term: 'Transformer Models', definition: 'Deep learning architecture using self-attention mechanisms to capture long-range dependencies in sequential data. Originally developed for NLP, now applied to financial time series and cross-asset prediction.', example: 'A Transformer trained on 10 years of order book data captures the complex dependency between order flow patterns at different time scales, microsecond tick patterns, intraday seasonality, and multi-day momentum, simultaneously.' },
-        { term: 'Reinforcement Learning', definition: 'A machine learning paradigm where an agent learns optimal actions through trial and error, maximizing cumulative reward. Applied to execution optimization, portfolio management, and market making.', example: 'An RL execution agent learns: "when my remaining order is large and volatility just spiked, slow down execution to avoid impact. When the price is favorable and momentum is with me, accelerate." It discovers optimal strategies without being explicitly programmed.' },
-        { term: 'Graph Neural Networks', definition: 'Neural networks that operate on graph-structured data, capturing relationships between entities. In finance, nodes are assets and edges are correlations, supply chains, or sector memberships.', example: 'A GNN models the supply chain: a semiconductor shortage → chip stocks decline → auto manufacturers face production cuts → auto stock prices fall. The GNN learns these propagation patterns and predicts downstream effects before they appear in prices.' }
+        { term: 'Transformer Models', definition: 'AI that reads words, and works out how they fit together.', example: 'It reads a 200-page report, and tells you if the boss sounds worried.' },
+        { term: 'Reinforcement Learning', definition: 'AI that learns by trying things and getting a score.', example: 'You fall in the lava. You don’t go that way again.' },
+        { term: 'Graph Neural Networks', definition: 'AI that studies how things are connected.', example: 'A chip factory shuts down. It finds every phone company that needs those chips.' }
       ],
       'Convergence diagram: Quantum Computing + AI/ML + Alternative Data → Next-generation quant finance',
       undefined,
-      '<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#0F172A" rx="8"/><text x="200" y="20" text-anchor="middle" fill="#f5f5f5" font-size="12" font-weight="bold">The Convergence: AI + Quantum + Alt Data</text><circle cx="120" cy="100" r="50" fill="#B862ED" opacity="0.15" stroke="#B862ED" stroke-width="1.5"/><text x="120" y="95" text-anchor="middle" fill="#B862ED" font-size="10" font-weight="bold">Quantum</text><text x="120" y="110" text-anchor="middle" fill="#94A3B8" font-size="8">Compute</text><circle cx="280" cy="100" r="50" fill="#10B981" opacity="0.15" stroke="#10B981" stroke-width="1.5"/><text x="280" y="95" text-anchor="middle" fill="#10B981" font-size="10" font-weight="bold">AI / ML</text><text x="280" y="110" text-anchor="middle" fill="#94A3B8" font-size="8">Intelligence</text><circle cx="200" cy="45" r="50" fill="#F59E0B" opacity="0.15" stroke="#F59E0B" stroke-width="1.5"/><text x="200" y="40" text-anchor="middle" fill="#F59E0B" font-size="10" font-weight="bold">Alt Data</text><text x="200" y="55" text-anchor="middle" fill="#94A3B8" font-size="8">Information</text><circle cx="200" cy="85" r="20" fill="#EF4444" opacity="0.2"/><text x="200" y="88" text-anchor="middle" fill="#EF4444" font-size="8" font-weight="bold">Alpha</text><text x="200" y="180" text-anchor="middle" fill="#94A3B8" font-size="9">The firms mastering this convergence will define quant finance for the next generation</text></svg>',
+      { type: 'comparison', title: 'Is It Ready?', rows: [{ label: 'AI that reads the news', value: 'Yes', explain: 'Lots of funds use it now.' }, { label: 'AI that learns by trying', value: 'Sort of', explain: 'It’s great at games, and the market is harder.' }, { label: 'Quantum computers', value: 'Not yet', explain: 'They still make too many mistakes.' }], sentiment: 'positive' },
       {
-        hint: 'Look at the three circles. Quantum is raw compute, AI is the pattern finding, alternative data is information nobody else has yet. Notice that alpha is only drawn in the small patch where all three overlap, not inside any single circle.',
-        recap: 'Lesson 6 gave you the tax on Monte Carlo: error falls as 1 over the square root of N, so halving your error costs four times the paths. Quantum amplitude estimation changes that exponent to 1 over N, which is why 1,000,000 classical paths become roughly 1,000 quantum iterations. The maths you spent this course learning does not get thrown away, it gets a faster engine underneath it.',
+        recap: 'New computers can make the math faster. They can’t tell you what to ask. That’s still your job.',
       }
     ),
 
@@ -7674,24 +7200,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order the quantum computing milestones for finance from nearest to furthest:',[
-      'Quantum-inspired classical algorithms (available now, used at Multiverse Computing)',
-      'Proof-of-concept quantum derivatives pricing on NISQ hardware (2024-2026)',
-      'Error-corrected quantum computers with 100+ logical qubits (2028-2030)',
-      'Quantum advantage for Monte Carlo pricing, faster than classical supercomputers (2029-2031)',
-      'Quantum advantage for portfolio optimization with real-world constraints (2031-2033)',
-      'Fault-tolerant quantum computing with 1000× speedup for all quant applications (2033-2035+)'
+    ds('Put these in order. What came first, and what’s the furthest away?',[
+      'A pocket calculator',
+      'AI that reads the news',
+      'A quantum computer in a bank’s test',
+      'One that fixes all of its own mistakes',
+      'One that your bank uses every day',
+      'One in your backpack'
     ]),
 
     // Step 13, Scenario
-    sc('You\'re the CTO of a quant fund. The CEO asks whether to invest $50M in a quantum computing program now, or wait until the technology matures. What do you recommend?',[
-      {label:'Wait, quantum computing is 10+ years from practical use in finance. Save the $50M for proven technologies',outcome:'This was the argument against algorithmic trading in 2000. The firms that waited missed the revolution. Quantum expertise takes years to build: hiring quantum physicists, developing quantum algorithms for financial applications, integrating quantum workflows. Starting in 2035 when quantum is ready means competing against firms that have 10 years of institutional knowledge.',correct:false},
-      {label:'Invest now, but strategically: hire 10-15 quantum researchers, partner with IBM or Google for hardware access, develop quantum algorithms for your specific use cases, and build a quantum-ready infrastructure. Total investment ~$10-15M/year, small relative to total tech budget but positioning for transformative advantage',outcome:'Correct. The optimal strategy is measured investment now: enough to build expertise and quantum-ready infrastructure without betting the farm on unproven technology. Hire quantum talent (PhD physicists/CS), develop financial quantum algorithms, establish hardware partnerships, and create a quantum simulation environment. When quantum hardware matures (2028-2035), your firm transitions from simulation to production in months rather than starting from scratch.',correct:true},
-      {label:'Go all-in: invest $50M immediately in building a quantum computer',outcome:'Building quantum hardware is not a financial firm\'s core competency. That\'s IBM, Google, and IonQ\'s job. The right investment is in quantum SOFTWARE and ALGORITHMS for financial applications, plus talent and partnerships. Use quantum-as-a-service from hardware providers; invest in the applications layer.',correct:false}
+    sc('You run a fund. Your boss wants to spend $50 million on quantum computers today. What do you say?',[
+      {label:'“Yes! Let’s get one before everybody else”',outcome:'It can’t do much for you yet. You’d have a very cold, very pricey box.',correct:false},
+      {label:'“Let’s start small, and learn how it works”',outcome:'Right. A few smart people can learn a lot now. You can spend more when it’s ready.',correct:true},
+      {label:'“No way, that’s never going to work”',outcome:'It might! If you don’t learn anything now, you’ll be way behind.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('Quantum amplitude estimation achieves the same precision as classical Monte Carlo with a factor of approximately ___ fewer iterations (for a typical 10⁶ classical paths):',10,10000,1000,'×'),
+    sl('A normal computer needs 10,000 tries. A quantum one may need the square root of that. How many tries?', 10, 500, 100, ' tries', '100 times 100 is 10,000. So it’s 100 tries.'),
 
     // Step 15, True/False
     tf([
@@ -7715,15 +7241,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('A colleague claims that quantum computing will make all current quant strategies obsolete. Is this correct?',
+    q('Somebody says, “Quantum computers will make everything you learned here useless.” What do you think?',
       [
-        'Yes, quantum will completely replace classical quant methods',
-        'Quantum computing will enhance specific computations (Monte Carlo, optimization, ML) but the fundamental quant skills, statistical reasoning, factor modeling, risk management, market microstructure, and financial theory, remain essential. Quantum is a tool that makes existing quant methods faster and more powerful, not a replacement for financial understanding',
-        'No, quantum computing is irrelevant to finance',
-        'Quantum will only help HFT firms'
+        'They’re right, so there’s no point in learning it',
+        'You still have to know what to ask it',
+        'They’re wrong, because quantum isn’t real',
+        'It’s only true if you’re already bad at math'
       ],
       1,
-      'Quantum computing is a computational tool, not a financial paradigm. It makes Monte Carlo faster, optimization more tractable, and ML more powerful, but you still need to know WHAT to price, WHICH portfolio to optimize, and WHAT patterns to detect. The quant skills from this entire course, stochastic calculus, risk-neutral pricing, factor models, execution theory, Bayesian methods, are the INPUTS to quantum algorithms. Quantum without quant knowledge is a very fast calculator with no one to operate it.'
+      'A faster oven doesn’t make you a better cook. You still have to know what goes in.'
     ),
 
     // Step 18, Simulation Finale
@@ -7765,7 +7291,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Quantum Computing & Future of Quant Finance', [
+    summaryCards('The Computer That Isn’t Ready Yet', [
       { takeaway: 'Quantum computing offers quadratic speedup for Monte Carlo and optimization in finance', detail: 'Quantum amplitude estimation reduces MC iterations from O(1/ε²) to O(1/ε), 1,000× speedup for typical precision. QAOA solves NP-hard portfolio optimization. True quantum advantage for finance is expected 2028-2035. The firms investing now will have a decade-long head start.' },
       { takeaway: 'AI/ML and alternative data are already transforming quant strategies today', detail: 'LLMs process unstructured text for trading signals. Reinforcement learning optimizes execution in real-time. Deep learning captures nonlinear patterns in financial data. Alternative data (satellite, credit card, web) provides information edges weeks before traditional data. These technologies are generating alpha NOW, not in the future.' },
       { takeaway: 'The foundation of quant finance, mathematical and statistical reasoning, remains essential', detail: 'Quantum and AI are tools that enhance quant capabilities. They don\'t replace the need for stochastic calculus, risk-neutral pricing, factor models, Bayesian reasoning, or market microstructure knowledge. The best quants of the future will combine deep financial mathematics with technological fluency, the complete skill set this course has built.' }
@@ -7773,7 +7299,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Quantum Computing & Future of Quant Finance',
+      'The Computer That Isn’t Ready Yet',
       'Quantitative Analysis Advanced Capstone',
       'Put everything together in the ultimate quantitative finance challenge, synthesizing stochastic calculus, risk-neutral pricing, copulas, Bayesian methods, execution optimization, and emerging technologies into a comprehensive capstone assessment.',
       15
@@ -7806,18 +7332,18 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 25, QUANTITATIVE ANALYSIS ADVANCED CAPSTONE
   // ═══════════════════════════════════════════════════════════════
-  L(25,'Quantitative Analysis Advanced Capstone',60,[
+  L(25,'Two Nobel Prizes, and It Still Broke',60,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
 
     // Step 1, Real-World Opener
     hookOpener(
-      'Quantitative Analysis Advanced Capstone',
-      'You\'ve now studied the complete quantitative finance toolkit: from stochastic calculus and risk-neutral pricing to copulas, Bayesian methods, execution algorithms, and quantum computing. The world\'s top quant firms, Renaissance, Two Sigma, Citadel, DE Shaw, use exactly these tools to manage over $500 billion in assets. This capstone synthesizes everything into a comprehensive assessment of your quantitative finance mastery.',
-      'This lesson will test your ability to integrate concepts across the entire advanced quantitative analysis curriculum. You\'ll face scenarios that require combining multiple frameworks, stochastic calculus with risk management, copulas with portfolio construction, Bayesian methods with execution, and emerging technology with fundamental quant skills.',
+      'Two Nobel Prizes, and It Still Broke',
+      'In 1998, a fund with two Nobel Prize winners lost $4.6 billion in less than four months. The math was brilliant. So what went wrong?',
+      'Learn how all the pieces fit, and where they break.',
       'The complete quant finance toolkit: every concept from lessons 11-24 integrated into a unified framework',
-      '<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="260" fill="#0F172A" rx="8"/><text x="200" y="22" text-anchor="middle" fill="#f5f5f5" font-size="13" font-weight="bold">Advanced Quantitative Finance: Complete Toolkit</text><rect x="20" y="38" width="110" height="45" fill="#1E293B" rx="4" stroke="#B862ED" stroke-width="1"/><text x="75" y="55" text-anchor="middle" fill="#B862ED" font-size="8" font-weight="bold">Stochastic Calculus</text><text x="75" y="70" text-anchor="middle" fill="#94A3B8" font-size="7">Ito, GBM, SDEs</text><rect x="145" y="38" width="110" height="45" fill="#1E293B" rx="4" stroke="#10B981" stroke-width="1"/><text x="200" y="55" text-anchor="middle" fill="#10B981" font-size="8" font-weight="bold">Volatility & GARCH</text><text x="200" y="70" text-anchor="middle" fill="#94A3B8" font-size="7">Clustering, surfaces</text><rect x="270" y="38" width="110" height="45" fill="#1E293B" rx="4" stroke="#EF4444" stroke-width="1"/><text x="325" y="55" text-anchor="middle" fill="#EF4444" font-size="8" font-weight="bold">Fixed Income</text><text x="325" y="70" text-anchor="middle" fill="#94A3B8" font-size="7">Duration, curves</text><rect x="20" y="93" width="110" height="45" fill="#1E293B" rx="4" stroke="#F59E0B" stroke-width="1"/><text x="75" y="110" text-anchor="middle" fill="#F59E0B" font-size="8" font-weight="bold">Exotic Options</text><text x="75" y="125" text-anchor="middle" fill="#94A3B8" font-size="7">Path-dependent, barriers</text><rect x="145" y="93" width="110" height="45" fill="#1E293B" rx="4" stroke="#B862ED" stroke-width="1"/><text x="200" y="110" text-anchor="middle" fill="#B862ED" font-size="8" font-weight="bold">Credit & CDS</text><text x="200" y="125" text-anchor="middle" fill="#94A3B8" font-size="7">Default, spreads</text><rect x="270" y="93" width="110" height="45" fill="#1E293B" rx="4" stroke="#10B981" stroke-width="1"/><text x="325" y="110" text-anchor="middle" fill="#10B981" font-size="8" font-weight="bold">Rate Models</text><text x="325" y="125" text-anchor="middle" fill="#94A3B8" font-size="7">Vasicek, HJM</text><rect x="20" y="148" width="110" height="45" fill="#1E293B" rx="4" stroke="#EF4444" stroke-width="1"/><text x="75" y="165" text-anchor="middle" fill="#EF4444" font-size="8" font-weight="bold">ML & HFT</text><text x="75" y="180" text-anchor="middle" fill="#94A3B8" font-size="7">Algo trading, microstructure</text><rect x="145" y="148" width="110" height="45" fill="#1E293B" rx="4" stroke="#F59E0B" stroke-width="1"/><text x="200" y="165" text-anchor="middle" fill="#F59E0B" font-size="8" font-weight="bold">Execution & Cost</text><text x="200" y="180" text-anchor="middle" fill="#94A3B8" font-size="7">VWAP, IS, impact</text><rect x="270" y="148" width="110" height="45" fill="#1E293B" rx="4" stroke="#B862ED" stroke-width="1"/><text x="325" y="165" text-anchor="middle" fill="#B862ED" font-size="8" font-weight="bold">Risk-Neutral Pricing</text><text x="325" y="180" text-anchor="middle" fill="#94A3B8" font-size="7">Q-measure, martingales</text><rect x="70" y="203" width="110" height="45" fill="#1E293B" rx="4" stroke="#10B981" stroke-width="1"/><text x="125" y="220" text-anchor="middle" fill="#10B981" font-size="8" font-weight="bold">Copulas & Bayes</text><text x="125" y="235" text-anchor="middle" fill="#94A3B8" font-size="7">Dependency, updating</text><rect x="220" y="203" width="110" height="45" fill="#1E293B" rx="4" stroke="#F59E0B" stroke-width="1"/><text x="275" y="220" text-anchor="middle" fill="#F59E0B" font-size="8" font-weight="bold">Quantum & AI</text><text x="275" y="235" text-anchor="middle" fill="#94A3B8" font-size="7">QAE, LLMs, alt data</text></svg>'
+      { type: 'flow', title: 'How a Genius Fund Broke', nodes: [{ label: 'It found tiny gaps', value: 'They usually close', sprite: 'magnifier', explain: 'That’s a good idea. You know that one!' }, { label: 'It borrowed a lot', value: 'About $25 for every $1', sprite: 'scale-tip', explain: 'Now a tiny win is a big win. A tiny loss is, too.' }, { label: 'Russia stopped paying its debts', value: 'Everybody panicked', sprite: 'bolt', explain: 'Nobody saw it coming.' }, { label: 'The gaps got bigger', value: '$4.6 billion gone', sprite: 'crack', explain: 'They all went the wrong way at once.' }] }
     ),
 
     // Step 2, Stakes Card
@@ -7837,27 +7363,27 @@ const lessons: PathwayLesson[] = [
     // Step 3, First Teaching Slide
     teachingSlide(
       'The integrated view',
-      'How All Quant Frameworks Connect',
+      'Every Step Is a Guess',
       [
-        'Stochastic calculus, the math of random price movement, describes how prices evolve. That leads to risk neutral pricing, then derivatives pricing like Black-Scholes, then hedging with delta, gamma and vega, then execution algorithms like VWAP.',
-      'Copulas, tools that model how assets move together, show whether hedges survive a crisis. Bayesian methods handle parameter uncertainty, and regime switching models flag crisis dynamics. Machine learning, alternative data and quantum computing add power, but mathematics stays core.'
+        'Find an idea, pick how much to buy, trade it, and watch your risk. Making all of that work together is quant integration.',
+        'Each step uses a guess. If one’s wrong, that’s model risk. And if you borrow a lot, one wrong guess can sink you.',
       ],
       [
-        { term: 'Model Risk', definition: 'The risk that a model\'s assumptions are wrong, leading to incorrect prices, risk estimates, or portfolio decisions. The deepest risk in quant finance, it caused LTCM\'s collapse, the CDO crisis, and countless trading losses.', example: 'Using a Gaussian copula (zero tail dependency) to price CDOs was model risk made manifest. The model\'s assumption was wrong in exactly the scenario that mattered most, correlated defaults in a crisis. $2 trillion in losses resulted.' },
-        { term: 'Quant Integration', definition: 'The ability to see how different quantitative frameworks connect and interact. Pricing depends on dynamics (stochastic calculus), dynamics depend on calibration (Bayesian estimation), calibration depends on data quality (alternative data), and implementation depends on execution (algorithms and costs).', example: 'Pricing an exotic derivative requires: stochastic calculus (model), risk-neutral pricing (framework), Monte Carlo or quantum MC (computation), vol surface calibration (Bayesian estimation), and delta-hedging implementation (execution algorithms). No step works without the others.' }
+        { term: 'Model Risk', definition: 'The chance that your math doesn’t match real life.', example: 'Your weather app says it’s sunny. You’re soaked.' },
+        { term: 'Quant Integration', definition: 'Getting every part of a plan to work together.', example: 'It’s like a relay race. Four fast runners still lose if they drop the baton.' }
       ],
       'Integration map: Stochastic Calculus → Risk-Neutral Pricing → Derivatives/Hedging → Execution → Portfolio (with Copulas, Bayesian Methods, and Technology supporting each stage)',
       undefined,
-      '<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#0F172A" rx="8"/><text x="200" y="20" text-anchor="middle" fill="#f5f5f5" font-size="12" font-weight="bold">The Quantitative Finance Stack</text><rect x="30" y="40" width="340" height="28" fill="#B862ED" opacity="0.2" rx="4" stroke="#B862ED" stroke-width="1"/><text x="200" y="58" text-anchor="middle" fill="#B862ED" font-size="10">Stochastic Calculus & Measure Theory</text><rect x="30" y="75" width="340" height="28" fill="#10B981" opacity="0.2" rx="4" stroke="#10B981" stroke-width="1"/><text x="200" y="93" text-anchor="middle" fill="#10B981" font-size="10">Risk-Neutral Pricing & Derivatives</text><rect x="30" y="110" width="340" height="28" fill="#F59E0B" opacity="0.2" rx="4" stroke="#F59E0B" stroke-width="1"/><text x="200" y="128" text-anchor="middle" fill="#F59E0B" font-size="10">Portfolio Construction, Copulas & Bayesian Methods</text><rect x="30" y="145" width="340" height="28" fill="#EF4444" opacity="0.2" rx="4" stroke="#EF4444" stroke-width="1"/><text x="200" y="163" text-anchor="middle" fill="#EF4444" font-size="10">Execution Algorithms & Transaction Costs</text><text x="200" y="190" text-anchor="middle" fill="#94A3B8" font-size="9">Each layer depends on and connects to all others, integrated mastery is the goal</text></svg>'
+      { type: 'flow', title: 'It’s a Relay Race', nodes: [{ label: 'Find an idea', value: 'Is it real?', sprite: 'lightbulb', explain: 'Test it on days it’s never seen.' }, { label: 'Pick how much', value: 'Don’t go too big', sprite: 'scales', explain: 'You could be wrong.' }, { label: 'Trade it', value: 'Don’t pay too much', sprite: 'cart', explain: 'Go slowly, so you don’t push the price.' }, { label: 'Watch it', value: 'What could go wrong?', sprite: 'magnifier', explain: 'Drop the baton once, and you lose.' }] }
     ),
 
     // Step 4, Micro-Check
     microCheck(
-      'A quant builds a perfect derivatives pricing model using risk-neutral pricing, but doesn\'t account for execution costs when hedging. What is the consequence?',
-      ['No consequence, pricing and execution are independent', 'The theoretical hedge P&L will diverge from actual P&L. Transaction costs from rebalancing (spread, impact) erode the hedge\'s effectiveness. In the Almgren-Chriss framework, the optimal hedge frequency balances hedging error against transaction costs, continuous hedging (as theory assumes) is infinitely expensive in practice', 'The option will be overpriced', 'The model will crash'],
+      'Your plan makes 3% a year. But all of your trading costs you 4% a year. What do you have?',
+      ['A good plan, because 3% is still a gain', 'A plan that loses money', 'A plan that just needs to trade a lot more', 'A plan that makes 7% a year'],
       1,
-      'Correct! Risk-neutral pricing assumes continuous, costless hedging. In reality, each hedge rebalance incurs transaction costs (spread + impact). The optimal hedge frequency is NOT continuous, it\'s determined by balancing hedging error (gamma risk from infrequent rebalancing) against execution costs (from too-frequent rebalancing). This integration of pricing theory with execution reality is what separates textbook quant from production quant.',
-      'Risk-neutral pricing requires continuous hedging, which costs nothing in theory but is infinitely expensive in practice. Real hedging must balance hedging error (from discrete rebalancing) against transaction costs. The optimal rebalance frequency depends on gamma, volatility, and the cost per trade, an integration of pricing theory with execution economics.'
+      '3% minus 4% is a loss of 1%. A smart idea can still lose if it costs too much to trade.',
+      '3% minus 4% is a loss of 1%. A smart idea can still lose if it costs too much to trade.'
     ),
 
     // Step 5, Interactive Graph
@@ -7892,22 +7418,21 @@ const lessons: PathwayLesson[] = [
     // Step 6, Second Teaching Slide
     teachingSlide(
       'CAREER & MASTERY',
-      'Your Path Forward in Quantitative Finance',
+      'Which Job Would You Pick?',
       [
-        'Quant roles split four ways: researcher finds signals, developer builds production systems, portfolio manager turns signals into portfolios, risk manager watches risk across pricing, dependency and regime models. The riskiest moment is when you think you understand everything.',
-      'Skills map to roles: stochastic calculus to derivatives, factor models to equity, execution to trading. Quants were physicists in the 2000s, data scientists in the 2010s, and blend mathematics with AI in the 2020s-2030s.'
+        'A derivatives quant works out what tricky deals are worth. A systematic quant hunts for patterns, and builds plans that trade by themselves.',
+        'A risk quant asks, “What could go wrong?” They keep everybody else in business.',
       ],
       [
-        { term: 'Derivatives Quant', definition: 'A quantitative analyst specializing in pricing and hedging derivatives. Requires mastery of stochastic calculus, risk-neutral pricing, Monte Carlo methods, and vol surface modeling.', example: 'A derivatives quant at Goldman Sachs prices exotic interest rate options using multi-factor HJM models, calibrates to the vol surface using local-stochastic vol models, and designs optimal hedging strategies that account for transaction costs.' },
-        { term: 'Systematic Quant', definition: 'A quantitative analyst who develops systematic trading strategies using factors, ML, and statistical methods. Requires portfolio optimization, backtesting, and execution expertise.', example: 'A systematic quant at Two Sigma develops multi-factor equity models using hundreds of signals, combines them with Bayesian model averaging, constructs portfolios with Black-Litterman, and monitors regime changes for dynamic allocation.' },
-        { term: 'Risk Quant', definition: 'A quantitative analyst specializing in measuring and managing all forms of financial risk. Requires breadth across pricing, dependency modeling, stress testing, and regulatory frameworks.', example: 'A risk quant at JPMorgan builds credit portfolio models using t-copulas for tail dependency, implements Bayesian regime-switching for dynamic VaR, and designs stress scenarios based on historical crises and hypothetical catastrophes.' }
+        { term: 'Derivatives Quant', definition: 'Somebody who finds fair prices for options and other tricky deals.', example: 'You’re the kid who knows what every trading card is worth.' },
+        { term: 'Systematic Quant', definition: 'Somebody who builds plans that a computer can trade.', example: 'You’re the kid who builds a robot to do the dishes.' },
+        { term: 'Risk Quant', definition: 'Somebody whose job is to worry, and to be right about it.', example: 'You’re the kid who says, “Did anybody check how deep the water is?”' }
       ],
       'Career paths: the quant toolkit maps to specific roles, with integration being the path to portfolio management',
       undefined,
-      '<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#0F172A" rx="8"/><text x="200" y="20" text-anchor="middle" fill="#f5f5f5" font-size="12" font-weight="bold">Your Quantitative Finance Journey</text><rect x="30" y="40" width="80" height="50" fill="#1E293B" rx="4" stroke="#B862ED" stroke-width="1.5"/><text x="70" y="60" text-anchor="middle" fill="#B862ED" font-size="9" font-weight="bold">Foundation</text><text x="70" y="75" text-anchor="middle" fill="#94A3B8" font-size="7">Math, Stats, Prob</text><line x1="110" y1="65" x2="140" y2="65" stroke="#F59E0B" stroke-width="2" marker-end="url(#arr25)"/><rect x="140" y="40" width="80" height="50" fill="#1E293B" rx="4" stroke="#10B981" stroke-width="1.5"/><text x="180" y="60" text-anchor="middle" fill="#10B981" font-size="9" font-weight="bold">Core Quant</text><text x="180" y="75" text-anchor="middle" fill="#94A3B8" font-size="7">Pricing, Risk, ML</text><line x1="220" y1="65" x2="250" y2="65" stroke="#F59E0B" stroke-width="2" marker-end="url(#arr25)"/><rect x="250" y="40" width="80" height="50" fill="#1E293B" rx="4" stroke="#F59E0B" stroke-width="1.5"/><text x="290" y="60" text-anchor="middle" fill="#F59E0B" font-size="9" font-weight="bold">Integration</text><text x="290" y="75" text-anchor="middle" fill="#94A3B8" font-size="7">Full stack mastery</text><line x1="330" y1="65" x2="350" y2="65" stroke="#F59E0B" stroke-width="2" marker-end="url(#arr25)"/><defs><marker id="arr25" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#F59E0B"/></marker></defs><rect x="350" y="35" width="35" height="60" fill="#EF4444" opacity="0.2" rx="4" stroke="#EF4444" stroke-width="1.5"/><text x="367" y="60" text-anchor="middle" fill="#EF4444" font-size="8" font-weight="bold">PM</text><text x="367" y="75" text-anchor="middle" fill="#94A3B8" font-size="6">Leader</text><text x="70" y="120" text-anchor="middle" fill="#B862ED" font-size="8">Lessons 1-10</text><text x="180" y="120" text-anchor="middle" fill="#10B981" font-size="8">Lessons 11-19</text><text x="290" y="120" text-anchor="middle" fill="#F59E0B" font-size="8">Lessons 20-24</text><text x="367" y="120" text-anchor="middle" fill="#EF4444" font-size="8">L25</text><text x="200" y="150" text-anchor="middle" fill="#94A3B8" font-size="9">You\'ve completed the journey from foundation to integration</text><text x="200" y="170" text-anchor="middle" fill="#F59E0B" font-size="10" font-weight="bold">Next: Risk Management, applying everything to protect capital</text></svg>',
+      { type: 'comparison', title: 'Which One Sounds Like You?', rows: [{ label: '“What’s it worth?”', value: 'Derivatives quant', explain: 'You like puzzles with one right answer.' }, { label: '“What’s the pattern?”', value: 'Systematic quant', explain: 'You like to build things and test them.' }, { label: '“What could go wrong?”', value: 'Risk quant', explain: 'You read the rules before you play.' }], sentiment: 'positive' },
       {
-        hint: 'Press each block of this path, from Foundation on the left across to PM on the right. Every one carries the lesson numbers that built it, and I will tell you what that stage still cannot do on its own.',
-        recap: 'Hold on to the chain from step 5: a signal worth 3% gross alpha leaves portfolio construction at 2.8%, then execution takes another 0.6%, and 2.2% is what you actually keep. More than a quarter of the edge is gone and the research never made a single mistake. Lesson 9 put the same point in dollars, the identical $100 million block costing $1,500,000 as a market order and $100,000 through Implementation Shortfall. That is the capstone in one line: your maths only pays out through the weakest stage it has to pass through, so integration is not a finishing touch, it is where the money survives or does not.',
+        recap: 'Good math isn’t enough. Test it, trade it cheaply, and never bet so much that one bad month ends you.',
       }
     ),
 
@@ -7969,24 +7494,24 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag & Sort
-    ds('Order the quantitative finance decision pipeline from start to finish:',[
-      'Signal research: identify predictive factors using ML, factor models, and alternative data',
-      'Return forecasting: combine signals with Bayesian uncertainty estimation (Black-Litterman)',
-      'Portfolio construction: optimize weights accounting for copula-aware risk and constraints',
-      'Execution: implement trades using IS/VWAP algorithms, minimizing market impact',
-      'Risk monitoring: track regime probabilities, tail risk, and model performance in real-time',
-      'Feedback: use realized P&L and execution data to update models and improve the pipeline'
+    ds('Put it all together. What do you do first?',[
+      'Find an idea',
+      'Test it on days it’s never seen',
+      'Pick how much to buy',
+      'Buy it slowly',
+      'Watch your risk every day',
+      'Fix it when things change'
     ]),
 
     // Step 13, Scenario
-    sc('Your quant fund\'s model shows attractive alpha in backtesting, uses Bayesian estimation, optimizes with Black-Litterman, and accounts for transaction costs. But during a live drawdown, the Bayesian regime model shifts to P(Bear) = 80%. What should you do?',[
-      {label:'Stay the course, the model is well-constructed and will recover',outcome:'Even a well-constructed model can fail if the regime genuinely changes. An 80% bear probability means the expected return distribution has fundamentally shifted. Staying fully invested ignores the regime signal that you\'ve specifically built to detect these situations.',correct:false},
-      {label:'Reduce exposure proportionally to the regime shift, increase hedges, tighten risk limits, and monitor whether the drawdown is within the model\'s predicted bear-regime distribution, if losses exceed the bear regime\'s 99th percentile, the model itself may be wrong and further action is needed',outcome:'Correct. This is the integrated response: use the regime model (Bayesian) to size the response, use the risk framework (VaR under bear regime) to set limits, use execution algorithms (IS with low urgency to avoid panic selling) to implement the reduction, and monitor copula-aware tail risk. If losses exceed even the bear-regime prediction, model risk is materializing and you should reduce further. This graded, framework-consistent response is what separates professional risk management from either panic or complacency.',correct:true},
-      {label:'Sell everything and go to cash',outcome:'Going to 100% cash when P(Bear) = 80% means the 20% probability of bull continuation is completely ignored. It also incurs enormous transaction costs (selling the entire portfolio and eventually rebuying). The graded response, reducing proportionally, not entirely, captures the probabilistic nature of the regime signal.',correct:false}
+    sc('You have a good plan, but it’s losing money. Now your model says there’s an 80% chance that a bad market is here. What do you do?',[
+      {label:'Don’t change a thing, because it’s a good plan',outcome:'Good plans break when the world changes. That’s how the genius fund went down.',correct:false},
+      {label:'Cut your bets, and check what changed',outcome:'Right. You’re still in the game, and you’ll live to trade another day.',correct:true},
+      {label:'Bet more, so you can win it all back',outcome:'That’s the fastest way to lose everything. One more bad week, and you’re done.',correct:false}
     ]),
 
     // Step 14, Slider
-    sl('In a well-integrated quant system, what percentage of gross alpha is typically preserved after execution costs and risk management?',20,90,65,'%'),
+    sl('You have $10, and you borrow $90. You buy $100 of stock. How big a drop would wipe you out?', 1, 50, 10, '%', '10% of $100 is $10. That’s all of your own money, gone.'),
 
     // Step 15, True/False
     tf([
@@ -8010,15 +7535,15 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 17, Applied Scenario
-    q('You\'re interviewing for a quant position. The interviewer asks: "What is the single most important lesson from the history of quantitative finance failures?" What is the best answer?',
+    q('What’s the biggest lesson from the fund that lost $4.6 billion?',
       [
-        'Models should never be trusted',
-        'Every model has assumptions that define its domain of validity. The most dangerous moment is when you use a model beyond its valid domain, when you trust the outputs without understanding the conditions under which the model breaks. LTCM, the CDO crisis, and every major quant failure share this pattern: mathematically correct models applied to situations that violated their assumptions',
-        'Only simple models should be used',
-        'Quant finance is too risky to practice'
+        'Don’t hire anybody who’s won a Nobel Prize',
+        'Don’t bet so much that you can’t be wrong',
+        'Only buy things from your own country',
+        'Math is useless when it comes to money'
       ],
       1,
-      'This is the meta-lesson that unifies LTCM (risk-neutral pricing assumes hedging is possible), the CDO crisis (Gaussian copula assumes no tail dependency), the Flash Crash (market microstructure models assume committed liquidity), and countless smaller failures. The models were all mathematically correct. They failed because they were applied beyond their domain of validity. The great quant understands both the model AND its boundaries, and never confuses mathematical elegance with real-world truth.'
+      'Their idea wasn’t crazy. But they borrowed so much that they couldn’t wait for the gaps to close.'
     ),
 
     // Step 18, Simulation Finale
@@ -8060,7 +7585,7 @@ const lessons: PathwayLesson[] = [
     // ═══════════════════════════════════════════
 
     // Step 19, Summary Cards
-    summaryCards('Quantitative Analysis Advanced Capstone', [
+    summaryCards('Two Nobel Prizes, and It Still Broke', [
       { takeaway: 'Integrated mastery connects all quant disciplines into a unified framework', detail: 'Stochastic calculus → pricing → hedging → execution → portfolio construction → risk management. Each stage depends on the others. Bayesian methods manage uncertainty throughout. Copulas capture dependency. Technology amplifies every layer. The value is in the integration, not the individual components.' },
       { takeaway: 'Every major quant failure resulted from using models beyond their valid domain', detail: 'LTCM: risk-neutral pricing without liquidity. CDO crisis: Gaussian copula without tail dependency. Flash Crash: microstructure models without commitment. The meta-lesson: understand your model\'s assumptions as deeply as its mathematics, because the assumptions define when the model destroys rather than creates value.' },
       { takeaway: 'The future of quant finance belongs to those who combine mathematical depth with technological fluency', detail: 'Quantum computing, AI/ML, and alternative data are expanding the quant toolkit exponentially. But the mathematical foundation, probability, stochastic calculus, measure theory, Bayesian statistics, and optimization, remains the essential core that gives all technology its purpose. Your journey continues in Risk Management.' }
@@ -8068,7 +7593,7 @@ const lessons: PathwayLesson[] = [
 
     // Step 20, What's Next
     whatsNext(
-      'Quantitative Analysis Advanced Capstone',
+      'Two Nobel Prizes, and It Still Broke',
       'Risk Management',
       'Apply everything you\'ve learned to the practice of protecting capital, Value at Risk, Expected Shortfall, stress testing, regulatory frameworks, and the integrated risk management systems that keep quantitative strategies safe in all market conditions.',
       15

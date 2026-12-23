@@ -159,10 +159,11 @@ import type { NativeChoiceStep, NativeFigures, NativeLesson, NativeTrueFalseStep
  * THE TWO REAL FIGURES (IRS, dated). "59 and a half" is real too, from the same IRS page; it is spelled out,
  * so the pin's figure regex never sees it (reviewed by hand). "50 cents for every $1" is the SEC's own
  * example shape (investor.gov "First Job"); the dollar amounts it is applied to are examples.
- * RE-CHECK each January: the IRA limit is a 2026 figure and every screen that shows it says "2026".
+ * RE-CHECK each January: the IRA limit is a 2027 figure (moved from 2026 on 2026-12-23; the IRS kept it at
+ * $7,500) and every screen that shows it says "2027".
  */
-/** IRS "Retirement topics: IRA contribution limits" and IR-2025-111: for 2026, all IRAs together. */
-export const IRA_LIMIT_2026 = 7500;
+/** IRS, 2027 limits (announced November 2026; unchanged from 2026), all IRAs together. */
+export const IRA_LIMIT_2027 = 7500;
 /** IRS "Retirement topics: Exceptions to tax on early distributions": the additional tax before 59 and a half. */
 export const EARLY_EXTRA_PCT = 10;
 
@@ -725,7 +726,7 @@ const s6: NativeChoiceStep = {
 
 /* ── Screen 7: the IRA ───────────────────────────────────────────────────────────────────────── */
 // IRS "IRAs" (where to open one); IRS Pub 590-A (compensation is what you earn from working; self-employment
-// counts; interest and dividends do not); IRS IRA contribution limits ($7,500 for 2026, or what you earned
+// counts; interest and dividends do not); IRS IRA contribution limits ($7,500 for 2027, or what you earned
 // if less; no age limit). "Up to what you earned by working": the IRS rule is a ceiling, not where the
 // dollars came from. The one account rule a 13 year old can use.
 const s7: MobileDeck = {
@@ -741,7 +742,7 @@ const s7: MobileDeck = {
         kind: 'toggle',
         title: 'One you open yourself',
         artKey: ART,
-        footer: 'Source: the IRS, the US tax agency, for 2026.',
+        footer: 'Source: the IRS, the US tax agency, for 2027.',
         states: [
           {
             chip: 'Open one',
@@ -777,12 +778,12 @@ const s7: MobileDeck = {
           {
             chip: 'The limit',
             frame: 'driveway',
-            // One dated limit on screen, the IRS's own 2026 figure (the footer says "for 2026"). "No age limit" alone,
+            // One dated limit on screen, the IRS's own 2027 figure (the footer says "for 2027"). "No age limit" alone,
             // after chip 1's "you open yourself", taught a 13 year old to open one alone; the adult part (FINRA)
             // is taught here, before statement 3 on screen 14 tests it (fix round).
             caption: "There's a yearly limit, and never more than you earned. No age limit: for a teen, an adult opens it.",
-            a11y: "Deon's gold case glints under a label: the 2026 limit is 7,500 dollars a year.",
-            labels: [lbl('name', `2026: ${usd(IRA_LIMIT_2026)}`, at(25, 13), 'accent')],
+            a11y: "Deon's gold case glints under a label: the 2027 limit is 7,500 dollars a year.",
+            labels: [lbl('name', `2027: ${usd(IRA_LIMIT_2027)}`, at(25, 13), 'accent')],
             cast: [here('sid', SID), here('case-gold-full', GOLD), { actor: 'glint', do: 'play', at: at(37, 41), atMs: 200 }],
           },
         ],
@@ -1032,12 +1033,12 @@ const s11: NativeChoiceStep = {
     cast: [here('sid', SID), here('case-gold-full', GOLD), here('case-orchid-full', ORCHID), here('coin-d1', at(38, 34)), here('coin-d2', at(50, 34))],
   },
 };
-// Screen 7's rule on new numbers (IRS Pub 590-A; the 2026 limit). Each wrong option is a real slip: $2,050
+// Screen 7's rule on new numbers (IRS Pub 590-A; the 2027 limit). Each wrong option is a real slip: $2,050
 // counts the dividend, $7,500 forgets the earned-money ceiling, $50 counts only the dividend.
 const s12: NativeChoiceStep = {
   type: 'quiz',
-  question: `Example: in 2026, Sid earns ${usd(SID_PAY)} working at Moon Tees and gets ${usd(SID_DIV)} in dividends. What's the most he can put in an IRA?`,
-  options: [usd(SID_PAY), usd(SID_PAY + SID_DIV), usd(IRA_LIMIT_2026), usd(SID_DIV)],
+  question: `Example: in 2027, Sid earns ${usd(SID_PAY)} working at Moon Tees and gets ${usd(SID_DIV)} in dividends. What's the most he can put in an IRA?`,
+  options: [usd(SID_PAY), usd(SID_PAY + SID_DIV), usd(IRA_LIMIT_2027), usd(SID_DIV)],
   correct: 0,
   explanation: `Only money earned by working counts, so ${usd(SID_PAY)}. Dividends don't count, and he can't put in more than he earned.`,
   explainWhenRight: true,
@@ -1143,7 +1144,7 @@ const challenge: ChallengeQuestion[] = [
  */
 export const figures: NativeFigures = {
   real: [
-    { figure: usd(IRA_LIMIT_2026), source: 'https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits' },
+    { figure: usd(IRA_LIMIT_2027), source: 'https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500' },
     { figure: pct(EARLY_EXTRA_PCT), source: 'https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-tax-on-early-distributions' },
   ],
   examples: [
@@ -1161,9 +1162,9 @@ export const lesson: NativeLesson = {
   key: 'investing-fundamentals:10',
   // The raw courseIndex lesson this replaces. If the web lesson changes, the fingerprint stops matching, the
   // app falls back to the synced lesson and native-lesson-pin fails printing the new value.
-  source: { fingerprint: '829e0485', title: 'Investment Account Types', reviewedAt: '2026-10-17' },
+  source: { fingerprint: 'c8b5af67', title: 'Free Money From Your Job', reviewedAt: '2026-12-23' },
   num: 10,
-  title: 'Investment Account Types',
+  title: 'Free Money From Your Job',
   // 50, the source lesson's xp, so the part shares and "Collect +50 XP" do not move.
   xp: 50,
   steps: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14],

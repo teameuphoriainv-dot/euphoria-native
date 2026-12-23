@@ -6,8 +6,9 @@ export type NumberLineSpec = {
   max: number;
   target: number;
   tolerance: number;
-  /** Production's authored slider uses a one-unit step, even for large ranges. */
   step?: number;
+  /** Where the handle waits before the first move. Without one, the middle. */
+  start?: number;
   unit?: string;
   explanation?: string;
   ticks?: number[];
@@ -22,12 +23,15 @@ function snapped(value: number, spec: NumberLineSpec) {
   return clamp(spec.min + Math.round((value - spec.min) / step) * step, spec);
 }
 
-/** Mirrors the production slider's rounded-midpoint starting position. */
+/**
+ * Where the handle starts. A lesson's slider always names its `start`: from the middle, Submit without a
+ * thought was already right on more than half of them (measured on the website, 2026-12-23).
+ */
 export function initialNumberLineValue(spec: NumberLineSpec) {
-  return clamp(Math.round((spec.min + spec.max) / 2), spec);
+  return clamp(spec.start ?? Math.round((spec.min + spec.max) / 2), spec);
 }
 
-/** Converts a continuous horizontal gesture into the production one-unit stepped value. */
+/** Converts a continuous horizontal gesture into a stepped value. */
 export function numberLineValueAtX(x: number, width: number, spec: NumberLineSpec) {
   if (!Number.isFinite(width) || width <= 0) return initialNumberLineValue(spec);
   const boundedX = Math.max(0, Math.min(width, x));

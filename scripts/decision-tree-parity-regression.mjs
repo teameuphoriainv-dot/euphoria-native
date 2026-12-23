@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Focused production-49e parity contract for IF1 screen 17's decision tree. */
+/** Focused parity contract for IF1's decision tree, the last screen of its course lesson. */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -18,9 +18,9 @@ const {
 
 const [lesson] = await loadCourseLessons('investing-fundamentals');
 const screenIndex = lesson.steps.findIndex((step) => step.type === 'decisionTree');
-// Authored screen 17 on web; 16 here since 2026-09-30, when `stakesCard` (authored screen 2) was
-// retired at the loader (courseIndex.ts). Every lesson's screens after position 1 shifted by one.
-assert.equal(screenIndex, 15, 'IF1 decision tree must remain authored screen 17, i.e. native screen 16 with the stakes card retired');
+// Screen 16 until 23 Dec 2026, when all 300 lessons were rewritten on the website: the lesson was cut to nine screens and still ends here.
+assert.equal(screenIndex, 8, 'IF1 decision tree must remain screen 9 of the course lesson');
+assert.equal(lesson.steps.length, 9, 'IF1 course lesson must end on its decision tree');
 
 const tree = lesson.steps[screenIndex];
 assert.equal(tree.type, 'decisionTree');
@@ -65,4 +65,4 @@ assert.ok(/<DecisionTree[\s\S]*?onComplete=\{\(passed\)[\s\S]*?captureSolved\(tr
 assert.ok(/post_solve_button[\s\S]*?'see results'/.test(nativeDriver),
   'the native evidence driver must recognize production\'s terminal decision-tree CTA');
 
-console.log('decision-tree parity regression passed — IF1 screen 17 behavior matches production 49e');
+console.log('decision-tree parity regression passed — IF1 screen 9 behavior matches production');

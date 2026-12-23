@@ -26,12 +26,17 @@ import { applyPlacement } from '../mobile-lesson/parts/placements';
 import { STEP_TEXT_BUDGET, shortenField, shortenHookFact, shortenOptions, shortenPrompt } from '../mobile-lesson/question';
 import { fixedChallenge, fixedStep } from '../mobile-lesson/question-fixes';
 import { stepId } from '../mobile-lesson/stepId';
+import { resolveLabLessons } from '../lab-lessons/index';
+import { loadGraphs } from '../lesson-graphs';
 import { resolveNativeLessons } from '../native-lessons/index';
 import type { NativeLesson } from '../native-lessons/types';
+import { trimClosingRun } from '../pathway/story/closingRun';
+import { cutSteps } from '../pathway/story/cuts';
+import type { PlayableStep } from '../pathway/story/types';
 import { withVoxels } from '../voxel-native/weave';
 import { segmentsOf } from '../lesson-segments';
 import { expandSteps } from '../lesson-steps';
-import type { LessonStep, PathwayLesson } from './types';
+import type { GraphModel, LessonStep, PathwayLesson } from './types';
 
 // ─── Course catalogue + loader ──────────────────────────────────────────────
 
@@ -194,7 +199,9 @@ export function deckDerivationCount(): number {
   return deckDerivations;
 }
 
-function mobileSteps(authored: LessonStep[], courseId: string, lessonNum: number): LessonStep[] {
+function mobileSteps(authored: LessonStep[], courseId: string, lessonNum: number, graph?: GraphModel): LessonStep[] {
+  // One recipe a lesson, for its first graph: the website's rule (graph/recipes).
+  const graphAt = authored.findIndex((s) => (s as { type?: string }).type === 'interactiveGraph');
   // Every step goes through here: a lesson with no heavy step still has questions to shorten.
   return authored.map((step, index) => {
     /*
@@ -207,17 +214,15 @@ function mobileSteps(authored: LessonStep[], courseId: string, lessonNum: number
     if (!isHeavyStep(step)) return withShorterQuestions(step);
     deckDerivations += 1;
     const id = stepId(courseId, lessonNum, index, step);
-    const deck = deriveDeck(step, id);
+    const deck = deriveDeck(step, id, index === graphAt ? graph : undefined);
     // A null deck cannot happen for a heavy step, and mobile-deck-audit.mjs fails the build if
     // one ever does. Keeping the authored step is the safe fallback: long, but never blank.
     if (!deck) return step;
     /*
-     * Hand-placed parts (dial, lever, scene) go in HERE, after derivation, and are handed the RAW
-     * authored steps. Measured during the lever review: fed the already-wrapped steps (mobileDeck
-     * objects with no sliders or insights), buildLever returned null and the guess card silently
-     * stayed. `authored` is also the array `index` counts in, so the placement key and stepId agree.
-     * No placement for this position returns the same deck object, so every other deck is untouched
-     * (scripts/deck-derive-polish-pin.mjs checks that identity over all 721).
+     * Hand-placed parts (mobile-lesson/placements.ts) go in HERE, after derivation, and are handed the
+     * RAW authored steps: `authored` is the array `index` counts in, so the placement key and stepId
+     * agree. No placement for this position returns the same deck object, so every other deck is
+     * untouched (scripts/deck-derive-polish-pin.mjs checks that identity over all of them).
      */
     return applyPlacement(deck, id, authored) as unknown as LessonStep;
   });
@@ -317,23 +322,23 @@ export function withMobileDecks(
   lessons: PathwayLesson[],
   courseId: string,
   natives: Map<number, NativeLesson> = new Map(),
+  { graphs = {}, labs = new Map() }: { graphs?: Record<number, GraphModel>; labs?: Map<number, LessonStep[]> } = {},
 ): PathwayLesson[] {
   return lessons.map((lesson) => {
     const authored = lesson.steps;
     const out = { ...lesson };
     const native = natives.get(lesson.num);
+    const lab = labs.get(lesson.num);
     // A native lesson's challenge replaces the synced one; otherwise any app-only fixes apply to it.
     out.challenge = native ? native.challenge : fixedChallenge(courseId, lesson.num, lesson.challenge);
     Object.defineProperty(out, 'steps', {
       enumerable: true,
       configurable: true,
       get() {
-        // A copy of the native array, so nothing downstream can edit the data module's own list.
-        const plain = native
-          ? (native.steps.slice() as unknown as LessonStep[])
-          : withCappedPractice(mobileSteps(authored, courseId, lesson.num));
-        // Last, so a hands-on card lands on the lesson exactly as the learner gets it (voxel-native/weave.ts).
-        const steps = withVoxels(plain, courseId, lesson.num, !!native);
+        // The website's order of preference: its hands-on lesson, then the story, then the course lesson.
+        const steps = lab ? lab.slice()
+          : native ? storySteps(native, courseId)
+            : withVoxels(withCappedPractice(mobileSteps(authored, courseId, lesson.num, graphs[lesson.num])), courseId, lesson.num, false);
         // Redefined on `out`, not `this`, so a read through a prototype or proxy still memoizes
         // on the lesson itself instead of deriving again on every read.
         Object.defineProperty(out, 'steps', { value: steps, enumerable: true, configurable: true, writable: true });
@@ -344,6 +349,16 @@ export function withMobileDecks(
   });
 }
 
+/**
+ * A story lesson as the learner plays it: the voxel card goes in first, because its row counts the
+ * steps as written, then the website's own cuts are made (the second telling of an idea, and most of
+ * the questions at the end). Copied rules, so the two products leave out the same screens.
+ */
+function storySteps(native: NativeLesson, courseId: string): LessonStep[] {
+  const woven = withVoxels(native.steps as unknown as LessonStep[], courseId, native.num, true);
+  return trimClosingRun(cutSteps(native.key, woven as unknown as PlayableStep[]).steps) as unknown as LessonStep[];
+}
+
 /** Lazily load the 25 lessons for a course. Resolves to [] for an unknown id. */
 export function loadCourseLessons(courseId: string): Promise<PathwayLesson[]> {
   const hit = lessonCache.get(courseId);
@@ -352,8 +367,10 @@ export function loadCourseLessons(courseId: string): Promise<PathwayLesson[]> {
    * resolveNativeLessons reads the RAW lessons (before any wrapping) to fingerprint them, never
    * rejects, and returns an empty map without importing anything for a course with no native lesson.
    */
-  const p = loadCourseLessonsUncached(courseId).then(async (lessons) =>
-    withMobileDecks(lessons, courseId, await resolveNativeLessons(courseId, lessons)));
+  const p = loadCourseLessonsUncached(courseId).then(async (lessons) => {
+    const [natives, graphs, labs] = await Promise.all([resolveNativeLessons(courseId, lessons), loadGraphs(courseId), resolveLabLessons(courseId)]);
+    return withMobileDecks(lessons, courseId, natives, { graphs, labs });
+  });
   lessonCache.set(courseId, p);
   // Evict on failure so a retry can genuinely retry.
   void p.catch(() => lessonCache.delete(courseId));

@@ -115,7 +115,7 @@ for (const course of COURSES) {
   }
 }
 
-assert.equal(scenarios, 273, `expected 273 scenario steps, found ${String(scenarios)}`);
+assert.equal(scenarios, 272, `expected 272 scenario steps, found ${String(scenarios)}`);
 assert.ok(choices > scenarios * 2, 'scenario coverage did not reach the authored choices');
 
 console.log(`scenario feedback regression: PASS — ${String(scenarios)} scenarios, ${String(choices)} option outcomes`);

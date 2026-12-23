@@ -6,29 +6,27 @@
 // reading the schema. A type in types.ts that never appears in the data will
 // NOT be listed here.
 //
-// 20 distinct types across 4050 steps in 300 lessons.
+// 18 distinct types across 2459 steps in 300 lessons.
 // ============================================================================
 
 /** Every step type present in the curriculum, most frequent first. */
 export const STEP_TYPES = [
-  'quiz',
   'teachingSlide',
   'microCheck',
   'hookOpener',
-  'stakesCard',
   'interactiveGraph',
-  'fillBlank',
+  'quiz',
   'scenario',
-  'trueFalse',
-  'tapReveal',
   'dragSort',
-  'match',
   'slider',
-  'keyTermsCards',
+  'fillBlank',
   'progressiveCalc',
   'buildIt',
+  'match',
+  'trueFalse',
   'calculator',
   'explorable',
+  'tapReveal',
   'concept',
   'decisionTree',
 ] as const;
@@ -37,24 +35,22 @@ export type StepType = (typeof STEP_TYPES)[number];
 
 /** Occurrence count per step type across all 12 courses. */
 export const STEP_TYPE_COUNTS: Record<StepType, number> = {
-  'quiz': 441,
   'teachingSlide': 432,
   'microCheck': 312,
   'hookOpener': 300,
-  'stakesCard': 300,
-  'interactiveGraph': 289,
-  'fillBlank': 281,
-  'scenario': 273,
-  'trueFalse': 273,
-  'tapReveal': 248,
-  'dragSort': 231,
-  'match': 201,
-  'slider': 199,
-  'keyTermsCards': 186,
+  'interactiveGraph': 294,
+  'quiz': 274,
+  'scenario': 272,
+  'dragSort': 211,
+  'slider': 183,
+  'fillBlank': 63,
   'progressiveCalc': 44,
   'buildIt': 29,
+  'match': 25,
+  'trueFalse': 6,
   'calculator': 4,
   'explorable': 4,
+  'tapReveal': 3,
   'concept': 2,
   'decisionTree': 1,
 };
@@ -63,6 +59,6 @@ export const STEP_TYPE_COUNTS: Record<StepType, number> = {
 export const CURRICULUM_STATS = {
   courses: 12,
   lessons: 300,
-  steps: 4050,
-  distinctStepTypes: 20,
+  steps: 2459,
+  distinctStepTypes: 18,
 } as const;

@@ -59,7 +59,7 @@ export const tf = (statements: { s: string; a: boolean }[]): TrueFalseStep => ({
 export const m = (title: string, pairs: [string, string][]): MatchStep => ({ type: 'match', title, pairs });
 export const sl = (question: string, min: number, max: number, correct: number, unit: string, explanation?: string): SliderStep => ({ type: 'slider', question, min, max, correct, unit, ...(explanation ? { explanation } : {}) });
 export const sc = (situation: string, choices: { label: string; outcome: string; correct: boolean }[]): ScenarioStep => ({ type: 'scenario', situation, choices });
-export const bi = (title: string, instruction: string, slots: { label: string; options: string[]; correct: number }[]): BuildItStep => ({ type: 'buildIt', title, instruction, slots });
+export const bi = (title: string, instruction: string, slots: { label: string; options: string[]; correct: number; why?: string }[]): BuildItStep => ({ type: 'buildIt', title, instruction, slots });
 export const pc = (title: string, calcSteps: ProgressiveCalcStep['calcSteps']): ProgressiveCalcStep => ({ type: 'progressiveCalc', title, calcSteps });
 export const vi = (description: string, question: string, options: string[], correct: number): VisualInteractiveStep => ({ type: 'visualInteractive', description, question, options, correct });
 export const cq = (question: string, options: string[], correct: number, explanation: string): ChallengeQuestion => ({ question, options, correct, explanation });

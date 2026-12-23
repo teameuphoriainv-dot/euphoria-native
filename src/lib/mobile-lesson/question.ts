@@ -26,36 +26,31 @@
  */
 import { BUDGET_GRACE, compress, sentences } from './compress';
 
-/** Budgets, from what actually fits a 393pt screen without the options falling below the fold. */
+/**
+ * Budgets, from what fits a phone without the options falling below the fold.
+ *
+ * The prompt was 130 until 2026-12-23, when a question ran to 300 and more and cutting it was the
+ * lesser harm. The website's questions have since been rewritten to be read whole (median 105, longest
+ * 197 with a scenario's setup), and cutting one can only lose something it needs. So every number here
+ * is a ceiling just above the longest one written, for a lesson that is not up to date yet.
+ */
 export const QUESTION_BUDGET = {
-  /** A prompt that stays under about three lines. */
-  prompt: 130,
+  /** A question, or a scenario's situation: at most five lines. */
+  prompt: 200,
   /** An option that stays on one or two lines. */
   option: 70,
 } as const;
 
-/**
- * Budgets for the other text-heavy steps, measured the same way.
- *
- * HOOK OPENER is the first screen of all 300 lessons and the worst offender left in the corpus:
- * `fact` runs to a median of 338 characters with a longest of 894, on a screen that also carries a
- * title, a chart and a button. `outcome` adds another 241 under it.
- *
- * STAKES DETAIL only renders when neither panel has an authored visual, but when it does it is two
- * paragraphs of about 305 characters each inside panels that already have to share one screen.
- *
- * VOCABULARY definitions are shown one per beat, so their median of 154 is survivable; the cap is
- * here for the tail, which reaches 288.
- */
+/** The same for the other steps with writing on them. */
 export const STEP_TEXT_BUDGET = {
-  /** The hook's hero statement. Long enough for a real statistic, short enough to land. */
-  fact: 150,
+  /** The hook's hero statement. */
+  fact: 160,
   /** What the lesson will give you. One sentence. */
   outcome: 110,
   /** One side of a stakes comparison. */
   stakesDetail: 150,
   /** One vocabulary definition, on its own beat. */
-  definition: 180,
+  definition: 190,
 } as const;
 
 /**

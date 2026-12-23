@@ -25,13 +25,8 @@ const DIR = 'src/lib/curriculum/courses';
 const norm = (s) => s.replace(/\\'/g, "'").replace(/\s+/g, ' ').trim().toLowerCase().replace(/\?+$/, '').trim();
 const all = (re, text) => [...text.matchAll(re)].map((m) => norm(m[1]));
 
-// These two repetitions exist in the canonical website source at origin/master. Native must keep
-// them while curriculum parity is the release requirement; fixing only this repo would create
-// content drift. Pin the exact upstream set so a third repetition still fails loudly.
-const EXPECTED_UPSTREAM_REPEATS = [
-  'personalFinance.ts lesson#13: "how much in federal grants goes unclaimed annually"',
-  'personalFinance.ts lesson#21: "what percentage of americans lack a will"',
-];
+// The website had two of these (personal-finance 13 and 21) until its rewrite of all 300 lessons on
+// 2026-12-23 removed them. None is allowed now.
 
 let lessons = 0;
 const repeats = [];
@@ -67,10 +62,7 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.ts'))) {
 }
 
 assert.ok(lessons > 250, `parsed only ${lessons} lessons — the L( split has drifted`);
-assert.deepEqual(
-  repeats, EXPECTED_UPSTREAM_REPEATS,
-  'checkpoint/body repetitions drifted from the exact known set in website origin/master',
-);
+assert.deepEqual(repeats, [], 'a question from the lesson is asked again word for word in its checkpoint');
 assert.deepEqual(withinBody, [], 'the same question is asked twice inside one lesson body (N5)');
 
-console.log(`lesson-question-pin: OK — ${lessons} lessons, ${repeats.length} exact upstream repeats pinned, no additional duplicates.`);
+console.log(`lesson-question-pin: OK — ${lessons} lessons, no question asked twice.`);

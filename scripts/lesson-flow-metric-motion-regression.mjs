@@ -9,6 +9,10 @@ import { COURSES, loadCourseLessons } from '../src/lib/curriculum/courseIndex.ts
  * at the loader (courseIndex.ts); its "with" visual is folded onto the next teaching slide under that
  * key and reaches the phone as a deck chart card, and its "without" visual is gone by the owner's
  * decision. Stakes cards were mostly flow and metric pairs, hence the large drop below.
+ *
+ * RE-MEASURED 2026-12-23, after the website rewrote all 300 lessons: flows 308 -> 223, their nodes
+ * 1,445 -> 828, the longest 27 -> 7, big-number cards 149 -> 10. The rewrite cut every chain of steps
+ * to what fits one look and turned most lone numbers into charts the learner moves.
  */
 const visualKeys = ['visual', 'diagramVisual', 'withVisual', 'withoutVisual', 'stakesVisual'];
 const coverage = {
@@ -40,8 +44,8 @@ for (const course of COURSES) {
 
 assert.deepEqual(
   coverage,
-  { flows: 308, flowNodes: 1445, maxFlowNodes: 27, metrics: 149, metricSprites: 120 },
-  'live-49e flow/metric corpus coverage drifted',
+  { flows: 223, flowNodes: 828, maxFlowNodes: 7, metrics: 10, metricSprites: 9 },
+  'flow/metric corpus coverage drifted',
 );
 
 let motion;
@@ -88,7 +92,7 @@ assert.deepEqual(
 assert.equal(
   motion.buildFlowMotionPlan(27, false, false).nodes.at(-1).signalDelay,
   6940,
-  'the 27-node corpus maximum no longer reaches its final destination on schedule',
+  'a 27-node flow, the longest ever written, no longer reaches its final destination on schedule',
 );
 
 const reducedFlow = motion.buildFlowMotionPlan(3, true, true);
@@ -102,4 +106,4 @@ assert.deepEqual(
   'Reduced Motion still schedules flow travel or arrival motion',
 );
 
-console.log('flow/metric motion regression: PASS — 403 flows, 1,824 nodes, 277 metrics');
+console.log(`flow/metric motion regression: PASS — ${coverage.flows} flows, ${coverage.flowNodes} nodes, ${coverage.metrics} metrics`);

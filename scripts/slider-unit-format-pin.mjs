@@ -26,6 +26,12 @@ for (const [unit, want] of CASES) {
   if (got !== want) failures.push(`unit ${JSON.stringify(unit)}: got "${got}", want "${want}"`);
 }
 
+// A money slider read "$5250" and "$1000000" until 2026-12-23.
+for (const [n, unit, want] of [[5250, '$', '$5,250'], [1_000_000, '$', '$1,000,000'], [0.5, '%', '0.5%'], [7.73, '$', '$7.73']]) {
+  const got = formatSliderValue(n, unit);
+  if (got !== want) failures.push(`${n} in ${JSON.stringify(unit)}: got "${got}", want "${want}"`);
+}
+
 let seen = 0;
 for (const c of raw.COURSES) {
   for (const l of await raw.loadCourseLessons(c.id)) {
@@ -45,4 +51,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`slider-unit-format-pin: ok (${CASES.length} fixtures, ${seen} corpus sliders)`);
+console.log(`slider-unit-format-pin: ok (${CASES.length + 4} fixtures, ${seen} corpus sliders)`);

@@ -16,6 +16,10 @@
 // report it. It also keeps the module free of React, the store and the curriculum, so the pin can
 // import it under `node --import ./scripts/ts-resolve-hooks.mjs`.
 //
+// ONE PART IS A REAL ANSWER. A lesson with nothing to split off (the website's hands-on lessons, and
+// courses that end on a graph with its own question: 21 lessons on 23 Dec 2026) comes back as a single
+// `learn`, and every caller treats that as an ordinary unsplit lesson: no part card, ring or label.
+//
 // NUMBERING. Everything here is in `lesson.tsx`'s runtime screen numbering: idx 0 is the warmup,
 // screens 1..total are `expandSteps(lesson.steps)`, total+1 is DONE and total+2 is STREAK. So
 // screen i corresponds to stepTypes[i - 1]. Nothing in here invents a new index.
@@ -26,8 +30,8 @@ export type SegmentKind = 'learn' | 'vocab' | 'practice';
  * One part of a lesson. `first`..`last` are runtime screen idx, inclusive, 1-based.
  *
  * A challenge-only practice has `first = total + 1`, `last = total` (zero screens) and
- * `challenge = true`: 16 lessons in the corpus end on their vocab or their last reading screen and
- * carry the mastery challenge as their whole practice. Representing that as an empty range rather
+ * `challenge = true`: 16 lessons in the corpus ended on their vocab or their last reading screen and
+ * carried the mastery challenge as their whole practice, until that round went (2026-12-23). Representing that as an empty range rather
  * than dropping it is what keeps "the challenge belongs to the last segment" true for every
  * lesson, so the XP share and the progress bar do not need a special case each.
  */

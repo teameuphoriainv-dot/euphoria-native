@@ -19,17 +19,16 @@
  * stays as ONE outer screen ... instead of distorting lesson progress". Same reasoning, same shape.
  */
 import type { AnimatedVisual } from '@/lib/curriculum';
-import type { Contribution } from './grow-math';
-import type { DialSpec } from './parts/dial';
-import type { LeverSpec } from './parts/lever';
-import type { ScenePartSpec } from './parts/scene';
-import type { BuildSpec, PredictSpec } from './clickthrough/types';
-import type { StageClipSpec } from './clickthrough/stage';
-import type { PlaceBuilt } from './clickthrough/place';
+import type { BuildSpec } from './clickthrough/types';
 import type { StorySpec } from './parts/story';
 import type { ToggleSpec } from './parts/toggle';
 import type { LedgerSpec } from './parts/ledger';
 import type { VoxelSpec } from '../voxel-native/spec';
+import type { GraphSpec } from './parts/graph';
+import type { AnswerSpec } from './parts/answer';
+
+/** A new word an idea card uses. Tapping it in the sentence says what it means. */
+export interface IdeaWord { term: string; definition: string; example?: string }
 
 /**
  * A pixel scene on a card.
@@ -53,110 +52,16 @@ export interface SceneSpec {
 }
 
 /**
- * The interactive pieces that replace the desktop graphs.
+ * Everything a learner can work on a card. Each kind has a line in `DeckInteractive`
+ * (deck-interactives.tsx) and one in `cardDrawsAtlas` (card-deck.tsx).
  *
- * All 289 `interactiveGraph` steps carry `chartData: []` -- not one of them has an authored data
- * point. Every chart on the web is generated from the `graphType` string plus slider defaults, so
- * replacing them on mobile discards no authored data whatsoever. What it discards is the slider,
- * which is a mouse affordance, and 282 of the 289 steps had one.
- *
- * `graphType` concentrates hard, which is why five kinds cover 96% of the corpus:
- *   comparison 199, timeline 38, exponential 20, pie 10, bar 7, everything else 15.
- */
-/*
- * THREE KINDS, AND THE REASON THERE ARE NOT MORE.
- *
- * The first draft of this union also had `weigh` (a balance the learner tips), `split` (tappable
- * pie slices) and `rank` (comparable bars), one for each of the graphType values in the corpus.
- * All three were removed unbuilt, because there is nothing to put in them: `chartData` is empty on
- * all 289 graph steps, so a pie has no slices and a bar chart has no bars anywhere in the data.
- * Building them would have meant inventing the magnitudes, which is the one thing this layer must
- * never do. The 10 pie steps and 7 bar steps get the insight stepper like everything else, and
- * their authored sentences are intact.
- *
- * Leaving the kinds declared but unreachable would have been worse than removing them: a type that
- * describes a capability the product does not have is a claim, and the next person to read it would
- * reasonably believe a pie card exists somewhere.
- */
-/*
- * How many graph steps land on each kind is printed by `scripts/mobile-deck-audit.mjs`. It used to
- * be written here as "256 of the 289", which stopped being true the day `guess` was added and kept
- * being read as current. Counts in a comment go stale; the audit does not.
+ * Seven derived and placed kinds went on 2026-12-23 (stepper, guess, reveal, growth lab, dial, lever,
+ * scene, and the stage, predict and place clips). They stood in for graphs the phone could not draw;
+ * it draws them now.
  */
 export type MobileInteractive =
-  /**
-   * The authored insights, one beat at a time.
-   * Named `timeline` because the beats are ordered, not because the content is chronological.
-   */
-  | { kind: 'timeline'; prompt: string; moments: { label: string; detail: string; sprite?: string }[] }
-  /**
-   * Compound growth the learner steps through, wherever the sliders are unambiguous: a money
-   * amount and a rate of RETURN (see `isRate` in interactives.ts). The value on screen is
-   * `growValue` in grow-math.ts.
-   */
-  | {
-      kind: 'grow';
-      prompt: string;
-      startLabel: string;
-      /** The authored label of the rate slider, kept so graph-interactive-truth-pin.mjs can deny-list it. */
-      rateLabel: string;
-      start: number;
-      ratePercent: number;
-      /**
-       * How `start` is paid in, read from the money label. 'monthly' and 'yearly' compound as a
-       * stream of deposits; before this field all ten such cards were compounded as one deposit.
-       */
-      contribution: Contribution;
-      maxYears: number;
-      verdict: string;
-    }
-  /** Press to uncover the point. The fallback when a step has no usable insight. */
-  | { kind: 'reveal'; prompt: string; hidden: string; scene: SceneSpec }
-  /**
-   * Guess the figure. The learner picks the missing number out of an authored sentence, then sees
-   * the sentence in full.
-   *
-   * 90% of graph steps have an insight that leads with a figure, which is what makes this possible
-   * without inventing anything. The SENTENCE and the REAL figure are both the author's. The two
-   * wrong options are arithmetic variants of the real one, they are never presented as true, and
-   * the authored sentence is shown in full immediately afterwards.
-   */
-  | {
-      kind: 'guess';
-      prompt: string;
-      /** The authored sentence with the figure replaced by a blank. */
-      masked: string;
-      /** The figure exactly as the author wrote it. */
-      answer: string;
-      /** The answer plus two arithmetic variants, in a fixed order. */
-      options: string[];
-      /** The authored sentence, whole. */
-      full: string;
-      scene: SceneSpec;
-    }
-  /*
-   * THE HAND-PLACED PARTS. None of these is ever produced by `deriveDeck`: each is put on one named
-   * step by `applyPlacement` (parts/placements.ts), which the wrapped loader calls after deriving.
-   * Each has a dispatch line in `DeckInteractive` (deck-interactives.tsx); without it the card
-   * renders bare, which is the failure the THREE KINDS note above describes.
-   *
-   * The scene part is `ScenePartSpec`, NOT the `SceneSpec` at the top of this file: that one is the
-   * pixel art on a card and has no `kind`, so putting it here would break the discriminated union
-   * (every `spec.kind` narrowing in the renderer and the audits would stop compiling).
-   */
-  | DialSpec
-  | LeverSpec
-  | ScenePartSpec
-  /*
-   * THE ATLAS CLIPS (clickthrough/*). Same hand-placed contract as the parts above. Stage and Place
-   * are their builders' superset types (a pictograph carries its sprite and unit key in `mark`),
-   * because the kit's bare StageSpec/PlaceSpec have no field for them and a pictograph without its
-   * unit key shows marks with no real number behind them.
-   */
-  | StageClipSpec
-  | PredictSpec
+  /* THE BUILD-UP CLIP (clickthrough/buildup.ts), put on two slides by hand (parts/placements.ts). */
   | BuildSpec
-  | PlaceBuilt
   /*
    * THE NATIVE-LESSON CARDS (parts/story.ts, parts/toggle.ts, parts/ledger.ts). Never derived and
    * never placed: they appear only in hand-written native lessons (src/lib/native-lessons), which the
@@ -170,7 +75,14 @@ export type MobileInteractive =
    * THE VOXEL PIECES (lib/voxel-native/spec.ts): the website's hands-on 3D pixel art scenes, run by
    * Atlas. Never derived: placed by hand (parts/placements.ts) or written into a native lesson.
    */
-  | VoxelSpec;
+  | VoxelSpec
+  /*
+   * THE WEBSITE'S OWN SCREENS (2026-12-23): a graph drawn from its recipe (parts/graph.ts) and a sum the
+   * learner types the answer to (parts/answer.ts). A recipe arrives with the synced lessons, so these
+   * two are what an `interactiveGraph` step and a lab lesson become.
+   */
+  | GraphSpec
+  | AnswerSpec;
 
 /**
  * One card in a deck.
@@ -181,7 +93,7 @@ export type MobileInteractive =
  */
 export type MobileCard =
   /** The teach card. One idea, one sentence, one picture. */
-  | { kind: 'idea'; title: string; body: string; scene: SceneSpec }
+  | { kind: 'idea'; title: string; body: string; words?: IdeaWord[]; scene: SceneSpec }
   /** One piece of vocabulary, said plainly. Replaces the web's 4-term highlight block. */
   | { kind: 'term'; term: string; plain: string; scene: SceneSpec }
   /** The replacement for a desktop graph. */
@@ -196,6 +108,8 @@ export type MobileCard =
    * counting 6 rendered against 11 authored.
    */
   | { kind: 'chart'; title: string; visual?: AnimatedVisual; svg?: string }
+  /** A voxel scene held at one point, with a line under it: one beat of a lab lesson's film. */
+  | { kind: 'picture'; title?: string; demo: string; p: number; from?: number; caption: string }
   /** The one thing to remember, said last. */
   | { kind: 'takeaway'; body: string; scene: SceneSpec };
 
@@ -219,24 +133,24 @@ export interface MobileDeck {
   cards: MobileCard[];
 }
 
-/** Character budgets. Set from the ~92% cut agreed for mobile, and enforced by a pin. */
+/**
+ * Character budgets, enforced by a pin.
+ *
+ * They were cuts until 2026-12-23 (a body of 90), set when a slide ran to 1,600 characters. The
+ * website's lessons have since been rewritten to be read as they are, so `body` and `takeaway` are now
+ * ceilings just above the longest one written (339 and 141), and the card shows the writing whole.
+ */
 export const CARD_BUDGET = {
   /** A card title. Long enough for a real idea, short enough for one line at 393pt. */
   title: 42,
-  /** The body of an idea card. Roughly one short sentence. */
-  body: 90,
-  /**
-   * A vocabulary word said plainly.
-   *
-   * Higher than the body budget ON PURPOSE. A definition has to stay whole to stay true, and at 80
-   * the compressor rejected 430 of the 721 authored definitions and fell back to printing them in
-   * full anyway, which made the budget a number that described nothing. 110 is about three lines on
-   * a 393pt screen, still a tenth of what the web slide carried, and it is a budget the content can
-   * actually meet.
-   */
+  /** An idea card's two short paragraphs. */
+  body: 345,
+  /** The one sentence over a made-up interactive, where a graph step has no recipe. */
+  claim: 90,
+  /** A vocabulary word said plainly, about three lines on a 393pt screen. */
   plain: 110,
   /** The closing line. */
-  takeaway: 90,
+  takeaway: 145,
   /** A prompt above an interactive. */
   prompt: 60,
   /** Supporting detail inside an interactive. */
@@ -246,19 +160,11 @@ export const CARD_BUDGET = {
 } as const;
 
 /**
- * Cards per deck. Four at most was the whole point of the rebuild; FIVE since 2026-09-30, and only
- * because the retired `stakesCard` step's visual now rides on the teaching deck that follows it
- * as a second chart card (courseIndex.ts, withStakesFolded). Measured before the change: 147 of
- * the 300 decks that inherit one were already at four cards. One swipe more in a deck is far
- * lighter than the full-screen comparison with a six second dwell it replaces.
+ * Cards per deck. A slide is at most three (its words, its picture, Atlas's line), four with a voxel
+ * card; five leaves room for a hand-written deck or a film.
  *
- * The floor is TWO, not three, even though the corpus currently produces none.
- *
- * Three steps in quantitative-analysis did derive two-card decks until the chart card learned to
- * carry an authored raw SVG as well as an AnimatedVisual, which gave all three a third card. The
- * floor stays at two because it is a floor: a step with no diagram and no authored send-off
- * genuinely contains two cards worth of material, and padding it to three would mean inventing a
- * card. An invented card is exactly what this layer refuses to do.
+ * The floor is ONE since 2026-12-23: a graph is a whole screen by itself, with Atlas talking through
+ * it, and a card before it could only say first what he is about to show.
  */
-export const DECK_MIN_CARDS = 2;
+export const DECK_MIN_CARDS = 1;
 export const DECK_MAX_CARDS = 5;

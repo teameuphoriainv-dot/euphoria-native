@@ -37,17 +37,24 @@ import { expandSteps } from '../src/lib/lesson-steps.ts';
  * empty native map), which keeps every census below meaning "all 300 synced lessons" and still checks
  * the derived fallback the app shows if a rewrite ever goes stale. The rewrite itself is pinned by
  * scripts/native-lesson-pin.mjs; this script only asserts it is active.
+ *
+ * The website's hands-on lab lessons (src/lib/lab-lessons, 2026-12-23) replace a whole course lesson the
+ * same way, and are compared the same way; scripts/lab-lesson-pin.mjs holds what they show.
  */
 import { nativeLessonKeys, nativeLessonStatus } from '../src/lib/native-lessons/index.ts';
+import { LAB_LOADERS } from '../src/lib/lab-lessons/index.ts';
 
 const NATIVE_KEYS = new Set(nativeLessonKeys());
+const LAB_KEYS = new Set(Object.keys(LAB_LOADERS));
 
 const EXPECTED_LESSONS = 300;
 /** 4050 authored, less the 300 `stakesCard` steps retired at the loader on 2026-09-30 (one per lesson),
- *  less the 842 practice screens the phone's five-screen cap removes (withCappedPractice, 2026-10-01). */
-const EXPECTED_SCREENS = 2908;
-/** teachingSlide 432 + interactiveGraph 289, measured over the 12 synced courses. */
-const EXPECTED_SUBSTITUTIONS = 721;
+ *  less the 842 practice screens the phone's five-screen cap removed (withCappedPractice, 2026-10-01):
+ *  2,908. Then 2,459 on 2026-12-23, when the website rewrote all 300 lessons. That is every authored
+ *  screen, so the cap now has nothing left to remove. */
+const EXPECTED_SCREENS = 2459;
+/** teachingSlide 432 + interactiveGraph 294, measured over the 12 synced courses. */
+const EXPECTED_SUBSTITUTIONS = 726;
 const SUBSTITUTED = new Set(['teachingSlide', 'interactiveGraph']);
 
 // A GREEN RUN MEANS NOTHING UNLESS THE LANE CAN GO RED.
@@ -82,7 +89,7 @@ for (const course of COURSES) {
       if (status.state !== 'active') inactiveNative.push(`${key} is ${status.state} (${status.reason})`);
     }
     const web = expandSteps(withCappedPractice(webLessons[li].steps ?? []));
-    const native = expandSteps((rewritten ? derivedOnly[li] : nativeLessons[li]).steps ?? []);
+    const native = expandSteps((rewritten || LAB_KEYS.has(key) ? derivedOnly[li] : nativeLessons[li]).steps ?? []);
     const title = webLessons[li].title;
 
     if (web.length !== native.length) {

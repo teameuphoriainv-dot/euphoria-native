@@ -41,10 +41,12 @@ for (const course of COURSES) {
 }
 
 strictEqual(authored, 44, `expected 44 progressive calculations, found ${authored}`);
-strictEqual(quizScenes, 39, `expected 39 quiz calculations, found ${quizScenes}`);
-strictEqual(walkthroughScenes, 5, `expected 5 walkthrough calculations, found ${walkthroughScenes}`);
-strictEqual(rounds, 170, `expected 170 internal rounds, found ${rounds}`);
-strictEqual(explanations, 3, `expected 3 authored working-out explanations, found ${explanations}`);
+// Re-measured 23 Dec 2026, when all 300 lessons were rewritten on the website: the five read-along sums became questions, sums
+// got shorter, and most rounds now say how the answer was worked out.
+strictEqual(quizScenes, 44, `expected 44 quiz calculations, found ${quizScenes}`);
+strictEqual(walkthroughScenes, 0, `expected no walkthrough calculations, found ${walkthroughScenes}`);
+strictEqual(rounds, 127, `expected 127 internal rounds, found ${rounds}`);
+strictEqual(explanations, 104, `expected 104 authored working-out explanations, found ${explanations}`);
 
 const component = await readFile(join(ROOT, 'src/components/progressive-calc.tsx'), 'utf8');
 const runner = await readFile(join(ROOT, 'src/app/lesson.tsx'), 'utf8');

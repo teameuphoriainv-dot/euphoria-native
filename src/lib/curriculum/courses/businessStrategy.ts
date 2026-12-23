@@ -18,44 +18,44 @@ import type { PathwayLesson } from '../types';
 const BS2_STAKES_WITHOUT: AnimatedVisual = { type: 'bars', title: 'MoviePass', items: [{ label: 'Ticket revenue', value: 9.95, displayValue: '$9.95', sprite: 'wallet', explain: 'This is the whole month of income from one member, and it is spent the first time they walk into a cinema. Film number two the same week is pure loss.' }, { label: 'Ticket cost', value: 12, displayValue: '$12+', sprite: 'cart', explain: 'MoviePass paid the theatre full retail, $12, for a seat it had already sold for $9.95. Every visit opened a hole of about $2 before you count staff, servers or the plastic card.' }], footer: 'Negative unit economics, bankrupt in 2019', sentiment: 'negative', sprite: 'chart-down' };
 const BS2_STAKES_WITH: AnimatedVisual = { type: 'line', title: 'Adobe (Subscription Model)', points: [{ label: 'Pre-2012', value: '$20B', explain: '$20B is Adobe when Photoshop was a $999 box you bought once. Every year restarted at zero, because the people who bought last year had no reason to pay again.' }, { label: '2015', value: '$80B', explain: 'Four times the value in three years, with the same software inside. Investors were not paying for a better Photoshop, they were paying because the customers from January were still paying in December.' }, { label: '2024', value: '$250B+', explain: '12x from where it started, and revenue only dipped 8% during the switch. Almost all of this gap is the market repricing the same company because its money now repeats.' }], trend: 'up', footer: 'Recurring revenue grew market cap from $20B to $250B+', sentiment: 'positive' };
 
-const BS11_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'The Hook Model', nodes: [{ label: 'Trigger', value: 'External or internal cue', color: '#A451E6', sprite: 'chat', explain: 'A trigger is whatever makes you reach for the phone. External ones get pushed at you, a badge or a buzz. Internal ones come from inside you, boredom or a spare minute in line. Once the internal trigger takes over, the company stops paying to reach you at all.' }, { label: 'Action', value: 'Simplest behavior', color: '#3B82F6', sprite: 'bolt', explain: 'The action has to be the smallest move that works. Instagram is one tap. Add a password screen and two more taps and a chunk of people quit right here, so the three stages after this never get to run.' }, { label: 'Variable Reward', value: 'Unpredictable payoff', color: '#10B981', sprite: 'dice', explain: 'This is the stage doing the real work. If every refresh showed the same thing you would stop refreshing. Because the payoff is unpredictable, sometimes nothing, sometimes something great, you keep pulling. Slot machines run on identical wiring.' }, { label: 'Investment', value: 'User adds value, harder to leave', color: '#F59E0B', sprite: 'lock', explain: 'Investment is where a habit turns into a moat. Every playlist you build and every photo you post makes the product better for you and makes quitting cost you something real. Spotify held 640 million users for exactly this reason while Apple had every distribution advantage.' }], footer: 'Each cycle strengthens the habit', sentiment: 'positive', sprite: 'flame' };
+const BS11_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'How an App Hooks You', nodes: [{ label: 'A nudge', value: '“Sam sent you a photo”', sprite: 'phone', explain: 'It could be a ping, or just being bored.' }, { label: 'A tap', value: 'You open it', sprite: 'target', explain: 'It has to be really easy.' }, { label: 'A surprise', value: 'What is it this time?', sprite: 'gift', explain: 'You don’t know, so you keep looking.' }, { label: 'You put something in', value: 'Your streak hits 40 days', sprite: 'flame', explain: 'Now you don’t want to lose it.' }] };
 
-const BS12_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Three Pricing Approaches', rows: [{ label: 'Cost-Plus', value: 'Cost + markup, ignores customer value', explain: 'This one only reads your own spreadsheet. A drug that costs $10 a dose to make gets priced at $15, even when it buys the patient five more years. The customer\'s side of the trade never enters the arithmetic.' }, { label: 'Competition-Based', value: 'Match rivals, commoditizes, sparks price wars', explain: 'Copy the price next door and price becomes the only thing left for a buyer to compare, so the fight runs one direction: down. You end up selling the same thing they do, at a thinner margin than you started with.' }, { label: 'Value-Based', value: 'Price on value delivered, captures max WTP', explain: 'Salesforce spends roughly $5 to serve a user and charges $300, because the buyer is counting the deals they close, not the servers. The number is set from the customer\'s side of the table, which is the side the money is on.' }], footer: 'Value-based pricing wins: Apple, Salesforce', sentiment: 'positive' };
+const BS12_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'A Tiny Change, a Big Profit', items: [{ label: 'Raise the price 1%', value: 11, displayValue: 'Profit goes up 11%', sprite: 'price-tag', explain: 'It’s all extra. It costs you nothing.' }, { label: 'Cut costs 1%', value: 7.8, displayValue: 'Profit goes up 7.8%', sprite: 'calculator', explain: 'This helps, but it’s hard work.' }, { label: 'Sell 1% more', value: 3.3, displayValue: 'Profit goes up 3.3%', sprite: 'cart', explain: 'You have to make each extra one. This is from a study of big companies.' }], sentiment: 'positive' };
 
-const BS13_DIAGRAM: AnimatedVisual = { type: 'stack', title: "Keller's Brand Equity Pyramid", segments: [{ label: 'Identity, awareness', value: 'Who are you?', percent: 40, color: '#3B82F6', explain: 'This floor is the widest because the most people reach it, and it is worth the least. Everyone who has merely heard of Nike is standing here, and you can name a hundred brands that have never taken a dollar from you.' }, { label: 'Meaning, associations', value: 'What are you?', percent: 30, color: '#A451E6', explain: 'This is where Just Do It and Michael Jordan live. Nike did not buy the link between its name and winning, it spent forty years welding one idea to itself, which is why a new shoe company with equal money still cannot purchase this floor.' }, { label: 'Response, judgments', value: 'What about you?', percent: 20, color: '#F59E0B', explain: 'Half as wide as the awareness floor below it: only half the people who know you ever form a judgment worth acting on. This is the first floor that actually moves the price a buyer will pay.' }, { label: 'Resonance, loyalty', value: 'Deep connection', percent: 10, color: '#10B981', explain: 'The narrowest floor, one quarter the width of the base, so about one in four of the people who know the name get here. This is the Harley rider with the logo tattooed on his arm, and no discount Honda offers can reach him.' }], footer: 'Brand value compounds from base to peak', sentiment: 'positive' };
+const BS13_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Two Bottles of Pain Pills (Example)', rows: [{ label: 'The store’s own', value: '$4', explain: 'It has the same medicine, and the same amount of it.' }, { label: 'The famous one', value: '$9', explain: 'It has the same medicine, and the same amount of it.' }, { label: 'The name', value: '$5 extra', explain: 'That’s the brand premium.' }], sentiment: 'positive' };
 
-const BS14_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Lean vs. Agile Supply Chains', rows: [{ label: 'Lean (JIT)', value: 'Max efficiency, zero buffer, fragile', explain: 'Toyota keeps 2 to 4 hours of parts beside the line, which cut inventory costs by 75%. Two to four hours is also exactly how long production survives when the truck does not arrive.' }, { label: 'Agile', value: 'Safety stock, dual sourcing, resilient', explain: 'Zara pays more per garment to make 60% of them in Spain, Portugal and Morocco instead of Asia. That premium buys a 2 to 3 week response to a trend instead of 6 to 9 months.' }, { label: 'Bullwhip Effect', value: 'Small demand shifts amplify upstream', explain: 'A 5% rise at the till turns into a 40% jump in factory orders because every link adds its own buffer just in case. P&G found Pampers demand was flat while factory orders swung wildly.' }], footer: 'Efficiency vs. resilience: choose per component criticality', sentiment: 'positive' };
+const BS14_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Three Ways to Get Your Parts', rows: [{ label: 'Keep no spares', value: 'It’s the cheapest', explain: 'One late part stops the whole factory.' }, { label: 'Keep some spares', value: 'It costs a bit more', explain: 'You can keep going for weeks.' }, { label: 'Use two suppliers', value: 'It costs a bit more', explain: 'If one can’t deliver, you call the other.' }], sentiment: 'positive' };
 
-const BS15_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'Digital Transformation Framework', nodes: [{ label: 'Customer Problem', value: 'Start here, not technology', color: '#A451E6', sprite: 'target', explain: 'Domino\'s version of this step was one sentence: ordering takes too long. Notice it names no technology at all, which is exactly what lets you tell later whether the technology worked.' }, { label: 'Technology Solution', value: 'Tool serves the problem', color: '#3B82F6', sprite: 'bolt', explain: 'The app came after the complaint, not before. GE built Predix first and then went hunting for someone who wanted it, which is this arrow run backwards.' }, { label: 'Incremental Deployment', value: 'Step by step, not all at once', color: '#F59E0B', sprite: 'ladder', explain: 'Domino\'s took about 15 years: online ordering, then mobile, then GPS tracking, then voice. Each step had to earn the next one, so a miss cost one release instead of $4 billion.' }, { label: 'Data Flywheel', value: 'Usage → data → better AI', color: '#10B981', sprite: 'magnet', explain: 'This is the only step that keeps working while you sleep. Deere\'s AI beats a rival with identical sensors because it has already seen millions of acres, and next season it sees more.' }], footer: 'Why Domino\'s succeeded and GE failed', sentiment: 'positive', sprite: 'compass' };
+const BS15_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'One Step at a Time', nodes: [{ label: 'Find a real problem', value: 'Ordering takes forever', sprite: 'magnifier', explain: 'Ask your customers what bugs them.' }, { label: 'Fix one small piece', value: 'Let people order online', sprite: 'phone', explain: 'Small is good. You can undo it.' }, { label: 'See if it helped', value: 'Count the orders', sprite: 'bar-chart', explain: 'If it didn’t help, try something else.' }, { label: 'Do the next piece', value: 'Track your pizza', sprite: 'target', explain: 'By 2018, 65% of orders came in online.' }] };
 
-const BS16_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'A/B Testing: The Controlled Experiment', nodes: [{ label: 'Group A (Control)', value: 'Existing version', color: '#3B82F6', sprite: 'crowd', explain: 'Group A is not a fake page, it is your live product, shown to real customers who never learn they are in a test. Without this half, a 5 percent lift and a good week look exactly the same on the chart.' }, { label: 'Group B (Treatment)', value: 'New version', color: '#A451E6', sprite: 'lightbulb', explain: 'Change one thing and only one thing. Google changed the blue and nothing else across those 41 shades, so when the clicks moved there was no second explanation anyone could argue for.' }, { label: 'Measure', value: 'Compare on one metric', color: '#F59E0B', sprite: 'scales', explain: 'You pick the metric before the test starts, not after you see the numbers. Check 20 metrics instead of one and roughly one of them comes back a winner by pure luck every single time, because a 1 in 20 fluke shows up once in 20 tries.' }, { label: '95% Confidence', value: 'Statistically significant result', color: '#10B981', sprite: 'check-badge', explain: '95 percent confidence still leaves a 1 in 20 chance the whole result was noise, so it is a bar, not a proof. Clearing it on one shade of blue was worth $200 million a year at the scale Google runs at.' }], footer: 'Google: 41 shades of blue → $200M revenue', sentiment: 'positive', sprite: 'arrow-split' };
+const BS16_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Same Score, Different Trust', rows: [{ label: '10 people vote', value: '6 like B', explain: 'That could easily be luck.' }, { label: '10,000 people vote', value: '6,000 like B', explain: 'Luck almost never does that. You can trust it.' }], sentiment: 'positive' };
 
-const BS17_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'Partnership Types: Light to Deep', items: [{ label: 'Distribution', value: 'Share customer access', color: '#3B82F6', sprite: 'funnel', explain: 'The lightest tier. You lend a partner your customers and keep everything else, so a bad deal costs you one quarter. Spotify and Starbucks ran playlists together without merging a single system.' }, { label: 'Technology', value: 'Share or license tech', color: '#A451E6', sprite: 'certificate', explain: 'One notch deeper: you hand over something you built. Once a partner\'s product runs on your tech, leaving means rebuilding from scratch, so the licence quietly becomes a switching cost in your favour.' }, { label: 'Joint Venture', value: 'Co-owned new entity', color: '#F59E0B', sprite: 'seedling', explain: 'Now a third company exists with its own staff and board. Sony Ericsson ran 10 years and then had to be unwound rather than cancelled, because you cannot walk away from something you half own.' }, { label: 'Strategic Investment', value: 'Equity stake + access', color: '#10B981', sprite: 'key', explain: 'The deepest tier short of a buyout: their upside sits on your balance sheet. Microsoft\'s $13 billion bought equity plus exclusive hosting, which is why OpenAI\'s growth showed up as Microsoft\'s own market cap.' }], footer: 'The 3C model: Complementarity, Compatibility, Commitment', sentiment: 'positive', sprite: 'handshake' };
+const BS17_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Three Questions Before You Say Yes', rows: [{ label: 'Are we different?', value: 'You draw, they code', explain: 'Two people who both draw can’t make a game.' }, { label: 'Do we fit?', value: 'We work the same way', explain: 'If one is fast and one is slow, you’ll fight.' }, { label: 'Do we both care?', value: 'It matters to both of us', explain: 'If it’s their tenth favorite project, it won’t get done.' }], sentiment: 'positive' };
 
-const BS18_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The 3T Crisis Framework', nodes: [{ label: 'Tell It All', value: 'Release all known information', color: '#A451E6', sprite: 'newspaper', explain: 'J&J put everything out at once, including the parts that made them look careless. Boeing released the MCAS problem in pieces across 20 months, so instead of one bad day it got a fresh scandal every few weeks.' }, { label: 'Tell It Fast', value: 'Within the 48-hour window', color: '#3B82F6', sprite: 'stopwatch', explain: 'Forty eight hours is the window because that is how long it takes for other people to write the story for you. United had about four hours in 2017, spent them defending the crew, and lost $1.4 billion overnight.' }, { label: 'Tell The Truth', value: 'Never minimize or deflect', color: '#10B981', sprite: 'check-badge', explain: 'Boeing\'s first public answer was pilot error. That one sentence turned a design flaw into a cover-up, and it is the cover-up that brought criminal charges, not the software.' }], footer: 'The first 48 hours determine recovery or collapse', sentiment: 'positive', sprite: 'chat' };
+const BS18_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The First Two Days', nodes: [{ label: 'Keep people safe', value: 'Stop selling it', sprite: 'shield', explain: 'This comes before money.' }, { label: 'Tell everyone', value: 'What you know, and what you don’t', sprite: 'chat', explain: 'If you don’t say it, someone else will.' }, { label: 'Fix it', value: 'Say how, and by when', sprite: 'target', explain: 'A date makes it a promise.' }, { label: 'Change something', value: 'So it can’t happen again', sprite: 'lock', explain: 'Tylenol made bottles you can’t open in secret.' }] };
 
-const BS19_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'CAGE Distance Framework', items: [{ label: 'Cultural', value: 'Language, values, norms', color: '#A451E6', sprite: 'chat', explain: 'This is the gap that cost Walmart a billion dollars. It never appears in a spreadsheet, so planning teams skip it, and it is the one that decides whether anybody comes back a second time.' }, { label: 'Administrative', value: 'Laws, regulations, trade', color: '#3B82F6', sprite: 'tax-form', explain: 'This gap you can measure before spending a cent. China requires data on Chinese users to stay in China and a local partner for many services, so Uber\'s American corporate structure was already fighting the rulebook before it ever fought Didi.' }, { label: 'Geographic', value: 'Distance, time zones, climate', color: '#F59E0B', sprite: 'globe', explain: 'Distance is the cheapest of the four gaps if you sell software and the most expensive if you move boxes. Netflix crossed into 190 countries in a single day. Walmart would have needed a warehouse in every one of them.' }, { label: 'Economic', value: 'Income, purchasing power', color: '#10B981', sprite: 'paycheck', explain: 'Netflix charges about $2 a month in India and about $15 in the US for the same catalog, roughly seven times the price for identical bytes. Charge the home price abroad and you have priced yourself out before anyone has judged the product.' }], footer: 'Low CAGE distance = easier market entry', sentiment: 'positive', sprite: 'compass' };
+const BS19_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Four Kinds of Far', rows: [{ label: 'Culture', value: 'How people live', explain: 'Do they shop and eat like people at home?' }, { label: 'Rules', value: 'Laws and taxes', explain: 'Are you even allowed to sell it there?' }, { label: 'Miles', value: 'How far things travel', explain: 'How long will shipping take?' }, { label: 'Money', value: 'What people earn', explain: 'Can they pay your price?' }], sentiment: 'positive' };
 
-const BS20_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Platform vs. Pipeline Scaling', rows: [{ label: 'Pipeline', value: 'Linear, more output needs more resources', explain: 'Marriott pays between $50M and $500M to open one more hotel, so doubling the rooms means roughly doubling the money spent. Output and cost climb together, and that is why the line is straight instead of a curve.' }, { label: 'Platform', value: 'Exponential, each user adds value at ~$0 cost', explain: 'The 7 millionth Airbnb listing cost Airbnb about what the first one cost: nothing. The host pays for the building, the cleaning and the repairs, so Airbnb clears $1.2M of revenue per employee against $125K at Marriott, close to ten times more from the same hour of work.' }, { label: 'Result', value: 'Platforms worth 2-10x pipelines at same revenue', explain: 'Two to ten times is what buyers pay for the same dollar of revenue. Airbnb is worth $80B with zero hotels while Marriott sits at $65B with 8,500 of them, so the market is pricing the shape of the cost curve, not the size of the company.' }], footer: 'Cross-side network effects drive winner-take-most', sentiment: 'positive' };
+const BS20_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'How It Takes Off', nodes: [{ label: 'Get one side first', value: 'Pay some drivers to wait', sprite: 'car', explain: 'This costs money, but not forever.' }, { label: 'Riders show up', value: 'Rides come fast', sprite: 'crowd', explain: 'Nobody waits 20 minutes twice.' }, { label: 'More drivers join', value: 'There’s money to make', sprite: 'coin', explain: 'Now you can stop paying them to wait.' }, { label: 'Round and round', value: 'Each side brings the other', sprite: 'network', explain: 'This is why it’s so hard to catch the leader.' }] };
 
-const BS21_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'The ESG Framework', items: [{ label: 'Environmental', value: 'Emissions, resources, waste', color: '#10B981', sprite: 'factory', explain: 'This is the pillar BP failed. Emissions, resources and waste read like paperwork right up until 4.9 million barrels are in the water and the bill is 65 billion dollars, roughly two thirds of what the whole company was still worth after the crash.' }, { label: 'Social', value: 'Employees, diversity, community', color: '#3B82F6', sprite: 'network', explain: 'Costco pays at least 17 dollars an hour and loses 6 percent of its staff a year. Rivals paying less lose more than 60 percent. The Social pillar is really asking how many people quit, and that number turns into service quality a few months later.' }, { label: 'Governance', value: 'Board, pay, transparency, ethics', color: '#A451E6', sprite: 'magnifier', explain: 'Volkswagen looked excellent on Environmental with its clean diesel badge. Governance is the pillar that asks whether anyone actually checked. Nobody had, so about 5 billion dollars of extra sales became 30 billion in fines. Governance is what decides whether the other two scores are real.' }], footer: '$40T+ in assets now managed with ESG criteria', sentiment: 'positive', sprite: 'scales' };
+const BS21_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Real or Fake?', rows: [{ label: 'Real', value: '“Here’s what we changed, and the numbers”', explain: 'You can check it yourself.' }, { label: 'Fake', value: '“We love the Earth!”', explain: 'There’s nothing to check.' }], sentiment: 'positive' };
 
-const BS22_DIAGRAM: AnimatedVisual = { type: 'flow', title: 'The Talent Strategy Flywheel', nodes: [{ label: 'Great Culture', value: 'Freedom + responsibility', color: '#A451E6', sprite: 'handshake', explain: 'Freedom and responsibility are one item here, not two. Freedom without the second half is just a long holiday, which is why Netflix pairs unlimited time off with the keeper test.' }, { label: 'Attracts Top Talent', value: '3M applications/year', color: '#3B82F6', sprite: 'star', explain: 'The 3 million is the fuel gauge for the whole loop. Culture is the only stage that reaches a stranger before they have met a single employee, and it is what makes them apply at all.' }, { label: 'Builds Great Products', value: 'A-players ship excellence', color: '#10B981', sprite: 'factory', explain: 'This is where the 4x and 10x from the opening chart actually get spent. The multiplier is invisible on a payroll spreadsheet and completely obvious the moment you use the product.' }, { label: 'Strengthens Brand', value: 'More talent applies', color: '#F59E0B', sprite: 'check-badge', explain: 'The loop closes here, and that is what makes it a flywheel instead of a checklist. The product shipped last year is the recruiting ad that fills next year\'s 3 million applications.' }], footer: 'Talent density: one A-player beats ten adequate ones', sentiment: 'positive', sprite: 'network' };
+const BS22_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Two Stores (Example)', rows: [{ label: 'Store A pays $15 an hour', value: '6 in 10 quit each year', explain: 'It’s always hiring, and always training.' }, { label: 'Store B pays $22 an hour', value: '1 in 10 quits each year', explain: 'The workers stay, so they get really good.' }], sentiment: 'positive' };
 
-const BS23_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'The BCG Matrix', items: [{ label: 'Stars', value: 'High growth, high share, invest', color: '#10B981', sprite: 'flame', explain: 'Stars feel expensive because they swallow cash faster than they return it. The iPhone in 2010 was still absorbing investment, and that is the point: you buy share while the market is young, because the same share costs far more later.' }, { label: 'Cash Cows', value: 'Low growth, high share, harvest', color: '#3B82F6', sprite: 'stack-cash', explain: 'Harvest means take cash out, not pour more in. The flagship in this lesson, 70 percent of revenue growing 5 percent a year, sits exactly here, and its job is to pay for the 80 percent grower next door.' }, { label: 'Question Marks', value: 'High growth, low share, bet or kill', color: '#F59E0B', sprite: 'arrow-split', explain: 'This box has only two honest answers. Stadia sat here with a growing market and almost no share, and Google picked neither for years, which is the expensive third option: paying more than 1,000 engineers to stay undecided.' }, { label: 'Dogs', value: 'Low growth, low share, divest', color: '#EF4444', sprite: 'bear', explain: 'The iPod landed here because Apple built the thing that replaced it. A Dog is not always a mistake, it is often a product that already did its job, and keeping it alive costs shelf space a Star needs.' }], footer: 'Apple killed 340 products → $3T focus', sentiment: 'positive', sprite: 'pie-slice' };
-const BS23_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Kill or Scale Decision', rows: [{ label: 'Scale Signals', value: '40%+ PMF, organic > paid growth, LTV:CAC rising', explain: 'Forty percent is the line Sean Ellis drew, and Superhuman came in at 58, so when more than four in ten users would be gutted to lose you, the product is already pulling itself along. Organic beating paid on top of that means each new customer costs you less, not more.' }, { label: 'Kill Signals', value: 'Negative future ROI, ignore sunk costs', explain: 'The only number that decides this is the next dollar, never the last one. The 300 million already inside Stadia was gone whichever way Google chose, and killing it still won, because the following 300 million was heading for the same negative return.' }, { label: 'Rebalance', value: 'Quarterly review, cut cannibalizing products', explain: 'Four times a year, not once a decade: reviewing quarterly means a fading product loses funding in months instead of running on autopilot for years. And when two of your own products chase the same buyer, one of them is paying engineers to steal revenue from the other.' }], footer: 'Kill decisions create more value than build decisions', sentiment: 'positive' };
+const BS23_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Four Kinds of Products', rows: [{ label: 'Star', value: 'Growing, and you’re winning', explain: 'Give it money. The iPhone was one in 2010.' }, { label: 'Cash cow', value: 'Slow, but you’re winning', explain: 'It pays the bills. Google Search is one.' }, { label: 'Question mark', value: 'Growing, but you’re behind', explain: 'It’s a bet. Go all in, or get out.' }, { label: 'Dog', value: 'Slow, and you’re behind', explain: 'Let it go.' }], sentiment: 'positive' };
+const BS23_DIAGRAM2: AnimatedVisual = { type: 'flow', title: 'Should You Keep Going?', nodes: [{ label: 'Forget what you spent', value: 'It’s gone either way', sprite: 'receipt', explain: 'This is the hardest step.' }, { label: 'What’s left to pay?', value: 'Time and money', sprite: 'calculator', explain: 'Only count what you haven’t spent yet.' }, { label: 'What will you get?', value: 'Be honest', sprite: 'magnifier', explain: 'Is it worth more than what’s left to pay?' }, { label: 'Now decide', value: 'Not before', sprite: 'arrow-split', explain: 'If the answer is no, stop today.' }] };
 
-const BS24_DIAGRAM: AnimatedVisual = { type: 'grid', title: 'Five Capital Allocation Options', items: [{ label: 'Reinvest', value: 'R&D, capacity, marketing', color: '#A451E6', sprite: 'seedling', explain: 'Apple puts over 30 billion a year here and earns above 50 percent on it. While the return stays that high, nothing else on this grid can compete for the dollar.' }, { label: 'Acquisitions', value: 'Buy other companies', color: '#3B82F6', sprite: 'handshake', explain: 'Between 70 and 90 percent of acquisitions destroy value. Immelt spent over 175 billion on them, which is why this box sits second and not first.' }, { label: 'Dividends', value: 'Return cash to shareholders', color: '#F59E0B', sprite: 'dividend', explain: 'Dividends get taxed as income the year they land, and once you start paying them, cutting them later reads as panic. This is the one option that commits you.' }, { label: 'Buybacks', value: 'Reduce shares, raise EPS', color: '#10B981', sprite: 'pie-slice', explain: 'Cutting the share count 35 percent lifts EPS about 54 percent with zero extra earnings. It only creates real value if you paid less per share than the share was worth.' }, { label: 'Pay Down Debt', value: 'Reduce leverage', color: '#EF4444', sprite: 'chain-break', explain: 'Debt is fine while ROIC beats the 5 percent it costs. Paying it down is buying the right to survive the year ROIC falls to 3 percent.' }], footer: 'Capital allocation is the CEO\'s most important job', sentiment: 'positive', sprite: 'compass' };
-const BS24_DIAGRAM2: AnimatedVisual = { type: 'stack', title: 'Wall Street Metrics Hierarchy', segments: [{ label: 'Revenue Growth', value: 'Market demand', percent: 20, color: '#3B82F6', explain: 'This is the only band customers vote on directly. Apple\'s revenue grew about 30 percent over the decade, and everything above this line is what management did with that money afterward.' }, { label: 'Margins', value: 'Pricing power + efficiency', percent: 20, color: '#A451E6', explain: 'Two companies can book the same dollar of sales and keep wildly different amounts of it. This band is where Apple and Walmart start separating, long before the ROIC number at the top says so.' }, { label: 'Free Cash Flow', value: 'Real cash generated', percent: 30, color: '#10B981', explain: 'It is 30 percent of the stack because it is the number accounting cannot dress up. Amazon showed almost no earnings for years and still threw off cash, because customers paid on day one and suppliers waited 60 to 90 days.' }, { label: 'ROIC', value: 'Capital efficiency', percent: 30, color: '#F59E0B', explain: 'ROIC grades every band beneath it. Apple turns each invested dollar into 50 cents of yearly profit and Walmart turns it into 15, which is why Apple is worth 3 trillion on smaller revenue than Walmart.' }], footer: 'The metrics build on each other to create value', sentiment: 'positive' };
+const BS24_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Same Pizza, Fewer People', rows: [{ label: '10 friends own a pizza', value: '1 slice each', explain: 'It has 10 slices.' }, { label: 'Two sell their share', value: '8 friends are left', explain: 'The group paid them to leave.' }, { label: 'Now each friend gets', value: '1 slice and a bit more', explain: 'The pizza didn’t grow, but every share did.' }], sentiment: 'positive' };
+const BS24_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'What They Ask at Each Age', rows: [{ label: 'A brand new company', value: '“Do customers pay you back?”', explain: 'It’s okay that you’re losing money for now.' }, { label: 'A growing company', value: '“When will you make a profit?”', explain: 'Growing isn’t enough anymore.' }, { label: 'A huge, old company', value: '“How much cash is left?”', explain: 'And what will you do with it?' }], sentiment: 'positive' };
 
-const BS25_DIAGRAM: AnimatedVisual = { type: 'stack', title: 'The Strategy Stack', segments: [{ label: 'Mission & Vision', value: 'Why the company exists', percent: 20, color: '#A451E6', explain: 'The bottom layer never appears in a quarterly report and quietly decides the other four. Ask what the company is for, and if the honest answer is to sell more phones, everything stacked above it is built on a sentence with an expiry date.' }, { label: 'Competitive Position', value: 'How it wins', percent: 20, color: '#3B82F6', explain: 'A position has to exclude something. Apple chose design and ecosystem and handed the cheap end of the market to everyone else. Nokia\'s answer in 2007 was to be everywhere at every price, which is not a position, it is the absence of one.' }, { label: 'Business Model', value: 'How it captures value', percent: 20, color: '#10B981', explain: 'The layer below tells you why people choose you, this layer tells you where the money lands. Apple sells a phone once and then rents the App Store, iCloud and everything around it, so a single purchase turns into a decade of payments.' }, { label: 'Operational Excellence', value: 'How it executes', percent: 20, color: '#F59E0B', explain: 'This is the layer Nokia was genuinely world class at, which is exactly why the story is worth learning. Brilliant manufacturing sitting on top of a broken position just builds the wrong thing faster and cheaper than anyone else can.' }, { label: 'Capital Strategy', value: 'How it deploys money', percent: 20, color: '#EF4444', explain: 'This layer sits last because it can only spend what the four beneath it earned. Nokia and Apple both had enormous cash piles here and pointed them in opposite directions, so the money was never the variable that decided the outcome.' }], footer: 'Weakness in any layer creates strategic vulnerability', sentiment: 'positive' };
-const BS25_DIAGRAM2: AnimatedVisual = { type: 'grid', title: 'Principles of Enduring Greatness', items: [{ label: 'Preserve Core', value: 'Constant values, evolving methods', color: '#A451E6', sprite: 'compass', explain: 'Collins found that lasting companies changed nearly everything except what they were for. Amazon has moved from books to servers to groceries, and the sentence about being obsessed with the customer has not moved once. Values are the fixed point you steer from, not the route.' }, { label: 'Level 5 Leadership', value: 'Humility + professional will', color: '#3B82F6', sprite: 'scales', explain: 'Collins expected the great CEOs to be the famous ones and found the opposite: quiet people with brutal standards. Humility alone is pleasant and goes nowhere, will alone builds a cult around one person that falls over when they leave. Only the pair survives a handover.' }, { label: 'Hedgehog Concept', value: 'Passion × best-in-world × economic engine', color: '#10B981', sprite: 'flame', explain: 'Three circles, and what counts is the overlap, not the biggest circle. Nokia in 2007 was honestly the best in the world at radio hardware, and that is the circle the market stopped paying for. Two out of three is still a miss.' }, { label: 'Day 1 Mentality', value: 'Startup urgency at any scale', color: '#F59E0B', sprite: 'seedling', explain: 'Bezos never defined Day 2, he only priced it: stasis, then decline, then death. Amazon past a trillion dollars still breaks itself into teams small enough to feed with two pizzas, because the alternative is letting the size of the company set how fast it can move.' }], footer: 'Day 2 is stasis, then decline, then death, Bezos', sentiment: 'positive', sprite: 'tree' };
+const BS25_DIAGRAM: AnimatedVisual = { type: 'comparison', title: 'Every Part of IKEA Fits', rows: [{ label: 'Why it exists', value: 'Nice furniture for everyone', explain: 'So prices have to be low.' }, { label: 'Who it’s for', value: 'People who don’t have a lot to spend', explain: 'They’ll do a little work to save money.' }, { label: 'How it makes money', value: 'Flat boxes', explain: 'They’re cheap to ship and easy to stack.' }, { label: 'How it works', value: 'You build it yourself', explain: 'So IKEA doesn’t have to.' }], sentiment: 'positive' };
+const BS25_DIAGRAM2: AnimatedVisual = { type: 'comparison', title: 'Day 1 or Day 2?', rows: [{ label: 'Day 1', value: '“What do customers need next?”', explain: 'You’re still hungry.' }, { label: 'Day 2', value: '“We’ve always done it this way”', explain: 'This is how big companies slowly fall behind.' }], sentiment: 'positive' };
 
 const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 1, What Is Business Strategy?
   // ═══════════════════════════════════════════════════════════════
-  L(1,'What Is Business Strategy?',30,[
+  L(1,'The $7 T-Shirt Next Door',30,[
     // PHASE 1, HOOK
     hookOpener(
       'What Is Business Strategy?',
@@ -282,13 +282,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 2, Business Models & Revenue Strategies
   // ═══════════════════════════════════════════════════════════════
-  L(2,'Business Models & Revenue Strategies',35,[
+  L(2,'The Deal That Was Too Good',35,[
     hookOpener(
-      'Business Models & Revenue Strategies',
-      'Instagram had 13 employees and zero revenue when Facebook bought it for $1 billion in 2012. Snapchat turned down a $3 billion offer. Why? Because the right business model, not current revenue, determines a company\'s true value. Instagram now generates $50+ billion annually.',
-      'By the end of this lesson, you\'ll understand the major business model types, how to evaluate revenue quality, and why subscription models command 5-10x higher valuations than one-time sales.',
+      'The Deal That Was Too Good',
+      'MoviePass let you see a movie every day for $9.95 a month. It paid the theater full price each time. Millions joined. Then it died.',
+      'Learn how to tell if a business makes money on each customer.',
       'What Instagram was actually worth at acquisition versus the revenue it was earning that day',
-      { type: 'comparison', title: 'Instagram in 2012: Price vs. Revenue', rows: [{ label: 'Annual revenue at sale', value: '$0', explain: 'Zero, not small and not shrinking. Instagram had never charged a single person a cent, so every dollar of that price was paying for a model that did not exist yet.' }, { label: 'Employees', value: '13', explain: 'Split a billion across 13 people and each one carries about $77 million of the price. Facebook was not buying staff, it was buying 30 million users and the advertising model those users make possible.' }, { label: 'Price Facebook paid', value: '$1 billion', explain: 'The usual check, price divided by earnings, cannot even be written here because you would be dividing by zero. When there is no revenue to price, the only thing left to price is the model.' }, { label: 'Revenue Instagram earns today', value: '$50B+ per year', explain: '$50 billion a year works out to about $137 million a day, so the entire 2012 purchase price now comes back in roughly a week of ordinary trading.' }], footer: 'The business model, not current revenue, set the price', sentiment: 'positive' }
+      { type: 'comparison', title: 'Why It Broke', rows: [{ label: 'You pay', value: '$9.95 a month', explain: 'The price of about one ticket.' }, { label: 'You see', value: 'A movie every day', explain: 'People loved this part.' }, { label: 'MoviePass pays', value: 'Full price, every time', explain: 'So its biggest fans cost it the most money.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Wrong business model', detail: 'MoviePass offered unlimited movie tickets for $9.95/month. Each ticket cost MoviePass $12+. The unit economics were negative from Day 1, every customer they added lost money. The company burned through $40M/month and went bankrupt in 2019.' },
@@ -299,23 +299,22 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Business model types',
-      'How Companies Actually Make Money',
+      'What’s One Customer Worth?',
       [
-        'A business model is how a company makes and keeps money. Alexander Osterwalder\'s Business Model Canvas maps nine blocks, from customers to costs. Subscriptions charge repeat fees: Netflix $15/mo, Salesforce, Adobe. Predictable, so investors pay most for them.',
-      'Marketplaces take a cut of each sale: Airbnb 14%, Uber 25%, eBay. Freemium gives a free tier, 2-5% upgrade: Spotify, Dropbox, LinkedIn. Ads sell attention: Google, Facebook, TikTok. Retail marks goods up: Amazon, Walmart. Licensing rents ideas: Qualcomm, Disney.'
+        'A business model is how a company makes money. Some sell a thing once. Some take a cut. Some charge every month: that’s recurring revenue.',
+        'All a customer ever pays is their LTV (lifetime value). The cost to win them is your CAC (customer acquisition cost). LTV has to be much bigger.',
       ],
       [
         { term: 'Unit Economics', definition: 'The revenue and costs associated with a single unit of a business, whether that\'s one customer, one transaction, or one product sold.', example: 'Uber\'s unit economics: average ride revenue $15, driver payout $10, Uber keeps $5, operating costs per ride $4.50. Profit per ride: $0.50.' },
-        { term: 'LTV (Lifetime Value)', definition: 'The total revenue a customer generates over their entire relationship with a company.', example: 'A Netflix subscriber paying $15/month who stays for 4 years has an LTV of $720.' },
-        { term: 'CAC (Customer Acquisition Cost)', definition: 'The total cost to acquire one new customer, including marketing, sales, and onboarding.', example: 'If a company spends $1M on marketing and gains 1,000 customers, CAC is $1,000 per customer.' },
-        { term: 'Recurring Revenue', definition: 'Revenue that repeats predictably, subscriptions, memberships, or contracts. Valued much higher than one-time sales.', example: 'Microsoft\'s shift to Office 365 subscriptions created $60B+ in annual recurring revenue, up from $15B in one-time license sales.' }
+        { term: 'LTV (Lifetime Value)', definition: 'All the money one customer brings you, for as long as they stay.', example: 'You pay a music app $10 a month and stay for 2 years. You’re worth $240.' },
+        { term: 'CAC (Customer Acquisition Cost)', definition: 'What you spend on ads and selling to win one new customer.', example: 'You spend $100 on ads and get 5 customers. Each one cost you $20.' },
+        { term: 'Recurring Revenue', definition: 'Money that comes in again and again, like a monthly fee.', example: 'A gym gets your $30 every month, even when you skip it.' }
       ],
       'Business Model Canvas showing nine building blocks arranged in a structured layout, with Value Proposition at the center connecting to all other elements',
       undefined,
-      { type: 'grid', title: 'Business Model Canvas', items: [{ label: 'Key Partners', value: 'Who helps you deliver?', sprite: 'handshake', explain: 'For Instagram this block was Apple and Google, the two app stores that put it on every phone. A partner is anyone whose failure would break your delivery tomorrow.' }, { label: 'Key Activities', value: 'What must you do well?', sprite: 'factory', explain: 'The key activity at Netflix is licensing and making shows, not running servers. Ask what would sink the company if you did it badly, because everything else can be rented or outsourced.' }, { label: 'Value Proposition', value: 'What problem do you solve?', sprite: 'gem', explain: 'This block sits in the middle because the other seven only matter if this one is true. MoviePass had a real one, unlimited cinema for ten dollars, and still died on the blocks around it.' }, { label: 'Customer Relationships', value: 'How do you keep customers?', sprite: 'chat', explain: 'Adobe went from selling to you once to talking to you every single month. That is how a $999 stranger became a $20.99 relationship that renews without a sales call.' }, { label: 'Key Resources', value: 'What assets do you need?', sprite: 'vault', explain: 'Uber owns almost no cars, so its resources are the driver network and the map data, not metal. Ask which asset a rival with plenty of money still could not copy next year.' }, { label: 'Customer Segments', value: 'Who exactly do you serve?', sprite: 'target', explain: 'Exactly, not roughly. Airbnb had to fill this block twice, hosts and guests, because losing either side leaves the other with nothing to book.' }, { label: 'Cost Structure', value: 'Where does the money go?', sprite: 'bill', explain: 'This is the block that killed MoviePass. $12 a ticket sat here while $9.95 sat in Revenue Streams, and nothing you do in the other six blocks outruns that gap.' }, { label: 'Revenue Streams', value: 'How do you make money?', sprite: 'coin', explain: 'Photoshop at $999 once and Photoshop at $20.99 a month are the same product, one block apart, and about $230 billion apart in what the market will pay for the company.' }], footer: 'Alexander Osterwalder\'s Business Model Canvas', sentiment: 'positive', sprite: 'compass' },
+      { type: 'comparison', title: 'One Good Customer (Example)', rows: [{ label: 'You spend on ads', value: '$30', explain: 'This is what it cost to win them.' }, { label: 'They pay', value: '$10 a month', explain: 'After 3 months, you’ve got your $30 back.' }, { label: 'They stay a year', value: '$120 in all', explain: 'That’s 4 times what they cost you.' }], sentiment: 'positive' },
       {
-        hint: 'Press any of the eight blocks to see what a real company put inside it. MoviePass and Adobe both filled this same grid, and only two of these blocks explain why one went bankrupt and the other went to $250 billion.',
-        recap: 'Revenue Streams and Cost Structure are the two blocks that decide whether you survive. MoviePass took in $9.95 and paid out $12, so every new member widened the hole, and no growth rate fixes that. Adobe changed one block, $999 once became $20.99 a month, and the market repriced the same software from $20B to $250B+. In lesson 1 Kodak protected its film revenue instead of choosing a new one: a business model is that choice written down, block by block.',
+        recap: 'MoviePass had millions of customers and lost money on them. Before you ask how many customers, ask what one of them is worth.',
       }
     ),
     interactiveGraph(
@@ -344,11 +343,11 @@ const lessons: PathwayLesson[] = [
       undefined
     ),
     microCheck(
-      'Company A sells software for $1,000 one-time. Company B sells the same software for $30/month. After 3 years with 10,000 customers each, which company has generated more total revenue?',
-      ['Company A and B both reach $10.8M, because the same 10,000 customers eventually pay the same total either way', 'Company A wins at $10M versus $3.6M, because charging the full price once collects more cash than small monthly fees', 'They generate exactly the same revenue, because total price paid per customer is identical under both pricing models', 'Company B: $10.8M, and it continues earning while Company A must find new customers'],
+      'You spend $50 on ads to win each customer. They pay $10 a month and leave after 3 months. How are you doing?',
+      ['You make $10 on each one', 'You make $30 on each one', 'You break even on each one', 'You lose $20 on each one'],
       3,
-      'Correct! Company A: 10,000 × $1,000 = $10M total (one-time, done). Company B: 10,000 × $30 × 36 months = $10.8M AND still earning $300K/month going forward while Company A has zero recurring revenue. Subscription revenue compounds; one-time revenue doesn\'t.',
-      'Company A: 10,000 × $1,000 = $10M (but then $0/month in recurring). Company B: 10,000 × $30 × 36 = $10.8M AND continues earning $300K/month. The subscription model wins because it generates ongoing revenue without re-selling to the same customers.'
+      'Three months at $10 is $30. You spent $50 to get it. More customers would only make it worse.',
+      'Three months at $10 is $30. You spent $50 to get it. More customers would only make it worse.'
     ),
     caseStudy(
       'MoviePass: The Business Model That Couldn\'t Math',
@@ -403,20 +402,20 @@ const lessons: PathwayLesson[] = [
       ['What killed MoviePass?', 'Negative unit economics, each customer cost $24-36/month to serve but paid only $9.95. No amount of growth can fix a model where every transaction loses money.', { stat: '$9.95 in, $24 to $36 out', sprite: 'flame' }],
       ['What is the Rule of 40 for SaaS companies?', 'Growth rate + profit margin should exceed 40%. A company growing 50% with -10% margins (40%) is considered as healthy as one growing 20% with 25% margins (45%).', { stat: '50% growth with -10% margin still clears', sprite: 'calculator' }]
     ]),
-    ds('Rank these business model types by typical valuation multiple (highest to lowest):', [
-      'SaaS/Subscription (10-30x revenue)',
-      'Marketplace/Platform (8-20x revenue)',
-      'Advertising/Freemium (5-15x revenue)',
-      'Licensing/IP (4-10x revenue)',
-      'E-commerce/Retail (1-5x revenue)',
-      'Project-based/Consulting (0.5-2x revenue)'
+    ds('Put one customer’s story in order.', [
+      'You spend $30 on ads to win them',
+      'They pay their first $10',
+      'After 3 months, you’ve got your $30 back',
+      'Month 4 is your first real profit',
+      'After a year, they’ve paid $120',
+      'They cancel, and you made $90'
     ]),
-    sc('You\'re an investor evaluating two startups. Startup A: $5M revenue, 50% annual growth, LTV:CAC of 5:1, 90% recurring, 3% monthly churn. Startup B: $20M revenue, 100% growth, LTV:CAC of 0.8:1, 10% recurring, 15% monthly churn. Which do you invest in?', [
-      { label: 'Startup B, 4x the revenue and 2x the growth rate', outcome: 'B is a ticking time bomb. LTV:CAC below 1:1 means every customer costs more than they\'re worth. 15% monthly churn means the average customer stays less than 7 months. Growth is just accelerating cash burn. This is MoviePass 2.0.', correct: false },
-      { label: 'Startup A, superior unit economics, high retention, and sustainable growth even though smaller', outcome: 'Excellent analysis. A\'s 5:1 LTV:CAC means every $1 spent on acquisition returns $5. 90% recurring revenue with 3% churn means customers stay 33+ months. This is a scalable, profitable machine. Size and growth rate matter less than unit economics.', correct: true },
-      { label: 'Neither, both are too early-stage', outcome: 'A is actually a strong investment. With 5:1 LTV:CAC and 90% recurring revenue, the unit economics prove the model works. The only question is how fast to pour fuel on the fire. B, however, you\'re right to avoid.', correct: false }
+    sc('Two apps want your $1,000. Loop made $5 million, and people stay for years. Blitz made $20 million, but it spends more to win each customer than they ever pay.', [
+      { label: 'Blitz, it sells four times as much', outcome: 'Blitz loses money on every customer. The more it grows, the faster it runs out.', correct: false },
+      { label: 'Loop, each customer is worth it', outcome: 'Yes. Loop is smaller, but every customer pays back more than they cost. That kind of growth lasts.', correct: true },
+      { label: 'Neither, they’re both too small', outcome: 'Loop is small, but it already makes money on each customer. That’s the hard part.', correct: false }
     ]),
-    sl('SaaS companies trade at approximately what multiple of revenue, on average?', 3, 40, 15, 'x'),
+    sl('A customer costs $60 to win, and pays you $12 a month. How many months until you’ve got your money back?', 1, 12, 5, ' months', '$60 divided by $12 is 5. If they leave before month 5, you lost money on them.'),
     tf([
       { s: 'All revenue is valued equally by investors', a: false },
       { s: 'A company with negative unit economics can grow its way to profitability', a: false },
@@ -432,15 +431,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('You\'re launching a B2B SaaS product. Your CAC is $2,000, average contract value is $200/month, and annual churn is 25% (customers stay ~4 years on average). What is your LTV:CAC ratio and is it healthy?',
+    q('You spend $2,000 to win a business customer. They pay $200 a month and usually stay 4 years. Is that good?',
       [
-        'LTV = $9,600, LTV:CAC = 4.8:1, very healthy',
-        'LTV = $2,400, LTV:CAC = 1.2:1, barely breaking even',
-        'LTV = $200, LTV:CAC = 0.1:1, catastrophic',
-        'Cannot calculate without more data'
+        'Yes, they pay back almost 5 times the cost',
+        'No, they only just pay back what they cost',
+        'No, $200 is a lot less than $2,000',
+        'You can’t tell without more numbers'
       ],
       0,
-      'LTV = $200/month × 48 months (4 years) = $9,600. LTV:CAC = $9,600 ÷ $2,000 = 4.8:1. This is very healthy (above the 3:1 threshold). Each dollar spent on customer acquisition generates $4.80 in lifetime value. The business should invest aggressively in growth.'
+      '$200 a month for 48 months is $9,600. That’s 4.8 times the $2,000 it took to win them.'
     ),
     simulationFinale(
       'Business Model Architect',
@@ -476,13 +475,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Business Models & Revenue Strategies', [
+    summaryCards('The Deal That Was Too Good', [
       { takeaway: 'Not all revenue is equal', detail: 'Subscription revenue is valued 5-10x higher than one-time sales. Recurring, predictable revenue with high retention commands premium valuations.' },
       { takeaway: 'Unit economics must work, or growth kills you', detail: 'LTV:CAC ≥ 3:1 is the minimum. MoviePass proved that losing money on every customer and growing faster just accelerates death.' },
       { takeaway: 'Business model > product', detail: 'Adobe didn\'t change its products, it changed its revenue model. Same software, 12x the valuation. How you charge matters as much as what you sell.' }
     ]),
     whatsNext(
-      'Business Models & Revenue Strategies',
+      'The Deal That Was Too Good',
       'Competitive Analysis & Market Positioning',
       'You\'ll learn how to analyze competitors, position your product in crowded markets, and use frameworks like Blue Ocean Strategy to find uncontested market space.',
       25
@@ -507,14 +506,14 @@ const lessons: PathwayLesson[] = [
 
 
   // LESSON 3, COMPETITIVE ANALYSIS & MARKET POSITIONING
-  L(3,'Competitive Analysis & Market Positioning',30,[
+  L(3,'The Circus With No Animals',30,[
     // PHASE 1, HOOK
     hookOpener(
-      'Competitive Analysis & Market Positioning',
-      'Cirque du Soleil created a $1 billion business by combining circus and theater, a \'Blue Ocean\' where competition was irrelevant. Traditional circuses fight over shrinking audiences; Cirque invented a new market. Meanwhile, companies that compete head-to-head in crowded markets spend billions just to stay in place.',
-      'By the end of this lesson, you\'ll master SWOT analysis, Blue Ocean Strategy, competitive positioning maps, and differentiation frameworks, the tools that separate companies that create markets from those that fight over scraps.',
+      'The Circus With No Animals',
+      'In 2017, America’s most famous circus closed after 146 years. Another circus was selling tickets for $150. It had no animals at all.',
+      'Learn how to find a spot where nobody else is standing.',
       'Traditional circuses fighting in a shrinking market against Cirque du Soleil, which invented its own',
-      { type: 'comparison', title: 'Red Ocean Circus vs. Blue Ocean Cirque', rows: [{ label: 'Traditional circus ticket', value: 'About $10 to $20', explain: 'Twenty dollars is what a seat is worth when four companies sell the identical show. Nobody can charge more, because the buyer can always walk to the next tent.' }, { label: 'Cirque du Soleil ticket', value: '$75 to $150, charged 5-10x more', explain: '$150 is ten times the $15 seat next door, and Cirque got it with no animals and no star names. The premium is not for a better circus, it is for a thing with no price to compare against.' }, { label: 'Ringling Bros. (2017)', value: 'Closed after 146 years', explain: '146 years is longer than most countries have flown their current flag. Being the oldest and most famous name in the category did not help, because the category itself was the thing shrinking.' }, { label: 'Cirque du Soleil', value: '$1B+ revenue, 44 shows worldwide', explain: 'A billion dollars, and almost none of it taken off Ringling. Those 44 shows sold to people who were never going to buy a circus ticket in the first place.' }], footer: 'Cirque did not beat circuses. It escaped them.', sentiment: 'positive' }
+      { type: 'comparison', title: 'Two Circuses', rows: [{ label: 'The old circus', value: 'Elephants and clowns', explain: 'It closed in 2017. It came back in 2023, without the animals.' }, { label: 'Cirque du Soleil', value: 'A show with a story', explain: 'Some tickets cost $150. Grown-ups came without kids.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Red Ocean thinking', detail: 'Ringling Bros. and Barnum & Bailey Circus, the "Greatest Show on Earth" for 146 years, shut down in 2017. Despite being the most famous circus brand in history, they fought over a shrinking audience with rising costs (animal care, performers, logistics). Revenue dropped 40% in 10 years as families chose other entertainment.' },
@@ -525,31 +524,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The frameworks',
-      'SWOT, Blue Ocean & Competitive Positioning',
+      'Find the Empty Spot',
       [
-        'SWOT means strengths, weaknesses, opportunities, threats. Netflix in 2007: strong DVD logistics, no streaming, broadband rising, cable rivals. It built streaming anyway. Blue Ocean strategy, from W. Chan Kim and Renee Mauborgne, creates new markets instead of fighting rivals.',
-      'Cirque du Soleil cut animals, stars and three rings, added artistry, and charged 5-10x more. Positioning maps plot rivals to find gaps. Amazon moved first in e-commerce; Google followed AltaVista, Lycos and Yahoo, and won.'
+        'First, look around. A SWOT analysis lists your strengths, weaknesses, openings and dangers. A positioning map shows where every rival stands.',
+        'Then find the empty spot. Cirque dropped the animals, added a story, and charged more. That’s a blue ocean strategy: don’t fight over old customers, find new ones.',
       ],
       [
-        { term: 'SWOT Analysis', definition: 'A strategic framework evaluating Strengths, Weaknesses (internal), Opportunities, and Threats (external) to guide decision-making.', example: 'Tesla\'s SWOT: Strength (brand, technology), Weakness (production scaling), Opportunity (EV adoption), Threat (legacy automakers entering EVs).' },
-        { term: 'Blue Ocean Strategy', definition: 'Creating uncontested market space through value innovation, simultaneously pursuing differentiation and low cost, making competition irrelevant.', example: 'Nintendo Wii targeted casual gamers (families, seniors) while Sony and Microsoft fought over hardcore gamers. The Wii outsold both with cheaper hardware and unique motion controls.' },
-        { term: 'Positioning Map', definition: 'A visual tool plotting competitors on two key dimensions (e.g., price vs. quality) to identify market gaps and strategic opportunities.', example: 'Plotting fast food on price vs. speed reveals a gap: no major chain offers premium-quality food at fast-food speed, Chipotle filled that exact gap.' },
+        { term: 'SWOT Analysis', definition: 'A list with four boxes: what you’re good at, what you’re bad at, what could help, and what could hurt.', example: 'Your pizza truck is fast, but you only have one. A gym just opened nearby. A big chain is coming too.' },
+        { term: 'Blue Ocean Strategy', definition: 'Make a new market with no rivals in it, so you don’t have to fight in a crowded one.', example: 'Everyone at school sells candy. You sell phone chargers.' },
+        { term: 'Positioning Map', definition: 'A simple chart of your rivals, like cheap to pricey and slow to fast. Look for the gap.', example: 'Every burger place near you is cheap and fast. Nobody sells a really good one.' },
         { term: 'Differentiation Strategy', definition: 'Competing by offering unique value that customers will pay a premium for, rather than competing on price alone.', example: 'Apple charges $1,000+ for iPhones in a market where $200 phones exist. Their differentiation (ecosystem, design, brand) justifies 5x the price.' }
       ],
       'SWOT matrix showing internal factors (Strengths, Weaknesses) on top and external factors (Opportunities, Threats) on bottom, with arrows connecting to strategic actions',
       undefined,
-      { type: 'grid', title: 'SWOT Analysis Framework', items: [{ label: 'Strengths', value: 'Internal advantages: brand, tech, talent, capital', sprite: 'shield', explain: 'Internal means you could change it by Monday if you decided to. Netflix\'s 2007 strength was a DVD shipping network nobody could match, and it spent the next ten years deliberately making that strength worthless.' }, { label: 'Weaknesses', value: 'Internal gaps: debt, skill shortages, weak processes', sprite: 'crack', explain: 'The useful weakness is the one you would hate a rival to read out loud. Netflix owned no streaming business in 2007, and writing that down honestly is what turned it into the plan.' }, { label: 'Opportunities', value: 'External openings: market trends, new tech, unmet needs', sprite: 'seedling', explain: 'Opportunities sit outside you, so they run on somebody else\'s clock. Broadband spreading through homes in 2007 was open to Blockbuster on the exact same day it was open to Netflix, and only one of them moved.' }, { label: 'Threats', value: 'External dangers: competitors, regulation, disruption', sprite: 'flame', explain: 'The threat that kills you is usually welded to your strength. Blockbuster\'s 9,000 stores were the reason everyone knew the brand and the reason it carried $400M a year in store costs it could not stop paying.' }], footer: 'Strengths and weaknesses are internal; opportunities and threats are external', sentiment: 'positive', sprite: 'magnifier' },
+      { type: 'comparison', title: 'One Pizza Truck, Four Boxes (Example)', rows: [{ label: 'Strength', value: 'You cook fast', explain: 'This is about you, and it helps.' }, { label: 'Weakness', value: 'You have one truck', explain: 'This is about you, and it hurts.' }, { label: 'Opening', value: 'No lunch near the gym', explain: 'This is out in the world, and it helps.' }, { label: 'Danger', value: 'A big chain is coming', explain: 'This is out in the world, and it hurts.' }], sentiment: 'positive' },
       {
-        hint: 'Press each of the four boxes. The first two are things you own and could change yourself, the last two arrive from outside whether you are ready or not.',
-        recap: 'Fill in the first two boxes honestly and the last two stop being a list and start being a map. Ringling\'s strength, 146 years of being the definitive circus, was welded to the cost base that killed it, so the same fact sat in both boxes at once. Cirque read the identical market and built a different revenue model on it, the kind you worked through in lesson 2: charging $150 a seat only worked because there was no $15 version of what they were selling.',
+        recap: 'Two boxes are about you. Two are about the world. The best plan uses your strength to fill a gap that’s out there.',
       }
     ),
     microCheck(
-      'Cirque du Soleil eliminated animals and star performers (reducing cost) while adding theatrical storylines and artistic staging (increasing value). This is an example of:',
-      ['Cost leadership, because Cirque simply found ways to run a circus more cheaply than every traditional rival did', 'Value innovation, simultaneously pursuing differentiation AND low cost to create a Blue Ocean', 'Product improvement, because Cirque kept the standard circus format and just made each act sharper and more polished', 'Vertical integration, because Cirque took ownership of every supplier and venue in the traditional circus supply chain'],
+      'Cirque got rid of the animals and the famous stars. What did that do?',
+      ['It made the show feel cheap and dull', 'It cut costs and made the show feel new', 'It copied what all the other circuses did', 'It made every ticket much cheaper'],
       1,
-      'Correct! Value innovation is the cornerstone of Blue Ocean Strategy. Cirque didn\'t just cut costs (that would be cost leadership) or just add value (that would be differentiation). They did BOTH at once: eliminate costly elements customers didn\'t really value (animals, star performers) and create new elements they\'d pay premium prices for (artistic experience). That\'s how you create uncontested market space.',
-      'This is value innovation, the core of Blue Ocean Strategy. It\'s not about choosing between differentiation and low cost. It\'s about doing BOTH simultaneously. Cirque eliminated expensive, low-value elements and added cheap, high-value elements, creating a category with no competitors.'
+      'Animals and stars cost a lot. Cirque spent on music and stories, which no other circus had.',
+      'Animals and stars cost a lot. Cirque spent on music and stories, which no other circus had.'
     ),
     interactiveGraph(
       'Positioning strategy',
@@ -633,19 +631,19 @@ const lessons: PathwayLesson[] = [
       ['What is competitive benchmarking?', 'Systematically comparing your product, processes, and performance against the best competitors on key dimensions. Reveals where you\'re behind, where you can differentiate, and where to invest.', { stat: '6 checkout steps vs 2', sprite: 'bar-chart' }],
       ['What is value innovation?', 'Simultaneously reducing costs AND increasing value, the core of Blue Ocean Strategy. Eliminate expensive, low-value features and add new, high-value features that competitors don\'t offer.', { stat: 'Cost down and price up at once', sprite: 'lightbulb' }]
     ]),
-    ds('Rank these steps of competitive analysis in correct order:', [
-      'Identify your industry and key competitors',
-      'Conduct SWOT analysis (internal strengths/weaknesses, external opportunities/threats)',
-      'Benchmark competitors on key dimensions (price, quality, features, speed)',
-      'Create positioning map to identify market gaps',
-      'Choose positioning strategy (differentiate, Blue Ocean, or cost leadership)'
+    ds('You’re opening a food truck. What comes first?', [
+      'List every food truck nearby',
+      'Compare their prices and their food',
+      'Draw a map of who does what',
+      'Find the gap nobody fills',
+      'Open the truck that fills it'
     ]),
-    sc('You\'re launching a new fintech app for Gen Z. Incumbent banks have massive brand recognition, regulatory approval, and millions of customers. But they\'re slow, charge high fees, and have terrible mobile experiences. What\'s your positioning strategy?', [
-      { label: 'Compete head-to-head with big banks by offering all the same products (checking, savings, loans, credit cards) at lower prices', outcome: 'You\'re entering the bloodiest Red Ocean in finance. Big banks can match your prices, outspend you on marketing, and leverage existing customer relationships. Competing on all fronts against giants with 100x your resources is strategic suicide.', correct: false },
-      { label: 'Create a Blue Ocean by combining the features Gen Z actually wants, instant transfers, social spending splits, crypto, savings gamification, into one app that banks can\'t easily replicate due to regulatory and cultural constraints', outcome: 'Excellent. Banks are structurally slow (regulation, legacy tech, risk-averse culture). By targeting what Gen Z values, mobile-first design, social features, instant everything, you create a category where traditional banks are fundamentally unable to compete quickly. This is value innovation: better experience AND lower cost to serve.', correct: true },
-      { label: 'Focus exclusively on crypto trading since banks don\'t offer it', outcome: 'Too narrow and volatile. Crypto-only apps (like Voyager, Celsius) have crashed when the market turned. You need a broader value proposition that serves Gen Z\'s full financial life, with crypto as one feature among many.', correct: false }
+    sc('You’re making a money app for teens. Banks have millions of customers, but teens hate their apps. What do you build?', [
+      { label: 'Everything a big bank has, but a bit cheaper', outcome: 'Banks can drop their prices too, and keep them low for years. You can’t.', correct: false },
+      { label: 'The one thing teens want that banks skip', outcome: 'Like splitting a bill with friends in two taps. You’re standing where the banks aren’t.', correct: true },
+      { label: 'Only crypto, because it’s exciting', outcome: 'It’s different, but it’s shaky. When crypto falls, your whole app falls with it.', correct: false }
     ]),
-    sl('What percentage of market pioneers (first-movers) ultimately fail, according to research by Golder and Tellis?', 10, 80, 47, '%'),
+    sl('Two researchers studied companies that were first in their market. What percent of them failed?', 10, 80, 47, '%', 'Almost half. Google wasn’t first either. It came after Yahoo and AltaVista, and it still won.'),
     tf([
       { s: 'Being first to market guarantees long-term market leadership', a: false },
       { s: 'Blue Ocean Strategy involves creating uncontested market space through value innovation', a: true },
@@ -662,15 +660,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('Peloton launched in 2014 with a $2,000 connected exercise bike and $39/month subscription, in a market where gym memberships cost $30-50/month and exercise bikes cost $200-500. Using competitive positioning frameworks, what was Peloton\'s strategy?',
+    q('Gyms had fun classes, but you had to go there. Home bikes were easy, but lonely. Peloton put live classes on a home bike. What did it do?',
       [
-        'Cost leadership, Peloton simply undercut gym memberships on price and won the same fitness customers gyms already had, by being the cheaper option in an existing market',
-        'Blue Ocean Strategy, Peloton created a new category between gym memberships (recurring social experience) and home equipment (convenient but lonely), combining the best of both through connected fitness with live classes and social features',
-        'Market penetration, Peloton entered the crowded existing gym market and grew share by spending heavily on marketing and discounts to pull customers away from the established chains',
-        'Fast-follower, Peloton waited for SoulCycle to prove the studio-cycling market and then copied its model exactly, entering later with essentially the same product and a near-identical pricing structure'
+        'It beat the gyms by being cheaper',
+        'It found a gap between two markets',
+        'It copied the gyms, class for class',
+        'It just spent the most on ads'
       ],
       1,
-      'Peloton created a Blue Ocean between two existing Red Oceans: gyms (social, instructor-led, but inconvenient) and home equipment (convenient but isolating). By adding live streaming, leaderboards, and community features to home equipment, Peloton combined the social motivation of a gym with the convenience of home. At $39/month vs. $100+ SoulCycle class packs, the value proposition was compelling. Classic value innovation.'
+      'It stood between gyms and home bikes, where nobody was. But a gap doesn’t stay empty. Its sales fell hard after 2021.'
     ),
     simulationFinale(
       'Competitive Strategy Architect',
@@ -714,13 +712,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Competitive Analysis & Market Positioning', [
+    summaryCards('The Circus With No Animals', [
       { takeaway: 'Blue Ocean Strategy beats Red Ocean competition', detail: 'Creating new market space through value innovation (differentiation + low cost simultaneously) is more profitable than fighting for share in crowded markets. Cirque du Soleil, Nintendo Wii, and Southwest Airlines all created Blue Oceans.' },
       { takeaway: 'First-mover advantage is conditional, not guaranteed', detail: '47% of market pioneers fail. First-mover advantage only works when switching costs are high or network effects kick in early. In low-switching-cost markets, fast-followers like Google and Apple often win.' },
       { takeaway: 'Position against competitors\' linked strengths and weaknesses', detail: 'Every competitor\'s biggest strength is also tied to a weakness. Netflix positioned where Blockbuster\'s stores (strength = brand; weakness = cost) became a liability. Find the link and exploit it.' }
     ]),
     whatsNext(
-      'Competitive Analysis & Market Positioning',
+      'The Circus With No Animals',
       'Startup Fundraising & Venture Capital',
       'You\'ll learn how startups raise money, from bootstrapping to IPO, including term sheets, dilution, valuations, and why WhatsApp\'s $60M in funding turned into a $19B acquisition.',
       30
@@ -744,14 +742,14 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 4, STARTUP FUNDRAISING & VENTURE CAPITAL
-  L(4,'Startup Fundraising & Venture Capital',35,[
+  L(4,'What Does Raising Money Buy?',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Startup Fundraising & Venture Capital',
-      'WhatsApp raised only $60 million total before Facebook acquired it for $19 billion, a 316x return for Sequoia Capital, one of the greatest VC investments ever. Meanwhile, WeWork raised $12.8 billion and nearly went bankrupt. Raising money doesn\'t mean you\'ll succeed, but understanding how fundraising works is essential for any entrepreneur.',
-      'By the end of this lesson, you\'ll understand every funding stage from bootstrapping to IPO, how valuations work, what dilution means for founders, and why the terms of a deal matter more than the headline number.',
+      'What Does Raising Money Buy?',
+      'WhatsApp raised $60 million and sold for $19 billion. WeWork raised over $12 billion and went bankrupt. So what does raising money really buy you?',
+      'Learn what you give up each time you take an investor’s money.',
       'How much each startup raised, and what that money turned into',
-      { type: 'comparison', title: 'WhatsApp vs. WeWork: Money In, Value Out', rows: [{ label: 'WhatsApp raised', value: '$60M, then sold for $19B', explain: 'Divide it out: $19 billion came back on $60 million in, so every dollar an early investor put down returned about 316 of them. That single line is why VCs keep funding tiny teams.' }, { label: 'WeWork raised', value: '$12.8B, then went bankrupt', explain: 'WeWork took in 213 times more cash than WhatsApp did and ended with nothing. Money raised is an input you spend, not a score you win.' }], footer: 'More money raised does not mean a better outcome', sentiment: 'positive' }
+      { type: 'comparison', title: 'Money In, Then What?', rows: [{ label: 'WhatsApp raised', value: '$60 million', explain: 'Facebook bought it for $19 billion.' }, { label: 'WeWork raised', value: 'Over $12 billion', explain: 'It went bankrupt in 2023.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Bad fundraising decisions', detail: 'WeWork raised $12.8 billion at a peak $47 billion valuation. Founder Adam Neumann took $1.7 billion in personal payouts before the IPO. When public markets demanded real financials, the company was revealed as massively unprofitable. The IPO collapsed, valuation crashed 95% to $2.9 billion, and WeWork eventually filed for bankruptcy in 2023.' },
@@ -762,31 +760,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The funding ladder',
-      'From Bootstrapping to IPO: How Startups Raise Capital',
+      'Every Dollar Costs a Slice',
       [
-        'Bootstrapping means self funding: Mailchimp did it 20 years, then sold for $12 billion. Angels give $25K-$500K, seed $500K-$5M, Series A $5M-$20M, Series B $15M-$50M, Series C+ $50M-$200M+. Raise $2M on $8M pre money valuation: $10M post, investor owns 20%.',
-      'Dilution shrinks your stake: from 100%, selling 20%, 20%, then 15% leaves roughly 54% (0.80 × 0.80 × 0.85). Convertible notes and Y Combinator\'s SAFEs delay valuation talk, converting to equity later, often at a 20% discount.'
+        'Investors pay you for a slice of your company. Say yours is worth $8 million: that’s the pre-money valuation. An investor adds $2 million, so it’s worth $10 million. They own 20%.',
+        'Do it again, and your slice shrinks again. That’s dilution. A small slice is fine, if the pizza grows.',
       ],
       [
-        { term: 'Pre-Money Valuation', definition: 'What a company is worth BEFORE receiving new investment. Used to calculate how much equity investors receive.', example: 'If your startup has a $10M pre-money valuation and raises $2M, post-money is $12M. The investor owns $2M/$12M = 16.7% of the company.' },
-        { term: 'Dilution', definition: 'The reduction in existing shareholders\' ownership percentage when new shares are issued to investors in a funding round.', example: 'A founder who owns 100% before a seed round that sells 20% equity now owns 80%. After Series A sells another 20%, the founder owns 64% (80% × 0.80).' },
+        { term: 'Pre-Money Valuation', definition: 'What everyone agrees a company is worth right before new money goes in.', example: 'Your app is worth $8 million before the check. With the $2 million in it, it’s worth $10 million.' },
+        { term: 'Dilution', definition: 'Your slice gets smaller when new owners come in.', example: 'You own 100%. You sell 20%, then 20% of the company again. Now you own 64%.' },
         { term: 'Term Sheet', definition: 'A non-binding document outlining the key terms of an investment: valuation, amount, equity percentage, investor rights, board seats, and protective provisions.', example: 'A Series A term sheet might offer $5M at a $20M pre-money valuation with 1 board seat for the VC, standard protective provisions, and 1x liquidation preference.' },
         { term: 'SAFE (Simple Agreement for Future Equity)', definition: 'An investment instrument created by Y Combinator where investors give money now in exchange for equity later, at a discount or valuation cap, when a priced round occurs.', example: 'An investor gives you $500K via a SAFE with a $5M cap. When you raise a Series A at $10M, their SAFE converts at the $5M cap, getting 2x the shares per dollar vs. Series A investors.' }
       ],
       'Startup funding ladder showing progression from bootstrapping through Angel/Seed, Series A, B, C to IPO, with typical raise amounts and investor types at each stage',
       undefined,
-      { type: 'bars', title: 'The Startup Funding Ladder (typical raise)', items: [{ label: 'Seed', value: 5, displayValue: '$0.5M-$5M', sprite: 'seedling', explain: 'Seed money buys proof, not scale. Half a million to five million pays for the first working version and the first real users, and most companies that raise it never raise anything again.' }, { label: 'Series A', value: 20, displayValue: '$5M-$20M', sprite: 'target', explain: 'Series A is about four times a seed round because you are no longer testing whether the idea works. Investors want repeatable revenue on the table before they write this one.' }, { label: 'Series B', value: 50, displayValue: '$15M-$50M', sprite: 'factory', explain: 'Look at the jump: Series B tops out at ten times a seed round. That money hires the teams and builds the systems that let a working product serve ten times the customers without falling over.' }, { label: 'Series C', value: 100, displayValue: '$50M-$200M+', sprite: 'globe', explain: 'The bar runs off the end of the chart at $200M and up, which is more than most companies are ever worth in total. A Series C buys new countries, new product lines, or a rival bought outright.' }], footer: 'Each round is larger, and each one must be earned with traction', sentiment: 'positive', sprite: 'ladder' },
+      { type: 'bars', title: 'How Much Can One Round Raise?', items: [{ label: 'Seed round', value: 5, displayValue: 'Up to $5 million', sprite: 'seedling', explain: 'You prove that people want it.' }, { label: 'Series A', value: 20, displayValue: 'Up to $20 million', sprite: 'chart-up', explain: 'You grow the part that works.' }, { label: 'Series B', value: 50, displayValue: 'Up to $50 million', sprite: 'rocket', explain: 'You go big. These are usual sizes, not rules.' }], sentiment: 'positive' },
       {
-        hint: 'Press any rung of this ladder and I will tell you what that round is actually paying for, and why the next bar is so much taller.',
-        recap: 'This ladder is not a staircase you are owed. Every rung has to be earned with traction from the rung below it, and every rung sells another slice of you: raise $2 million on an $8 million pre money and the post money is $10 million, so a fifth of the company is gone in one signature. Lesson 2 showed that the business model is what turns customers into money. Raising does not replace that model, it only buys time to make it work. WeWork spent $12.8 billion of that time and never got there. WhatsApp needed $60 million of it.',
+        recap: 'Raising money isn’t winning. It buys you time to build something people pay for, and the price is a slice of your company.',
       }
     ),
     microCheck(
-      'Your startup has a pre-money valuation of $8 million. You raise $2 million in a seed round. What is the post-money valuation, and what percentage does the investor own?',
-      ['Post-money $8M, investor owns 25%, because the raise does not change what the company was already worth', 'Post-money $10M, investor owns 20% ($2M ÷ $10M)', 'Post-money $10M, investor owns 25%, because ownership is the investment divided by the pre-money figure', 'Post-money $2M, investor owns 100%, because the new cash buys the entire company outright at this stage'],
+      'Your company is worth $4 million. An investor puts in $1 million. How much do they own?',
+      ['25%', '20%', '10%', '100%'],
       1,
-      'Correct! Post-money = Pre-money + Investment = $8M + $2M = $10M. Investor ownership = Investment ÷ Post-money = $2M ÷ $10M = 20%. This is the fundamental math of every fundraising round. The investor paid $2M for 20% of a company now worth $10M.',
-      'Post-money valuation = Pre-money ($8M) + Investment ($2M) = $10M. The investor\'s ownership = Investment ÷ Post-money = $2M ÷ $10M = 20%. They paid $2M for one-fifth of a $10M company.'
+      'With their money in it, it’s worth $5 million. They put in $1 million of that, so they own 20%.',
+      'With their money in it, it’s worth $5 million. They put in $1 million of that, so they own 20%.'
     ),
     interactiveGraph(
       'Dilution math',
@@ -871,19 +868,19 @@ const lessons: PathwayLesson[] = [
       ['Why did WeWork\'s fundraising strategy fail?', 'They raised $12.8B at inflated valuations ($47B peak) without sustainable unit economics. Excess capital enabled wasteful spending. When public markets demanded real financials, the company couldn\'t justify its valuation.', { stat: '$47B down to $2.9B', sprite: 'flame' }],
       ['What is a cap table?', 'Capitalization table showing every shareholder\'s ownership percentage, share count, and investment amount. Tracks who owns what after every round.', { stat: 'One row per owner, every round', sprite: 'book' }]
     ]),
-    ds('Rank these startup funding stages in chronological order:', [
-      'Bootstrapping (personal savings, credit cards, revenue)',
-      'Friends & Family / Angel round ($25K-$500K)',
-      'Seed round ($500K-$5M, prove concept)',
-      'Series A ($5M-$20M, scale after product-market fit)',
-      'Series B-C ($15M-$200M, scale operations and growth)'
+    ds('Where does the money come from first?', [
+      'Your own savings',
+      'Friends and family',
+      'A seed round, to prove people want it',
+      'Series A, to grow what works',
+      'Series B and C, to go big'
     ]),
-    sc('You\'re a founder who owns 70% of your startup. A top-tier VC offers $10M at a $30M pre-money valuation (Series A). A lesser-known VC offers $10M at a $50M pre-money valuation, a much better deal on paper. Which offer do you take?', [
-      { label: 'The $50M valuation, less dilution means you keep more ownership', outcome: 'Higher valuation means less dilution now, but it sets a dangerously high bar. If your next round is below $50M (a "down round"), it signals failure, triggers anti-dilution clauses, and can destroy morale. Also, the lesser-known VC brings fewer connections, less brand credibility, and weaker follow-on support.', correct: false },
-      { label: 'The $30M valuation from the top-tier VC, the investor\'s brand, network, and expertise are worth more than the valuation difference', outcome: 'Smart choice. Top-tier VCs (Sequoia, a16z, Benchmark) provide more than money: board guidance, hiring networks, customer introductions, and credibility for future rounds. A $30M valuation you can grow into is far better than a $50M valuation that becomes a ceiling. The 8% extra dilution is a small price for a partner who can 10x your outcome.', correct: true },
-      { label: 'Reject both and bootstrap, giving up equity is never worth it', outcome: 'Some companies thrive bootstrapping (Mailchimp, Basecamp), but if your market has a narrow window and well-funded competitors, speed matters. Turning down $10M to bootstrap in a competitive market could mean being outspent by rivals who took VC money.', correct: false }
+    sc('You need $10 million. A famous investor says your company is worth $30 million. An unknown one says $50 million. Who do you pick?', [
+      { label: 'The unknown one, so you get to keep more', outcome: 'You give up about 17%, not 25%. But now you have to live up to a $50 million price, with less help.', correct: false },
+      { label: 'The famous one, if they’ll really help', outcome: 'You give up 25%, but they can bring you workers and big customers. That’s often worth more.', correct: true },
+      { label: 'Neither one, never sell a slice', outcome: 'Mailchimp did that and sold for $12 billion. But it took 20 years, and some markets won’t wait.', correct: false }
     ]),
-    sl('Sequoia Capital invested $60M total in WhatsApp. When Facebook acquired WhatsApp for $19B, what was Sequoia\'s approximate return multiple?', 10, 500, 316, 'x'),
+    sl('Sequoia put about $60 million into WhatsApp. Its slice sold for about $3 billion. How many times its money is that?', 10, 200, 50, 'x', '$3 billion divided by $60 million is 50. Most startup bets lose, so one like this has to pay for all of them.'),
     tf([
       { s: 'Raising more venture capital always leads to better startup outcomes', a: false },
       { s: 'A SAFE is a form of debt that must be repaid with interest', a: false },
@@ -900,15 +897,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('A founder owns 60% after Series A. They\'re raising Series B, and two offers are on the table. Offer 1: $20M at $80M pre-money (20% dilution). Offer 2: $20M at $60M pre-money (25% dilution) from an investor with deep industry connections and a track record of helping portfolio companies 5x revenue. Which is the better deal?',
+    q('Offer 1 leaves you 48% of a $100 million company. Offer 2 leaves you 45%, and that investor helps you grow to $500 million. Which slice is worth more?',
       [
-        'Offer 1, because giving up the smallest possible slice of the company is always the right move for a founder',
-        'Offer 2, the strategic investor\'s ability to 5x revenue makes the 5% extra dilution irrelevant; 35% of a $500M company beats 48% of a $100M company',
-        'Neither, the founder should walk away and bootstrap, because any outside money at Series B is too expensive',
-        'They are equivalent deals, because both offers put exactly $20M into the company at this point in its life'
+        'The 48% slice, since bigger is better',
+        'The 45% slice, at about $225 million',
+        'They come out to about the same',
+        'Neither, since both of them got smaller'
       ],
       1,
-      'Offer 1: Founder keeps 48% of a company that might grow modestly. Offer 2: Founder keeps 45% of a company likely to grow 5x with the right partner. 45% of $500M = $225M vs. 48% of $100M = $48M. The investor\'s value-add matters more than a 5% dilution difference. Smart founders optimize for the size of the pie, not the size of their slice.'
+      '45% of $500 million is $225 million. 48% of $100 million is $48 million. A small slice of a huge pizza wins.'
     ),
     simulationFinale(
       'Startup Fundraising Navigator',
@@ -952,13 +949,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Startup Fundraising & Venture Capital', [
+    summaryCards('What Does Raising Money Buy?', [
       { takeaway: 'Post-money = Pre-money + Investment', detail: 'Investor ownership = Investment ÷ Post-money. This equation determines how much of your company you sell in every round. A $10M pre-money + $5M investment = $15M post-money; investor owns 33.3%.' },
       { takeaway: 'Dilution compounds, but the pie should grow faster', detail: 'Selling 20% three times leaves you with 51.2%, not 40%. But if each round 10x\'s the company value, 51.2% of $1B is far better than 100% of $1M. Optimize for pie size, not slice size.' },
       { takeaway: 'Terms matter more than valuation', detail: 'A $50M valuation with 2x participating liquidation preferences can be worse than a $30M valuation with standard 1x non-participating terms. Read every line of the term sheet, the devil is in the details.' }
     ]),
     whatsNext(
-      'Startup Fundraising & Venture Capital',
+      'What Does Raising Money Buy?',
       'Go-to-Market Strategy',
       'You\'ll learn how to launch a product, distribution channels, pricing strategies, product-led growth, and how Slack grew to 8 million daily users without a traditional sales team.',
       25
@@ -982,14 +979,14 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 5, GO-TO-MARKET STRATEGY
-  L(5,'Go-to-Market Strategy',30,[
+  L(5,'A $4,500 Video, a $1 Billion Company',30,[
     // PHASE 1, HOOK
     hookOpener(
-      'Go-to-Market Strategy',
-      'Slack grew from 0 to 8 million daily users without a traditional sales team, pure product-led growth. Their GTM strategy cost 90% less than enterprise competitors like Microsoft Teams and Cisco Webex. While rivals spent billions on sales reps and enterprise contracts, Slack let the product sell itself.',
-      'By the end of this lesson, you\'ll understand product-market fit, distribution channels, pricing strategies, launch tactics, and the metrics that determine whether a go-to-market strategy is working or failing.',
+      'A $4,500 Video, a $1 Billion Company',
+      'In 2012, a razor company made a funny video for $4,500. It got 12,000 orders in two days. Four years later, it sold for $1 billion.',
+      'Learn how to get a new product to the people who’ll love it.',
       'How Slack reached millions of users without the sales army its rivals relied on',
-      { type: 'comparison', title: 'Product-Led vs. Sales-Led Growth', rows: [{ label: 'Slack daily users', value: '8M, grown product-led', explain: 'Nobody at Slack cold called those 8 million people. Every one of them either got invited by a coworker or went looking for the app, so this number was produced by users talking to users, not by anyone selling.' }, { label: 'Slack enterprise sales team (first 3 years)', value: 'None', explain: 'Three years with zero enterprise reps means every large company that ended up on Slack got there because employees started using it first and finance found out afterward. The buyer signed a contract for something already installed.' }, { label: 'Slack customer acquisition cost', value: 'About 90% lower than rivals', explain: 'Paying about a tenth of what rivals paid per customer is why a free tier was safe. When winning a user costs almost nothing, you can afford to let most of them never pay you.' }], footer: 'The product itself was the sales force', sentiment: 'positive' }
+      { type: 'comparison', title: 'Money Isn’t the Secret', rows: [{ label: 'Dollar Shave Club', value: 'A $4,500 video', explain: 'People already hated paying a lot for razors. It sold for $1 billion.' }, { label: 'Google+', value: 'All of Google’s money', explain: 'Nobody needed it. It shut down in 2019.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Wrong GTM strategy', detail: 'Google+ launched in 2011 with massive resources, a $585M marketing budget, integration across every Google product, and the full weight of Google\'s engineering. But they forced users to adopt it rather than making them want to. Despite 300M "users," engagement was near zero. Google+ shut down in 2019. You can\'t buy product-market fit.' },
@@ -1000,32 +997,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The launch playbook',
-      'Product-Market Fit, Channels & Pricing Strategies',
+      'Fit First, Ads Later',
       [
-        'Go-to-market (GTM) strategy is the plan for how you\'ll reach customers and generate revenue. But before GTM, you need product-market fit (PMF), the point where customers desperately want what you\'re building. Marc Andreessen calls PMF "the only thing that matters." The signal: customers are pulling the product from you, not you pushing it to them. Sean Ellis\'s PMF test: if 40%+ of users say they\'d be "very disappointed" without your product, you have PMF. Slack hit 40% on day one of beta. If you lack PMF, no GTM strategy will save you, you\'re just efficiently selling something nobody wants.',
-        'Distribution channels determine how your product reaches customers. Direct channels (your website, app store, sales team) give you control and higher margins. Indirect channels (retailers, distributors, affiliates, marketplaces) provide reach but lower margins. Partnerships (bundling, integrations, white-labeling) leverage others\' distribution. The best GTM strategies use a primary channel supplemented by secondary ones. Product-led growth (PLG) is the dominant modern approach: the product itself is the acquisition channel. Users discover, adopt, and expand usage without talking to sales. Slack, Zoom, Notion, Figma, and Canva all grew this way, users invite colleagues, teams adopt organically, and companies eventually buy enterprise licenses.',
-        'Pricing strategy is the most underrated element of GTM. Four dominant approaches: (1) Penetration pricing, enter low to capture market share quickly, then raise prices (Amazon in early e-commerce). (2) Price skimming, launch high, target early adopters, then gradually lower prices (iPhone launches at $999, prior-gen drops to $599). (3) Freemium, free basic product, paid premium features (Spotify: free with ads, $10.99/month for premium). (4) Value-based pricing, price based on the value delivered to the customer, not the cost to produce (Salesforce charges enterprises based on revenue impact, not per-feature cost). Customer segmentation is critical: different segments have different willingness to pay, different channels to reach them, and different value propositions that resonate.'
+        'First, make something people would miss. That’s product-market fit. Without it, ads just push a thing nobody wants.',
+        'Then pick who it’s for: Customer segmentation. Then pick how they’ll find it. Slack was free to start, which is freemium, and users invited their own teams. That’s product-led growth.',
       ],
       [
-        { term: 'Product-Market Fit', definition: 'The point where a product satisfies strong market demand, customers desperately want it, retention is high, and growth becomes organic.', example: 'When Slack launched in beta, teams were signing up faster than the infrastructure could handle. Users invited entire companies organically. That\'s PMF, the product pulls customers in.' },
-        { term: 'Product-Led Growth', definition: 'A GTM strategy where the product itself drives acquisition, expansion, and retention, users discover and adopt without a traditional sales process.', example: 'Zoom grew from 0 to 300M daily meeting participants by making it free and easy. One person starts a Zoom meeting, and suddenly every participant is a potential customer.' },
-        { term: 'Freemium', definition: 'A pricing model offering a free basic product and charging for premium features, serving both as a pricing strategy and acquisition channel.', example: 'Spotify offers free streaming with ads. 44% of its 600M+ users pay $10.99/month for ad-free, offline listening, and better audio quality, a 12x revenue multiplier vs. ad-supported.' },
-        { term: 'Customer Segmentation', definition: 'Dividing a market into distinct groups of customers with similar needs, behaviors, or willingness to pay, then tailoring GTM strategy for each.', example: 'Slack\'s segments: individual users (free), small teams ($7.25/user/month), businesses ($12.50/user/month), and enterprise (custom pricing). Each segment has a different GTM approach.' }
+        { term: 'Product-Market Fit', definition: 'People want your product so much that they’d be upset to lose it.', example: 'Your group chat app goes down for an hour. If everyone texts you about it, you’ve got it.' },
+        { term: 'Product-Led Growth', definition: 'The product sells itself, because people try it and bring their friends.', example: 'You send a friend a shared doc. Now they use the app too.' },
+        { term: 'Freemium', definition: 'The basic version is free. The better one costs money.', example: 'Spotify is free with ads. You pay to make the ads stop.' },
+        { term: 'Customer Segmentation', definition: 'Splitting people into groups, so you know who you’re really selling to.', example: 'A shoe store sells to runners and to nurses. They want different shoes.' }
       ],
       'GTM strategy funnel showing awareness → acquisition → activation → retention → revenue → referral, with product-led growth vs. sales-led growth paths',
       undefined,
-      { type: 'comparison', title: 'Go-to-Market Strategy Framework', rows: [{ label: '1. Product-Market Fit', value: 'Do customers actually pull the product?', explain: 'This sits at step one because it is a gate, not a task. Sean Ellis draws the line at 40% of users saying they would be very disappointed to lose you. Under 40%, every dollar spent on steps two through five just sells something people will walk away from.' }, { label: '2. Customer Segments', value: 'Who pays, and what do they value?', explain: 'Slack charges $0, $7.25, $12.50 and custom for what is basically the same chat app. The product barely changes across those four prices, so what you are actually pricing is who the buyer is and how much it hurts them to lose you.' }, { label: '3. Channels', value: 'Direct, product-led, or partnerships', explain: 'Direct means you keep the margin and the customer\'s name. Retail means you rent someone else\'s shelf and hand back 40 to 60 cents of every dollar. Dollar Shave Club skipped the shelf entirely, which is how a $1 razor still made money.' }, { label: '4. Pricing', value: 'Penetration, skimming, freemium, or value-based', explain: 'These four are not a menu you pick by taste. Penetration and freemium buy share now and gamble that you can charge later. Skimming and value-based take the money up front. Amazon took the first road, the $999 iPhone took the second.' }, { label: '5. Launch and Iterate', value: 'Track CAC, activation, and revenue retention', explain: 'CAC says what a customer cost, activation says whether they ever really started, retention says whether they stayed. Snowflake\'s 158% net revenue retention means the same customers paid 58% more the next year, so revenue climbed in months with zero new sign ups.' }], footer: 'Prove fit first, then layer on segments, channels, and pricing', sentiment: 'positive' },
+      { type: 'flow', title: 'Do It in This Order', nodes: [{ label: 'Would they miss it?', value: 'If not, fix it', sprite: 'magnifier', explain: 'Nothing after this works without it.' }, { label: 'Who is it for?', value: 'Pick one group', sprite: 'crowd', explain: 'You can add more groups later.' }, { label: 'How will they find it?', value: 'Friends, ads or stores', sprite: 'network', explain: 'Go where that group already is.' }, { label: 'What will they pay?', value: 'Free, cheap or premium', sprite: 'price-tag', explain: 'Test a price, then change it.' }] },
       {
-        hint: 'Press any of the five steps and I will tell you what it costs to skip it. Start with step one, because it is the only step that can cancel the other four.',
-        recap: 'The order is the whole lesson. Google+ had $585 million and every distribution channel Google owned, and it still closed in 2019, because it started at step three and never passed step one. Dollar Shave Club had $4,500, started at step one, and Unilever paid $1 billion four years later. Lesson 4 taught you how to raise money. This one warns you what money does before you have fit: it buys you a faster, more expensive way to sell something nobody is pulling.',
+        recap: 'Google+ had all the money in the world and started with ads. Dollar Shave Club started with something people wanted.',
       }
     ),
     microCheck(
-      'Slack grew to 8 million daily active users without traditional enterprise sales. Their primary growth mechanism was:',
-      ['Heavy advertising spend across social media and television, which is how most well-funded software companies first build awareness', 'Product-led growth, the free product drove organic adoption as users invited teammates, teams invited departments, and companies converted to paid plans', 'A large outbound sales team cold-calling enterprise IT departments, signing one big multi-year contract at a time', 'An exclusive distribution partnership with Microsoft, which bundled Slack into the software that big companies already bought'],
+      'Slack was free to start. One person tried it, then invited their whole team. What was doing the selling?',
+      ['Ads on TV', 'The product itself', 'A big sales team', 'A deal with Microsoft'],
       1,
-      'Correct! Product-led growth (PLG) means the product itself is the primary growth engine. Slack\'s free tier removed all friction, anyone could start using it immediately. Then viral mechanics kicked in: each user invited colleagues, creating team adoption that spread to entire companies. By the time Slack added enterprise sales, most large companies already had organic Slack usage. The product was the sales team.',
-      'Slack used product-led growth (PLG): the free product drove adoption. Users invited teammates → teams grew → departments adopted → companies bought enterprise licenses. The product itself was the acquisition, conversion, and expansion engine, no traditional sales needed.'
+      'Every invite was a free ad from someone people trusted. That’s product-led growth.',
+      'Every invite was a free ad from someone people trusted. That’s product-led growth.'
     ),
     caseStudy(
       'Dollar Shave Club: A $4,500 Video to a $1 Billion Acquisition',
@@ -1108,19 +1103,19 @@ const lessons: PathwayLesson[] = [
       ['What is Net Revenue Retention (NRR)?', 'Measures if existing customers spend more or less over time. Above 100% means revenue grows without new customers. Snowflake\'s 158% NRR means customers spend 58% more annually, compounding growth engine.', { stat: '158% means +58% from the same customers', sprite: 'chart-up' }],
       ['What is the difference between direct and indirect distribution channels?', 'Direct: your website, app, sales team (higher margins, more control). Indirect: retailers, distributors, affiliates, marketplaces (broader reach, lower margins). Best GTM strategies combine both.', { stat: 'Retail keeps 40 to 60 cents', sprite: 'arrow-split' }]
     ]),
-    ds('Rank these GTM steps in correct execution order:', [
-      'Validate product-market fit (40%+ "very disappointed" on Sean Ellis test)',
-      'Define customer segments and their willingness to pay',
-      'Choose distribution channels (direct, PLG, partnerships, retail)',
-      'Set pricing strategy (penetration, skimming, freemium, or value-based)',
-      'Launch, measure key metrics (CAC, activation, NRR), and iterate'
+    ds('You made a homework app. What comes first?', [
+      'Check that users would miss it',
+      'Pick one group, like ninth graders',
+      'Choose how they’ll hear about it',
+      'Pick a price',
+      'Launch, watch what happens, and fix it'
     ]),
-    sc('You\'ve built a project management tool. You have strong PMF, 45% of users say they\'d be "very disappointed" without it. You have $500K in funding. What GTM strategy do you pursue?', [
-      { label: 'Hire a 10-person enterprise sales team to cold-call Fortune 500 companies', outcome: 'With $500K, a 10-person sales team lasts 3-4 months. Enterprise sales cycles are 6-12 months. You\'ll burn through cash before closing a single deal. Sales-led GTM requires significant capital and patience, wrong approach for your stage.', correct: false },
-      { label: 'Launch a generous free tier, optimize the product for viral sharing (team invitations, shared projects), and let product-led growth drive adoption, convert teams to paid once they hit usage limits', outcome: 'Perfect for your budget and product type. Free tier eliminates acquisition friction. Project management is inherently collaborative, every shared project invites new users. Once teams depend on the tool, converting to paid is natural. Slack, Notion, and Figma all used this exact playbook with limited initial capital.', correct: true },
-      { label: 'Spend the entire $500K on a Super Bowl ad to build brand awareness', outcome: 'A Super Bowl ad costs $7M+ for 30 seconds. Even a more affordable national campaign would drain your funds with zero guarantee of conversion. Brand awareness without product-led conversion is just expensive noise for an early-stage startup.', correct: false }
+    sc('You made a planner app. 45% of users say they’d be very upset to lose it. You have $500,000. How do you grow?', [
+      { label: 'Hire 10 people to call big companies', outcome: 'Big companies take months to say yes. Your money could run out before the first one signs.', correct: false },
+      { label: 'Make it free to start and easy to share', outcome: 'Each shared plan shows the app to someone new. Users do the selling, and your money lasts.', correct: true },
+      { label: 'Buy one huge ad during the Super Bowl', outcome: 'Thirty seconds costs millions of dollars. You can’t even afford one.', correct: false }
     ]),
-    sl('According to the Sean Ellis test, what percentage of users must say they\'d be "very disappointed" without your product to indicate product-market fit?', 10, 80, 40, '%'),
+    sl('Ask your users how they’d feel if your app was gone. What percent should say “very upset” before you spend big on ads?', 10, 80, 40, '%', 'That’s the Sean Ellis test. He looked at lots of startups, and the ones under 40% usually had a hard time growing.'),
     tf([
       { s: 'If you build a great product, customers will automatically find you', a: false },
       { s: 'Product-led growth means the product itself drives user acquisition without traditional sales', a: true },
@@ -1137,15 +1132,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('Dropbox launched with a simple explainer video that generated 75,000 signups overnight, before the product was even publicly available. What GTM principles does this demonstrate?',
+    q('Before Dropbox was ready, it posted a short video of how it would work. 75,000 people signed up overnight. Why was that smart?',
       [
-        'Traditional paid advertising is the most reliable way to launch any technology product and reach its first wave of users',
-        'Validating demand before scaling (waitlist proved PMF), choosing the right channel (viral video, not paid ads), and using content to drive product-led acquisition, all at near-zero cost',
-        'Dropbox quietly spent a large marketing budget behind the scenes, and the explainer video was only a small part of a much bigger campaign',
-        'First-mover advantage, because Dropbox was the earliest cloud storage product and simply captured the market before anyone else arrived'
+        'It showed that video ads always work',
+        'It found out people wanted it, for cheap',
+        'It made Dropbox look like a big company',
+        'It let them skip building the product'
       ],
       1,
-      'Dropbox\'s video demonstrated every core GTM principle: (1) Validate demand cheaply, 75,000 signups proved people wanted this. (2) Right channel, a 2-minute video communicated the value proposition better than any ad campaign. (3) Product-led acquisition, the video showed the product in action, driving desire. (4) Capital efficiency, nearly free marketing generated more leads than a $10M campaign could have. GTM strategy is about leverage, not spending.'
+      'Building it for everyone would have cost a lot. A video told them people wanted it first.'
     ),
     simulationFinale(
       'Go-to-Market Strategist',
@@ -1189,13 +1184,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Go-to-Market Strategy', [
+    summaryCards('A $4,500 Video, a $1 Billion Company', [
       { takeaway: 'Product-market fit is the prerequisite for everything', detail: 'If 40%+ of users say they\'d be "very disappointed" without your product, you have PMF. Without it, no GTM strategy works, you\'re just efficiently selling something nobody wants.' },
       { takeaway: 'Product-led growth is the dominant modern GTM strategy', detail: 'Slack, Zoom, Figma, and Notion grew to millions of users without traditional sales. The product itself drives acquisition when it\'s free, frictionless, and inherently shareable.' },
       { takeaway: 'Pricing is the highest-leverage business decision', detail: 'A 1% price increase raises operating profit by 11%. Don\'t compete on price against bigger competitors, differentiate on value and price accordingly. Dollar Shave Club won on GTM strategy, not product quality.' }
     ]),
     whatsNext(
-      'Go-to-Market Strategy',
+      'A $4,500 Video, a $1 Billion Company',
       'Scaling a Business',
       'You\'ll learn when to scale, how to identify scaling signals, the role of network effects, and how Stripe grew from a simple payments API to processing over $1 trillion annually.',
       25
@@ -1219,14 +1214,14 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 6, SCALING A BUSINESS
-  L(6,'Scaling a Business',30,[
+  L(6,'The Sock Puppet That Sank',30,[
     // PHASE 1, HOOK
     hookOpener(
-      'Scaling a Business',
-      'Stripe processes over $1 trillion in payments annually and is valued at $65 billion, built by two brothers who started by just making payments simpler for developers. But scaling isn\'t just about growing fast. Pets.com scaled to $300 million in revenue and still went bankrupt in 268 days. Scaling without the right foundation is like building a skyscraper on sand.',
-      'By the end of this lesson, you\'ll understand when to scale, how to identify product-market fit signals, the growth levers that matter, network effects, unit economics at scale, and the difference between scaling and just growing bigger.',
+      'The Sock Puppet That Sank',
+      'In 1999, Pets.com sold $619,000 of pet supplies. It spent $11.8 million on ads to do it. A year later, it was gone.',
+      'Learn when to grow fast, and when growing fast will sink you.',
       'Growth trajectory showing Stripe\'s measured scaling from developer tool to $1 trillion payment processor over 13 years',
-      { type: 'comparison', title: 'Scaling Done Right: Stripe\\\'s Growth', rows: [{ label: '$1T+ processed', value: '$1T+', explain: 'Stripe took 13 years to reach a trillion dollars a year in payments. Pets.com reached $300 million in about two years and was gone, so the speed of the number is not the score.' }, { label: 'Scaling triggers:', value: '$100B', explain: 'By the time Stripe was moving $100 billion a year, its growth came from new products aimed at customers it already had, not new ads. Ten times bigger from here needed no new pitch.' }], footer: 'Stripe: $65B valuation built on developer-first scaling', sentiment: 'positive' }
+      { type: 'bars', title: 'Pets.com, February to September 1999', items: [{ label: 'What it sold', value: 0.619, displayValue: '$619,000', sprite: 'cart', explain: 'Dog food, cat toys and more.' }, { label: 'What it spent on ads', value: 11.8, displayValue: '$11.8 million', sprite: 'flame', explain: 'Then it bought a Super Bowl ad too.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Scaling too early', detail: 'Pets.com raised $82.5 million in its IPO (February 2000), spent $11.8 million on a Super Bowl ad, and scaled to $300 million in revenue. But they were selling $1 of pet food for $0.73, losing 27 cents on every dollar of revenue before marketing costs. They went bankrupt in 268 days. Scaling negative unit economics just means losing money faster.' },
@@ -1237,31 +1232,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Scaling fundamentals',
-      'When to Scale, How to Scale, and When Not To',
+      'Bigger Isn’t Always Better',
       [
-        'Growing means getting bigger. Scaling means revenue grows faster than costs: adding 1,000 customers without new servers. Marc Andreessen says product-market fit, proven demand, matters most: 80% yearly retention, and lifetime value over 3:1 versus acquisition cost.',
-      'Levers: network effects (Instagram, TikTok, Slack), content (HubSpot, Canva), ads (Facebook, Google AdWords), sales (Salesforce), partnerships (Shopify, Stripe). Systems for 100 customers break at 10,000; plan 100x. Culture for 10 people shatters at 200: Netflix and Amazon wrote rules.'
+        'Growing is getting bigger. Scaling is when sales grow faster than costs. An app can add 1,000 users without hiring anyone.',
+        'Some products get better as more people join, like a group chat. Those are network effects. But if you lose money on each sale, more sales just lose it faster.',
       ],
       [
-        { term: 'Network Effects', definition: 'When each new user makes the product more valuable for all existing users, creating a self-reinforcing growth loop that accelerates scaling.', example: 'Every new Uber driver makes the platform faster and cheaper for riders. Every new rider makes driving more profitable. This two-sided network effect drove Uber from 0 to 93 million monthly riders.' },
+        { term: 'Network Effects', definition: 'Each new person makes the product better for everybody already there.', example: 'A game with no players is boring. With all your friends on it, you can’t stop.' },
         { term: 'Unit Economics at Scale', definition: 'Whether the revenue and costs per customer improve, maintain, or worsen as the company grows. True scaling means unit economics improve with volume.', example: 'Netflix\'s unit economics improve at scale: a $200M original show costs $0.77 per subscriber with 260M subs, but would cost $200 per sub with 1M subs. Content investment scales beautifully.' },
         { term: 'Blitzscaling', definition: 'Prioritizing speed over efficiency in conditions of extreme uncertainty, intentionally accepting inefficiency to capture a winner-take-all market before competitors.', example: 'Uber burned $20B+ on subsidized rides to capture the rideshare market before Lyft. The bet: once dominant, network effects would make the position defensible. It worked, Uber has 72% U.S. market share.' },
         { term: 'Product-Market Fit Signals', definition: 'Measurable indicators that customers genuinely need your product: organic growth, high retention, NPS >50, 40%+ "very disappointed" on Sean Ellis test, and improving unit economics.', example: 'Stripe\'s PMF signal: developers were switching from PayPal to Stripe unprompted because integrating payments went from 2 weeks of code to 7 lines. The product sold itself through developer word-of-mouth.' }
       ],
       'Scaling framework diagram showing PMF foundation, unit economics layer, growth levers, and operational scaling components stacked in sequence',
       undefined,
-      { type: 'comparison', title: 'The Scaling Pyramid', rows: [{ label: 'Product-Market Fit', value: '← Start here', explain: 'The floor everything else rests on, and it is measurable: about 80% yearly retention and 40% of users saying they would be very disappointed without you. Quibi spent $1.75 billion skipping this and lasted six months.' }, { label: 'Unit Economics (LTV:CAC 3:1+)', value: 'Scale only after the foundation is solid', explain: '3:1 means a customer hands back three dollars for every one you spend winning them. Pets.com never got above 1:1: it took in $0.73 for every $1.00 of goods it shipped, before a cent of acquisition cost.' }, { label: 'Growth Levers', value: '← Then here', explain: 'There are five to choose from: network effects, content, paid ads, sales teams, partnerships. They sit third because a lever aimed at a leaky product just pumps money out of it faster.' }, { label: 'Scale Ops', value: '← Last', explain: 'Last, because systems built for 100 customers break at 10,000 and you only build for 100x once you know the 100x is actually coming. Netflix and Amazon wrote culture rules at this stage, not at the start.' }], footer: 'Scale only after the foundation is solid', sentiment: 'positive' },
+      { type: 'flow', title: 'Check These Before You Grow', nodes: [{ label: 'People love it', value: 'They come back', sprite: 'star', explain: 'If they leave, new users just leak out.' }, { label: 'Each sale makes money', value: 'Even after shipping', sprite: 'coin', explain: 'If not, growing makes it worse.' }, { label: 'You know what works', value: 'One good way to sell', sprite: 'target', explain: 'Now you know where to put the money.' }, { label: 'Then go big', value: 'Not before', sprite: 'rocket', explain: 'This is the last step, not the first.' }] },
       {
-        hint: 'Press each of the four floors. The order is the whole lesson, and the two floors companies skip are the two at the bottom.',
-        recap: 'Read the pyramid bottom up: the bottom two floors are not optional. Pets.com owned a growth lever, a Super Bowl ad and $300 million of real demand, and still died in 268 days because the floor underneath was a 27 cent loss on every dollar. Lesson 5 taught you how to pick a go-to-market channel. This one says do not pour money into that channel until retention and a 3:1 LTV to CAC prove the money comes back.',
+        recap: 'Growing doesn’t fix a business. It makes it more of what it already is. So fix it while it’s small.',
       }
     ),
     microCheck(
-      'Pets.com raised $82.5M and scaled to $300M revenue but went bankrupt in 268 days. What fundamental scaling principle did they violate?',
-      ['They didn\'t have enough funding to sustain growth', 'They scaled before proving unit economics, losing 27 cents on every dollar of revenue, which meant scaling just accelerated cash burn', 'They didn\'t have enough product variety', 'Their website was too slow'],
+      'A store pays $12 to buy and ship a toy it sells for $10. Now it sells 10 times as many toys. What happens?',
+      ['It finally starts to make money', 'It loses 10 times as much money', 'It loses the same as it did before', 'It breaks even after a little while'],
       1,
-      'Correct! Pets.com\'s unit economics were catastrophically negative: for every $1 of pet food sold, they paid $1.27 (product + shipping) before marketing costs. Scaling negative unit economics is like pressing the accelerator while driving toward a cliff. The faster you go, the faster you die. Every startup must prove unit economics work BEFORE scaling.',
-      'Pets.com lost money on every sale ($1 revenue, $1.27 cost). Scaling meant losing money faster, 10x the customers = 10x the losses. The rule: never scale a business model where each additional customer costs more than they generate. Unit economics first, scale second.'
+      'It loses $2 on every toy. Ten times the toys means ten times the loss.',
+      'It loses $2 on every toy. Ten times the toys means ten times the loss.'
     ),
     interactiveGraph(
       'Network effects',
@@ -1345,19 +1339,19 @@ const lessons: PathwayLesson[] = [
       ['What is critical mass?', 'The minimum scale where network effects become self-sustaining. Facebook needed 70%+ adoption at each college. Uber needed enough drivers for 3-minute pickup times. Below critical mass, growth requires subsidies; above it, growth is organic.', { stat: '70% of a college, or a 3-minute pickup', sprite: 'scale-tip' }],
       ['What killed Pets.com despite $300M in revenue?', 'Negative unit economics: they lost 27 cents on every dollar sold. Scaling multiplied losses. Revenue without positive margins is just subsidized destruction. Unit economics must work before scaling.', { stat: '$1.00 in, $1.27 out, on every single sale', sprite: 'scales' }]
     ]),
-    ds('Rank these scaling prerequisites in the correct order (what must be true before scaling):', [
-      'Product-market fit proven (40%+ "very disappointed," organic growth, high retention)',
-      'Unit economics validated (positive contribution margin, LTV:CAC > 3:1)',
-      'Growth levers identified (at least one repeatable, measurable acquisition channel)',
-      'Operational systems built (infrastructure, hiring pipeline, culture documentation)',
-      'Scale execution (pour resources into proven growth levers)'
+    ds('What has to be true before you grow big?', [
+      'People would miss your product',
+      'Each sale makes money',
+      'You found one good way to sell',
+      'Your team and website can handle more',
+      'Now you spend big to grow'
     ]),
-    sc('Your startup has 5,000 users, 35% say they\'d be "very disappointed" without your product (below the 40% PMF threshold), and your LTV:CAC is 1.8:1 (below the 3:1 target). An investor offers $10M specifically for "scaling growth." What do you do?', [
-      { label: 'Take the money and scale aggressively, more users will improve the product and metrics', outcome: 'Scaling at 35% PMF and 1.8:1 LTV:CAC means spending $10M to acquire customers who don\'t love the product enough to stay and cost more than they generate. You\'ll burn through the capital in 12-18 months with worse metrics, scaling amplifies whatever you have, and right now you have weak PMF and poor unit economics.', correct: false },
-      { label: 'Take the money but allocate 80% to product improvement and PMF optimization, 20% to measured growth, get PMF above 40% and LTV:CAC above 3:1 before scaling', outcome: 'Excellent discipline. The money buys runway to fix the fundamentals. Interview the 35% who said "very disappointed", what do they love? Build more of that. Interview the 65% who aren\'t disappointed, what\'s missing? Fix it. Once PMF hits 40%+ and unit economics clear 3:1, THEN allocate the remaining funds to scaling proven growth levers.', correct: true },
-      { label: 'Reject the funding, we should bootstrap until PMF is strong', outcome: 'Noble but risky. With only 5,000 users and sub-threshold metrics, you may not have enough runway to iterate to PMF without funding. Taking the money and spending it wisely (on product, not growth) is the smart move. The key is discipline in how you deploy capital, not whether you take it.', correct: false }
+    sc('Your app has 5,000 users. Only 35% would be very upset to lose it. An investor offers $10 million to grow fast. What do you do?', [
+      { label: 'Take it, and buy ads everywhere', outcome: 'You pay to bring people in, and most of them leave. The $10 million leaks right back out.', correct: false },
+      { label: 'Take it, and fix the app first', outcome: 'Smart. Find out what the 35% love, and build more of it. Then grow.', correct: true },
+      { label: 'Say no, and use your own money', outcome: 'It’s safe, but it’s slow. You might run out before you fix the app.', correct: false }
     ]),
-    sl('According to Metcalfe\'s Law, if a network doubles its users from 1,000 to 2,000, by what factor does the network\'s value increase?', 1, 8, 4, 'x'),
+    sl('A rule called Metcalfe’s Law says a network is worth its number of users, squared. If the users double, how many times more is it worth?', 1, 8, 4, 'x', '2 times 2 is 4. With 5 friends, 10 pairs can chat. With 10 friends, 45 pairs can.'),
     tf([
       { s: 'Growing fast is the same as scaling, both mean the company is succeeding', a: false },
       { s: 'Blitzscaling is the best strategy for every startup in every market', a: false },
@@ -1374,15 +1368,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('Stripe scaled from a 7-line payment integration to processing $1 trillion annually. What was their primary scaling strategy?',
+    q('Stripe started with a few lines of code for taking payments. Then it added billing and fraud checks, and its old customers bought those too. Why does that scale well?',
       [
-        'Massive advertising campaigns targeting businesses, Stripe ran TV and billboard ads aimed at finance teams and bought its way into every payments conference until it had outspent every rival in the category',
-        'Product-led scaling, they expanded the product (Billing, Atlas, Radar, Treasury) to attract new customer segments while deepening existing relationships, achieving 120%+ NRR where customers automatically spent more each year',
-        'Acquiring competitor payment companies, Stripe used its funding to buy out PayPal, Square, and smaller processors one by one until it controlled most of the online payments market by elimination',
-        'Undercutting PayPal\'s pricing to capture market share, Stripe charged near-zero fees and absorbed the losses, betting that the cheapest processor would win every customer regardless of product quality'
+        'It never has to make anything new',
+        'It sells more to people it already won',
+        'It doesn’t have to help its customers',
+        'It makes every one of its rivals shut down'
       ],
       1,
-      'Stripe\'s scaling was product-driven, not marketing-driven. Each new product (Billing, Atlas, Radar, Treasury, Connect) attracted a new customer segment AND increased spending from existing customers. NRR above 120% meant Stripe\'s revenue grew even without acquiring new customers, existing businesses used more Stripe products each year. This is the highest-quality scaling: growing by creating more value, not by spending more on acquisition.'
+      'Winning a new customer costs a lot. Selling one more thing to a happy customer costs very little.'
     ),
     simulationFinale(
       'Scaling Decision Architect',
@@ -1426,13 +1420,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Scaling a Business', [
+    summaryCards('The Sock Puppet That Sank', [
       { takeaway: 'Scaling means revenue grows faster than costs', detail: 'Growing bigger while becoming more efficient. Pets.com scaled revenue to $300M but costs grew even faster, that\'s growth without scaling. True scaling improves unit economics with volume.' },
       { takeaway: 'Network effects create winner-take-all dynamics', detail: 'When each new user makes the product more valuable for all users, the largest platform captures most of the value. Uber\'s two-sided network effect (drivers + riders) justified $20B+ in losses to reach critical mass.' },
       { takeaway: 'Scale only after PMF and unit economics are proven', detail: 'The #1 startup killer is scaling too early. Product-market fit (40%+ "very disappointed"), healthy LTV:CAC (3:1+), and at least one repeatable growth lever must exist before scaling. Otherwise, you\'re just burning money faster.' }
     ]),
     whatsNext(
-      'Scaling a Business',
+      'The Sock Puppet That Sank',
       'Mergers, Acquisitions & Corporate Strategy',
       'You\'ll learn how companies grow through acquisitions, why Facebook paid $19B for WhatsApp, how Disney built an entertainment empire through M&A, and the difference between mergers that create value and those that destroy it.',
       25
@@ -1456,14 +1450,14 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 7, MERGERS, ACQUISITIONS & CORPORATE STRATEGY
-  L(7,'Mergers, Acquisitions & Corporate Strategy',30,[
+  L(7,'The $164 Billion Mistake',30,[
     // PHASE 1, HOOK
     hookOpener(
-      'Mergers, Acquisitions & Corporate Strategy',
-      '70% of M&A deals fail to create shareholder value. Yet companies spent $3.14 trillion on M&A in 2021 alone, because the 30% that succeed can be transformative.',
-      'By the end of this lesson, you\'ll understand the M&A process from target identification to integration, learn why most deals destroy value, and discover how Disney built a content empire through four legendary acquisitions totaling $86 billion.',
+      'The $164 Billion Mistake',
+      'In 2000, AOL and Time Warner joined in a $164 billion deal. Two years later, they lost $99 billion in one year. What went wrong?',
+      'Learn why companies buy each other, and why it so often goes badly.',
       'Timeline showing Disney\'s four major acquisitions, Pixar, Marvel, Lucasfilm, and Fox, with deal values and cumulative content library growth',
-      { type: 'flow', title: 'Pixar', nodes: [{ label: 'Pixar $7.4B', value: '', sprite: 'lightbulb', explain: 'Disney was buying a hit rate: Pixar had released seven straight number one films while Disney Animation had not had a hit since 1994.' }, { label: 'Marvel $4B', value: '', sprite: 'gem', explain: 'Four billion for characters Wall Street called comic book stuff. Spread over the 5,000 characters Marvel owned, that is about $800,000 each, before a single film was made.' }, { label: 'Lucas $4B', value: '', sprite: 'book', explain: 'The Force Awakens grossed $2.07B by itself, so one movie paid back half the price of the entire company.' }, { label: 'Fox $71B', value: '', sprite: 'cart', explain: 'Fox alone is 82 percent of the $86B total. This one was not about a franchise, it was about owning enough library to launch Disney+.' }], footer: '$86.4B Total Invested → Built the World\\\'s Largest Content Empire', sprite: 'stack-cash' }
+      { type: 'comparison', title: 'Same Idea, Two Endings', rows: [{ label: 'Disney buys Marvel', value: '$4 billion', explain: 'Its movies have sold tens of billions of dollars in tickets.' }, { label: 'AOL joins Time Warner', value: '$164 billion', explain: 'It lost $99 billion in 2002. No US company had ever lost that much in a year.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Failed M&A strategy', detail: 'AOL merged with Time Warner in 2000 for $164 billion, the largest merger in history at the time. The cultures clashed, the synergies never materialized, and the combined company wrote off $99 billion in value. It remains the most destructive deal ever. Time Warner spun off AOL in 2009 at a 90% loss.' },
@@ -1474,31 +1468,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The M&A process',
-      'How Companies Buy Other Companies, and Why Most Deals Fail',
+      'Buying Is the Easy Part',
       [
-        'Mergers and acquisitions, or M&A, combine two companies: a merger joins equals, an acquisition is a bigger firm buying a smaller one. Five stages: (1) find a target, (2) check its books, (3) price it, (4) negotiate, (5) integrate.',
-      'McKinsey found 70% of mergers miss promised gains, and the #1 cause is culture clash: after AOL merged with Time Warner, staff refused to share a cafeteria. Synergies, combined gains, are safer as cost cuts than as new sales.'
+        'When one company buys another, it hopes they’ll be worth more together. That extra is synergy. First it checks for hidden problems, which is due diligence.',
+        'Then comes the hard part: two teams have to become one. They fight, the good people leave, and the extra never shows up.',
       ],
       [
-        { term: 'Due Diligence', definition: 'The comprehensive investigation of a target company before acquisition, examining financial statements, contracts, legal liabilities, customer concentration, technology, and culture.', example: 'When Microsoft acquired Activision for $69B, due diligence took 18+ months including regulatory review across the US, EU, and UK, the longest gaming deal investigation in history.' },
-        { term: 'Synergy', definition: 'The additional value created when two companies combine, the idea that 1+1=3. Cost synergies reduce expenses; revenue synergies increase sales.', example: 'When Disney acquired Pixar, the synergy was creative talent (John Lasseter revitalized Disney Animation) plus distribution power (Disney\'s global marketing machine for Pixar films).' },
+        { term: 'Due Diligence', definition: 'Checking a company’s money, lawsuits and people before you buy it.', example: 'You check a used bike for rust before you pay for it.' },
+        { term: 'Synergy', definition: 'The extra value two companies make together that they couldn’t make alone.', example: 'A burger truck and a fries truck join up. Now they need one parking spot, and they sell combos.' },
         { term: 'Hostile Takeover', definition: 'An acquisition attempt where the acquirer bypasses the target\'s board and appeals directly to shareholders, often through a tender offer at a premium to the stock price.', example: 'Elon Musk\'s $44B acquisition of Twitter began as a hostile takeover, the board initially adopted a "poison pill" defense before ultimately accepting the offer.' },
         { term: 'Divestiture', definition: 'The sale of a business unit, subsidiary, or asset, the opposite of an acquisition. Used when a division no longer fits the corporate strategy.', example: 'eBay divested PayPal in 2015, spinning it off as a separate public company. PayPal\'s market cap quickly exceeded eBay\'s, proving the parts were worth more than the whole.' }
       ],
       'M&A process flow diagram showing five stages from Target Identification through Due Diligence, Valuation, Negotiation, to Post-Merger Integration, with failure rates noted at each stage',
       undefined,
-      { type: 'bars', title: 'Target', items: [{ label: 'Target', value: 39, displayValue: 'Target', sprite: 'target', explain: 'Stage one is a shopping list, not a purchase. Bob Iger wanted Pixar for two years before the deal happened, so most of this stage is deciding who you would buy before anyone is for sale.' }, { label: 'Due', value: 39, displayValue: 'Due', sprite: 'magnifier', explain: 'Here you read the actual contracts instead of the pitch deck. This is the stage that surfaces the lawsuit nobody mentioned, and it is the last cheap moment to walk away.' }, { label: 'The M&A Process, Post-Merger Integration is where most deals fail', value: 39, displayValue: 'Valuation', sprite: 'scales', explain: 'Valuation sets the ceiling you refuse to cross. Premiums average 30 to 40 percent, so the buyer wakes up the morning after signing already owing a third more value than the target was worth on its own.' }, { label: 'Negotiate', value: 39, displayValue: 'Negotiate', sprite: 'handshake', explain: 'Price is only half of it. Cash or stock, who keeps their job, what happens if the books were wrong: those terms decide whether the talent you paid for stays.' }, { label: 'PMI', value: 46, displayValue: 'PMI', sprite: 'network', explain: 'This bar is the tallest on purpose. Every stage before it is a plan, this one is thousands of people finding out whose systems win, and it is where the 70 percent of failed deals actually die.' }], footer: '5 Stages of M&A', sentiment: 'positive', sprite: 'funnel' },
+      { type: 'flow', title: 'Buying a Company', nodes: [{ label: 'Find one', value: 'Does it fill a gap?', sprite: 'magnifier', explain: 'Pick one that has something you need.' }, { label: 'Check it', value: 'Any hidden problems?', sprite: 'shield', explain: 'Look at the money, the lawsuits and the people.' }, { label: 'Agree on a price', value: 'Don’t pay for hope', sprite: 'price-tag', explain: 'Pay too much, and even a good company is a bad deal.' }, { label: 'Join the teams', value: 'Most deals break here', sprite: 'handshake', explain: 'This takes years, and it’s the part people plan the least.' }] },
       {
-        hint: 'Press any of the five bars to see what really happens inside that stage. Notice the last one is taller than the other four.',
-        recap: 'Four of the five stages happen before anyone signs, and the one that comes after, integration, is where most of the money goes missing. Lesson 6 showed that scaling breaks a company when its systems cannot absorb the growth. An acquisition is scaling bought instead of built, so it breaks the same way, only faster and for $99 billion.',
+        recap: 'Anyone can sign a deal. The value only shows up if the two teams can really work as one.',
       }
     ),
     microCheck(
-      'AOL and Time Warner merged in a $164 billion deal in 2000, then wrote off $99 billion in value. What was the primary cause of failure?',
-      ['The price was too high', 'Cultural incompatibility between internet startup culture and old-media corporate culture, combined with failure to integrate operations', 'The internet bubble burst', 'Government regulation blocked synergies'],
+      'AOL was a fast, young internet company. Time Warner was big, old and careful. What hurt them the most?',
+      ['They paid taxes in two states', 'The two teams never worked as one', 'The government split them up', 'They didn’t have enough customers'],
       1,
-      'Correct! The AOL-Time Warner merger is the textbook case of culture clash destroying an M&A deal. Internet-era "cowboys" and traditional media executives had fundamentally different values, work styles, and priorities. Integration was so toxic that employees refused to collaborate. McKinsey\'s research shows culture clash is the #1 reason 70% of mergers fail.',
-      'While the dot-com bust didn\'t help, the primary failure was cultural incompatibility and integration breakdown. AOL\'s fast-moving startup culture clashed with Time Warner\'s traditional corporate hierarchy. The lesson: culture eats M&A strategy for breakfast.'
+      'They wouldn’t share ideas or customers. The internet crash hurt too, but a team that fights itself can’t win.',
+      'They wouldn’t share ideas or customers. The internet crash hurt too, but a team that fights itself can’t win.'
     ),
     interactiveGraph(
       'M&A value creation',
@@ -1581,19 +1574,19 @@ const lessons: PathwayLesson[] = [
       ['How did Disney\'s M&A strategy succeed where others failed?', 'Disney bought irreplaceable IP (Marvel, Pixar, Star Wars), preserved acquired companies\' creative cultures, and monetized content across multiple platforms (film, parks, merchandise, streaming).', { stat: '$86B in, $30B+ back from Marvel box office alone', sprite: 'compass' }],
       ['What is a divestiture?', 'The sale or spin-off of a business unit that no longer fits the corporate strategy, the opposite of an acquisition. Example: eBay spinning off PayPal.', { stat: 'PayPal passed the eBay market cap after the split', sprite: 'pie-slice' }]
     ]),
-    ds('Arrange the M&A process in correct chronological order:', [
-      'Target Identification, find companies that fill strategic gaps',
-      'Due Diligence, investigate target\'s finances, legal risks, culture',
-      'Valuation, determine what the target is actually worth',
-      'Negotiation & Deal Structure, agree on price, payment method, terms',
-      'Post-Merger Integration, combine operations, cultures, systems, teams'
+    ds('You want to buy a rival. What comes first?', [
+      'Pick a company that fills a gap',
+      'Check its money and its lawsuits',
+      'Work out what it’s worth',
+      'Agree on a price',
+      'Join the two teams together'
     ]),
-    sc('You\'re the CEO of a mid-size tech company. A competitor with complementary technology is for sale at $500M. Your CFO says synergies could be $100M/year, but due diligence reveals a toxic culture and high employee turnover at the target. What do you do?', [
-      { label: 'Acquire anyway, the $100M in synergies justify the price regardless of culture issues', outcome: 'This is how most failed acquisitions happen. Culture clash is the #1 M&A killer. If key employees leave post-acquisition (which toxic culture + change = very likely), the technology and synergies you\'re buying evaporate. HP\'s $11B Autonomy disaster started with ignoring red flags.', correct: false },
-      { label: 'Walk away entirely, culture problems are unsolvable', outcome: 'Walking away is better than overpaying for a toxic asset, but you may be leaving genuine strategic value on the table. The right answer is somewhere between "ignore the problems" and "walk away."', correct: false },
-      { label: 'Renegotiate the price down to account for culture risk, create a detailed integration plan with retention bonuses for key talent, and set clear cultural expectations from Day 1', outcome: 'Excellent. You\'re acknowledging the risk while still pursuing the strategic value. A lower price creates margin of safety, retention bonuses keep critical employees, and proactive culture planning addresses the #1 failure factor. This is how disciplined acquirers approach risky but strategic targets.', correct: true }
+    sc('You can buy a rival for $500 million. It could save you $100 million a year. But its best people keep quitting. What do you do?', [
+      { label: 'Buy it, the savings are worth it', outcome: 'The people leave, and the savings go with them. You paid $500 million for empty desks.', correct: false },
+      { label: 'Walk away, people problems can’t be fixed', outcome: 'That’s safe. But a lower price and a good plan might have made it work.', correct: false },
+      { label: 'Offer less, and plan how to keep them', outcome: 'Right. The lower price covers your risk, and bonuses help the best people stay.', correct: true }
     ]),
-    sl('What percentage of M&A deals fail to create shareholder value, according to Harvard Business Review?', 40, 100, 70, '%'),
+    sl('A famous Harvard Business Review article looked at studies of companies buying companies. At least what percent of those deals fail?', 40, 95, 70, '%', 'It said between 70% and 90%. Other people count it in other ways, but most agree it’s harder than it looks.'),
     tf([
       { s: 'Most M&A deals successfully create the synergies projected during the deal process', a: false },
       { s: 'Cost synergies are generally more reliable than revenue synergies because they\'re under management\'s control', a: true },
@@ -1610,15 +1603,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('In 2016, Bayer acquired Monsanto for $63 billion, the largest all-cash deal in history. Bayer paid a 44% premium and inherited Monsanto\'s Roundup cancer lawsuits, which have since cost $10B+ in settlements. Bayer\'s stock has fallen 50%+ since the deal. Which M&A principle did Bayer most critically violate?',
+    q('Bayer bought Monsanto for $63 billion. Thousands of people sued, saying its weed killer gave them cancer. So far that’s cost over $10 billion. What did Bayer get wrong?',
       [
-        'They paid too much in absolute terms, any deal above $50 billion is simply too large to ever earn back regardless of what the target company is worth',
-        'They failed to adequately assess legal and reputational liabilities during due diligence, and the acquisition premium could not be justified given the inherited risks',
-        'They should have done a merger instead of an acquisition, a merger of equals would have split the Roundup lawsuit costs and avoided the entire problem',
-        'Bayer was too small to acquire Monsanto, an acquirer must always have more revenue than its target or the combined company cannot function properly'
+        'It bought a company that was just too big',
+        'It misjudged how big the lawsuits were',
+        'It should have joined, not bought',
+        'It should have sold Monsanto faster'
       ],
       1,
-      'Bayer\'s $63B acquisition ignored the elephant in the room: Monsanto faced 125,000+ pending Roundup lawsuits. Due diligence either underestimated the legal liability or executives proceeded despite the risk. The 44% premium required massive synergies to justify, and instead, Bayer inherited $10B+ in settlements. This is why thorough due diligence (especially legal and reputational risk) is the most critical stage of M&A.'
+      'Some of those lawsuits had started before the deal was done. Checking for problems only helps if you act on them.'
     ),
     simulationFinale(
       'M&A Strategy Director',
@@ -1662,13 +1655,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Mergers, Acquisitions & Corporate Strategy', [
+    summaryCards('The $164 Billion Mistake', [
       { takeaway: '70% of M&A deals fail, mostly during integration', detail: 'Culture clash, unrealized synergies, and overpayment are the top killers. Post-merger integration is the hardest and most important stage of any deal.' },
       { takeaway: 'Successful acquirers buy irreplaceable assets and preserve culture', detail: 'Disney\'s $86B in acquisitions (Pixar, Marvel, Lucasfilm, Fox) succeeded because each deal added unique IP and Disney preserved the acquired companies\' creative independence.' },
       { takeaway: 'Discipline beats ambition in M&A', detail: 'The best acquirers (Berkshire Hathaway, Danaher, Constellation Software) walk away from overpriced deals, conduct rigorous due diligence, and have repeatable integration playbooks.' }
     ]),
     whatsNext(
-      'Mergers, Acquisitions & Corporate Strategy',
+      'The $164 Billion Mistake',
       'Innovation & Disruption',
       'You\'ll learn Christensen\'s Disruption Theory, the Innovator\'s Dilemma, and why the companies that seem unbeatable are often the most vulnerable, because success itself creates the conditions for failure.',
       25
@@ -1692,14 +1685,14 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 8, INNOVATION & DISRUPTION
-  L(8,'Innovation & Disruption',30,[
+  L(8,'The Camera Kodak Hid',30,[
     // PHASE 1, HOOK
     hookOpener(
-      'Innovation & Disruption',
-      'Kodak actually invented the digital camera in 1975 but buried it to protect film revenue. By 2012, they were bankrupt while Instagram, a company with 13 employees, sold for $1 billion.',
-      'By the end of this lesson, you\'ll understand Clayton Christensen\'s Disruption Theory, the Innovator\'s Dilemma, S-curve dynamics, and why the most successful companies are often the most vulnerable to disruption, because their very success blinds them to change.',
+      'The Camera Kodak Hid',
+      'In 1975, a Kodak engineer built the first digital camera. His bosses said not to tell anyone. In 2012, Kodak went bankrupt.',
+      'Learn why great companies lose to things that start out worse.',
       'S-curve diagram showing how disruptive technologies start below incumbents but eventually surpass them, with real examples of Kodak vs. digital photography and Nokia vs. smartphones',
-      { type: 'comparison', title: 'How Digital Overtook Film', rows: [{ label: 'Film peak (Kodak, 1996)', value: '$16B revenue, 90% market share', percent: 100, explain: 'Ninety percent share was not a cushion, it was the reason. With 16 billion dollars a year flowing in from film, every meeting at Kodak had 16 billion reasons to leave film exactly as it was.' }, { label: 'Digital crossover (~2003)', value: 'Digital camera sales pass film', percent: 55, explain: 'The crossover lands 28 years after Kodak built the first digital camera in 1975. This was not a surprise attack. Kodak watched it in slow motion, from the inside, holding the patent.' }, { label: 'Film collapse (Kodak, 2012)', value: 'Bankrupt, film revenue near zero', percent: 4, explain: 'The bar drops from 100 to 4 in a single step. Kodak did not lose share slowly to a better film company. It kept most of a market that stopped existing.' }], footer: 'The disrupted technology fell faster than anyone forecast', sentiment: 'negative' }
+      { type: 'comparison', title: 'Kodak’s Bad Trade', rows: [{ label: '1975', value: 'Builds a digital camera', explain: 'The photos were tiny, and black and white.' }, { label: 'For years after', value: 'Protects film', explain: 'Film made almost all of its money.' }, { label: '2012', value: 'Goes bankrupt', explain: 'By then, everyone had a camera in their phone.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Ignored disruption', detail: 'Kodak invented the digital camera in 1975, then a VP said "that\'s cute, but don\'t tell anyone about it." Kodak had $16B in peak revenue, 145,000 employees, and 90% film market share. By 2012, bankrupt. The digital camera they invented was perfected by competitors. Kodak\'s film revenue went from $8B/year to nearly zero in a decade.' },
@@ -1710,31 +1703,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Disruption theory',
-      'Christensen\'s Framework: Why Great Companies Fail',
+      'It Starts Out Worse',
       [
-        'Harvard professor Clayton Christensen\'s disruption theory, from his 1997 book "The Innovator\'s Dilemma", is one of the biggest business ideas of the past 50 years. Outsiders win with simpler, cheaper products that first look worse.',
-      'Sustaining innovation improves products for current customers, and big firms win there. Disruptive innovation starts crude, then improves fast: digital photos were grainy while Kodak film looked perfect, so listening only to customers left Kodak stranded.'
+        'Big companies are great at making a good thing better. That’s sustaining innovation. A disruptive innovation starts out worse, but cheaper or easier. So big companies laugh at it.',
+        'Then it improves, fast, and it’s too late to catch up. Listening to your best customers can sink you. That’s the innovator\'s dilemma.',
       ],
       [
-        { term: 'Disruptive Innovation', definition: 'An innovation that creates a new market by being simpler, cheaper, or more convenient, initially inferior to incumbents but improving until it captures the mainstream market.', example: 'Netflix\'s early streaming was low quality with limited selection, far worse than Blockbuster\'s 9,000-store experience. But streaming improved while physical rental couldn\'t. By 2010, Blockbuster was bankrupt.' },
-        { term: 'Innovator\'s Dilemma', definition: 'The paradox where successful companies fail because the management practices that made them great (listening to customers, investing in profitable products) prevent them from embracing disruptive change.', example: 'Kodak\'s best customers (professional photographers) loved film and didn\'t want digital. So Kodak rationally invested in film, and missed the digital revolution that their own engineers started.' },
+        { term: 'Disruptive Innovation', definition: 'Something cheaper or easier that starts out worse, then takes over.', example: 'Early phone photos looked awful. But your phone was always in your pocket.' },
+        { term: 'Innovator\'s Dilemma', definition: 'Doing what your best customers want can make you miss what’s coming next.', example: 'Film fans told Kodak that digital looked bad. They were right, for a while.' },
         { term: 'S-Curve', definition: 'The pattern of technology development: slow start, rapid growth, then maturity/plateau. Disruption occurs when a new S-curve emerges that eventually outperforms the current one.', example: 'Smartphone cameras followed an S-curve: from 0.3 megapixels in 2000 (terrible) to matching dedicated cameras by 2018. Point-and-shoot camera sales dropped 97% from their peak.' },
-        { term: 'Sustaining Innovation', definition: 'Improvements to existing products that serve existing customers better, better performance, more features, higher quality. Incumbents excel at this type.', example: 'Intel releasing faster processors each year is sustaining innovation, improving an existing product for existing customers. ARM chips powering smartphones was disruptive innovation that eventually threatened Intel\'s core market.' }
+        { term: 'Sustaining Innovation', definition: 'Making the thing you already sell a little better each year.', example: 'This year’s phone has a slightly better camera than last year’s.' }
       ],
       'S-curve diagram showing incumbent technology plateauing while disruptive technology starts lower but rises to surpass it, with the crossover point labeled as the disruption moment',
       undefined,
-      { type: 'grid', title: 'Success', items: [{ label: 'Success', value: 'Profitable product', sprite: 'trophy', explain: 'The trap opens with a win. Film was the highest margin product Kodak had, so on every spreadsheet in the building, protecting film was the correct answer.' }, { label: 'Focus', value: 'Serve best customers', sprite: 'target', explain: 'The best Kodak customers were professional photographers, and in 1995 they wanted sharper film, not a grainy 0.3 megapixel file. Listening to them was good management, and it is what sank the company.' }, { label: 'Ignore', value: 'Dismiss disruptors', sprite: 'scales', explain: 'A Kodak vice president saw the 1975 prototype and called it cute. He was right about the product in front of him and wrong about the curve it was sitting on.' }, { label: 'Disrupted', value: 'Too late to adapt', sprite: 'clock', explain: 'By 2005 digital was plainly better, and Kodak needed 20 years of digital manufacturing it had never built. Seeing the disruption is not the same as surviving it.' }], footer: 'The cycle that destroys market leaders', sentiment: 'positive', sprite: 'hourglass' },
+      { type: 'flow', title: 'How It Happens', nodes: [{ label: 'It starts out worse', value: 'Blurry, but easy', sprite: 'phone', explain: 'Only a few people want it.' }, { label: 'Big companies laugh', value: '“It’s a toy”', sprite: 'chat', explain: 'Their own customers don’t want it yet.' }, { label: 'It gets better, fast', value: 'Every single year', sprite: 'chart-up', explain: 'This is the part they miss.' }, { label: 'Everyone switches', value: 'All at once', sprite: 'crowd', explain: 'Now it’s too late to catch up.' }] },
       {
-        hint: 'Press each of the four squares. Every one holds the reasonable argument a market leader makes at that stage, and the reason it is still a step toward being replaced.',
-        recap: 'Nothing in this four step loop is a mistake at the time it is made. Kodak had 16 billion dollars of film revenue and customers asking for better film, so protecting film was the sensible call at every square. Apple broke the loop at the second square by killing an 8 billion dollar product on purpose. Lesson 3 taught you to map the rivals selling what you sell. This lesson says the company that ends you is the one your best customers currently reject.',
+        recap: 'The thing that beats you won’t look like a winner at first. Ask how fast it’s getting better, not how good it is today.',
       }
     ),
     microCheck(
-      'In 2007, Nokia had 50% global phone market share. Steve Ballmer laughed at the iPhone, saying "No chance the iPhone is going to get any significant market share." What concept explains why both Nokia and Microsoft dismissed the iPhone?',
-      ['Poor market research, Nokia and Microsoft simply failed to survey enough customers and would have seen the iPhone coming if their analysts had collected better consumer data', 'The Innovator\'s Dilemma, the iPhone initially seemed inferior as a phone (no keyboard, short battery, expensive) so incumbents rationally dismissed it, not realizing it was a disruptive platform shift', 'Lack of engineering talent, Nokia and Microsoft did not employ skilled enough engineers to recognize a strong product, so they wrote off the iPhone out of pure technical ignorance', 'Government regulations favored Apple, special rules gave the iPhone a protected position that Nokia and Microsoft could not legally compete against in the smartphone market'],
+      'In 2007, Nokia made about half of the world’s smartphones. The first iPhone had no keyboard and a weak battery. Why did big phone companies laugh at it?',
+      ['They had never seen one up close', 'It looked worse than phones of the day', 'The law stopped them from copying it', 'They thought it was much too cheap'],
       1,
-      'Correct! The iPhone was genuinely worse as a phone than a Nokia in 2007, shorter battery, no physical keyboard, more expensive, fewer features. Nokia and Microsoft were right that it was inferior... as a phone. But the iPhone wasn\'t competing as a phone, it was a pocket computer that happened to make calls. Classic disruption: initially inferior on traditional metrics, but competing on a completely different dimension.',
-      'The Innovator\'s Dilemma in action: Nokia and Microsoft evaluated the iPhone against phone metrics (battery, keyboard, durability) where it was inferior. They missed that the iPhone was redefining the product category entirely, from "phone" to "pocket computer." Disruptors don\'t win by being better at the old game; they change the game.'
+      'They compared it with the phones people had. But it was a tiny computer, and it got better every year.',
+      'They compared it with the phones people had. But it was a tiny computer, and it got better every year.'
     ),
     interactiveGraph(
       'Disruption dynamics',
@@ -1818,19 +1810,19 @@ const lessons: PathwayLesson[] = [
       ['What is a technological moat?', 'A competitive advantage built on proprietary technology so advanced that competitors need years and billions of dollars to replicate it, like TSMC\'s chip manufacturing.', { stat: 'Years to copy', sprite: 'lock' }],
       ['What are corporate innovation labs?', 'Internal teams given startup-like autonomy to explore disruptive ideas. Examples: Google\'s 20% time (produced Gmail), Amazon\'s two-pizza teams (produced AWS), Apple\'s secret project teams (produced iPhone).', { stat: 'Startup inside', sprite: 'lightbulb' }]
     ]),
-    ds('Arrange the disruption lifecycle in correct chronological order:', [
-      'Disruptor enters with inferior product targeting underserved segment',
-      'Incumbent dismisses disruptor as a toy or niche product',
-      'Disruptor improves rapidly, climbing the S-curve',
-      'Crossover point, disruptor matches incumbent on key metrics',
-      'Incumbent\'s market collapses; too late to catch up'
+    ds('Put Kodak’s story in order.', [
+      'Kodak builds a digital camera, then hides it',
+      'Digital photos look bad, so film fans laugh',
+      'Digital gets better every year',
+      'Digital looks as good as film',
+      'People stop buying film'
     ]),
-    sc('You\'re the CEO of a profitable camera company. Smartphone cameras are improving rapidly but still can\'t match your professional cameras. Your engineering team says "phone cameras will never match dedicated cameras." Your strategy team says "phone cameras are following an S-curve that will eventually surpass our products." What do you do?', [
-      { label: 'Trust your engineers, your cameras are technically superior and professional photographers will always prefer them', outcome: 'This is exactly what Kodak, Nokia, and Blackberry thought. Your engineers are right about the present but wrong about the future. Phone cameras won\'t need to match your quality, they just need to be "good enough" for 95% of consumers. By the time you react, point-and-shoot camera sales will have dropped 97% (which actually happened).', correct: false },
-      { label: 'Invest in the smartphone camera supply chain, if you can\'t beat them, power them. Develop computational photography technology that smartphone makers will license from you', outcome: 'Brilliant strategic pivot. Instead of fighting the disruption, you ride it. Sony did exactly this, they pivoted from consumer cameras to becoming the dominant smartphone camera sensor supplier, earning billions from the very technology that disrupted their old business. Adapt to the S-curve; don\'t fight it.', correct: true },
-      { label: 'Immediately exit the camera business and enter a completely unrelated market', outcome: 'Panic pivots rarely work. You\'re abandoning your core expertise (imaging technology) rather than redirecting it. The smart move is to apply your technology advantage to where the market is going (computational photography for smartphones) rather than abandoning it entirely.', correct: false }
+    sc('You run a camera company that makes good money. Phone cameras are still worse than yours, but they get better every year. What do you do?', [
+      { label: 'Trust your cameras, they’re better', outcome: 'They are better, today. That’s what Kodak said about film.', correct: false },
+      { label: 'Make camera parts for phones', outcome: 'Sony did this. Its chips are in lots of phones now, so when phones win, it wins too.', correct: true },
+      { label: 'Quit cameras and sell something else', outcome: 'You throw away what you know best. You’re great at cameras, so use it.', correct: false }
     ]),
-    sl('How many years did it take from the iPhone\'s launch (2007) for Nokia to sell its phone business to Microsoft (2013)?', 2, 15, 6, ' years'),
+    sl('The iPhone came out in 2007, when Nokia was on top. How many years until Nokia agreed to sell its phone business?', 1, 15, 6, ' years', 'It made a deal with Microsoft in 2013. Nokia went from first place to gone in 6 years.'),
     tf([
       { s: 'Disruptive innovations start as superior products that immediately beat incumbents', a: false },
       { s: 'The Innovator\'s Dilemma occurs when doing everything "right" leads to failure', a: true },
@@ -1847,15 +1839,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('In 2013, Blackberry held only 1% of the smartphone market after peaking at 20% in 2009. Blackberry\'s CEO had famously said the iPhone was "not a serious threat." Applying Christensen\'s framework, which best explains Blackberry\'s collapse?',
+    q('BlackBerry’s best customers were office workers who loved its keyboard. So it kept making better keyboards. Then it collapsed. What went wrong?',
       [
-        'Blackberry\'s phones were too expensive',
-        'Blackberry was a victim of the Innovator\'s Dilemma, its enterprise customers valued security and physical keyboards, so Blackberry rationally invested in those features while ignoring the touchscreen ecosystem platform shift that redefined what a "phone" was',
-        'Blackberry\'s marketing was insufficient',
-        'The smartphone market shrank unexpectedly'
+        'Its phones cost way too much for most people',
+        'It listened to its best customers too long',
+        'It didn’t spend enough money on its ads',
+        'People stopped buying smartphones'
       ],
       1,
-      'Blackberry\'s enterprise customers loved physical keyboards and security, they didn\'t want touchscreens. So Blackberry rationally invested in what its best customers demanded. But the iPhone wasn\'t competing on keyboard quality or enterprise security, it was creating a new computing platform. By the time Blackberry recognized the platform shift, the iOS and Android ecosystems had millions of apps and billions of users. Classic Innovator\'s Dilemma.'
+      'Everyone else was moving to touch screens and apps. BlackBerry kept making a better version of the old thing.'
     ),
     simulationFinale(
       'Chief Innovation Officer',
@@ -1899,13 +1891,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Innovation & Disruption', [
+    summaryCards('The Camera Kodak Hid', [
       { takeaway: 'Disruption comes from below, not above', detail: 'Disruptive innovations start as inferior products targeting underserved segments. Incumbents rationally dismiss them. By the time the disruptor reaches mainstream quality, it\'s too late for incumbents to catch up.' },
       { takeaway: 'The Innovator\'s Dilemma: success creates vulnerability', detail: 'Listening to your best customers, investing in profitable products, and improving quality, all the "right" things, can prevent companies from embracing disruptive change. Kodak, Nokia, and Blackberry all did everything "right."' },
       { takeaway: 'Self-disruption is the antidote', detail: 'Apple killed $8B in iPod revenue to launch the iPhone ($200B+). Netflix cannibalized its DVD business for streaming. The companies willing to disrupt themselves capture the next S-curve. Those that protect the present lose the future.' }
     ]),
     whatsNext(
-      'Innovation & Disruption',
+      'The Camera Kodak Hid',
       'Leadership & Organizational Design',
       'You\'ll learn why Google\'s Project Aristotle found that psychological safety, not individual talent, is the #1 predictor of team performance, and how organizational structure determines whether companies innovate or stagnate.',
       25
@@ -1929,14 +1921,14 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 9, LEADERSHIP & ORGANIZATIONAL DESIGN
-  L(9,'Leadership & Organizational Design',30,[
+  L(9,'Google’s 180 Team Test',30,[
     // PHASE 1, HOOK
     hookOpener(
-      'Leadership & Organizational Design',
-      'Google\'s Project Aristotle studied 180 teams and found that psychological safety, not individual talent, was the #1 predictor of team performance.',
-      'By the end of this lesson, you\'ll understand how organizational structure shapes strategy execution, why culture is a company\'s most powerful competitive advantage, and how the best leaders build teams that consistently outperform, even with less talent.',
+      'Google’s 180 Team Test',
+      'Google studied 180 of its teams to find out what makes a great one. It wasn’t the smartest people. So what was it?',
+      'Learn what makes a team work, and what quietly breaks one.',
       'Organizational structure comparison showing functional, divisional, matrix, and flat structures with performance metrics for each',
-      { type: 'comparison', title: 'Project Aristotle: Top Predictors of Team Success', rows: [{ label: '1. Psychological safety', value: 'Members feel safe to take risks', explain: 'Google went looking for the smartest people and found something else sitting on top: whether you can say I do not understand out loud. That is a property of the room, not of any single person in it.' }, { label: '2. Dependability', value: 'Members deliver quality work on time', explain: 'Second place is not skill either. It is whether the work lands when you said it would. Both of the top two are about trust between people, not about what any one person knows.' }, { label: '3. Structure and clarity', value: 'Clear roles, plans, and goals', explain: 'Third is simply knowing who decides what. All three are things a manager sets up before the work starts, and the footer is the punchline: individual talent did not make the top five at all.' }], footer: 'Individual talent was NOT in the top 5 predictors of team performance', sentiment: 'positive' }
+      { type: 'comparison', title: 'What Google Guessed First', rows: [{ label: 'The smartest people?', value: 'Nope', explain: 'Some teams full of stars did badly.' }, { label: 'People who are friends?', value: 'Nope', explain: 'Hanging out after work didn’t matter much.' }, { label: 'People with the same hobbies?', value: 'Nope', explain: 'That didn’t help either.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Toxic culture, rigid structure', detail: 'WeWork under Adam Neumann had a culture of excess, zero accountability, and top-down decision-making. The company burned through $14B in funding, had no path to profitability, and its IPO imploded when investors saw the dysfunction. Peak valuation of $47B crashed to $9B at IPO, then to near-zero. Culture killed a company that had genuine market potential.' },
@@ -1947,31 +1939,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Org design',
-      'How Organizational Structure Determines Strategic Execution',
+      'Is It Safe to Say “Oops”?',
       [
-        'Structure decides how work gets done. Functional groups staff by department, which risks silos. Divisional splits by product: Apple runs iPhone, Mac and Services. Matrix means two managers. Flat means little hierarchy, like Valve, the company behind Steam.',
-      'Structure follows strategy: Alfred Chandler\'s MIT research showed that. In 2014, Satya Nadella found Microsoft\'s Windows, Office and Xbox divisions refusing to work together. He reorganized around customers. Market cap grew from $300B to $3T+.'
+        'The best teams had psychological safety. People weren’t scared to ask a question, or to say they messed up. So problems came out while they were small.',
+        'Setup matters too. If each boss only has 5 people, you need layers and layers of bosses. That number is the span of control.',
       ],
       [
         { term: 'Organizational Structure', definition: 'The formal system of task and reporting relationships that determines how employees are organized, how information flows, and how decisions get made.', example: 'Amazon uses a hybrid structure: divisional (separate businesses like AWS, retail, devices) with functional expertise within each division, plus Bezos\'s "two-pizza teams" that operate like autonomous startups.' },
-        { term: 'Psychological Safety', definition: 'A team environment where members feel safe to take risks, ask questions, admit mistakes, and challenge ideas without fear of punishment or humiliation.', example: 'Google\'s Project Aristotle found that psychological safety was the #1 predictor of team performance across 180 teams studied, more important than individual talent, tenure, or seniority.' },
-        { term: 'Span of Control', definition: 'The number of direct reports a manager oversees. Narrow span (3-5) means more management layers; wide span (15-20) means flatter organization.', example: 'Google managers have an average span of control of 7-10 direct reports. Costco store managers oversee 15-20 people, enabling the company to operate with fewer management layers and lower overhead.' },
+        { term: 'Psychological Safety', definition: 'You can ask, disagree or admit a mistake without getting laughed at or punished.', example: 'You say “I don’t get it” in class, and nobody laughs.' },
+        { term: 'Span of Control', definition: 'How many people report to one boss.', example: 'A coach with 12 players has a span of 12.' },
         { term: 'Founder Mode vs Manager Mode', definition: 'Founder mode: deep involvement in product details, unconventional decisions, high personal risk tolerance. Manager mode: process-driven, risk-averse, focused on optimization over innovation.', example: 'Elon Musk at Tesla and SpaceX operates in founder mode, making engineering decisions, sleeping at the factory, pushing impossible timelines. Tim Cook at Apple operates in manager mode, optimizing supply chains, processes, and margins.' }
       ],
       'Comparison diagram of four organizational structures: Functional (by department), Divisional (by product), Matrix (dual reporting), and Flat (minimal hierarchy)',
       undefined,
-      { type: 'grid', title: 'Functional', items: [{ label: 'Functional', value: 'By department, Eng | Mktg | Sales, Efficient, siloed', sprite: 'factory', explain: 'Every engineer sits with engineers, so skill runs deep and nothing gets built twice. The cost shows up at the seams: shipping one product needs four departments to agree, and none of them owns the result.' }, { label: 'Divisional', value: 'By product/market, iPhone | Mac | Svc, Focused, duplicated', sprite: 'pie-slice', explain: 'The iPhone group at Apple owns its outcome from start to finish, which is why it can move fast. The price is paying for three marketing teams where a functional company pays for one.' }, { label: 'Matrix', value: 'Dual reporting, Func + Project mgr, Flexible, confusing', sprite: 'arrow-split', explain: 'Two managers means two people can approve you and either one can block you. It works when a project genuinely needs both, and it becomes a fight over your calendar the moment they disagree.' }, { label: 'Flat', value: 'Minimal hierarchy, Self-directed teams, Agile, chaotic', sprite: 'handshake', explain: 'Valve gives you a desk on wheels and lets you roll it to whatever project you want. Under about 50 people that is fast. Zappos tried it at 1,500 and lost 30% of staff in two years because nobody knew who decided.' }, { label: 'Structure Follows Strategy', value: 'The right structure depends on your strategy, not a universal best practice', sprite: 'compass', explain: 'Read the four boxes as tradeoffs, not as grades. Nadella did not move Microsoft to a better chart in 2014, he moved to the one where Azure, Office and LinkedIn finally had a reason to help each other.' }], footer: 'Alfred Chandler, MIT (1962): Companies must redesign organization to execute new strategy', sentiment: 'positive', sprite: 'network' },
+      { type: 'comparison', title: 'Maya Breaks the Website', rows: [{ label: 'On a scared team', value: 'She hides it', explain: 'Nobody finds out until the customers are angry.' }, { label: 'On a safe team', value: '“I broke it. Help!”', explain: 'Two people jump in, and it’s fixed by lunch.' }], sentiment: 'positive' },
       {
-        hint: 'The four structure boxes are pressable. Press each one to see what it buys you and what it costs you, then press the last box for why none of the four wins outright.',
-        recap: 'The line at the bottom is the whole lesson: Chandler wrote it in 1962 and Nadella proved it in 2014. Windows, Office and Xbox were not lazy, they were arranged to compete with each other, so cloud work could not happen until the arrangement changed, and $300B became $3T. Lesson 6 showed scaling breaking companies that added headcount without changing how that headcount was organized. Pick the structure your strategy needs, then pay the cost that structure comes with.',
+        recap: 'Smart people who are scared to talk will lose to regular people who aren’t. A leader’s first job is to make it safe.',
       }
     ),
     microCheck(
-      'When Satya Nadella became Microsoft CEO in 2014, his first major action was reorganizing the company from competing product divisions to a collaborative, cloud-first structure. Why was this organizational change essential to Microsoft\'s strategic transformation?',
-      ['It reduced costs by eliminating managers, the reorganization was mainly a layoff exercise, and the cost savings from a thinner management layer are what drove Microsoft\'s turnaround', 'Structure follows strategy, the old divisional structure incentivized internal competition and prevented the cross-team collaboration needed for a cloud-first strategy. Changing the org chart changed behavior.', 'Nadella wanted to appear decisive, the reorganization was mostly a symbolic move to show employees and investors that a new CEO was in charge and willing to act fast', 'The old structure violated government regulations, regulators required Microsoft to separate its product divisions, and Nadella was simply complying with a legal order'],
+      'Someone spots a mistake in the boss’s plan. What do they do on a team that feels safe?',
+      ['Tell a friend, but not the boss', 'Say it out loud, right there', 'Quit, and go find a new job', 'Keep quiet and hope it’s fine'],
       1,
-      'Correct! Under Steve Ballmer, Windows, Office, and Xbox operated as competing fiefdoms. Engineers were stack-ranked against each other, incentivizing sabotage over collaboration. Nadella\'s restructuring around customer scenarios (instead of products) and replacement of stack ranking with growth mindset enabled the cross-team collaboration that cloud computing requires. The result: $300B to $3T+.',
-      'Chandler\'s principle: "Structure follows strategy." Microsoft\'s old structure (competing divisions) was designed for a world where Windows was the center. Nadella\'s new strategy (cloud-first) required a collaborative structure where Azure, Office 365, and LinkedIn worked together. Without the organizational change, the strategic change was impossible.'
+      'It’s a little awkward, and it saves everyone weeks of work.',
+      'It’s a little awkward, and it saves everyone weeks of work.'
     ),
     interactiveGraph(
       'Culture as strategy',
@@ -2055,19 +2046,19 @@ const lessons: PathwayLesson[] = [
       ['How did Nadella transform Microsoft\'s culture?', 'Replaced stack ranking (employees graded against each other) with growth mindset (learn and help others grow). Reorganized from competing divisions to collaborative cloud-first teams.', { stat: '$300B to $3T', sprite: 'chart-up' }],
       ['What is "structure follows strategy"?', 'Alfred Chandler\'s principle that organizational structure must be redesigned to execute a new strategy. Microsoft\'s cloud strategy required reorganizing from divisional competition to cross-team collaboration.', { stat: '1962', sprite: 'book' }]
     ]),
-    ds('Arrange the steps for building a high-performing team culture (from foundation to outcome):', [
-      'Establish psychological safety, people must feel safe to speak up',
-      'Set clear expectations, define roles, responsibilities, and standards',
-      'Build talent density, hire exceptional people and use the keeper test',
-      'Create accountability frameworks, transparent metrics and feedback',
-      'Achieve high performance, innovation, speed, and consistent execution'
+    ds('Put Maya’s day on a safe team in order.', [
+      'She breaks the checkout page',
+      'She tells the team right away',
+      'Two people help her fix it',
+      'They write down what went wrong',
+      'They add a check, so it can’t happen again'
     ]),
-    sc('You\'re a new VP at a 500-person company. Your engineering and marketing teams have been in conflict for months, engineering builds features marketing can\'t sell, and marketing promises features engineering can\'t build. What do you do?', [
-      { label: 'Fire the heads of both departments and bring in new leaders who will cooperate', outcome: 'Replacing leaders without changing the underlying structure just resets the clock. The same conflicts will emerge because functional silos incentivize optimizing for your own department, not the company. New leaders in the same structure will produce the same behavior.', correct: false },
-      { label: 'Create cross-functional product teams with members from both engineering and marketing, working together on shared goals with shared metrics', outcome: 'This restructuring breaks the silo by aligning incentives. When engineering and marketing share goals (product success metrics, not departmental KPIs), collaboration becomes natural rather than forced. This is Spotify\'s "squad" model, cross-functional teams organized around outcomes, not functions.', correct: true },
-      { label: 'Let them work it out themselves, conflict is natural between departments', outcome: 'Unresolved organizational conflict doesn\'t resolve itself, it compounds. Without structural change, each department will continue optimizing for their own metrics at the other\'s expense. This is the silo problem that functional structures create.', correct: false }
+    sc('You’re the new boss. Engineers build things the ads team can’t sell. The ads team promises things nobody can build. What do you do?', [
+      { label: 'Fire both of the team leaders', outcome: 'The new leaders start the same fight. It’s the setup that’s broken, not the people.', correct: false },
+      { label: 'Mix them into teams with one shared goal', outcome: 'Now they win or lose together. It’s hard to blame someone who’s on your team.', correct: true },
+      { label: 'Wait, they’ll work it out', outcome: 'They won’t. Every month, the two sides move further apart.', correct: false }
     ]),
-    sl('How many teams did Google study in Project Aristotle to determine that psychological safety was the #1 performance predictor?', 50, 500, 180, ' teams'),
+    sl('A company has 125 workers. Each boss can look after 5 people, and bosses need bosses too. How many bosses is that in all?', 5, 60, 31, ' bosses', '25 team leaders, 5 bosses for them, and 1 at the very top. That’s 31 bosses for 125 workers.'),
     tf([
       { s: 'Individual talent is the strongest predictor of team performance', a: false },
       { s: 'Netflix pays top-of-market salaries to maintain high talent density', a: true },
@@ -2084,15 +2075,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('In 2013, Zappos adopted Holacracy, a radical "no managers" organizational system. Within two years, 30% of employees left and the company modified the system. What organizational design principle does this illustrate?',
+    q('Zappos got rid of its bosses and let 1,500 people run themselves. About 30% of them left. What’s the lesson?',
       [
-        'All organizational experiments fail, any company that tries a new structure is bound to lose people, so leaders should never change the org chart once it is set',
-        'The optimal organizational structure depends on company size, stage, and strategy, pure flat structures create accountability gaps and decision paralysis at scale, even when they work for small teams',
-        'Managers are always necessary, every company of every size needs a layer of managers, and removing them will damage performance no matter the context',
-        'Zappos should have implemented Holacracy more slowly, the system itself was fine and a gradual rollout over several years would have avoided the employee exodus'
+        'Never change how a company is set up',
+        'What works for 8 people can break at 1,500',
+        'Every team needs a boss who’s really strict',
+        'They should have kept it a secret'
       ],
       1,
-      'Holacracy works well for small, self-directed teams (<50 people). But at Zappos\'s scale (1,500+ employees), removing all management created confusion: who makes decisions? Who resolves conflicts? Who sets priorities? The lesson: organizational design must match the company\'s size and complexity. There is no universal "best" structure, only the right structure for your specific context.'
+      'With 8 friends, nobody needs a boss. With 1,500 people, somebody has to say who does what.'
     ),
     simulationFinale(
       'Chief People Officer',
@@ -2136,13 +2127,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Leadership & Organizational Design', [
+    summaryCards('Google’s 180 Team Test', [
       { takeaway: 'Psychological safety beats individual talent', detail: 'Google\'s Project Aristotle proved that teams where people feel safe to take risks outperform teams with smarter individuals. The best leaders create environments where others excel, not stages for their own performance.' },
       { takeaway: 'Structure follows strategy', detail: 'Nadella\'s restructuring of Microsoft from competing divisions to a collaborative cloud culture drove the company from $300B to $3T+. The organization chart determines whether strategy succeeds or fails.' },
       { takeaway: 'Culture is a competitive moat', detail: 'Netflix\'s culture of radical transparency, keeper test, and top-of-market pay produces $1.3M revenue per employee, 5x the industry average. Culture compounds: high talent density attracts more top talent, creating a virtuous cycle.' }
     ]),
     whatsNext(
-      'Leadership & Organizational Design',
+      'Google’s 180 Team Test',
       'Strategic Planning Capstone',
       'You\'ll bring everything together: Porter\'s Five Forces, business models, competitive positioning, growth strategy, M&A, innovation, and organizational design, building a complete strategic plan from mission to execution roadmap.',
       30
@@ -2166,14 +2157,14 @@ const lessons: PathwayLesson[] = [
   ]),
 
   // LESSON 10, STRATEGIC PLANNING CAPSTONE
-  L(10,'Strategic Planning Capstone',50,[
+  L(10,'Instagram Used to Be Something Else',50,[
     // PHASE 1, HOOK
     hookOpener(
-      'Strategic Planning Capstone',
-      'Amazon\'s 1997 shareholder letter laid out a strategy that wouldn\'t fully pay off for 20 years. Jeff Bezos wrote: \'We will continue to make investment decisions in light of long-term market leadership.\' That long-term thinking turned a bookstore into a $1.5 trillion empire.',
-      'This capstone brings together everything from the entire course: Porter\'s Five Forces, business models, competitive positioning, growth strategy, M&A, innovation, and organizational design. You\'ll build a complete strategic plan from vision to execution roadmap.',
+      'Instagram Used to Be Something Else',
+      'Instagram started as Burbn, an app for telling friends where you are. Almost nobody used that part. They just kept posting photos.',
+      'Learn how to make a plan, and when to change it.',
       'Amazon\'s 27-year strategic evolution from bookstore to everything store to AWS to global logistics empire, with market cap milestones at each stage',
-      { type: 'bars', title: 'Books', items: [{ label: '$0.4B mkt cap', value: 29, displayValue: 'Books', sprite: 'book', explain: '$0.4B is what the entire company was worth when it sold exactly one category. Books were the first pick because a book is identical wherever you buy it, so a website could win on selection alone without ever needing a store.' }, { label: '$18B mkt cap', value: 29, displayValue: 'Everything', sprite: 'cart', explain: 'Adding every other category multiplied the company about 45 times, from $0.4B to $18B, and almost none of that came from new technology. It came from letting outside sellers put their products on the same shelf.' }, { label: '$90B+ ARR', value: 29, displayValue: 'AWS', sprite: 'network', explain: 'Watch the unit change here. The other three bars are what the company is worth, this one is what a single division earns every year, and $90B a year is more than all of Amazon was worth in 2006 when AWS launched.' }, { label: '$2T+ mkt cap', value: 34, displayValue: 'Global', sprite: 'globe', explain: '$2T is roughly 5000 times the first bar, and this chart hides that completely, since all four bars are drawn nearly the same height. Drawn to scale, the books bar would be thinner than a hair.' }], footer: 'Each strategic phase built on the previous one, creating compounding advantages', sentiment: 'positive', sprite: 'chart-up' }
+      { type: 'comparison', title: 'From Burbn to Instagram', rows: [{ label: 'Burbn', value: 'Check in, make plans, post photos', explain: 'It did too many things, and it confused people.' }, { label: 'Instagram', value: 'Just photos', explain: '25,000 people signed up on the first day.' }, { label: 'In 2012', value: '$1 billion', explain: 'That’s what Facebook paid for it.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'No strategic plan', detail: 'Sears was the Amazon of its era, the world\'s largest retailer, with a catalog business (original e-commerce), a credit card (Discover), real estate data (Coldwell Banker), and massive logistics. But Sears had no strategic plan for the digital era. Each division operated independently. By 2018, Sears filed for bankruptcy with $11B in debt. It had every asset needed to build Amazon, and wasted all of them.' },
@@ -2184,31 +2175,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The complete strategic plan',
-      'Building Strategy from Vision to Execution',
+      'Pick a Goal, Then Watch the Numbers',
       [
-        'A strategic plan runs mission and vision, then analysis, then execution. Analyze with SWOT, strengths, weaknesses, opportunities and threats, and Porter\'s Five Forces. Amazon\'s 1997 letter set a customer-centric mission and an execution rule: it\'s always Day 1.',
-      'OKRs, objectives and key results, turn strategy into measurable work. Andy Grove created them at Intel and Google spread them. Objective: become the #1 cloud platform. Key results: $100B ARR, yearly recurring revenue, by 2025, and 95% customer satisfaction.'
+        'A plan says where you’re going, what’s in the way, and what you’ll do next. Then you turn it into OKRs: one big goal, and a few numbers that prove you got there.',
+        'If the numbers look bad, change the plan and keep what works. That’s a strategic pivot.',
       ],
       [
-        { term: 'OKRs', definition: 'Objectives and Key Results, a goal-setting framework where ambitious Objectives (qualitative) are paired with measurable Key Results (quantitative). Used by Google, Intel, and many top companies.', example: 'Google\'s early OKR: Objective, "Build the best search engine." Key Results, "Reach 100M daily searches" and "Achieve <200ms response time." Clear, measurable, ambitious.' },
+        { term: 'OKRs', definition: 'Short for objectives and key results. It’s one big goal, plus a few numbers that show if you hit it.', example: 'Goal: run a great bake sale. Numbers: sell 200 cookies and make $150.' },
         { term: 'SWOT Analysis', definition: 'A strategic framework mapping internal Strengths and Weaknesses against external Opportunities and Threats to identify strategic options.', example: 'Netflix SWOT: Strength (260M subscribers, original content). Weakness (high content costs, $17B/year). Opportunity (ad-supported tier, live sports). Threat (competition from Disney+, password sharing).' },
-        { term: 'Strategic Pivot', definition: 'A fundamental change in business model, target market, or value proposition based on new information or market feedback. Not a small tweak, a directional change.', example: 'Slack started as a gaming company called Tiny Speck. The game failed, but the internal communication tool they built became Slack, sold to Salesforce for $27.7B. One of the most valuable pivots in tech history.' },
+        { term: 'Strategic Pivot', definition: 'Changing your plan because of what you learned, while keeping the part that works.', example: 'Nobody buys your lemonade, but everyone wants your cookies. So you sell cookies.' },
         { term: 'Business Model Canvas', definition: 'Alexander Osterwalder\'s strategic framework mapping nine building blocks: Customer Segments, Value Proposition, Channels, Customer Relationships, Revenue Streams, Key Resources, Key Activities, Key Partnerships, and Cost Structure.', example: 'Airbnb\'s canvas: Customer Segments (travelers + hosts), Value Proposition (unique stays, earn income), Revenue Stream (14% service fee per booking), Key Resource (platform + trust system).' }
       ],
       'Complete strategic planning framework showing the flow from Mission/Vision through Analysis (SWOT, Five Forces), Strategy (Business Model, Positioning), to Execution (OKRs, Roadmap)',
       undefined,
-      { type: 'grid', title: 'Mission', items: [{ label: 'Mission', value: '& Vision, Why & Where', sprite: 'star', explain: 'The 1997 version of this box was a paragraph about customers, and it was still steering the company in 2024. The test for a mission is whether you would still stand behind it 27 years later.' }, { label: 'Analysis', value: 'SWOT + 5 Forces, Where to compete', sprite: 'magnifier', explain: 'This is lesson 3 pointed at a live decision. Sears could have run the same two tools in 1997 and seen its own catalog business being copied online, but nobody there was ever asked to run them.' }, { label: 'Strategy', value: 'Model + Position, How to win', sprite: 'shield', explain: 'This box picks one answer and kills the others. Amazon chose widest selection at the lowest price, and the price of that choice was giving up fat margins for 18 straight years.' }, { label: 'Execute', value: 'OKRs + Roadmap, Make it happen', sprite: 'bolt', explain: 'Without this box the other three are a slide deck. Amazon turned the goal of leading cloud into $100B of yearly revenue by 2025, a number anyone in the company could check for themselves.' }], footer: 'Strategy is never finished, it\\\'s a living document that evolves with the market', sentiment: 'positive', sprite: 'target' },
+      { type: 'comparison', title: 'One Goal, Three Numbers (Example)', rows: [{ label: 'The goal', value: 'Our whole school uses the app', explain: 'It’s big, and a little scary.' }, { label: 'Number 1', value: '500 students sign up', explain: 'You can count it.' }, { label: 'Number 2', value: 'Half come back each week', explain: 'This one shows they really like it.' }, { label: 'Number 3', value: '50 invite a friend', explain: 'This one shows it can grow.' }], sentiment: 'positive' },
       {
-        hint: 'Press each of the four boxes. They sit in this order for a reason, and the box companies skip is almost always the last one.',
-        recap: 'Sears owned a catalog, stores, a credit card and logistics data, the same four assets Amazon used, and still ended 2018 with $11B of debt. The assets were not the difference. The four boxes in order were: a why, then honest analysis, then one chosen way to win, then numbers somebody owns. Lesson 3 handed you the analysis tools, and this lesson is what you do with them once you have them.',
+        recap: 'A plan is your best guess. The numbers tell you if you guessed right. The good teams listen, even when it hurts.',
       }
     ),
     microCheck(
-      'Amazon\'s 1997 shareholder letter stated: "We will continue to make investment decisions in light of long-term market leadership considerations rather than short-term profitability." Amazon didn\'t turn a consistent profit until 2015-18 years later. Why was this long-term strategy correct?',
-      ['Amazon got lucky, the company simply happened to be in the right place at the right time, and any online bookstore from that era would have ended up at a $2T valuation', 'By sacrificing short-term profits to invest in infrastructure (warehouses, AWS, Prime), Amazon built competitive moats (scale, logistics, ecosystem) that are now nearly impossible to replicate, creating sustainable long-term dominance worth $2T+', 'Amazon had no competition, the e-commerce market was empty for two decades, so Amazon never had to build moats and simply grew into an open field with no rivals', 'Long-term thinking always works regardless of execution, any company that promises investors a 20-year horizon will succeed, because patience alone is what guarantees a strong outcome'],
+      'Your goal is to run the best bake sale ever. Which number would prove that you did it?',
+      ['Work really, really hard', 'Sell 200 cookies by Friday', 'Make everybody happy', 'Be better than last year'],
       1,
-      'Correct! Bezos understood that short-term profits would attract competition but long-term infrastructure investment would create insurmountable moats. Every dollar "lost" in the early years went into warehouses (same-day delivery), AWS (cloud dominance), and Prime (ecosystem lock-in). By the time competitors realized the strategy, Amazon had 20+ years of infrastructure they couldn\'t replicate.',
-      'Amazon\'s strategy was to trade short-term profits for long-term competitive moats. The $2T+ market cap proves this worked, but only because the strategy was disciplined, consistent, and focused on building infrastructure advantages (warehouses, AWS, logistics, Prime) that compound over time.'
+      'You can count it, and it has a date. With the others, nobody can say for sure if you did it.',
+      'You can count it, and it has a date. With the others, nobody can say for sure if you did it.'
     ),
     interactiveGraph(
       'Strategic evolution',
@@ -2292,19 +2282,19 @@ const lessons: PathwayLesson[] = [
       ['How does Amazon\'s flywheel strategy work?', 'Lower prices → more customers → more sellers → more selection → scale economies → lower costs → even lower prices. Each element reinforces the others, creating compounding momentum over 27 years.', { stat: '27 years of spinning', sprite: 'flame' }],
       ['What is Bezos\'s "Day 1" philosophy?', 'The belief that a company should always act with startup urgency and customer obsession, regardless of size. "Day 2 is stasis. Followed by irrelevance. Followed by excruciating, painful decline."', { stat: 'Day 1, at $2T', sprite: 'calendar' }]
     ]),
-    ds('Arrange the strategic planning process in correct order:', [
-      'Define Mission and Vision, why you exist and where you\'re going',
-      'Conduct Analysis, SWOT, Five Forces, competitive landscape',
-      'Formulate Strategy, business model, competitive positioning, growth plan',
-      'Set OKRs, translate strategy into measurable objectives and key results',
-      'Execute and Iterate, deploy resources, measure results, adapt quarterly'
+    ds('Put the steps of a good plan in order.', [
+      'Decide where you want to go',
+      'Look at what could help or hurt',
+      'Pick one way to get there',
+      'Set numbers that show it’s working',
+      'Check the numbers, and fix the plan'
     ]),
-    sc('You\'re the founder of a fintech startup. After 2 years, your consumer savings app has 50,000 users but revenue is only $200K/year (LTV:CAC of 1.5:1). A bank offers to pay $2M/year for a white-label version of your technology for their 5 million customers. This would require a complete pivot from B2C to B2B. What do you do?', [
-      { label: 'Stay B2C, consumer apps are worth more than B2B tools, and pivoting would confuse your brand', outcome: 'Consumer apps CAN be worth more, but only with scale and engagement you don\'t have. 50K users with $200K revenue and a 1.5:1 LTV:CAC is a struggling B2C business. Refusing to pivot when the data clearly points to B2B is letting ego override strategy.', correct: false },
-      { label: 'Pivot to B2B, the bank deal alone is 10x your current revenue, validates your technology for enterprise, and provides access to 5M users through the bank\'s distribution. Use B2B revenue to fund continued B2C growth', outcome: 'Excellent strategic thinking. The B2B deal provides 10x revenue, instant distribution to 5M users, and validation for future enterprise sales. Slack, Zoom, and many successful companies pivoted from consumer to enterprise. The key insight: your technology works, you just had the wrong customer.', correct: true },
-      { label: 'Try to do both simultaneously, keep the consumer app AND build the B2B product', outcome: 'With limited startup resources, splitting focus between B2C and B2B usually means doing both poorly. The B2B deal requires dedicated engineering, sales, and support. Your 50K consumer users aren\'t generating enough revenue to justify maintaining two products. Pick the winning path and commit.', correct: false }
+    sc('Your savings app has 50,000 users and makes $200,000 a year. A bank offers $2 million a year for your technology, but you’d have to stop making your app. What do you do?', [
+      { label: 'Say no, the app is your baby', outcome: 'You love it, but $200,000 may not keep the lights on. You could run out of money.', correct: false },
+      { label: 'Say yes, and keep the part that works', outcome: 'That’s 10 times the money for something you already built. That’s a good pivot.', correct: true },
+      { label: 'Say yes, but keep the whole app going in secret', outcome: 'You broke your promise to the bank. And a tiny team with two jobs does both badly.', correct: false }
     ]),
-    sl('How many years did Amazon go without consistent profit before its long-term strategy paid off?', 5, 30, 18, ' years'),
+    sl('Amazon opened in 1995. How many years did it take to make a profit for a whole year?', 1, 20, 8, ' years', 'That was 2003, and it made $35 million. Until then, it spent its money on growing.'),
     tf([
       { s: 'A strategic plan should be written once and followed rigidly for 5 years', a: false },
       { s: 'Amazon\'s 1997 shareholder letter principles still guide the company 27 years later', a: true },
@@ -2321,15 +2311,15 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // PHASE 4, APPLY
-    q('Instagram started as Burbn, a location check-in app with too many features. The team noticed users ignored everything except the photo-sharing feature. They stripped the app down to just photos and filters, renamed it Instagram, and launched. Within 2 years, Facebook acquired Instagram for $1 billion. Today it generates $50B+ annually. This illustrates which strategic concept?',
+    q('A team made a game called Glitch, and it failed. But they’d built a great chat tool to talk to each other. So they sold that, and it became Slack. What did they do?',
       [
-        'First-mover advantage',
-        'A successful strategic pivot, preserving the core asset (photo sharing technology) while fundamentally changing the product and target market based on user behavior data',
-        'A branding strategy',
-        'Luck, the pivot was random'
+        'They gave up, and then got lucky',
+        'They pivoted, and kept the good part',
+        'They copied another chat company',
+        'They stuck to the very first plan they had'
       ],
       1,
-      'Instagram\'s pivot is a masterclass in data-driven strategy. The Burbn team didn\'t guess, they observed user behavior and realized the photo feature was the real value. The pivot preserved the core technology (photo filters and sharing) while eliminating everything else. This is what disciplined strategic pivots look like: follow the data, preserve what works, cut what doesn\'t.'
+      'The game died, but the best thing they made didn’t. A good pivot changes the plan and keeps what works.'
     ),
     simulationFinale(
       'Strategic Planning CEO',
@@ -2373,13 +2363,13 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 5, CONSOLIDATE
-    summaryCards('Strategic Planning Capstone', [
+    summaryCards('Instagram Used to Be Something Else', [
       { takeaway: 'Strategy is a living system, not a static document', detail: 'Amazon\'s principles have been consistent for 27 years, but the strategy has evolved from books to cloud to AI. Define permanent principles, but adapt everything else to changing conditions.' },
       { takeaway: 'Every strategic element must reinforce the others', detail: 'Amazon\'s flywheel connects retail, logistics, AWS, Prime, and advertising into a self-reinforcing system. A strategic plan where elements work independently is just a list of projects. True strategy creates compounding connections.' },
       { takeaway: 'Execution separates plans from empires', detail: 'Sears had every asset Amazon would later use to build a $2T empire, and went bankrupt. The difference: Amazon had a coherent strategic plan connecting assets into a flywheel, executed with discipline and long-term commitment. Assets without strategy are worthless.' }
     ]),
     whatsNext(
-      'Strategic Planning Capstone',
+      'Instagram Used to Be Something Else',
       'Financial Analytics',
       'You\'re moving to the next course in the intermediate tier: Financial Analytics. You\'ll learn how to read financial statements like a Wall Street analyst, calculate valuation metrics, and use data to make strategic investment decisions, the quantitative foundation for everything you\'ve learned in Business Strategy.',
       30
@@ -2405,14 +2395,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 11, Customer Acquisition & Retention
   // ═══════════════════════════════════════════════════════════════
-  L(11,'Customer Acquisition & Retention',35,[
+  L(11,'Why Starbucks Loves Its App',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Customer Acquisition & Retention',
-      'It costs 5-25x more to acquire a new customer than to retain an existing one. Yet most companies spend 80% of their marketing budget on acquisition and only 20% on retention. Starbucks earns $14,099 in lifetime revenue per customer, that\'s why their app has 31 million active users and a $1.6 billion stored-value balance (more deposits than many banks).',
-      'By the end of this lesson, you\'ll master the customer acquisition funnel, understand retention metrics like NPS and churn, and learn why a 5% increase in retention can boost profits by 25-95%.',
+      'Why Starbucks Loves Its App',
+      'People have about $1.6 billion sitting on Starbucks cards and apps. They’ve paid for coffee they haven’t had yet. Why would they do that?',
+      'Learn why keeping a customer beats finding a new one.',
       'Customer acquisition funnel showing awareness, consideration, conversion, retention, and advocacy stages with dollar values at each step',
-      { type: 'comparison', title: 'Customer Lifecycle Funnel', rows: [{ label: 'Retention, 3,200', value: 'Awareness, 100,000', explain: 'Follow the drop: 100,000 people knew you existed and 3,200 are still customers. That is 3.2 percent, and nearly all the profit in this business lives inside that small group.' }, { label: 'Advocacy, 640', value: 'Awareness, 100,000', explain: '640 advocates is one fifth of the 3,200 who stayed. They are the only part of this chart that feeds itself, because each one sends new people back to the top for free.' }], footer: 'Retention is where profits compound', sentiment: 'positive' }
+      { type: 'comparison', title: 'Three Reasons to Come Back', rows: [{ label: 'You put in $25', value: 'It’s already in there', explain: 'So the next coffee feels free.' }, { label: 'You earn stars', value: 'A free drink later', explain: 'Go somewhere else, and you start over.' }, { label: 'It knows your order', value: 'One tap', explain: 'That beats standing in line.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Acquisition-only focus', detail: 'Blue Apron spent $460 on acquiring each customer but averaged only $210 in lifetime revenue. Every customer they added lost $250. By 2018, they\'d burned $1B+ and the stock dropped 90%. Growth without retention is a leaky bucket, pouring water in while it drains out the bottom.' },
@@ -2423,32 +2413,27 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The funnel',
-      'Customer Acquisition: From Awareness to Conversion',
+      'Winning Them Is Hard',
       [
-        'Acquisition is a funnel: 100,000 people see an ad, 5,000 click (5%), 500 start trials (10% of clicks), 50 pay (10% of trials). That is 0.05% end to end, standard for digital products.',
-      'Channels: paid ads (Google, Meta, TikTok), fast but costly; content and SEO, slow but compounding; referrals; sales teams for $50K+ deals; partnerships. Watch CAC payback, months until revenue covers acquisition cost: target 12-18, under 6 means invest more.'
+        '1,000 people see your ad. 50 click on it. 5 buy something. The part that makes it to the next step is your conversion rate.',
+        'If that ad cost $100, each buyer cost you $20. And they might never come back.',
       ],
       [
         { term: 'CAC (Customer Acquisition Cost)', definition: 'Total sales and marketing spend divided by the number of new customers acquired in that period.', example: 'If Spotify spends $100M on marketing in Q1 and gains 10M new subscribers, CAC = $10/customer.' },
-        { term: 'Conversion Rate', definition: 'The percentage of prospects who complete a desired action at each funnel stage, from click to sign-up, trial to paid, etc.', example: 'Dropbox\'s freemium conversion: 500M registered users, 15M paying = 3% conversion rate. Each percentage point is worth $500M+ in revenue.' },
+        { term: 'Conversion Rate', definition: 'Out of everyone who sees something, the percent who take the next step.', example: '50 people walk past your bake sale, and 5 buy. That’s 10%.' },
         { term: 'CAC Payback Period', definition: 'The number of months it takes for a customer\'s cumulative gross profit to cover their acquisition cost.', example: 'If CAC is $300 and monthly gross profit per customer is $25, payback period is 12 months. Under 18 months is healthy for SaaS.' },
         { term: 'Viral Coefficient', definition: 'The average number of new users each existing user brings in. Above 1.0 means organic viral growth; below 1.0 means you need paid acquisition to grow.', example: 'Early Hotmail\'s "Get your free email" signature had a viral coefficient of 1.5, each user brought in 1.5 more users, driving exponential organic growth.' }
       ],
       'Customer acquisition funnel with conversion rates at each stage and dollar values showing cost per customer at the bottom',
       undefined,
-      { type: 'flow', title: 'A typical acquisition funnel', nodes: [
-        { label: 'Saw the ad', value: '100,000', sprite: 'phone', explain: 'You pay for all 100,000 of these impressions. 99,950 of the people behind them will never give you a cent, and that is the normal outcome, not a failure.' },
-        { label: 'Clicked', value: '5,000', sprite: 'magnifier', explain: '5,000 out of 100,000 is a 5 percent click rate, which is strong for digital ads. It is also a 95 percent loss in one single step, which tells you how brutal the arithmetic gets from here.' },
-        { label: 'Started a trial', value: '500', sprite: 'hourglass', explain: 'Only 1 in 10 clickers hands over an email. The jump from browsing to signing up is the widest gap in the funnel, because it is the first time you ask the person for something.' },
-        { label: 'Became a paying customer', value: '50', sprite: 'credit-card', explain: '50 buyers out of 100,000 views. If that campaign cost $23,000 you just paid $460 per customer, which is the exact number that broke Blue Apron.' },
-      ], footer: '0.05% end to end, which is industry standard for many digital products.', sprite: 'funnel' },
+      { type: 'flow', title: 'Where Did Everybody Go? (Example)', nodes: [{ label: '1,000 see your ad', value: 'Most scroll past', sprite: 'crowd', explain: 'That’s normal.' }, { label: '50 click', value: '5 out of every 100', sprite: 'funnel', explain: 'They’re curious, but they aren’t sure.' }, { label: '5 buy', value: '1 out of 10 clicks', sprite: 'cart', explain: 'You paid for all 1,000 to get these 5.' }] },
     ),
     microCheck(
-      'Blue Apron spent $460 to acquire each customer but those customers averaged only $210 in lifetime value. What does this tell us about their business?',
-      ['They need to spend more on marketing to grow faster, adding customers at scale would spread the fixed costs and eventually turn the business profitable', 'Their LTV:CAC ratio is 0.46:1, fundamentally broken because every customer costs more to acquire than they generate in revenue', 'They should raise prices, charging more per box would lift lifetime value above the $460 it costs to win each new customer', 'They need a bigger sales team, more sales reps would close customers faster and bring the acquisition cost per customer down'],
+      'A meal box company spends $460 to win each customer. Each one brings in $210 before they quit. What should it do first?',
+      ['Buy more ads, so it grows faster', 'Find out why people quit', 'Nothing, since sales are going up', 'Hire more people to sell boxes'],
       1,
-      'Correct! An LTV:CAC of 0.46:1 means Blue Apron lost $250 on every customer acquired. The 72% annual churn rate meant customers didn\'t stick around long enough to justify the acquisition cost. This is the classic "leaky bucket", spending more on acquisition just means losing money faster.',
-      'LTV:CAC of 0.46:1 is catastrophically below the 3:1 healthy threshold. Each customer cost $460 to acquire but only generated $210 in lifetime revenue. The 72% annual churn was the root cause, customers left before they became profitable. No amount of acquisition spend can fix a retention problem.'
+      'It loses $250 on each customer. More ads would only make that bigger.',
+      'It loses $250 on each customer. More ads would only make that bigger.'
     ),
     interactiveGraph(
       'Retention economics',
@@ -2477,21 +2462,20 @@ const lessons: PathwayLesson[] = [
     ),
     teachingSlide(
       'Retention strategies',
-      'Building Customer Loyalty That Compounds',
+      'Keeping Them Is Better',
       [
-        'Nir Eyal\'s Hook Model builds habits in four stages: trigger, action, variable reward, investment. Loyalty programs like Starbucks Stars, airline miles and Amazon Prime use three levers: status tiers, exclusive experiences, personalized rewards.',
-      'Keeping a customer costs 5-25x less than winning a new one. Net revenue retention, revenue from existing customers after churn and upgrades, above 120% means growth without new sales: Snowflake 158%, Twilio 131%.'
+        'Keeping a customer costs less than finding one, so apps build habits. The hook model: a nudge, a tap, a surprise, and something you put in.',
+        'Snapchat pings. You open it. There’s a photo. You send one back, and your streak lives.',
       ],
       [
         { term: 'Net Revenue Retention (NRR)', definition: 'Revenue from existing customers this period compared to the same cohort last period, including upsells and minus churn. Above 100% means existing customers spend more each year.', example: 'Snowflake\'s NRR of 158% means last year\'s customers spend 58% more this year, the company grows substantially even without new customers.' },
-        { term: 'Hook Model', definition: 'A four-step framework for building habit-forming products: Trigger → Action → Variable Reward → Investment. Each cycle strengthens the habit.', example: 'Instagram: Trigger (notification of a like), Action (open app), Variable Reward (new content, social validation), Investment (posting photos, building a profile).' }
+        { term: 'Hook Model', definition: 'Four steps that turn an app into a habit. Each time around, it’s harder to leave.', example: 'A game says your chest is ready. You open it, get a surprise, and buy an upgrade.' }
       ],
       'Hook Model cycle diagram showing Trigger → Action → Variable Reward → Investment in a reinforcing loop',
       undefined,
       BS11_DIAGRAM2,
       {
-        hint: 'Press any of the four stages and I will tell you what it is actually doing to the person holding the phone.',
-        recap: 'The stage that matters most is the last one. Trigger, action and reward only get someone to come back today, but investment is where the user hands over something of their own, a playlist, a profile, a year of listening history, and now leaving costs them. Lesson 3 called that a switching cost moat. The twist here is that you do not build it, your customer builds it for you, one small deposit at a time.',
+        recap: 'Finding customers costs money every time. A customer who stays pays you again and again, for free.',
       }
     ),
 
@@ -2506,11 +2490,11 @@ const lessons: PathwayLesson[] = [
       ],
       'Spotify won against Apple, a company with 100x its resources and built-in hardware distribution, because retention beats acquisition. Every hour a user spends on Spotify makes the product better (through personalization) and harder to leave (years of playlists, listening history, social connections). Apple could acquire users through bundling, but couldn\'t retain them against a product that literally knew them better.'
     ),
-    fb('It costs ___ times more to acquire a new customer than to retain an existing one.', ['2-3x', '5-25x', '50-100x', '1-2x'], 1),
-    q('Amazon Prime members spend $1,400/year vs. $600 for non-members. 93% renew after year 1 and 98% after year 2. Why is Prime such an effective retention tool?',
-      ['It\'s cheap at $139/year, the low annual fee alone is what keeps members renewing, since the price is too small to bother canceling over', 'Prime bundles multiple benefits (shipping, video, music, deals) creating compounding switching costs, canceling means losing a dozen services, not just one', 'Amazon forces customers to buy Prime, shoppers cannot check out without a membership, so the renewal rate is high because there is no real choice', 'Prime has no competition, no other retailer offers a membership program, so members stay simply because there is nowhere else for them to go'],
+    fb('Harvard Business Review says winning a new customer costs ___ as much as keeping one.', ['2 to 3 times', '5 to 25 times', '50 to 100 times', '1 to 2 times'], 1),
+    q('Prime gives you fast shipping, movies, music and deals for one fee. Why do so few people cancel it?',
+      ['It’s the cheapest thing Amazon sells', 'They’d lose a lot of things at once', 'You can’t shop on Amazon without it', 'No other store has a membership'],
       1,
-      'Prime is brilliant because each benefit reinforces the others. Free shipping makes you buy more on Amazon. Prime Video gives you another reason to stay. Prime Day creates annual engagement. The accumulated value makes cancellation painful, you\'d lose streaming, fast shipping, photo storage, exclusive deals, and more. That\'s why renewal rates increase from 93% to 98%, the longer you stay, the harder it is to leave.'
+      'If it was only shipping, leaving would be easy. Every extra thing is one more reason to stay.'
     ),
     tr('Acquisition & Retention Essentials', [
       ['What is CAC payback period and what\'s healthy?', 'Months until customer revenue covers acquisition cost. Under 12 months is excellent for SaaS; 12-18 months is healthy; over 18 months signals unsustainable growth.', { stat: 'Under 12 months', sprite: 'stopwatch' }],
@@ -2518,11 +2502,11 @@ const lessons: PathwayLesson[] = [
       ['What is Net Revenue Retention and why does it matter?', 'Revenue from existing customers compared to the same cohort last year. Above 100% means growth without new customers. Top SaaS companies exceed 120% NRR.', { stat: 'Above 120%', sprite: 'chart-up' }],
       ['Why does a 5% retention increase boost profits 25-95%?', 'Three compounding effects: retained customers spend more over time, cost less to serve, and refer others. Small retention gains multiply across all three effects.', { stat: '25 to 95%', sprite: 'seedling' }]
     ]),
-    pc('Customer Unit Economics', [
-      { prompt: 'Monthly subscription is $30, monthly churn is 4%. What is average customer lifetime in months?', options: ['10 months', '25 months', '40 months', '4 months'], correct: 1 },
-      { prompt: 'With 25-month average lifetime and $30/month revenue, what is LTV?', options: ['$300', '$750', '$1,200', '$500'], correct: 1 },
-      { prompt: 'If CAC is $150, what is the LTV:CAC ratio?', options: ['3:1', '5:1', '7.5:1', '2:1'], correct: 1 },
-      { prompt: 'If you reduce churn from 4% to 3%, new lifetime is 33 months. New LTV?', options: ['$750', '$990', '$660', '$1,100'], correct: 1 }
+    pc('What’s a Loyal Customer Worth?', [
+      { prompt: 'Each month, 4 out of every 100 customers leave. How many months does the average one stay?', options: ['4 months', '10 months', '25 months', '40 months'], correct: 2, explanation: '100 divided by 4 is 25.' },
+      { prompt: 'They pay $30 a month for 25 months. How much is that?', options: ['$750', '$300', '$1,200', '$500'], correct: 0, explanation: '$30 times 25 is $750.' },
+      { prompt: 'It cost $150 to win them. How many times over did they pay that back?', options: ['2 times', '3 times', '7 times', '5 times'], correct: 3, explanation: '$750 divided by $150 is 5.' },
+      { prompt: 'You fix a few things, and now only 3 out of 100 leave each month. So they stay 33 months. What are they worth now?', options: ['$660', '$990', '$750', '$1,100'], correct: 1, explanation: '$30 times 33 is $990. Keeping one more person out of 100 made each customer worth $240 more.' },
     ]),
     tf([
       { s: 'It costs 5-25x more to acquire a new customer than to retain an existing one', a: true },
@@ -2537,20 +2521,20 @@ const lessons: PathwayLesson[] = [
       ['Spotify', 'Personalization from listening data'],
       ['Duolingo', 'Streak-based habit loops']
     ]),
-    sc('Your SaaS company has 10,000 customers, 8% monthly churn, and $200 CAC. You have $500K to spend. What\'s the highest-impact investment?', [
-      { label: 'Spend it all on acquiring new customers, 2,500 new customers at $200 each', outcome: 'With 8% monthly churn, you\'re losing 800 customers per month. Adding 2,500 just briefly offsets the bleeding. In 3 months, you\'re back where you started, but $500K poorer. You\'re filling a leaky bucket.', correct: false },
-      { label: 'Invest in reducing churn from 8% to 4% through better onboarding and customer success', outcome: 'Excellent. Cutting churn in half doubles average customer lifetime from 12.5 to 25 months, doubling LTV. You\'d save 400 customers/month from churning, equivalent to acquiring 400 new customers every month, forever, for free. This is the highest ROI investment possible.', correct: true },
-      { label: 'Split equally between acquisition and retention', outcome: 'Better than pure acquisition, but with 8% churn the retention half would deliver far more ROI. At that churn level, retention should get the lion\'s share until churn is under control.', correct: false }
+    sc('You have 10,000 customers, and 8% leave each month. A new one costs $200 to win. You have $500,000. What do you do?', [
+      { label: 'Spend it all on new customers', outcome: 'You get 2,500 new ones. But 800 people leave every month, so they’re gone in about 3 months.', correct: false },
+      { label: 'Find out why people leave, and fix it', outcome: 'Cut 8% to 4%, and people stay twice as long. That keeps paying you, month after month.', correct: true },
+      { label: 'Split it, half and half', outcome: 'That’s better. But your new customers still walk out the same broken door.', correct: false }
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Customer Acquisition & Retention', [
+    summaryCards('Why Starbucks Loves Its App', [
       { takeaway: 'Retention beats acquisition in ROI', detail: 'A 5% retention improvement boosts profits 25-95%. Retained customers spend more, cost less to serve, and refer others. Most companies dramatically underinvest in retention.' },
       { takeaway: 'Unit economics must be positive before scaling', detail: 'Blue Apron proved that scaling with negative LTV:CAC destroys value. CAC payback under 18 months and LTV:CAC above 3:1 are minimum thresholds for sustainable growth.' },
       { takeaway: 'Habit loops and switching costs compound retention', detail: 'Products that embed into daily routines (Spotify, Starbucks) and accumulate user data/value (playlists, points, preferences) create retention moats that grow stronger with every interaction.' }
     ]),
     whatsNext(
-      'Customer Acquisition & Retention',
+      'Why Starbucks Loves Its App',
       'Pricing Strategy & Revenue Optimization',
       'You\'ll learn how to set prices that capture maximum value, explore psychological pricing tactics, and understand why pricing is the most powerful lever for profitability, a 1% price improvement increases profits by 11%.',
       25
@@ -2576,14 +2560,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 12, Pricing Strategy & Revenue Optimization
   // ═══════════════════════════════════════════════════════════════
-  L(12,'Pricing Strategy & Revenue Optimization',35,[
+  L(12,'The Bread Maker Trick',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Pricing Strategy & Revenue Optimization',
-      'A 1% improvement in price yields an 11% increase in profits, more than any other lever (1% volume improvement yields 3.3%, 1% cost reduction yields 7.8%). Yet most companies set prices based on costs or competitors rather than customer value. Apple sells iPhones at 5x the manufacturing cost. Starbucks charges $6 for 25 cents of coffee. Pricing is the most neglected superpower in business.',
-      'By the end of this lesson, you\'ll understand value-based pricing, psychological pricing tactics, price discrimination strategies, and why most companies dramatically underprice their products.',
+      'The Bread Maker Trick',
+      'Almost nobody bought a store’s $279 bread maker. So it put a $429 one next to it. Sales of the cheaper one almost doubled.',
+      'Learn how to pick a price, and how prices play with your head.',
       'Profit leverage comparison showing 1% improvement in price, volume, and costs on profit impact',
-      { type: 'comparison', title: 'Profit Leverage: 1% Improvement Impact', rows: [{ label: 'Price +1%', value: '+11.0% profit, straight to the bottom line', percent: 100, explain: 'Move a $100 price to $101 and you spent nothing extra to earn that dollar. Nothing was built, shipped or supported, so the whole dollar lands in profit. That is the entire reason this bar runs to the end of the row.' }, { label: 'Costs -1%', value: '+7.8% profit, no extra sales needed', percent: 71, explain: 'Almost as strong as price, 7.8 against 11, but with a floor underneath it. You can only take the same dollar out of a supplier contract once, and the second cut usually costs you quality. Price has no equivalent floor.' }, { label: 'Volume +1%', value: '+3.3% profit, the weakest of the three', percent: 30, explain: 'One percent more units still have to be made, boxed and supported, and those costs eat most of the new revenue before it reaches profit. Only the leftover margin counts, which is why this is roughly a third of what a point of price gives you.' }], footer: 'McKinsey: price is the #1 profit lever for most companies', sentiment: 'positive' }
+      { type: 'bars', title: 'Same Bread Maker, New Neighbor', items: [{ label: 'The one it had', value: 279, displayValue: '$279', sprite: 'price-tag', explain: 'All by itself, it looked expensive.' }, { label: 'The one it added', value: 429, displayValue: '$429', sprite: 'price-tag', explain: 'Hardly anyone bought it. That wasn’t the point.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Cost-based pricing', detail: 'JCPenney\'s CEO Ron Johnson eliminated all sales and coupons in 2012, replacing them with "fair and square" everyday low prices. Sales dropped 25% ($4.3 billion) in one year. Customers didn\'t want fair prices, they wanted the psychological thrill of getting a deal. Johnson was fired in 17 months.' },
@@ -2594,32 +2578,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Pricing approaches',
-      'Cost-Based vs. Value-Based vs. Competition-Based Pricing',
+      'What’s It Worth to Them?',
       [
-        'There are three fundamental pricing approaches: (1) Cost-plus pricing, calculate costs, add a markup (e.g., cost $10, markup 50%, price $15). Simple but ignores customer willingness-to-pay. A pharmaceutical company that spends $1B developing a cancer drug that extends life by 5 years would price it at $1.1B under cost-plus, obviously wrong. (2) Competition-based pricing, match or undercut competitors. Easy but commoditizes your product and starts price wars. If everyone prices the same, the only differentiator becomes price, destroying margins.',
-        '(3) Value-based pricing, price based on the value the customer receives, not what it costs you. This is how the best companies price. Salesforce charges $300/user/month because it helps sales teams close more deals, the ROI far exceeds the cost. A drug that extends life 5 years is worth far more than its manufacturing cost. Apple charges $999 for a phone that costs $400 to make because customers value the ecosystem, status, and experience at $999+.',
-        'The key concept is price elasticity, how sensitive demand is to price changes. Inelastic products (insulin, iPhone) maintain demand even with price increases. Elastic products (generic commodities, airline tickets) see demand plummet with small price hikes. Understanding your product\'s elasticity determines how aggressively you can price. Luxury goods often have "Veblen" effects, demand INCREASES with price because high price signals status and exclusivity.'
+        'You can price by cost: it cost $10, so charge $15. Or price by what it’s worth to the buyer. That’s value-based pricing.',
+        'If a small price rise scares buyers off, that’s high price elasticity. And the first price you see changes what feels fair. That’s anchoring.',
       ],
       [
-        { term: 'Value-Based Pricing', definition: 'Setting prices based on the perceived or quantified value to the customer, rather than cost of production. Captures more willingness-to-pay.', example: 'Salesforce charges $300/user/month. The cost to serve one user is ~$5. But the value, tracking $millions in deals, justifies the 60x markup.' },
-        { term: 'Price Elasticity', definition: 'How sensitive demand is to price changes. Elastic: small price change causes large demand shift. Inelastic: demand barely changes with price.', example: 'Gasoline is inelastic, people need it regardless of price. Movie tickets are elastic, a 20% price increase might cut attendance by 30%.' },
+        { term: 'Value-Based Pricing', definition: 'Charging what it’s worth to the buyer, not what it cost you.', example: 'A bottle of water costs $1 at the store. At a hot concert, it’s $6.' },
+        { term: 'Price Elasticity', definition: 'How much people stop buying when the price goes up.', example: 'One gas station raises its price, and everyone drives across the street.' },
         { term: 'Willingness-to-Pay (WTP)', definition: 'The maximum price a customer would pay for a product. Value-based pricing aims to set price just below WTP to capture maximum value.', example: 'Enterprise software buyers might pay $50K/year for a tool that saves them $200K. Pricing at $50K captures 25% of value. Pricing at $10K leaves $40K on the table.' },
-        { term: 'Anchoring', definition: 'A cognitive bias where the first price a customer sees sets the reference point for all subsequent evaluations, influencing perceived value.', example: 'Williams-Sonoma added a $429 bread maker next to their $279 model. The $279 model\'s sales doubled, it now seemed like a bargain compared to the anchor.' }
+        { term: 'Anchoring', definition: 'The first price you see becomes the one you compare everything to.', example: 'A hoodie marked down from $100 to $50 feels cheap. A plain $50 hoodie doesn’t.' }
       ],
       'Three pricing approaches compared side by side: cost-plus, competition-based, and value-based, with profit margin visualization for each',
       undefined,
       BS12_DIAGRAM,
       {
-        hint: 'Press any of the three approaches and I will tell you whose number that price is really built from: yours, your rival\'s, or your customer\'s.',
-        recap: 'Two of these three never ask the customer anything. Cost-plus reads your own spreadsheet, competition-based reads the tag on the shelf next door, and only value-based starts from what the buyer actually gains. That is why Apple keeps about $599 a phone and Salesforce charges 60 times what a user costs to serve. Carry it back into the plan you built in lesson 10: price is not a box you fill in last, it is the single line that arrives with no cost attached, which is why one point of price beats one point of volume three times over.',
+        recap: 'What it cost you is your problem. Buyers pay for what it’s worth to them, next to the other prices they can see.',
       }
     ),
     microCheck(
-      'A 1% improvement in price yields an 11% increase in operating profit. A 1% increase in volume yields only 3.3%. Why is price so much more powerful?',
-      ['Customers don\'t notice small price increases', 'Price improvements flow directly to the bottom line with no incremental cost, selling one more unit requires production, shipping, and support costs that eat into the margin', 'Volume is harder to measure', 'It\'s an accounting trick'],
+      'A shirt costs you $18, and you sell it for $20. You charge $1 more, and you sell just as many. How much does your profit go up?',
+      ['By 5%', 'By 50%', 'By 1%', 'By 21%'],
       1,
-      'Correct! When you raise price 1%, the additional revenue is pure profit, no extra production, shipping, or support costs. When you sell 1% more units, you incur variable costs for each additional unit, so only the margin flows to profit. Price is the purest profit lever because it has zero incremental cost.',
-      'A 1% price increase adds revenue with zero incremental cost, it flows directly to profit. A 1% volume increase requires producing and delivering more units, so only the gross margin (not the full revenue) becomes profit. That\'s why price has 3x the profit impact of volume.'
+      'You made $2 on each shirt. Now you make $3. That whole extra dollar is yours.',
+      'You made $2 on each shirt. Now you make $3. That whole extra dollar is yours.'
     ),
     interactiveGraph(
       'Psychological pricing',
@@ -2670,18 +2652,18 @@ const lessons: PathwayLesson[] = [
       ]
     ),
     fb('Pricing based on the value a customer receives rather than production costs is called ___ pricing.', ['cost-plus, which sets the price by adding a fixed markup on top of what the product costs to make', 'competitive', 'value-based', 'dynamic, which changes the price up and down in real time based on demand and timing'], 2),
-    q('Williams-Sonoma added a $429 bread maker next to their existing $279 model. The $279 model\'s sales doubled. What pricing principle explains this?',
-      ['Charm pricing, $279 looks cheaper than $280', 'Anchoring, the $429 price set a reference point that made $279 feel like a bargain in comparison', 'Bundling, customers bought both', 'Loss leader, the $429 was sold at a loss'],
+    q('A restaurant adds a $95 steak. Hardly anyone orders it, but sales of the $40 steak go up. Why?',
+      ['People like round numbers better', '$40 feels fair next to $95', 'The $95 steak was sold at a loss', 'People ordered both steaks'],
       1,
-      'The $429 bread maker served as a price anchor. Before its introduction, customers compared $279 to "not buying", expensive vs. free. With the anchor, the comparison became $279 vs. $429, a bargain vs. expensive. The anchor changed the reference frame from "is this worth $279?" to "I\'m saving $150!" Same product, same price, 2x the sales.'
+      'The $95 steak is the anchor. It’s there so that $40 doesn’t feel like a lot.'
     ),
-    bi('Build a SaaS Pricing Page', 'Arrange the optimal Good-Better-Best pricing structure', [
-      { label: 'Which tier should be most prominently displayed?', options: ['Basic (cheapest)', 'Pro (middle tier)', 'Enterprise (most expensive)'], correct: 1 },
-      { label: 'What purpose does the Basic tier serve?', options: ['Generate most revenue', 'Serve as a low anchor making Pro look reasonable', 'Compete with free alternatives'], correct: 1 },
-      { label: 'The Enterprise tier with high price exists primarily to:', options: ['Serve large companies', 'Make Pro feel like a bargain (anchoring)', 'Both, serve enterprises AND anchor the middle tier'], correct: 2 },
-      { label: 'What label maximizes middle-tier selection?', options: ['"Standard"', '"Most Popular" or "Best Value"', '"Recommended"'], correct: 1 }
+    bi('Set Your Prices', 'You made a music app. Pick what each plan is for.', [
+      { label: 'You sell three plans: $5, $10 and $25 a month. Which one do you want most people to pick?', options: ['The $5 one', 'The $10 one', 'The $25 one'], correct: 1, why: '$5 makes you very little, and $25 is a lot for most people.' },
+      { label: 'What’s the $5 plan for?', options: ['It makes the most money', 'It lets careful people start small', 'It’s there to trick people'], correct: 1, why: 'Some people just want to try it. Later, some of them move up.' },
+      { label: 'What’s the $25 plan for?', options: ['Big fans who want it all', 'It makes $10 look like a good deal', 'Both of those'], correct: 2, why: 'Fans pay more, and everybody else sees $25 first. So $10 feels fair.' },
+      { label: 'Which label helps people choose the $10 plan?', options: ['“Normal”', '“Most popular”', '“Plan B”'], correct: 1, why: 'When we’re not sure, we copy other people. Only say it if it’s true, though.' }
     ]),
-    sl('Apple captures what percentage of the smartphone industry\'s total profits despite having only 15% unit market share?', 50, 100, 85, '%'),
+    sl('Apple sold about 2 of every 10 smartphones in 2022. What percent of all the profit from smartphones did it make?', 50, 100, 85, '%', 'Most phone makers fight over who’s cheapest. Apple charges what its phone is worth to its fans.'),
     tf([
       { s: 'A 1% price improvement increases profits by approximately 11%', a: true },
       { s: 'Lower prices always increase total revenue', a: false },
@@ -2689,20 +2671,20 @@ const lessons: PathwayLesson[] = [
       { s: 'The decoy effect can redirect over 50% of customer choices toward a higher-priced option', a: true },
       { s: 'Netflix lost subscribers every time it raised prices', a: false }
     ]),
-    sc('You sell a B2B SaaS product for $99/month. Customer surveys show willingness-to-pay ranges from $50-$300, with most at $150-$200. What do you do?', [
-      { label: 'Keep the $99 price, it\'s working and customers love it', outcome: 'You\'re leaving 50-100% revenue on the table. If most customers would pay $150-$200, pricing at $99 captures only half their willingness-to-pay. You\'re subsidizing customers at the expense of your business.', correct: false },
-      { label: 'Raise to $199 for all customers immediately', outcome: 'Too aggressive without price discrimination. Customers at the lower end ($50-$100 WTP) will churn. You need tiered pricing to capture different willingness-to-pay segments.', correct: false },
-      { label: 'Introduce tiered pricing: Basic $99, Pro $179, Enterprise $299, capturing different willingness-to-pay segments while maintaining an option for price-sensitive users', outcome: 'Excellent. Tiered pricing captures maximum value across segments. Price-sensitive users keep $99. Most users upgrade to $179 (anchored against $299). Enterprise buyers get premium features at $299. Average revenue per user likely jumps 40-80%.', correct: true }
+    sc('Your homework app is $9 a month. You ask users what they’d pay. Some say $5, some say $30, and most say $15 to $20. What do you do?', [
+      { label: 'Keep it at $9, people like it', outcome: 'They do. But most of them would pay more, so you’re leaving money behind.', correct: false },
+      { label: 'Raise the price to $20 for every customer', outcome: 'The $5 people quit. You could have kept them.', correct: false },
+      { label: 'Offer three plans: $9, $17 and $30', outcome: 'Everyone picks what fits. Careful people stay, and big fans pay more.', correct: true }
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Pricing Strategy & Revenue Optimization', [
+    summaryCards('The Bread Maker Trick', [
       { takeaway: 'Price is the #1 profit lever', detail: 'A 1% price improvement yields 11% profit increase, 3x more than volume growth. Most companies underinvest in pricing strategy and leave massive value on the table.' },
       { takeaway: 'Value-based pricing captures willingness-to-pay', detail: 'Price on the value delivered, not the cost to produce. Apple\'s 70%+ iPhone margins and Salesforce\'s 60x markup over serving cost prove that customers pay for value, not cost.' },
       { takeaway: 'Psychological pricing shapes decisions invisibly', detail: 'Anchoring, decoy effects, charm pricing, and tiered structures influence buying behavior more than rational price comparison. The Economist\'s decoy doubled average order value with one "useless" option.' }
     ]),
     whatsNext(
-      'Pricing Strategy & Revenue Optimization',
+      'The Bread Maker Trick',
       'Brand Building & Market Perception',
       'You\'ll learn how brands are built, why Nike\'s swoosh is worth $30 billion, and how perception creates pricing power, the ultimate moat that makes customers choose you even when cheaper alternatives exist.',
       25
@@ -2728,14 +2710,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 13, Brand Building & Market Perception
   // ═══════════════════════════════════════════════════════════════
-  L(13,'Brand Building & Market Perception',35,[
+  L(13,'What’s in the Red Can?',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Brand Building & Market Perception',
-      'In blind taste tests, Pepsi consistently beats Coca-Cola. But when people know which brand they\'re drinking, they prefer Coke. Brain scans show that the Coca-Cola brand literally activates the brain\'s pleasure centers more than the liquid itself. Coke\'s brand is worth $97 billion, more than the value of all its physical assets combined. That\'s the power of brand.',
-      'By the end of this lesson, you\'ll understand how brands create pricing power, learn the frameworks for building brand equity, and see why the strongest brands are worth more than the products they sell.',
+      'What’s in the Red Can?',
+      'In Pepsi’s blind taste tests, more people picked Pepsi. But in stores, more people kept buying Coke. What were they tasting that wasn’t in the cup?',
+      'Learn what a brand really is, and why people pay extra for it.',
       'Brand value comparison showing top global brands and their intangible brand value as percentage of market cap',
-      { type: 'grid', title: 'Brand Value vs Physical Assets', items: [{ label: 'Apple', value: '$880B brand, Brand = 28% of market cap', sprite: 'phone', explain: '28% means that for every $100 the market prices Apple at, $28 is not phones, factories or cash in the bank. It is what people already believe before they open the box.' }, { label: 'Google', value: '$754B brand, Brand = 38% of market cap', sprite: 'network', explain: '38% is the biggest share on this board, and it belongs to the one company here that sells you nothing you can hold. Search costs the user zero dollars, and the name attached to it is worth $754B.' }, { label: 'Coca-Cola', value: '$97B brand, Brand = 37% of market cap', sprite: 'food', explain: '$97B of brand sits on top of roughly $25B of factories, trucks and bottling plants. The liquid is the cheap part: the name is worth about four times everything you could physically touch.' }, { label: 'Nike', value: '$53B brand, Brand = 35% of market cap', sprite: 'trophy', explain: '$53B is the smallest brand here and the only one attached to something you wear in public. That is not a coincidence: the mark rides out of the house on your feet, so it keeps selling on days you buy nothing.' }], footer: 'Source: Kantar BrandZ 2024, Brand value often exceeds physical assets', sentiment: 'positive', sprite: 'gem' }
+      { type: 'comparison', title: 'Two Kinds of Taste Test', rows: [{ label: 'With no label', value: 'More people pick Pepsi', explain: 'It’s a bit sweeter, so the first sip tastes great.' }, { label: 'In the store', value: 'More people buy Coke', explain: 'Now they can see the red can.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'No brand differentiation', detail: 'Commoditized products compete only on price. Generic cereal, store-brand aspirin, and no-name electronics sell at 40-60% less than branded equivalents, despite being functionally identical. Without brand, you\'re trapped in a price war with zero pricing power and shrinking margins.' },
@@ -2746,31 +2728,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Brand equity',
-      'How Brands Create Value Beyond the Product',
+      'A Name Is Worth Money',
       [
-        'Brand equity is value that comes from what buyers believe, not the product itself. Kevin Lane Keller\'s CBBE model has four levels: knowing Nike exists, linking it to Just Do It and Michael Jordan, judging it, then staying loyal.',
-      'Brands charge more three ways: perceived quality (Bayer aspirin outsells identical generics 10:1; blind tests split Coke and Pepsi), emotion (Harley-Davidson tattoos), and lower risk (Marriott is predictable). Positioning is owning one idea: Volvo safety, BMW performance, Tesla innovation.'
+        'A famous pain pill costs more than the store’s, even when the medicine is the same. That extra value in your head is brand equity. The extra you pay is the brand premium.',
+        'Great brands own one idea. Volvo means safe. That’s brand positioning. Try to mean everything, and nobody remembers you.',
       ],
       [
-        { term: 'Brand Equity', definition: 'The commercial value that comes from consumer perception of a brand, beyond the functional value of the product itself.', example: 'Coca-Cola\'s physical assets are worth ~$25B. Its brand is valued at $97B. The brand is worth nearly 4x the physical business.' },
-        { term: 'Brand Positioning', definition: 'The specific, differentiated space a brand occupies in the consumer\'s mind relative to competitors. Ideally one clear idea.', example: 'Volvo = Safety. This positioning is so strong that when people think "safest car," Volvo is the automatic answer, even though many cars are equally safe.' },
+        { term: 'Brand Equity', definition: 'What a name is worth because of how people feel about it.', example: 'Put a famous logo on a plain shirt, and people want it more.' },
+        { term: 'Brand Positioning', definition: 'The one idea you want people to think of when they hear your name.', example: 'Say “safe car,” and lots of people think of Volvo.' },
         { term: 'Brand Resonance', definition: 'The deepest level of brand connection: customers feel a personal identification with the brand and actively participate in its community.', example: 'Harley-Davidson riders don\'t just buy motorcycles, they join a tribe, attend rallies, and tattoo the logo. That\'s brand resonance that no price discount from Honda can break.' },
-        { term: 'Brand Premium', definition: 'The additional price consumers willingly pay for a branded product over a functionally equivalent unbranded alternative.', example: 'Bayer aspirin sells for 5x the price of generic aspirin. Same chemical (acetylsalicylic acid), but the Bayer brand commands a 400% premium.' }
+        { term: 'Brand Premium', definition: 'The extra money people pay for the name.', example: 'A plain shirt is $10. With the logo, it’s $35. The premium is $25.' }
       ],
       'Keller\'s Brand Equity Pyramid showing four levels from Identity at the base to Resonance at the top',
       undefined,
       BS13_DIAGRAM,
       {
-        hint: 'Press each floor of the pyramid. The bottom floor is the widest because nearly everyone gets there, and it is also the floor worth the least, so the interesting part is what it costs to climb.',
-        recap: 'Awareness is the cheap floor and resonance is the one that pays. Bayer and generic aspirin are the same molecule at the same dose, and Bayer still outsells it 10 to 1 at five times the price, because those buyers climbed to a floor where the label answers a question the chemistry cannot. Lesson 12 taught you how to set a price. This lesson is why a price holds: a rival copies Nike\'s sole in a season, and lesson 1 called an intangible like this a moat, but nobody can copy the forty years of Just Do It sitting underneath it.',
+        recap: 'A brand lives in people’s heads, not in the box. It takes years to build, and it only works if the product keeps its promise.',
       }
     ),
     microCheck(
-      'In blind taste tests, Pepsi consistently beats Coca-Cola. But with labels visible, people prefer Coke. Brain scans show Coke\'s brand activates pleasure centers independently of taste. This demonstrates:',
-      ['Coke is actually a better product', 'Brand perception literally alters the physical experience of consuming a product, the brand creates real neurological value beyond the liquid', 'The taste tests were flawed', 'People lie about their preferences'],
+      'A plain shirt costs $10. With a famous logo on it, it sells for $35. What’s the extra $25 for?',
+      ['Much softer cotton', 'How the logo makes people feel', 'A special tax on logos', 'Much faster shipping to your house'],
       1,
-      'Correct! This famous neuroscience study (Read Montague, Baylor, 2004) proved that brand isn\'t just perception, it creates measurable neurological responses. The Coca-Cola brand activated the dorsolateral prefrontal cortex (associated with emotion and memory) more than Pepsi. The brand literally makes the drink taste better by adding emotional value the brain processes as physical pleasure.',
-      'Brand creates neurological value. Coca-Cola\'s brand activates the brain\'s emotional and memory centers, making the experience of drinking Coke genuinely more pleasurable than blind-tasting it. Brand equity isn\'t just marketing fluff, it produces measurable changes in how the brain processes the product.'
+      'It’s the same shirt. The logo tells people something about you, and they’ll pay for that.',
+      'It’s the same shirt. The logo tells people something about you, and they’ll pay for that.'
     ),
     interactiveGraph(
       'Brand value',
@@ -2797,11 +2778,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 3, APPLY
-    fb('The commercial value derived from consumer perception rather than the product itself is called brand ___.', ['awareness', 'equity', 'recognition', 'identity'], 1),
-    q('Bayer aspirin outsells generic aspirin 10:1 despite being chemically identical (same active ingredient, same dosage, same FDA approval). This is explained by:',
-      ['Bayer aspirin is actually more effective', 'Brand creates perceived quality and risk reduction, consumers trust Bayer more and believe it works better, even though the molecules are identical', 'Generic aspirin is not FDA approved', 'Bayer has better distribution'],
+    fb('What a name is worth in people’s heads is called brand ___.', ['awareness', 'equity', 'recognition', 'identity'], 1),
+    q('Famous pain pills and store brand pills can have the same medicine in them. Who buys the store brand the most?',
+      ['People who see the most ads on TV each day', 'Pharmacists, who know what’s inside', 'People who never get headaches', 'People who are in a big hurry'],
       1,
-      'This is brand equity in its purest form. The molecules are identical. The efficacy is identical. But the Bayer brand reduces perceived risk ("I trust this brand"), creates quality associations ("the original"), and provides emotional comfort ("I\'m taking the best one"). Consumers pay a 400% premium for peace of mind, that\'s the commercial value of brand.'
+      'A study found that pharmacists and doctors buy it far more than the rest of us. When you know what’s inside, the name matters less.'
     ),
     tr('Brand Building Essentials', [
       ['What are the four levels of Keller\'s Brand Equity Model?', 'Identity (awareness), Meaning (associations), Response (judgments/feelings), and Resonance (deep loyalty and community). Resonance is the pinnacle where customers identify personally with the brand.', { stat: 'Resonance is the top 10% of the pyramid', sprite: 'ladder' }],
@@ -2822,28 +2803,28 @@ const lessons: PathwayLesson[] = [
       { s: 'The easiest way to build a brand is to lower prices below competitors', a: false },
       { s: 'When a brand becomes a verb (like Google), it has achieved the deepest form of brand resonance', a: true }
     ]),
-    sc('You\'re launching a premium DTC (direct-to-consumer) skincare brand. Your products are clinically superior to drugstore alternatives but cost 3x more. How do you build brand perception?', [
-      { label: 'Compete on price, lower prices to match drugstore brands and win on product quality', outcome: 'Disastrous for premium positioning. Lowering price to match drugstore signals "we\'re a drugstore product." Clinical superiority alone won\'t justify premium pricing, customers need to PERCEIVE premium value through brand, not just product. You\'ve destroyed the positioning before building it.', correct: false },
-      { label: 'Build aspirational brand through influencer partnerships, beautiful packaging, compelling origin story, and clinical proof points, then let the premium price reinforce the premium perception', outcome: 'Excellent. Premium brands are built through perception AND performance. Beautiful packaging creates shelf presence. Influencer partnerships build social proof. Clinical data provides rational justification. And the premium price itself signals quality, in skincare, expensive = "must work better." The brand must feel premium before customers ever try the product.', correct: true },
-      { label: 'Focus entirely on clinical studies and ignore marketing, the product will speak for itself', outcome: 'Product quality is necessary but not sufficient. Generic aspirin is chemically identical to Bayer but sells 10:1 less. Without brand building, your superior product will be perceived as equivalent to drugstore alternatives. "Build it and they will come" doesn\'t work in competitive markets.', correct: false }
+    sc('You made a face cream that really works. It costs 3 times as much as the one at the drugstore. How do you sell it?', [
+      { label: 'Drop the price to match the drugstore', outcome: 'Now it looks like every other cheap cream. And you lose money on each one.', correct: false },
+      { label: 'Show the proof, and tell your story', outcome: 'People need a reason to pay more. Real results and a story they’ll remember give them two.', correct: true },
+      { label: 'Say nothing, it’ll sell itself', outcome: 'Nobody knows it’s better, so nobody pays more. Being good isn’t enough if it’s a secret.', correct: false }
     ]),
-    ds('Rank these from weakest to strongest brand moat:', [
-      'Brand awareness ("I\'ve heard of them")',
-      'Brand preference ("I choose them over alternatives")',
-      'Brand loyalty ("I always buy from them")',
-      'Brand advocacy ("I recommend them to everyone")',
-      'Brand identity ("The brand is part of who I am")',
-      'Brand as verb ("I Google\'d it, Uber\'d there")'
+    ds('Go from a weak brand to a super strong one.', [
+      '“I’ve heard of it”',
+      '“I like it more than the others”',
+      '“I always buy it”',
+      '“You should buy it too”',
+      '“It’s part of who I am”',
+      '“Just Google it”'
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Brand Building & Market Perception', [
+    summaryCards('What’s in the Red Can?', [
       { takeaway: 'Brand creates value beyond the product', detail: 'Coca-Cola\'s brand ($97B) is worth 4x its physical assets. Bayer outsells identical generic aspirin 10:1. Brain scans prove brand literally alters the experience of consuming a product.' },
       { takeaway: 'Brand is the ultimate pricing moat', detail: 'Nike\'s $30 shoes sell for $200. Apple\'s $400 phones sell for $999. Strong brands maintain 20-400% premiums for decades because the value is perceptual and emotional, not functional, and therefore impossible to replicate.' },
       { takeaway: 'Brand compounds through a virtuous cycle', detail: 'Strong brand → pricing power → higher margins → more brand investment → even stronger brand. Nike spends $4B/year on brand because it earns $5.1B in profit from that brand. The cycle accelerates over time.' }
     ]),
     whatsNext(
-      'Brand Building & Market Perception',
+      'What’s in the Red Can?',
       'Supply Chain Strategy',
       'You\'ll learn how supply chains create competitive advantage, why Toyota\'s Just-in-Time system revolutionized manufacturing, and how Amazon built a logistics network that delivers in hours, turning supply chain from cost center to strategic weapon.',
       25
@@ -2869,14 +2850,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 14, Supply Chain Strategy
   // ═══════════════════════════════════════════════════════════════
-  L(14,'Supply Chain Strategy',35,[
+  L(14,'One Stuck Ship',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Supply Chain Strategy',
-      'In 2021, a single container ship, the Ever Given, blocked the Suez Canal for 6 days and cost the global economy $9.6 billion per day. The chip shortage that followed COVID-19 cost the auto industry $210 billion in lost revenue. Supply chain isn\'t just logistics, it\'s the backbone of every business, and when it breaks, everything breaks.',
-      'By the end of this lesson, you\'ll understand lean vs. agile supply chains, the bullwhip effect, vertical integration strategy, and how Amazon and Toyota turned supply chain into an unbeatable competitive weapon.',
+      'One Stuck Ship',
+      'In 2021, one ship got stuck in the Suez Canal for 6 days. It held up about $9.6 billion of goods every single day.',
+      'Learn how things get to a store, and why sometimes they don’t.',
       'Global supply chain disruption map showing the cascading impact of the Suez Canal blockage on shipping routes',
-      { type: 'comparison', title: 'Supply Chain Disruption Cascade', rows: [{ label: 'Raw Materials', value: 'Mines, Farms', explain: 'Every finished product starts here, and a mine or a farm cannot be spun up in a hurry. A copper shortage in month one is still a copper shortage in month twelve.' }, { label: 'Manufacturing', value: 'Mines, Farms', explain: 'Factories sit one step downstream, so they feel a shortage second rather than first. The Toyota line kept running for weeks after the 2011 quake, right until the parts already inside the building ran out.' }, { label: 'Distribution', value: 'Mines, Farms', explain: 'This is the only stage a customer ever sees, which is why a shortage feels sudden. The real break happened months earlier and thousands of miles upstream.' }, { label: 'DISRUPTION', value: 'Factories', explain: 'The Ever Given blocked the Suez for 6 days at $9.6 billion of trade a day, so roughly $58 billion in total. No factory anywhere had failed, and the shelves still went empty.' }], footer: 'One disruption cascades across every industry', sentiment: 'positive' }
+      { type: 'flow', title: 'From the Ship to You', nodes: [{ label: 'A ship gets stuck', value: 'Hundreds wait behind it', sprite: 'anchor', explain: 'It was as long as a tall skyscraper.' }, { label: 'Factories run low', value: 'Parts are on those ships', sprite: 'factory', explain: 'No parts means no product.' }, { label: 'Shelves go empty', value: 'Weeks later', sprite: 'cart', explain: 'The trouble shows up long after the ship is free.' }] }
     ),
     stakesCard(
       { label: 'Brittle supply chain', detail: 'Toyota lost $1.5 billion in the 2011 Tohoku earthquake because 60% of auto-grade microcontrollers came from a single Renesas factory that was damaged. Despite pioneering Just-in-Time, Toyota\'s dependence on sole suppliers for critical components created catastrophic single points of failure.' },
@@ -2887,31 +2868,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Supply chain models',
-      'Lean vs. Agile: Choosing the Right Supply Chain Strategy',
+      'Cheap or Safe?',
       [
-        'Toyota\'s just-in-time (JIT) system builds only what is needed, when needed, cutting waste, called muda in Japanese. That cut inventory costs 75% but left zero buffer: the 2021 chip shortage halted production.',
-      'Agile chains hold safety stock: Zara ships designs in 2-3 weeks, not 6-9 months. The bullwhip effect amplifies demand upstream: a 5% retail rise spikes factory orders 40%, as P&G saw with Pampers. Fix: share data, like Walmart\'s Retail Link.'
+        'Toyota orders parts right when it needs them. That’s just-in-time (JIT). It’s cheap, but one late part can stop everything.',
+        'Small changes also grow. Shoppers buy a little more, stores order extra, and factories make way too much. That’s the bullwhip effect. A second supplier, or dual sourcing, keeps you safer.',
       ],
       [
-        { term: 'Just-in-Time (JIT)', definition: 'A lean production strategy that produces goods only as they are needed, minimizing inventory costs and waste. Pioneered by Toyota.', example: 'Toyota keeps only 2-4 hours of inventory on its production lines. Parts arrive exactly when needed, cutting warehouse costs by 75%.' },
-        { term: 'Bullwhip Effect', definition: 'The amplification of demand variability as it moves upstream in a supply chain. Small demand changes at retail become wild swings at factory level.', example: 'A 10% spike in toilet paper demand in March 2020 caused factories to ramp up 200%, then led to massive oversupply by mid-2020.' },
+        { term: 'Just-in-Time (JIT)', definition: 'Getting parts right when you need them, so nothing sits in a warehouse.', example: 'You buy milk the morning you need it. It’s always fresh, until the store is closed.' },
+        { term: 'Bullwhip Effect', definition: 'A small change in what shoppers buy turns into a huge change at the factory.', example: 'Everyone buys one extra pack of toilet paper. The store runs out and orders 10 times as much.' },
         { term: 'Vertical Integration', definition: 'A company owning multiple stages of its supply chain, from raw materials to distribution, to control costs, quality, and timing.', example: 'Tesla builds its own batteries (Gigafactory), manufactures cars, and sells directly to consumers, vertical integration at every stage.' },
-        { term: 'Dual Sourcing', definition: 'Using two or more suppliers for critical components to reduce single-point-of-failure risk, even if it costs slightly more.', example: 'After the 2011 earthquake, Toyota required dual sourcing for all critical components, accepting 3-5% higher costs for supply chain resilience.' }
+        { term: 'Dual Sourcing', definition: 'Buying the same part from two companies, in case one of them can’t deliver.', example: 'You know two pizza places, in case one is closed.' }
       ],
       'Lean vs Agile supply chain comparison showing tradeoffs between efficiency and resilience',
       undefined,
       BS14_DIAGRAM,
       {
-        hint: 'Press each of the three rows. Lean, agile and the bullwhip each carry a number that shows what the choice actually costs you.',
-        recap: 'Lean and resilient are the same dial turned opposite ways. Toyota cut inventory 75% and still lost $1.5 billion when one plant fell over, while Amazon spent more on 110 buildings and got same day delivery nobody can copy. So decide per component, not per company: dual source the parts that stop the line, stay lean on everything else. That extra spend is the moat from lesson 1, built out of warehouses and second suppliers instead of brand.',
+        recap: 'Having no spares saves money every day, until the day you need one. Keep extras of the part that can stop everything.',
       }
     ),
     microCheck(
-      'The 2021 global chip shortage cost the auto industry $210 billion. What fundamental supply chain vulnerability did it expose?',
-      ['Chips are too expensive to stockpile', 'Over-reliance on lean/JIT production with single-source suppliers for critical components, zero buffer stock means any disruption cascades immediately through the entire chain', 'Automakers used too many chips', 'The chip industry was too small'],
+      'In 2021, car makers ran out of computer chips. They had almost no spares. What happened?',
+      ['They used old chips instead', 'Cars sat there, almost finished', 'They sold cars without computers', 'New chips came the next day'],
       1,
-      'Correct! JIT\'s "zero inventory" approach works brilliantly in stable conditions but creates catastrophic fragility when disruptions hit. The entire auto industry depended on a handful of chip fabs (primarily TSMC) with zero safety stock. One disruption at the source took 18+ months to resolve because there was no buffer anywhere in the system.',
-      'JIT means zero buffer stock. When the source of a critical component is disrupted, the entire chain collapses immediately. The chip shortage proved that lean efficiency and supply chain resilience are often in tension, and that resilience must be built in for critical components.'
+      'Ford parked thousands of trucks that were almost done. They were all waiting for a tiny chip.',
+      'Ford parked thousands of trucks that were almost done. They were all waiting for a tiny chip.'
     ),
     interactiveGraph(
       'Supply chain economics',
@@ -2938,11 +2918,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 3, APPLY
-    fb('Toyota\'s production system that produces only what is needed, when it is needed, is called ___.', ['Mass Production', 'Just-in-Time', 'Agile Manufacturing', 'Waterfall Production'], 1),
-    q('Zara can design, manufacture, and ship new clothing in 2-3 weeks vs. 6-9 months for H&M. What supply chain strategy enables this?',
-      ['Lean/JIT, minimizing all costs', 'Agile supply chain, manufacturing close to markets, small batch production, and flexibility to respond to real-time demand signals', 'Vertical integration only', 'Outsourcing everything to China'],
+    fb('Toyota gets parts right when it needs them. That’s called ___.', ['Mass Production', 'Just-in-Time', 'Agile Manufacturing', 'Waterfall Production'], 1),
+    q('Zara can get a new design into stores in about 3 weeks. For most brands, it takes 6 months or more. What does that let Zara do?',
+      ['Sell the cheapest clothes in the world', 'Sell what people want right now', 'Never have any clothes left over', 'Keep the same designs for years'],
       1,
-      'Zara\'s agile supply chain is the opposite of the industry norm. By producing 60% of goods in nearby Spain/Portugal/Morocco (not Asia), using small batches, and tracking real-time sales data, Zara can respond to trends in weeks. If a style sells, they make more. If it doesn\'t, they stop immediately. This reduces unsold inventory markdowns by 50%.'
+      'Other brands have to guess what you’ll like in 6 months. Zara waits to see it, then makes it.'
     ),
     tr('Supply Chain Essentials', [
       ['What is the bullwhip effect?', 'Small demand fluctuations at the consumer level get amplified at each upstream stage. A 5% retail demand change can cause 40%+ factory order swings. Solutions: real-time data sharing and demand forecasting.', { stat: '5% at the till, 40% at the factory', sprite: 'bolt' }],
@@ -2950,11 +2930,11 @@ const lessons: PathwayLesson[] = [
       ['What is vertical integration and when is it strategic?', 'Owning multiple supply chain stages (Tesla builds batteries, cars, and sells direct). Strategic when control of quality, cost, or timing is critical. Risk: capital-intensive and reduces flexibility.', { stat: 'Tesla owns cells, cars and the stores', sprite: 'ladder' }],
       ['Why did COVID-19 expose supply chain fragility?', 'Global JIT systems had zero buffer. Single-source dependencies (especially in chips) meant one disruption cascaded worldwide. Companies are now investing in dual sourcing and safety stock for critical components.', { stat: '18+ months to clear the chip backlog', sprite: 'shield' }]
     ]),
-    m('Match the Supply Chain Strategy to the Company', [
-      ['Toyota', 'Just-in-Time lean production'],
-      ['Zara', 'Agile fast-fashion supply chain'],
-      ['Amazon', 'Self-built logistics network'],
-      ['Tesla', 'Vertical integration (batteries to sales)']
+    m('Who Did It This Way?', [
+      ['Toyota', 'Gets parts right when it needs them'],
+      ['Zara', 'Gets new designs into stores in weeks'],
+      ['Amazon', 'Runs its own trucks, planes and warehouses'],
+      ['Tesla', 'Makes many of its own parts, like batteries']
     ]),
     tf([
       { s: 'Just-in-Time production minimizes waste but increases disruption vulnerability', a: true },
@@ -2963,20 +2943,20 @@ const lessons: PathwayLesson[] = [
       { s: 'Dual sourcing always reduces costs compared to single sourcing', a: false },
       { s: 'Zara\'s 2-3 week design-to-store cycle is enabled by manufacturing close to markets, not in Asia', a: true }
     ]),
-    sc('Your electronics company sources all memory chips from a single factory in Taiwan. It\'s 20% cheaper than alternatives. A geopolitical risk analyst warns of potential disruptions. What do you do?', [
-      { label: 'Keep single-sourcing, the 20% savings are too significant to give up', outcome: 'If that factory goes offline (earthquake, geopolitical conflict, pandemic), your entire production stops. The chip shortage showed that single-source disruptions cost 30-40% of annual revenue. Saving 20% on chips while risking a complete production shutdown is terrible risk management.', correct: false },
-      { label: 'Dual-source: keep 60% from Taiwan for cost efficiency, source 40% from a second supplier for resilience, and build 8 weeks of safety stock', outcome: 'Excellent risk management. You maintain most of the cost advantage (60% at cheaper price) while ensuring production continuity if either source is disrupted. The 8-week safety stock provides buffer during transitions. Total additional cost: ~8%, but it prevents catastrophic shutdowns.', correct: true },
-      { label: 'Move everything to a domestic supplier immediately', outcome: 'Domestic sourcing eliminates geopolitical risk but may increase costs 40-50% and sacrifice quality during the transition. A hybrid approach with gradual transition preserves cost advantages while building resilience.', correct: false }
+    sc('You make game controllers. One factory makes all of your chips, and it’s 20% cheaper than anyone else. Then you hear there might be trouble there. What do you do?', [
+      { label: 'Stay, because 20% is a lot of money', outcome: 'If that factory stops, so do you. No chips, no controllers, no sales.', correct: false },
+      { label: 'Buy some from a second factory too', outcome: 'You pay a little more. But if one stops, you can keep going.', correct: true },
+      { label: 'Move everything to a new factory', outcome: 'Now you pay more, and you still only have one factory.', correct: false }
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Supply Chain Strategy', [
+    summaryCards('One Stuck Ship', [
       { takeaway: 'Supply chain is a strategic weapon, not just logistics', detail: 'Amazon\'s $100B+ logistics investment creates same-day delivery competitors can\'t match. Zara\'s agile supply chain enables 2-week trend response. Supply chain determines who wins.' },
       { takeaway: 'Lean efficiency and resilience are in tension', detail: 'JIT minimizes costs but maximizes fragility. The chip shortage proved that zero buffer + single source = catastrophic risk. Smart companies balance lean operations with strategic resilience.' },
       { takeaway: 'The bullwhip effect amplifies small changes into chaos', detail: 'A 5% retail demand change can cause 40% factory order swings. Real-time data sharing, AI forecasting, and buffer stock dampen the bullwhip and stabilize the chain.' }
     ]),
     whatsNext(
-      'Supply Chain Strategy',
+      'One Stuck Ship',
       'Digital Transformation',
       'You\'ll learn how technology is reshaping every industry, why digital transformation fails 70% of the time, and how companies like Domino\'s turned digital strategy into a competitive weapon, going from near-bankruptcy to outperforming Amazon stock.',
       25
@@ -3002,14 +2982,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 15, Digital Transformation
   // ═══════════════════════════════════════════════════════════════
-  L(15,'Digital Transformation',35,[
+  L(15,'The Pizza That Tasted Like Cardboard',35,[
     // PHASE 1, HOOK
     hookOpener(
-      'Digital Transformation',
-      'Domino\'s Pizza was nearly bankrupt in 2008 with a stock price of $3. Then it transformed into a technology company that happens to sell pizza. It invested in mobile ordering, GPS tracking, AI-driven inventory, and voice-ordering technology. By 2024, Domino\'s stock hit $540, a 17,900% return that outperformed Amazon, Google, and Apple. 75% of Domino\'s orders are now digital.',
-      'By the end of this lesson, you\'ll understand why 70% of digital transformations fail, the frameworks for successful technology adoption, and how companies like Domino\'s, John Deere, and Starbucks turned digital strategy into competitive weapons.',
+      'The Pizza That Tasted Like Cardboard',
+      'In 2009, Domino’s ran ads of people saying its pizza tasted like cardboard. Its stock had hit $3. Nine years later, it was over $250.',
+      'Learn how old companies use new tech, and why it so often goes wrong.',
       'Domino\'s transformation timeline showing stock price growth from $3 to $540 alongside key digital milestones',
-      { type: 'comparison', title: 'Domino\'s: Tech Company Selling Pizza', rows: [{ label: '$540', value: '$540', explain: 'Three dollars to $540 is 180 times your money on the same pizza recipe. None of that gain came from the food, it came from rebuilding how you place the order.' }], footer: '17,900% return, outperformed Amazon, Google, and Apple', sentiment: 'positive' }
+      { type: 'comparison', title: 'Two Old Companies Try New Tech', rows: [{ label: 'Domino’s', value: 'Fixed the pizza, then the ordering', explain: 'You could order from your phone, and watch your pizza get made.' }, { label: 'GE', value: 'Spent billions on software', explain: 'Most of its customers never asked for it.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Failed digital transformation', detail: 'GE spent $4 billion on its "Predix" industrial IoT platform from 2011-2018. It tried to build a tech platform without tech DNA, hired 28,000 software developers but couldn\'t change its industrial culture. GE Digital was eventually spun off at a loss. The stock dropped 75% during this period.' },
@@ -3020,30 +3000,29 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Transformation framework',
-      'Why 70% of Digital Transformations Fail, and How to Succeed',
+      'Start With What’s Annoying',
       [
-        'McKinsey finds 70% of digital transformations fail, mostly from culture, not technology. GE hired 28,000 software developers but never wove them into its industrial business, so they built products nobody there used.',
-      'What works: start with the customer problem. Domino\'s fixed slow ordering step by step, from online to mobile to GPS tracking, and measured delivery time. John Deere\'s field data lifts crop yields 10-15%.'
+        'Using tech to change how a company works is a digital transformation. It goes wrong when you buy the tech first, then look for a problem.',
+        'Domino’s had a real problem: ordering was slow. It fixed that step by step. Getting workers on board is change management, and it’s the hard part.',
       ],
       [
-        { term: 'Digital Transformation', definition: 'The integration of digital technology into all areas of a business, fundamentally changing how it operates and delivers value, not just digitizing existing processes.', example: 'Domino\'s didn\'t just put its menu online, it reimagined the entire ordering experience with zero-click ordering, GPS tracking, and AI-driven inventory management.' },
-        { term: 'Change Management', definition: 'The structured approach to transitioning individuals, teams, and organizations from a current state to a desired future state. The #1 factor in transformation success.', example: 'GE\'s transformation failed because it hired 28,000 developers without changing how the rest of the 300,000-person organization worked. Technology without cultural change fails.' },
+        { term: 'The Pizza That Tasted Like Cardboard', definition: 'Using new tech to change how a company really works, not just how it looks.', example: 'Your library used paper cards. Now you renew books on your phone.' },
+        { term: 'Change Management', definition: 'Helping people let go of the old way and get good at the new one.', example: 'Grandma’s new phone stays in the box until someone sits down and shows her.' },
         { term: 'Data Network Effect', definition: 'When more usage generates more data, which improves AI/ML models, which improves the product, which attracts more users, a self-reinforcing digital moat.', example: 'Tesla\'s Autopilot improves with every mile driven. 5+ billion miles of fleet data make Tesla\'s self-driving AI better than competitors with less data, and the gap widens over time.' }
       ],
       'Digital transformation success framework showing Customer Problem → Technology Solution → Incremental Deployment → Data Flywheel',
       undefined,
       BS15_DIAGRAM,
       {
-        hint: 'Press each of the four steps. GE and Domino\'s both had all four pieces, but GE started at step two and never went back for step one.',
-        recap: 'GE\'s $4 billion bought 28,000 developers, more engineers than most startups will ever have, and the stock still fell 75 percent, because the other 300,000 employees kept working the old way. That is lesson 9 on org design showing up in the numbers: where you put people decides what they can actually build. Domino\'s ran these same four steps starting from one complaint, ordering takes too long, and turned $3 into $540.',
+        recap: 'Tech doesn’t fix a company. Fixing a problem does. Start with what bugs your customers, and go one step at a time.',
       }
     ),
     microCheck(
-      'GE spent $4 billion on digital transformation but failed, while Domino\'s went from near-bankruptcy to outperforming Amazon stock. The key difference was:',
-      ['Domino\'s had better engineers', 'GE started with technology and tried to find customers; Domino\'s started with customer problems and used technology as the solution, plus Domino\'s transformed incrementally while GE tried to do everything at once', 'Pizza is easier to digitize than industrial equipment', 'GE didn\'t spend enough money'],
+      'GE spent billions on software for factories. Domino’s made it easy to order a pizza. Why did Domino’s win?',
+      ['Pizza is easier to sell than engines', 'It fixed something customers hated', 'It hired all of the best engineers', 'It spent a lot more money than GE did'],
       1,
-      'Correct! GE\'s Predix platform was technology in search of a problem. Domino\'s started with clear customer pain points (ordering friction, delivery speed, food quality) and built technology to solve each one incrementally. Additionally, GE never achieved cultural change, its industrial workforce didn\'t adopt the digital tools. Domino\'s made digital central to every employee\'s job.',
-      'The #1 reason 70% of digital transformations fail is culture, not technology. GE bought technology without changing how people work. Domino\'s changed the culture first (customer obsession, data-driven decisions) and used technology as the enabler. Start with the problem, not the tool.'
+      'People really wanted an easier way to order. GE built first, then went looking for people who wanted it.',
+      'People really wanted an easier way to order. GE built first, then went looking for people who wanted it.'
     ),
     interactiveGraph(
       'Digital maturity',
@@ -3070,11 +3049,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 3, APPLY
-    fb('The #1 reason digital transformations fail is not technology, it\'s ___.', ['budget constraints', 'culture and change management', 'bad software', 'lack of data'], 1),
-    q('John Deere\'s tractors collect soil, weather, and crop data from millions of acres. This data trains AI models that increase crop yields 10-15%. Competitors can build similar sensors but can\'t replicate Deere\'s advantage because:',
-      ['Deere has patents on sensors', 'The data network effect, millions of acres of historical field data make Deere\'s AI models more accurate, and each new farmer\'s data strengthens the advantage further, creating a widening moat', 'Deere\'s tractors are faster', 'Farmers are loyal to Deere for emotional reasons'],
+    fb('The hardest part of new tech usually isn’t the tech. It’s the ___.', ['money', 'people', 'software', 'data'], 1),
+    q('John Deere’s tractors send in data from millions of acres. It uses that to help farmers grow more. Why is that so hard to copy?',
+      ['Nobody else can make a tractor', 'A new company starts with no data', 'Farmers only buy green tractors', 'The data is locked in a big vault'],
       1,
-      'This is a data network effect moat. Deere has years of historical data from millions of acres that trains its AI to be more accurate. A competitor could build identical sensors tomorrow, but without the historical data, their AI predictions would be far less accurate. And each season, Deere collects more data, widening the gap. Data moats compound over time.'
+      'Every farm makes the advice a little better. Better advice brings in more farms.'
     ),
     tr('Digital Transformation Essentials', [
       ['Why do 70% of digital transformations fail?', 'Culture and change management, not technology. Companies buy new tools without changing how people work, decide, and measure success. Technology without cultural change is expensive decoration.', { stat: '70% fail', sprite: 'chain-break' }],
@@ -3089,26 +3068,26 @@ const lessons: PathwayLesson[] = [
       { s: 'Data network effects create moats that widen over time as more data is collected', a: true },
       { s: 'Most companies have achieved Stage 4-5 digital maturity', a: false }
     ]),
-    m('Match the Company to Its Digital Transformation Achievement', [
-      ['Domino\'s', '75% digital orders, 17,900% stock return'],
-      ['John Deere', 'AI-driven precision agriculture from tractors'],
-      ['Tesla', 'Fleet data network effect for self-driving AI'],
-      ['GE', '$4B failed Predix platform']
+    m('Match the Company to What It Did', [
+      ['Domino’s', 'Made it easy to order and track a pizza'],
+      ['John Deere', 'Turns data from farms into advice'],
+      ['Tesla', 'Learns from the cars its customers drive'],
+      ['GE', 'Built software few customers wanted']
     ]),
-    sc('You\'re CEO of a 50-year-old manufacturing company. The board wants a "digital transformation." Your CTO proposes a $50M investment in an enterprise AI platform. What\'s your approach?', [
-      { label: 'Approve the $50M, go big or go home with a complete digital overhaul', outcome: 'This is the GE approach. A massive technology investment without clear customer problems to solve, incremental milestones, or cultural change plan will likely join the 70% failure rate. $50M buys a lot of expensive technology that no one uses.', correct: false },
-      { label: 'Start with 3 specific customer/operational pain points, run $2M pilot projects for each, measure outcomes in 90 days, then scale what works and kill what doesn\'t', outcome: 'Excellent. This is the Domino\'s approach, start with problems, use technology as the solution, measure outcomes, and scale incrementally. Six $2M pilots cost $12M total, generate real learning, and build organizational capability. Scale the winners with the remaining budget.', correct: true },
-      { label: 'Reject digital transformation, the company has been successful for 50 years without it', outcome: 'So had Kodak, Blockbuster, and Sears. Refusing to transform isn\'t playing it safe, it\'s choosing slow decline. Your competitors are digitizing, and the gap will widen every year. Digital transformation isn\'t optional; the only question is how to do it well.', correct: false }
+    sc('You run a 50-year-old bike factory. Someone wants to sell you a $50 million AI system. What do you do?', [
+      { label: 'Buy it now, go big or go home', outcome: 'That’s what GE did. You’d own an expensive answer, and you don’t even know the question.', correct: false },
+      { label: 'Pick 3 problems, and test small fixes', outcome: 'Spend $2 million on each one. Keep what works, and drop what doesn’t.', correct: true },
+      { label: 'Say no, since we don’t need any new tech', outcome: 'Blockbuster waited too long. Standing still feels safe, but it’s a big risk too.', correct: false }
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Digital Transformation', [
+    summaryCards('The Pizza That Tasted Like Cardboard', [
       { takeaway: '70% of transformations fail, culture is the #1 reason', detail: 'GE spent $4B on technology without changing culture. Technology without change management is expensive decoration. Start with people and processes, then add technology.' },
       { takeaway: 'Start with customer problems, not technology', detail: 'Domino\'s didn\'t say "let\'s build an app." They said "ordering is too hard and delivery is too slow." Customer pain points drive successful transformation; technology hype drives failed ones.' },
       { takeaway: 'Data network effects create widening digital moats', detail: 'John Deere\'s millions of acres of crop data, Tesla\'s billions of driving miles, and Spotify\'s years of listening history create AI advantages that competitors cannot replicate. Data compounds.' }
     ]),
     whatsNext(
-      'Digital Transformation',
+      'The Pizza That Tasted Like Cardboard',
       'Data-Driven Decision Making',
       'You\'ll learn how to use data and analytics to make better business decisions, understand A/B testing and statistical significance, and see how companies like Netflix and Google use data science to gain competitive advantage.',
       25
@@ -3134,14 +3113,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 16, Data-Driven Decision Making
   // ═══════════════════════════════════════════════════════════════
-  L(16,'Data-Driven Decision Making',40,[
+  L(16,'The $200 Million Shade of Blue',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'Data-Driven Decision Making',
-      'Netflix saves $1 billion per year through its recommendation algorithm alone. Google runs 10,000+ A/B tests per year, every shade of blue, every button placement, every word is tested on real users. Amazon\'s pricing algorithm changes prices 2.5 million times per day. In the data economy, decisions backed by evidence crush decisions backed by intuition.',
-      'By the end of this lesson, you\'ll understand A/B testing, statistical significance, the data-to-insight pipeline, and how to avoid the most common data analysis pitfalls that lead smart companies to terrible conclusions.',
+      'The $200 Million Shade of Blue',
+      'Google couldn’t agree on a blue for its links. So it tested 41 shades on real people. The winner made $200 million more a year.',
+      'Learn how to test an idea, so you don’t have to guess.',
       'Data decision framework showing the hierarchy from data to information to insight to action',
-      { type: 'comparison', title: 'Data → Decisions Pipeline', rows: [{ label: 'INSIGHT, Actionable understanding', value: 'DATA, Raw numbers, events, transactions', explain: 'Netflix records every pause, rewind and abandoned episode from 260 million accounts. None of that is an insight until somebody notices that the people who finished the UK House of Cards also finished David Fincher films. Raw numbers are free, the noticing is the hard part.' }, { label: 'ACTION, Data-driven decision', value: 'DATA, Raw numbers, events, transactions', explain: 'An insight that changes nothing is a fact. Netflix turned that one audience overlap into a $100 million order for two full seasons with no pilot episode, which is the entire pipeline finishing inside a single decision.' }], footer: 'Launch bundle, expect +$4.2M/quarter', sentiment: 'positive' }
+      { type: 'comparison', title: 'Which Blue Is Better?', rows: [{ label: 'Ask the boss', value: '“I like this one”', explain: 'That’s one person’s guess.' }, { label: 'Ask the users', value: 'Show both, count the clicks', explain: 'Now you know, and nobody has to argue.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Intuition-based decisions', detail: 'Quibi raised $1.75 billion for a short-form streaming service. Founder Jeffrey Katzenberg (Hollywood veteran) relied on industry intuition: "People want premium short content on mobile." No A/B testing, no market validation, no data-driven iteration. Quibi launched in April 2020, attracted only 500K subscribers (projected 7.4M), and shut down in 6 months. $1.75 billion burned on untested assumptions.' },
@@ -3152,14 +3131,14 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'A/B TESTING',
-      'The Gold Standard for Data-Driven Decisions',
+      'Don’t Argue, Test It',
       [
-        'A/B testing means showing version A to one group and version B to another, then measuring which wins. Google tested 41 shades of blue for link colors; the winner added $200 million a year.',
-      'Statistical significance is the chance a result is real, not luck: a 3% gain at 95% confidence (p-value below 0.05) leaves 5% doubt. 100 users is noisy, 10,000 reliable. Testing 20 metrics guarantees a fluke.'
+        'Show half your visitors version A, and half version B. Then count. That’s an A/B test.',
+        'But luck can fool you. Flip a coin 10 times, and 7 heads isn’t weird. So test lots of people. When it’s probably not luck, that’s statistical significance.',
       ],
       [
-        { term: 'A/B Test', definition: 'A controlled experiment comparing two versions (A and B) of a variable to determine which performs better on a defined metric.', example: 'Google tested 41 shades of blue for ad links. The winning shade increased clicks enough to generate $200M in additional annual revenue.' },
-        { term: 'Statistical Significance', definition: 'The probability that an observed result is not due to random chance. Standard threshold: 95% confidence (p < 0.05).', example: 'An A/B test showing 5% conversion improvement with p=0.03 means there\'s only a 3% chance the result is random, statistically significant at the 95% threshold.' },
+        { term: 'A/B Test', definition: 'Showing two versions to two groups, to see which one works better.', example: 'You try two signs for your lemonade stand, and count the cups you sell with each.' },
+        { term: 'Statistical Significance', definition: 'The result is big enough that luck probably didn’t do it.', example: '7 heads out of 10 could be luck. 700 out of 1,000 is a weird coin.' },
         { term: 'Survivorship Bias', definition: 'Focusing on entities that survived a selection process while ignoring those that didn\'t, leading to false conclusions about success factors.', example: 'Studying only successful startups and concluding "risk-taking leads to success" ignores the thousands of risk-taking startups that failed. The survivors are not representative.' },
         { term: 'Correlation vs. Causation', definition: 'Two variables moving together (correlation) does not mean one causes the other. A third variable or coincidence may explain the relationship.', example: 'Countries with more Nobel Prize winners also consume more chocolate. Chocolate doesn\'t cause genius, wealth correlates with both education spending and chocolate consumption.' }
       ],
@@ -3167,16 +3146,15 @@ const lessons: PathwayLesson[] = [
       undefined,
       BS16_DIAGRAM,
       {
-        hint: 'Press each of the four boxes in this experiment. The first two are the same product shown to two random halves of your users, and the last two are the steps almost everyone skips when the numbers already look good.',
-        recap: 'The whole move in this lesson is splitting your users in half before you commit. Quibi paid $1.75 billion to find out what 500,000 subscribers would have told it in a month, and back in lesson 12 JCPenney pulled every coupon from every store at once and lost $4.3 billion in a year without trying it in a handful of stores first. Testing is not the slow option, it is the cheap version of the same lesson.',
+        recap: 'Don’t argue about it. Test it. And test it on so many people that luck can’t trick you.',
       }
     ),
     microCheck(
-      'Google tested 41 shades of blue for ad link colors. The winning shade generated $200 million in additional annual revenue. This demonstrates:',
-      ['Google wastes time on trivial details', 'At scale, even small improvements measured through rigorous A/B testing create massive value, the key is statistical significance across millions of users', 'Blue is the best color for ads', 'Only Google can benefit from A/B testing'],
+      'You show a green button to 10 people, and 6 tap it. You show a blue one to 10 others, and 5 tap it. Which is better?',
+      ['Green, because 6 is more than 5', 'You can’t tell yet, so test more people', 'Blue, because half of them liked it', 'They’re the same, so stop testing'],
       1,
-      'Correct! At Google\'s scale (billions of searches/day), a 1% click-through improvement from a better shade of blue translates to $200M in revenue. The principle applies at any scale: data-driven decisions, even on seemingly trivial details, compound when applied rigorously. The key: Google didn\'t guess which blue was best, they tested it with statistical significance.',
-      'At massive scale, tiny improvements compound into enormous value. Google doesn\'t guess, it tests everything with statistical rigor. A/B testing removes opinion and ego from decisions, replacing them with evidence. The shade of blue that "looked best" to designers was NOT the one that performed best with users.'
+      'One tap could just be luck. With 10,000 people on each button, you’d know.',
+      'One tap could just be luck. With 10,000 people on each button, you’d know.'
     ),
     interactiveGraph(
       'Data analytics',
@@ -3214,11 +3192,11 @@ const lessons: PathwayLesson[] = [
       ],
       'Netflix is the gold standard for data-driven business. Every decision, from which shows to produce to which shade of red to use on the UI, is backed by data from 260M+ subscribers. The $1B/year retention savings from the recommendation engine alone justifies massive data infrastructure investment. But the deepest lesson: Netflix doesn\'t use data to confirm what executives want. It uses data to discover what customers actually do. That willingness to let data override intuition is why data-driven companies outperform.'
     ),
-    fb('An A/B test result is considered reliable when it reaches ___ confidence (p < 0.05).', ['50%', '75%', '95%', '99.9%'], 2),
-    q('A company\'s overall customer satisfaction dropped from 85% to 80%. But when segmented by product line, EVERY product line\'s satisfaction actually increased. How is this possible?',
-      ['The data is wrong', 'Simpson\'s Paradox, the mix of customers shifted toward product lines with inherently lower (but improving) satisfaction scores, so each line improved while the aggregate declined', 'Customers are inconsistent', 'Satisfaction surveys are unreliable'],
+    fb('Most companies trust a test once it hits ___ confidence.', ['50%', '75%', '95%', '99.9%'], 2),
+    q('Happy shoe buyers went from 90% to 92%. Happy phone buyers went from 70% to 75%. But your total went down. How?',
+      ['Somebody added the numbers up wrong', 'You sell a lot more phones now', 'People just like to complain', 'The shoe buyers didn’t tell the truth'],
       1,
-      'Simpson\'s Paradox: a trend in aggregated data reverses in disaggregated data. If the company grew fastest in a lower-satisfaction product line, that line\'s larger share pulled the aggregate down even though every individual line improved. Always segment data before drawing conclusions.'
+      'Phones always score lower. Sell more of them, and they pull the total down, even though both got better.'
     ),
     tr('Data Decision-Making Essentials', [
       ['What is the difference between correlation and causation?', 'Correlation means two variables move together. Causation means one CAUSES the other. Ice cream sales and drowning both rise in summer, correlation (heat causes both), not causation.', { stat: 'Heat moves both, neither moves the other', sprite: 'chain-break' }],
@@ -3226,10 +3204,10 @@ const lessons: PathwayLesson[] = [
       ['Leading vs. lagging indicators?', 'Leading indicators predict future outcomes (engagement, NPS). Lagging indicators confirm past outcomes (revenue, profit). Focus on leading indicators for proactive decisions.', { stat: 'Engagement falls first, revenue falls later', sprite: 'clock' }],
       ['What are vanity metrics?', 'Numbers that look impressive but don\'t drive decisions: total registered users, page views, social media followers. Actionable metrics: DAU/MAU, conversion rate, unit economics.', { stat: '10M signed up, 100K showed up', sprite: 'bar-chart' }]
     ]),
-    pc('A/B Test Sample Size', [
-      { prompt: 'Your current conversion rate is 5%. You want to detect a 10% relative improvement (5.0% → 5.5%). With 95% confidence and 80% power, approximately how many users per group do you need?', options: ['500', '5,000', '15,000', '50,000'], correct: 2 },
-      { prompt: 'If you only test with 500 users per group, what happens?', options: ['Results are valid but slower', 'Results lack statistical power, you can\'t distinguish real effects from noise', 'The test is more accurate', 'Nothing changes'], correct: 1 },
-      { prompt: 'Your test shows a 3% improvement with p=0.12. Is this statistically significant?', options: ['Yes, 3% improvement is meaningful', 'No, p > 0.05 means the result could be random chance, not a real effect', 'Need more information', 'Significance doesn\'t matter'], correct: 1 }
+    pc('Read a Real Test', [
+      { prompt: '1,000 people see button A, and 50 tap it. What percent is that?', options: ['1%', '5%', '10%', '50%'], correct: 1, explanation: '50 out of 1,000 is the same as 5 out of 100.' },
+      { prompt: '1,000 other people see button B, and 80 tap it. Out of every 100 people, how many more tapped B?', options: ['3', '5', '8', '30'], correct: 0, explanation: 'B got 8 out of 100, and A got 5. With this many people, a gap of 3 probably isn’t luck.' },
+      { prompt: 'Your app gets 500,000 visitors a month. If everyone sees B, how many extra taps is that?', options: ['1,500', '5,000', '15,000', '50,000'], correct: 2, explanation: 'It’s 3 extra taps for every 100 people. 500,000 people is 5,000 groups of 100, so that’s 15,000.' },
     ]),
     tf([
       { s: 'Google tested 41 shades of blue and the winning shade generated $200M in additional annual revenue', a: true },
@@ -3238,21 +3216,21 @@ const lessons: PathwayLesson[] = [
       { s: 'Total registered users is always a meaningful business metric', a: false },
       { s: 'Simpson\'s Paradox shows that aggregated data can tell a different story than disaggregated data', a: true }
     ]),
-    m('Match the Data Pitfall to the Example', [
-      ['Survivorship Bias', 'Studying only successful startups to find success factors'],
-      ['Correlation vs Causation', 'Ice cream sales correlate with drowning deaths'],
-      ['Simpson\'s Paradox', 'Aggregate trend reverses when data is segmented'],
-      ['Vanity Metric', '10M registered users but only 100K monthly active']
+    m('Match the Mistake to the Story', [
+      ['Only asking winners', 'You never hear from the ones who lost'],
+      ['Guessing the cause', 'Ice cream doesn’t cause sunburns, summer does'],
+      ['Only checking the total', 'Each group got better, but the total fell'],
+      ['Bragging numbers', '10 million signed up, but few still use it']
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Data-Driven Decision Making', [
+    summaryCards('The $200 Million Shade of Blue', [
       { takeaway: 'A/B testing replaces opinion with evidence', detail: 'Google runs 10,000+ tests/year. Netflix tests every feature on millions of users. At scale, even trivial-seeming improvements (shade of blue, button text) generate massive value when validated with statistical significance.' },
       { takeaway: 'Know the pitfalls: correlation, survivorship, Simpson\'s Paradox', detail: 'Data tells stories, but not all stories are true. Correlation isn\'t causation. Survivorship bias hides failures. Simpson\'s Paradox reverses trends. Always question, segment, and validate before deciding.' },
       { takeaway: 'Leading indicators enable proactive decisions', detail: 'By the time lagging indicators (revenue decline) appear, it\'s often too late. Leading indicators (declining engagement, rising complaints) provide early warning to act before problems compound.' }
     ]),
     whatsNext(
-      'Data-Driven Decision Making',
+      'The $200 Million Shade of Blue',
       'Strategic Partnerships & Alliances',
       'You\'ll learn how partnerships create value that neither company could achieve alone, from Spotify-Starbucks integrations to Microsoft-OpenAI\'s $13 billion alliance that reshaped the AI industry.',
       25
@@ -3278,14 +3256,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 17, Strategic Partnerships & Alliances
   // ═══════════════════════════════════════════════════════════════
-  L(17,'Strategic Partnerships & Alliances',40,[
+  L(17,'Yahoo Helped Make Google',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'Strategic Partnerships & Alliances',
-      'Microsoft invested $13 billion in OpenAI and gained exclusive cloud hosting rights, turning Azure into the default platform for the AI revolution. Spotify partnered with Starbucks to let baristas influence in-store playlists while Starbucks Rewards members earned Spotify premium access. The right partnership creates value neither company could build alone.',
-      'By the end of this lesson, you\'ll understand partnership structures, how to evaluate strategic fit, negotiate win-win alliances, and avoid the common traps that turn partnerships into value-destroying failures.',
+      'Yahoo Helped Make Google',
+      'In 2000, Yahoo was huge, and Google was tiny. Yahoo let Google run its search box. You know how that ended.',
+      'Learn how to team up with a company without getting burned.',
       'Partnership value creation diagram showing how Microsoft + OpenAI created more value together than either could alone',
-      { type: 'comparison', title: 'Partnership Value: 1 + 1 = 10', rows: [{ label: 'Microsoft', value: 'Azure cloud, enterprise', explain: 'In 2019 Microsoft owned the pipes and the desks: global data centres plus Office on 400 million machines. The one thing it did not own was a frontier AI model.' }, { label: 'OpenAI', value: 'GPT models, AI research', explain: 'OpenAI had the models and no way to serve them. Training and running GPT class models burns compute that costs billions a year, which is exactly the bill Microsoft was already paying anyway.' }, { label: 'SYNERGY', value: 'Azure AI dominance', explain: 'Notice neither side sells what the other sells. Microsoft rents compute, OpenAI builds models, so the deal adds a new capability instead of two firms splitting one market.' }, { label: '$400B+ market cap gain', value: 'Azure AI dominance', explain: '$400 billion of market value against $13 billion committed. That is roughly 30 dollars back for every dollar, and Microsoft never had to buy the company to get it.' }], footer: 'Strategic partnerships create exponential value', sentiment: 'positive' }
+      { type: 'comparison', title: 'What Yahoo Gave Away', rows: [{ label: 'Yahoo got', value: 'A better search box', explain: 'It didn’t have to build its own.' }, { label: 'Google got', value: 'Millions of new users', explain: 'They saw how good it was.' }, { label: 'By 2004', value: 'Yahoo dropped Google', explain: 'It was too late. People just went straight to Google.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Failed partnership', detail: 'Yahoo turned down the chance to acquire Google for $1 million in 1998, then $5 billion in 2002. Instead, Yahoo partnered with Google as its default search engine, essentially training its users to use the competitor. When Yahoo finally ended the partnership in 2004, users followed Google, not Yahoo. Yahoo helped build its own destroyer.' },
@@ -3296,14 +3274,14 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Partnership types',
-      'From Joint Ventures to Strategic Investments',
+      'Better Together, If You’re Careful',
       [
-        'Partnership types: distribution (Apple with Goldman Sachs on Apple Card, Spotify with Starbucks), technology (Microsoft with OpenAI, Google with Samsung on Android), joint ventures, a new co-owned company (Hulu, by Disney, Comcast and Fox).',
-      'Strategic investments buy equity, a share of ownership: Google\'s $300M in Anthropic, SoftBank\'s Vision Fund. Ecosystems let others build on your platform: Apple App Store, Salesforce AppExchange. Judge deals by 3C: different strengths, matching cultures, real commitment.'
+        'If two companies help each other but stay separate, that’s a strategic alliance. If they start a new company and share it, that’s a joint venture.',
+        'Ask three things. Are we good at different things? Do we fit? Do we both really want it? And never give away your customers.',
       ],
       [
-        { term: 'Strategic Alliance', definition: 'A formal agreement between companies to pursue shared objectives while remaining independent. Less integrated than M&A but more committed than a vendor relationship.', example: 'Starbucks + Spotify: baristas curate playlists, Starbucks Rewards members get Spotify access. Neither company merged or acquired the other, but both benefit.' },
-        { term: 'Joint Venture', definition: 'A new entity created and co-owned by two or more companies to pursue a specific business objective, with shared governance, investment, and profits.', example: 'Sony and Ericsson formed Sony Ericsson (2001) to combine Sony\'s consumer electronics brand with Ericsson\'s telecom technology. The JV lasted 10 years.' },
+        { term: 'Strategic Alliance', definition: 'Two companies agree to help each other, but each one stays its own boss.', example: 'Your band plays at a café. They sell more coffee, and you get new fans.' },
+        { term: 'Joint Venture', definition: 'Two companies start a new company together, and they both own it.', example: 'You and a friend start a snack stand, and split everything in half.' },
         { term: 'Ecosystem Strategy', definition: 'Building a platform that enables third-party partners to create complementary products and services, capturing value from the entire ecosystem.', example: 'Apple\'s App Store ecosystem: 36M+ developers build apps, Apple takes 15-30% commission. The ecosystem makes the iPhone more valuable, attracting more developers and more users.' },
         { term: 'Complementarity', definition: 'The degree to which partners bring different, non-overlapping strengths that combine to create more value than either could alone.', example: 'Uber + Spotify integration: Uber provides the ride (transportation), Spotify provides the music (entertainment). High complementarity, neither competes with the other\'s core.' }
       ],
@@ -3311,16 +3289,15 @@ const lessons: PathwayLesson[] = [
       undefined,
       BS17_DIAGRAM,
       {
-        hint: 'Press each of the four tiers. They run in order of how hard the deal is to walk away from, starting with one you can cancel next quarter and ending with one where you own a piece of the other company.',
-        recap: 'Every tier here is a bet on the same rule: partner on the things you do not do, never on the thing you must own. Microsoft rented out compute it already had and made 30 times its money. Yahoo rented out search, which was its whole reason to exist, and its users left with the partner. Lesson 7 asked when to buy a company outright. This is that question one notch down, and Yahoo got the answer wrong twice, at $1 million and again at $5 billion.',
+        recap: 'A good partner is great at what you’re not. But keep hold of your own customers, or you’re just helping them win.',
       }
     ),
     microCheck(
-      'Yahoo made Google its default search engine, effectively training millions of users on Google\'s product. When Yahoo ended the partnership, users stayed with Google. This illustrates:',
-      ['Partnerships always fail', 'The critical risk of partnerships where one partner controls the customer relationship, Yahoo gave Google access to its users, and Google built switching costs (search quality, personalization) that made users loyal to Google, not Yahoo', 'Google had better marketing', 'Yahoo should have charged more'],
+      'Yahoo let Google answer its users’ searches. When Yahoo stopped, the users stayed with Google. What had Yahoo given away?',
+      ['Its biggest and newest office building', 'Its place in front of its users', 'The best search engine ever', 'The name on its front door'],
       1,
-      'Correct! The fundamental partnership risk: if your partner builds a stronger relationship with YOUR customers, you\'ve funded your own disruption. Yahoo provided Google with distribution, but Google provided Yahoo\'s users with a superior search experience. Users formed loyalty to the better product, not the distributor. Partnership lesson: never outsource your core value proposition to a partner.',
-      'Yahoo violated the cardinal rule: never partner away your core value proposition. Search WAS Yahoo\'s core, by outsourcing it to Google, Yahoo gave its users a reason to leave. The lesson: partner on complementary capabilities (things you don\'t do), never on core capabilities (things you must do).'
+      'People learned to trust Google for answers. After that, they didn’t need Yahoo to get there.',
+      'People learned to trust Google for answers. After that, they didn’t need Yahoo to get there.'
     ),
     interactiveGraph(
       'Partnership value',
@@ -3347,11 +3324,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 3, APPLY
-    fb('The 3C framework for evaluating partnerships assesses Complementarity, Compatibility, and ___.', ['Cost', 'Commitment', 'Competition', 'Complexity'], 1),
-    q('Microsoft invested $13B in OpenAI and gained exclusive Azure cloud hosting rights. This partnership succeeded because:',
-      ['Microsoft had more money', 'High complementarity (Microsoft: cloud/enterprise/distribution; OpenAI: AI models/research), high commitment (CEO-level priority for both), and aligned incentives (both benefit from AI adoption growth)', 'OpenAI had no other options', 'The AI market was guaranteed to grow'],
+    fb('Good partners are different, they fit together, and they both care. That last one is called ___.', ['Cost', 'Commitment', 'Competition', 'Complexity'], 1),
+    q('Microsoft put $13 billion into OpenAI. OpenAI had the AI. Microsoft had giant computers and millions of business customers. Why was that a good match?',
+      ['They both made the exact same thing', 'Each one had what the other one needed', 'OpenAI was the cheapest one it could find', 'They were started in the same year'],
       1,
-      'The Microsoft-OpenAI partnership checks all three Cs: Complementarity (Microsoft brings what OpenAI lacks, cloud, enterprise customers, distribution, and vice versa), Compatibility (both are technology-focused with innovation cultures), and Commitment (both made it their #1 strategic priority with billions invested). The result: exponential value creation.'
+      'Good partners fill each other’s gaps. Two companies with the same strength just compete.'
     ),
     tr('Partnership Strategy Essentials', [
       ['What are the five types of strategic partnerships?', 'Distribution (channel access), Technology (shared R&D), Joint Ventures (co-owned entity), Strategic Investments (equity stake), and Ecosystem/Platform (third-party developer ecosystem).', { stat: '5 tiers, only 1 creates a new company', sprite: 'arrow-split' }],
@@ -3366,26 +3343,26 @@ const lessons: PathwayLesson[] = [
       { s: 'Yahoo\'s partnership with Google ultimately helped build Yahoo\'s biggest competitor', a: true },
       { s: 'Platform ecosystems create value for the platform, partners, and customers simultaneously', a: true }
     ]),
-    m('Match the Partnership to Its Type', [
-      ['Microsoft + OpenAI', 'Strategic investment + technology partnership'],
-      ['Apple App Store', 'Platform ecosystem'],
-      ['Spotify + Starbucks', 'Distribution/co-marketing partnership'],
-      ['Sony Ericsson', 'Joint venture']
+    m('What Kind of Partners Are They?', [
+      ['Microsoft and OpenAI', 'One brings money, the other brings AI'],
+      ['Apple’s App Store', 'Anyone can build for it, and Apple takes a cut'],
+      ['Spotify and Starbucks', 'Each one sent customers to the other'],
+      ['Sony Ericsson', 'Two companies shared a new phone company']
     ]),
-    sc('A larger company proposes a partnership: they\'ll distribute your SaaS product to their 100,000 enterprise customers in exchange for 40% of revenue and exclusive distribution rights for 5 years. What do you do?', [
-      { label: 'Accept immediately, 100,000 potential customers is transformative', outcome: 'Dangerous. 40% revenue share plus exclusivity means you\'ve given away nearly half your revenue and locked yourself into a single distribution channel for 5 years. If the partner underperforms, you can\'t pursue other channels. You\'ve traded independence for dependency.', correct: false },
-      { label: 'Counter with 25% rev share, non-exclusive rights, 2-year term with renewal option, and minimum performance commitments from the partner', outcome: 'Excellent negotiation. Non-exclusive rights protect your independence. Performance minimums ensure the partner actually sells. A 2-year term with renewal gives you an exit if it underperforms. 25% rev share maintains healthy unit economics. This protects downside while capturing upside.', correct: true },
-      { label: 'Reject, build your own sales team instead', outcome: 'Building enterprise sales takes 2-3 years and $10M+. Rejecting distribution access to 100,000 customers is overly cautious. The right approach is to negotiate terms that capture the partnership value without creating dependency, not to reject the opportunity entirely.', correct: false }
+    sc('A big company will sell your app to its 100,000 customers. It wants 40% of the money, and you can’t sell with anyone else for 5 years. What do you do?', [
+      { label: 'Sign it, that’s 100,000 customers!', outcome: 'If they do a bad job, you’re stuck with them for 5 years.', correct: false },
+      { label: 'Ask for 25%, 2 years, and no lock-in', outcome: 'You still reach their customers. And if it goes badly, you can leave.', correct: true },
+      { label: 'Say no, and sell it all by yourself', outcome: 'You keep every dollar, but it could take years to reach that many people.', correct: false }
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Strategic Partnerships & Alliances', [
+    summaryCards('Yahoo Helped Make Google', [
       { takeaway: 'The right partnership creates exponential value', detail: 'Microsoft\'s $13B OpenAI investment generated $400B+ in market cap gains. Apple\'s developer ecosystem generated $1.1T in billings. Partnerships multiply what neither company could achieve alone.' },
       { takeaway: 'Evaluate with the 3C framework', detail: 'Complementarity (different strengths), Compatibility (aligned cultures), and Commitment (both invest fully). Missing any C dramatically increases failure risk. 60-70% of alliances fail for these reasons.' },
       { takeaway: 'Never outsource your core value proposition', detail: 'Yahoo gave Google access to its users and funded its own disruption. Partner on complementary capabilities you don\'t have, never on core capabilities you must own.' }
     ]),
     whatsNext(
-      'Strategic Partnerships & Alliances',
+      'Yahoo Helped Make Google',
       'Crisis Management & Business Continuity',
       'You\'ll learn how companies survive existential crises, from Johnson & Johnson\'s legendary Tylenol response to Boeing\'s catastrophic 737 MAX failures, and why crisis response determines whether companies recover stronger or collapse.',
       25
@@ -3411,14 +3388,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 18, Crisis Management & Business Continuity
   // ═══════════════════════════════════════════════════════════════
-  L(18,'Crisis Management & Business Continuity',40,[
+  L(18,'When Everything Goes Wrong',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'Crisis Management & Business Continuity',
-      'In 1982, seven people in Chicago died after taking Tylenol capsules laced with cyanide. Johnson & Johnson\'s response, immediately recalling 31 million bottles at a $100M cost, being fully transparent, and inventing tamper-proof packaging, is still taught as the gold standard of crisis management. Tylenol\'s market share recovered from 8% to 30% within a year. In contrast, Boeing\'s 737 MAX crisis (2018-2019) killed 346 people, and Boeing\'s slow, defensive response destroyed $60 billion in market cap.',
-      'By the end of this lesson, you\'ll understand crisis management frameworks, communication strategies during crises, how to build organizational resilience, and why the first 48 hours determine whether a company recovers or collapses.',
+      'When Everything Goes Wrong',
+      'In 1982, someone put poison in Tylenol, and seven people died. The company pulled 31 million bottles off shelves. A year later, people trusted it again.',
+      'Learn what to do in the first two days of a disaster.',
       'Crisis response timeline comparing J&J Tylenol (gold standard) vs Boeing 737 MAX (catastrophic failure)',
-      { type: 'comparison', title: 'Crisis Response: The Defining 48 Hours', rows: [{ label: 'J&J Tylenol (1982)', value: 'Immediate full recall: 31M bottles', explain: 'Seven people had died and nobody yet knew how the cyanide got in. J&J pulled all 31 million bottles anyway, before the FDA asked, while the likeliest answer was still that only a handful were poisoned.' }, { label: 'Boeing 737 MAX (2019)', value: 'Blamed pilot error, resisted grounding', explain: 'The first crash was the warning. Boeing kept the fleet flying for four more months, and the second crash killed 157 more people.' }, { label: 'Share: 8% → 30%', value: 'Immediate full recall: 31M bottles', explain: 'Share collapsing to 8% during the panic is the part everybody expects. The surprise is that it came back past where it started, so within a year the $100M recall had bought more customers than it cost.' }, { label: '-$60B market cap', value: 'Blamed pilot error, resisted grounding', explain: 'The engineering fix took 20 months. The $60 billion did not come off the software, it came off the months Boeing spent insisting nothing was wrong with it.' }], footer: 'Same threat level. Opposite responses. Opposite outcomes.', sentiment: 'positive' }
+      { type: 'comparison', title: 'Two Companies in Trouble', rows: [{ label: 'Tylenol, 1982', value: 'Pulled 31 million bottles', explain: 'It cost $100 million, and most customers came back within a year.' }, { label: 'Boeing, 2019', value: 'Said its planes were safe', explain: 'Two crashes had killed 346 people. Winning back trust took years.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Defensive crisis response', detail: 'After two 737 MAX crashes killed 346 people, Boeing initially blamed pilot error, resisted grounding the fleet, and took 20+ months to fix a known software issue (MCAS). The defensive response destroyed public trust. Market cap dropped $60B. Orders dried up. Criminal charges followed. Boeing is still rebuilding credibility years later.' },
@@ -3429,30 +3406,29 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Crisis framework',
-      'The 48-Hour Rule and Crisis Communication Principles',
+      'Tell It All, Tell It Fast',
       [
-        'The first 48 hours decide the outcome. Use the 3T rule: tell it all, tell it fast, tell the truth. J&J shared everything at once. Boeing drip fed news for months. Volkswagen denied cheating, and the cover-up doubled the damage.',
-      'Match your response to the crisis: operational, reputational, financial or external. In external crises, protect people first. A business continuity plan (BCP), a written plan made before trouble, names risks, teams and steps. Tested plans recover 3-5x faster.'
+        'When something goes wrong, people watch what you do first. Tell it all. Tell it fast. Tell the truth. That’s good crisis communication.',
+        'Hiding it makes it worse, because it usually comes out. And plan before anything happens. That’s a business continuity plan (BCP).',
       ],
       [
-        { term: 'Crisis Communication', definition: 'The strategic dissemination of information during a crisis to protect reputation, maintain trust, and guide stakeholder behavior. The 3T rule: Tell it all, Tell it fast, Tell the truth.', example: 'J&J\'s CEO went on national TV within 48 hours of the Tylenol poisoning, fully disclosed all information, and announced a complete product recall before regulators required it.' },
-        { term: 'Business Continuity Plan (BCP)', definition: 'A pre-established framework for maintaining or quickly restoring critical business functions during and after a crisis.', example: 'Companies with tested BCPs recovered 3-5x faster from COVID-19 disruptions. Those without scrambled to create plans during the crisis, too late for many.' },
+        { term: 'Crisis Communication', definition: 'What you tell people when something goes badly wrong, and how fast you tell them.', example: 'You broke Mom’s lamp. Tell her before she finds it.' },
+        { term: 'Business Continuity Plan (BCP)', definition: 'A plan you write before trouble comes, so everyone knows what to do.', example: 'It’s like a fire drill. You learn the way out before there’s any smoke.' },
         { term: 'Stakeholder Communication', definition: 'Tailored messaging to different audiences during a crisis: employees (reassurance, instructions), customers (transparency, remediation), investors (financial impact, recovery plan), media (facts, accountability).', example: 'During data breaches, best practice is simultaneous communication to all stakeholders within 72 hours, not dripping information to different groups at different times.' }
       ],
       'Crisis management timeline showing the 48-hour golden window and stakeholder communication cascade',
       undefined,
       BS18_DIAGRAM,
       {
-        hint: 'Press each of the three Ts. They sit in this order on purpose: the first decides what you say, the second decides whether anyone is still listening, and the third is the one Boeing broke first.',
-        recap: 'J&J spent $100 million inside 48 hours before anyone made them, and share went from 8% back to 30% within a year. Boeing argued for 20 months and lost $60 billion. Same size of threat, opposite speed. Following all three Ts only ever costs money. Breaking one costs the thing lesson 13 said takes years to build, which is what people believe about you when you are not in the room.',
+        recap: 'You can’t always stop bad things from happening. People will remember if you told the truth, and how fast.',
       }
     ),
     microCheck(
-      'Boeing\'s 737 MAX crisis killed 346 people and destroyed $60 billion in market cap. The crisis response failed because Boeing:',
-      ['Couldn\'t fix the technical problem', 'Violated all 3 Ts: didn\'t tell it all (hid MCAS known issues), didn\'t tell it fast (delayed grounding and fixes for months), and didn\'t tell the truth (initially blamed pilot error rather than accepting design responsibility)', 'Was targeted by media unfairly', 'Had insurance problems'],
+      'Your snack company finds bits of plastic in one batch of chips. What do you do first?',
+      ['Wait, and see if anyone complains', 'Pull that batch, and tell everyone', 'Fix the machine, and keep it quiet', 'Blame the company that makes the bags'],
       1,
-      'Correct! Boeing\'s response violated every principle: they hid that the MCAS system was a known risk, delayed grounding the fleet after the first crash, and initially blamed pilots rather than accepting design responsibility. Each violation compounded the damage. By the time Boeing acknowledged the full truth, public trust was destroyed, orders were cancelled, and criminal charges were filed.',
-      'The 3T Framework shows exactly where Boeing failed: (1) Didn\'t Tell It All, hid known MCAS issues from pilots and regulators. (2) Didn\'t Tell It Fast, resisted grounding after the first crash, then the second crash happened. (3) Didn\'t Tell the Truth, blamed pilots instead of accepting design flaws. Each delay and deflection compounded the crisis.'
+      'It’ll cost you a lot this week. If somebody gets hurt while you stay quiet, it’ll cost you everything.',
+      'It’ll cost you a lot this week. If somebody gets hurt while you stay quiet, it’ll cost you everything.'
     ),
     interactiveGraph(
       'Crisis recovery',
@@ -3479,11 +3455,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 3, APPLY
-    fb('The 3T crisis communication framework says: Tell it ___, Tell it fast, Tell the truth.', ['carefully', 'all', 'partially', 'positively'], 1),
-    q('Samsung\'s Galaxy Note 7 had batteries that caught fire. Samsung recalled 2.5 million phones within weeks, offered full refunds, and redesigned its battery testing process. Market share recovered within 18 months. This demonstrates:',
-      ['Samsung was lucky', 'The crisis paradox, swift, transparent, accountable responses can actually strengthen brand trust because they demonstrate values more authentically than marketing', 'Phone customers have short memories', 'Samsung had no competition'],
+    fb('There are three rules for a crisis: tell it ___, tell it fast, and tell the truth.', ['carefully', 'all', 'partially', 'positively'], 1),
+    q('Samsung’s Note 7 phones caught fire. It took back 2.5 million of them, gave refunds, and explained what went wrong. Why do people still buy Samsung phones?',
+      ['They forgot about it in a week', 'It owned up, and fixed the problem', 'There aren’t any other phones to buy', 'The fires were never on the news'],
       1,
-      'Samsung followed the 3T playbook: told it all (acknowledged the defect publicly), told it fast (recall within weeks), and told the truth (accepted responsibility, didn\'t blame suppliers). The recall cost $5.3B but the swift response preserved long-term brand trust. The Galaxy S8, launched 7 months later, was Samsung\'s best-selling phone ever, the crisis paradox in action.'
+      'It wasn’t perfect. Some of the new phones caught fire too. But Samsung stopped selling them and told people why.'
     ),
     tr('Crisis Management Essentials', [
       ['What is the 3T crisis communication framework?', 'Tell it All (release all known information), Tell it Fast (within 48 hours, or 4 hours in the social media age), Tell the Truth (never lie, minimize, or deflect). Violating any T compounds crisis damage.', { stat: '3 rules, one 48-hour window', sprite: 'compass' }],
@@ -3498,26 +3474,26 @@ const lessons: PathwayLesson[] = [
       { s: 'Social media has compressed the crisis response window from days to hours', a: true },
       { s: 'Boeing\'s defensive response to the 737 MAX crisis was effective at protecting the company', a: false }
     ]),
-    sc('Your SaaS company discovers a data breach affecting 500,000 customer accounts. Customer data (names, emails, encrypted passwords) was exposed. No financial data was compromised. What do you do?', [
-      { label: 'Notify only affected customers by email within 72 hours, minimize scope in public communications', outcome: 'Partial disclosure always backfires. If media or security researchers discover the full scope before you disclose it, the cover-up becomes the bigger story. Volkswagen\'s diesel scandal taught that incomplete transparency doubles the damage.', correct: false },
-      { label: 'Within 24 hours: notify all customers, post public disclosure on your website, explain what was exposed, what wasn\'t (no financial data), what you\'re doing to fix it, and offer free credit monitoring', outcome: 'Excellent. Full transparency, fast response, and proactive remediation follow the 3T framework. Customers respect honesty and proactive protection measures. Companies that handle breaches transparently retain 85%+ of affected customers; those that hide or minimize retain under 60%.', correct: true },
-      { label: 'Wait until you fully understand the breach before saying anything, you need complete information', outcome: 'Waiting for perfect information while 500K customers are exposed is irresponsible. The 48-hour (now 4-hour) rule says: share what you know, acknowledge what you don\'t, and commit to updates. Silence creates information vacuums that rumors and speculation fill.', correct: false }
+    sc('Hackers stole names and emails from 500,000 of your users. They didn’t get any money. What do you do?', [
+      { label: 'Only tell the users who got hit', outcome: 'Reporters find out, and now it looks like you were hiding it.', correct: false },
+      { label: 'Tell everyone today, and say what’s next', outcome: 'People are mad, but they know what to do. And they heard it from you.', correct: true },
+      { label: 'Wait until you know every last detail for sure', outcome: 'That could take weeks. The emails are already out there.', correct: false }
     ]),
-    m('Match the Crisis to Its Response Quality', [
-      ['J&J Tylenol (1982)', 'Gold standard: immediate recall, full transparency, industry-changing solution'],
-      ['Boeing 737 MAX (2019)', 'Catastrophic: blamed others, delayed action, hid known issues'],
-      ['Samsung Note 7 (2016)', 'Strong: swift recall, full refund, process overhaul, 18-month recovery'],
-      ['United Airlines (Dao, 2017)', 'Initially poor (defensive CEO statement), then corrected (full apology, policy changes)']
+    m('How Did They Handle It?', [
+      ['Tylenol, 1982', 'Pulled every bottle, then made safer ones'],
+      ['Boeing, 2019', 'Kept saying its planes were safe'],
+      ['Samsung, 2016', 'Took back phones that caught fire'],
+      ['United, 2017', 'Defended dragging a man off, then said sorry']
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Crisis Management & Business Continuity', [
+    summaryCards('When Everything Goes Wrong', [
       { takeaway: 'The first 48 hours define the outcome', detail: 'J&J\'s 48-hour Tylenol recall saved the brand. Boeing\'s months of delay destroyed $60B in value. In the social media age, the window is now 4 hours. Speed and transparency are non-negotiable.' },
       { takeaway: 'The crisis paradox: well-managed crises strengthen brands', detail: 'J&J emerged from the Tylenol crisis with higher trust than before. Samsung\'s Galaxy S8 was its best-seller after the Note 7 fires. Authentic crisis responses demonstrate values more powerfully than marketing.' },
       { takeaway: 'The 3T Framework: Tell it all, Tell it fast, Tell the truth', detail: 'Boeing violated all three and suffered years of damage. J&J followed all three and recovered in months. Never lie, minimize, delay, or deflect, the cover-up is always worse than the crisis.' }
     ]),
     whatsNext(
-      'Crisis Management & Business Continuity',
+      'When Everything Goes Wrong',
       'Global Expansion Strategy',
       'You\'ll learn how companies expand internationally, from localization vs. standardization to market entry strategies, and why Netflix, Uber, and Starbucks had dramatically different outcomes in different countries.',
       25
@@ -3543,14 +3519,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 19, Global Expansion Strategy
   // ═══════════════════════════════════════════════════════════════
-  L(19,'Global Expansion Strategy',40,[
+  L(19,'When Walmart Went to Germany',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'Global Expansion Strategy',
-      'Starbucks has 6,800+ stores in China, its second-largest market. But Uber lost $2 billion in China before selling to Didi. Netflix launched in 190 countries simultaneously in 2016, a first in media history, but struggles in India where price sensitivity demands a $2/month tier. Global expansion is the highest-stakes bet in business: the right market at the right time creates empires; the wrong approach burns billions.',
-      'By the end of this lesson, you\'ll understand market entry strategies, localization vs. standardization, the CAGE Distance Framework, and why some companies succeed globally while others fail spectacularly in markets they don\'t understand.',
+      'When Walmart Went to Germany',
+      'In 1997, Walmart opened in Germany. Workers were told to smile at shoppers, and people thought it was creepy. Nine years later, Walmart left.',
+      'Learn what to change, and what to keep, when you sell in a new country.',
       'World map showing global expansion outcomes: green (success) for Starbucks China, red (failure) for Uber China, yellow (mixed) for Netflix India',
-      { type: 'comparison', title: 'Global Expansion: Winners vs. Losers', rows: [{ label: 'Succeeded Globally', value: 'Starbucks: 6,800 stores in China', explain: '6,800 is more stores than Starbucks runs in any country except the United States. It got there by rebuilding the store itself: bigger rooms for groups, tea on the menu, delivery through a Chinese app. The logo is American, almost nothing behind it is.' }, { label: 'Failed Globally', value: 'Uber China: Lost $2B → sold to Didi', explain: 'Uber spent $2 billion subsidizing rides to buy customers away from Didi. Subsidized customers are rented, not owned: when the payments stopped, so did the riders, and Uber ended up owning a slice of the company that beat it.' }, { label: 'The Difference', value: 'Successful: adapted to local culture, regulation, competition. Failed: assumed home playbook works everywhere.', explain: 'Both companies were rich and both were very good at the job at home. The one that asked what the country wanted still has the market. The one that assumed it already knew paid two billion dollars for the answer.' }], footer: 'Global expansion: right market + right approach = empire. Wrong approach = billions burned.', sentiment: 'positive' }
+      { type: 'comparison', title: 'Same Smile, Wrong Country', rows: [{ label: 'In the US', value: 'A friendly hello', explain: 'Shoppers were used to it.' }, { label: 'In Germany', value: 'A creepy smile', explain: 'Some shoppers thought the workers were flirting.' }, { label: 'The bill', value: 'About $1 billion', explain: 'That’s what Walmart lost when it sold its stores.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Forced home-market approach', detail: 'Walmart entered Germany in 1997 and imposed its American practices: greeters at the door (Germans found it creepy), bagging groceries for customers (seen as patronizing), and mandatory employee morning cheers (culturally embarrassing). After 9 years and $1 billion in losses, Walmart exited Germany entirely. The stores were sold to a local competitor at a massive loss.' },
@@ -3561,13 +3537,13 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Market entry',
-      'Strategies for Going Global',
+      'How Far Away Is It, Really?',
       [
-        'Five entry routes: exporting; licensing or franchising (McDonald\'s franchises 93% of restaurants); joint ventures, meaning shared ownership with a local firm (Starbucks in China); wholly owned subsidiaries (Apple stores, Tesla\'s Shanghai Gigafactory); acquisition (Walmart bought Flipkart in India, $16B).',
-      'Pankaj Ghemawat\'s CAGE framework rates market distance on four gaps: cultural (Walmart failed in Germany), administrative (FDA rules), geographic and economic (Netflix charges $2 in India, $15 in the US). US and UK: low distance. US and China: high.'
+        'A country can be close on a map and still feel far. The CAGE distance framework checks four things: culture, rules, miles and money.',
+        'Then decide what to change. McDonald’s doesn’t sell beef in India, but the fries stay. Change too little, and nobody comes. Change too much, and you’re not you.',
       ],
       [
-        { term: 'CAGE Distance Framework', definition: 'A framework for assessing the difficulty of entering a foreign market across four dimensions: Cultural, Administrative, Geographic, and Economic distance.', example: 'US-to-UK expansion has low CAGE distance (similar culture, language, legal system, income). US-to-India has high distance across all four dimensions.' },
+        { term: 'CAGE Distance Framework', definition: 'Four ways a country can be far from yours: culture, rules, miles and money.', example: 'For a US company, Canada is close in all four. China is far in most of them.' },
         { term: 'Localization vs. Standardization', definition: 'The strategic choice between adapting products/operations for local markets (localization) vs. maintaining a consistent global approach (standardization).', example: 'McDonald\'s localizes menus (McSpicy in India, Teriyaki Burger in Japan) but standardizes operations (same kitchen processes worldwide).' },
         { term: 'Market Entry Strategy', definition: 'The method a company uses to begin operating in a foreign market: exporting, licensing, JV, wholly-owned subsidiary, or acquisition.', example: 'Starbucks used JVs in China and Japan (local partner knowledge) but wholly-owned subsidiaries in the UK (low cultural distance).' }
       ],
@@ -3575,16 +3551,15 @@ const lessons: PathwayLesson[] = [
       undefined,
       BS19_DIAGRAM,
       {
-        hint: 'Press each of the four CAGE panels. Every one is a different gap between the country you are in and the country you want to sell to, and each panel names the company that fell into that particular one.',
-        recap: 'The four gaps do not cost the same, and the one with no number attached does the most damage: Walmart ran a near perfect supply chain and still lost $1 billion to door greeters and morning cheers. Cultural distance is the gap you have to go and stand in to see. Starbucks handled it with two moves you have already met in this course: it rented Alibaba\'s delivery network instead of building one, which is the partnership logic from lesson 17, and it set its menu and prices for the country it was standing in rather than the one it came from, which is lesson 12 done across a border.',
+        recap: 'What works at home is only a guess somewhere else. Keep what makes you special, and change what makes you weird.',
       }
     ),
     microCheck(
-      'Walmart lost $1 billion in Germany over 9 years. The primary cause was:',
-      ['German consumers preferred local stores', 'Walmart forced American cultural practices (greeters, morning cheers, bagging groceries) that German customers found alien or patronizing, a failure to localize across the CAGE Cultural dimension', 'Walmart\'s prices were too high', 'German regulations prevented expansion'],
+      'In Germany, Walmart’s workers smiled at everyone and bagged their groceries. Shoppers didn’t like it. What did Walmart forget to check?',
+      ['How far away Germany is', 'How people there like to shop', 'What the groceries cost', 'What color the signs were'],
       1,
-      'Correct! Walmart\'s failure was almost entirely cultural. Germany has a deeply different retail culture: efficiency over friendliness, self-service over assistance, and reserved interactions over enthusiasm. Walmart imposed American norms without adapting, and German customers rejected them. The CAGE Framework would have predicted this: high cultural distance requires high localization.',
-      'The CAGE Cultural distance between the US and Germany is significant in retail: Germans value efficiency and privacy (door greeters are intrusive), self-reliance (bag your own groceries), and professional dignity (morning cheers are embarrassing). Walmart treated Germany like another US state, and lost $1B learning that culture matters.'
+      'Tough local stores hurt it too. But it copied its US stores without asking what Germans wanted.',
+      'Tough local stores hurt it too. But it copied its US stores without asking what Germans wanted.'
     ),
     interactiveGraph(
       'Global markets',
@@ -3611,11 +3586,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 3, APPLY
-    fb('The CAGE Framework evaluates market entry difficulty across Cultural, Administrative, ___, and Economic dimensions.', ['Global', 'Geographic', 'Governmental', 'Generational'], 1),
-    q('Uber invested $2 billion in China but ultimately sold to local competitor Didi. Netflix launched in India with a $2/month mobile tier. The key difference in approach was:',
-      ['Netflix spent less money', 'Netflix localized pricing for Indian economic reality (CAGE Economic distance) while Uber tried to outspend a local competitor that understood Chinese market dynamics, Netflix adapted, Uber tried to dominate through capital', 'India is a bigger market', 'Uber had worse technology'],
+    fb('CAGE stands for Cultural, Administrative, ___ and Economic.', ['Global', 'Geographic', 'Governmental', 'Generational'], 1),
+    q('In India, Netflix made a plan that only works on phones, for about $2 a month. Which kind of distance was that for?',
+      ['Culture, since people like other shows', 'Money, since most people earn less there', 'Miles, since India is so far from the US', 'Rules, since the law said that it had to'],
       1,
-      'Uber tried to beat Didi through subsidies (spending $2B) without deep local adaptation. Didi understood Chinese regulations, payment systems (WeChat Pay, Alipay), and cultural preferences better. Netflix learned from this era: it adapted pricing (CAGE Economic), content (CAGE Cultural), and partnerships (CAGE Administrative) for India rather than assuming the US playbook would work.'
+      'A US price would be way too much for most families there. So Netflix made a plan that fits.'
     ),
     tr('Global Expansion Essentials', [
       ['What are the five market entry strategies?', 'Exporting, Licensing/Franchising, Joint Ventures, Wholly-owned Subsidiaries, and Acquisition. Each offers different risk/control tradeoffs.', { stat: '$16B: what Walmart paid for Flipkart to enter India by buying rather than building', sprite: 'arrow-split' }],
@@ -3623,11 +3598,11 @@ const lessons: PathwayLesson[] = [
       ['What is the "glocal" approach?', 'Standardize the core (operations, supply chain, platform) for efficiency while localizing the edges (menu, content, pricing, marketing) for cultural relevance. McDonald\'s and Netflix exemplify this.', { stat: '100+ countries on one kitchen process and a different menu in every one', sprite: 'scales' }],
       ['Why did Walmart fail in Germany?', 'Forced American cultural practices onto German customers. Greeters, bag-packing, and morning cheers clashed with German values of efficiency, privacy, and professional dignity. $1B lost over 9 years.', { stat: 'All 85 German stores handed to Metro in 2006, none kept', sprite: 'bill' }]
     ]),
-    m('Match the Global Expansion Outcome to Its Cause', [
-      ['Walmart Germany failure', 'Forced American culture onto German consumers'],
-      ['Starbucks China success', 'Adapted store design, menu, and partnerships for local culture'],
-      ['Uber China failure', 'Tried to outspend local competitor without local adaptation'],
-      ['Netflix India adaptation', 'Created $2/month tier for economic reality + local content']
+    m('Why Did It Turn Out That Way?', [
+      ['Walmart in Germany', 'Did everything the American way'],
+      ['Starbucks in China', 'Changed its drinks and stores to fit in'],
+      ['Uber in China', 'Spent billions fighting a local rival'],
+      ['Netflix in India', 'Made a cheap plan for phones']
     ]),
     tf([
       { s: 'Walmart failed in Germany primarily because of pricing issues', a: false },
@@ -3636,20 +3611,20 @@ const lessons: PathwayLesson[] = [
       { s: 'The same market entry strategy works equally well in every country', a: false },
       { s: 'Netflix invests $6B+ annually in local content because local shows drive 2-3x more engagement than US exports', a: true }
     ]),
-    sc('Your tech company has a successful product in the US ($50M ARR) and the board wants to expand internationally. You have $10M for expansion. Which market do you enter first and how?', [
-      { label: 'China, largest market opportunity. Invest the full $10M in setting up operations.', outcome: 'China has the highest CAGE distance from the US: different language, different regulations (data localization, government approvals), different payment systems, and established local competitors. $10M is insufficient for a market this complex. Uber burned $2B and still lost. Start with a lower-distance market.', correct: false },
-      { label: 'UK/Canada/Australia, low CAGE distance, English-speaking, similar legal systems. Start with localization and a small sales team, prove the model, then expand to harder markets.', outcome: 'Excellent. Low CAGE distance markets let you test international operations with minimal cultural and regulatory friction. UK, Canada, and Australia share language, legal systems, and business culture with the US. Prove your international playbook in easy markets before attempting high-distance markets. $10M is sufficient for a strong UK launch.', correct: true },
-      { label: 'Launch in 20 countries simultaneously to capture maximum market share.', outcome: 'Netflix could launch in 190 countries simultaneously because it had $6B in content and global streaming infrastructure. With $10M, spreading across 20 countries means $500K per market, insufficient for meaningful presence anywhere. Concentrate resources on 1-2 markets where you can win.', correct: false }
+    sc('Your app is a hit in the US. You have $10 million to try a new country. Where do you go first?', [
+      { label: 'China, because it’s so big', outcome: 'It has a new language, new rules and tough local rivals. $10 million goes fast there.', correct: false },
+      { label: 'Canada or the UK, to learn how', outcome: 'They’re close in almost every way. Learn on an easy one, then try a hard one.', correct: true },
+      { label: '20 countries, all at once', outcome: 'That’s only $500,000 each. You’d do 20 things badly.', correct: false }
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Global Expansion Strategy', [
+    summaryCards('When Walmart Went to Germany', [
       { takeaway: 'The CAGE Framework predicts expansion difficulty', detail: 'Cultural, Administrative, Geographic, and Economic distance between markets determines how much localization is needed. Low-CAGE markets (US→UK) are easier; high-CAGE markets (US→China) require deep adaptation.' },
       { takeaway: 'Glocal wins: standardize the core, localize the edges', detail: 'McDonald\'s standardizes kitchen operations but localizes menus. Netflix standardizes the platform but localizes content. This captures both operational efficiency and cultural relevance.' },
       { takeaway: 'Capital cannot substitute for cultural understanding', detail: 'Uber burned $2B in China. Walmart lost $1B in Germany. Both had unlimited resources but lacked cultural adaptation. Local competitors who understand the market beat well-funded foreigners who don\'t.' }
     ]),
     whatsNext(
-      'Global Expansion Strategy',
+      'When Walmart Went to Germany',
       'Platform Business Models',
       'You\'ll learn how platform companies like Uber, Airbnb, and the App Store create and capture value by connecting participants, and why platform businesses are worth 10x more than traditional businesses with the same revenue.',
       25
@@ -3675,14 +3650,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 20, Platform Business Models
   // ═══════════════════════════════════════════════════════════════
-  L(20,'Platform Business Models',40,[
+  L(20,'The Hotel Company With No Hotels',40,[
     // PHASE 1, HOOK
     hookOpener(
-      'Platform Business Models',
-      'Seven of the ten most valuable companies in the world are platforms: Apple, Microsoft, Google, Amazon, Meta, Nvidia, and TSMC. Airbnb has zero hotels. Uber owns zero cars. YouTube creates zero content. Yet they dominate their industries. Platform businesses are worth 2-10x more than traditional "pipeline" businesses with the same revenue because they create value by connecting participants rather than creating products.',
-      'By the end of this lesson, you\'ll understand network effects, the chicken-and-egg problem, platform pricing strategy, and why platform businesses create winner-take-most markets that are nearly impossible to disrupt.',
+      'The Hotel Company With No Hotels',
+      'Airbnb lists more places to stay than any hotel company, and it doesn’t own them. Uber doesn’t own its cars. So what are they really selling?',
+      'Learn how apps get rich by introducing people to each other.',
       'Platform value comparison: Airbnb vs Marriott, Uber vs taxi companies, YouTube vs TV networks',
-      { type: 'grid', title: 'Platforms vs Traditional: Asset Comparison', items: [{ label: 'Airbnb', value: '0 hotels, 7M listings, Mkt Cap: $80B+, Revenue/employee: $1.2M', sprite: 'house', explain: 'Divide it out: every Airbnb employee sits behind about $1.2M of revenue, close to ten times what a Marriott employee carries. The 7 million listings are run by hosts, and not one of those hosts is on the payroll.' }, { label: 'Marriott', value: '8,500 hotels, $3B+ property, Mkt Cap: $65B, Revenue/employee: $125K', sprite: 'factory', explain: 'Marriott owns 8,500 buildings and the market still prices it below a company that owns none. The $125K per employee is the tell: every room needs someone to clean it and staff it, so headcount climbs in lockstep with hotels.' }, { label: 'Uber', value: '0 cars, 6M drivers, Mkt Cap: $150B+', sprite: 'car', explain: '6 million drivers, and Uber bought none of the cars. Drivers carry the purchase, the insurance and the fuel, so Uber can add supply in a new city without spending a dollar on vehicles.' }, { label: 'Traditional Taxi', value: 'Owns vehicles, employs drivers, Asset-heavy, low margins', sprite: 'paycheck', explain: 'A taxi company pays for the car before it earns a single fare, then pays the driver whether the back seat is full or empty. Costs land first and demand shows up later, and that timing gap is what keeps the margins thin.' }], footer: 'Platforms own no assets yet dominate through network effects', sentiment: 'positive', sprite: 'scales' }
+      { type: 'comparison', title: 'Who Has to Build It?', rows: [{ label: 'Marriott', value: 'Needs a new hotel', explain: 'It takes years and millions of dollars.' }, { label: 'Airbnb', value: 'Needs a new listing', explain: 'Someone takes a few photos of their spare room.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Pipeline (linear) business', detail: 'Encyclopedia Britannica employed thousands of researchers and salespeople to create and sell encyclopedias for $1,400 per set. Wikipedia, a platform that lets anyone contribute, made Britannica obsolete for free. Zero employees created better content than thousands of paid experts. The pipeline model couldn\'t compete with the platform model.' },
@@ -3693,31 +3668,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Platform economics',
-      'Network Effects, Chicken-and-Egg, and Winner-Take-Most',
+      'It Takes Two Sides',
       [
-        'Platforms don\'t build the product, they connect two sides and take a cut. Chicken and egg: Uber needed riders and drivers. Fixes: seed one side, start niche (Airbnb, SXSW), pay users ($10, PayPal), or offer free tools first (OpenTable).',
-      'Each new user attracts more of the other side, so one winner takes most: Google Search 91%, App Store plus Play Store 99%, Facebook/Instagram 75%+ of social ad spend. Rivals only win by being different: Reddit, LinkedIn, TikTok.'
+        'Some companies don’t make a thing. They bring two groups together and take a cut. That’s a platform business.',
+        'But riders won’t come without drivers, and drivers won’t come without riders. That’s the chicken-and-egg problem. Once it gets going, one app often ends up with most of the market: Winner-take-most.',
       ],
       [
-        { term: 'Platform Business', definition: 'A business model that creates value by enabling direct interactions between two or more participant groups, capturing a percentage of the value exchanged.', example: 'Airbnb connects hosts with travelers and takes 14% of each booking. Airbnb owns no property but facilitates $80B+ in bookings annually.' },
+        { term: 'Platform Business', definition: 'A company that connects two groups, like riders and drivers, and takes a cut.', example: 'A flea market doesn’t sell anything. It rents tables to people who do.' },
         { term: 'Cross-Side Network Effect', definition: 'When growth on one side of a platform increases the value for participants on the other side, creating a self-reinforcing growth loop.', example: 'More iPhone users attract more app developers. More apps make the iPhone more valuable, attracting more users. Each side\'s growth accelerates the other.' },
-        { term: 'Chicken-and-Egg Problem', definition: 'The bootstrapping challenge of two-sided platforms: neither side joins without the other. The platform must solve this to achieve critical mass.', example: 'Uber initially hired drivers as employees and subsidized rides until organic supply/demand balanced, solving chicken-and-egg through temporary subsidy.' },
-        { term: 'Winner-Take-Most', definition: 'Platform markets where network effects concentrate market share in one or two dominant platforms, leaving minimal space for competitors.', example: 'Google Search has 91% global share. The network effect (more data → better results → more users) makes it nearly impossible for competitors to catch up.' }
+        { term: 'Chicken-and-Egg Problem', definition: 'Neither side wants to join until the other side is already there.', example: 'Nobody wants to be first at the party.' },
+        { term: 'Winner-Take-Most', definition: 'Everyone goes where everyone else is, so one or two apps get almost everybody.', example: 'You use the chat app your friends use, even if another one is better.' }
       ],
       'Platform vs pipeline business model comparison showing linear scaling (pipeline) vs exponential scaling (platform)',
       undefined,
       BS20_DIAGRAM,
       {
-        hint: 'All three rows are pressable. Tap pipeline, then platform, then the result, and I will show you what one more hotel and one more listing actually cost to add.',
-        recap: 'One number carries this whole lesson: the price of the next unit. Marriott pays $50M to $500M for the next hotel, Airbnb pays nothing for the next listing, and that single gap is why the market prices a platform at two to ten times a pipeline earning the same revenue. Lesson 6 treated scaling as a cost you keep paying as you grow. A platform hands that cost to the people on the other side, and because every new user makes the platform better for them, the winner ends up holding 91% of search or 99% of app downloads.',
+        recap: 'A platform sells an introduction. The first few are the hardest, so pick one side and get it there yourself.',
       }
     ),
     microCheck(
-      'Airbnb has zero hotels but a market cap of $80B+. Marriott has 8,500 hotels but a market cap of $65B. Airbnb is worth more because:',
-      ['Airbnb charges higher prices', 'Platform economics: Airbnb scales with near-zero marginal cost (adding a listing costs nothing) while Marriott must invest billions in physical assets for each new hotel, platforms have exponential scaling while pipelines have linear scaling', 'Airbnb has more customers', 'Hotels are a declining industry'],
+      'Airbnb and Marriott both want 1,000 more rooms. Who has it easier, and why?',
+      ['Marriott, because it already has hotels', 'Airbnb, since other people own the homes', 'Marriott, since hotels are cheap to build', 'Neither, it’s the same amount of work'],
       1,
-      'Correct! Airbnb\'s platform model means each new host listing adds value to the platform at near-zero marginal cost, Airbnb doesn\'t build, staff, or maintain the property. Marriott must invest $50-500M per new hotel. This fundamental economic difference, exponential vs. linear scaling, is why platform businesses are valued 2-10x more than pipeline businesses with similar revenue.',
-      'Platform scaling is the key: Airbnb adds a host for $0 incremental cost. Marriott adds a hotel for $50-500M. At 7 million listings, Airbnb\'s capital efficiency is incomparably better. The platform model captures value from assets it doesn\'t own, the economics are fundamentally different from pipeline businesses.'
+      'Marriott needs land, workers and years. Airbnb needs 1,000 people with a spare room and a phone.',
+      'Marriott needs land, workers and years. Airbnb needs 1,000 people with a spare room and a phone.'
     ),
     interactiveGraph(
       'Network effects',
@@ -3745,11 +3719,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 3, APPLY
-    fb('The challenge of launching a platform where neither side joins without the other is called the ___ problem.', ['scaling', 'chicken-and-egg', 'network', 'demand'], 1),
-    q('Uber solved the chicken-and-egg problem by:',
-      ['Waiting for organic growth', 'Seeding the supply side first, initially hiring drivers as employees and subsidizing rides to ensure reliable service, which attracted riders, which then attracted organic drivers, creating a self-sustaining network', 'Only operating in one city', 'Partnering with taxi companies'],
+    fb('Riders won’t come without drivers, and drivers won’t come without riders. That’s the ___ problem.', ['scaling', 'chicken-and-egg', 'network', 'demand'], 1),
+    q('In a new city, Uber had no riders and no drivers. How did it get going?',
+      ['It waited for both of them to show up', 'It paid drivers by the hour to be ready', 'It bought thousands of its own cars', 'It gave every rider a free phone'],
       1,
-      'Uber\'s strategy: create guaranteed supply (drivers) so that the demand side (riders) has a great experience from day one. Once riders experienced 5-minute wait times, they told friends, rider volume grew, and drivers joined organically because demand was reliable. The initial subsidy kickstarted the network effect, after critical mass, the network became self-sustaining.'
+      'With drivers already waiting, the first riders got picked up fast. So they told their friends.'
     ),
     tr('Platform Business Essentials', [
       ['How do platform businesses differ from pipeline businesses?', 'Pipelines create value internally and deliver it linearly (more output = more resources). Platforms enable external participants to create and exchange value, capturing a percentage. Platforms scale exponentially with near-zero marginal cost.', { stat: '$0 vs $50M to add one unit', sprite: 'chart-up' }],
@@ -3764,26 +3738,26 @@ const lessons: PathwayLesson[] = [
       { s: 'The chicken-and-egg problem is easy to solve with enough marketing budget', a: false },
       { s: 'TikTok disrupted Instagram through a fundamentally different technology (AI-curated content vs social graph)', a: true }
     ]),
-    m('Match the Platform to Its Chicken-and-Egg Solution', [
-      ['Uber', 'Hired drivers as employees to guarantee supply'],
-      ['Airbnb', 'Started at events (SXSW) where hotel supply was scarce'],
-      ['PayPal', 'Gave $10 to each new user to bootstrap the network'],
-      ['OpenTable', 'Free restaurant management tool → then added diner side']
+    m('How Did They Get Started?', [
+      ['Uber', 'Paid drivers to wait for rides'],
+      ['Airbnb', 'Started where big events filled the hotels'],
+      ['PayPal', 'Gave $10 to each new user'],
+      ['OpenTable', 'Got restaurants first, with a booking tool']
     ]),
-    sc('You\'re building a marketplace platform connecting freelance designers with businesses. After 6 months, you have 500 designers but only 50 businesses. Projects are sparse and designers are leaving. What do you do?', [
-      { label: 'Recruit more designers to attract businesses with more choice', outcome: 'You already have too many designers relative to demand. Adding more makes the imbalance worse, designers wait longer for projects, become more frustrated, and leave faster. You need to fix the demand (business) side, not add more supply.', correct: false },
-      { label: 'Focus entirely on acquiring businesses, subsidize first 10 projects for free, offer concierge matching service, and guarantee quality through curation of the best 50 designers', outcome: 'Excellent. The bottleneck is demand (businesses), not supply. Free initial projects reduce risk for businesses to try the platform. Concierge matching ensures great first experiences. Curating the top 50 designers (instead of showing all 500) ensures quality. Once businesses see results, they return at full price, and word-of-mouth brings more businesses.', correct: true },
-      { label: 'Lower the commission rate from 20% to 5% to attract businesses', outcome: 'Businesses aren\'t avoiding the platform because of commission, they don\'t know it exists or don\'t trust it yet. A 5% commission with zero demand-side acquisition is still zero revenue. The problem is awareness, trust, and first-experience quality, not pricing.', correct: false }
+    sc('Your app matches artists with small businesses. You have 500 artists, but only 50 businesses. The artists are getting bored and leaving. What do you do?', [
+      { label: 'Find even more great artists', outcome: 'Now even more people are fighting over the same 50 jobs.', correct: false },
+      { label: 'Put everything into finding businesses', outcome: 'That’s the side you’re missing. Make their first job free, and send your best artists.', correct: true },
+      { label: 'Cut your fee from 20% to 5%', outcome: 'The fee isn’t what’s keeping businesses away. Most have never heard of you.', correct: false }
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Platform Business Models', [
+    summaryCards('The Hotel Company With No Hotels', [
       { takeaway: 'Platforms scale exponentially, pipelines scale linearly', detail: 'Airbnb adds listings at zero marginal cost; Marriott adds hotels at $50-500M each. This fundamental difference explains why 7 of the 10 most valuable companies are platforms worth 2-10x traditional businesses.' },
       { takeaway: 'Cross-side network effects create winner-take-most markets', detail: 'Google (91% search), App Store (99% with Play Store), Facebook (75%+ social ad spend). Once network effects compound past critical mass, the moat becomes nearly impenetrable.' },
       { takeaway: 'Solving chicken-and-egg requires creative bootstrapping', detail: 'Seed one side (Uber hired drivers), start in a niche (Airbnb at events), subsidize (PayPal $10), or create standalone value (OpenTable restaurant management). Every platform must solve this to reach critical mass.' }
     ]),
     whatsNext(
-      'Platform Business Models',
+      'The Hotel Company With No Hotels',
       'Sustainability & Corporate Social Responsibility',
       'You\'ll learn why ESG (Environmental, Social, Governance) has become a $35 trillion investment category, how Patagonia built a $3 billion business around environmental mission, and why sustainability is becoming a competitive advantage rather than just a cost.',
       25
@@ -3809,14 +3783,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 21, Sustainability & Corporate Social Responsibility
   // ═══════════════════════════════════════════════════════════════
-  L(21,'Sustainability & Corporate Social Responsibility',45,[
+  L(21,'Don’t Buy This Jacket',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Sustainability & Corporate Social Responsibility',
-      'Patagonia\'s founder Yvon Chouinard gave away the entire $3 billion company to fight climate change. Yet Patagonia is more profitable than ever, its "Don\'t Buy This Jacket" anti-consumerism campaign actually increased sales by 30%. ESG (Environmental, Social, Governance) investing now controls $35+ trillion in assets. Sustainability isn\'t a cost anymore, it\'s becoming the defining competitive advantage of the 21st century.',
-      'By the end of this lesson, you\'ll understand the business case for sustainability, ESG frameworks, stakeholder capitalism vs. shareholder primacy, and how companies like Patagonia and Tesla prove that purpose and profit can compound together.',
+      'Don’t Buy This Jacket',
+      'In 2011, Patagonia ran a full page ad that said “Don’t Buy This Jacket.” The next year, its sales went up about 30%. How?',
+      'Learn why doing good can be good business, and how to spot a fake.',
       'ESG investment growth chart showing the rise from $22T to $35T+ in global assets under management',
-      { type: 'bars', title: 'ESG Assets Under Management (Global)', items: [{ label: '2016', value: 25, displayValue: '$22T', sprite: 'coin', explain: 'Twenty two trillion dollars was already screened this way in 2016, before most people had heard the letters ESG. So this bar is not a start from zero. It is a large pool of money that was already moving before any of the headlines you know about.' }, { label: '2018', value: 43, displayValue: '$30T', sprite: 'stack-cash', explain: 'Eight trillion dollars joined in two years, which is about twice the size of Germany\'s entire economy in a year. No law forced that move, so this jump is fund managers deciding on their own that unscreened companies were riskier than they looked.' }, { label: '2020', value: 61, displayValue: 'ESG Assets Under Management (Global)', sprite: 'bank', explain: 'The curve is still bending upward here, not flattening. Every fund that adds a screen has to start demanding emissions and board data from the companies it holds, which is why the EU disclosure rules in the lesson arrived after this bar rather than before it.' }, { label: '2024', value: 75, displayValue: '$40T+', sprite: 'rocket', explain: 'Forty trillion is roughly one dollar in three of all professionally managed money. That is the number that makes this a strategy lesson and not an ethics lesson: at one third, ESG stops being a group of buyers you can ignore and becomes a condition of getting funded.' }], footer: '$40+ trillion now managed with ESG criteria, 1/3 of all global assets', sentiment: 'positive', sprite: 'chart-up' }
+      { type: 'comparison', title: 'A Very Strange Ad', rows: [{ label: 'The ad said', value: '“Don’t buy this jacket”', explain: 'Fix the one you have. Making a new one uses a lot of water.' }, { label: 'People heard', value: '“They really mean it”', explain: 'So when they did need a jacket, they knew where to go.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Ignoring sustainability', detail: 'BP\'s Deepwater Horizon oil spill (2010) killed 11 workers, spilled 4.9 million barrels of oil, and destroyed Gulf Coast ecosystems. BP paid $65 billion in cleanup and fines. Market cap dropped from $180B to $96B, a $84B loss. The environmental and human cost was incalculable. Cutting corners on safety and environmental protection destroyed decades of shareholder value in a single event.' },
@@ -3827,30 +3801,29 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'The business case',
-      'ESG, Stakeholder Capitalism, and the Profit of Purpose',
+      'Do It for Real',
       [
-        'ESG means environmental, social and governance: rating a company beyond profit. $40+ trillion, one-third of global assets, follows it. Milton Friedman said (1970) only shareholders matter; the Business Roundtable disagreed in 2019, backing all stakeholders.',
-      'Harvard: high-ESG firms beat low-ESG by 4.8% yearly over 20 years. Nielsen: shoppers pay 10-40% more. Cone Communications: 70% of millennials take pay cuts. Regulatory fines drop 60%. Tesla and Beyond Meat innovated; Unilever\'s green brands grew 69% faster.'
+        'ESG grades a company on more than profit: the planet, how it treats people, and how honestly it’s run.',
+        'Do it for real, and people trust you. Fake it, and that’s greenwashing. Volkswagen sold “clean” cars that cheated on the pollution test. That has cost it over $30 billion.',
       ],
       [
-        { term: 'ESG', definition: 'Environmental, Social, and Governance, a framework for evaluating corporate behavior beyond financial metrics. Used by investors managing $40T+ in assets.', example: 'Tesla scores high on Environmental (EVs) but has faced Social criticism (factory conditions). ESG is multidimensional, excellence in one area doesn\'t compensate for failures in others.' },
+        { term: 'ESG', definition: 'Short for environmental, social and governance. It’s a grade for how a company acts, not just what it earns.', example: 'Does it pollute? Does it pay fairly? Does the boss tell the truth?' },
         { term: 'Stakeholder Capitalism', definition: 'The philosophy that companies should create value for all stakeholders (customers, employees, communities, environment, shareholders), not just shareholders.', example: 'Costco pays employees $17/hour minimum (above industry average) and has 6% annual turnover vs. 60%+ at competitors. Higher employee pay → better service → more loyal customers → higher shareholder returns.' },
-        { term: 'Greenwashing', definition: 'Misleading consumers about a company\'s environmental practices or the environmental benefits of a product. Increasingly penalized by regulators and consumers.', example: 'Volkswagen marketed "clean diesel" while secretly installing software to cheat emissions tests. The $30B scandal destroyed trust and proved greenwashing eventually destroys more value than it creates.' }
+        { term: 'Greenwashing', definition: 'Pretending to be good for the planet, so people will buy your stuff.', example: 'A bottle gets a green leaf on the label. It’s the same plastic as before.' }
       ],
       'ESG framework showing Environmental, Social, and Governance pillars with key metrics under each',
       undefined,
       BS21_DIAGRAM,
       {
-        hint: 'Press each of the three pillars. E, S and G are scored separately, so a company can look excellent on one pillar and be quietly failing another at the same time.',
-        recap: 'The 4.8 percent a year gap is not a reward for being nice. It is mostly the disasters that high-ESG companies never had. BP saved money by cutting safety and then handed over 65 billion dollars, and Volkswagen turned about 5 billion in clean diesel sales into 30 billion in fines. Lesson 13 said a brand is what people believe about you when you are not in the room. ESG is what is left of that belief once someone checks.',
+        recap: 'Doing good costs money now, and it pays you back in trust. Faking it is cheap now, and it can cost you everything.',
       }
     ),
     microCheck(
-      'Patagonia\'s "Don\'t Buy This Jacket" campaign, which told customers NOT to buy their product, actually increased sales by 30%. Why?',
-      ['Customers bought more because they were told not to', 'The campaign authentically demonstrated Patagonia\'s environmental values, deepening brand loyalty and attracting purpose-driven consumers willing to pay premium prices for a brand that shares their values', 'It was reverse psychology marketing', 'Patagonia\'s products improved that year'],
+      'Patagonia told people not to buy its jacket, and sales went up. What’s the best reason?',
+      ['People always do the opposite', 'People trusted that it really cared', 'The jackets had gotten a lot cheaper', 'Nobody read the ad all the way'],
       1,
-      'Correct! The campaign worked because it was authentic, Patagonia genuinely wanted less consumption and backed it with a repair/reuse program. Customers didn\'t buy despite the message; they bought BECAUSE of it. The campaign said "we care more about the planet than about your money", and that authenticity created the deepest form of brand loyalty. Purpose-driven brands don\'t need marketing tricks; their values ARE the marketing.',
-      'Authenticity is the key. Consumers can distinguish genuine purpose from marketing spin. Patagonia has decades of environmental action backing its messaging: 1% for the Planet, repair programs, recycled materials, and ultimately giving away the entire company. When a brand\'s actions match its words over decades, "Don\'t Buy This Jacket" becomes the ultimate trust signal.'
+      'It had been fixing old jackets for years. The ad matched what it really did.',
+      'It had been fixing old jackets for years. The ad matched what it really did.'
     ),
     interactiveGraph(
       'ESG performance',
@@ -3877,11 +3850,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 3, APPLY
-    fb('The framework for evaluating companies on Environmental, Social, and Governance criteria is called ___.', ['CSR', 'ESG', 'SDG', 'GRI'], 1),
-    q('Volkswagen marketed "clean diesel" while secretly cheating emissions tests. When exposed, the $30B scandal demonstrated:',
-      ['Diesel technology is flawed', 'Greenwashing destroys more value than it creates, the short-term sales benefit of false environmental claims is dwarfed by the regulatory fines, lawsuits, and trust destruction when the truth emerges', 'Environmental marketing never works', 'Consumers don\'t care about emissions'],
+    fb('Grading a company on the planet, its people and how it’s run is called ___.', ['CSR', 'ESG', 'SDG', 'GRI'], 1),
+    q('Volkswagen’s cars only ran clean during the test. When people found out, it cost over $30 billion. What’s the lesson?',
+      ['Never say anything about the planet', 'A fake promise costs more than none', 'The tests for cars are way too strict', 'Nobody really cares about dirty air'],
       1,
-      'Volkswagen\'s "clean diesel" fraud generated perhaps $5B in additional sales. The consequences: $30B in fines and settlements, criminal charges against executives, complete destruction of the company\'s environmental credibility, and years of brand recovery. Greenwashing ROI: spend $1 on deception, lose $6 when caught. Authenticity is the only sustainable strategy.'
+      'If it had said nothing, it would’ve sold a few less cars. The lie cost far more than that.'
     ),
     tr('Sustainability Strategy Essentials', [
       ['What is ESG and why does it matter?', 'Environmental, Social, Governance, a framework for evaluating corporate behavior beyond financials. $40T+ in assets managed using ESG criteria. High-ESG companies outperform by 4.8% annually over 20 years.', { stat: '$40T+, about one third of all managed assets', sprite: 'check-badge' }],
@@ -3896,26 +3869,26 @@ const lessons: PathwayLesson[] = [
       { s: 'Patagonia\'s "Don\'t Buy This Jacket" campaign decreased sales', a: false },
       { s: 'Greenwashing creates more value than authentic sustainability practices', a: false }
     ]),
-    m('Match the Sustainability Approach to Its Outcome', [
-      ['Patagonia (authentic purpose)', '$3B business, 30% sales increase from anti-consumption campaign'],
-      ['BP (cutting environmental corners)', '$65B in fines/cleanup, $84B market cap loss'],
-      ['Volkswagen (greenwashing)', '$30B scandal, criminal charges, trust destroyed'],
-      ['Unilever (Sustainable Living brands)', '69% faster growth than non-sustainable portfolio']
+    m('Which Company Did This?', [
+      ['Patagonia', 'Told people to fix their old jackets'],
+      ['BP', 'Spilled oil into the sea for 87 days'],
+      ['Volkswagen', 'Cheated on pollution tests'],
+      ['Unilever', 'Said its greener brands grew faster']
     ]),
-    sc('Your company\'s board is debating sustainability strategy. Option A: Minimum compliance with regulations. Option B: Comprehensive ESG program costing 3% of revenue. The CFO says B is too expensive. What do you recommend?', [
-      { label: 'Option A, minimum compliance keeps costs low and maximizes short-term profits', outcome: 'Minimum compliance exposes the company to maximum risk: one environmental incident, labor scandal, or governance failure could cost 10-50x what the ESG program would have cost. BP saved money on safety until Deepwater Horizon cost $65B. Risk avoidance alone justifies ESG investment.', correct: false },
-      { label: 'Option B, the 3% investment creates brand premium, attracts top talent, reduces regulatory risk, and drives innovation that pays for itself within 3-5 years', outcome: 'Excellent. The Harvard data shows ESG investment generates positive ROI through multiple compounding channels: 10-40% brand premium, 30-50% lower employee turnover, 60% fewer regulatory fines, and faster innovation. The 3% "cost" is actually the highest-ROI investment available, it generates returns across revenue, cost, risk, and talent simultaneously.', correct: true },
-      { label: 'Somewhere in between, selectively invest in the ESG areas most visible to customers', outcome: 'Better than minimum compliance, but selective ESG is vulnerable to greenwashing accusations. If you invest in visible Environmental initiatives but neglect Social (employee treatment) or Governance (board diversity), stakeholders will notice the inconsistency. ESG is holistic, partial adoption creates vulnerability.', correct: false }
+    sc('Your T-shirt company can do the minimum the law asks. Or it can spend 3% of sales on cleaner factories and fair pay. What do you pick?', [
+      { label: 'The minimum, because it’s cheaper', outcome: 'It is, today. But one bad video from your factory could cost a lot more than 3%.', correct: false },
+      { label: 'The 3%, and show people the proof', outcome: 'It costs real money now. In return, workers stay and customers trust you.', correct: true },
+      { label: 'Just put a green leaf on the tag', outcome: 'That’s greenwashing. When somebody checks, you lose more than you saved.', correct: false }
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Sustainability & Corporate Social Responsibility', [
+    summaryCards('Don’t Buy This Jacket', [
       { takeaway: 'ESG is a $40T+ investment movement, not charity', detail: 'One-third of all global assets are managed using ESG criteria. High-ESG companies outperform by 4.8% annually over 20 years. Sustainability is risk management, brand building, and competitive advantage.' },
       { takeaway: 'Purpose and profit compound together', detail: 'Patagonia: $3B business built on environmental mission. Unilever: Sustainable Living brands grew 69% faster. Purpose-driven companies attract premium-paying customers, top talent, and long-term investors.' },
       { takeaway: 'Greenwashing destroys more value than it creates', detail: 'Volkswagen spent $5B building a "clean diesel" brand, then lost $30B when the fraud was exposed. Authenticity is the only sustainable strategy, consumers and regulators eventually discover the truth.' }
     ]),
     whatsNext(
-      'Sustainability & Corporate Social Responsibility',
+      'Don’t Buy This Jacket',
       'Talent Strategy & Human Capital',
       'You\'ll learn why talent is the ultimate competitive advantage, how companies like Google and Netflix built culture-driven organizations, and why the right people strategy is worth more than any business strategy.',
       25
@@ -3941,14 +3914,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 22, Talent Strategy & Human Capital
   // ═══════════════════════════════════════════════════════════════
-  L(22,'Talent Strategy & Human Capital',45,[
+  L(22,'Would You Fight to Keep Them?',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Talent Strategy & Human Capital',
-      'Netflix\'s culture doc, "Freedom and Responsibility", has been viewed 20 million times and Silicon Valley calls it "the most important document to come out of the Valley." Netflix pays top-of-market salaries, has no vacation policy (unlimited PTO), and fires adequately performing employees ("we\'re a team, not a family"). This radical talent strategy helped Netflix grow from a DVD service to a $300 billion company. The right people, with the right culture, in the right structure, beat every other strategy.',
-      'By the end of this lesson, you\'ll understand employer branding, compensation strategy, culture architecture, and why talent strategy is the one strategy that makes all other strategies work.',
+      'Would You Fight to Keep Them?',
+      'Netflix bosses ask one question about each worker: “If they quit, would I fight to keep them?” If not, they’re let go with a big check.',
+      'Learn how companies find great people, and why good pay can be cheap.',
       'Talent strategy ROI showing how top performers produce 4-10x the output of average performers',
-      { type: 'bars', title: 'What a top performer is worth', items: [{ label: 'Average performer', value: 1, displayValue: '1x output', sprite: 'bar-chart', explain: 'This bar is set to 1 so everything else on the chart reads as a multiple of it. It is not a judgement on anyone, it is just the yardstick, and most of any company is built out of this bar.' }, { label: 'Top 10%', value: 4, displayValue: '4x output', sprite: 'chart-up', explain: 'Four times, not four percent more. One person in this band does the year\'s work of four average hires, so five of them cover what twenty average hires would, with one fifth of the meetings.' }, { label: 'Top 1%', value: 10, displayValue: '10x output', sprite: 'trophy', explain: 'Ten to one against the first bar. Pay this person triple and you are still buying their output at less than a third of what the average bar costs you per unit of work done.' }], footer: 'McKinsey: top performers produce 4 to 10x the output of an average performer.', sentiment: 'positive', sprite: 'ladder' }
+      { type: 'comparison', title: 'Two Ways to Run a Team', rows: [{ label: 'Like a family', value: 'You stay, no matter what', explain: 'It feels safe. But slow work can stay slow.' }, { label: 'Like a sports team', value: 'You earn your spot', explain: 'The team gets better. But it can feel scary.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Talent as cost center', detail: 'Yahoo in 2012 banned remote work, imposed rigid processes, and treated employees as interchangeable. Top engineers left for Google, Facebook, and startups that offered creative freedom. Yahoo\'s talent exodus directly caused product stagnation, no top engineers wanted to build Yahoo products. By 2017, Yahoo was sold to Verizon for $4.5B, a fraction of its $125B peak value.' },
@@ -3959,31 +3932,30 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Talent strategy',
-      'Building Organizations That Attract, Develop, and Retain the Best',
+      'Good People Are a Bargain',
       [
-        'McKinsey found top performers produce 4x the output of average workers in operational roles, 10x in creative or technical ones. Netflix pays top of market, often 2x the industry average, because one great hire beats ten adequate ones.',
-      'A strong employer brand, the reputation that draws applicants, compounds: Google gets 3 million applications a year, so it picks first. Culture is what you do, not what a poster says: reward what you claim to value.'
+        'The wrong hire costs a lot. So some companies pay extra for great people. A team full of them has high talent density.',
+        'It helps if people already want to work for you. That’s your employer brand. Google gets about 3 million applications a year, so it can be picky.',
       ],
       [
-        { term: 'Employer Brand', definition: 'A company\'s reputation as a place to work, the talent equivalent of consumer brand. Strong employer brands attract more, better applicants at lower cost.', example: 'Google receives 3M applications/year. Its employer brand (innovation, freedom, perks) is so strong that it spends less per hire than companies with weaker brands that must aggressively recruit.' },
+        { term: 'Employer Brand', definition: 'What people think it’s like to work for you.', example: 'Everyone wants a job at the ice cream shop, because the manager is so nice.' },
         { term: 'Culture Architecture', definition: 'The intentional design of organizational values, norms, incentives, and rituals that shape how people behave, decide, and collaborate.', example: 'Amazon\'s "Leadership Principles" (Customer Obsession, Bias for Action, etc.) aren\'t poster slogans, they\'re used in every hiring interview, performance review, and decision meeting.' },
         { term: 'Employee Value Proposition (EVP)', definition: 'The total package of benefits, opportunities, and experiences a company offers employees in exchange for their skills and commitment.', example: 'Netflix\'s EVP: top-of-market pay, unlimited PTO, creative freedom, work with the best people. In exchange: highest performance standards in the industry.' },
-        { term: 'Talent Density', definition: 'The proportion of high performers in an organization. Netflix argues that increasing talent density improves everyone\'s performance through higher standards and better collaboration.', example: 'A team of 5 A-players outperforms a team of 15 B-players because: less coordination overhead, higher standards, and each person raises the bar for others.' }
+        { term: 'Talent Density', definition: 'How much of a team is made of really great people.', example: 'A group project where every single person does their part.' }
       ],
       'Talent strategy flywheel: great culture → attracts top talent → builds great products → strengthens employer brand → attracts more talent',
       undefined,
       BS22_DIAGRAM,
       {
-        hint: 'The flywheel is pressable. Tap each of the four stages and say out loud what it hands to the next one, because a loop where one stage does not feed the next is only a list.',
-        recap: 'Carry one number out of this lesson: 4x to 10x. A top performer is not more expensive per unit of work, they are cheaper, which is why paying 2x is arithmetic rather than generosity. Lesson 9 drew the boxes on the org chart. This lesson is about who stands inside them, and a perfect structure staffed with adequate people ships adequate work.',
+        recap: 'Cheap workers can be expensive, and expensive ones can be cheap. Look at what you get, not just what you pay.',
       }
     ),
     microCheck(
-      'Netflix pays employees top-of-market salaries (often 2x industry average) and immediately replaces adequate performers with exceptional ones. This radical approach works because:',
-      ['Netflix has unlimited money', 'Top performers produce 4-10x the output of average performers, so paying 2x for a 4-10x productivity multiplier is the highest-ROI investment possible, and high talent density raises everyone\'s performance', 'Netflix employees work twice as hard', 'There are no adequate performers at Netflix'],
+      'A great worker does 4 times as much as an average one, and asks for double the pay. Is that a good deal?',
+      ['No, nobody is worth double the pay', 'Yes, you get 4 times the work for double', 'No, everyone should be paid the same', 'Only if they work twice as many hours'],
       1,
-      'Correct! If an A-player produces 4x the output of a B-player, paying them 2x is a bargain, you get 4x output for 2x cost, a net 2x return. Additionally, Netflix argues that high talent density creates a virtuous cycle: working with the best raises everyone\'s standards, creativity, and output. One mediocre performer lowers the standard for the entire team.',
-      'The math: a $300K engineer producing $1.2M in value is a better investment than a $150K engineer producing $300K in value. The A-player costs 2x but delivers 4x. Netflix optimizes for total value creation per employee, not cost minimization per employee. This counterintuitive approach is why Netflix has $300K+ revenue per employee.'
+      'Two average workers cost the same, and they’d do half as much.',
+      'Two average workers cost the same, and they’d do half as much.'
     ),
     interactiveGraph(
       'Talent economics',
@@ -4011,11 +3983,11 @@ const lessons: PathwayLesson[] = [
     ),
 
     // PHASE 3, APPLY
-    fb('Netflix\'s "keeper test" asks managers: "Would I fight to keep this person? If not, give them a generous ___."', ['warning', 'severance', 'performance plan', 'transfer'], 1),
-    q('Google invests $15B+ annually in employee compensation and benefits. This massive investment is justified because:',
-      ['Google is required to by law', 'Google generates $300K+ revenue per employee, the talent investment creates a flywheel: best compensation → attracts best talent → builds best products → generates most revenue → funds best compensation', 'Google has no alternatives', 'All tech companies spend this much'],
+    fb('When a company lets you go, the money it gives you is called ___.', ['warning', 'severance', 'performance plan', 'transfer'], 1),
+    q('Costco pays its workers more than most stores do. How can that save it money?',
+      ['It doesn’t have to pay any taxes', 'Fewer people quit, so it trains fewer', 'It can charge a lot more for its food', 'Its workers buy all of the groceries'],
       1,
-      'Google\'s talent flywheel: $15B+ in people investment attracts 3M applicants/year, giving Google first pick of global talent. Those hires build products generating $300K+ revenue per employee. The revenue funds next year\'s talent investment. This cycle compounds: better people → better products → more revenue → better people. It\'s the talent equivalent of Amazon\'s business flywheel.'
+      'Each time someone quits, you pay to find and train a new person. Happy workers don’t quit.'
     ),
     tr('Talent Strategy Essentials', [
       ['Why is paying 2x for top talent actually cheaper?', 'Top performers produce 4-10x the output of average performers. Paying 2x for 4-10x value creation yields a net 2-5x ROI. Cost per dollar of value created is LOWER for expensive A-players than for cheap B-players.', { stat: '2x the pay, 4x to 10x the work', sprite: 'calculator' }],
@@ -4030,26 +4002,26 @@ const lessons: PathwayLesson[] = [
       { s: 'Companies with diverse leadership teams are more likely to be profitable', a: true },
       { s: 'Netflix has an unlimited vacation policy with low performance standards', a: false }
     ]),
-    m('Match the Talent Strategy to the Company', [
-      ['Netflix', 'Top-of-market pay, "keeper test", no vacation policy'],
-      ['Google', '$15B+ people investment, 20% time, 3M applications/yr'],
-      ['Amazon', 'Leadership Principles used in every interview and review'],
-      ['Costco', 'Above-average pay → 6% turnover vs 60% industry average']
+    m('Which Company Is It?', [
+      ['Netflix', 'Only keeps people it would fight for'],
+      ['Google', 'Gets about 3 million applications a year'],
+      ['Amazon', 'Asks about its own rules in interviews'],
+      ['Costco', 'Pays well, so few people quit']
     ]),
-    sc('You\'re a VP of Engineering. Your best engineer (10x output) asks for a 40% raise, which would make them the highest-paid person on the team. HR says it would "disrupt pay equity." What do you do?', [
-      { label: 'Deny the raise, pay equity across the team is more important', outcome: 'You lose your best engineer to a competitor who pays market rate. Replacing a 10x engineer costs 12-24 months of recruiting plus lost productivity during transition. The cost of the raise ($60K/year) is trivial compared to the cost of losing them ($500K+ in replacement and lost output). Pay equity that drives away top talent is false economy.', correct: false },
-      { label: 'Give the raise, a 10x engineer at 40% higher pay still generates dramatically more value per dollar than any other team member, and losing them would cost 10x the raise amount', outcome: 'Excellent. Netflix\'s compensation philosophy: pay top of market for top performers, because the value multiple far exceeds the salary premium. A 10x engineer earning 40% more still has the highest ROI on the team. The "disruption" to pay equity is real but manageable, and far less disruptive than losing your best person.', correct: true },
-      { label: 'Counter-offer with 20% and a bigger title', outcome: 'A partial counter-offer when someone asks for 40% often feels insulting and signals that you don\'t fully value them. If the raise is justified by market rate and performance, meet it. If the engineer leaves over a 20% gap between what they asked and what you offered, you lost a 10x performer over $30K/year.', correct: false }
+    sc('Your best engineer wants a 40% raise. They’d make more than anyone else on the team, but they do the work of three people. What do you do?', [
+      { label: 'Say no, so that everyone’s pay stays the same', outcome: 'They leave. Now you need three people to do what they did.', correct: false },
+      { label: 'Say yes, and tell everyone how to earn one', outcome: 'You still get a great deal. And it’s fair, because everybody knows the rule.', correct: true },
+      { label: 'Offer 20% and a fancy new title', outcome: 'It sounds like you’re not sure about them. Another company is, and it pays the full 40%.', correct: false }
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Talent Strategy & Human Capital', [
+    summaryCards('Would You Fight to Keep Them?', [
       { takeaway: 'Top talent is the highest-ROI investment in business', detail: 'Top performers produce 4-10x average output. Paying 2x for 4-10x productivity is a net 2-5x return. Google\'s $15B annual people investment generates $300K+ revenue per employee, the flywheel works.' },
       { takeaway: 'Culture is what you DO, not what you SAY', detail: 'Netflix\'s culture doc works because it\'s enforced: top-of-market pay, the keeper test, and unlimited freedom with real accountability. Culture that isn\'t reflected in compensation, promotion, and termination decisions isn\'t culture, it\'s decoration.' },
       { takeaway: 'Retention is dramatically cheaper than replacement', detail: 'Replacing an employee costs 50-200% of salary. The #1 retention driver for top performers is meaningful work, followed by growth opportunities and manager quality. Invest in retention, not just recruitment.' }
     ]),
     whatsNext(
-      'Talent Strategy & Human Capital',
+      'Would You Fight to Keep Them?',
       'Product Strategy & Portfolio Management',
       'You\'ll learn how companies manage product portfolios, prioritize features with data, and make the kill-or-scale decisions that determine which products succeed, from Apple\'s radical product simplification to Google\'s famous product graveyard.',
       25
@@ -4075,14 +4047,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 23, Product Strategy & Portfolio Management
   // ═══════════════════════════════════════════════════════════════
-  L(23,'Product Strategy & Portfolio Management',45,[
+  L(23,'Four Boxes Saved Apple',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Product Strategy & Portfolio Management',
-      'When Steve Jobs returned to Apple in 1997, the company had 350 products. He killed 340 of them, cutting the product line to just 10, and Apple went from near-bankruptcy to the most valuable company on Earth ($3+ trillion). Meanwhile, Google has killed 290+ products (Reader, Inbox, Stadia, Google+), a product graveyard that cost billions. The difference between Apple and Google isn\'t innovation; it\'s product strategy, knowing what to build, what to kill, and what to scale.',
-      'By the end of this lesson, you\'ll master product portfolio frameworks (BCG Matrix, Product-Market Fit), feature prioritization methods (RICE, Kano Model), and the kill-or-scale decisions that separate product leaders from product graveyards.',
+      'Four Boxes Saved Apple',
+      'In 1997, Apple was almost broke, and it sold dozens of confusing computers. Steve Jobs drew four boxes and said to only make those.',
+      'Learn how to pick what to build, and what to stop building.',
       'Product portfolio matrix showing how products move through stages from question marks to stars to cash cows',
-      { type: 'flow', title: 'BCG Product Portfolio Matrix', nodes: [{ label: 'High growth, low share Stadia', value: '', sprite: 'question', explain: 'Fast market, almost no share: that combination is why Stadia looked tempting on paper. Cloud gaming was growing, Google spent more than 300 million dollars, and it still ended with a share too small to matter.' }, { label: 'iPhone', value: '', sprite: 'star', explain: 'One phone against forty models from Nokia, and Apple still took 92 percent of all smartphone profits with about 15 percent of the units. High growth plus high share is what a Star actually looks like.' }, { label: 'AWS', value: '', sprite: 'rocket', explain: 'AWS began as internal plumbing inside a bookstore and became the piece of Amazon that funds everything else. Growing fast while leading the market is rare, which is why one Star can carry an entire portfolio.' }, { label: 'Low growth, low share iPod', value: '', sprite: 'chart-down', explain: 'The iPod did not fail, the iPhone ate it. Once a newer product does the same job, the old one drops into the bottom corner, and every dollar it holds is a dollar the newer one could be using.' }, { label: 'Search', value: '', sprite: 'coin', explain: 'Search barely grows in share any more, and that is fine: it is the box that pays for everything else. Dominant share with slow growth means steady cash, and that cash is what paid for the 290 plus experiments Google later shut down.' }], footer: 'Apple killed 340 products → $3T. Google killed 290+ → graveyard.', sprite: 'compass' }
+      { type: 'comparison', title: 'The Four Boxes', rows: [{ label: 'Desktop for everyone', value: 'iMac', explain: 'The bright, see-through one.' }, { label: 'Desktop for pros', value: 'Power Mac', explain: 'For people who make movies and music.' }, { label: 'Laptop for everyone', value: 'iBook', explain: 'It came with a handle.' }, { label: 'Laptop for pros', value: 'PowerBook', explain: 'For people who work on planes.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'No product strategy', detail: 'Google has killed 290+ products including beloved ones like Google Reader, Inbox, and Stadia. Each killed product erodes user trust, consumers and developers now hesitate to adopt new Google products because they expect Google to abandon them. The "Google Graveyard" meme costs Google incalculable brand damage and developer ecosystem loyalty. Stadia alone cost $300M+ in development before being shut down.' },
@@ -4093,13 +4065,13 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Product portfolio',
-      'The BCG Matrix, Product-Market Fit, and the Art of Saying No',
+      'Sort What You Sell',
       [
-        'The BCG matrix (Boston Consulting Group) sorts products by market growth and share. Stars grow fast: iPhone in 2010. Cash cows fund them: Google Search, Microsoft Office. Question marks: Google Stadia, Amazon Fire Phone. Dogs: iPod after iPhone.',
-      'Product market fit means strong demand. Sean Ellis\'s test: fit exists when 40% would be very disappointed to lose the product. Ignore sunk costs, even $100M spent. Google killed Stadia after $300M+. Apple keeps 10 products.'
+        'Ask two things about each product. Is its market growing? Are you winning? That’s the BCG matrix. It sorts products into stars, cash cows, question marks and dogs.',
+        'Cash cows are boring, but they pay for everything. Use that money to grow your stars.',
       ],
       [
-        { term: 'BCG Matrix', definition: 'A 2x2 framework classifying products by market growth rate and relative market share into Stars, Cash Cows, Question Marks, and Dogs, guiding investment, harvesting, and divestment decisions.', example: 'Amazon\'s portfolio: AWS is a Star (high growth, dominant share), Amazon Prime is a Cash Cow (steady revenue, high retention), Amazon Fire Phone was a Dog (killed after $170M write-off).' },
+        { term: 'BCG Matrix', definition: 'Four boxes that sort products by how fast the market is growing, and if you’re winning in it.', example: 'At your snack stand, cookies always sell. Smoothies are taking off. Nobody has touched the carrot chips.' },
         { term: 'Product-Market Fit', definition: 'The degree to which a product satisfies strong market demand. The #1 predictor of startup success. Without it, no amount of marketing or funding can create sustainable growth.', example: 'Slack achieved PMF when it grew from 8,000 to 500,000 daily active users in 8 months with zero marketing spend. The product was so useful that users pulled it into their organizations.' },
         { term: 'RICE Framework', definition: 'Reach × Impact × Confidence ÷ Effort, a feature prioritization scoring system that quantifies which features deliver the most value per unit of development effort.', example: 'A feature reaching 10K users (Reach), with high impact (3/3), 80% confidence, requiring 2 person-months of effort scores: (10000 × 3 × 0.8) / 2 = 12,000. Compare scores across features to prioritize.' },
         { term: 'Sunk Cost Fallacy', definition: 'The tendency to continue investing in a failing project because of previously invested resources, rather than evaluating future expected value independently.', example: 'Google invested $300M+ in Stadia. The sunk cost fallacy would say "keep going, we\'ve invested too much to quit." The correct decision: kill it, because future ROI is negative regardless of past spending.' }
@@ -4109,11 +4081,11 @@ const lessons: PathwayLesson[] = [
       BS23_DIAGRAM
     ),
     microCheck(
-      'Steve Jobs returned to Apple in 1997 and cut the product line from 350 products to just 10. This radical product pruning strategy worked because:',
-      ['Apple couldn\'t afford to make 350 products', 'Extreme focus concentrated all engineering talent, marketing budget, and leadership attention on 10 products that could each be world-class, creating category-defining quality that 350 mediocre products could never achieve', 'Customers only wanted 10 products', 'The other 340 products were all unprofitable'],
+      'Apple went from dozens of computers to four. Why did that help so much?',
+      ['It saved a whole lot of money on cardboard boxes', 'Its best people worked on just a few things', 'Customers only ever want four things', 'The other computers didn’t turn on'],
       1,
-      'Correct! Focus is a force multiplier. With 350 products, Apple\'s best engineers were spread across dozens of mediocre projects. With 10 products, every product got Apple\'s best talent, biggest budget, and deepest attention. The result: each product became category-defining (iPod, iPhone, iPad, MacBook). Strategy is as much about what you choose NOT to do as what you choose to do.',
-      'The math of focus: 10,000 engineers across 350 products = ~29 engineers per product. 10,000 engineers across 10 products = 1,000 engineers per product. The quality difference between 29 engineers and 1,000 engineers on a single product is exponential, not linear. Focus doesn\'t just improve products, it transforms them from adequate to extraordinary.'
+      'Dozens of okay computers turned into four great ones. People could finally tell which one to buy.',
+      'Dozens of okay computers turned into four great ones. People could finally tell which one to buy.'
     ),
     interactiveGraph(
       'Feature prioritization',
@@ -4142,10 +4114,10 @@ const lessons: PathwayLesson[] = [
     // Additional teaching
     teachingSlide(
       'Kill or scale',
-      'The Discipline of Product Portfolio Decisions',
+      'Letting Go Is Hard',
       [
-        'Killing a losing product frees people for winners: Google\'s Stadia used 1,000+ engineers who could have built YouTube, Cloud or AI. Jeff Bezos calls launching reversible. Apple and Amazon review every product quarterly and cut the weaker one.',
-      'Scaling too early is the #1 startup killer (Startup Genome Project). Ready to scale: 40% very disappointed, month-6 retention above 25% for consumer, 80%+ for SaaS. Not ready: retention falling, or NPS, customer loyalty score, below 30.'
+        'You spent $100 on a game you hate. Should you keep playing, since you paid? No. That money is gone either way.',
+        'Companies do this with millions. Google spent years on Stadia, its game service, before it shut it down.',
       ],
       [
         { term: 'Premature Scaling', definition: 'Investing heavily in growth (hiring, marketing, infrastructure) before achieving Product-Market Fit, the #1 cause of startup failure according to the Startup Genome Project.', example: 'Webvan raised $375M and built massive warehouse infrastructure before proving grocery delivery demand. They scaled logistics before achieving PMF and burned through cash, leading to bankruptcy.' },
@@ -4155,8 +4127,7 @@ const lessons: PathwayLesson[] = [
       undefined,
       BS23_DIAGRAM2,
       {
-        hint: 'Press each row of this board: scale, kill, rebalance. Behind every one is the number that tells you which of the three you are actually looking at.',
-        recap: 'The whole board runs on one rule: judge a product by the next dollar, never the last one. The 300 million already spent on Stadia was gone either way, so the only live question was whether the following 300 million would come back. The plan you built in the lesson 10 capstone decided where resources went; the quarterly review is the habit that takes them back before a Dog quietly eats a Star budget.',
+        recap: 'Saying yes to everything means doing nothing well. Pick a few things, and let the rest go, even if you paid for them.',
       }
     ),
 
@@ -4181,21 +4152,21 @@ const lessons: PathwayLesson[] = [
         { myth: 'Product-Market Fit is binary, you either have it or you don\'t', truth: 'PMF exists on a spectrum and varies by segment. A product can have strong PMF with power users and weak PMF with casual users. The key is identifying WHERE you have PMF and doubling down on those segments.', explanation: 'Superhuman found 58% PMF overall, but when segmented, some user types scored 70%+ while others scored below 30%. They focused exclusively on the high-PMF segments, creating fanatical users who evangelized the product.' }
       ]
     ),
-    fb('The BCG Matrix classifies products with high market share in low-growth markets as ___.', ['Stars', 'Cash Cows', 'Question Marks', 'Dogs'], 1),
-    sc('You\'re a product VP at a tech company. Your flagship product (70% of revenue) is growing 5% annually. A new product (5% of revenue) is growing 80% annually but isn\'t profitable yet. Your CEO wants to cut the new product\'s budget to boost this quarter\'s earnings. What do you recommend?', [
-      { label: 'Cut the new product\'s budget, the flagship is proven and profitable', outcome: 'This is the classic cash cow trap. A 5% growth flagship will eventually stagnate. Cutting the 80%-growth product to boost quarterly earnings sacrifices the future for the present. Kodak did exactly this, milking film profits while cutting digital camera investment, and went bankrupt.', correct: false },
-      { label: 'Protect the new product\'s budget, an 80%-growth product with clear market demand is the company\'s future, and the flagship\'s cash flows should fund it. Use the BCG Matrix: the flagship is a Cash Cow that should fund the Star.', outcome: 'Excellent. This is the BCG Matrix in action: Cash Cows (flagship, 70% revenue, low growth) exist to fund Stars (new product, 80% growth). Amazon used AWS profits to fund Alexa, Prime Video, and healthcare. The cash cow\'s job is to generate the cash that feeds tomorrow\'s growth engines.', correct: true },
-      { label: 'Split the difference, give both products equal budgets', outcome: 'Equal budgets for unequal growth rates is poor capital allocation. The 80%-growth product needs aggressive investment to capture market share before competitors catch up. The 5%-growth flagship needs maintenance investment, not growth investment. Capital should follow opportunity, not be distributed equally.', correct: false }
+    fb('It’s not growing much, but it makes lots of money every year. That’s a ___.', ['star', 'cash cow', 'question mark', 'dog'], 1),
+    sc('Your old app makes 70% of your money, and grows 5% a year. Your new one is small and loses money, but grows 80% a year. Your boss wants to cut the new one. What do you say?', [
+      { label: 'Cut it, the old app pays the bills', outcome: 'This year looks great. In five years, you have one old app and nothing new.', correct: false },
+      { label: 'Keep it, and let the old app pay for it', outcome: 'That’s what a cash cow is for. It feeds the next star.', correct: true },
+      { label: 'Give both apps the same amount', outcome: 'The old one doesn’t need it, and the new one needs more.', correct: false }
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Product Strategy & Portfolio Management', [
+    summaryCards('Four Boxes Saved Apple', [
       { takeaway: 'Focus beats breadth, Apple killed 340 products to become a $3T company', detail: 'Product strategy is the discipline of saying no. Every product you keep that isn\'t exceptional consumes resources that could make another product extraordinary. Fewer products with deeper investment creates more value than many products with shallow investment.' },
       { takeaway: 'The BCG Matrix guides portfolio investment decisions', detail: 'Stars (invest aggressively), Cash Cows (harvest to fund Stars), Question Marks (bet selectively), Dogs (divest). The most common mistake: over-investing in Cash Cows and under-investing in Stars.' },
       { takeaway: 'Kill decisions create more value than build decisions', detail: 'Every failing product consumes engineering talent, management attention, and brand equity. Google\'s Stadia consumed 1,000+ engineers for years. The courage to kill fast and reallocate resources to winners is the highest-leverage product leadership skill.' }
     ]),
     whatsNext(
-      'Product Strategy & Portfolio Management',
+      'Four Boxes Saved Apple',
       'Strategic Finance for Business Leaders',
       'You\'ll learn how CEOs and CFOs use financial strategy as a competitive weapon, from capital allocation and share buybacks to financial engineering and the metrics that Wall Street actually cares about.',
       25
@@ -4221,14 +4192,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 24, Strategic Finance for Business Leaders
   // ═══════════════════════════════════════════════════════════════
-  L(24,'Strategic Finance for Business Leaders',45,[
+  L(24,'Why Does Apple Buy Itself?',45,[
     // PHASE 1, HOOK
     hookOpener(
-      'Strategic Finance for Business Leaders',
-      'Apple holds $162 billion in cash reserves, more than the GDP of 130 countries. Yet instead of building factories or acquiring companies, Apple spent $600 billion on share buybacks over the past decade, making it the largest stock buyback program in history. This single financial decision increased earnings per share by 60% without selling a single additional iPhone. Strategic finance isn\'t accounting, it\'s using money as a weapon to create competitive advantage and shareholder value.',
-      'By the end of this lesson, you\'ll understand capital allocation strategy, the power of financial leverage, how Wall Street evaluates companies, and why the best CEOs are often the best capital allocators, from Apple\'s buyback machine to Berkshire Hathaway\'s insurance float.',
+      'Why Does Apple Buy Itself?',
+      'Apple has spent over $600 billion buying its own shares. That’s enough to buy almost any company on Earth. Why buy yourself?',
+      'Learn the five things a boss can do with extra money.',
       'Capital allocation comparison showing how different strategies compound shareholder value over time',
-      { type: 'comparison', title: 'Apple Share Buybacks: $600B in a Decade', rows: [{ label: '$600B+', value: '$100B', explain: 'The 600 billion is the ten year total and the 100 billion is roughly one year of it. Apple retires more of itself in twelve months than most companies in the S&P 500 are worth in total.' }, { label: 'EPS increased 60%', value: 'without selling more iPhones', explain: 'Revenue only grew about 30 percent in the same stretch. The other half of the EPS gain came from there simply being 35 percent fewer shares left to split the profit among.' }], footer: 'Financial engineering as competitive weapon', sentiment: 'positive' }
+      { type: 'comparison', title: 'What Else Could It Do?', rows: [{ label: 'Make more things', value: 'New phones, new factories', explain: 'It does this too.' }, { label: 'Buy another company', value: 'It mostly buys small ones', explain: 'Big deals often go badly.' }, { label: 'Buy its own shares', value: '$600 billion', explain: 'This is where most of the extra money went.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Poor capital allocation', detail: 'GE under Jeff Immelt (2001-2017) destroyed $150 billion in shareholder value through a series of terrible capital allocation decisions: overpaying for acquisitions (Alstom at $10.6B, wrote off most of it), expanding into financial services right before the 2008 crisis, and failing to invest in GE\'s industrial core. GE went from the most valuable company in the world ($600B) to a broken-up shell ($100B). The CEO\'s most important job is allocating capital, and Immelt misallocated it catastrophically.' },
@@ -4239,28 +4210,27 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Capital allocation',
-      'How Great CEOs Use Money as a Competitive Weapon',
+      'Five Things to Do With Money',
       [
-        'Capital allocation is the CEO\'s most important job, deciding where to deploy the company\'s cash. The five options: (1) Reinvest in the business (R&D, capacity, marketing), (2) Acquisitions (buy companies), (3) Pay dividends (return cash to shareholders), (4) Buy back shares (reduce share count, increase EPS), (5) Pay down debt (reduce leverage). Each option has different risk/return profiles, and the best CEOs are essentially chief capital allocators. Warren Buffett: "CEOs who recognize this develop the allocation skill, and those who don\'t rarely recognize their deficiency."',
-        'Share buybacks are the most misunderstood tool in corporate finance. When Apple buys back $100B in shares, it reduces the number of outstanding shares by ~5%. This means each remaining share represents a larger ownership stake in the company, earnings per share (EPS) increases even if total earnings stay flat. Apple\'s revenue grew ~30% over the last decade, but EPS grew ~60%, the extra 30% came from buybacks reducing the denominator. Buybacks are most effective when shares are undervalued (buying $1 of value for $0.70) and least effective when shares are overvalued (buying $0.70 of value for $1).',
-        'Financial leverage (debt) amplifies both returns and risk. If a company earns 15% return on invested capital (ROIC) and borrows at 5% interest, the 10% spread creates value, every borrowed dollar generates 10 cents of excess return. This is why private equity firms use leverage: buy a company with 30% equity and 70% debt, improve operations, and the 15% total return becomes a 40%+ equity return due to leverage. The risk: if returns fall below the cost of debt, leverage destroys value exponentially. Leverage is the financial equivalent of a double-edged sword, it magnifies both brilliance and stupidity.'
+        'With extra money, a boss can grow the business, buy another one, pay off debt, pay the owners, or buy back shares.',
+        'See what $1 earns inside the business: its ROIC (return on invested capital). If it’s high, grow. If not, a share buyback leaves fewer shares, so each one owns more.',
       ],
       [
-        { term: 'ROIC (Return on Invested Capital)', definition: 'Net operating profit after taxes divided by total invested capital. Measures how efficiently a company turns investment into profit. The single most important financial metric for evaluating management quality.', example: 'Apple\'s ROIC is 50%+, meaning every dollar invested in Apple generates $0.50+ in annual profit. Walmart\'s ROIC is ~15%. The difference explains why Apple is worth $3T and Walmart is worth $500B despite Walmart having higher revenue.' },
-        { term: 'Share Buyback', definition: 'A company purchasing its own shares on the open market, reducing shares outstanding and increasing each remaining share\'s ownership percentage. Effectively returns cash to shareholders while increasing EPS.', example: 'Apple spent $600B on buybacks over 10 years, reducing shares outstanding by ~35%. This increased EPS by ~60% beyond what revenue growth alone would have produced, pure financial engineering creating shareholder value.' },
+        { term: 'ROIC (Return on Invested Capital)', definition: 'For each $100 put into the business, how much profit comes back each year.', example: 'You spend $100 on a popcorn machine, and it earns $15 a year. That’s 15%.' },
+        { term: 'Share Buyback', definition: 'A company buys its own shares and gets rid of them, so the rest own more.', example: 'Four friends own a boat. Three buy out the fourth. Now each one owns a third.' },
         { term: 'WACC (Weighted Average Cost of Capital)', definition: 'The blended cost of a company\'s debt and equity financing, weighted by the proportion of each. Represents the minimum return a company must earn to create value.', example: 'If a company\'s WACC is 10%, any project returning above 10% creates value, and any project below 10% destroys value. Apple\'s low WACC (~9%) means it can profitably invest in projects many competitors cannot.' },
-        { term: 'Insurance Float', definition: 'Cash collected from insurance premiums that is held until claims are paid. Acts as free borrowed capital that can be invested for returns. Berkshire Hathaway\'s key competitive advantage.', example: 'Berkshire\'s insurance float is $160B+, essentially a $160B interest-free loan that Buffett invests in stocks and acquisitions. The float grows as the insurance business grows, creating a compounding capital advantage.' }
+        { term: 'Insurance Float', definition: 'Cash collected from insurance premiums that is held until claims are paid. Acts as free borrowed capital that can be invested for returns. Berkshire Hathaway\'s key competitive advantage.', example: 'Berkshire\'s insurance float is $160B+, essentially a $160B interest-free loan that it invests in stocks and other companies. The float grows as the insurance business grows, creating a compounding capital advantage.' }
       ],
       'Capital allocation decision tree showing the five deployment options and when each creates the most value',
       undefined,
       BS24_DIAGRAM
     ),
     microCheck(
-      'Apple spent $600 billion on share buybacks over the past decade. This financial strategy worked because:',
-      ['Apple had nothing else to spend money on', 'Buybacks reduced shares outstanding by ~35%, increasing each remaining share\'s ownership stake, EPS grew 60% while revenue grew only 30%, with the extra 30% coming purely from the reduced share count denominator', 'Buybacks artificially inflate stock price', 'All companies should do buybacks'],
+      'A company makes $100 and has 100 shares. It buys back 20 of them, and still makes $100. What’s the profit for each share now?',
+      ['It’s still $1', 'It’s up to $1.25', 'It’s down to 80 cents', 'It’s doubled to $2'],
       1,
-      'Correct! Share buybacks are math: EPS = Earnings / Shares. If you reduce Shares by 35%, EPS increases by ~54% even with zero earnings growth. Apple combined revenue growth (30%) with share reduction (35%) to produce 60%+ EPS growth, creating enormous shareholder value through disciplined capital allocation.',
-      'Buybacks work best when shares are undervalued. If Apple\'s intrinsic value is $200/share and it buys back at $150/share, it\'s buying $1 of value for $0.75. But buybacks at overvalued prices destroy value: buying $0.75 of value for $1. Apple\'s buyback program succeeded because the company was consistently generating more cash than it needed for operations and its shares were reasonably priced relative to earnings power.'
+      '$100 split between 80 shares is $1.25 each. The company didn’t sell one more thing.',
+      '$100 split between 80 shares is $1.25 each. The company didn’t sell one more thing.'
     ),
     interactiveGraph(
       'Financial leverage',
@@ -4289,23 +4259,21 @@ const lessons: PathwayLesson[] = [
     // Additional teaching
     teachingSlide(
       'Wall Street metrics',
-      'What Investors Actually Care About',
+      'What Investors Look At',
       [
-        'Wall Street evaluates companies on a hierarchy of financial metrics, and understanding this hierarchy is essential for business leaders. Revenue growth shows market demand. Gross margin shows pricing power and cost efficiency. Operating margin shows business model quality. Free cash flow (FCF) shows actual cash generated after all expenses and capital investments. ROIC shows how efficiently capital is deployed. EPS growth shows per-share value creation. The best companies excel at all levels: high revenue growth + expanding margins + strong FCF + high ROIC = compounding machine.',
-        'The most important metric varies by company stage. For early-stage startups, investors prioritize revenue growth and unit economics (LTV/CAC). For growth-stage companies, the focus shifts to gross margin expansion and path to profitability. For mature companies, free cash flow and capital return (dividends + buybacks) dominate. Companies that misunderstand which metrics matter at their stage make strategic errors: early-stage companies cutting growth to show profitability, or mature companies pursuing growth at the expense of cash flow.',
-        'Valuation multiples translate financial performance into stock price. P/E ratio (Price/Earnings) is the most common: Apple at 30x P/E means investors pay $30 for every $1 of earnings. P/S ratio (Price/Sales) is used for unprofitable companies. EV/EBITDA normalizes for capital structure differences. The key insight: multiples reflect growth expectations. A company growing earnings 30% annually might trade at 40x P/E, while one growing 5% trades at 12x P/E. Financial strategy that accelerates growth (and thus multiples) creates disproportionate shareholder value, a 1% improvement in growth rate can increase valuation by 20%+.'
+        'For a new company, it’s unit economics (LTV/CAC): does each customer pay back more than they cost?',
+        'For a big one, it’s free cash flow (FCF), the cash left after the bills. A P/E ratio is what people pay for $1 of profit.',
       ],
       [
-        { term: 'Free Cash Flow (FCF)', definition: 'Operating cash flow minus capital expenditures, the actual cash a business generates after funding operations and maintenance. The truest measure of financial health because it can\'t be manipulated by accounting tricks.', example: 'Amazon had negative earnings for years but generated positive FCF by collecting cash from customers before paying suppliers. Bezos optimized for FCF, not earnings, a distinction that confused Wall Street but created $1.8T in value.' },
-        { term: 'P/E Ratio', definition: 'Stock price divided by earnings per share, the most common valuation metric. Tells you how much investors pay for each dollar of earnings. Higher P/E = higher growth expectations.', example: 'Nvidia trades at 60x P/E because investors expect AI-driven earnings to grow 50%+ annually. Coca-Cola trades at 25x P/E because growth is steady but slow (~5%). The P/E difference reflects expected future growth, not current quality.' },
-        { term: 'Unit Economics (LTV/CAC)', definition: 'Lifetime Value / Customer Acquisition Cost, the ratio of revenue generated by a customer over their lifetime to the cost of acquiring that customer. Healthy ratio: 3:1 or higher.', example: 'Netflix spends ~$50 to acquire a subscriber who pays $15/month for 4 years = $720 LTV. LTV/CAC = 14:1, exceptional unit economics that justify aggressive growth spending.' }
+        { term: 'Free Cash Flow (FCF)', definition: 'The cash that’s left after paying for everything, even new machines.', example: 'You earn $100, and spend $60 on food and a new bike tire. You have $40 left.' },
+        { term: 'P/E Ratio', definition: 'The share price divided by the profit for each share.', example: 'A share costs $30 and earns $1 a year. Its P/E is 30.' },
+        { term: 'Unit Economics (LTV/CAC)', definition: 'What one customer brings you, compared with what it cost to win them.', example: 'You spend $10 to win a customer who pays you $40. That’s 4 to 1.' }
       ],
       'Financial metrics hierarchy showing how revenue, margins, FCF, and ROIC build upon each other to create shareholder value',
       undefined,
       BS24_DIAGRAM2,
       {
-        hint: 'Press each band of the hierarchy, from Revenue Growth at the bottom up to ROIC. Each one is only worth believing if the band under it is real.',
-        recap: 'These four are not a scoreboard, they are a chain. Revenue is what customers handed you, margins are what the pricing power from lesson 12 let you keep, free cash flow is what survives paying to run the machine, and ROIC asks what every invested dollar gave back. Apple returns about 50 cents on the dollar and Walmart 15, which is the whole reason Apple is worth 3 trillion on less revenue.',
+        recap: 'Spend on whatever earns the most. When nothing inside the company beats it, give the money back to the owners.',
       }
     ),
 
@@ -4333,22 +4301,22 @@ const lessons: PathwayLesson[] = [
       'You allocated $8B optimally: $3B in high-ROIC R&D, $1B in a strategic bolt-on acquisition, $2B in share buybacks at fair value, and then opportunistically deployed the final $2B in buybacks at a 25% discount. This combination maximizes long-term value creation by investing in growth, returning cash efficiently, and being opportunistic with capital allocation. Total expected value created: $2B+ above alternatives.',
       'Capital allocation is the CEO\'s highest-leverage activity. Every dollar has an opportunity cost, and the best CEOs constantly compare the return on each deployment option. The hierarchy: (1) High-ROIC internal investments, (2) Undervalued share buybacks, (3) Strategic acquisitions at fair prices, (4) Dividends, (5) Cash reserves. The order changes based on relative valuations and opportunities, great capital allocators are opportunistic, not formulaic.'
     ),
-    fb('The financial metric that measures how efficiently a company turns invested capital into profit is called ___.', ['P/E Ratio', 'ROIC', 'Market Cap', 'Revenue'], 1),
-    m('Match the Financial Strategy to the Company', [
-      ['Apple', '$600B in share buybacks, EPS grew 60% on 30% revenue growth'],
-      ['Berkshire Hathaway', 'Insurance float as free leverage, $160B+ invested at zero cost'],
-      ['GE (under Immelt)', '$150B in shareholder value destroyed through poor acquisitions'],
-      ['Amazon', 'Optimized FCF over earnings, funded growth through working capital advantage']
+    fb('You put $100 into a machine, and it earns $15 a year. That 15% is your ___.', ['P/E Ratio', 'ROIC', 'Market Cap', 'Revenue'], 1),
+    m('Who Used Their Money This Way?', [
+      ['Apple', 'Spent over $600 billion on its own shares'],
+      ['Berkshire Hathaway', 'Invests insurance money until claims come in'],
+      ['GE', 'Bought the wrong companies for too much'],
+      ['Amazon', 'Cared about cash more than profit']
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Strategic Finance for Business Leaders', [
+    summaryCards('Why Does Apple Buy Itself?', [
       { takeaway: 'Capital allocation is the CEO\'s most important job', detail: 'Every dollar of free cash flow must be deployed at the highest possible return. The five options, reinvest, acquire, buy back shares, pay dividends, hold cash, have vastly different risk/return profiles. Great capital allocators (Buffett, Cook) create billions in value; poor ones (Immelt) destroy it.' },
       { takeaway: 'Financial leverage amplifies everything, brilliance and stupidity alike', detail: 'Debt creates value when ROIC exceeds cost of debt (the positive spread accrues to equity). Debt destroys value when returns fall below debt costs. Optimal capital structure maximizes tax shield while maintaining financial flexibility.' },
       { takeaway: 'Wall Street values growth expectations, not just current performance', detail: 'A 1% improvement in growth rate can increase valuation by 20%+ through multiple expansion. Financial strategy that accelerates growth (R&D, strategic acquisitions) creates disproportionate shareholder value through both earnings growth AND multiple expansion.' }
     ]),
     whatsNext(
-      'Strategic Finance for Business Leaders',
+      'Why Does Apple Buy Itself?',
       'Business Strategy Advanced Capstone',
       'You\'ll synthesize everything you\'ve learned across 24 lessons into a comprehensive strategic analysis, combining competitive strategy, product management, financial engineering, and organizational design into a unified framework for building enduring businesses.',
       30
@@ -4374,14 +4342,14 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 25, Business Strategy Advanced Capstone
   // ═══════════════════════════════════════════════════════════════
-  L(25,'Business Strategy Advanced Capstone',50,[
+  L(25,'The Circle on the Napkin',50,[
     // PHASE 1, HOOK
     hookOpener(
-      'Business Strategy Advanced Capstone',
-      'In 2007, Nokia had 50% global smartphone market share, $110 billion in revenue, and 130,000 employees. Seven years later, it sold its phone division to Microsoft for $7.2 billion, a 95% destruction of shareholder value. In the same period, Apple went from 0% smartphone market share to capturing 92% of global smartphone PROFITS. Two companies, same industry, opposite outcomes, entirely determined by strategic choices. This capstone synthesizes every strategic framework you\'ve learned into a unified lens for understanding why some companies endure while others perish.',
-      'By the end of this capstone, you\'ll demonstrate mastery of competitive strategy, product management, financial engineering, organizational design, and strategic synthesis, applying all 24 lessons to analyze complex business scenarios that test every dimension of strategic thinking.',
+      'The Circle on the Napkin',
+      'In 2001, Amazon’s stock had lost over 90% of its value. Jeff Bezos sketched a circle on a napkin. Amazon still runs on that circle.',
+      'Learn how the parts of a company can push each other forward.',
       'Strategic synthesis diagram showing how all strategy frameworks interconnect to create durable competitive advantage',
-      { type: 'flow', title: 'Strategic Synthesis: The Complete Framework', nodes: [{ label: 'Durable advantage', value: '', sprite: 'shield', explain: 'This is the only box that is an outcome, the other five are inputs that produce it. Nokia held 50% of the smartphone market in 2007 and none of it was durable, because share is a result you can lose in seven years, not an advantage you own.' }, { label: 'Competitive Strategy', value: '', sprite: 'target', explain: 'Nokia looked at the iPhone in 2007 and called it a niche product. That one read set the next seven years, because everything you build after it assumes your answer about who you are fighting was right.' }, { label: 'Product Portfolio', value: '', sprite: 'pie-slice', explain: 'Nokia shipped dozens of phone models the year Apple shipped one. Spread the same engineers across dozens of devices and no single device gets the whole team, which is how a company ends up with a catalog and no flagship.' }, { label: 'Financial Engineering', value: '', sprite: 'calculator', explain: 'Apple has returned roughly $600 billion to shareholders through buybacks while earning above 50% on the capital it kept. Finance is a lever here, not the scoreboard, and it only pays out when the other five boxes are already working.' }, { label: 'Org Design', value: '', sprite: 'arrow-split', explain: 'Apple runs one functional organization, so the hardware people and the software people share a boss and an argument about the touchscreen gets settled. Nokia ran separate towers, so the same argument got scheduled.' }, { label: 'Innovation & Scale', value: '', sprite: 'rocket', explain: 'Apple ended this stretch worth over $3 trillion while selling about 15% of the world\'s phones. Scale here is not units shipped, it is how far one good idea travels once the other five boxes carry it.' }], footer: 'Nokia: 50% share → sold for $7.2B. Apple: 0% share → $3T. Strategy is everything.', sprite: 'network' }
+      { type: 'flow', title: 'The Circle', nodes: [{ label: 'Lower prices', value: 'Shoppers love it', sprite: 'price-tag', explain: 'This is where the push starts.' }, { label: 'More shoppers', value: 'So sellers want in', sprite: 'crowd', explain: 'Sellers go where the shoppers are.' }, { label: 'More to choose from', value: 'So more shoppers come', sprite: 'cart', explain: 'You can find almost anything.' }, { label: 'Costs go down', value: 'So prices drop again', sprite: 'chart-down', explain: 'And the circle goes around once more.' }] }
     ),
     stakesCard(
       { label: 'Fragmented strategy', detail: 'Nokia in 2007 dominated mobile phones with 50% global market share and $110B revenue. But Nokia failed at every strategic dimension simultaneously: competitive strategy (dismissed iPhone as a niche product), product portfolio (hundreds of mediocre phones instead of focused excellence), innovation (clung to Symbian OS when touchscreens disrupted), organizational design (bureaucratic silos killed cross-functional collaboration), and financial strategy (massive R&D spend with zero breakthrough products). By 2014, Nokia\'s phone division sold for $7.2B, a 95% destruction of value. Strategy must be holistic.' },
@@ -4392,15 +4360,15 @@ const lessons: PathwayLesson[] = [
     // PHASE 2, TEACH
     teachingSlide(
       'Strategic synthesis',
-      'How the Greatest Companies Integrate All Strategy Dimensions',
+      'Each Push Makes the Next One Easier',
       [
-        'Amazon wins by combining dimensions, not mastering one: scale for low cost, e commerce plus AWS plus Prime, cheap cash flow, two-pizza teams, Day 1 innovation, high hiring bars. Together they form a flywheel rivals cannot copy.',
-      'The Strategy Stack rates five layers: mission, positioning, business model, operations, capital. Weakness anywhere hurts. At inflection points, moments when an industry changes, Intel\'s Andy Grove named them. Apple pivoted every layer to smartphones, Nokia reacted late.'
+        'A flywheel is a big, heavy wheel. It’s hard to start, but every push makes it faster. When each part of a company helps the next, that’s the flywheel effect.',
+        'The strategy stack is the list of parts: why you exist, who you’re for, how you make money, and how you work.',
       ],
       [
-        { term: 'Strategy Stack', definition: 'A five-layer framework for evaluating strategic coherence: Mission → Competitive Position → Business Model → Operational Excellence → Capital Strategy. Weakness in any layer creates vulnerability.', example: 'Tesla\'s Strategy Stack: Mission (accelerate sustainable energy) → Position (differentiation through technology) → Model (direct sales + energy ecosystem) → Operations (vertical integration + AI-driven manufacturing) → Capital (aggressive reinvestment, $50B+ raised). Each layer reinforces the others.' },
+        { term: 'Strategy Stack', definition: 'All the big choices a company makes, stacked up. The best ones all fit together.', example: 'A cheap burger place with fancy waiters doesn’t fit. One of those has to go.' },
         { term: 'Strategic Inflection Point', definition: 'A moment when the fundamental dynamics of an industry change so dramatically that the old strategy becomes obsolete. Companies must recognize and respond with integrated strategic transformation or face decline.', example: 'The iPhone launch (2007) was a strategic inflection point for mobile. Nokia, BlackBerry, and Motorola all recognized the shift but failed to respond with integrated strategies. Only Samsung survived by completely rebuilding its phone strategy around Android.' },
-        { term: 'Flywheel Effect', definition: 'A self-reinforcing cycle where each strategic action amplifies the next, creating compounding competitive advantage over time. The more turns, the faster it spins.', example: 'Amazon\'s flywheel: lower prices → more customers → more sellers → better selection → more customers → greater scale → lower costs → lower prices. Each element drives the next, and the whole system accelerates with every turn.' },
+        { term: 'Flywheel Effect', definition: 'Each win makes the next win easier, so it speeds up over time.', example: 'You post a good video and get fans. More fans see the next one, so you get even more fans.' },
         { term: 'Integrated Strategy', definition: 'Strategic coherence across all dimensions, competitive positioning, product portfolio, financial engineering, organizational design, innovation, and talent, where each dimension reinforces the others.', example: 'Apple\'s integrated strategy: differentiation (competitive) → focused product line (portfolio) → premium pricing + buybacks (finance) → functional org structure (organization) → design-led innovation → talent density. Remove any one dimension and the whole system weakens.' }
       ],
       'Strategy Stack diagram showing five integrated layers from Mission through Capital Strategy, with feedback loops between each layer',
@@ -4408,11 +4376,11 @@ const lessons: PathwayLesson[] = [
       BS25_DIAGRAM
     ),
     microCheck(
-      'Nokia had 50% global smartphone market share in 2007 but lost 95% of its value by 2014. Apple went from 0% to capturing 92% of smartphone profits. The fundamental difference was:',
-      ['Apple had better technology', 'Apple executed an integrated strategy across ALL dimensions simultaneously, competitive positioning, product focus, innovation, organizational design, and financial engineering, while Nokia responded to the iPhone with fragmented, uncoordinated initiatives that failed to address any dimension adequately', 'Nokia didn\'t spend enough on R&D', 'The smartphone market was too small for Nokia'],
+      'Low prices bring shoppers to Amazon. Shoppers bring sellers. What do more sellers bring?',
+      ['Higher prices, and less to buy', 'More to choose from, so more shoppers', 'A smaller website that’s easier to use', 'Fewer boxes to ship every day'],
       1,
-      'Correct! Nokia actually spent MORE on R&D than Apple ($40B vs $30B over the period). The issue wasn\'t spending, it was strategic integration. Apple\'s response to the smartphone opportunity was holistic: one revolutionary product (portfolio), differentiation through design and ecosystem (competitive), functional organization enabling deep expertise (org design), and massive capital returns through buybacks (finance). Nokia\'s response was fragmented: multiple mediocre products, confused competitive positioning, siloed organization, and scattered capital deployment.',
-      'Nokia\'s failure illustrates a critical principle: excellence in one strategic dimension cannot compensate for failure in others. Nokia\'s hardware engineering was world-class, but its software strategy (Symbian), competitive response (denial then panic), and organizational structure (bureaucratic silos) all failed simultaneously. Strategy is a system, not a collection of independent decisions.'
+      'And around it goes. Each part pushes the next one.',
+      'And around it goes. Each part pushes the next one.'
     ),
     interactiveGraph(
       'Strategy integration',
@@ -4441,21 +4409,20 @@ const lessons: PathwayLesson[] = [
     // Additional teaching
     teachingSlide(
       'Enduring greatness',
-      'What Separates Companies That Last Decades from Those That Don\'t',
+      'It’s Always Day 1',
       [
-        'Jim Collins studied enduring firms in "Built to Last" and "Good to Great": keep core values fixed while methods change, hire Level 5 leaders who mix humility with will, focus where passion, skill and profit meet, build momentum.',
-      'Success breeds complacency: Microsoft nearly missed mobile, Intel missed ARM chips, IBM missed PCs. Clayton Christensen\'s Innovator\'s Dilemma explains why. Amazon fights this with Day 1 thinking, Bezos\'s rule to stay urgent. Day 2 means decline.'
+        'Winning can make a company lazy. It protects what works and misses what’s next. That’s the innovator\'s dilemma.',
+        'So Bezos says it’s always Day 1. Act like you just opened, and you could lose it all. People call that a Day 1 Mentality.',
       ],
       [
-        { term: 'Innovator\'s Dilemma', definition: 'Clayton Christensen\'s theory that successful companies fail because they rationally focus on existing customers and proven markets, which blinds them to disruptive innovations that start in small, unprofitable markets but eventually take over.', example: 'Kodak invented the digital camera in 1975 but shelved it because film was so profitable. By the time digital cameras reached Kodak\'s customers, it was too late. Rational optimization of the existing business prevented Kodak from embracing the disruption it created.' },
-        { term: 'Day 1 Mentality', definition: 'Jeff Bezos\'s framework for maintaining startup urgency at massive scale: customer obsession, resisting bureaucracy, embracing external trends, and high-velocity decision making. The opposite, Day 2, is stasis and decline.', example: 'Amazon at $1.5T market cap still operates with Day 1 principles: two-pizza teams, single-threaded leaders, working backwards from the customer. This is why Amazon continues to disrupt new industries (healthcare, grocery, entertainment) despite its massive size.' }
+        { term: 'Innovator\'s Dilemma', definition: 'Taking care of what works today can make you miss what’s coming.', example: 'Kodak protected film, and missed digital cameras.' },
+        { term: 'Day 1 Mentality', definition: 'Acting like a brand new company, even when you’re huge.', example: 'You won the championship. On Monday, you’re the first one at practice.' }
       ],
       'Timeline of disrupted companies showing how strategic complacency leads to decline despite dominant market position',
       undefined,
       BS25_DIAGRAM2,
       {
-        hint: 'Press each of the four principles. Every one is easy to nod along to and brutally hard to hold for forty years, and the tile tells you what holding it actually cost the company that did.',
-        recap: 'Nokia was better than Apple at building phone hardware and still lost 95% of its value, because the five strategic dimensions multiply rather than add: 1.2x across five of them is 2.49x, and a zero anywhere zeroes the whole product. The moat you built back in lesson 3, the pricing power from lesson 12 and the capital allocation from lesson 24 were never separate subjects, they are layers of one stack, and lesson 10 was your first pass at assembling it.',
+        recap: 'One good idea is easy to copy. Five parts that all push each other are very hard to copy.',
       }
     ),
 
@@ -4492,20 +4459,20 @@ const lessons: PathwayLesson[] = [
         { myth: 'Large companies can\'t innovate', truth: 'Large companies CAN innovate, but only with the right organizational design. Amazon ($1.5T) innovates as fast as any startup because its two-pizza team structure preserves startup speed at corporate scale. Apple\'s functional organization enables deep expertise that produces breakthrough products.', explanation: 'Size doesn\'t kill innovation, bureaucracy does. Companies that maintain Day 1 mentality (Amazon), functional depth (Apple), or 20% time (Google) continue innovating at scale. The key is organizational design that preserves autonomy, speed, and customer proximity regardless of company size.' }
       ]
     ),
-    sc('You\'re advising a board that needs to choose a new CEO for a $50B company facing disruption. The three finalists are: a brilliant strategist with no operational experience, a proven operator with no strategic vision, and a balanced leader with moderate strategy and operational skills plus exceptional capital allocation instincts. Who do you recommend?', [
-      { label: 'The brilliant strategist, strategy is everything', outcome: 'Strategy without execution is just PowerPoint. A CEO who can\'t operate the business will develop elegant plans that never get implemented. Vision without execution creates frustration and eventually failure. The best strategy is worthless if the organization can\'t deliver it.', correct: false },
-      { label: 'The balanced leader with exceptional capital allocation, because capital allocation is the CEO\'s highest-leverage activity, and moderate strategy + operations skills can be supplemented by a strong executive team, while capital allocation instincts cannot be delegated', outcome: 'Excellent judgment. Warren Buffett\'s key insight: the CEO\'s most important skill is capital allocation because every other function can be delegated to specialists. A CEO with strong capital allocation instincts will: (1) invest in the right R&D, (2) make acquisitions that create value, (3) return cash to shareholders efficiently, and (4) build the right team by investing in talent. Moderate strategy and operations skills are sufficient when supplemented by a strong CFO and COO, but no one can substitute for the CEO\'s capital allocation decisions.', correct: true },
-      { label: 'The proven operator, execution beats strategy', outcome: 'Operational excellence maintains the status quo but doesn\'t navigate disruption. A great operator running the wrong strategy executes efficiently toward the wrong destination. Facing disruption, the company needs strategic reorientation, which a pure operator may not provide.', correct: false }
+    sc('A $50 billion company is in trouble. One boss has big ideas but has never run anything. One is pretty good at both, and great with money. One runs things well but has no new ideas. Who do you pick?', [
+      { label: 'The one with big ideas', outcome: 'Great plans, and nobody to make them happen.', correct: false },
+      { label: 'The one who’s pretty good at both', outcome: 'They can hire thinkers and doers. But where the money goes is the boss’s job.', correct: true },
+      { label: 'The one who runs things well', outcome: 'They’ll run the old plan perfectly. The old plan is the problem.', correct: false }
     ]),
 
     // PHASE 4, SUMMARY
-    summaryCards('Business Strategy Advanced Capstone', [
+    summaryCards('The Circle on the Napkin', [
       { takeaway: 'Integrated strategy creates multiplicative, not additive, competitive advantage', detail: 'Excellence across 5 strategic dimensions (competitive, product, financial, organizational, innovation) compounds multiplicatively: 1.2x per dimension = 2.49x total advantage. Apple captures 92% of smartphone profits with 15% share because it excels at ALL dimensions simultaneously.' },
       { takeaway: 'Strategy is a system, optimize the system, not the parts', detail: 'Nokia spent $40B on R&D but failed because its strategy was fragmented across uncoordinated dimensions. Amazon spends less per employee but creates more value because every dimension (customer obsession, two-pizza teams, flywheel, Day 1 mentality) reinforces the others.' },
       { takeaway: 'The CEO\'s highest-leverage job is capital allocation and strategic synthesis', detail: 'Every dollar deployed has an opportunity cost. The best CEOs (Buffett, Bezos, Cook) are fundamentally capital allocators who see the entire strategic system and deploy resources where they compound fastest. Poor capital allocation (GE under Immelt) destroys more value than any operational failure.' }
     ]),
     whatsNext(
-      'Business Strategy Advanced Capstone',
+      'The Circle on the Napkin',
       'Financial Analytics',
       'Congratulations on completing the Business Strategy course! You\'ve mastered competitive analysis, product strategy, financial engineering, organizational design, and strategic synthesis. Next, dive into Financial Analytics to learn how data science and quantitative methods power the financial decisions you\'ve been studying, from algorithmic trading to predictive modeling.',
       30

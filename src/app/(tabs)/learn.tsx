@@ -715,9 +715,8 @@ export default function Learn() {
                        * `current` is the first lesson not in `completedLessons`, which is exactly
                        * the lesson a part credit can belong to.
                        *
-                       * Two-part and three-part lessons both get one; a single-segment lesson
-                       * cannot occur under the split rule, and the guard keeps a future corpus
-                       * from drawing a one-arc circle that says nothing.
+                       * Two-part and three-part lessons both get one. A lesson that plays as one
+                       * part (21 of them since 2026-12-23) gets none: a one-arc circle says nothing.
                        */
                       const kinds = active ? currentKinds : NO_KINDS;
                       const ringFilled = active ? currentFilled : 0;

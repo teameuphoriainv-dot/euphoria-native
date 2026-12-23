@@ -42,6 +42,8 @@ const { segmentsOf } = await imported('src/lib/lesson-segments.ts');
 const { expandSteps, normalizeStep } = await imported('src/lib/lesson-steps.ts');
 const { hasMasteryChallenge } = await imported('src/lib/mastery-challenge-model.ts');
 const { withVoxels } = await imported('src/lib/voxel-native/weave.ts');
+const { cutSteps } = await imported('src/lib/pathway/story/cuts.ts');
+const { trimClosingRun } = await imported('src/lib/pathway/story/closingRun.ts');
 const { isArchetype } = await imported('src/lib/mobile-lesson/archetypes.ts');
 const { CARD_BUDGET, DECK_MAX_CARDS } = await imported('src/lib/mobile-lesson/types.ts');
 
@@ -170,7 +172,9 @@ function checkLessonData(lesson, ctx) {
   } else {
     if (vocabSteps.length !== 1) at('shape', `needs exactly 1 keyTermsCards for the three parts, has ${String(vocabSteps.length)}`);
     if (vocabSteps[0] && vocabSteps[0].terms.length < 3) at('shape', 'the vocab step needs 3 or more terms');
-    if (!hasMasteryChallenge(lesson.challenge)) at('shape', `the challenge needs 4 or more questions, has ${String(nChallenge)}`);
+    // Counted, not asked of hasMasteryChallenge: since 2026-12-23 no lesson plays the round, but the
+    // questions still come back as later lessons' warmups.
+    if (nChallenge < 4) at('shape', `the challenge needs 4 or more questions, has ${String(nChallenge)}`);
   }
   const challenged = hasMasteryChallenge(lesson.challenge);
   const segs = segmentsOf(types, challenged);
@@ -466,8 +470,17 @@ async function checkOverride(key) {
   const native = await N.loadNativeLesson(key);
   const before = W.deckDerivationCount();
   const wrapped = await W.getMobileLesson(course, num);
-  // plus its hands-on voxel screens, which voxel-native/weave.ts adds and voxel-scene-pin.mjs checks
-  if (JSON.stringify(wrapped?.steps) !== JSON.stringify(withVoxels(native.steps, course, num, true))) P.push(`${key}: the wrapped loader does not return the native steps`);
+  // Plus its hands-on voxel screens, which voxel-native/weave.ts adds and voxel-scene-pin.mjs checks, less
+  // the website's cuts (2026-12-23): the second telling of an idea, and most of the questions at the end.
+  const cut = cutSteps(key, withVoxels(native.steps, course, num, true));
+  const shown = wrapped?.steps ?? [];
+  if (JSON.stringify(shown) !== JSON.stringify(trimClosingRun(cut.steps))) P.push(`${key}: the wrapped loader does not return the native steps`);
+  // A cut names a card or word by its title, so a reworded lesson would quietly keep what was cut.
+  if (cut.unused.length) P.push(`${key}: cuts that match nothing in the lesson: ${cut.unused.join(', ')}`);
+  // Whatever is cut, the lesson still opens as written, still teaches, and still asks something at the end.
+  if (shown[0]?.type !== native.steps[0].type) P.push(`${key}: the cuts took the opening screen`);
+  if (!shown.some((s) => s.type === 'mobileDeck')) P.push(`${key}: the cuts left nothing that teaches`);
+  if (!['quiz', 'microCheck', 'trueFalse'].includes(shown.at(-1)?.type)) P.push(`${key}: the lesson no longer ends on a question`);
   if (JSON.stringify(wrapped?.challenge) !== JSON.stringify(native.challenge)) P.push(`${key}: the wrapped loader does not return the native challenge`);
   if (W.deckDerivationCount() !== before) P.push(`${key}: reading the native lesson derived a deck`);
   // Negative control: the same loader, fed a source that changed, must fall back to the synced lesson.

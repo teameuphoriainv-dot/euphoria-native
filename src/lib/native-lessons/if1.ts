@@ -702,9 +702,9 @@ export const lesson: NativeLesson = {
   key: 'investing-fundamentals:1',
   // The raw courseIndex lesson this replaces. If the web lesson changes, the fingerprint stops matching, the
   // app falls back to the synced lesson and native-lesson-pin fails printing the new value.
-  source: { fingerprint: '56c725c5', title: 'Introduction to Investing', reviewedAt: '2026-10-13' },
+  source: { fingerprint: 'bc736d9d', title: 'Why $100 Shrinks in a Drawer', reviewedAt: '2026-12-23' },
   num: 1,
-  title: 'Introduction to Investing',
+  title: 'Why $100 Shrinks in a Drawer',
   xp: 30,
   steps: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13],
   challenge,

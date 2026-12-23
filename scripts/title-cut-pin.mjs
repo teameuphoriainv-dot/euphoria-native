@@ -27,7 +27,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { isNativeLesson } from './native-skip.mjs';
+import { isReplacedLesson } from './native-skip.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const imported = (path) => import(pathToFileURL(join(ROOT, path)).href);
@@ -36,6 +36,7 @@ const wrapped = await imported('src/lib/curriculum/index.ts');
 const raw = await imported('src/lib/curriculum/courseIndex.ts');
 const { CARD_BUDGET } = await imported('src/lib/mobile-lesson/types.ts');
 const { compressTitle } = await imported('src/lib/mobile-lesson/compress.ts');
+const { loadGraphs } = await imported('src/lib/lesson-graphs.ts');
 
 /*
  * The list and the ceiling are written out HERE rather than imported from compress.ts on purpose:
@@ -71,7 +72,10 @@ function strings(value, out = []) {
   else if (value && typeof value === 'object') Object.values(value).forEach((v) => strings(v, out));
   return out;
 }
-function authoredThatWay(text, rawStep) {
+function authoredThatWay(text, rawStep, recipe) {
+  // A graph screen is titled by the website's recipe (lesson-graphs.ts), not by the step: "Is the Signal
+  // On?" is whole. Only word for word counts, so a recipe title that got cut is still caught.
+  if (recipe && text === recipe.title) return true;
   const tail = words(text).slice(-2).join(' ');
   return strings(rawStep).some((s) => words(s).slice(-2).join(' ') === tail);
 }
@@ -84,14 +88,14 @@ function titlesOf(deck) {
     if (c.kind === 'term') out.push({ field: `card${ci}.term`, text: c.term, budget: CARD_BUDGET.title });
     const spec = c.kind === 'interactive' ? c.spec : null;
     if (spec?.prompt) out.push({ field: `card${ci}.${spec.kind}.prompt`, text: spec.prompt, budget: CARD_BUDGET.prompt });
-    // The Atlas clips title their diagram instead of carrying a prompt (2026-09-22 integration).
-    if (spec && ['stage', 'predict', 'build', 'place'].includes(spec.kind)) out.push({ field: `card${ci}.${spec.kind}.title`, text: spec.title, budget: CARD_BUDGET.title });
+    // An Atlas clip titles its diagram instead of carrying a prompt (2026-09-22 integration).
+    if (spec?.kind === 'build') out.push({ field: `card${ci}.${spec.kind}.title`, text: spec.title, budget: CARD_BUDGET.title });
   });
   return out.filter((t) => typeof t.text === 'string' && t.text.length > 0);
 }
 
 let decks = 0;
-/** Native lessons cut no titles; native-lesson-pin holds their budgets. */
+/** Replaced lessons cut no titles; native-lesson-pin and lab-lesson-pin hold their budgets. */
 const nativeSkipped = [];
 let checked = 0;
 const dangling = [];
@@ -100,14 +104,16 @@ const overlong = [];
 for (const course of wrapped.COURSES) {
   let lessons;
   let rawLessons;
+  let recipes;
   try {
     lessons = await wrapped.loadCourseLessons(course.id);
     rawLessons = await raw.loadCourseLessons(course.id);
+    recipes = await loadGraphs(course.id);
   } catch {
     continue; // an unsynced course is the availability layer's business
   }
   lessons.forEach((lesson, li) => {
-    if (isNativeLesson(course.id, lesson.num)) { nativeSkipped.push(`${course.id}:${String(lesson.num)}`); return; }
+    if (isReplacedLesson(course.id, lesson.num)) { nativeSkipped.push(`${course.id}:${String(lesson.num)}`); return; }
     (lesson.steps ?? []).forEach((step, si) => {
       if (step?.type !== 'mobileDeck') return;
       decks += 1;
@@ -115,7 +121,7 @@ for (const course of wrapped.COURSES) {
       for (const t of titlesOf(step)) {
         checked += 1;
         const where = `${course.id}:L${lesson.num ?? li + 1}:s${si} ${t.field}`;
-        if ((dangles(t.text) || endsOnNumber(t.text)) && !authoredThatWay(t.text, rawStep)) dangling.push(`${where}  "${t.text}"`);
+        if ((dangles(t.text) || endsOnNumber(t.text)) && !authoredThatWay(t.text, rawStep, rawStep?.type === 'interactiveGraph' ? recipes[lesson.num] : undefined)) dangling.push(`${where}  "${t.text}"`);
         if (t.text.length > Math.floor(t.budget * TITLE_GRACE)) overlong.push(`${where}  ${t.text.length} > ${Math.floor(t.budget * TITLE_GRACE)}  "${t.text}"`);
       }
     });
@@ -162,6 +168,8 @@ if (SELFTEST) {
   assert.ok(!dangles('The Five Investment Accounts You Need to Know'), 'selftest: the dangle check blames a whole title');
   assert.ok(authoredThatWay('What to Look For', { title: 'What to Look For' }), 'selftest: an authored stopword ending is blamed on the cutter');
   assert.ok(!authoredThatWay('You Need to', { title: 'You Need to Know' }), 'selftest: a cut is excused as authored');
+  assert.ok(authoredThatWay('Is the Signal On?', {}, { title: 'Is the Signal On?' }), 'selftest: a whole recipe title is blamed on the cutter');
+  assert.ok(!authoredThatWay('Is the Signal On', {}, { title: 'Is the Signal On or Off?' }), 'selftest: a cut recipe title is excused as authored');
   assert.ok('x'.repeat(60).length > Math.floor(CARD_BUDGET.title * TITLE_GRACE), 'selftest: the length check cannot see a 60-char title');
   console.log('[title-cut-pin] selftest ok: pre-fix cuts are caught and whole titles pass');
 }
@@ -184,4 +192,4 @@ if (dangling.length || overlong.length || damaged.length) {
   process.exit(1);
 }
 
-console.log(`[title-cut-pin] ok: ${checked} titles across ${decks} decks, 0 dangling, 0 over ${TITLE_GRACE}x budget${nativeSkipped.length ? `; skipped native lessons (native-lesson-pin holds their titles): ${nativeSkipped.join(', ')}` : ''}`);
+console.log(`[title-cut-pin] ok: ${checked} titles across ${decks} decks, 0 dangling, 0 over ${TITLE_GRACE}x budget${nativeSkipped.length ? `; skipped lessons replaced whole (native-lesson-pin and lab-lesson-pin hold their titles): ${nativeSkipped.join(', ')}` : ''}`);

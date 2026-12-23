@@ -44,9 +44,9 @@ import assert from 'node:assert/strict';
 import { COURSES, loadCourseLessons as loadWebShape } from '../src/lib/curriculum/courseIndex.ts';
 import { loadCourseLessons, withCappedPractice, withMobileDecks } from '../src/lib/curriculum/index.ts';
 import { nativeLessonKeys } from '../src/lib/native-lessons/index.ts';
+import { LAB_LOADERS } from '../src/lib/lab-lessons/index.ts';
 import { expandSteps, expandedStepIdentities } from '../src/lib/lesson-steps.ts';
 import { hasMasteryChallenge } from '../src/lib/mastery-challenge-model.ts';
-import { shortLessonsDroppingChallenge } from './native-skip.mjs';
 import {
   isResumableScreen,
   lessonShapeSignature,
@@ -146,13 +146,14 @@ let decks = 0;
 let heavyOnWeb = 0;
 const lengthDrift = [];
 /*
- * NATIVE LESSONS (src/lib/native-lessons, owner 2026-10-12) are whole lessons rewritten for the
- * phone, so they are a different length and shape from web BY DESIGN and sit outside the 1:1 deck
+ * NATIVE LESSONS (src/lib/native-lessons, owner 2026-10-12) and the website's hands-on lab lessons
+ * (src/lib/lab-lessons, 2026-12-23) replace a course lesson whole, so they are a different length and
+ * shape from the course lesson BY DESIGN and sit outside the 1:1 deck
  * census below. Every screen still has to round-trip (findingsFor), and the one promise that matters
  * for a rewrite is asserted instead: a position saved on the lesson as it was before the rewrite
  * (the derived phone lesson) is refused once, never clamped onto different content.
  */
-const NATIVE_KEYS = new Set(nativeLessonKeys());
+const NATIVE_KEYS = new Set([...nativeLessonKeys(), ...Object.keys(LAB_LOADERS)]);
 let rewrites = 0;
 
 for (const course of COURSES) {
@@ -244,14 +245,12 @@ assert.equal(lessons, 300, 'the corpus changed size; re-read this file before re
  * rather than this line needs bumping.
  */
 assert.equal(expanded, 0, 'expandSteps is no longer the identity; re-read what the pointer numbers');
-// 295 for the synced corpus; a registered short native lesson drops its mastery test on purpose
-// (native-skip.mjs), and each one is expected and named. Anything else moving it is still a change to read.
-const droppedChallenge = await shortLessonsDroppingChallenge();
+// 295 -> 0 on 2026-12-23: no lesson ends with the four-question round for hearts any more, on the
+// website or here (hasMasteryChallenge). If it comes back, Back past the celebration needs re-reading.
 assert.equal(
-  withChallenge, 295 - droppedChallenge.length,
+  withChallenge, 0,
   'the mastery challenge coverage changed; Back past the celebration is only safe while onFail exits',
 );
-if (droppedChallenge.length) console.log(`[lesson-resume-corpus-regression] ${String(droppedChallenge.length)} short native lesson(s) without a mastery test: ${droppedChallenge.join(', ')}`);
 assert.ok(shortest >= 1, 'a lesson with no screens cannot be resumed');
 /*
  * Proof that this file is reading the NATIVE shape. Zero decks would mean the import was pointed
@@ -261,4 +260,4 @@ assert.ok(shortest >= 1, 'a lesson with no screens cannot be resumed');
 assert.ok(decks > 0, 'no mobileDeck steps: this script is reading the web shape, not what lesson.tsx loads');
 assert.equal(decks, heavyOnWeb, 'the deck layer is no longer a 1:1 replacement, so saved positions have moved');
 
-console.log(`[lesson-resume-corpus-regression] ok, ${String(lessons)} lessons round-trip every screen, ${String(withChallenge)} carry a challenge, ${String(decks)} heavy steps became decks 1:1`);
+console.log(`[lesson-resume-corpus-regression] ok, ${String(lessons)} lessons round-trip every screen, ${String(rewrites)} of them replaced whole, ${String(decks)} heavy steps became decks 1:1`);

@@ -88,17 +88,18 @@ for (const course of COURSES) {
     }
   }
 }
+// Re-measured 23 Dec 2026, when all 300 lessons were rewritten on the website. Most true or false, matching and tap-to-reveal screens went, and
+// the word quiz now lives only in the hand-written native lessons (vocab-conversation-parity).
 assert.deepEqual(gatedCounts, {
-  vocab: 186,
-  reveal: 248,
+  reveal: 3,
   calc: 4,
-  dragSort: 231,
-  trueFalse: 273,
-  line: 199,
+  dragSort: 211,
+  trueFalse: 6,
+  line: 183,
   tree: 1,
-  match: 201,
+  match: 25,
   build: 29,
   progressiveCalc: 44,
 }, 'gated curriculum coverage changed');
 
-console.log('lesson Previous state regression: PASS — 1,602 gated screens, 10 persistent families');
+console.log(`lesson Previous state regression: PASS — ${String(Object.values(gatedCounts).reduce((a, b) => a + b, 0))} gated screens, ${String(Object.keys(componentSlots).length)} components that keep their place`);

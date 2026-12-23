@@ -171,7 +171,7 @@ const PF7_DIAGRAM: AnimatedVisual = { type: 'bars', title: 'Marginal vs. Effecti
 ], footer: 'Your effective rate is always far below your bracket', sentiment: 'positive' };
 
 const lessons: PathwayLesson[] = [
-  L(1,'Why Personal Finance Matters',30,[
+  L(1,'Two Paychecks and a Flat Tire',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -479,7 +479,7 @@ const lessons: PathwayLesson[] = [
     cq('What should be your FIRST financial priority after getting your first job?',['Start investing in stocks immediately','Build a small emergency fund','Pay off all debt as fast as possible','Buy a reliable car'],1,'A starter emergency fund ($1,000) prevents the debt spiral that occurs when unexpected expenses force you onto high-interest credit cards.')
   ]),
 
-  L(2,'Budgeting Basics',30,[
+  L(2,'Give Every Dollar a Job',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -791,7 +791,7 @@ const lessons: PathwayLesson[] = [
     cq('The average American saves what percentage of income according to J.P. Morgan Chase data?',['5%','10%','15%','20%'],1,'The J.P. Morgan Chase Institute found Americans save only 10% on average, half the recommended 20%.')
   ]),
 
-  L(3,'Tracking Your Spending',30,[
+  L(3,'The Little Charges That Hide',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -1070,7 +1070,7 @@ const lessons: PathwayLesson[] = [
     cq('Americans spend an average of how much per year on impulse purchases (Slickdeals)?',['$1,200','$3,000','$5,400','$8,000'],2,'Slickdeals\' survey found the average American spends $5,400/year on impulse purchases, $450/month in unplanned spending.')
   ]),
 
-  L(4,'Building an Emergency Fund',30,[
+  L(4,'Be Ready for a Bad Tuesday',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -1349,7 +1349,7 @@ const lessons: PathwayLesson[] = [
     cq('According to LendingClub, what percentage of people who fell into debt were triggered by an unexpected expense?',['33%','50%','66%','80%'],2,'LendingClub\'s 2023 research found that 66%, two-thirds, of people who went into debt were triggered by an unexpected expense they couldn\'t cover from savings.')
   ]),
 
-  L(5,'Understanding Credit Scores',30,[
+  L(5,'The Number Lenders Check',30,[
     // ═══════════════════════════════════════════
     // PHASE 1, HOOK (Steps 1-2)
     // ═══════════════════════════════════════════
@@ -1632,7 +1632,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 6, MANAGING DEBT WISELY
   // ═══════════════════════════════════════════════════════════════
-  L(6,'Managing Debt Wisely',30,[
+  L(6,'The Guitar That Cost Extra',30,[
     hookOpener(
       'Managing Debt Wisely',
       'The average American household carries $104,215 in total debt (Federal Reserve, 2023). Credit card debt alone averages $7,951 at a record 20.72% APR, costing $1,648/year in interest before a single dollar of principal is paid.',
@@ -1881,7 +1881,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 7, TAXES 101
   // ═══════════════════════════════════════════════════════════════
-  L(7,'Taxes 101',30,[
+  L(7,'Can a Raise Cost You Money?',30,[
     hookOpener(
       'Taxes 101',
       'The average American pays $16,615/year in federal income tax (IRS, 2022). Yet 60% don\'t understand how tax brackets work, a misunderstanding that causes millions to turn down raises and leave thousands in credits unclaimed.',
@@ -2128,7 +2128,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 8, Insurance Essentials
   // ═══════════════════════════════════════════════════════════════
-  L(8, 'Insurance Essentials', 30, [
+  L(8, 'Who Pays When You Crash?', 30, [
     hookOpener(
       'Insurance Essentials',
       '66.5% of all personal bankruptcies in America are tied to medical bills, even for people who HAD insurance.',
@@ -2333,7 +2333,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 9, Smart Saving & Banking
   // ═══════════════════════════════════════════════════════════════
-  L(9, 'Smart Saving & Banking', 30, [
+  L(9, 'Make Your Bank Pay You', 30, [
     hookOpener(
       'Smart Saving & Banking',
       'The average savings account at a big bank pays 0.01% APY. Online banks pay 4-5%. On $10,000, that\'s $1 vs $500 per year, same FDIC protection.',
@@ -2538,7 +2538,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 10, Building Long-Term Wealth
   // ═══════════════════════════════════════════════════════════════
-  L(10, 'Building Long-Term Wealth', 50, [
+  L(10, 'Plant It and Wait', 50, [
     hookOpener(
       'Building Long-Term Wealth',
       'Ronald Read was a janitor and gas station attendant in Vermont. He never earned more than $30,000/year. When he died at 92, his estate was worth $8 million, all from patient, disciplined investing.',
@@ -2767,18 +2767,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 11, Negotiating Your Salary & Income
   // ═══════════════════════════════════════════════════════════════
-  L(11, 'Negotiating Your Salary & Income', 30, [
+  L(11, 'Ask for More Pay', 30, [
     hookOpener(
-      'Negotiating Your Salary & Income',
-      'A Carnegie Mellon study found that not negotiating your first salary costs an average of $1 million in lost earnings over a 45-year career. Yet 55% of workers have never negotiated their pay.',
-      'By the end of this lesson, you\'ll know exactly how to research your market value, frame a compelling negotiation, handle counter-offers, and build a strategy for raises that compounds your income over decades.',
+      'Ask for More Pay',
+      'Two people get the same job. One asks for $5,000 more, and that’s the only difference. How far apart do they end up?',
+      'Learn what to say, and what one short talk is worth.',
       'Side-by-side career earnings graph: negotiator vs non-negotiator diverging over 30 years',
-      { type: 'comparison', title: '$1M Cost of NOT Negotiating', rows: [
-        { label: 'Negotiator (cumulative earnings)', value: '$3.2M', percent: 320,
-          explain: 'Same job, same person, same 45 years. The only difference is that this one asked, and kept asking at every job change.' },
-        { label: 'Non-negotiator (cumulative earnings)', value: '$2.2M', percent: 220,
-          explain: 'A million dollars, lost to a conversation that never happened. Not to bad luck or bad work, just to never asking.' },
-      ], footer: 'One negotiation compounds across every future raise', sentiment: 'positive', sprite: 'paycheck' }
+      { type: 'bars', title: 'Extra Pay From One $5,000 Ask', items: [{ label: 'After 10 years', value: 57, displayValue: '$57,000', sprite: 'coin', explain: 'Every raise is a percent of your pay. A bigger start means bigger raises.' }, { label: 'After 20 years', value: 134, displayValue: '$134,000', sprite: 'stack-cash', explain: 'Nothing else changed. It’s still the same job and the same raises.' }, { label: 'After 40 years', value: 377, displayValue: '$377,000', sprite: 'vault', explain: 'That’s with 3% raises. The talk took about 15 minutes.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Without negotiation skills', detail: 'Workers who never negotiate earn $1M less over a career. They accept the first offer 60% of the time, leaving an average of $5,000-$10,000 on the table per job change.' },
@@ -2789,40 +2784,29 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'The earning equation', 'Why Negotiation Is Your Highest-ROI Skill',
+      'The earning equation', 'Do Your Homework First',
       [
-        'Salary negotiation is the single highest-return activity in personal finance. A 15-minute conversation that earns you $5,000 more per year is worth $333 per minute, and that number compounds. Every future raise, bonus, and 401(k) match is calculated as a percentage of your base salary. A higher base means higher everything, forever.',
-        'Research is the foundation of successful negotiation. Before any conversation, you need three numbers: your market rate (Glassdoor, Levels.fyi, BLS data), your BATNA (Best Alternative To a Negotiated Agreement, your next-best option), and your walk-away number. According to PayScale, 75% of people who ask for a raise receive one, yet most never ask.',
-        'The framing matters enormously. Never negotiate based on personal needs ("I need more money for rent"). Always negotiate based on market value and delivered value ("Based on market data and my contributions, including the $200K project I led, a salary of $X is appropriate"). This shifts the conversation from personal to professional.'
+        'Look up your market rate: what this job usually pays where you live. Then know your BATNA, your next best option if they say no.',
+        'Count everything, not only salary. Total compensation adds bonuses, health insurance and retirement money. Then ask using facts, never your rent.',
       ],
       [
-        { term: 'BATNA', definition: 'Best Alternative To a Negotiated Agreement, your leverage if the current deal falls through.', example: 'Having a competing job offer at $85K gives you leverage when negotiating your current $75K salary.' },
-        { term: 'Market Rate', definition: 'The typical compensation for your role, experience level, and location based on industry data.', example: 'A software engineer with 3 years experience in Austin earns $95K-$115K median according to Levels.fyi.' },
-        { term: 'Total Compensation', definition: 'The complete value package: base salary + bonuses + equity + benefits + retirement matching.', example: 'A $90K base with $10K bonus, $15K equity, and 5% 401(k) match = ~$120K total comp.' }
+        { term: 'BATNA', definition: 'Your next best option if this deal falls through. A good one makes it easy to ask.', example: 'You already have another offer for $62,000. If they say no, you’re still fine.' },
+        { term: 'Market Rate', definition: 'What this job usually pays, for your experience and your city.', example: 'Three job sites say people in your city make $68,000 to $78,000 for this work.' },
+        { term: 'Total Compensation', definition: 'Everything you get: pay, bonuses, insurance and retirement money.', example: '$60,000 with free health insurance can beat $64,000 without it.' }
       ],
       'Flowchart showing negotiation preparation: Research → Know your number → Practice → Negotiate → Follow up',
       undefined,
-      { type: 'flow', title: 'The Negotiation Prep Sequence', nodes: [
-        { label: 'Research', value: 'Glassdoor, Levels.fyi, BLS', color: '#3B82F6', sprite: 'bar-chart',
-          explain: 'Before you can ask for a number you have to know one. Free sites publish what this exact role pays in your exact city.' },
-        { label: 'Set your number', value: 'Target + walk-away', color: '#A451E6', sprite: 'target',
-          explain: 'Two numbers, decided in advance: what you want, and the point where you politely stop. Deciding this in the room is how people fold.' },
-        { label: 'Practice the pitch', value: 'Value, not need', color: '#F59E0B', sprite: 'chat',
-          explain: 'Say it out loud until it stops feeling rude. And make it about what you bring, never about your rent, which is not their problem.' },
-        { label: 'Counter with data', value: '7-8% more on average', color: '#10B981', sprite: 'handshake',
-          explain: 'Now the ask is just a fact plus a request. That is the whole trick, and it pays about 7-8% more per job change.' },
-      ], footer: 'Preparation, not aggression, wins the raise', sentiment: 'positive' },
+      { type: 'flow', title: 'Before You Ask', nodes: [{ label: 'Look up the pay', value: 'Three websites, one range', sprite: 'magnifier', explain: 'Now it’s not your opinion. It’s what the job pays.' }, { label: 'Pick two numbers', value: 'Your goal and your lowest', sprite: 'target', explain: 'Decide the lowest one now, so you don’t say yes to less in the moment.' }, { label: 'Practice out loud', value: 'Say what you’ve done', sprite: 'chat', explain: 'Talk about your results. Your rent isn’t their problem.' }, { label: 'Ask, then stop talking', value: 'Let them answer', sprite: 'hourglass', explain: 'Silence feels awkward. Don’t fill it by lowering your number.' }] },
       {
-        hint: 'Tap each step. None of them happen in the room',
-        recap: 'Every step here is done before anyone says a number. That is why this works for people who hate confrontation: by the time you are asked, the hard part is already finished, and you are just reading out what you found.',
+        recap: 'All the hard work happens before the talk. By the time they ask, you’re just reading out what you found.',
       }
     ),
     microCheck(
-      'You receive a job offer at $65,000. Market data shows the role pays $68K-$78K. What\'s your best first move?',
-      ['Accept the $65K immediately, since negotiating risks making them rescind the offer', 'Counter at $95K to anchor as high as possible above the market range', 'Thank them, express enthusiasm, and counter at $74K citing market data', 'Ignore the offer and keep interviewing until a higher number appears'],
+      'You get a job offer for $65,000. Your research says the job pays $68,000 to $78,000. What do you do first?',
+      ['Accept fast, so they don’t change their mind', 'Ask for $95,000 to aim really high', 'Thank them, then ask for $74,000 and show why', 'Say nothing and keep looking for other jobs'],
       2,
-      'Correct! Express enthusiasm first, then present data-backed counter. $74K is within market range and gives room for a middle ground around $70-72K.',
-      'Always counter with data. An enthusiastic, research-backed counter shows professionalism and typically lands you 5-10% more than the initial offer.'
+      'You’re friendly, and your number comes from facts. Most companies expect you to ask.',
+      'You’re friendly, and your number comes from facts. Most companies expect you to ask.'
     ),
     interactiveGraph(
       'Compounding income', 'How One Negotiation Echoes Across Your Career',
@@ -2877,14 +2861,12 @@ const lessons: PathwayLesson[] = [
       { term: 'Counter-Offer', definition: 'A response to an initial offer proposing different terms', example: 'They offered $65K, I countered at $74K with market data', sentence: 'My ___ was backed by Glassdoor data showing the median for this role is $72K.' }
     ]),
     fb('According to PayScale, ___% of people who ask for a raise receive one.', ['25', '50', '75', '90'], 2),
-    q('Why does a $5K salary negotiation at age 25 compound to $600K+ over a career?',
-      ['Inflation slowly makes that extra $5,000 grow into a much larger amount on its own', 'Every future raise, bonus, and 401(k) match is based on a higher base salary', 'Companies automatically give bigger percentage raises to people who once negotiated', 'Shifting tax brackets over a career magnify the value of the original $5,000'],
-      1, 'A 3% raise on $60K is $1,800 vs $1,650 on $55K. That gap widens every year. Add higher bonuses, 401(k) matches, and Social Security, the total compounds to $600K+.'),
-    pc('Negotiation Math', [
-      { prompt: 'You negotiate $5K more at age 25. With 3% annual raises, how much more do you earn by age 35?', options: ['$5,000', '$25,000', '$67,000', '$150,000'], correct: 2 },
-      { prompt: 'Your employer expects candidates to negotiate. What percentage build a buffer into offers?', options: ['20%', '50%', '84%', '100%'], correct: 2 },
-      { prompt: 'A 5% 401(k) match on $60K vs $55K gives you how much more FREE money per year?', options: ['$100', '$250', '$500', '$750'], correct: 1 },
-      { prompt: 'The best time to negotiate salary is:', options: ['After 5 years of experience', 'When you get a new job offer', 'Before accepting any offer, your first salary sets the baseline', 'Only when switching companies'], correct: 2 }
+    q('Why does $5,000 more at the start grow into hundreds of thousands?',
+      ['Prices going up make it bigger', 'Every raise is a percent of your pay', 'Companies always reward people who ask', 'You pay less tax on it later'],
+      1, 'A 3% raise on $60,000 is $1,800. On $55,000 it’s $1,650. That gap gets wider every year.'),
+    pc('What’s a Raise Really Worth?', [
+      { prompt: 'You ask for $5,000 more and get it. With 3% raises, how much extra have you made after 10 years?', options: ['$5,000', '$50,000', 'About $57,000', '$150,000'], correct: 2, explanation: 'Ten years of $5,000 is $50,000. The raises on top add about $7,000 more.' },
+      { prompt: 'Your job adds 5% of your pay to your retirement. How much more free money do you get on $60,000 than on $55,000?', options: ['$100 a year', '$250 a year', '$500 a year', '$750 a year'], correct: 1, explanation: '5% of the extra $5,000 is $250. A bigger salary makes the free money bigger too.' },
     ]),
     tr('The Salary Negotiation Playbook', [
       ['Step 1', 'Research market rate (Glassdoor, Levels.fyi, BLS)', { stat: 'Market rate', sprite: 'bar-chart' }],
@@ -2896,15 +2878,14 @@ const lessons: PathwayLesson[] = [
       ['Step 7', 'Get the final offer in writing', { stat: 'In writing', sprite: 'check-badge' }]
     ]),
     ds('Prepare for your next negotiation:', ['Research 3 salary sources for your role and location', 'Document your top 5 accomplishments with metrics', 'Identify your BATNA (competing offer, freelance rate, etc.)', 'Write a 2-sentence pitch: enthusiasm + data-backed ask', 'Practice with a friend or record yourself']),
-    bi('Negotiation Strategy Check', 'Choose the best approach for each scenario:', [
-      { label: 'You get an offer at $65K. Market data shows $70-80K. Best response?', options: ['Accept immediately', 'Counter at $76K citing market data', 'Demand $100K', 'Say you need $80K for rent'], correct: 1 },
-      { label: 'Your manager says "there\'s no budget for raises." Best move?', options: ['Quit immediately', 'Accept and stop asking', 'Ask about timeline, title changes, or non-salary benefits', 'Threaten to leave'], correct: 2 },
-      { label: 'You have a competing offer at $80K. Your current job pays $70K. Best approach?', options: ['Accept the new offer without talking to your employer', 'Tell your boss you\'ll leave unless they match $80K', 'Share the situation honestly and ask if they can discuss adjustments', 'Post about it on LinkedIn'], correct: 2 }
+    bi('What Do You Say?', 'Tap the best move.', [
+      { label: 'Your boss says "there’s no money for raises." What do you say?', options: ['"Then I quit"', '"Okay, never mind"', '"When can we look at this again?"', '"I’ll find a better boss"'], correct: 2, why: 'A no today isn’t a no forever. Ask for a date, or for other things like extra days off.' },
+      { label: 'You have another offer for $80,000. Your job pays $70,000, and you like it there. What now?', options: ['Leave without telling your boss', 'Say "match it or I’m gone"', 'Tell your boss and ask what they can do', 'Post about it online'], correct: 2, why: 'Being honest gives them a chance to keep you. A threat makes it a fight.' }
     ]),
-    sc('You receive a job offer for $70K. You know the market rate is $72-82K and you have 3 years of relevant experience. What do you do?', [
-      { label: 'Accept, $70K is close enough to market rate', outcome: 'You left $5-10K on the table. Over your career, that compounds to $300-600K in lost earnings. The employer expected you to negotiate.', correct: false },
-      { label: 'Counter at $78K, citing your research and specific accomplishments', outcome: 'Excellent! $78K is well within market range and backed by data. The employer will likely settle around $74-76K, $4-6K more than the original offer, worth $240-360K over your career.', correct: true },
-      { label: 'Counter at $120K to "anchor high"', outcome: 'Unreasonable anchors damage credibility. The employer may question your judgment or research ability. Stay within 10-15% above the offer.', correct: false }
+    sc('You’re offered $70,000. The job usually pays $72,000 to $82,000, and you have 3 years of experience. What do you do?', [
+      { label: 'Say yes, since it’s close enough', outcome: 'You’d start below the usual pay, and every future raise starts from there too.', correct: false },
+      { label: 'Ask for $78,000 and show your results', outcome: 'Right. It’s inside the usual range, so it’s easy for them to say yes or meet in the middle.', correct: true },
+      { label: 'Ask for $120,000, so you’re aiming high', outcome: 'It’s far above the range, so they may stop taking you seriously.', correct: false }
     ]),
     tf([
       { s: 'Most employers expect candidates to negotiate job offers', a: true },
@@ -2951,14 +2932,14 @@ const lessons: PathwayLesson[] = [
       'Your negotiation roadmap: Research (market data + your value) → Practice (script + friend feedback) → Execute (enthusiasm + data) → Expand (non-salary if base is capped) → Repeat annually (document wins, present data). One conversation per year can add $500K+ to your lifetime earnings.',
       'Negotiation is a learnable skill, not a personality trait. The key ingredients: preparation, market data, quantified accomplishments, and the courage to ask. 75% who ask, receive.'
     ),
-    summaryCards('Negotiating Your Salary & Income', [
+    summaryCards('Ask for More Pay', [
       { takeaway: 'Not negotiating costs ~$1M over a career', detail: 'A $5K bump at 25 compounds through raises, bonuses, and matches to $600K+ by retirement. Multiply by 3-5 job changes.' },
       { takeaway: 'Research is your negotiation superpower', detail: 'Glassdoor, Levels.fyi, BLS data, know the range before you ask. Data-backed requests are 3x more effective than "I need more."' },
       { takeaway: '75% of people who ask for a raise get one', detail: 'The biggest barrier isn\'t the employer saying no, it\'s the employee never asking. Silence is interpreted as satisfaction.' },
       { takeaway: 'Negotiate total compensation, not just base salary', detail: 'Signing bonus, PTO, remote flexibility, title, review timeline, there are 10+ levers when base salary is capped.' },
       { takeaway: 'Frame around value, not personal needs', detail: '"Based on market data and the $200K project I led, $X is appropriate" beats "I need more for rent" every time.' }
     ]),
-    whatsNext('Negotiating Your Salary & Income', 'The Psychology of Spending', 'You\'ve learned to maximize the income side. Now explore the hidden psychological forces that drive your spending, and how to outsmart your own brain to keep more of what you earn.', 8)
+    whatsNext('Ask for More Pay', 'The Psychology of Spending', 'You\'ve learned to maximize the income side. Now explore the hidden psychological forces that drive your spending, and how to outsmart your own brain to keep more of what you earn.', 8)
   ], [
     cq('Not negotiating your first salary costs approximately how much over a career?',
       ['$10,000', '$100,000', '$500,000', '$1,000,000'],
@@ -2980,18 +2961,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 12, The Psychology of Spending
   // ═══════════════════════════════════════════════════════════════
-  L(12, 'The Psychology of Spending', 30, [
+  L(12, 'Why You Buy Things You Don’t Need', 30, [
     hookOpener(
-      'The Psychology of Spending',
-      'Nobel Prize winner Daniel Kahneman proved that humans are predictably irrational with money. We feel the pain of losing $100 twice as strongly as the pleasure of gaining $100, and retailers exploit this bias every single day.',
-      'By the end of this lesson, you\'ll understand the cognitive biases that hijack your wallet, recognize the psychological tricks retailers use, and build a spending system that aligns with your actual values.',
+      'Why You Buy Things You Don’t Need',
+      'A $250 jacket is on sale for $89. You didn’t need a jacket. So why does it feel like you’re saving money?',
+      'Spot the tricks stores use, and beat them with a short wait.',
       'Brain split in half: emotional side with shopping bags vs rational side with a calculator',
-      { type: 'comparison', title: 'Your Brain on Spending', rows: [
-        { label: 'Emotional: Buy now!', value: 'You deserve it! Limited time!',
-          explain: 'This half is fast, loud, and easy to reach. Every countdown timer and "only 3 left" tag is written directly to it.' },
-        { label: 'Rational: Do I need this?', value: 'What\'s the real cost? Does this match my goals?',
-          explain: 'This half is slower, and it needs a moment to switch on. That is the entire reason a 24-hour rule works.' },
-      ], footer: 'Retailers target the left. You need to activate the right.', sentiment: 'positive', sprite: 'scales' }
+      { type: 'comparison', title: 'What the Sign Says', rows: [{ label: '"Was $250, now $89"', value: 'You feel like you saved $161', explain: 'You didn’t save anything. You spent $89.' }, { label: '"Only 2 left!"', value: 'You feel rushed', explain: 'Rushing you is the whole point of the sign.' }, { label: '"Sale ends tonight"', value: 'You skip thinking', explain: 'There’s almost always another sale next week.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Without spending awareness', detail: 'The average American spends $18,000/year on non-essential purchases they later regret (Ladder/OnePoll 2023). Impulse purchases account for $5,400/year. Retailers use 50+ psychological tricks to trigger emotional buying.' },
@@ -3002,37 +2978,29 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'Behavioral economics', 'The Hidden Forces Behind Every Purchase',
+      'Behavioral economics', 'Three Tricks That Work on Everyone',
       [
-        'System 1 is the fast, emotional brain that grabs "70% OFF!" deals. System 2 is slow and logical. Losses hurt 2x more than gains, so "only 3 left" works. Anchoring: a $200 tag beside $99 makes $99 look cheap.',
-      'Use systems, not willpower. Wait 24 hours before buying anything over $50, which stops 70% of impulse buys. Ask if it matters in 10 minutes, 10 months, 10 years. Unsubscribing from marketing emails cuts spending 20%.'
+        'The anchoring effect: a high first price makes the next one look cheap. Loss aversion: "only 2 left" makes you scared to miss out.',
+        'Hedonic adaptation: new things stop feeling special fast, so you want another. The fix is simple. Wait 24 hours before you buy.',
       ],
       [
-        { term: 'Loss Aversion', definition: 'The tendency to feel losses 2x more strongly than equivalent gains, making us act irrationally to avoid perceived losses.', example: '"Sale ends tonight!" triggers loss aversion, you feel you\'re losing a deal even if you don\'t need the item.' },
-        { term: 'Anchoring Effect', definition: 'The first number you see sets a mental reference point, making subsequent numbers seem high or low by comparison.', example: 'A shirt "marked down" from $120 to $49 feels like a steal. But if it was always worth $49, there\'s no savings.' },
-        { term: 'Hedonic Adaptation', definition: 'The tendency to quickly return to a baseline happiness level after purchases, requiring ever-bigger purchases for the same satisfaction.', example: 'A new car feels amazing for 3 weeks, then becomes "just your car." The thrill fades but the payments don\'t.' }
+        { term: 'Loss Aversion', definition: 'Losing something feels about twice as strong as gaining the same thing.', example: 'You weren’t going to buy the last cookie. Then someone else reached for it.' },
+        { term: 'Anchoring Effect', definition: 'The first price you see makes the next one look cheap or expensive.', example: 'A shirt goes from $120 to $49. If it was only ever worth $49, you didn’t save anything.' },
+        { term: 'Hedonic Adaptation', definition: 'Getting used to new things quickly, so they stop making you happy.', example: 'The new phone was amazing for two weeks. Now it’s just your phone.' }
       ],
       'Diagram showing how retailers exploit cognitive biases at each stage of the purchase funnel',
       undefined,
-      { type: 'bars', title: 'Spending Filters: How Many Impulse Buys Survive', items: [
-        { label: 'No filter (autopilot)', value: 100, displayValue: '100%', sprite: 'funnel',
-          explain: 'Every want becomes a purchase. Saved card details and one-tap checkout exist to keep this bar exactly this long.' },
-        { label: 'After the 24-hour rule', value: 30, displayValue: '~30%', sprite: 'stopwatch',
-          explain: 'Sleep on it and seven in ten wants quietly evaporate. You did not resist them, you just outlasted them.' },
-        { label: 'After the 10-10-10 test', value: 18, displayValue: '~18%', sprite: 'scales',
-          explain: 'Ask how you will feel in 10 minutes, 10 months, 10 years. What is left after that is usually worth buying.' },
-      ], footer: 'A short pause activates the rational brain before the wallet opens', sentiment: 'positive' },
+      { type: 'flow', title: 'The 24-Hour Rule', nodes: [{ label: 'You want it now', value: 'Your fast brain is in charge', sprite: 'bolt', explain: 'This feeling is strong, and it doesn’t last long.' }, { label: 'Wait one day', value: 'Put it on a list', sprite: 'clock', explain: 'You’re not saying no. You’re saying "tomorrow."' }, { label: 'Ask one question', value: 'Would I pay this with no sale?', sprite: 'question', explain: 'Forget the old price. Look only at what you’d pay today.' }, { label: 'Now decide', value: 'Many times, you won’t want it', sprite: 'check-badge', explain: 'If you still want it, buy it and enjoy it.' }] },
       {
-        hint: 'Tap each filter and watch how many purchases survive it',
-        recap: 'Look at how much of that first bar disappears to a single night of sleep. You are not being asked to have more willpower, you are being asked to add a delay, and the delay does the work for you.',
+        recap: 'You don’t need more willpower. You need one night of sleep between wanting something and buying it.',
       }
     ),
     microCheck(
-      'A store shows a jacket "originally $250, now $89!" You didn\'t plan to buy a jacket. What cognitive bias is at work?',
-      ['Confirmation bias, since the sale tag confirms what you already wanted to believe', 'The anchoring effect, $250 makes $89 seem like a bargain', 'Survivorship bias, because you only notice the deals that worked out well for others', 'The sunk cost fallacy, since you feel committed once you have seen the discounted price'],
+      'A jacket was $250 and now it’s $89. You didn’t plan to buy one. Which trick is this?',
+      ['It’s a trick called sunk cost', 'The $250 makes $89 look cheap', 'You only notice the good deals', 'You wanted it all along'],
       1,
-      'Correct! The $250 "original" price anchors your perception. $89 feels like a steal even if the jacket was never worth $250. This is the anchoring effect.',
-      'Whenever you see a "was/now" price, ignore the original price entirely. Ask: "Would I pay $89 for this if there were no sale?" That\'s the real decision.'
+      'That’s the anchoring effect. Cover the old price with your thumb and ask: would I pay $89 for this?',
+      'That’s the anchoring effect. Cover the old price with your thumb and ask: would I pay $89 for this?'
     ),
     interactiveGraph(
       'The cost of impulse', 'What Your Impulse Spending Could Become',
@@ -3087,14 +3055,12 @@ const lessons: PathwayLesson[] = [
       { term: 'Opportunity Cost', definition: 'What you give up by choosing one option', example: '$100 spent = $100 that can\'t grow to $1,000 over 30 years', sentence: 'Every impulse purchase has an ___ ___: the wealth it could have generated.' }
     ]),
     fb('Humans feel losses ___ times more strongly than equivalent gains.', ['0.5', '1', '2', '5'], 2),
-    q('Why does the 24-hour rule work so well for controlling spending?',
-      ['It simply buys you enough time to hunt down a coupon code or a better discount', 'It activates System 2 (rational brain) before System 1 (emotional brain) can complete the purchase', 'Most stores close within 24 hours, so the temptation physically goes away on its own', 'Prices reliably drop the day after you first see them, so waiting always saves money'],
-      1, 'The 24-hour rule creates a cooling-off period that lets your rational brain evaluate the purchase. 70% of impulse urges fade within 24 hours, proving they were emotional, not rational.'),
-    pc('Spending Psychology Quiz', [
-      { prompt: 'A store shows "Was $200, Now $89!" What should you ask?', options: ['"How much am I saving?"', '"Would I buy this at $89 with no sale?"', '"Can I find it cheaper?"', '"Is this a good brand?"'], correct: 1 },
-      { prompt: '$450/month in impulse spending invested at 8% for 30 years =', options: ['$162,000', '$384,000', '$612,000', '$1,200,000'], correct: 2 },
-      { prompt: 'The most effective way to reduce impulse spending is:', options: ['More willpower', 'Earning less money', 'Systems: 24-hour rule, unsubscribe, remove saved cards', 'Never buying anything fun'], correct: 2 },
-      { prompt: 'Hedonic adaptation means:', options: ['Prices always go up', 'The happiness from purchases fades quickly, requiring ever-bigger buys', 'Savings accounts adapt to inflation', 'Your spending adapts to your income'], correct: 1 }
+    q('Why does waiting 24 hours work so well?',
+      ['It gives you time to find a coupon', 'The feeling fades and you can think', 'The store might close before then', 'Prices almost always drop the next day'],
+      1, 'The rush comes from your fast brain. After a night of sleep, your slow, careful brain gets a turn.'),
+    pc('Beat the Spending Tricks', [
+      { prompt: 'You stop spending $450 a month on things you didn’t plan, and invest it at 8% (example). What do you have after 30 years?', options: ['$162,000', '$384,000', 'About $671,000', '$1,200,000'], correct: 2, explanation: 'You put in $162,000. Growth adds the other $509,000.' },
+      { prompt: 'What works best to stop buying on impulse?', options: ['Trying harder to say no', 'Making less money', 'Deleting your saved card', 'Never having any fun'], correct: 2, explanation: 'If you have to get up and find your card, you get a few seconds to think. That’s often enough.' },
     ]),
     tr('Anti-Impulse Spending System', [
       ['24-Hour Rule', 'Wait 24 hours before any unplanned purchase over $50', { stat: '24 hours', sprite: 'stopwatch' }],
@@ -3104,15 +3070,15 @@ const lessons: PathwayLesson[] = [
       ['Fun Money Budget', '$X/month for guilt-free spending, planned, not impulsive', { stat: 'Planned fun', sprite: 'gift' }]
     ]),
     ds('Build your anti-impulse system today:', ['Enable the 24-hour rule for all purchases over $50', 'Unsubscribe from every retail marketing email', 'Delete shopping apps from your phone', 'Set a monthly "fun money" budget you can spend guilt-free', 'Track every purchase for 30 days to find your triggers']),
-    bi('Identify the Bias', 'Which cognitive bias is being exploited?', [
-      { label: '"Only 2 left in stock! Buy now!"', options: ['Anchoring', 'Loss aversion / scarcity', 'Hedonic adaptation', 'Confirmation bias'], correct: 1 },
-      { label: '"Compare at $300. Our price: $149"', options: ['Anchoring effect', 'Loss aversion', 'Sunk cost fallacy', 'Bandwagon effect'], correct: 0 },
-      { label: '"You\'ve already spent $80 on accessories, might as well get the $40 case too"', options: ['Anchoring', 'Loss aversion', 'Sunk cost fallacy', 'Hedonic adaptation'], correct: 2 }
+    bi('Which Trick Is It?', 'Tap the trick each store is using.', [
+      { label: '"Only 2 left in stock! Buy now!"', options: ['The first price trick', 'Fear of missing out', 'Getting bored of new things', 'Already spent too much'], correct: 1, why: 'It makes waiting feel like losing. That’s loss aversion.' },
+      { label: '"Compare at $300. Our price: $149"', options: ['The first price trick', 'Fear of missing out', 'Already spent too much', 'Everyone else has one'], correct: 0, why: 'The $300 is only there so $149 looks small.' },
+      { label: '"You already spent $80 on this. Might as well get the $40 case too."', options: ['The first price trick', 'Fear of missing out', 'Already spent too much', 'Getting bored of new things'], correct: 2, why: 'That’s sunk cost. The $80 is gone, so ask if the case is worth $40 by itself.' }
     ]),
-    sc('It\'s 11 PM and you see a flash sale: "65% off designer headphones, 2 hours left!" The headphones are $89 (originally $249). You didn\'t plan to buy headphones. What do you do?', [
-      { label: 'Buy immediately, 65% off is too good to pass up!', outcome: 'You spent $89 you didn\'t plan to spend on headphones you didn\'t know you wanted 5 minutes ago. The "original" $249 price was likely inflated to make $89 feel like a steal. Classic anchoring + urgency.', correct: false },
-      { label: 'Close the tab. If you still want headphones tomorrow, research and buy the best value option.', outcome: 'Perfect! You broke the urgency trap. Tomorrow, you\'ll either forget (proving it was impulse) or research properly and buy what you actually want. Either way, you win.', correct: true },
-      { label: 'Buy them and return if you change your mind', outcome: 'Research shows 90%+ of "I\'ll return it" purchases are never returned. The effort of returning exceeds the desire to get money back. This is the status quo bias.', correct: false }
+    sc('It’s 11 PM. Headphones are 65% off, only $89, and the sale ends in 2 hours. You didn’t plan to buy any. What do you do?', [
+      { label: 'Buy them before the sale ends', outcome: 'You didn’t save 65%. You spent $89 on something you hadn’t thought about five minutes ago.', correct: false },
+      { label: 'Close the tab and see how I feel tomorrow', outcome: 'Right. If you still want them, there will be another sale. You might even forget about them.', correct: true },
+      { label: 'Buy them now, since I can always return them', outcome: 'Returning things is a chore, so it’s easy to put off. Then you’re stuck with them.', correct: false }
     ]),
     tf([
       { s: 'Loss aversion makes us feel losses twice as strongly as gains', a: true },
@@ -3159,14 +3125,14 @@ const lessons: PathwayLesson[] = [
       'Your anti-impulse system: Unsubscribe from marketing → 24-hour rule for unplanned purchases → budget for planned purchases → walk away when stressed → cart abandonment for online shopping. These systems save $3,000-5,000/year without reducing enjoyment.',
       'Spending well isn\'t about spending less, it\'s about spending intentionally. Know your triggers, build systems that activate rational thinking, and budget for guilt-free fun. The goal is maximum life enjoyment, not maximum deprivation.'
     ),
-    summaryCards('The Psychology of Spending', [
+    summaryCards('Why You Buy Things You Don’t Need', [
       { takeaway: 'Your brain has two spending systems, retailers target the emotional one', detail: 'System 1 is fast and emotional. System 2 is slow and rational. Sales, scarcity, and urgency all target System 1 to bypass rational evaluation.' },
       { takeaway: 'Loss aversion makes "sales" feel like losing money if you don\'t buy', detail: 'We feel losses 2x more than gains. "Sale ends tonight!" triggers fear of loss, even when not buying costs $0 and buying costs $89.' },
       { takeaway: 'The 24-hour rule eliminates 70% of impulse purchases', detail: 'Wait 24 hours before any unplanned purchase over $50. Most urges fade, proving they were emotional, not rational.' },
       { takeaway: 'Small purchases are the biggest wealth leak', detail: '$450/month in impulse spending = $5,400/year = $612K over 30 years invested. Track every dollar for one month to find your leaks.' },
       { takeaway: 'Systems beat willpower every time', detail: 'Unsubscribe, delete apps, remove saved cards, use cart abandonment. Design your environment so good decisions are the default.' }
     ]),
-    whatsNext('The Psychology of Spending', 'Student Loans & Education Financing', 'Now that you understand how to control spending, let\'s tackle one of the biggest financial decisions young adults face: how to finance education wisely, manage student loans, and avoid the debt traps that burden 45 million Americans.', 8)
+    whatsNext('Why You Buy Things You Don’t Need', 'Student Loans & Education Financing', 'Now that you understand how to control spending, let\'s tackle one of the biggest financial decisions young adults face: how to finance education wisely, manage student loans, and avoid the debt traps that burden 45 million Americans.', 8)
   ], [
     cq('Loss aversion means:',
       ['We enjoy winning money far more than we dislike losing the same amount', 'We feel losses about 2x more strongly than equivalent gains', 'We avoid every form of risk no matter how small the possible downside is', 'It is the steady tendency for prices on most goods to rise over time'],
@@ -3188,20 +3154,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 13, Student Loans & Education Financing
   // ═══════════════════════════════════════════════════════════════
-  L(13, 'Student Loans & Education Financing', 30, [
+  L(13, 'Borrowing for College', 30, [
     hookOpener(
-      'Student Loans & Education Financing',
-      'Americans owe $1.77 trillion in student loan debt, more than credit cards and auto loans combined. The average Class of 2023 graduate carries $29,400 in student loans, and 45 million borrowers are affected.',
-      'By the end of this lesson, you\'ll understand federal vs private loans, repayment strategies, forgiveness programs, and how to make smart education financing decisions that don\'t cripple your financial future.',
+      'Borrowing for College',
+      'Two students each borrow $10,000. On graduation day, one owes $10,000 and the other owes $12,200. Why?',
+      'Learn which college money to take first, and which to take last.',
       'Scale balancing a diploma against a mountain of debt',
-      { type: 'bars', title: '$1.77 Trillion Student Debt Crisis', items: [
-        { label: 'Student Loans', value: 100, displayValue: '$1.77T', sprite: 'graduation-cap',
-          explain: 'Bigger than what the whole country owes on cars, and bigger than every credit card balance combined.' },
-        { label: 'Auto Loans', value: 90, displayValue: '$1.6T', sprite: 'car',
-          explain: 'Every car payment in America, added up. Student debt still beats it, and a degree cannot be repossessed and resold.' },
-        { label: 'Credit Cards', value: 62, displayValue: '$1.1T', sprite: 'credit-card',
-          explain: 'The 22% debt from lesson 6, nationwide. Student loans are two thirds larger, though usually at a far kinder rate.' },
-      ], footer: 'Average grad debt: $29,400, Smart financing decisions BEFORE borrowing save tens of thousands', sentiment: 'negative' }
+      { type: 'bars', title: 'What Each One Owes at Graduation', items: [{ label: 'Loan A', value: 10000, displayValue: '$10,000', sprite: 'graduation-cap', explain: 'The government paid the interest while this student was in school.' }, { label: 'Loan B', value: 12200, displayValue: '$12,200', sprite: 'receipt', explain: 'Interest started on day one: 5.5% a year for 4 years.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Without education financing knowledge', detail: 'The average borrower takes 20 years to repay student loans. Many don\'t know about income-driven repayment, forgiveness programs, or the difference between subsidized and unsubsidized loans, costing them $10K-$50K in unnecessary interest.' },
@@ -3212,39 +3171,29 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'Student loan fundamentals', 'Federal vs Private & Smart Borrowing Strategy',
+      'Student loan fundamentals', 'Take the Cheapest Money First',
       [
-        'Subsidized federal loans, for undergrads with need, have the government pay interest while you study. Unsubsidized ones charge interest from day one: a $10,000 loan at 5.5% adds $2,200 over 4 years of school. Take subsidized first.',
-      'Private loans charge 5-13% with no forgiveness. Federal income-driven plans cap payments at 5-10% of income and forgive balances after 20-25 years, 10 years in public service. File the free FAFSA aid form: $3 billion in grants goes unclaimed yearly.'
+        'With a subsidized loan, the government pays your interest while you’re in school. Take that one first. Take private loans last.',
+        'After school, income-driven repayment (idr) sets your payment by what you earn. PSLF clears what’s left after 120 payments in a public job, like teaching.',
       ],
       [
-        { term: 'Subsidized Loan', definition: 'Federal loan where the government pays interest while you\'re enrolled at least half-time, during grace period, and during deferment.', example: 'A $5,500 subsidized loan costs $0 in interest during 4 years of school. An unsubsidized loan at 5.5% would cost $1,210 in interest before you even graduate.' },
-        { term: 'Income-Driven Repayment (IDR)', definition: 'Federal repayment plans that cap monthly payments at 5-10% of your discretionary income and forgive remaining balance after 20-25 years.', example: 'On SAVE plan: earning $35K with $30K in loans = ~$50/month payment vs $320/month on standard plan.' },
-        { term: 'PSLF', definition: 'Public Service Loan Forgiveness, remaining federal loan balance forgiven after 120 qualifying payments while working full-time for a qualifying employer.', example: 'A teacher with $60K in loans making IDR payments for 10 years may have $30K+ forgiven tax-free under PSLF.' }
+        { term: 'Subsidized Loan', definition: 'A government loan that doesn’t grow while you’re in school.', example: 'You borrow $5,000 as a freshman. On graduation day, you still owe exactly $5,000.' },
+        { term: 'Income-Driven Repayment (IDR)', definition: 'A plan where your monthly payment depends on how much you make.', example: 'You start out in a low-paying job, so your payment starts low too.' },
+        { term: 'PSLF', definition: 'Public Service Loan Forgiveness. Work in a public job, make 120 payments, and the rest is erased.', example: 'A teacher pays every month for ten years. After payment 120, the rest is gone.' }
       ],
       'Decision tree showing: FAFSA → Grants → Scholarships → Subsidized Federal → Unsubsidized Federal → Private (last resort)',
       undefined,
-      { type: 'flow', title: 'Borrowing Order: Cheapest Money First', nodes: [
-        { label: 'Grants & scholarships', value: 'Free, never repaid', color: '#10B981', sprite: 'gift',
-          explain: 'Money you never pay back. Take every dollar of this before you sign anything, and keep applying after year one.' },
-        { label: 'Subsidized federal', value: '~5.5%, no interest in school', color: '#3B82F6', sprite: 'shield',
-          explain: 'The government covers the interest while you study, so the balance sits still until you graduate. Always take this before the next one.' },
-        { label: 'Unsubsidized federal', value: '~5.5%, interest from day one', color: '#F59E0B', sprite: 'clock',
-          explain: 'Same rate, but the meter starts immediately. Four years of quiet interest is why graduates owe more than they borrowed.' },
-        { label: 'Private loans', value: '5-13%, last resort', color: '#EF4444', sprite: 'crack',
-          explain: 'No income-driven plans, no forgiveness, and the rate can be double. Only after every tier above is genuinely empty.' },
-      ], footer: 'Exhaust each tier before moving to the next', sentiment: 'positive' },
+      { type: 'flow', title: 'Which Money to Take First', nodes: [{ label: 'Grants and scholarships', value: 'Free, never paid back', sprite: 'gift', explain: 'Fill out the FAFSA form. Billions in free money go unclaimed every year.' }, { label: 'Subsidized loans', value: 'Don’t grow in school', sprite: 'shield', explain: 'The government pays the interest until you’re out.' }, { label: 'Unsubsidized loans', value: 'Grow from day one', sprite: 'chart-up', explain: 'Same kind of loan, but interest starts right away.' }, { label: 'Private loans', value: 'The last choice', sprite: 'bank', explain: 'Rates can be higher, and there’s much less help if you can’t pay.' }] },
       {
-        hint: 'Tap each tier. They are in price order for a reason',
-        recap: 'This is lesson 6 again, applied before you borrow rather than after. Same test: what does this money cost, and what does it buy. The difference is that here you still get to choose, and choosing in order is worth tens of thousands.',
+        recap: 'Free money first, then loans that don’t grow, then loans that do. Going in that order can save you thousands.',
       }
     ),
     microCheck(
-      'You qualify for both a $5,500 subsidized and a $5,500 unsubsidized federal loan. Which should you take first?',
-      ['Unsubsidized, since "unsubsidized" sounds like the standard option to pick first', 'Subsidized, government pays interest while you\'re in school', 'A private loan, since private lenders tend to offer the lowest interest rates', 'Take both at once equally, so you spread the borrowing across two loan types'],
+      'You can get a $5,500 subsidized loan and a $5,500 unsubsidized loan. Which do you take first?',
+      ['Unsubsidized, since it sounds more normal', 'Subsidized, since it won’t grow in school', 'A private loan, since banks are cheaper', 'Half of each one, to spread it out'],
       1,
-      'Correct! Always take subsidized loans first. The government pays interest while you\'re enrolled, saving you $1,210 on $5,500 over 4 years at 5.5%. Free money.',
-      'Subsidized = government covers interest in school. Unsubsidized = interest accrues from day one. This distinction can save you thousands.'
+      'With the subsidized one, somebody else pays your interest for years.',
+      'With the subsidized one, somebody else pays your interest for years.'
     ),
     interactiveGraph(
       'Loan payoff strategies', 'Standard vs Income-Driven vs Aggressive Payoff',
@@ -3299,14 +3248,12 @@ const lessons: PathwayLesson[] = [
       { term: 'Loan-to-Income Ratio', definition: 'Total student debt compared to expected first-year salary', example: '$30K debt on $60K salary = 0.5x ratio (good)', sentence: 'Keep your ___ ratio below 1x for manageable repayment.' }
     ]),
     fb('The government pays interest on ___ loans while you\'re enrolled in school.', ['private', 'unsubsidized', 'subsidized', 'parent PLUS'], 2),
-    q('Why should total student loan debt ideally not exceed your expected first-year salary?',
-      ['It\'s a legal requirement', 'Lenders won\'t approve more', 'It ensures manageable repayment, higher ratios lead to financial hardship and 20+ year repayment timelines', 'You can\'t get forgiveness above that amount'],
-      2, 'The 1x rule is a guideline for manageable debt. $30K debt on a $60K salary = standard 10-year repayment at $326/month. $100K debt on a $35K salary = crushing payments that dominate your finances for decades.'),
-    pc('Student Loan Math', [
-      { prompt: '$30K in unsubsidized loans at 5.5%, how much interest accrues during 4 years of school?', options: ['$0', '$3,300', '$6,600', '$12,000'], correct: 2 },
-      { prompt: 'How much in federal grants goes unclaimed annually?', options: ['$500 million', '$1 billion', '$3 billion', '$10 billion'], correct: 2 },
-      { prompt: 'PSLF requires how many qualifying monthly payments?', options: ['60', '120', '240', '300'], correct: 1 },
-      { prompt: 'Adding $100/month extra to a $30K loan at 5.5% saves approximately:', options: ['$500', '$1,000', '$2,000+', '$5,000'], correct: 2 }
+    q('A good rule: don’t borrow more in total than you’ll earn in your first year of work. Why?',
+      ['It’s the law', 'Lenders won’t lend you more than that', 'So the payments fit in your paycheck', 'You lose your degree if you owe more'],
+      2, '$30,000 of loans costs about $326 a month for 10 years. On a $60,000 salary, that’s doable.'),
+    pc('What Does the Loan Really Cost?', [
+      { prompt: 'You borrow $30,000 at 5.5%, and interest starts right away. How much interest builds up in 4 years of school?', options: ['$0', '$3,300', '$6,600', '$12,000'], correct: 2, explanation: '5.5% of $30,000 is $1,650 a year. Four years of that is $6,600.' },
+      { prompt: 'You owe $30,000 at 5.5% and pay an extra $100 a month. About how much do you save?', options: ['$500', '$1,000', '$2,750', '$5,000'], correct: 2, explanation: 'You’re done in about 7 years instead of 10, so you skip three years of interest.' }
     ]),
     tr('Student Loan Decision Flowchart', [
       ['Step 1', 'File FAFSA, 30 minutes unlocks grants + loans', { stat: '30 minutes', sprite: 'tax-form' }],
@@ -3318,15 +3265,14 @@ const lessons: PathwayLesson[] = [
       ['Step 7', 'Enroll in PSLF if in public service', { stat: 'PSLF', sprite: 'certificate' }]
     ]),
     ds('Student loan action items:', ['File FAFSA every year, even if you think you won\'t qualify', 'Search for 5 scholarships this month (local and national)', 'Know your loan types: log into studentaid.gov to check', 'Calculate your loan-to-expected-income ratio', 'Research repayment plans if currently in repayment']),
-    bi('Loan Strategy Check', 'Choose the optimal strategy:', [
-      { label: 'You qualify for $5K subsidized and $5K unsubsidized. Which first?', options: ['Unsubsidized', 'Subsidized, interest paid by government in school', 'Split evenly', 'Neither, take private'], correct: 1 },
-      { label: 'You\'re a teacher with $50K in federal loans. Best long-term strategy?', options: ['Standard 10-year plan', 'Private refinance for lower rate', 'IDR + PSLF, forgiveness after 10 years in public service', 'Forbearance until salary rises'], correct: 2 },
-      { label: '$30K in loans at 5%. Employer offers 100% 401(k) match up to 4%. First move?', options: ['All extra money to student loans', 'Get the 401(k) match first, 100% return beats 5% loan', 'Ignore both and save cash', 'Take more student loans to invest'], correct: 1 }
+    bi('What’s the Smart Move?', 'Tap the best move.', [
+      { label: 'You’re a public school teacher with $50,000 of government loans. What’s the smartest plan?', options: ['Pay it all in 10 years', 'Move it to a private bank', 'Go for PSLF', 'Stop paying for a while'], correct: 2, why: 'After 120 payments, the rest is erased. Move to a private bank and you lose that forever.' },
+      { label: 'You have loans at 5%. Your job will match what you save for retirement, dollar for dollar. What comes first?', options: ['Paying extra on the loans', 'Getting the full match', 'Saving only cash', 'Borrowing more to invest'], correct: 1, why: 'The match doubles your money right away. Nothing else comes close, so take it and keep paying your loans on time.' }
     ]),
-    sc('You graduated with $35K in federal loans at 5.5%. You earn $42K/year. Standard payment is $380/month. You\'re struggling. What do you do?', [
-      { label: 'Put loans in forbearance to get a break', outcome: 'Interest keeps accruing and capitalizes. $35K at 5.5% adds ~$1,925/year in interest. Forbearance makes the problem bigger. It\'s an emergency-only option.', correct: false },
-      { label: 'Switch to an income-driven repayment plan (SAVE), payments drop to ~$60/month', outcome: 'Smart! SAVE caps payments at 5% of discretionary income. $60/month is manageable. You keep making progress, interest doesn\'t capitalize on subsidized portions, and you\'re building toward 20-25 year forgiveness if needed.', correct: true },
-      { label: 'Refinance to a private loan for a lower interest rate', outcome: 'Danger! Refinancing federal loans into private loans permanently eliminates IDR, PSLF, and all federal protections. You lose forgiveness options to save 0.5-1% on interest. Almost never worth it.', correct: false }
+    sc('You owe $35,000 in government loans and earn $42,000. The payment is $380 a month, and you can’t manage it. What do you do?', [
+      { label: 'Ask to pause the payments for a while', outcome: 'Interest usually keeps growing, so you can come back to a bigger loan.', correct: false },
+      { label: 'Switch to a plan based on my income', outcome: 'Right. Your payment drops to fit your paycheck, and you keep the government’s protections.', correct: true },
+      { label: 'Move it to a private bank', outcome: 'You’d lose the income plans and PSLF, and you can’t switch back.', correct: false }
     ]),
     tf([
       { s: 'Private student loans offer income-driven repayment options', a: false },
@@ -3373,14 +3319,14 @@ const lessons: PathwayLesson[] = [
       'The education financing playbook: FAFSA first → grants → scholarships → subsidized federal → unsubsidized federal → private (last resort). Keep debt below 1x expected salary. In public service, use IDR + PSLF from day one. Smart borrowing is an investment; careless borrowing is a trap.',
       'The best student loan is the one you never take. The second best is a subsidized federal loan with a plan. Education is an investment, but like any investment, the purchase price (debt) determines your return.'
     ),
-    summaryCards('Student Loans & Education Financing', [
+    summaryCards('Borrowing for College', [
       { takeaway: 'Always exhaust subsidized loans before unsubsidized', detail: 'Government pays interest while you\'re in school, a $5,500 subsidized loan saves $1,210+ vs unsubsidized over 4 years.' },
       { takeaway: 'File FAFSA every year, $3 billion in grants goes unclaimed', detail: 'It takes 30 minutes and unlocks Pell Grants ($7,395/year max), subsidized loans, and work-study. Free money you\'re leaving on the table.' },
       { takeaway: 'Total debt should not exceed expected first-year salary', detail: '$30K debt on a $60K salary = manageable 10-year repayment. $100K on $35K = financial hardship for decades.' },
       { takeaway: 'PSLF works, $62B+ forgiven for 800K+ borrowers', detail: 'If you work in public service, enroll in IDR + PSLF from day one. 120 qualifying payments = remaining balance forgiven tax-free.' },
       { takeaway: 'Never refinance federal loans to private without considering the tradeoffs', detail: 'You permanently lose IDR, PSLF, forbearance, and deferment options. A 1% rate reduction rarely justifies losing these protections.' }
     ]),
-    whatsNext('Student Loans & Education Financing', 'Renting vs. Buying a Home', 'You understand debt. Now tackle the biggest financial decision most people face: whether to rent or buy a home. Learn the true costs of homeownership, the 5% rule, and when renting is actually the smarter financial move.', 8)
+    whatsNext('Borrowing for College', 'Renting vs. Buying a Home', 'You understand debt. Now tackle the biggest financial decision most people face: whether to rent or buy a home. Learn the true costs of homeownership, the 5% rule, and when renting is actually the smarter financial move.', 8)
   ], [
     cq('What\'s the key advantage of subsidized vs unsubsidized federal loans?',
       ['Subsidized loans have lower credit score requirements than unsubsidized loans', 'Government pays interest while you\'re enrolled in school', 'Subsidized loans let you borrow a much higher total amount each year', 'Subsidized loans never have to be repaid at all once you graduate'],
@@ -3402,24 +3348,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 14, Renting vs. Buying a Home
   // ═══════════════════════════════════════════════════════════════
-  L(14, 'Renting vs. Buying a Home', 30, [
+  L(14, 'Rent or Buy?', 30, [
     hookOpener(
-      'Renting vs. Buying a Home',
-      'The National Association of Realtors says the median U.S. home price hit $389,800 in 2024. Meanwhile, hidden homeownership costs (maintenance, taxes, insurance) average $18,000/year, costs renters never see.',
-      'By the end of this lesson, you\'ll understand the true cost of buying vs renting, the 5% rule for comparing options, when renting is financially smarter, and how to make the biggest purchase of your life with confidence.',
+      'Rent or Buy?',
+      '"Renting is throwing money away." You’ve probably heard that one. Is it true?',
+      'Use one quick rule to tell which is cheaper for you.',
       'House with visible vs hidden costs, price tag on top, iceberg of hidden costs below',
-      { type: 'stack', title: 'The Iceberg of Homeownership Costs', segments: [
-        { label: 'Purchase Price', value: '$389,800', percent: 40, color: '#10B981',
-          explain: 'The only band most people look at, and it is well under half the bar. Everything to the right of it is the part nobody quotes.' },
-        { label: 'Property Tax', value: '$4,800/yr', percent: 15, color: '#3B82F6',
-          explain: 'Owed every year you own it, forever. It does not end when the mortgage does, and it rises as the home gains value.' },
-        { label: 'Maintenance', value: '$7,800/yr', percent: 20, color: '#B862ED',
-          explain: 'Roofs, water heaters, the tree that falls. Bigger than the tax band, and the one renters simply never pay.' },
-        { label: 'Insurance', value: '$2,400/yr', percent: 10, color: '#EF4444',
-          explain: 'Lesson 8, now compulsory: no lender hands over $400,000 on a building nobody insured.' },
-        { label: 'Interest', value: '$250K+ over 30yr', percent: 15, color: '#F59E0B',
-          explain: 'Over thirty years you can hand the bank most of a second house. Lesson 6 called this rate versus return, and here it is at full scale.' },
-      ], footer: 'Hidden costs often exceed the mortgage payment itself', sentiment: 'negative', sprite: 'house' }
+      { type: 'comparison', title: 'Money You Never Get Back', rows: [{ label: 'If you rent', value: 'The rent', explain: 'You pay it and it’s gone. In return, you get a place to live.' }, { label: 'If you own', value: 'Tax, repairs and interest', explain: 'Owners pay plenty that’s gone for good too. It just goes to other people.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Without rent vs buy analysis', detail: 'Many buyers underestimate true costs by 40-50%. A $2,000 mortgage actually costs $3,500/month when you add taxes, insurance, maintenance, and opportunity cost. 1 in 5 first-time buyers reports feeling "house poor."' },
@@ -3430,39 +3365,29 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'THE 5% RULE', 'A Framework for Rent vs Buy Decisions',
+      'THE 5% RULE', 'The 5% Rule',
       [
-        'The 5% rule: multiply a home\'s value by 5%, then divide by 12. That gives break-even rent, the rent where owning costs the same. A $400,000 home: $20,000 yearly, $1,667 monthly. Rent cheaper, renting wins.',
-      'Why 5%? Costs you never recover: 1% tax, 1% upkeep, 3% capital. A $400K home burns $20K/year, $1,000+/month hidden. Buy if you stay 5+ years, pay 20% down, keep housing under 28% of income, save 6 months.'
+        'Owners have unrecoverable costs too: tax, repairs and interest. The 5% rule adds them up: 5% of the home’s price each year. A $400,000 home is about $1,667 a month.',
+        'If rent costs less than that, renting wins. Put down under 20% and you’ll pay PMI too.',
       ],
       [
-        { term: 'The 5% Rule', definition: 'Home value × 5% ÷ 12 = monthly break-even rent. Below this, renting may be cheaper.', example: '$400K home × 5% = $20K/year ÷ 12 = $1,667/month break-even.' },
-        { term: 'Unrecoverable Costs', definition: 'Housing expenses that build zero equity: property tax, maintenance, insurance, mortgage interest, and opportunity cost.', example: 'On a $400K home: ~$20K/year goes to costs that don\'t build equity.' },
-        { term: 'PMI', definition: 'Private Mortgage Insurance, required when your down payment is less than 20%, adding 0.5-1.5% of the loan annually.', example: 'On a $320K mortgage, PMI at 1% = $3,200/year ($267/month) until you reach 20% equity.' }
+        { term: 'The 5% Rule', definition: 'Home price times 5%, divided by 12. If rent is lower, renting is cheaper.', example: 'A $240,000 home: 5% is $12,000 a year, or $1,000 a month. Rent for less than that, and you’re ahead.' },
+        { term: 'Unrecoverable Costs', definition: 'Money you pay and never get back, like tax, repairs and interest.', example: 'The water heater breaks. You pay, and all you get is hot water again.' },
+        { term: 'PMI', definition: 'Extra insurance you pay for when you put less than 20% down.', example: 'You put down 10%, so you pay for insurance that protects the bank, and not you.' }
       ],
       'Split comparison: monthly rent costs vs the 7 categories of homeownership costs',
       undefined,
-      { type: 'comparison', title: 'True Monthly Cost of a $400K Home', rows: [
-        { label: 'Mortgage payment (6.5%, 30-yr)', value: '$1,920/mo', percent: 1920,
-          explain: 'The number in the listing, and the only one most people compare against rent. It is barely 60% of the real bill.' },
-        { label: 'Property tax (~1%)', value: '$400/mo', percent: 400,
-          explain: 'Roughly 1% of the home each year, split monthly. Your landlord pays this today and you never see the line item.' },
-        { label: 'Maintenance (~2%)', value: '$667/mo', percent: 667,
-          explain: 'Budget about 2% a year. Some months are zero and then one month is a $9,000 roof, which is why it is averaged.' },
-        { label: 'Insurance', value: '$200/mo', percent: 200,
-          explain: 'Add these last three bars together: $1,267 a month that never appeared in the mortgage quote.' },
-      ], footer: 'Most buyers compare only the $1,920 mortgage, missing $1,267 in hidden costs', sentiment: 'negative', sprite: 'bill' },
+      { type: 'bars', title: 'Gone Each Month on a $400,000 Home', items: [{ label: 'Property tax (1%)', value: 333, displayValue: '$333', sprite: 'tax-form', explain: 'The city or county charges this every year, even after the loan is paid off.' }, { label: 'Repairs (1%)', value: 333, displayValue: '$333', sprite: 'house', explain: 'Some years it’s nothing. Then the roof leaks.' }, { label: 'Cost of the money (3%)', value: 1000, displayValue: '$1,000', sprite: 'bank', explain: 'This is loan interest, plus what your down payment could have earned.' }], sentiment: 'negative' },
       {
-        hint: 'Tap each row. Only the first one appears in a listing',
-        recap: 'Buying is not automatically smarter than renting, and renting is not throwing money away. It is $3,187 against whatever rent costs where you live. Run your own numbers and the slogans stop mattering.',
+        recap: 'Renting isn’t throwing money away, and buying isn’t always smart. Do the 5% math for your own city.',
       }
     ),
     microCheck(
-      'A home costs $350,000. Using the 5% rule, what\'s the monthly break-even rent?',
-      ['$1,000/month', '$1,458/month', '$1,750/month', '$2,917/month'],
+      'A home costs $350,000. With the 5% rule, how much rent would cost the same as owning?',
+      ['$1,000 a month', '$1,458 a month', '$1,750 a month', '$2,917 a month'],
       1,
-      'Correct! $350,000 × 5% = $17,500/year ÷ 12 = ~$1,458/month. If comparable rent is below this, renting is likely the better financial move.',
-      'The 5% rule accounts for property tax (~1%), maintenance (~1%), and cost of capital (~3%). These are unrecoverable costs that build zero equity.'
+      '5% of $350,000 is $17,500 a year. Divide by 12 and you get $1,458.',
+      '5% of $350,000 is $17,500 a year. Divide by 12 and you get $1,458.'
     ),
     interactiveGraph(
       'Rent vs buy math', 'The True Cost of Homeownership Over Time',
@@ -3517,14 +3442,12 @@ const lessons: PathwayLesson[] = [
       { term: 'Closing Costs', definition: 'Transaction fees when buying (2-5%) and selling (6-10%) a home', example: 'Buying + selling a $400K home: $34-60K in transaction costs', sentence: 'High ___ ___ mean I need to stay 5+ years just to break even on the transaction.' }
     ]),
     fb('The 5% rule says multiply home value by ___% and divide by 12 to get break-even monthly rent.', ['1', '3', '5', '10'], 2),
-    q('Why is comparing just the mortgage payment to rent misleading?',
-      ['The mortgage payment already bundles in property tax, insurance, and all maintenance costs', 'True ownership cost is 40-70% higher than mortgage due to taxes, insurance, maintenance, and opportunity cost', 'Monthly rent always includes utilities, while a mortgage payment never includes them at all', 'Mortgage interest rates change every month, so the comparison is never stable enough to make'],
-      1, 'A $2,000 mortgage on a $400K home becomes $3,000-3,500 in true monthly cost. Property tax, insurance, maintenance, and opportunity cost add 40-70% on top.'),
-    pc('Housing Cost Calculator', [
-      { prompt: '$400K home × 5% ÷ 12 = monthly break-even rent:', options: ['$833', '$1,333', '$1,667', '$2,000'], correct: 2 },
-      { prompt: 'What % of gross income should total housing costs not exceed?', options: ['15%', '28%', '40%', '50%'], correct: 1 },
-      { prompt: '$80K invested at 8% for 30 years (instead of a down payment) becomes:', options: ['$120K', '$320K', '$540K', '$805K'], correct: 3 },
-      { prompt: 'Minimum years to stay in a home to justify buying (due to closing costs)?', options: ['1 year', '3 years', '5 years', '10 years'], correct: 2 }
+    q('Your friend says "my house payment is the same as your rent, so buying is better." What are they missing?',
+      ['House payments already cover all the repairs', 'Tax, insurance and repairs cost extra', 'Rent always includes your bills', 'House payments change every month'],
+      1, 'The loan payment is only the start. Owners also pay tax, insurance and every repair.'),
+    pc('Do the Math on a Home', [
+      { prompt: 'You have $80,000 for a down payment. You rent and invest it at 8% instead (example). What is it after 30 years?', options: ['$120,000', '$320,000', '$540,000', 'About $805,000'], correct: 3, explanation: 'That’s why your down payment has a cost. Money in a house can’t grow somewhere else.' },
+      { prompt: 'Buying and selling a home costs thousands in fees. About how long should you plan to stay?', options: ['1 year', '3 years', '5 years', '10 years'], correct: 2, explanation: 'Spread over 5 years or more, the fees get small. Over 1 or 2 years they’re brutal.' }
     ]),
     tr('Rent vs Buy Decision Checklist', [
       ['5% Rule', 'Is comparable rent below home value × 5% ÷ 12?', { stat: '5% rule', sprite: 'calculator' }],
@@ -3536,15 +3459,14 @@ const lessons: PathwayLesson[] = [
       ['Life Flexibility', 'Need to relocate for career? Rent = flexibility.', { stat: 'Flexibility', sprite: 'globe' }]
     ]),
     ds('Before making a housing decision:', ['Calculate 5% rule for your target home price', 'Add up ALL ownership costs: mortgage + tax + insurance + maintenance + HOA', 'Compare total ownership cost to comparable rent', 'Calculate opportunity cost of your down payment invested', 'Ensure housing stays under 28% of gross income']),
-    bi('Housing Decisions', 'Choose the financially optimal approach:', [
-      { label: '$300K home, comparable rent $1,100/month. Break-even rent = $1,250. Best move?', options: ['Buy, you can afford it', 'Rent, $1,100 < $1,250 break-even', 'Doesn\'t matter', 'Buy only if you plan to flip it'], correct: 1 },
-      { label: 'You might relocate in 2 years for a better job. Buy or rent?', options: ['Buy, build equity fast', 'Rent, closing costs need 5+ years to justify buying', 'Buy and sell in 2 years at a profit', 'Buy and rent it out if you move'], correct: 1 },
-      { label: 'You have $40K saved. Homes cost $350K. Should you buy with 11% down?', options: ['Yes, lock in a home now', 'No, you\'ll pay PMI ($250+/month) and have no emergency fund after closing', 'Yes if rates are low', 'Yes but get a 15-year mortgage'], correct: 1 }
+    bi('Rent or Buy?', 'Tap the best move.', [
+      { label: 'A $300,000 home, or a similar place for $1,100 a month in rent. Which is cheaper?', options: ['Buying', 'Renting', 'They’re the same', 'You can’t know'], correct: 1, why: '5% of $300,000 is $15,000 a year, or $1,250 a month. Rent is $150 less.' },
+      { label: 'You might move for a new job in 2 years. What’s best?', options: ['Buy now, before prices rise', 'Rent until you know', 'Buy, then sell in 2 years', 'Buy and rent it out later'], correct: 1, why: 'Two years isn’t long enough to earn back the cost of buying and selling.' },
     ]),
-    sc('You earn $75K/year. You found a $380K home. Mortgage + tax + insurance + maintenance = $2,800/month. Comparable apartments rent for $1,700/month. What do you do?', [
-      { label: 'Buy the home, stop throwing money away on rent', outcome: '$2,800/month is 45% of your gross income, well above the 28% rule ($1,750/month). You\'re house poor. Plus $1,700 rent < $1,583 break-even (5% rule), meaning renting is cheaper on total cost too.', correct: false },
-      { label: 'Rent at $1,700 and invest the $1,100/month difference', outcome: 'Wise choice! $1,700 vs $2,800 saves $1,100/month. Invested at 8%: $1,100/month for 10 years = $191K. You stay under 28% of income, maintain flexibility, and build liquid wealth.', correct: true },
-      { label: 'Find a cheaper home that fits the 28% rule', outcome: 'Great instinct! At $75K, the 28% rule maxes at ~$1,750/month total housing cost. A $250K home might work. Run the 5% rule on that price.', correct: false }
+    sc('You earn $75,000. A home you love would cost $2,800 a month, all in. A similar apartment is $1,700. What do you do?', [
+      { label: 'Buy it, so I stop wasting money on rent', outcome: '$2,800 is 45% of your pay. One surprise bill and you’re in trouble.', correct: false },
+      { label: 'Rent, and invest the $1,100 I save', outcome: 'Right. You live in the same kind of place, and your savings grow every month.', correct: true },
+      { label: 'Look for a home that costs less', outcome: 'That can work too, but at this price gap, renting is still cheaper for now.', correct: false }
     ]),
     tf([
       { s: 'Renting is always throwing money away', a: false },
@@ -3591,14 +3513,14 @@ const lessons: PathwayLesson[] = [
       'Housing decision framework: Run the 5% rule → check the 28% income rule → save 20% down → keep 6-month emergency fund → stay 5+ years minimum. When all boxes check, buying builds equity. When they don\'t, renting + investing builds more wealth.',
       'There\'s no universal answer to rent vs buy. There\'s only YOUR answer, based on YOUR numbers. Run the 5% rule, follow the 28% income rule, save 20% down, and make the decision with data, not slogans.'
     ),
-    summaryCards('Renting vs. Buying a Home', [
+    summaryCards('Rent or Buy?', [
       { takeaway: 'Use the 5% rule to compare: home value × 5% ÷ 12 = break-even rent', detail: 'If comparable rent is below this number, renting is likely cheaper. This accounts for property tax, maintenance, and cost of capital.' },
       { takeaway: 'True ownership cost is 40-70% more than the mortgage', detail: 'Add property tax, insurance, maintenance (1-2% of value/year), PMI, HOA, and opportunity cost. A $2,000 mortgage often means $3,000+ in real costs.' },
       { takeaway: 'Follow the 28% rule, total housing under 28% of gross income', detail: 'Above 28% and you risk being "house poor", owning a home but unable to save, invest, or enjoy life.' },
       { takeaway: 'Save 20% down to avoid PMI', detail: 'PMI adds 0.5-1.5% of loan value annually ($1,600-4,800/year on a $320K mortgage). It\'s insurance for the lender, not you.' },
       { takeaway: 'Plan to stay 5+ years, closing costs need time to pay off', detail: 'Buying costs 2-5% and selling costs 6-10%. On a $350K home, that\'s $28-52K in transaction costs that need years to recoup.' }
     ]),
-    whatsNext('Renting vs. Buying a Home', 'Introduction to Investing for Personal Finance', 'You\'ve mastered the biggest purchase decision. Now learn how to make your money work for you through investing, stocks, bonds, index funds, and the simple strategy that beats 90% of professionals.', 8)
+    whatsNext('Rent or Buy?', 'Introduction to Investing for Personal Finance', 'You\'ve mastered the biggest purchase decision. Now learn how to make your money work for you through investing, stocks, bonds, index funds, and the simple strategy that beats 90% of professionals.', 8)
   ], [
     cq('Using the 5% rule, what\'s the monthly break-even rent for a $300K home?',
       ['$750', '$1,000', '$1,250', '$1,500'],
@@ -3620,7 +3542,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 15, Introduction to Investing for Personal Finance
   // ═══════════════════════════════════════════════════════════════
-  L(15, 'Introduction to Investing for Personal Finance', 30, [
+  L(15, 'Own a Little of Everything', 30, [
     hookOpener(
       'Introduction to Investing for Personal Finance',
       'Since 1957, the S&P 500 has returned 10.7% annually. A simple $200/month investment in an index fund from age 22 to 65 becomes $1,020,000, yet 45% of Americans don\'t invest at all.',
@@ -3833,17 +3755,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 16, Retirement Accounts Deep Dive
   // ═══════════════════════════════════════════════════════════════
-  L(16, 'Retirement Accounts Deep Dive', 30, [
+  L(16, 'Accounts That Beat Taxes', 30, [
     hookOpener(
-      'Retirement Accounts Deep Dive',
-      'A 25-year-old who maxes out a Roth IRA ($7,000/year) until 65 will have $3.05 million TAX-FREE, and never pay a dime in taxes on $2.77 million of growth. Yet only 13% of eligible Americans contribute to an IRA.',
-      'By the end of this lesson, you\'ll master 401(k)s, Roth IRAs, Traditional IRAs, and HSAs, the tax-advantaged accounts that can save you hundreds of thousands in taxes and add millions to your retirement.',
+      'Accounts That Beat Taxes',
+      'Two friends save the same money, in the same fund, for 40 years. One ends up with a lot more. What’s different?',
+      'Learn which retirement account to fill first, and why.',
       'Side by side: taxable vs tax-free growth showing dramatic difference over 40 years',
-      { type: 'comparison', title: 'Tax-Free vs Taxable: The Roth IRA Advantage', rows: [
-        { label: 'Tax-free (Roth)', value: '$3.05M', explain: 'This is $7,000 a year from age 25 to 65 growing at 10.7% inside a Roth. You put in $280,000 of your own money and the IRS never takes a cent of the other $2.77 million.' },
-        { label: 'After-tax (taxable)', value: '$2.13M', explain: 'Same money, same market, ordinary brokerage account. Tax on dividends every single year plus tax on the gains at the end shaves off $920,000. Nothing about your investing changed, only the account it sat in.' },
-        { label: 'Total contributed', value: '$280K', explain: 'Look how short this row is next to the other two. Less than a tenth of the Roth total actually came out of your paycheck. The rest is growth, and in a Roth it is growth you never split with anyone.' },
-      ], footer: '$920,000+ saved in taxes, same contributions, different account type', sentiment: 'positive' }
+      { type: 'comparison', title: 'Same Fund, Different Account', rows: [{ label: 'Regular account', value: 'Taxed along the way', explain: 'You owe tax on what you earn, and again when you sell for a profit.' }, { label: 'Roth IRA', value: 'Tax now, never again', explain: 'You pay tax before it goes in. After that, all the growth is yours.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Without tax-advantaged accounts', detail: 'Investing in a taxable brokerage means paying taxes on dividends annually and capital gains when you sell. On $3M in growth, you could owe $450K-$700K in taxes. That\'s 5-10 years of retirement income, gone to the IRS.' },
@@ -3854,34 +3772,29 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'The big three', '401(k), Roth IRA, and the Tax Strategy That Changes Everything',
+      'The big three', 'Three Accounts to Know',
       [
-        '401(k), an employer retirement plan: 2025 limit $23,500 pre-tax, saving ~$5,640 on a $75K salary at 24%. A 100% match on 5% adds $3,750 free. Tax comes at withdrawal. Health savings account: $4,300 individual, $8,550 family, medical withdrawals tax-free.',
-      'Roth IRA: $7,000 in 2025, taxed now, growth and withdrawals are tax-free forever. $7,000 yearly from 25 to 65 at 10.7% reaches $3.05M, taxed $0. Limits: $150-165K single, $236-246K married. Even $100/month makes it priority #1 after the match.'
+        'A 401(k) comes from your job. You skip tax now and pay it later. Many jobs add free money, called a match.',
+        'A Roth IRA is the opposite: pay tax now, then never again. An HSA is for medical bills, and it isn’t taxed going in or coming out.',
       ],
       [
-        { term: '401(k)', definition: 'Employer-sponsored retirement account with pre-tax contributions, tax-deferred growth, and employer matching.', example: '$23,500/year max contribution. 100% match on 5% of $75K salary = $3,750 FREE per year.' },
-        { term: 'Roth IRA', definition: 'Individual retirement account with after-tax contributions but completely tax-free growth and withdrawals.', example: '$7,000/year for 40 years at 10.7% = $3.05M, tax-free. $0 owed to the IRS.' },
-        { term: 'HSA', definition: 'Triple-tax-advantaged account: deductible contributions, tax-free growth, and tax-free withdrawals for medical expenses.', example: '$4,300/year invested for 30 years at 8% = $489K, tax-free for medical expenses or any purpose after 65.' }
+        { term: '401(k)', definition: 'A retirement account from your job. You pay tax when you take money out.', example: 'You put in $100 from your paycheck, and your job adds $50 or $100 of its own.' },
+        { term: 'Roth IRA', definition: 'A retirement account you open yourself. You pay tax first, then never again.', example: 'You pay tax on a summer paycheck, put it in, and never pay tax on it again.' },
+        { term: 'HSA', definition: 'A health savings account. It isn’t taxed if you use it for medical bills.', example: 'You save $50 a month in it, then use it to pay for new glasses.' }
       ],
       'Comparison table: 401(k) vs Roth IRA vs HSA, contribution limits, tax treatment, withdrawal rules',
       undefined,
-      { type: 'grid', title: 'The Big Three Retirement Accounts (2025 limits)', items: [
-        { label: '401(k)', value: '$23,500/yr, pre-tax, employer match', color: '#3B82F6', sprite: 'briefcase', explain: 'The biggest limit here by more than three times, and the money goes in before tax. Putting in $23,500 on a $75,000 salary cuts this year\'s tax bill by roughly $5,640. The catch is that the tax is delayed, not cancelled: you pay it when you withdraw.' },
-        { label: 'Roth IRA', value: '$7,000/yr, tax-free growth forever', color: '#10B981', sprite: 'tree', explain: 'Only $7,000, less than a third of the 401(k) limit, and still the one worth filling first after the match. You pay tax on the $7,000 now while your bracket is low, and the $3.05 million it becomes is never taxed again.' },
-        { label: 'HSA', value: '$4,300/yr, triple tax advantage', color: '#A451E6', sprite: 'first-aid', explain: 'The smallest number on this grid and the strongest deal in the entire tax code. It is the only account that skips tax three separate times: going in, while it grows, and coming back out for medical costs.' },
-      ], footer: 'Match first, then Roth, then HSA, then max the 401(k)', sentiment: 'positive' },
+      { type: 'flow', title: 'Which One to Fill First', nodes: [{ label: '1. Get the full match', value: 'It’s free money', sprite: 'gift', explain: 'If your job adds a dollar for each of yours, you’ve doubled it on day one.' }, { label: '2. Fill a Roth IRA', value: 'Great when you’re young', sprite: 'seedling', explain: 'Your tax rate is probably low now, so it’s a cheap time to pay.' }, { label: '3. Use an HSA', value: 'If your health plan has one', sprite: 'first-aid', explain: 'Going in, growing and coming out, none of it is taxed.' }, { label: '4. Back to the 401(k)', value: 'Add more if you can', sprite: 'vault', explain: 'The yearly limits go up most years, so check them each January.' }] },
       {
-        hint: 'Press any of the three accounts and I will tell you what its limit actually buys you.',
-        recap: 'The three limits are not a ranking. The order is take the employer match first because it is a 100% return on day one, then fill the Roth while your bracket is low, then the HSA. Lesson 15 taught you what to buy, this lesson is about which account you buy it inside, and the wrapper is worth as much as the fund.',
+        recap: 'Free money first, then the Roth while your taxes are low. The account you pick matters as much as what’s inside it.',
       }
     ),
     microCheck(
-      'You earn $70K. Your employer matches 100% of 401(k) contributions up to 5%. What\'s the MINIMUM you should contribute?',
-      ['0%, since putting everything into a Roth IRA instead is the smarter use of the money', '3%, a partial match is enough, and you keep more of your paycheck to spend now', '5%, to get the full $3,500 match (100% instant return)', '15%, contribute as much as possible right away even before building any savings'],
+      'You earn $70,000. Your job matches every dollar you save, up to 5% of your pay. What’s the least you should put in?',
+      ['Nothing, just use a Roth IRA', '3%, so you keep more to spend', '5%, to get all the free money', '15%, before you save anything else'],
       2,
-      'Correct! 5% of $70K = $3,500 from you + $3,500 match = $7,000/year from a $3,500 contribution. The match is a 100% return on day one, no investment beats free money.',
-      'The 401(k) match is the highest guaranteed return in finance. Always contribute enough to get the full match before anything else.'
+      '5% of your pay is $3,500, and your job adds another $3,500. You can’t get that anywhere else.',
+      '5% of your pay is $3,500, and your job adds another $3,500. You can’t get that anywhere else.'
     ),
     interactiveGraph(
       'Roth vs traditional', 'Pay Taxes Now or Later? The Million-Dollar Decision',
@@ -3936,14 +3849,12 @@ const lessons: PathwayLesson[] = [
       { term: 'Tax Diversification', definition: 'Having pre-tax and post-tax accounts for withdrawal flexibility in retirement', example: 'Draw from 401(k) up to the 12% bracket, then switch to tax-free Roth', sentence: '___ ___ lets me control my tax bill in retirement by choosing which account to draw from.' }
     ]),
     fb('Roth IRA contributions can be withdrawn at any time ___ and penalty-free.', ['after age 59½', 'after 5 years', 'tax-free', 'with a 10% fee'], 2),
-    q('Why is the Roth IRA considered the best retirement account for young people?',
-      ['It has the highest contribution limit of any retirement account available to young workers', 'Low tax bracket now means you pay a small tax today to get millions in tax-free growth forever', 'You cannot access the money at all until 59 1/2, which forces young people to leave it alone', 'Roth IRA contributions help build your credit score faster than other retirement accounts do'],
-      1, 'In your 20s (12-22% bracket), paying $840-$1,540 in taxes on a $7K Roth contribution unlocks $3.05M of completely tax-free wealth at 65. That\'s the best tax deal available.'),
-    pc('Retirement Account Math', [
-      { prompt: '2025 Roth IRA annual contribution limit:', options: ['$3,000', '$6,000', '$7,000', '$23,500'], correct: 2 },
-      { prompt: '$7K/year in a Roth IRA at 10.7% for 40 years =', options: ['$280,000', '$1,110,000', '$2,000,000', '$3,050,000'], correct: 3 },
-      { prompt: '100% employer match on 5% of $80K salary = how much FREE money/year?', options: ['$800', '$2,000', '$4,000', '$8,000'], correct: 2 },
-      { prompt: 'Which account has triple tax advantages?', options: ['401(k)', 'Roth IRA', 'Taxable brokerage', 'HSA'], correct: 3 }
+    q('Why is a Roth IRA so good for young people?',
+      ['It lets you save the most money', 'Your tax rate is low now, so pay it now', 'You can’t touch any of it until you’re old', 'It helps your credit score go up'],
+      1, 'You pay a small tax today. Then 40 years of growth comes out with no tax at all.'),
+    pc('How Big Could It Get?', [
+      { prompt: 'You put $7,000 a year in a Roth IRA for 40 years, and it grows 8% a year (example). What do you have?', options: ['$280,000', '$560,000', '$1,100,000', 'About $1,813,000'], correct: 3, explanation: 'You put in $280,000. The other $1.5 million is growth, and you don’t owe tax on any of it.' },
+      { prompt: 'You earn $80,000. Your job matches 5% of your pay, dollar for dollar. How much free money is that each year?', options: ['$800', '$2,000', '$4,000', '$8,000'], correct: 2, explanation: '5% of $80,000 is $4,000. Skip it and you’re turning down part of your pay.' },
     ]),
     tr('Retirement Account Priority Order', [
       ['Priority 1', '401(k) up to employer match, 50-100% FREE return', { stat: '100% return', sprite: 'handshake' }],
@@ -3954,15 +3865,14 @@ const lessons: PathwayLesson[] = [
       ['Priority 6', 'Mega backdoor Roth if employer allows, advanced strategy', { stat: 'Rare perk', sprite: 'key' }]
     ]),
     ds('Retirement account action items:', ['Confirm your 401(k) contribution gets the full employer match', 'Open a Roth IRA (Fidelity, Vanguard, or Schwab, takes 10 minutes)', 'Set up auto-contribution to Roth IRA ($583/month = $7K/year)', 'Check if your health plan qualifies for HSA contributions', 'Review your tax bracket to optimize Roth vs Traditional split']),
-    bi('Retirement Account Strategy', 'Choose the optimal approach:', [
-      { label: 'You\'re 24, earning $48K (12% bracket). Best retirement account priority?', options: ['Traditional 401(k) for the tax break', 'Roth IRA, pay 12% tax now, get tax-free growth forever', 'Taxable brokerage', 'Savings account'], correct: 1 },
-      { label: 'Your employer matches 50% up to 6%. You earn $60K. Minimum contribution for full match?', options: ['3%', '6%, gets you $1,800/year FREE', '10%', '15%'], correct: 1 },
-      { label: 'You have an HSA with $5K. You have a $500 medical bill. Best move?', options: ['Pay from HSA immediately', 'Pay out-of-pocket, save receipt, let HSA grow, reimburse yourself in decades', 'Ignore the bill', 'Close the HSA'], correct: 1 }
+    bi('Where Does the Money Go?', 'Tap the best move.', [
+      { label: 'You’re 24, earn $48,000, and already get your full match. Where does the next dollar go?', options: ['More in the 401(k)', 'A Roth IRA', 'A regular account', 'A savings account'], correct: 1, why: 'Your tax rate is likely lower now than it will be later. Pay the tax now while it’s cheap.' },
+      { label: 'Your job adds 50 cents for each dollar, up to 6% of your $60,000 pay. How much must you save to get it all?', options: ['3%', '6%', '10%', '15%'], correct: 1, why: 'You put in $3,600 and they add $1,800. That’s a 50% win right away.' },
     ]),
-    sc('You\'re 26, earning $55K. Employer matches 100% on first 4% of 401(k). You can afford to save $600/month total for retirement. How do you split it?', [
-      { label: 'All $600/month to Roth IRA', outcome: 'You\'re missing the 401(k) match! 4% of $55K = $183/month to get $183/month free. That\'s a 100% return you\'re leaving on the table.', correct: false },
-      { label: '$183/month to 401(k) (4% for full match) + $417/month to Roth IRA', outcome: 'Optimal! You get $183/month free from the match (100% return) AND fund your Roth IRA at $5,000/year (tax-free growth). Combined: $7,192/year invested for only $600/month out of pocket.', correct: true },
-      { label: 'All $600/month to 401(k)', outcome: 'You get the match (good!) but miss the Roth IRA advantage. At your age and tax bracket, Roth growth is extremely valuable. Balance both accounts.', correct: false }
+    sc('You’re 26 and earn $55,000. Your job matches the first 4%, which is $183 a month. You can save $600 a month. How do you split it?', [
+      { label: 'Put the whole $600 in a Roth IRA', outcome: 'You’d miss $183 of free money every single month.', correct: false },
+      { label: '$183 in the 401(k), $417 in a Roth IRA', outcome: 'Right. You get every free dollar, and the rest grows without being taxed again.', correct: true },
+      { label: 'Put the whole $600 in the 401(k)', outcome: 'You get the match, which is great. But you miss paying tax now, while your rate is low.', correct: false }
     ]),
     tf([
       { s: 'You must wait until 59½ to withdraw Roth IRA contributions', a: false },
@@ -4009,14 +3919,14 @@ const lessons: PathwayLesson[] = [
       'Your retirement account priority: 401(k) to match → Roth IRA max → HSA max → 401(k) max → taxable. Early career: favor Roth (low bracket). Peak career: favor traditional (high bracket). Retirement: withdraw strategically from both for minimum taxes. This system builds millions while minimizing lifetime taxes.',
       'The tax code gives you powerful tools, 401(k), Roth IRA, HSA, but only if you use them strategically. The order matters. The timing matters. The account type at each income level matters. Master these accounts and you keep hundreds of thousands that would otherwise go to taxes.'
     ),
-    summaryCards('Retirement Accounts Deep Dive', [
+    summaryCards('Accounts That Beat Taxes', [
       { takeaway: 'Always get the full employer 401(k) match, it\'s a 50-100% instant return', detail: 'Not contributing enough for the match is literally turning down free money. A 100% match on 5% of $70K = $3,500/year free.' },
       { takeaway: 'Roth IRA is the best account for young, lower-income earners', detail: 'Pay 12-22% tax now on $7K/year → get $3.05M completely tax-free at 65. The tax savings on growth dwarf the tax cost of contributions.' },
       { takeaway: 'HSA is the only triple-tax-advantaged account', detail: 'Tax deduction today + tax-free growth + tax-free withdrawals for medical. After 65, it works like a 401(k) for any purpose.' },
       { takeaway: 'Tax diversification gives you retirement flexibility', detail: 'Having both pre-tax (401k) and post-tax (Roth) lets you control your tax bill in retirement by choosing which account to draw from.' },
       { takeaway: 'Starting at 25 vs 35 doubles your retirement balance', detail: '$7K/year from 25 at 10.7% = $3.05M. From 35 = $1.11M. Ten extra years of compounding produces $1.94M, 64% of total wealth.' }
     ]),
-    whatsNext('Retirement Accounts Deep Dive', 'Side Hustles & Multiple Income Streams', 'You\'ve mastered tax-advantaged investing. Now learn how to increase your income through side hustles, freelancing, and passive income streams, the accelerator that funds all these accounts faster.', 8)
+    whatsNext('Accounts That Beat Taxes', 'Side Hustles & Multiple Income Streams', 'You\'ve mastered tax-advantaged investing. Now learn how to increase your income through side hustles, freelancing, and passive income streams, the accelerator that funds all these accounts faster.', 8)
   ], [
     cq('What\'s the 2025 Roth IRA contribution limit?',
       ['$3,000', '$6,500', '$7,000', '$23,500'],
@@ -4038,7 +3948,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 17, Side Hustles & Multiple Income Streams
   // ═══════════════════════════════════════════════════════════════
-  L(17, 'Side Hustles & Multiple Income Streams', 30, [
+  L(17, 'Get Paid While You Sleep', 30, [
     hookOpener(
       'Side Hustles & Multiple Income Streams',
       'According to Bankrate, 39% of American adults have a side hustle in 2024, earning an average of $891/month. The IRS reports that millionaires have an average of 7 income streams.',
@@ -4247,18 +4157,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 18, Financial Planning for Life Events
   // ═══════════════════════════════════════════════════════════════
-  L(18, 'Financial Planning for Life Events', 30, [
+  L(18, 'Big Life Events, No Panic', 30, [
     hookOpener(
-      'Financial Planning for Life Events',
-      'The USDA estimates raising a child to 18 costs $310,605 (2024 dollars). The average American wedding costs $35,000. And 40% of people who experience a major life event say they were financially unprepared.',
-      'By the end of this lesson, you\'ll know how to financially plan for marriage, children, career changes, and emergencies, turning life\'s biggest moments from financial crises into manageable milestones.',
+      'Big Life Events, No Panic',
+      'A wedding, a baby, a new home. You usually see these coming years ahead. So why do the bills still surprise people?',
+      'Turn a huge future bill into a small monthly one.',
       'Timeline of life events with cost bubbles: wedding, house, baby, college',
-      { type: 'grid', title: 'The Cost of Life\'s Biggest Moments', items: [
-        { label: 'Wedding', value: '$35K', color: '#B862ED', sprite: 'gift', explain: 'Thirty five thousand dollars for one day. That is a full year of state university tuition, spent between lunch and midnight.' },
-        { label: 'House', value: '$80K down', color: '#10B981', sprite: 'house', explain: 'This is the down payment alone, not the house. It is 20% of a $400,000 home, and it has to be sitting in cash before anyone hands you keys.' },
-        { label: 'Baby', value: '$310K', color: '#F59E0B', sprite: 'hourglass', explain: 'Nobody writes a $310,000 check. Spread across 18 years it is $1,438 every month for 216 months in a row, which is the part people actually feel.' },
-        { label: 'College', value: '$120K+', color: '#EF4444', sprite: 'bill', explain: 'The $120,000 does not trickle in. It lands in four big pieces starting the year your kid turns 18, so if you start saving the year before, you are asking yourself for $10,000 a month.' },
-      ], footer: 'Planned = manageable milestones. Unplanned = financial crises.', sentiment: 'positive' }
+      { type: 'bars', title: 'What Big Moments Can Cost', items: [{ label: 'Average wedding', value: 35000, displayValue: '$35,000', sprite: 'crowd', explain: 'That’s the average. You can have a great one for much less.' }, { label: 'Down payment on a home', value: 80000, displayValue: '$80,000', sprite: 'house', explain: 'That’s 20% of a $400,000 home.' }, { label: 'Raising a child to 18', value: 310605, displayValue: '$310,605', sprite: 'seedling', explain: 'It’s spread over 18 years, so it’s about $1,438 a month.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Without life event planning', detail: '40% report being financially unprepared for major events. Average credit card debt spikes $8,000+ around weddings and new babies. Unplanned career transitions deplete 73% of emergency funds (Federal Reserve 2023).' },
@@ -4269,36 +4174,30 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'Life event planning', 'Marriage, Children, Career Changes & Emergency Preparedness',
+      'Life event planning', 'Save for It Before It Comes',
       [
-        'Marriage and weddings: The average wedding costs $35,000, but the average should not be YOUR budget. Set a wedding budget based on what you can pay cash for. A $10K wedding and a $35K wedding produce the same marriage. More importantly, discuss finances BEFORE marriage: debt disclosure, spending styles, joint vs separate accounts, and financial goals. A 2024 Ramsey Solutions study found that couples who discuss money before marriage are 40% less likely to divorce over finances.',
-        'Children: The USDA estimates $310,605 to raise a child to 18 (2024 dollars), that\'s $17,256/year or $1,438/month. Start a 529 college savings plan at birth: $200/month at 7% for 18 years = $86,000, covering 70%+ of state university costs. Adjust your emergency fund upward (6 months → 8-12 months with dependents). Update life insurance to 10-12x your income. These preparation steps prevent one of life\'s greatest joys from becoming a financial burden.',
-        'Career transitions and emergencies: 40% of Americans will experience a layoff at some point. Before any voluntary career change, save 6-12 months of expenses. Before any major life decision, run a "stress test": can you cover all expenses for 6 months if income drops by 50%? Create sinking funds, dedicated savings for predictable expenses (holidays, car maintenance, medical deductibles). Sinking funds prevent "surprise" expenses from raiding your emergency fund.'
+        'A sinking fund is a small pot for one future bill. Need $6,000 in two years? Save $250 a month.',
+        'A 529 plan does that for college, and its growth isn’t taxed.',
+        'Try a financial stress test: could you pay your bills for 6 months if your pay was cut in half?',
       ],
       [
-        { term: 'Sinking Fund', definition: 'A dedicated savings account for a specific upcoming expense, funded by regular monthly contributions.', example: 'Save $300/month for 12 months = $3,600 car maintenance fund. No surprises.' },
-        { term: '529 Plan', definition: 'Tax-advantaged education savings account with tax-free growth and withdrawals for qualified education expenses.', example: '$200/month from birth to 18 at 7% = $86K, enough for 70%+ of state university tuition.' },
-        { term: 'Financial Stress Test', definition: 'Evaluating whether your finances can survive a major disruption (job loss, medical emergency, recession).', example: 'Can you cover 6 months of expenses if income drops 50%? If not, build more cushion before major life changes.' }
+        { term: 'Sinking Fund', definition: 'A separate pot of savings for one bill you know is coming.', example: 'Holiday gifts cost you $600 every year. Save $50 a month and December isn’t scary.' },
+        { term: '529 Plan', definition: 'A college savings account. The growth isn’t taxed if it’s used for school.', example: 'Grandma adds $25 on every birthday. By 18, it’s paying for books.' },
+        { term: 'Financial Stress Test', definition: 'Imagining your pay drops, and checking if you’d still be okay.', example: '"If I lost my job on Friday, how many months could I pay rent?"' }
       ],
       'Sinking fund diagram: monthly contributions flowing into specific goal buckets for life events',
       undefined,
-      { type: 'grid', title: 'Money Moves Before a Major Life Event', items: [
-        { label: 'Expand emergency fund', value: '6 months to 8-12 months', color: '#3B82F6', sprite: 'shield', explain: 'Six months was enough when only you depended on you. With a dependent you cannot rush a job hunt, so the cushion stretches. On $4,000 of monthly expenses that is going from $24,000 saved to as much as $48,000.' },
-        { label: 'Open a 529 plan', value: '$200/mo to ~$86K by age 18', color: '#10B981', sprite: 'graduation-cap', explain: 'Only $43,200 of that $86,000 ever leaves your bank account. The other half was never your money to begin with, it is 18 years of growth doing the work while you slept.' },
-        { label: 'Update life insurance', value: '10-12x your income', color: '#A451E6', sprite: 'umbrella', explain: 'Ten to twelve times income sounds absurd until you flip it around: it is the number of years your family keeps eating normally without you. On a $60,000 salary that is $600,000 of term coverage for roughly $25 a month at age 30.' },
-        { label: 'Build sinking funds', value: 'Childcare, deductibles', color: '#F59E0B', sprite: 'piggy-bank', explain: 'Childcare and deductibles are not surprises, you already know they are coming. Putting $300 a month aside on purpose means the bill shows up and nothing else in your plan has to move.' },
-      ], footer: 'Preparation turns a life event into a plan, not a crisis', sentiment: 'positive' },
+      { type: 'comparison', title: 'Before a Baby Arrives', rows: [{ label: 'Emergency savings', value: 'Grow it to 8 to 12 months', explain: 'More people depend on you now, so you need a thicker cushion.' }, { label: 'Life insurance', value: 'About 10 times your pay', explain: 'It takes care of them if something happens to you.' }, { label: '529 plan', value: 'Start the month they’re born', explain: 'Those early years do most of the growing.' }], sentiment: 'positive' },
       {
-        hint: 'Tap each of the four moves. Every one has a number attached, and every number is far smaller than the life event it is protecting you from.',
-        recap: 'A life event only becomes a crisis when the bill and the plan show up on the same day. Every move on this card is the same trick you learned in lesson 4 with the emergency fund: decide the amount before you need it, not while you are panicking. Marriage, a baby, a house, a layoff, none of these are unpredictable. They are just expensive and scheduled.',
+        recap: 'Big moments are only scary when the bill and the plan show up on the same day. Start the plan first.',
       }
     ),
     microCheck(
-      'You\'re planning to have a baby in 2 years. What\'s your most important financial preparation?',
-      ['Start buying baby supplies now', 'Increase your emergency fund, start a 529 plan, and get life insurance', 'Wait until the baby arrives to plan', 'Cancel all subscriptions to save money'],
+      'You want to have a baby in 2 years. What’s the most useful thing to do with your money now?',
+      ['Buy baby clothes while they’re on sale', 'Grow your savings and get life insurance', 'Wait until the baby is here, then plan', 'Cancel everything fun for two years'],
       1,
-      'Correct! The trifecta: bigger emergency fund (8-12 months), 529 plan for education savings, and life insurance (10-12x income) if anyone depends on your income. Prepare before the baby arrives.',
-      'Financial preparation for parenthood: expand emergency fund → get life insurance → start 529 plan → budget for childcare → review health insurance coverage.'
+      'The gear can wait. A bigger cushion and life insurance protect your family from day one.',
+      'The gear can wait. A bigger cushion and life insurance protect your family from day one.'
     ),
     interactiveGraph(
       '529 Plan power', 'How Early Savings Transforms College Funding',
@@ -4353,14 +4252,12 @@ const lessons: PathwayLesson[] = [
       { term: 'Incremental Cost', definition: 'The additional cost of a life change beyond what you already spend', example: 'Baby adds ~$1,400/month beyond existing housing and food costs', sentence: 'The ___ ___ of a child is $1,400/month, not $17K/month, because I already pay for housing and food.' }
     ]),
     fb('The USDA estimates raising a child to 18 costs $___,605 in 2024 dollars.', ['150', '210', '310', '450'], 2),
-    q('Why does starting a 529 plan at birth vs age 10 matter so much?',
-      ['Tax rules change at age 10', '18 years of compound growth produces $86K vs only $27K from 8 years, the extra 10 years nearly triple the result', 'College costs more for younger kids', '529 plans close at age 10'],
-      1, '$200/month from birth: 18 years of compounding → $86K. From age 10: only 8 years → $27K. To match $86K starting at 10, you\'d need $530/month, 2.65x more. Start early.'),
-    pc('Life Event Finance', [
-      { prompt: '$200/month in a 529 from birth to 18 at 7% =', options: ['$43,200', '$60,000', '$86,000', '$120,000'], correct: 2 },
-      { prompt: 'Emory University found couples spending $20K+ on weddings are __% more likely to divorce:', options: ['10%', '25%', '46%', '75%'], correct: 2 },
-      { prompt: 'Recommended life insurance coverage if someone depends on your income:', options: ['1-2x salary', '5x salary', '10-12x salary', '20x salary'], correct: 2 },
-      { prompt: 'With a child, your emergency fund should grow from 6 months to:', options: ['6 months (no change)', '8-12 months', '24 months', '36 months'], correct: 1 }
+    q('You save $200 a month for college at 7% (example). Starting at birth gives $86,000. Starting at age 10 gives about $25,600. Why such a gap?',
+      ['The tax rules change at age 10', 'The money had 10 more years to grow', 'College costs less for younger kids', 'The accounts close at age 10'],
+      1, 'The early dollars grow the longest. To catch up from age 10, you’d need about $670 a month.'),
+    pc('When Life Changes', [
+      { prompt: 'You save $200 a month from birth to 18, at 7% (example). What do you have?', options: ['$43,200', '$60,000', 'About $86,000', '$120,000'], correct: 2, explanation: 'You put in $43,200. Growth doubles it.' },
+      { prompt: 'You have a new baby. How big should your emergency savings be now?', options: ['The same as before', '8 to 12 months of bills', '24 months of bills', '36 months of bills'], correct: 1, explanation: 'Three to six months works when it’s only you. With a child, a bigger cushion lets you sleep.' }
     ]),
     tr('Life Event Financial Checklist', [
       ['Marriage', 'Discuss finances before wedding, budget for cash wedding, combine insurance review', { stat: '$35K average', sprite: 'handshake' }],
@@ -4371,15 +4268,14 @@ const lessons: PathwayLesson[] = [
       ['Medical Emergency', 'Use HSA, negotiate bills, ask about payment plans and financial assistance', { stat: 'HSA first', sprite: 'first-aid' }]
     ]),
     ds('Prepare for your next life milestone:', ['Create sinking funds for your top 3 known upcoming expenses', 'If you have dependents: get term life insurance (10-12x income)', 'Start a 529 plan for current or future children', 'Run a financial stress test: can you cover 6 months at 50% income?', 'Have a "money talk" with your partner about goals, debt, and spending']),
-    bi('Life Event Planning', 'Choose the financially wise approach:', [
-      { label: 'You\'re planning a wedding. Best approach?', options: ['Finance a $40K dream wedding, you only get married once', 'Set a cash budget ($10-15K), invest the rest', 'Elope and use all savings for a house', 'Let parents pay for everything'], correct: 1 },
-      { label: 'Baby due in 6 months. Most important financial step?', options: ['Buy expensive baby gear', 'Expand emergency fund + get life insurance + start 529', 'Wait until baby arrives to plan', 'Cancel all fun spending forever'], correct: 1 },
-      { label: 'Considering a career change. First step?', options: ['Quit immediately and figure it out', 'Save 6-12 months expenses while still employed, then transition', 'Wait until you\'re unhappy to start planning', 'Take a loan to fund the transition'], correct: 1 }
+    bi('What Would You Do?', 'Tap the best move.', [
+      { label: 'You’re planning a wedding. How do you set the budget?', options: ['Borrow for the dream one', 'Use only cash you’ve saved', 'Spend the national average', 'Ask your parents to pay'], correct: 1, why: 'Nobody remembers the napkins. You’d remember the debt.' },
+      { label: 'You want to change careers. What’s the first step?', options: ['Quit, then figure it out', 'Save 6 months of bills first', 'Wait until you’re miserable', 'Take out a loan'], correct: 1, why: 'With savings you can look for the right job, not just the first one.' }
     ]),
-    sc('You and your partner are planning a wedding. They want a $40K celebration. You have $15K saved specifically for the wedding. What do you do?', [
-      { label: 'Finance the remaining $25K on credit cards', outcome: '$25K at 20% APR, paying $625/month: 5 years to repay, $37,500 total. Your $40K wedding actually costs $52,500. You start your marriage $25K in debt.', correct: false },
-      { label: 'Have an honest conversation, set a $15K cash budget, and get creative with a beautiful celebration', outcome: 'Smart! You start marriage debt-free with aligned financial values. Research shows cheaper weddings correlate with stronger marriages. Invest the $25K you would have borrowed: at 8% for 30 years = $251K.', correct: true },
-      { label: 'Postpone the wedding 3 years to save $40K', outcome: 'Saving is good, but 3 years of delay for a party isn\'t optimal. A $15K cash wedding now gives you the marriage AND keeps your finances on track.', correct: false }
+    sc('You have $15,000 saved for a wedding. Your partner wants one that costs $40,000. What do you do?', [
+      { label: 'Say yes, and put the other $25,000 on credit cards', outcome: 'At 20%, paying $625 a month, it takes over 5 years and costs about $16,500 in interest.', correct: false },
+      { label: 'Talk it over and plan a $15,000 wedding', outcome: 'Right. You start your life together with a great party and no debt.', correct: true },
+      { label: 'Wait 3 years and save up the rest', outcome: 'That avoids the debt. But is a bigger party worth three years?', correct: false }
     ]),
     tf([
       { s: 'Expensive weddings correlate with stronger marriages', a: false },
@@ -4426,14 +4322,14 @@ const lessons: PathwayLesson[] = [
       'Life event playbook: Plan before the event (not during) → set cash budgets → expand emergency funds → get proper insurance → start education savings early → run stress tests before major decisions. Every major life event has a financial checklist, complete it in advance.',
       'Life\'s biggest moments should be joyful, not stressful. The difference is preparation. A $15K wedding fund, a 529 plan started at birth, life insurance before you need it, and a stress-tested emergency fund transform financial crises into manageable milestones.'
     ),
-    summaryCards('Financial Planning for Life Events', [
+    summaryCards('Big Life Events, No Panic', [
       { takeaway: 'Plan financially BEFORE major life events, not during', detail: '40% of people are financially unprepared for major events. Completing the financial checklist before the event is 10x easier than recovering after.' },
       { takeaway: 'Set cash budgets for weddings, expensive ≠ happy', detail: 'Emory University: couples spending $20K+ on weddings are 46% more likely to divorce. Invest in the marriage, not the wedding.' },
       { takeaway: 'Start 529 plans at birth for maximum compounding', detail: '$200/month from birth at 7% = $86K by 18. Starting at 10 = only $27K. The extra 10 years nearly triple the result.' },
       { takeaway: 'Get term life insurance when anyone depends on your income', detail: '10-12x income, $20-30/month for $500K at age 30. Without it, your family faces financial ruin if something happens.' },
       { takeaway: 'Use sinking funds for predictable expenses', detail: 'Holidays, car maintenance, medical deductibles, save monthly for known upcoming costs. Prevents "surprise" expenses from raiding your emergency fund.' }
     ]),
-    whatsNext('Financial Planning for Life Events', 'Identity Theft & Financial Security', 'You\'ve planned for life\'s milestones. Now protect everything you\'ve built. Learn how identity thieves steal $43 billion annually, how to lock down your accounts, and what to do if you become a victim.', 8)
+    whatsNext('Big Life Events, No Panic', 'Identity Theft & Financial Security', 'You\'ve planned for life\'s milestones. Now protect everything you\'ve built. Learn how identity thieves steal $43 billion annually, how to lock down your accounts, and what to do if you become a victim.', 8)
   ], [
     cq('The USDA estimates raising a child to 18 costs:',
       ['$50,000', '$150,000', '$310,605', '$500,000'],
@@ -4455,7 +4351,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 19, Identity Theft & Financial Security
   // ═══════════════════════════════════════════════════════════════
-  L(19, 'Identity Theft & Financial Security', 30, [
+  L(19, 'The Call That Isn’t Your Bank', 30, [
     hookOpener(
       'Identity Theft & Financial Security',
       'The FTC received 5.4 million fraud reports in 2023, with consumers reporting $10.3 billion in losses. Identity theft affected 1 in 3 Americans at some point. The average victim spends 200+ hours resolving the damage.',
@@ -4663,7 +4559,7 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 20, Understanding Inflation & Purchasing Power
   // ═══════════════════════════════════════════════════════════════
-  L(20, 'Understanding Inflation & Purchasing Power', 30, [
+  L(20, 'Same Cart, More Coins', 30, [
     hookOpener(
       'Understanding Inflation & Purchasing Power',
       'A gallon of milk cost $1.44 in 1990, $2.78 in 2000, and $4.52 in 2024. At 3% average inflation, today\'s dollar will have the purchasing power of just $0.41 in 30 years. Inflation is the invisible tax on every dollar you hold.',
@@ -4870,16 +4766,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 21, Estate Planning Basics
   // ═══════════════════════════════════════════════════════════════
-  L(21, 'Estate Planning Basics', 40, [
+  L(21, 'Who Gets Your Stuff?', 40, [
     hookOpener(
-      'Estate Planning Basics',
-      '68% of Americans don\'t have a will (Gallup 2024). When you die without one (intestacy), the state decides who gets your assets, who raises your children, and who makes your medical decisions, often not what you\'d choose.',
-      'By the end of this lesson, you\'ll understand wills, trusts, beneficiary designations, powers of attorney, and why estate planning isn\'t just for the wealthy, it\'s essential for everyone with people they love.',
+      'Who Gets Your Stuff?',
+      'Your will says "everything to my partner." You die, and your 401(k) goes to your ex. How is that possible?',
+      'Learn the two things that decide who gets your money.',
       'Flow chart: Your wishes vs state\'s default rules when there\'s no will',
-      { type: 'comparison', title: '68% of Americans Have No Will', rows: [
-        { label: 'With a Will: YOU decide who gets your assets', value: 'YOUR wishes honored', explain: 'A will is basically you writing down the answers in advance. Whoever you name is who inherits, and the court just follows the paper instead of guessing.' },
-        { label: 'Without a Will: STATE decides who gets assets', value: 'Family disputes, delays, legal fees', explain: 'Skip the paperwork and your state hands you a default will you never read. Its rules often send everything to blood relatives, so a partner you lived with for ten years can end up with nothing.' },
-      ], footer: 'A basic will costs $200-$500 and takes 1-2 hours to create', sentiment: 'negative' }
+      { type: 'comparison', title: 'Who Decides?', rows: [{ label: 'With a will', value: 'You do', explain: 'You pick who gets your things, and who would raise your kids.' }, { label: 'Without a will', value: 'The state does', explain: 'It follows a set list. A partner you never married usually gets nothing.' }], sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Without estate planning', detail: 'Assets go through probate (1-3 years, $3K-$15K+ in fees). The state decides distribution, which may not match your wishes. If you have minor children, a court picks their guardian. Family disputes are common and expensive.' },
@@ -4896,36 +4789,29 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'The essential documents', 'Will, Trust, Beneficiaries, and Powers of Attorney',
+      'The essential documents', 'The Form That Beats Your Will',
       [
-        'A will is a legal document saying who gets your assets and who raises your children. Without one, state law decides: unmarried partners get nothing and a judge picks the guardian. A basic will costs $200-500 and takes 1-2 hours.',
-      'Beneficiary names on a 401(k), IRA or life insurance override your will: an ex-spouse listed there still gets the money. Also set up healthcare and financial powers of attorney, 30 minutes and $50-200, so someone can act if you cannot.'
+        'A will says who gets your things. But a beneficiary designation is stronger. That’s the name you typed on your 401(k) or life insurance form, maybe years ago.',
+        'Things with a name on them go straight to that person. The rest goes through probate, a slow court process.',
       ],
       [
-        { term: 'Will', definition: 'Legal document directing how your assets are distributed after death and naming a guardian for minor children.', example: 'A will stating "50% to spouse, 25% each to two children, guardian: sister" ensures your exact wishes are followed.' },
-        { term: 'Beneficiary Designation', definition: 'A named person on financial accounts who receives the assets directly, bypassing probate and overriding your will.', example: 'Your 401(k) beneficiary gets the money directly, regardless of what your will says. Keep these updated!' },
-        { term: 'Probate', definition: 'The legal process of validating a will and distributing assets through the court system, often taking 1-3 years.', example: 'Without a will or trust, your estate goes through probate: public, slow (1-3 years), and expensive ($3K-$15K+ in fees).' }
+        { term: 'Will', definition: 'A legal paper that says who gets your things and who would raise your kids.', example: '"My guitar goes to Sam, my savings go to my sister."' },
+        { term: 'Beneficiary Designation', definition: 'The person you named on an account. They get it, no matter what your will says.', example: 'It’s that box you filled in on your first day at work, and never looked at again.' },
+        { term: 'Probate', definition: 'The court process for sorting out what you left. It can take a year or more.', example: 'Your family needs the money for bills, but the court is still going through the paperwork.' }
       ],
       'Checklist: The 5 essential estate planning documents everyone needs',
       undefined,
-      { type: 'grid', title: 'The 5 Estate Documents Everyone Needs', items: [
-        { label: 'Will', value: 'Directs assets, names guardians', color: '#3B82F6', sprite: 'certificate', explain: 'The guardian line matters more than the money line. If both parents die without naming someone, a judge who has never met your family picks who raises your kids.' },
-        { label: 'Updated beneficiaries', value: 'Overrides the will', color: '#10B981', sprite: 'scale-tip', explain: 'This is the one that surprises everyone. A 401(k) form you filled out at 22 beats a will you signed at 45, so a forgotten ex-partner on that form still collects the account.' },
-        { label: 'Healthcare POA', value: 'Medical decisions if incapacitated', color: '#A451E6', sprite: 'first-aid', explain: 'This is the one document that matters before you die. At 18 your parents lose the automatic right to hear your medical information, so without this form a hospital can refuse to talk to them.' },
-        { label: 'Financial POA', value: 'Bill-paying authority', color: '#F59E0B', sprite: 'bill', explain: 'Being in a coma does not pause your rent. Without this form nobody can legally touch your accounts to pay it, and your family needs a court order just to keep the lights on.' },
-        { label: 'TOD / POD designations', value: 'Skip probate entirely', color: '#EF4444', sprite: 'arrow-split', explain: 'This one is free. You fill out a bank form naming who gets the account, and that money routes around probate completely instead of sitting frozen for years.' },
-      ], footer: 'A few hundred dollars of paperwork prevents years of probate', sentiment: 'positive' },
+      { type: 'comparison', title: 'Four Papers to Have', rows: [{ label: 'A will', value: 'Who gets your things', explain: 'Even a simple one keeps the state from choosing for you.' }, { label: 'Names on your accounts', value: 'Who gets that money', explain: 'Check these after a wedding, a breakup or a baby.' }, { label: 'Health power of attorney', value: 'Who talks to the doctors', explain: 'They speak for you when you can’t.' }, { label: 'Money power of attorney', value: 'Who pays your bills', explain: 'So your rent gets paid while you’re in the hospital.' }], sentiment: 'positive' },
       {
-        hint: 'Press each of the five documents. Two of them cost nothing at all, and one of them is the reason a will can lose.',
-        recap: 'Estate planning is not about being rich, it is about leaving instructions. The trap is thinking the will is in charge: the beneficiary form on your 401(k) or IRA quietly outranks it, so the account you opened back in lesson 10 goes to whoever you typed on that form years ago. Fixing it costs nothing and takes ten minutes.',
+        recap: 'Your will isn’t always in charge. The name on the account wins, so go check who you typed in years ago.',
       }
     ),
     microCheck(
-      'Your 401(k) beneficiary is your ex-spouse from 5 years ago. Your will says "everything to my current partner." Who gets the 401(k)?',
-      ['Your current partner, the will controls everything', 'Your ex-spouse, beneficiary designations override wills', 'It\'s split 50/50', 'The government takes it'],
+      'Your ex is still named on your 401(k). Your will says "everything to my partner." Who gets the 401(k)?',
+      ['Your partner, because the will is newer', 'Your ex, because their name is on it', 'They split it half and half', 'The government keeps all of it'],
       1,
-      'Correct! Beneficiary designations on retirement accounts, life insurance, and bank accounts OVERRIDE your will. If your 401(k) says "ex-spouse," they get it, no matter what your will says. Review beneficiaries after every life change.',
-      'Beneficiary designations are the most overlooked part of estate planning. Review them annually and after marriage, divorce, births, and deaths.'
+      'The name on the account beats the will. Changing it is free and takes about ten minutes.',
+      'The name on the account beats the will. Changing it is free and takes about ten minutes.'
     ),
     interactiveGraph(
       'Probate vs planning', 'The Cost of Dying Without a Plan',
@@ -4980,14 +4866,11 @@ const lessons: PathwayLesson[] = [
       { term: 'Power of Attorney', definition: 'Authorization for someone to make financial/medical decisions if you\'re incapacitated', example: 'Healthcare POA decides treatment if you\'re in a coma', sentence: 'My healthcare ___ of ___ ensures my partner makes medical decisions, not a judge.' }
     ]),
     fb('___% of Americans don\'t have a will.', ['25', '45', '68', '90'], 2),
-    q('Why do beneficiary designations override a will?',
-      ['They\'re more expensive', 'They\'re federal law, account beneficiaries bypass the probate system entirely and transfer directly', 'The bank decides', 'They don\'t, the will always controls'],
-      1, 'Beneficiary designations on retirement accounts, insurance, and TOD/POD accounts transfer directly to the named person, bypassing probate and overriding the will. This is why keeping them updated is critical.'),
-    pc('Estate Planning Essentials', [
-      { prompt: 'What percentage of Americans lack a will?', options: ['25%', '45%', '68%', '90%'], correct: 2 },
-      { prompt: 'Probate without a will typically costs:', options: ['$100-500', '$500-1,000', '$3,000-$15,000+', '$50,000+'], correct: 2 },
-      { prompt: 'Which document designates who makes medical decisions for you?', options: ['Will', 'Trust', 'Healthcare Power of Attorney', 'Beneficiary form'], correct: 2 },
-      { prompt: 'Beneficiary designations on a 401(k):', options: ['Don\'t matter if you have a will', 'Override the will, the named beneficiary gets the account', 'Only apply after probate', 'Are set permanently'], correct: 1 }
+    q('Why does money with a name on it get there faster?',
+      ['The bank likes it better that way', 'It skips the court and goes straight there', 'The family gets together and votes on it first', 'It doesn’t. The will always comes first'],
+      1, 'There’s nothing for a court to decide. The name is already on the form.'),
+    pc('Which Paper Do You Need?', [
+      { prompt: 'You’re in a coma. Which paper says who can talk to the doctors for you?', options: ['Your will', 'Your bank form', 'Health power of attorney', 'Your insurance card'], correct: 2, explanation: 'A will only works after you die. This one works while you’re alive but can’t speak.' },
     ]),
     tr('Estate Planning Starter Kit', [
       ['Document 1', 'Will, asset distribution + guardian for minor children ($200-500)', { stat: '$200 to $500', sprite: 'safety-net' }],
@@ -4998,15 +4881,14 @@ const lessons: PathwayLesson[] = [
       ['Annual', 'Review all documents after major life events', { stat: 'Once a year', sprite: 'calendar' }]
     ]),
     ds('Start your estate plan today:', ['Create or update your will (online tools: $200-500, or attorney)', 'Review beneficiary designations on ALL financial accounts (401k, IRA, insurance, bank)', 'Set up healthcare power of attorney / living will', 'Set up financial power of attorney', 'Tell your trusted person where to find these documents']),
-    bi('Estate Planning Decisions', 'Choose the right approach:', [
-      { label: 'You\'re 26, single, with a $40K 401(k). What do you need at minimum?', options: ['Nothing, you\'re too young', 'Healthcare POA + updated beneficiary on 401(k)', 'A full living trust', 'Just a will'], correct: 1 },
-      { label: 'Your 401(k) beneficiary is your ex. Your will says "everything to mom." Who gets the 401(k)?', options: ['Mom, the will controls', 'Your ex, beneficiary designations override wills', '50/50 split', 'The government'], correct: 1 },
-      { label: 'You want assets to transfer immediately after death, bypassing probate. Best tool?', options: ['A detailed will', 'A living trust + beneficiary designations', 'A letter to your family', 'A bank safe deposit box'], correct: 1 }
+    bi('What Would You Do?', 'Tap the best move.', [
+      { label: 'You’re 26 and single, with $40,000 in a 401(k). What do you need most?', options: ['Nothing, you’re too young', 'The right name on that account', 'A lawyer and a big plan', 'A safe at the bank'], correct: 1, why: 'It’s free and quick. Add a health power of attorney when you can.' },
+      { label: 'You want your savings to skip the court. What helps most?', options: ['A very long will', 'A named person on each account', 'A letter to your family', 'Hiding cash at home'], correct: 1, why: 'Even a perfect will goes through court. A name on the account doesn’t.' }
     ]),
-    sc('You\'re 30 with a partner (not married), a $200K 401(k), and a $300K house. You have no estate documents. Your partner would get nothing under intestacy law. What\'s your first move?', [
-      { label: 'Don\'t worry, you\'re healthy and young', outcome: 'Accidents don\'t check ages. Without a will, your state\'s intestacy law gives everything to your parents or siblings. Your partner gets nothing, not the house, not the 401(k), nothing. One document changes this.', correct: false },
-      { label: 'Create a will naming your partner, update 401(k) beneficiary to partner, and set up healthcare/financial POA', outcome: 'Comprehensive protection. Will: partner inherits. 401(k) beneficiary: partner gets it directly. POA: partner can make medical/financial decisions if you\'re incapacitated. Total cost: $500-800. Time: 2-3 hours. Peace of mind: priceless.', correct: true },
-      { label: 'Just update the 401(k) beneficiary, that\'s the biggest asset', outcome: 'Good first step but incomplete. The 401(k) transfers to your partner, but the house goes to parents/siblings under intestacy. No one has medical decision authority. You need the full estate planning package.', correct: false }
+    sc('You’re 30 and live with your partner. You’re not married. You have a $200,000 401(k), a $300,000 house and no papers at all. What do you do?', [
+      { label: 'Nothing yet, since I’m healthy', outcome: 'If something happened, the state would likely give your partner nothing. Not even the house.', correct: false },
+      { label: 'Make a will and name my partner on the 401(k)', outcome: 'Right. The will covers the house, and the name covers the 401(k). Now they’re safe.', correct: true },
+      { label: 'Only fix the name on the 401(k), and skip the will', outcome: 'That’s a good start. But the house would still go to someone else.', correct: false }
     ]),
     tf([
       { s: 'You need to be wealthy to benefit from estate planning', a: false },
@@ -5053,14 +4935,14 @@ const lessons: PathwayLesson[] = [
       'Estate planning essentials: Will (who gets what, who raises kids) + Healthcare POA (medical decisions) + Financial POA (money management) + updated beneficiaries on ALL accounts + life insurance if anyone depends on your income. Cost: $500-1,500 total. Time: 3-5 hours. Value: priceless peace of mind.',
       'Estate planning isn\'t about death, it\'s about protecting the people you love while you\'re alive and ensuring your wishes are honored when you\'re not. 68% of Americans lack a will. Be in the 32% who planned ahead.'
     ),
-    summaryCards('Estate Planning Basics', [
+    summaryCards('Who Gets Your Stuff?', [
       { takeaway: '68% of Americans don\'t have a will, be in the 32% who do', detail: 'A basic will costs $200-$500, takes 1-2 hours, and prevents your state from deciding who gets your assets and who raises your kids.' },
       { takeaway: 'Beneficiary designations override your will', detail: 'Your 401(k), IRA, and life insurance go to the named beneficiary, not who your will says. Review and update after every major life event.' },
       { takeaway: 'Everyone over 18 needs a healthcare power of attorney', detail: 'If you\'re in an accident, who makes medical decisions? Without a healthcare POA, your family needs a court order. This applies at any age.' },
       { takeaway: 'A living trust bypasses probate entirely', detail: 'Probate takes 1-3 years, costs $3K-$15K+, and is public. A trust distributes assets in weeks, privately. Worth it for estates over $100K.' },
       { takeaway: 'Review estate documents annually and after every life change', detail: 'Marriage, divorce, births, deaths, job changes, any major event may require updates. Outdated documents can direct assets to the wrong people.' }
     ]),
-    whatsNext('Estate Planning Basics', 'Charitable Giving & Tax Benefits', 'Your estate plan protects your legacy. Now learn how to make a difference while you\'re alive, and get tax benefits for doing it. Discover the smart strategies that let you give more, save more, and leave a bigger impact.', 10)
+    whatsNext('Who Gets Your Stuff?', 'Charitable Giving & Tax Benefits', 'Your estate plan protects your legacy. Now learn how to make a difference while you\'re alive, and get tax benefits for doing it. Discover the smart strategies that let you give more, save more, and leave a bigger impact.', 10)
   ], [
     cq('What percentage of Americans lack a will?',
       ['25%', '45%', '68%', '90%'],
@@ -5082,16 +4964,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 22, Charitable Giving & Tax Benefits
   // ═══════════════════════════════════════════════════════════════
-  L(22, 'Charitable Giving & Tax Benefits', 40, [
+  L(22, 'Give More, Pay Less Tax', 40, [
     hookOpener(
-      'Charitable Giving & Tax Benefits',
-      'Americans donated $557 billion to charity in 2023 (Giving USA). Yet most donors leave tax savings on the table, donating appreciated stock instead of cash can save 20-30% more in taxes, letting you give MORE to causes you care about.',
-      'By the end of this lesson, you\'ll understand tax-smart giving strategies, donor-advised funds, how to evaluate charities, and how to maximize both your impact and your tax benefits.',
+      'Give More, Pay Less Tax',
+      'You want to give $10,000 to charity. One way costs you $1,050 extra in tax. The other way costs you nothing.',
+      'Learn the smart way to give, and how to check a charity.',
       'Heart icon split into giving impact and tax savings',
-      { type: 'comparison', title: 'Smart Giving: More Impact, More Tax Savings', rows: [
-        { label: 'Donate $10K Cash', value: 'Tax saved: $2,400', explain: 'You write a $10,000 check and the tax code hands $2,400 of it back. That is real money, but it is the smallest version of this move.' },
-        { label: 'Donate $10K Stock', value: 'Tax saved: $3,900 (+$1,500 cap gains avoided)', explain: 'Same $10,000, same charity, and now you keep $3,900. The extra $1,500 appears because you never sold the shares, so the gains tax never got triggered.' },
-      ], footer: 'Same $10K donation. 62% more tax savings. Charity gets the same amount.', sentiment: 'positive' }
+      { type: 'comparison', title: 'Two Ways to Give $10,000', rows: [{ label: 'Sell your stock, give cash', value: 'You owe $1,050 in tax', explain: 'You bought it for $3,000. Selling means paying 15% tax on the $7,000 gain.' }, { label: 'Give the stock itself', value: 'You owe $0', explain: 'The charity can sell it and pay no tax. Everybody keeps more.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Without tax-smart giving', detail: 'Most donors give cash, missing out on 20-30% extra tax savings. They don\'t itemize (only 10% do after 2017 tax reform), losing the deduction entirely. Uninformed donors also give to low-efficiency charities where 50%+ goes to overhead.' },
@@ -5102,33 +4981,29 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'Tax-smart generosity', 'Strategies That Multiply Your Giving Impact',
+      'Tax-smart generosity', 'Three Ways to Give Smarter',
       [
-        'Donate appreciated stock, not cash: stock bought for $3K, now $10K, gives a $10K deduction and skips $1,050 capital gains tax, 15% on the $7K gain. A donor-advised fund lets you deduct now, give later, bunching 2-3 years of gifts.',
-      'Bunching $15K every 3 years, not $5K yearly, clears 2024\'s standard deduction ($14,600 single, $29,200 married), saving $3,600 at 24%. Check Charity Navigator, GiveWell or GuideStar: the best spend 85%+ on programs, some under 50%, so $1,000 goes 2x further.'
+        'Appreciated stock donation: give stock that went up, not cash, and nobody pays tax on the gain.',
+        'Bunching: give three years’ worth at once, so it’s big enough to lower your taxes. A donor-advised fund (daf) holds that money while you decide who gets it.',
       ],
       [
-        { term: 'Donor-Advised Fund (DAF)', definition: 'A charitable investment account where you get an immediate tax deduction for contributions, then recommend grants to charities over time.', example: 'Contribute $15K to DAF (get $15K deduction), then grant $5K/year to your favorite charities over 3 years.' },
-        { term: 'Appreciated Stock Donation', definition: 'Donating stock that has increased in value, avoiding capital gains tax while getting a deduction for the full market value.', example: 'Stock bought at $3K, now worth $10K. Donate stock: $10K deduction + $0 capital gains. Donate cash: $10K deduction + $1,050 capital gains owed when you sell stock.' },
-        { term: 'Bunching', definition: 'Combining multiple years of donations into one year to exceed the standard deduction and itemize.', example: 'Instead of $5K/year × 3 years (no deduction), donate $15K in year 1 (itemize = $3,600 savings), standard deduction years 2-3.' }
+        { term: 'Donor-Advised Fund (DAF)', definition: 'An account just for giving. Put money in now, and choose the charities later.', example: 'It’s like a gift card for giving. You load it once, and spend it on any charity you like.' },
+        { term: 'Appreciated Stock Donation', definition: 'Giving stock that has gone up, so nobody pays tax on the gain.', example: 'You bought it for $500, and it’s worth $2,000. Give it away, and no one owes tax on the $1,500.' },
+        { term: 'Bunching', definition: 'Giving a few years of donations at once, so they count on your taxes.', example: 'You give three years’ worth this December, then take the next two years off.' }
       ],
       'Decision tree: Cash vs stock donation vs DAF for different giving levels',
       undefined,
-      { type: 'comparison', title: 'Giving $10K: Cash vs Appreciated Stock', rows: [
-        { label: 'Donate cash', value: '$10K deduction, still owe $1,050 gains tax', explain: 'Notice the stock is still sitting in your account after you give. The $1,050 is not cancelled, it is postponed, and the day you sell it arrives.' },
-        { label: 'Donate appreciated stock', value: '$10K deduction, $0 capital gains tax', explain: 'Hand over the shares themselves and the $1,050 never exists at all. The charity sells them tax free, so the full $10,000 reaches the mission and none of it goes to the IRS.' },
-      ], footer: 'Giving stock you bought low keeps an extra $1,050 working for the cause', sentiment: 'positive' },
+      { type: 'bars', title: 'Where Does $1,000 Go?', items: [{ label: 'A great charity', value: 900, displayValue: '$900 helps people', sprite: 'gift', explain: 'It spends 90% on its work and only a little on running the office.' }, { label: 'A weak charity', value: 500, displayValue: '$500 helps people', sprite: 'receipt', explain: 'Half of your gift pays for ads, offices and salaries.' }], sentiment: 'positive' },
       {
-        hint: 'Press each row. The charity receives $10,000 either way, so watch what happens to the $1,050 sitting underneath.',
-        recap: 'That is the whole lesson in one number: the charity gets the same $10,000, so the only real question is whether you also pay the $1,050. Back in Taxes 101 you learned the code is a set of rules you can plan around, and this is one of those rules pointed at something you already wanted to do. Give the shares, not the cash.',
+        recap: 'The charity gets the same $10,000 either way. If your stock has gone up, give the stock and skip the tax.',
       }
     ),
     microCheck(
-      'You own stock bought for $2K, now worth $8K. You want to give $8K to charity. What\'s the most tax-efficient method?',
-      ['Sell the stock, pay capital gains, donate the cash', 'Donate the stock directly to the charity', 'Donate cash from your savings account', 'Write a check'],
+      'You bought stock for $2,000, and now it’s worth $8,000. You want to give $8,000 to charity. What’s the best way?',
+      ['Sell the stock, then give them the cash', 'Give the stock itself to the charity', 'Give $8,000 out of your savings', 'Write them a check next year'],
       1,
-      'Correct! Donating the stock directly gives the charity $8K, you get an $8K deduction, AND you avoid $900 in capital gains tax (15% × $6K gain). Donating cash would miss the capital gains savings.',
-      'When donating appreciated assets held over 1 year, donate the asset directly, not cash. You avoid capital gains AND get a full fair market value deduction.'
+      'Sell it and you owe tax on the $6,000 gain. Give the stock and nobody owes it. (It works if you’ve held it over a year.)',
+      'Sell it and you owe tax on the $6,000 gain. Give the stock and nobody owes it. (It works if you’ve held it over a year.)'
     ),
     interactiveGraph(
       'Bunching strategy', 'How a DAF Turns Zero Deduction into Thousands in Savings',
@@ -5183,14 +5058,12 @@ const lessons: PathwayLesson[] = [
       { term: 'Charity Navigator', definition: 'Tool rating charity efficiency, transparency, and impact', example: 'Top-rated charities spend 85%+ on programs, not overhead', sentence: 'I check ___ ___ before donating to ensure my money reaches the mission, not the fundraisers.' }
     ]),
     fb('Donating appreciated stock instead of cash saves an additional ___-___% in capital gains taxes.', ['1-5', '5-10', '15-20', '30-40'], 2),
-    q('Why is a donor-advised fund (DAF) useful for someone giving $5K/year?',
-      ['DAFs have higher returns', 'Bunching 3 years ($15K) into one DAF contribution pushes you above the standard deduction, creating tax savings you\'d otherwise miss', 'DAFs are required by law', 'Charities prefer DAFs'],
-      1, '$5K/year falls below the standard deduction ($14.6K single). No tax benefit. But $15K into a DAF every 3 years pushes itemized deductions above the standard, saving $1,700+ per cycle.'),
-    pc('Charitable Giving Math', [
-      { prompt: 'Stock: cost $3K, worth $10K. Capital gains avoided by donating stock:', options: ['$0', '$700', '$1,050', '$1,500'], correct: 2 },
-      { prompt: '2024 standard deduction (single):', options: ['$7,500', '$12,000', '$14,600', '$20,000'], correct: 2 },
-      { prompt: 'Best resource to check charity efficiency:', options: ['Company website', 'Social media reviews', 'CharityNavigator.org or GiveWell.org', 'Word of mouth'], correct: 2 },
-      { prompt: 'Top-rated charities spend what % on their mission?', options: ['50%+', '65%+', '75%+', '85%+'], correct: 3 }
+    q('You give $5,000 every year, but it never lowers your taxes. What could you do?',
+      ['Stop giving to charity', 'Give $15,000 at once, every three years', 'Only give small amounts of cash each month', 'Give to a bigger charity'],
+      1, 'Gifts mostly count once they’re big enough. One big year can clear that bar when three small ones don’t.'),
+    pc('Give the Smart Way', [
+      { prompt: 'You paid $3,000 for stock that’s now worth $10,000. The tax on gains is 15%. How much tax do you skip by giving it away?', options: ['$0', '$700', '$1,050', '$1,500'], correct: 2, explanation: 'The gain is $7,000. 15% of that is $1,050.' },
+      { prompt: 'Where can you check if a charity spends money well?', options: ['Its own website', 'Comments online', 'Charity Navigator', 'Its TV ads'], correct: 2, explanation: 'It’s free, and it doesn’t work for the charity. GiveWell is another good one.' },
     ]),
     tr('Tax-Smart Giving Playbook', [
       ['Step 1', 'Give appreciated stock (held 1+ year) instead of cash', { stat: 'Saves $1,050', sprite: 'stock-ticker' }],
@@ -5201,15 +5074,13 @@ const lessons: PathwayLesson[] = [
       ['Step 6', 'Align giving with values, scheduled, not impulsive', { stat: 'Set a date', sprite: 'compass' }]
     ]),
     ds('Optimize your charitable giving:', ['Identify your top 3 charities and check their efficiency ratings', 'If you own appreciated stock and want to give, donate the stock directly', 'Open a DAF if you give $3K+/year (Fidelity, Schwab, Vanguard, all free)', 'Calculate: would bunching 2-3 years of gifts push you above the standard deduction?', 'Set a giving budget: % of income allocated to causes you care about']),
-    bi('Smart Giving Decisions', 'Choose the most tax-efficient approach:', [
-      { label: 'You want to donate $10K. You own stock bought at $3K, now worth $10K. Best method?', options: ['Sell stock, pay capital gains, donate cash', 'Donate stock directly, full deduction + no capital gains', 'Donate cash from savings', 'Split: $5K stock + $5K cash'], correct: 1 },
-      { label: 'You give $4K/year to charity. Standard deduction is $14.6K. Your other deductions total $9K. Best strategy?', options: ['Donate $4K/year (no tax benefit, below standard deduction)', 'Bunch $12K into a DAF every 3 years (itemize: $21K > $14.6K)', 'Stop giving to save money', 'Only give in December'], correct: 1 },
-      { label: 'Two charities do similar work. One spends 90% on programs, the other 50%. Where does $1K have more impact?', options: ['The 50% charity, bigger organization', 'The 90% charity, $900 reaches the mission vs $500', 'They\'re the same', 'The one with more ads'], correct: 1 }
+    bi('Give It a Try', 'Tap the best move.', [
+      { label: 'Two charities do the same work. One spends 90% on it, the other 50%. Where does your $1,000 do more?', options: ['The 50% one, it’s bigger', 'The 90% one', 'They’re the same', 'The one with more ads'], correct: 1, why: '$900 reaches people, compared with $500. That’s almost twice the help.' }
     ]),
-    sc('You earn $85K, give $5K/year to charity, and own $30K of stock with $20K in gains. You want to maximize your giving impact and tax savings. What\'s your strategy?', [
-      { label: 'Donate $5K cash each year as usual', outcome: 'With $8K in other deductions, your total ($13K) is below the $14.6K standard deduction. Your $5K donation gives you $0 tax benefit. And you still owe capital gains on your stock when you sell.', correct: false },
-      { label: 'Open a DAF, contribute $15K of appreciated stock (3 years of giving). Grant $5K/year to charities from the DAF.', outcome: 'Brilliant! Tax deduction: $15K (itemize at $23K vs $14.6K standard). Tax savings: $2,016 income tax + $3,000 capital gains avoided = $5,016. Same charities get $5K/year. You save $5K in taxes over the cycle. Buy replacement stock with a fresh, higher cost basis.', correct: true },
-      { label: 'Increase giving to $15K this year in cash', outcome: 'Better, you\'d itemize ($23K > $14.6K). But donating cash instead of appreciated stock means you miss $3K in capital gains tax savings. Always donate stock first.', correct: false }
+    sc('You give $5,000 to charity every year. You also own $30,000 of stock, and $20,000 of that is gains. What’s the smartest plan?', [
+      { label: 'Keep giving $5,000 in cash each year', outcome: 'That’s kind, but it saves you little or no tax. Your stock gains would still be taxed later.', correct: false },
+      { label: 'Put $15,000 of stock in a DAF, then give yearly', outcome: 'Right. You skip the tax on the gains, one big gift can lower your taxes, and the charities still get $5,000 a year.', correct: true },
+      { label: 'Give $15,000 in cash this year', outcome: 'Better, since it’s big enough to count. But you still own the stock, and its tax.', correct: false }
     ]),
     tf([
       { s: 'Donating appreciated stock is more tax-efficient than donating cash', a: true },
@@ -5256,14 +5127,14 @@ const lessons: PathwayLesson[] = [
       'Your charitable giving strategy: Donate appreciated stock (avoid capital gains) → Use a DAF for bunching (exceed standard deduction) → Check charity efficiency (85%+ program spending) → Name DAF as partial beneficiary of retirement accounts → Leave a charitable bequest in your will. Smart giving = more impact + more tax savings.',
       'Generosity and financial optimization aren\'t opposites, they\'re partners. Every dollar you save through tax-smart giving is a dollar you can give MORE, invest MORE, or both. The charity receives the same amount. You keep more. Impact is maximized.'
     ),
-    summaryCards('Charitable Giving & Tax Benefits', [
+    summaryCards('Give More, Pay Less Tax', [
       { takeaway: 'Donate appreciated stock instead of cash to avoid capital gains taxes', detail: 'Stock at $3K cost, $10K value: donating stock saves $1,050 in capital gains vs donating cash. Charity gets the same $10K. Always donate the stock.' },
       { takeaway: 'Use a DAF to bunch donations and trigger itemization', detail: '$5K/year = $0 tax benefit (below standard deduction). $15K every 3 years via DAF = $2,000+ in tax savings per cycle.' },
       { takeaway: 'Check charity efficiency before donating', detail: '91% efficient charity: $5,460 of your $6K reaches the mission. 58% efficient: only $3,480. Same gift, 57% more impact by choosing wisely.' },
       { takeaway: 'Tax-smart giving helps you give MORE, not less', detail: 'Saving $2K/year in taxes through strategy means $2K more to donate, invest, or both. Charity receives the same. Everyone wins.' },
       { takeaway: 'Name a DAF as partial beneficiary of retirement accounts', detail: 'Charities don\'t pay income tax on inherited IRAs (your heirs would). Directing retirement dollars to charity and after-tax dollars to heirs maximizes both.' }
     ]),
-    whatsNext('Charitable Giving & Tax Benefits', 'Financial Independence & Early Retirement', 'You\'ve learned to earn, save, invest, protect, plan, and give wisely. Now master the ultimate goal: financial independence, the point where work becomes optional. Learn the math, the strategies, and the mindset of the FIRE movement.', 10)
+    whatsNext('Give More, Pay Less Tax', 'Financial Independence & Early Retirement', 'You\'ve learned to earn, save, invest, protect, plan, and give wisely. Now master the ultimate goal: financial independence, the point where work becomes optional. Learn the math, the strategies, and the mindset of the FIRE movement.', 10)
   ], [
     cq('Why is donating appreciated stock better than donating cash?',
       ['Charities prefer stock', 'You avoid capital gains tax AND get a full fair market value deduction, the charity gets the same amount either way', 'Stock donations are tax-free', 'Cash donations aren\'t deductible'],
@@ -5285,18 +5156,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 23, Financial Independence & Early Retirement
   // ═══════════════════════════════════════════════════════════════
-  L(23, 'Financial Independence & Early Retirement', 40, [
+  L(23, 'When Can You Stop Working?', 40, [
     hookOpener(
-      'Financial Independence & Early Retirement',
-      'The FIRE movement (Financial Independence, Retire Early) has proven that ordinary earners can retire in their 30s-40s by saving 50-70% of income. The math is simple: your FI number = annual expenses × 25. At $40K/year spending, you need $1M, and it\'s more achievable than you think.',
-      'By the end of this lesson, you\'ll master the FI formula, understand the 4% rule, learn different FIRE strategies (lean, fat, coast, barista), and build a personalized roadmap to financial independence.',
+      'When Can You Stop Working?',
+      'One person earns $80,000. Another earns $200,000. The one who earns less can stop working over 30 years sooner. How?',
+      'Find your own number, and what really moves the date.',
       'Timeline showing the path from first paycheck to work-optional life',
-      { type: 'line', title: 'The FIRE Path: Work Becomes Optional', points: [
-        { label: 'Start', value: '$0 saved', explain: 'Everyone on this chart started at zero, including the people who finished in 14 years. The first $1,000 is the slowest part of the whole climb because nothing is growing yet.' },
-        { label: 'Year 5', value: '$150K', explain: 'Almost all of this $150K is money you personally deposited. Five years in, growth is still a small passenger, not the driver.' },
-        { label: 'Year 10', value: '$450K', explain: 'The second five years added $300K, double what the first five added. You did not start saving twice as hard. Returns started earning returns.' },
-        { label: 'FI!', value: '$1M+', explain: '$1M is not a random trophy number. At $40K of yearly spending times 25, it is the exact pile where withdrawing 4% covers your whole life without you working.' },
-      ], trend: 'up', footer: '50% savings rate \u2192 FI in ~14 years at any income. Annual expenses \u00d7 25 = your FI number', sentiment: 'positive' }
+      { type: 'bars', title: 'Years Until Work Is Optional', items: [{ label: 'Saves 10%', value: 51, displayValue: '51 years', sprite: 'hourglass', explain: 'This is the person earning $200,000. Almost all of it gets spent.' }, { label: 'Saves 30%', value: 28, displayValue: '28 years', sprite: 'clock', explain: 'Now you need less to live on, and more is growing.' }, { label: 'Saves 50%', value: 17, displayValue: '17 years', sprite: 'rocket', explain: 'This is what the person earning $80,000 did. (Example: 5% growth after inflation.)' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Without FI planning', detail: 'The average American retires at 62 with $134K saved, enough for 3-5 years. 40% of retirees rely on Social Security as their primary income ($1,907/month avg). Many work until they physically can\'t.' },
@@ -5307,35 +5173,29 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'The FI formula', 'Annual Expenses × 25 = Your Freedom Number',
+      'The FI formula', 'Your Number Is Spending Times 25',
       [
-        'The 4% rule (Trinity Study): withdraw 4% yearly over 30 years. So expenses × 25 = your number: $40K, $1M; $60K, $1.5M; $80K, $2M. Savings rate sets speed: 10%, ~40 years; 20%, ~28; 30%, ~22; 50%, ~14; 70%, ~8.',
-      'Saving 50% of $50K beats saving 10% of $150K. FIRE, financial independence retire early, has flavors: Lean FIRE, $25-40K/year, $625K-$1M. Fat FIRE, $80-120K, $2-3M. Coast FIRE, growth alone reaches your number. Barista FIRE, part-time work while investments grow.'
+        'Your FI number is how much you need so work is a choice. Take what you spend in a year and multiply by 25.',
+        'Why 25? The 4% rule says you can take out about 4% a year for 30 years. Your savings rate decides how fast you get there.',
       ],
       [
-        { term: '4% Rule', definition: 'You can withdraw 4% of your portfolio annually with a 95%+ chance of not running out over 30 years (Trinity Study).', example: '$1M portfolio × 4% = $40,000/year in sustainable withdrawals.' },
-        { term: 'FI Number', definition: 'Annual expenses × 25, the portfolio size at which work becomes optional.', example: '$50K/year expenses × 25 = $1.25M FI number.' },
-        { term: 'Savings Rate', definition: 'Percentage of income saved and invested. The #1 variable determining time to FI.', example: '50% savings rate on any income → FI in ~14 years. 20% → ~28 years.' }
+        { term: '4% Rule', definition: 'Take out about 4% a year, and in the past the money usually lasted 30 years.', example: 'With $1,000,000 saved, you could take out about $40,000 the first year.' },
+        { term: 'FI Number', definition: 'What you spend in a year, times 25. With that much, work is a choice.', example: 'You live on $30,000 a year. Times 25, your number is $750,000.' },
+        { term: 'Savings Rate', definition: 'The part of your pay that you save, like 20%.', example: 'You bring home $3,000 and save $600. That’s 20%.' }
       ],
       'Graph showing savings rate vs years to FI, exponential curve',
       undefined,
-      { type: 'bars', title: 'Savings Rate vs Years to Financial Independence', items: [
-        { label: '10% savings rate', value: 100, displayValue: '~40 years', explain: 'This is the longest bar for a reason. Saving one dollar in ten means nine years of work buy you roughly one year of freedom, so 40 years is the standard career, retire at 65 path.' },
-        { label: '20% savings rate', value: 70, displayValue: '~28 years', explain: 'Doubling the rate from 10% to 20% does not halve the wait. It cuts 12 years off, not 20. Still, 12 years of your life back for saving one extra dollar in ten is the biggest single trade on this chart.' },
-        { label: '30% savings rate', value: 55, displayValue: '~22 years', explain: 'The next 10 points only buy back 6 years, half what the previous 10 points bought. The early increases are worth the most, which is why going from 10% to 20% beats going from 20% to 30%.' },
-        { label: '50% savings rate', value: 35, displayValue: '~14 years', explain: 'At half your paycheck saved, every year of work funds a year of not working. The bar is about a third as long as the 10% bar, and your income never entered the calculation once.' },
-      ], footer: 'Saving rate, not income, decides how soon work becomes optional', sentiment: 'positive' },
+      { type: 'bars', title: 'Spend Less, Need Less', items: [{ label: 'Spend $80,000 a year', value: 2000, displayValue: 'You need $2,000,000', sprite: 'stack-cash', explain: 'Every $1,000 you spend each year adds $25,000 to the number.' }, { label: 'Spend $60,000 a year', value: 1500, displayValue: 'You need $1,500,000', sprite: 'coin', explain: 'Now you need half a million dollars less.' }, { label: 'Spend $40,000 a year', value: 1000, displayValue: 'You need $1,000,000', sprite: 'piggy-bank', explain: 'Half the spending means half the number.' }], sentiment: 'positive' },
       {
-        hint: 'Press each savings rate on the chart and watch the years drop. The bars do not shrink evenly, and the gap between the first two is the part that surprises people.',
-        recap: 'Here is the one thing to keep: your FI number is just your yearly spending times 25, so the budget you built back in lesson 2 is not a chore, it is the thing that sets your retirement date. Cut $1,000 of annual spending and you do two things at once, you lower the target by $25,000 and you invest $1,000 more every year. That double effect is why someone saving 50% of $80K reaches freedom decades before someone saving 10% of $200K.',
+        recap: 'Saving more helps twice. You have more growing, and you need less to live on. That’s why it beats a bigger paycheck.',
       }
     ),
     microCheck(
-      'Your annual expenses are $50,000. What\'s your FI number?',
+      'You spend $50,000 a year. How much do you need before work becomes a choice?',
       ['$500,000', '$750,000', '$1,000,000', '$1,250,000'],
       3,
-      'Correct! $50,000 × 25 = $1,250,000. At this portfolio size, you can withdraw $50K/year (4%) with a 95%+ probability of never running out over 30+ years.',
-      'FI number = annual expenses × 25. The lower your expenses, the lower your FI number, and the faster you reach it. This is why spending reduction is doubly powerful.'
+      '$50,000 times 25 is $1,250,000. Spend less and the number shrinks.',
+      '$50,000 times 25 is $1,250,000. Spend less and the number shrinks.'
     ),
     interactiveGraph(
       'Savings rate & time to FI', 'The Most Important Chart in Personal Finance',
@@ -5390,14 +5250,12 @@ const lessons: PathwayLesson[] = [
       { term: 'Coast FIRE', definition: 'Enough invested to reach FI through growth alone, work any job', example: '$200K at 25 → $2.1M at 65 without adding a penny', sentence: 'At ___ ___, my investments will grow to my FI number on their own, I can work low-stress jobs until then.' }
     ]),
     fb('Your FI number equals annual expenses multiplied by ___.', ['10', '15', '25', '50'], 2),
-    q('Why does a 50% savings rate reach FI faster than a higher income with a 10% savings rate?',
-      ['Tax advantages', 'A higher savings rate simultaneously reduces your FI number (lower expenses) AND increases your investing pace, the math is doubly powerful', 'Index funds perform better at 50%', 'The 4% rule changes'],
-      1, 'Double impact: 50% savings rate means lower expenses ($40K vs $180K) = lower FI number ($1M vs $4.5M). AND you invest more per year ($40K vs $20K). Lower target + faster saving = FI decades sooner.'),
-    pc('FIRE Math', [
-      { prompt: '$40K annual expenses × 25 = FI number:', options: ['$500K', '$750K', '$1,000,000', '$1,500,000'], correct: 2 },
-      { prompt: '50% savings rate reaches FI in approximately:', options: ['8 years', '14 years', '22 years', '30 years'], correct: 1 },
-      { prompt: '4% withdrawal rate on $1.5M portfolio = annual income:', options: ['$30,000', '$45,000', '$60,000', '$75,000'], correct: 2 },
-      { prompt: 'Which FIRE type requires the smallest portfolio?', options: ['Fat FIRE', 'Lean FIRE', 'Coast FIRE', 'Barista FIRE'], correct: 1 }
+    q('Why does saving 50% beat having a bigger paycheck and saving 10%?',
+      ['You get better tax rates', 'You save more and also need less', 'Your investments grow a lot faster', 'The 4% rule changes for you'],
+      1, 'It works from both sides. Your pile grows faster, and the pile you need gets smaller.'),
+    pc('When Could You Stop Working?', [
+      { prompt: 'You save half your pay, and it grows 5% a year after inflation (example). About how long until work is a choice?', options: ['9 years', '17 years', '28 years', '37 years'], correct: 1, explanation: 'It doesn’t matter what you earn. At a 50% savings rate, the answer is always about 17 years.' },
+      { prompt: 'You have $1,500,000. How much can you spend each year with the 4% rule?', options: ['$30,000', '$45,000', '$60,000', '$75,000'], correct: 2, explanation: '4% of $1,500,000 is $60,000. It’s the times 25 rule, backwards.' },
     ]),
     tr('Your FIRE Roadmap', [
       ['Step 1', 'Calculate FI number: annual expenses × 25', { stat: '$40K → $1M', sprite: 'calculator' }],
@@ -5409,15 +5267,14 @@ const lessons: PathwayLesson[] = [
       ['Step 7', 'Track progress quarterly, celebrate milestones', { stat: '4 checks/yr', sprite: 'target' }]
     ]),
     ds('Start your FI journey:', ['Calculate your FI number (annual expenses × 25)', 'Calculate your current savings rate (savings ÷ gross income)', 'Identify your biggest expense category, can you optimize it?', 'Choose your FIRE flavor: lean, fat, coast, or barista', 'Set a milestone: "I\'ll reach $100K invested by [date]"']),
-    bi('FIRE Strategy', 'Choose the approach that makes sense:', [
-      { label: 'You earn $70K, save 20% ($14K/year). Expenses: $56K. FI number?', options: ['$700K', '$1,050,000', '$1,400,000', '$1,750,000'], correct: 2 },
-      { label: 'To reach FI faster, what\'s the most effective lever?', options: ['Pick better stocks', 'Increase savings rate, lowers FI number AND increases investing', 'Wait for the market to go up', 'Get a financial advisor'], correct: 1 },
-      { label: 'You have $200K invested at 25. If you never add another dollar, what happens at 8% for 40 years?', options: ['$200K (no growth without contributions)', '$500K', '$1.2M', '$4.3M (Coast FIRE achieved!)'], correct: 3 }
+    bi('Work It Out', 'Tap the best move.', [
+      { label: 'You earn $70,000 and save $14,000. So you live on $56,000. What’s your number?', options: ['$700,000', '$1,050,000', '$1,400,000', '$1,750,000'], correct: 2, why: '$56,000 times 25 is $1,400,000. Your pay isn’t in the math at all.' },
+      { label: 'What gets you there the fastest?', options: ['Picking better stocks', 'Saving a bigger part of your pay', 'Waiting for prices to rise', 'Hiring someone to help'], correct: 1, why: 'It’s the only one you fully control, and it works on both sides of the math.' },
     ]),
-    sc('You\'re 30, earn $75K, and save 15% ($11.25K/year). Expenses: $63.75K. FI number: $1.59M. At this rate, FI arrives around age 62. You want to reach FI by 45. What changes?', [
-      { label: 'Invest more aggressively in individual stocks for higher returns', outcome: 'Higher returns help slightly, but stock picking is unreliable (92% of pros underperform). The real lever is savings rate, not return rate.', correct: false },
-      { label: 'Increase savings rate to 40% by reducing expenses to $45K and adding a side hustle. New FI number: $1.125M. At $30K/year invested, FI arrives in ~16 years (age 46).', outcome: 'Excellent! Reducing expenses from $63.75K to $45K cuts FI number by $469K AND you invest $18.75K more per year. Double impact. Adding a $500/month side hustle → invest $6K more → FI by 45 is achievable.', correct: true },
-      { label: 'Keep saving 15% but hope for a big inheritance', outcome: 'Hope is not a strategy. At 15% savings, FI arrives around 62, the same as most Americans. Only savings rate changes produce dramatic timeline shifts.', correct: false }
+    sc('You’re 30 and earn $75,000. You save 15%, so work becomes a choice around age 73. You want that 20 years sooner. What do you change?', [
+      { label: 'Pick riskier stocks to grow faster', outcome: 'You can’t control that, and most experts who try end up behind the market.', correct: false },
+      { label: 'Save 40% and live on $45,000', outcome: 'Right. Your number drops from $1.59 million to $1.125 million, and you get there around age 52.', correct: true },
+      { label: 'Keep saving 15% and hope for the best', outcome: 'Hope doesn’t move the date. You’d still be at 73.', correct: false }
     ]),
     tf([
       { s: 'FIRE is only achievable for high-income earners', a: false },
@@ -5464,14 +5321,14 @@ const lessons: PathwayLesson[] = [
       'Your FI formula: Calculate FI number (expenses × 25) → maximize savings rate (lower expenses + increase income) → invest in index funds → track quarterly → reach FI → choose your next chapter. The path is simple. The discipline is the challenge. But the reward, a life where work is optional, is worth every intentional dollar.',
       'Financial independence isn\'t about never working again. It\'s about having the freedom to choose HOW you spend your time. Whether you retire at 40 or work until 70, reaching FI means every day of work is a choice, not an obligation. That\'s true freedom.'
     ),
-    summaryCards('Financial Independence & Early Retirement', [
+    summaryCards('When Can You Stop Working?', [
       { takeaway: 'FI number = annual expenses × 25', detail: 'The 4% rule: withdraw 4% annually with 95%+ success rate over 30 years. $40K expenses = $1M FI number. $60K = $1.5M.' },
       { takeaway: 'Savings rate is the #1 variable, more than income', detail: '50% savings rate → FI in ~14 years at ANY income. 20% → ~28 years. 10% → ~40 years. Higher savings rate reduces FI number AND increases investing.' },
       { takeaway: 'FIRE comes in flavors, choose yours', detail: 'Lean ($25-40K), Fat ($80-120K), Coast (enough to grow on its own), Barista (part-time + investments). There\'s a FIRE style for every personality.' },
       { takeaway: 'Reducing expenses is doubly powerful', detail: 'Every $1 cut in annual expenses reduces your FI number by $25 AND becomes $1 more invested. A $5K expense cut = $125K lower FI number + $5K more invested per year.' },
       { takeaway: 'FI means work is optional, not that you stop working', detail: 'Most FIRE achievers stay productive: passion projects, volunteering, part-time work, businesses. The difference is every day of work is a CHOICE.' }
     ]),
-    whatsNext('Financial Independence & Early Retirement', 'Teaching Kids About Money', 'You\'re on the path to financial freedom. Now learn the most impactful thing you can do with your financial knowledge: pass it on. Teaching kids about money creates generational wealth and breaks the cycle of financial illiteracy.', 10)
+    whatsNext('When Can You Stop Working?', 'Teaching Kids About Money', 'You\'re on the path to financial freedom. Now learn the most impactful thing you can do with your financial knowledge: pass it on. Teaching kids about money creates generational wealth and breaks the cycle of financial illiteracy.', 10)
   ], [
     cq('What is your FI number if annual expenses are $50K?',
       ['$500,000', '$750,000', '$1,000,000', '$1,250,000'],
@@ -5493,18 +5350,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 24, Teaching Kids About Money
   // ═══════════════════════════════════════════════════════════════
-  L(24, 'Teaching Kids About Money', 40, [
+  L(24, 'Teach a Kid About Money', 40, [
     hookOpener(
-      'Teaching Kids About Money',
-      'A University of Cambridge study found that children\'s money habits are formed by age 7. Yet only 25 states require financial education in high school. Parents are the #1 influence on children\'s financial behavior, and most admit they don\'t know how to teach it.',
-      'By the end of this lesson, you\'ll have age-appropriate strategies for teaching kids about earning, saving, spending, and investing, creating the foundation for generational financial literacy.',
+      'Teach a Kid About Money',
+      'Researchers at Cambridge found that many money habits are set by age 7. What can you teach a 5-year-old?',
+      'Learn what to teach at each age, starting with three jars.',
       'Parent and child with a piggy bank, chart showing financial habits forming by age 7',
-      { type: 'grid', title: 'Money Habits Form by Age 7', items: [
-        { label: 'Ages 3-5', value: 'Wants vs Needs, Coins & Bills', color: '#B862ED', sprite: 'coin', explain: 'By age 7 the habits are mostly set, so this row is not too early, it is the actual window. A three year old can already tell that milk is a need and candy is a want.' },
-        { label: 'Ages 6-10', value: 'Earning & Saving, Goal Setting', color: '#10B981', sprite: 'target', explain: 'These are the earning years. A child who puts away $5 a week for ten weeks to buy a $50 toy has just practiced the exact skill most adults are still fighting with.' },
-        { label: 'Ages 11-14', value: 'Budgeting, Compound Interest', color: '#F59E0B', sprite: 'calculator', explain: 'Compound interest at 11 sounds advanced until you show the number. $1,000 at 10 percent for 50 years is $117,000, and that lands a lot harder at 12 than it does at 30.' },
-        { label: 'Ages 15-18', value: 'Investing, Credit & Taxes', color: '#EF4444', sprite: 'tax-form', explain: 'This is the row schools mostly skip. Only 25 states require any personal finance to graduate, so if credit and taxes do not get covered at home by 18, usually nobody covers them.' },
-      ], footer: 'A financially literate child accumulates 75% more wealth as an adult', sentiment: 'positive' }
+      { type: 'flow', title: 'What to Teach, and When', nodes: [{ label: 'Ages 3 to 5', value: 'Needs and wants', sprite: 'food', explain: 'Try it at the store: "Do we need this, or do we want it?"' }, { label: 'Ages 6 to 12', value: 'Earn it, then save it', sprite: 'piggy-bank', explain: 'Saving up for one toy teaches more than ten talks.' }, { label: 'Ages 13 to 18', value: 'Budget and invest', sprite: 'graduation-cap', explain: 'Mistakes are cheap now. They cost a lot more at 25.' }] }
     ),
     stakesCard(
       { label: 'Without financial education', detail: 'Only 50% of adults can answer basic financial literacy questions (TIAA Institute). Financially illiterate adults carry 3x more debt and are 5x more likely to face financial hardship. The cycle repeats generation after generation.' },
@@ -5515,35 +5367,29 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'Age-appropriate money lessons', 'Building Financial Literacy From Age 3 to 18',
+      'Age-appropriate money lessons', 'Three Jars Beat a Lecture',
       [
-        'Ages 3 to 5: teach wants versus needs, then use three jars: spend, save, give. Ages 6 to 12: pay allowance for chores, open a custodial account at 8, and explain compound interest, growth on past growth, at 10.',
-      '$1 growing 10% a year becomes $117 in 50 years. A regretted $10 buy at 9 prevents a $10,000 one at 25. Ages 13 to 18: budgeting, credit, investing. By 18 this 15 year plan makes a financial adult.'
+        'Start with spend/save/give jars. When a kid gets money, some goes in each jar. An allowance gives them real money to practice with.',
+        'Later, open a custodial account. It’s theirs, but you run it until they grow up. Now they can watch it grow.',
       ],
       [
-        { term: 'Custodial Account', definition: 'An investment or savings account opened by an adult for a minor, managed by the adult until the child reaches 18-21.', example: 'Open a custodial Roth IRA for your 15-year-old who earns $2K/summer mowing lawns. That $2K at 10% for 50 years = $235K. Tax-free.' },
-        { term: 'Spend/Save/Give Jars', definition: 'A physical system where children divide money into three purposes, building the habit of intentional allocation.', example: 'Child receives $10 allowance: $5 to Spend, $3 to Save (for a goal), $2 to Give (to a cause they choose).' },
-        { term: 'Allowance', definition: 'Regular money given to children, either unconditional (for being part of the family) or tied to responsibilities/chores.', example: '$5/week tied to making bed, clearing dishes, and homework completion. Extra earning opportunities for bigger tasks.' }
+        { term: 'Custodial Account', definition: 'An account in a kid’s name that an adult runs until they’re grown.', example: 'You and your kid pick one company they love, and check on it together every month.' },
+        { term: 'Spend/Save/Give Jars', definition: 'Three jars that teach kids to split up every dollar they get.', example: '$5 from grandma: some for candy, some for the big Lego set, a little for the animal shelter.' },
+        { term: 'Allowance', definition: 'A little money on a regular day, so kids can practice.', example: 'They spend it all by Monday, then see something better on Friday. That’s the lesson.' }
       ],
       'Age-by-age roadmap showing which financial concepts to introduce at each stage',
       undefined,
-      { type: 'flow', title: 'The Age-by-Age Money Curriculum', nodes: [
-        { label: 'Ages 3-5', value: 'Wants vs needs, 3 jars', color: '#EF4444', sprite: 'piggy-bank', explain: 'Three jars is the entire lesson at this age. A $10 allowance splits into $5 spend, $3 save, $2 give, so a four year old watches money get divided on purpose instead of vanishing by accident.' },
-        { label: 'Ages 6-12', value: 'Earning, goals, compound interest', color: '#F59E0B', sprite: 'seedling', explain: 'This is where compound interest stops being a word. Show a 10 year old that $1 left alone at 10 percent turns into $117 over 50 years, and the number does the convincing for you.' },
-        { label: 'Ages 13-18', value: 'Budgeting, credit, custodial Roth IRA', color: '#3B82F6', sprite: 'credit-card', explain: 'Now the accounts are real. A teenager with a summer job and $3,000 in a custodial Roth IRA is holding about $437,000 at 65, tax free, out of one summer of mowing lawns.' },
-        { label: 'Age 18', value: 'A financial adult, not just a legal one', color: '#10B981', sprite: 'graduation-cap', explain: 'Most people hit 18 with the legal right to borrow and no idea what borrowing costs. This one arrives having already budgeted, saved, and watched an account grow for 15 years.' },
-      ], footer: 'A 15-year curriculum, started at the grocery store', sentiment: 'positive' },
+      { type: 'comparison', title: 'A $10 Allowance, Split Up', rows: [{ label: 'Spend jar: $5', value: 'Buy anything you like', explain: 'If they waste it, that’s the lesson. It only cost $5.' }, { label: 'Save jar: $4', value: 'For something bigger', explain: 'Tape a picture of the goal on the jar.' }, { label: 'Give jar: $1', value: 'To help someone', explain: 'Let them pick who gets it.' }], sentiment: 'positive' },
       {
-        hint: 'Tap each stage of the curriculum. It runs from age 3 to age 18, and each stop tells you what to teach then and why it only lands at that age.',
-        recap: 'Hold on to this one thing: money habits are set by about age 7, so the teaching has to start years before anyone feels ready for it. Every earlier lesson feeds this. The three jars are lesson 2 budgeting shrunk down to a $10 allowance. The savings goal at 7 is lesson 4. The growth that turns one $3,000 summer into $437,000 is lesson 10. The credit talk at 16 is lesson 5. You are not handing a child money, you are handing them 15 years of practice.',
+        recap: 'Kids learn money by holding it, not by hearing about it. Three jars at age 5 beat a big talk at 15.',
       }
     ),
     microCheck(
-      'According to the University of Cambridge, by what age are money habits largely formed?',
+      'By about what age are many money habits already set?',
       ['Age 3', 'Age 7', 'Age 13', 'Age 18'],
       1,
-      'Correct! Money habits form by age 7. This means the spend/save/give jar system, wants vs needs conversations, and basic money concepts should start at age 3-5, not high school.',
-      'Financial education is most impactful before age 7. The earlier you start, the deeper the habits form. Even simple conversations at the grocery store build financial foundations.'
+      'That’s from a Cambridge study. It’s never too late to learn, but small, early lessons stick.',
+      'That’s from a Cambridge study. It’s never too late to learn, but small, early lessons stick.'
     ),
     interactiveGraph(
       'The power of starting young', 'Why a Custodial Roth IRA Is the Greatest Gift',
@@ -5598,14 +5444,12 @@ const lessons: PathwayLesson[] = [
       { term: 'Financial Socialization', definition: 'How children learn about money through family conversations, observation, and practice', example: 'Kids who see parents budgeting and saving replicate those behaviors as adults', sentence: '___ ___ happens whether you plan it or not, make it intentional.' }
     ]),
     fb('Money habits are largely formed by age ___.', ['3', '7', '13', '18'], 1),
-    q('Why is a custodial Roth IRA one of the most powerful gifts for a teenager?',
-      ['It\'s tax-deductible', '$3K invested at 15 can grow to $437K by 65-50 years of tax-free compounding. The earlier you start, the more powerful time becomes.', 'Teenagers get higher returns', 'It counts as financial aid'],
-      1, '$3K at 15 → $437K at 65 (tax-free). That\'s 50 years of compounding from a single summer\'s earnings. Compare to starting at 25: the same $3K only becomes $105K. Those 10 early years are worth $332K.'),
-    pc('Teaching Kids Money', [
-      { prompt: 'By what age are money habits largely formed?', options: ['3', '7', '13', '18'], correct: 1 },
-      { prompt: '$3K invested in a Roth at age 15, growing at 10.7% until 65:', options: ['$30,000', '$117,000', '$237,000', '$437,000'], correct: 3 },
-      { prompt: 'How many states require personal finance in high school?', options: ['All 50', '40', '25', '10'], correct: 2 },
-      { prompt: 'The Spend/Save/Give system is appropriate starting at age:', options: ['3-5', '8-10', '13-15', '18+'], correct: 0 }
+    q('A teen puts $3,000 from a summer job in a Roth IRA. Why is that such a big deal?',
+      ['They get their taxes back', 'It has 50 years to grow', 'Teens get better returns', 'It helps pay for college'],
+      1, 'At 8% (example), $3,000 at 15 becomes about $141,000 at 65. Start at 25 and it’s about $65,000.'),
+    pc('Start Them Early', [
+      { prompt: 'A 15-year-old invests $3,000 once and never adds more. At 8% a year (example), what is it at 65?', options: ['$30,000', '$65,000', '$100,000', 'About $141,000'], correct: 3, explanation: 'It doubles about every 9 years, and there’s time for more than five doublings.' },
+      { prompt: 'When can a kid start using the three jars?', options: ['Ages 3 to 5', 'Ages 8 to 10', 'Ages 13 to 15', 'Age 18'], correct: 0, explanation: 'If they can put a coin in a jar, they’re ready.' }
     ]),
     tr('Age-by-Age Money Education', [
       ['Ages 3-5', 'Wants vs needs, coins & bills, spend/save/give jars', { stat: '3 jars at 3', sprite: 'pie-slice' }],
@@ -5616,15 +5460,14 @@ const lessons: PathwayLesson[] = [
       ['Ongoing', 'Model good behavior: kids learn more from watching than listening', { stat: 'They watch', sprite: 'compass' }]
     ]),
     ds('Start teaching kids about money:', ['Set up 3 clear jars (Spend/Save/Give) for children under 10', 'Start age-appropriate allowance tied to responsibilities', 'Open a custodial savings account and show them the balance growing', 'For working teens: open a custodial Roth IRA (this is the biggest gift)', 'Have weekly 5-minute money conversations, make it normal, not taboo']),
-    bi('Age-Appropriate Lessons', 'Choose the right approach for each age:', [
-      { label: 'Your 5-year-old wants every toy at the store. Best teaching moment?', options: ['"We can\'t afford it" (shame-based)', '"We choose to spend money on things we need first. Let\'s save for one special toy" (values-based)', 'Buy it to avoid a meltdown', 'Ignore the request'], correct: 1 },
-      { label: 'Your 10-year-old has $200 in birthday money. What do you encourage?', options: ['Spend it all immediately', 'Save 100%, no spending allowed', 'Use the jar system: spend some, save some for a bigger goal, give some', 'Put it all in stocks'], correct: 2 },
-      { label: 'Your 16-year-old just got their first summer job ($3K earned). Most impactful move?', options: ['Let them spend it all, they earned it', 'Open a custodial Roth IRA and invest most of it (they\'ll thank you in 40 years)', 'Take the money for household expenses', 'Put it all in a savings account'], correct: 1 }
+    bi('What Would You Say?', 'Tap the answer that teaches the most.', [
+      { label: 'Your 5-year-old wants every toy in the store. What do you say?', options: ['"We can’t afford it"', '"Let’s save up for one"', '"Fine, pick three"', 'Nothing at all'], correct: 1, why: 'It isn’t a no. It’s a plan, and now they get to choose which one matters most.' },
+      { label: 'Your 10-year-old gets $200 for a birthday. What do you suggest?', options: ['Spend all of it', 'Save every dollar', 'Split it into the jars', 'Put it all in stocks'], correct: 2, why: 'Some fun now, some for later, and some to give. That’s the whole habit.' },
     ]),
-    sc('Your 14-year-old wants a $300 gaming console. They earn $20/week from chores. What\'s the best approach?', [
-      { label: 'Buy it for them, they\'ve been good', outcome: 'They learn that wanting something = getting it. No delayed gratification, no saving skill, no sense of earning. This pattern leads to impulse spending as adults.', correct: false },
-      { label: 'Help them create a savings plan: $15/week to a "Console Fund" (saving 75% of income), $3 to spend, $2 to give. They\'ll earn it in 20 weeks.', outcome: 'Perfect teaching moment! They learn: goal-setting, delayed gratification, budgeting, and the satisfaction of earning something themselves. The console will mean 10x more because they saved for it. This is a life lesson disguised as saving for a toy.', correct: true },
-      { label: 'Say no, gaming is a waste of money', outcome: 'This teaches that money discussions are about restriction, not empowerment. A better approach: let them earn and choose how to spend. Even "wasteful" purchases teach budgeting when using their own money.', correct: false }
+    sc('Your 14-year-old wants a $300 game console. They earn $20 a week from chores. What do you do?', [
+      { label: 'Buy it, since they’ve been good', outcome: 'Then they learn that wanting something is enough to get it.', correct: false },
+      { label: 'Help them save $15 a week for it', outcome: 'Right. In 20 weeks they buy it themselves, and they’ll take much better care of it.', correct: true },
+      { label: 'Say no, since games are a waste of money', outcome: 'They learn that money is about being told no, and not about choosing.', correct: false }
     ]),
     tf([
       { s: 'Money habits are formed by age 7', a: true },
@@ -5671,14 +5514,14 @@ const lessons: PathwayLesson[] = [
       'Financial education timeline: Ages 3-5: wants vs needs + spend/save/give jars. Ages 6-10: allowance + savings goals + basic earning. Ages 11-14: compound interest + budgeting + custodial accounts. Ages 15-18: first job + Roth IRA + real investing + credit education. The gift of financial literacy costs $0 and compounds across generations.',
       'Teaching your children about money is the highest-return investment you\'ll ever make. $3K in a teen\'s Roth IRA = $437K at 65. But the financial habits, confidence, and decision-making skills you instill are worth infinitely more. Break the cycle of financial illiteracy. Start at age 3.'
     ),
-    summaryCards('Teaching Kids About Money', [
+    summaryCards('Teach a Kid About Money', [
       { takeaway: 'Money habits form by age 7, start early', detail: 'University of Cambridge research proves financial behaviors are largely set by age 7. The spend/save/give jar system should start at age 3-5.' },
       { takeaway: 'A custodial Roth IRA is the most powerful financial gift for a teen', detail: '$3K invested at 15 grows to $437K at 65, tax-free. $12K over 3 summers → $1.75M. The earlier they start, the more time does the work.' },
       { takeaway: 'Let children make small financial mistakes, that\'s how they learn', detail: 'A regretted $10 purchase at age 9 teaches more than any lecture. Let them spend, save, and experience consequences with their own money.' },
       { takeaway: 'Model the behavior you want to see', detail: 'Children learn more from watching parents budget, save, and make financial decisions than from any class or book.' },
       { takeaway: 'Make money conversations normal, not taboo', detail: '70% of wealthy families lose their wealth by the 2nd generation. The #1 reason: not talking about money. Financial silence breeds financial illiteracy.' }
     ]),
-    whatsNext('Teaching Kids About Money', 'Personal Finance Capstone', 'You\'ve completed the full personal finance curriculum. Now prove your mastery in the capstone: a comprehensive assessment and life simulation combining every concept from all 24 lessons into one final challenge.', 10)
+    whatsNext('Teach a Kid About Money', 'Personal Finance Capstone', 'You\'ve completed the full personal finance curriculum. Now prove your mastery in the capstone: a comprehensive assessment and life simulation combining every concept from all 24 lessons into one final challenge.', 10)
   ], [
     cq('By what age are children\'s money habits largely formed?',
       ['Age 3', 'Age 7', 'Age 13', 'Age 18'],
@@ -5700,20 +5543,13 @@ const lessons: PathwayLesson[] = [
   // ═══════════════════════════════════════════════════════════════
   // LESSON 25, Personal Finance Capstone
   // ═══════════════════════════════════════════════════════════════
-  L(25, 'Personal Finance Capstone', 50, [
+  L(25, 'Your Money, in the Right Order', 50, [
     hookOpener(
-      'Personal Finance Capstone',
-      'You\'ve completed 24 lessons covering every aspect of personal finance: earning, budgeting, saving, investing, protecting, planning, giving, and teaching. This capstone combines everything into one comprehensive financial life simulation.',
-      'By the end of this lesson, you\'ll demonstrate mastery of personal finance by navigating a complete financial life, from first paycheck to financial independence, making optimal decisions at every stage.',
+      'Your Money, in the Right Order',
+      'You have $500 left this month. You could save it, invest it or pay off a card. Which one first?',
+      'Learn the order that makes every dollar work the hardest.',
       'Graduation cap over a financial dashboard showing all key metrics mastered',
-      { type: 'grid', title: 'Personal Finance Mastery', items: [
-        { label: 'Earning', value: 'Negotiate, side hustle', color: '#10B981', sprite: 'paycheck', explain: 'A $5K bump at 22 rides along inside every future raise, bonus, and 401(k) match, which is how lesson 11 got to $600K by retirement from one conversation.' },
-        { label: 'Budgeting', value: '50/30/20, psychology', color: '#B862ED', sprite: 'calculator', explain: 'Lesson 2 gave you the split and lesson 12 explained why you break it. The plan is the easy half, the psychology is the hard half.' },
-        { label: 'Saving', value: 'Emergency fund, HYSA', color: '#F59E0B', sprite: 'piggy-bank', explain: 'Lessons 4 and 9 stacked: three to six months of expenses, parked where it pays 4 to 5% instead of the 0.01% a big bank gives you.' },
-        { label: 'Investing', value: 'Index funds, Roth, 401k', color: '#3B82F6', sprite: 'chart-up', explain: 'Two different things share this box. Index funds are what you buy, and the Roth and 401(k) are the wrappers that keep tax off what they earn. Lesson 15 is where the 92% number came from.' },
-        { label: 'Protecting', value: 'Insurance, security, estate', color: '#EF4444', sprite: 'shield', explain: 'The only category here that adds nothing to your net worth and still matters. Credit freeze, 2FA, and a will cost about an hour total, and they are what keep one bad month from erasing 20 good years.' },
-        { label: 'Growing', value: 'FI, giving, teaching', color: '#10B981', sprite: 'tree', explain: 'Growing is not just a bigger number. FI is annual expenses times 25, and after that the course points outward. Lesson 24 explains why: 70% of wealthy families lose the money by the second generation, because nobody taught the next one.' },
-      ], footer: '24 Lessons \u2192 1 Financially Literate Life, You now know more about money than 90% of American adults', sentiment: 'positive' }
+      { type: 'bars', title: 'What $1,000 Earns You in One Year', items: [{ label: 'A full job match', value: 1000, displayValue: '+$1,000', sprite: 'gift', explain: 'Your job adds a dollar for each of yours, so it doubles right away.' }, { label: 'Paying off a 22% card', value: 220, displayValue: '+$220', sprite: 'credit-card', explain: 'That’s interest you no longer pay. It’s a sure thing.' }, { label: 'Investing at 8%', value: 80, displayValue: '+$80', sprite: 'chart-up', explain: 'This is an example. Some years it’s more, and some years it’s a loss.' }], sentiment: 'positive' }
     ),
     stakesCard(
       { label: 'Without financial mastery', detail: 'The average American: $104K in debt, $134K retirement savings at 65, 58% live paycheck to paycheck, $1M+ lost to poor financial decisions. Financial illiteracy costs the average person $1,500/year in fees and losses alone.' },
@@ -5724,36 +5560,29 @@ const lessons: PathwayLesson[] = [
       }
     ),
     teachingSlide(
-      'The complete framework', 'Every Personal Finance Concept in One System',
+      'The complete framework', 'One List, Top to Bottom',
       [
-        'The wealth-building order of operations integrates everything: (1) Budget using 50/30/20 to find savings capacity. (2) Build $1K starter emergency fund. (3) Get 401(k) employer match (free 50-100% return). (4) Pay off high-interest debt (avalanche method). (5) Expand emergency fund to 3-6 months in HYSA. (6) Max Roth IRA ($7K/year, tax-free forever). (7) Max HSA if available (triple tax advantage). (8) Max 401(k) ($23.5K/year). (9) Taxable brokerage (index funds).',
-        'The protection layer runs parallel: Freeze credit at all 3 bureaus. Password manager + 2FA on financial accounts. Term life insurance (10-12x income) if anyone depends on you. Estate documents: will, healthcare POA, financial POA, updated beneficiaries. Insurance: health, renters/homeowners, auto, umbrella for high net worth.',
-        'The acceleration layer: Negotiate every salary (75% who ask get a raise). Maintain side hustle income invested at 100%. Resist lifestyle inflation (save 50% of every raise). Use tax-smart strategies: Roth in low brackets, traditional in high brackets, donate appreciated stock, bunch with DAFs. Teach the next generation. The entire system is learnable, repeatable, and proven. You now have the knowledge, the only variable left is execution.'
+        'Go in order: a small emergency fund, then the full match from your job, then high-interest debt. After that, fill your Roth IRA. That’s tax optimization.',
+        'Then let compound growth do the rest. Keep going until you reach financial independence, when work is a choice.',
       ],
       [
-        { term: 'Financial Independence', definition: 'When your investment portfolio generates enough income to cover all expenses, work becomes optional.', example: '$40K annual expenses × 25 = $1M FI number. At 4% withdrawal: $40K/year forever.' },
-        { term: 'Compound Growth', definition: 'Returns earning returns, creating exponential wealth over time.', example: '$200/month at 10.7% for 43 years: $103K contributed → $1.02M total. 90% from compounding.' },
-        { term: 'Tax Optimization', definition: 'Using legal tax-advantaged accounts and strategies to minimize lifetime tax burden.', example: 'Roth IRA (tax-free growth), 401(k) (tax-deferred), HSA (triple tax), appreciated stock donation (avoid capital gains).' }
+        { term: 'Financial Independence', definition: 'Having enough invested that you only work if you want to.', example: 'You still go to work, but only because you like it. If you quit, the bills still get paid.' },
+        { term: 'Compound Growth', definition: 'Your money earns money, and then that money earns money too.', example: 'A snowball rolling downhill. The bigger it gets, the more snow it picks up.' },
+        { term: 'Tax Optimization', definition: 'Using accounts like a Roth IRA so you legally pay less tax.', example: 'Same money, same fund, but it sits in a Roth IRA, so you keep all the growth.' }
       ],
       'The complete personal finance system: earn → budget → save → insure → invest → protect → grow → teach',
       undefined,
-      { type: 'flow', title: 'The Wealth-Building Order of Operations', nodes: [
-        { label: 'Budget & emergency fund', value: '50/30/20, then $1K buffer', color: '#EF4444', sprite: 'safety-net', explain: 'Notice this box is first, not the investing one. A $1K buffer is small, but it is the thing that stops a flat tire from turning into credit card debt at 22%. Every step after this one only holds if this one exists.' },
-        { label: 'Match & kill bad debt', value: '401(k) match, avalanche method', color: '#F59E0B', sprite: 'chain-break', explain: 'These two share a box because they are the same math. A 100% match is a 100% return the day you make it, and a 22% credit card is a guaranteed 22% loss. Nothing else in the whole diagram pays anywhere near those numbers.' },
-        { label: 'Max tax-advantaged', value: 'Roth IRA, HSA, full 401(k)', color: '#3B82F6', sprite: 'vault', explain: 'This is the step most people skip straight past. $7,000 a year into a Roth grows for 40 years and the IRS never touches the gains. The same $7,000 in a taxable account gets taxed on dividends and every sale along the way.' },
-        { label: 'Grow & protect', value: 'Brokerage, insurance, estate plan', color: '#10B981', sprite: 'umbrella', explain: 'It says grow AND protect for a reason: this box is two jobs at once. The brokerage is where money goes only after every tax-advantaged account is full, and the insurance and estate plan are what stop one lawsuit or one death from unwinding boxes one through three.' },
-      ], footer: 'Each step multiplies the next, skip none', sentiment: 'positive' },
+      { type: 'flow', title: 'Where Each Dollar Goes', nodes: [{ label: '1. Save $1,000', value: 'A small safety net', sprite: 'safety-net', explain: 'Now a flat tire is a bad day, not new debt.' }, { label: '2. Get the full match', value: 'Free money from your job', sprite: 'gift', explain: 'Nothing else doubles your money on day one.' }, { label: '3. Kill high-interest debt', value: 'Start with the highest rate', sprite: 'credit-card', explain: 'Paying off a 22% card is like earning 22%, for sure.' }, { label: '4. Build it up, then invest', value: '3 to 6 months, then a Roth', sprite: 'seedling', explain: 'Now nothing can knock you off track, so your money can grow for years.' }] },
       {
-        hint: 'Press each box in the order of operations. I will tell you why it sits in that exact spot and what it costs you to jump over it.',
-        recap: 'If you keep one thing from 25 lessons, keep the order. Lesson 4 said buffer first, lesson 6 said kill the 22% card before chasing a 10.7% return, lesson 10 said let time do the work. The order is not a preference, it is ranked by what each dollar earns: a 100% match beats a 22% payoff, which beats tax-free growth, which beats a plain brokerage. You do not need a bigger income to run it. You need to run it in order, starting this year.',
+        recap: 'If you keep one thing from this course, keep the order. You don’t need a bigger paycheck. You need to go top to bottom.',
       }
     ),
     microCheck(
-      'What is the correct order for deploying money in the wealth-building system?',
-      ['Invest first, then save, then budget', 'Budget → emergency fund → employer match → high-interest debt → full emergency fund → Roth IRA → HSA → max 401(k) → taxable', 'Pay all debt first, then save', 'Save 100% until you\'re rich'],
+      'You have a little extra money each month. What’s the right order?',
+      ['Invest first, then save, then budget', 'Small savings, job match, card debt, then invest', 'Pay off all debt first, then start saving', 'Save every dollar until you feel rich'],
       1,
-      'Correct! The order of operations ensures each step multiplies the effectiveness of the next. Don\'t skip steps, the employer match is free money, Roth growth is tax-free, and the system works because each piece builds on the last.',
-      'The wealth-building order of operations is the single most important framework in personal finance. Follow it in order, and compound growth handles the rest.'
+      'Each step earns you more than the one after it. A match doubles your money, and a paid-off card saves you 22%.',
+      'Each step earns you more than the one after it. A match doubles your money, and a paid-off card saves you 22%.'
     ),
     interactiveGraph(
       'Your financial journey', 'From First Paycheck to Financial Independence',
@@ -5808,14 +5637,12 @@ const lessons: PathwayLesson[] = [
       { term: 'Financial Literacy', definition: 'The knowledge and skills to make informed, effective financial decisions', example: 'This course: 25 lessons → top 10% financial literacy → millions in lifetime impact', sentence: '___ ___ is the one skill that affects every day of your adult life, and you just mastered it.' }
     ]),
     fb('The wealth-building order starts with an emergency fund, then gets the employer ___.', ['bonus', 'stock', 'match', 'raise'], 2),
-    q('What\'s the single most important takeaway from the entire personal finance course?',
-      ['Pick the right stocks', 'Start now, stay consistent, and let compound growth do the heavy lifting, time is your most valuable asset', 'Earn a high salary', 'Never spend money on fun'],
-      1, 'Every lesson reinforces: time + consistency + low-cost index funds + behavioral discipline = wealth. You don\'t need to be brilliant. You need to start early, automate good decisions, and never stop.'),
-    pc('Capstone Knowledge Check', [
-      { prompt: 'First step in the wealth-building order of operations:', options: ['Max out 401(k)', 'Buy a house', 'Build $1K emergency fund', 'Open a brokerage'], correct: 2 },
-      { prompt: '$200/month invested at 10.7% from 22 to 65:', options: ['$103K', '$445K', '$1,020,000', '$3,000,000'], correct: 2 },
-      { prompt: 'What percentage of professional fund managers underperform the S&P 500 over 15 years?', options: ['25%', '50%', '75%', '92%'], correct: 3 },
-      { prompt: 'FI number for $60K annual expenses:', options: ['$600K', '$1M', '$1.5M', '$2M'], correct: 2 }
+    q('What matters most for ending up with plenty of money?',
+      ['Picking the right stocks every time', 'Starting early and not stopping', 'Getting a very high salary', 'Never spending on fun'],
+      1, 'Time does most of the work. A normal paycheck and 40 years beat a big paycheck and 10.'),
+    pc('Put It All Together', [
+      { prompt: 'You invest $200 a month from age 22 to 65, at 8% a year (example). What do you have?', options: ['$103,000', '$240,000', 'About $895,000', '$3,000,000'], correct: 2, explanation: 'You put in about $103,000. The rest came from starting at 22.' },
+      { prompt: 'You spend $60,000 a year. How much do you need before work is a choice?', options: ['$600,000', '$1 million', '$1.5 million', '$2 million'], correct: 2, explanation: 'Times 25 again: $60,000 times 25 is $1.5 million.' }
     ]),
     tr('Your Complete Financial Playbook', [
       ['Foundation', 'Budget (50/30/20) → Emergency fund → Freeze credit → Insurance', { stat: '$1K buffer', sprite: 'house' }],
@@ -5827,15 +5654,14 @@ const lessons: PathwayLesson[] = [
       ['Legacy', 'Teach kids (age 3+) → Custodial Roth → Break the illiteracy cycle', { stat: 'Start at 3', sprite: 'seedling' }]
     ]),
     ds('Your immediate action items:', ['Calculate your FI number (annual expenses × 25), write it down', 'Verify: are you getting your full employer 401(k) match?', 'Open or fund a Roth IRA ($50/month is enough to start)', 'Freeze credit at all 3 bureaus (10 minutes, free)', 'Share one lesson from this course with someone you care about']),
-    bi('Capstone Decisions', 'Apply your complete knowledge:', [
-      { label: 'You earn $65K. Employer matches 100% up to 4%. You can save $800/month total. Best allocation?', options: ['All to Roth IRA', '$217/month to 401(k) (4% for match) + $583/month to Roth IRA (maxing it)', 'All to savings account', 'All to 401(k)'], correct: 1 },
-      { label: 'Market drops 30%. You\'re 28. Best response?', options: ['Sell and wait for recovery', 'Continue investing as planned, stocks are on sale', 'Move to bonds', 'Stop investing'], correct: 1 },
-      { label: 'You hit your FI number ($1.25M) at 42. Now what?', options: ['Quit immediately', 'Transition thoughtfully: reduce to part-time, test the lifestyle, let portfolio grow for cushion', 'Keep working full-time forever', 'Cash out everything'], correct: 1 }
+    bi('What Comes First?', 'Tap the best move.', [
+      { label: 'You earn $65,000. Your job matches the first 4%, which is $217 a month. You can save $800. Where does it go?', options: ['Put all $800 in a Roth IRA', '$217 for the match, rest to a Roth', 'Put all $800 in savings', 'Put all $800 in the 401(k)'], correct: 1, why: 'Free money first. The other $583 goes in the Roth, where it won’t be taxed again.' },
+      { label: 'You’re 28 and the market drops 30%. What do you do?', options: ['Sell and wait', 'Keep investing like always', 'Move it all to bonds', 'Stop for a year'], correct: 1, why: 'You won’t need this money for decades. Right now you’re buying more for the same price.' },
     ]),
-    sc('You\'re 25. You just finished this personal finance course. You earn $55K. You have $2K in savings, no investments, and $15K in student loans at 5%. Your employer offers a 401(k) with 50% match up to 6%. What\'s your first-year plan?', [
-      { label: 'Pay off student loans first, then start investing', outcome: 'Student loans at 5% are moderate interest. While paying them off is good, you\'re missing the 401(k) match, a 50% guaranteed return that dwarfs 5%. Follow the order of operations.', correct: false },
-      { label: 'Month 1-3: Build $1K emergency fund. Month 1+: Contribute 6% to 401(k) for full match ($1,650 + $1,650 match). Month 4+: Open Roth IRA ($200/month). Month 6+: Extra payments on student loans. Freeze credit, get renters insurance.', outcome: 'Textbook execution of the order of operations! Emergency fund first ($1K), then employer match (50% return), then Roth IRA (tax-free growth at your low bracket), then accelerate loan payoff. Credit freeze and insurance protect everything. You just started a journey to $2M+.', correct: true },
-      { label: 'Save everything in a high-yield savings account until you have $30K', outcome: 'Over-saving in cash while missing the 401(k) match is costly. The match alone is $1,650/year in FREE money. And at 22% bracket, Roth IRA contributions start decades of tax-free growth. Follow the order of operations, not a single strategy.', correct: false }
+    sc('You’re 25 and earn $55,000. You have $2,000 saved and $15,000 of student loans at 5%. Your job adds 50 cents per dollar, up to 6% of your pay. What’s first?', [
+      { label: 'Pay off all the loans, then invest', outcome: 'The loans cost 5%. The match pays you 50%. Skipping it costs you $1,650 a year.', correct: false },
+      { label: 'Save 6% for the match, then build savings', outcome: 'Right. You get $1,650 free each year, keep paying the loans on time, then start a Roth.', correct: true },
+      { label: 'Keep saving cash until I have $30,000', outcome: 'That takes years, and you’d turn down $1,650 of free money in each one.', correct: false }
     ]),
     tf([
       { s: 'Savings rate matters more than income for reaching FI', a: true },
@@ -5890,14 +5716,14 @@ const lessons: PathwayLesson[] = [
       'You\'ve navigated an entire financial life: first paycheck to financial independence. The system works: budget → save → invest in index funds → protect → grow → teach. Every lesson from this course built on the last. You now have knowledge that the top 10% of Americans lack. The only question remaining: will you apply it starting today?',
       'Congratulations. You\'ve completed the Personal Finance course. You know more about money than most adults will ever learn. But knowledge without action is just trivia. Open that Roth IRA. Get that employer match. Freeze your credit. Start that budget. The system works, and it starts with your next financial decision.'
     ),
-    summaryCards('Personal Finance Capstone', [
+    summaryCards('Your Money, in the Right Order', [
       { takeaway: 'Follow the order of operations, every step multiplies the next', detail: 'Emergency fund → employer match → high-interest debt → full EF → Roth IRA → HSA → max 401(k) → taxable. This sequence is the backbone of wealth building.' },
       { takeaway: 'Index funds + time + consistency = wealth', detail: '$200/month at 10.7% from 22 to 65 = $1.02M. 92% of professionals can\'t beat this strategy. Keep it simple, keep it cheap, keep it consistent.' },
       { takeaway: 'FI = annual expenses × 25, achievable at any income', detail: '50% savings rate → FI in ~14 years. Even 25% → FI in ~28 years. The math works at every income level when you control your savings rate.' },
       { takeaway: 'Protect everything you build', detail: 'Credit freeze (free, 10 min). Life insurance (10-12x income). Estate plan (will + POA). 2FA on all accounts. An hour of protection prevents years of damage.' },
       { takeaway: 'Financial literacy is the ultimate compounding asset', detail: 'Every lesson in this course compounds over your lifetime. Teach it to your kids, your friends, your community. Break the cycle of financial illiteracy.' }
     ]),
-    whatsNext('Personal Finance Capstone', 'Global Economics', 'Congratulations on completing Personal Finance! You\'ve mastered the skills that 90% of adults never learn. Next: expand your understanding to the global economy, how nations trade, currencies work, and macroeconomic forces shape the financial world you now navigate with confidence.', 12)
+    whatsNext('Your Money, in the Right Order', 'Global Economics', 'Congratulations on completing Personal Finance! You\'ve mastered the skills that 90% of adults never learn. Next: expand your understanding to the global economy, how nations trade, currencies work, and macroeconomic forces shape the financial world you now navigate with confidence.', 12)
   ], [
     cq('The first step in the wealth-building order of operations is:',
       ['Max out Roth IRA', 'Open a brokerage account', 'Build a $1,000 starter emergency fund', 'Pay off all debt'],

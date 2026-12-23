@@ -4,22 +4,22 @@
 // Re-sync with:    ./scripts/sync-curriculum.sh
 // ============================================================================
 
-import type { CourseMeta, PathwayLesson, TierLevel } from './types';
+import type { CourseMeta, LessonStep, PathwayLesson, TierLevel } from './types';
 import { activeReadingLevel, resolveReadingLevel, type ReadingLevel } from './readingLevel';
 
 export const COURSES: CourseMeta[] = [
-  { id: 'investing-fundamentals', title: 'Investing Fundamentals', description: 'Start your investing journey with stocks, bonds, ETFs, and portfolio building.', tier: 'easy', color: 'emerald', icon: 'stocks', totalLessons: 25 },
-  { id: 'personal-finance', title: 'Personal Finance', description: 'Master budgeting, credit, debt, taxes, and building long-term wealth.', tier: 'easy', color: 'emerald', icon: 'finance', totalLessons: 25 },
-  { id: 'global-economics', title: 'Global Economics', description: 'Understand supply and demand, inflation, central banks, and global trade.', tier: 'easy', color: 'emerald', icon: 'global', totalLessons: 25 },
-  { id: 'corporate-finance', title: 'Corporate Finance', description: 'Company valuations, capital structure, M&A, and IPOs.', tier: 'intermediate', color: 'amber', icon: 'corp', totalLessons: 25 },
-  { id: 'business-strategy', title: 'Business Strategy', description: 'Business models, competitive analysis, fundraising, and scaling.', tier: 'intermediate', color: 'amber', icon: 'business', totalLessons: 25 },
-  { id: 'financial-analytics', title: 'Financial Analytics', description: 'Statistics, financial modeling, DCF, and data-driven decisions.', tier: 'intermediate', color: 'amber', icon: 'data', totalLessons: 25 },
-  { id: 'behavioral-finance', title: 'Behavioral Finance', description: 'Cognitive biases, emotional investing, and rational frameworks.', tier: 'intermediate', color: 'amber', icon: 'brain', totalLessons: 25 },
-  { id: 'applied-accounting', title: 'Applied Accounting', description: 'Financial statements, journal entries, ratios, and auditing.', tier: 'advanced', color: 'red', icon: 'write', totalLessons: 25 },
-  { id: 'quantitative-analysis', title: 'Quantitative Analysis', description: 'Monte Carlo, derivatives pricing, portfolio optimization.', tier: 'advanced', color: 'red', icon: 'measure', totalLessons: 25 },
-  { id: 'risk-management', title: 'Risk Management', description: 'VaR, hedging, options strategies, and stress testing.', tier: 'advanced', color: 'red', icon: 'lesson-shield', totalLessons: 25 },
-  { id: 'alternative-investments', title: 'Alternative Investments', description: 'Real estate, crypto, commodities, private equity, and hedge funds.', tier: 'advanced', color: 'red', icon: 'gem', totalLessons: 25 },
-  { id: 'wealth-management', title: 'Wealth Management', description: 'Tax optimization, estate planning, trusts, and retirement.', tier: 'advanced', color: 'red', icon: 'crown', totalLessons: 25 },
+  { id: 'investing-fundamentals', title: 'Investing Fundamentals', description: 'Stocks, bonds and funds: what they are, how to pick them, and how to buy your first one.', tier: 'easy', color: 'emerald', icon: 'stocks', totalLessons: 25 },
+  { id: 'personal-finance', title: 'Personal Finance', description: 'Budgets, credit, debt, taxes and saving. The money skills you will use every week.', tier: 'easy', color: 'emerald', icon: 'finance', totalLessons: 25 },
+  { id: 'global-economics', title: 'Global Economics', description: 'Why prices move, how countries trade, and who decides what money costs.', tier: 'easy', color: 'emerald', icon: 'global', totalLessons: 25 },
+  { id: 'corporate-finance', title: 'Corporate Finance', description: 'How companies raise money, spend it, buy each other and go broke.', tier: 'intermediate', color: 'amber', icon: 'corp', totalLessons: 25 },
+  { id: 'business-strategy', title: 'Business Strategy', description: 'Why some companies win and others sink, told through the real ones.', tier: 'intermediate', color: 'amber', icon: 'business', totalLessons: 25 },
+  { id: 'financial-analytics', title: 'Financial Analytics', description: 'How to read numbers without getting fooled, from averages to computer models.', tier: 'intermediate', color: 'amber', icon: 'data', totalLessons: 25 },
+  { id: 'behavioral-finance', title: 'Behavioral Finance', description: 'The tricks your brain plays with money, and how to beat them.', tier: 'intermediate', color: 'amber', icon: 'brain', totalLessons: 25 },
+  { id: 'applied-accounting', title: 'Applied Accounting', description: 'Read a company’s numbers, spot what is off, and catch the fakes.', tier: 'advanced', color: 'red', icon: 'write', totalLessons: 25 },
+  { id: 'quantitative-analysis', title: 'Quantitative Analysis', description: 'How math whizzes price a “maybe”, build trading robots and still get it wrong.', tier: 'advanced', color: 'red', icon: 'measure', totalLessons: 25 },
+  { id: 'risk-management', title: 'Risk Management', description: 'What can go wrong with money, how likely it is, and how to protect yourself.', tier: 'advanced', color: 'red', icon: 'lesson-shield', totalLessons: 25 },
+  { id: 'alternative-investments', title: 'Alternative Investments', description: 'Houses, gold, art, crypto and private companies: everything beyond the stock market.', tier: 'advanced', color: 'red', icon: 'gem', totalLessons: 25 },
+  { id: 'wealth-management', title: 'Wealth Management', description: 'How to build money that lasts, live on it later, and pass it on.', tier: 'advanced', color: 'red', icon: 'crown', totalLessons: 25 },
 ];
 
 export function getCoursesByTier(tier: TierLevel): CourseMeta[] {
@@ -52,74 +52,63 @@ export function getCourseById(id: string): CourseMeta | undefined {
  * through, so the lesson viewer, the dev preview's step counter and saved
  * progress all agree on how long a lesson is.
  */
-const RETIRED_STEP_TYPES = new Set(['caseStudy', 'misconceptions', 'simulationFinale', 'summaryCards', 'whatsNext', 'stakesCard']);
-
-/*
- * `stakesCard` RETIRED 2026-09-30, its art kept. The owner, on the "Why This Matters" screen of a
- * first lesson: "so confusing for someone's first lesson, this step doesn't even add any value,
- * drop it", then "use the visuals for other stuff". Measured over the corpus before the change:
- * 300 stakes cards, every one at position 1, 298 carrying a `withVisual`, and every one followed
- * by a teaching slide. So the fold below hands each card's "with" visual (its point, the positive
- * side) to the teaching slide after it as `stakesVisual`, and the mobile deck for that slide
- * (mobile-lesson/derive.ts) shows it as one more chart card. The "without" visual is the fallback
- * for a card with no "with"; a card with neither has nothing to keep.
- *
- * Folded here, before the retire filter, because this is the same choke point: every consumer
- * sees the slide already carrying the visual, and the retired step count stays honest.
- */
-const withStakesFolded = (steps: PathwayLesson['steps']): PathwayLesson['steps'] => {
-  const out = [...steps];
-  steps.forEach((s, i) => {
-    if (s.type !== 'stakesCard') return;
-    const visual = s.withVisual ?? s.withoutVisual;
-    // Two of the 300 carry raw SVG art instead of a visual; the "with" side is kept the same way.
-    const svg = !visual && typeof s.withSvg === 'string' && s.withSvg.trim() ? s.withSvg : undefined;
-    if (!visual && !svg) return;
-    let at = out.findIndex((x, j) => j > i && x.type === 'teachingSlide');
-    if (at < 0) at = out.findLastIndex((x, j) => j < i && x.type === 'teachingSlide');
-    if (at < 0) return;
-    const slide = out[at];
-    if (slide.type !== 'teachingSlide' || slide.stakesVisual || slide.stakesSvg) return;
-    out[at] = visual ? { ...slide, stakesVisual: visual } : { ...slide, stakesSvg: svg };
-  });
-  return out;
-};
+const RETIRED_STEP_TYPES = new Set([
+  'caseStudy', 'misconceptions', 'simulationFinale', 'summaryCards', 'whatsNext',
+  // December 2026 template pass. The stakes card restated the hook's point one
+  // screen later, and the vocabulary carousel re-defined terms the teaching
+  // slide had just explained. Both were reading, not doing, at the exact point
+  // a learner wants to try the idea.
+  'stakesCard', 'keyTermsCards',
+]);
 
 /**
- * Drop a match step that is really just the vocabulary again.
+ * Cap the practice run.
  *
- * A `match` pairing terms with their definitions, in a lesson whose vocabulary
- * conversation already taught those exact terms, asks the learner to do the
- * same job twice with the same nouns. Measured across the corpus, 63 of the 177
- * lessons carrying both steps had 60% or more of their match pairs already in
- * the vocabulary list.
+ * After the teaching slide and the graph, the typical lesson ran eight drills
+ * in a row on the same idea (fill blank, quiz, tap reveal, drag sort, scenario,
+ * slider, true/false, quiz). By the fifth the learner has shown they have it;
+ * the rest is length. This keeps PRACTICE_BUDGET of them, chosen for variety:
  *
- * Handled as a rule rather than by editing 63 lessons by hand: the judgement is
- * the same every time, so encoding it once means it cannot be applied
- * inconsistently, and it leaves every authored step in place. A match step that
- * pairs genuinely different things, a method against its outcome, a year
- * against an event, is untouched.
+ * - the lesson's last quiz always stays: it is written as the apply-it
+ *   question that pulls the lesson together;
+ * - rare hands-on builders (calculators, build-its) always stay;
+ * - the rest fill the budget by how much doing they ask for, one of each type
+ *   first, so true/false and tap-to-reveal facts go before a scenario does.
+ *
+ * Authored order is kept, and nothing is deleted from the course files: raise
+ * the budget and every drill comes back.
  */
-const DUPLICATE_THRESHOLD = 0.6;
+const PRACTICE_BUDGET = 4;
+const DRILL_PRIORITY = ['scenario', 'dragSort', 'slider', 'fillBlank', 'match', 'quiz', 'tapReveal', 'trueFalse'];
+const BUILDERS = new Set(['progressiveCalc', 'buildIt', 'explorable', 'calculator', 'decisionTree', 'timeline']);
 
-const withoutDuplicateMatch = (lessons: PathwayLesson[]): PathwayLesson[] =>
+const withPracticeBudget = (lessons: PathwayLesson[]): PathwayLesson[] =>
   lessons.map((l) => {
-    const match = l.steps.find((s) => s.type === 'match');
-    const vocab = l.steps.find((s) => s.type === 'keyTermsCards');
-    if (!match || !vocab) return l;
+    const drills = l.steps.filter((s) => DRILL_PRIORITY.includes(s.type) || BUILDERS.has(s.type));
+    if (drills.length <= PRACTICE_BUDGET) return l;
 
-    const terms = new Set(vocab.terms.map((t) => String(t.term).toLowerCase().trim()));
-    const lefts = match.pairs.map((p) => String(p[0]).toLowerCase().trim());
-    if (!lefts.length) return l;
+    const keep = new Set<LessonStep>();
+    const lastQuiz = [...l.steps].reverse().find((s) => s.type === 'quiz');
+    if (lastQuiz) keep.add(lastQuiz);
+    drills.filter((s) => BUILDERS.has(s.type)).forEach((s) => keep.add(s));
 
-    const overlap = lefts.filter((x) => terms.has(x)).length / lefts.length;
-    if (overlap < DUPLICATE_THRESHOLD) return l;
-    return { ...l, steps: l.steps.filter((s) => s !== match) };
+    // One of each type by priority, then second helpings, until the budget is full.
+    const seen = new Set<string>([...keep].map((s) => s.type));
+    const ranked = [...drills].sort((a, b) => DRILL_PRIORITY.indexOf(a.type) - DRILL_PRIORITY.indexOf(b.type));
+    for (const pass of [0, 1]) {
+      for (const s of ranked) {
+        if (keep.size >= PRACTICE_BUDGET) break;
+        if (keep.has(s) || (pass === 0 && seen.has(s.type))) continue;
+        keep.add(s);
+        seen.add(s.type);
+      }
+    }
+    return { ...l, steps: l.steps.filter((s) => !drills.includes(s) || keep.has(s)) };
   });
 
 const withoutRetiredSteps = (lessons: PathwayLesson[]): PathwayLesson[] =>
   lessons.map((l) => {
-    const steps = withStakesFolded(l.steps).filter((s) => !RETIRED_STEP_TYPES.has(s.type));
+    const steps = l.steps.filter((s) => !RETIRED_STEP_TYPES.has(s.type));
     return steps.length === l.steps.length ? l : { ...l, steps };
   });
 
@@ -142,29 +131,29 @@ export async function loadCourseLessons(
   try {
     switch (courseId) {
       case 'investing-fundamentals':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/investingFundamentals')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/investingFundamentals')).default)), level);
       case 'personal-finance':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/personalFinance')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/personalFinance')).default)), level);
       case 'global-economics':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/globalEconomics')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/globalEconomics')).default)), level);
       case 'corporate-finance':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/corporateFinance')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/corporateFinance')).default)), level);
       case 'business-strategy':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/businessStrategy')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/businessStrategy')).default)), level);
       case 'financial-analytics':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/financialAnalytics')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/financialAnalytics')).default)), level);
       case 'behavioral-finance':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/behavioralFinance')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/behavioralFinance')).default)), level);
       case 'applied-accounting':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/appliedAccounting')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/appliedAccounting')).default)), level);
       case 'quantitative-analysis':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/quantitativeAnalysis')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/quantitativeAnalysis')).default)), level);
       case 'risk-management':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/riskManagement')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/riskManagement')).default)), level);
       case 'alternative-investments':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/alternativeInvestments')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/alternativeInvestments')).default)), level);
       case 'wealth-management':
-        return atLevel(withoutDuplicateMatch(withoutRetiredSteps((await import('./courses/wealthManagement')).default)), level);
+        return atLevel(withPracticeBudget(withoutRetiredSteps((await import('./courses/wealthManagement')).default)), level);
       default:
         console.warn(`Unknown course: ${courseId}`);
         return [];

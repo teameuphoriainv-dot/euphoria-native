@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { COURSES, loadCourseLessons } from '../src/lib/curriculum/courseIndex.ts';
+import { COURSES } from '../src/lib/curriculum/courseIndex.ts';
+import { loadCourseLessons } from '../src/lib/curriculum/index.ts';
 import { normalizeStep } from '../src/lib/lesson-steps.ts';
 import { buildVocabConversation } from '../src/lib/vocab-conversation.ts';
 
@@ -38,6 +39,8 @@ assert.equal(normalized.kind, 'vocab', 'keyTermsCards must not collapse to tap-r
 if (normalized.kind !== 'vocab') process.exit(1);
 assert.deepEqual(normalized.terms, terms, 'all authored term fields must reach the conversation');
 
+// The lessons a learner gets, not the synced ones: since 23 Dec 2026, when all 300 lessons were rewritten on the website,
+// words are taught inside the cards, and only the 21 long native lessons keep a word quiz.
 let lessons = 0;
 let steps = 0;
 let authoredTerms = 0;
@@ -59,10 +62,10 @@ for (const course of COURSES) {
 }
 
 assert.equal(lessons, 300);
-assert.equal(steps, 186);
-assert.equal(authoredTerms, 1036);
-assert.equal(beats, 2331);
-assert.equal(asks, 737);
+assert.equal(steps, 21);
+assert.equal(authoredTerms, 87);
+assert.equal(beats, 230);
+assert.equal(asks, 80);
 
 const component = readFileSync('src/components/atlas-conversation.tsx', 'utf8');
 const lesson = readFileSync('src/app/lesson.tsx', 'utf8');

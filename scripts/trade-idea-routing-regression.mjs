@@ -29,10 +29,10 @@ assert.deepEqual(
 );
 
 const expectedTitles = new Map([
-  ['investing-fundamentals:1', 'Introduction to Investing'],
-  ['investing-fundamentals:5', 'Diversification'],
-  ['personal-finance:4', 'Building an Emergency Fund'],
-  ['behavioral-finance:13', 'Regret Aversion & Decision Paralysis'],
+  ['investing-fundamentals:1', 'Why $100 Shrinks in a Drawer'],
+  ['investing-fundamentals:5', 'All Your Money in One Shirt Shop'],
+  ['personal-finance:4', 'Be Ready for a Bad Tuesday'],
+  ['behavioral-finance:13', 'The Cost of Waiting'],
 ]);
 
 for (const idea of unique) {

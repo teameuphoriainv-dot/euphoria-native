@@ -114,9 +114,9 @@ export default function DevGallery() {
 
         <Section title="Lesson art" note="Largest art surface in the app. Carries amber #FBBF24 — the one non-violet hue outside the crests.">
           {['investing-fundamentals', 'personal-finance', 'behavioral-finance', 'risk-management'].map((c) =>
-            ['What is a stock?', 'Building an Emergency Fund', 'Understanding Market Cycles'].map((t) => (
-              <Cell key={c + t} label={`${c.split('-')[0]} · ${t.slice(0, 12)}`}>
-                <LessonArt courseId={c} title={t} size={56} />
+            [1, 5, 16].map((n) => (
+              <Cell key={`${c}${String(n)}`} label={`${c.split('-')[0]} · ${String(n)}`}>
+                <LessonArt courseId={c} num={n} size={56} />
               </Cell>
             )),
           )}

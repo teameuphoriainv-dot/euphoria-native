@@ -875,9 +875,9 @@ export const lesson: NativeLesson = {
   key: 'behavioral-finance:1',
   // The raw courseIndex lesson this replaces. If the web lesson changes, the fingerprint stops matching, the app
   // falls back to the synced lesson and native-lesson-pin fails printing the new value.
-  source: { fingerprint: '3650d5b6', title: 'Your Brain vs. Your Money', reviewedAt: '2026-10-28' },
+  source: { fingerprint: 'ab212145', title: 'Only 2 Left!', reviewedAt: '2026-12-23' },
   num: 1,
-  title: 'Your Brain vs. Your Money',
+  title: 'Only 2 Left!',
   // The source lesson's xp, so the part shares and "Collect +30 XP" do not move.
   xp: 30,
   steps: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13],
