@@ -9,7 +9,7 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSharedValue } from 'react-native-reanimated';
 
 import { useLessonStepState } from '@/components/lesson-step-session';
-import { columnAt, Figures, PieceStage, said, useEasedScene, usePlayer, type PlayerProps } from '@/components/voxel/piece-kit';
+import { columnAt, Figures, PieceStage, said, useEasedScene, usePlayer, useSlideTick, type PlayerProps } from '@/components/voxel/piece-kit';
 import { StepRow } from '@/components/voxel/step-row';
 import { money, type AllocateSpec, type Remark } from '@/lib/voxel/interactive/kit';
 
@@ -19,6 +19,7 @@ export function AllocatePiece({ spec, ...player }: { spec: AllocateSpec } & Play
   const { hands, width } = player;
   const [values, setValues] = useLessonStepState<Values>(`voxel.${spec.id}.values`, () => Object.fromEntries(spec.buckets.map((b) => [b.id, b.start ?? 0])));
   const [touched, setTouched] = useLessonStepState<boolean>(`voxel.${spec.id}.touched`, false);
+  useSlideTick(values);
   const [active, setActive] = useState<string | null>(null);
   /** The column under the finger, and what it held when the drag began. */
   const grab = useSharedValue<{ id: string; v: number } | null>(null);

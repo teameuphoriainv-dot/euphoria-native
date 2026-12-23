@@ -18,12 +18,19 @@ const EVENTS = {
   retry: { h: 'selection' },
   reveal: { h: 'light', s: 'reveal' },
   partComplete: { h: 'light' },
-  lessonComplete: { h: 'success', s: 'complete' },
+  /* The finish: the sound starts here, each block of the trophy lands with a tap, and Success is kept for
+     Atlas bursting out of it. */
+  lessonComplete: { s: 'complete' },
+  trophyLand: { h: 'light' },
+  trophyPop: { h: 'success' },
+  /* A piece put where it belongs, and a slider moving one step. */
+  place: { h: 'light', s: 'place' },
+  slide: { h: 'selection', s: 'tick' },
   combo: { h: 'medium', s: 'correct' },
   reward: { h: 'success', s: 'reveal' },
   purchase: { h: 'success', s: 'purchase' },
   lockedTap: { h: 'warning' },
-} as const satisfies Record<string, { h: Haptic; s?: Sfx }>;
+} as const satisfies Record<string, { h?: Haptic; s?: Sfx }>;
 
 export type FeedbackEvent = keyof typeof EVENTS;
 
@@ -47,11 +54,20 @@ const CONFETTI: ReadonlySet<FeedbackEvent> = new Set(['correct', 'combo']);
 
 /** `rate` pitch-steps the sound (the combo chime climbs with the run). */
 export function feedback(event: FeedbackEvent, opts?: { rate?: number }): void {
-  const e: { h: Haptic; s?: Sfx } = EVENTS[event];
-  void haptic(e.h).catch(() => undefined);
+  const e: { h?: Haptic; s?: Sfx } = EVENTS[event];
+  if (e.h) void haptic(e.h).catch(() => undefined);
   if (e.s) playSfx(e.s, opts);
   if (CONFETTI.has(event)) fireCorrectBurst();
 }
 
 /** Create the lesson's players up front so the first Check is not the one that loads audio. */
-export const warmLesson = () => warmSfx(['correct', 'wrong', 'complete']);
+export const warmLesson = () => warmSfx(['correct', 'wrong', 'complete', 'place', 'tick']);
+
+let slid = 0;
+/** A slider step, at most 16 a second: any faster and the taps run together into a buzz. */
+export function slideTick(): void {
+  const now = Date.now();
+  if (now - slid < 60) return;
+  slid = now;
+  feedback('slide');
+}

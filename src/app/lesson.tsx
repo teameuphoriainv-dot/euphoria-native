@@ -35,6 +35,7 @@ import { AtlasIntro, hasSeenAtlasIntro, resetAtlasIntroForDev } from '@/componen
 import { AtlasSpeech } from '@/components/atlas-speech';
 import { LessonCheckBar } from '@/components/lesson-check-bar';
 import { LessonComplete } from '@/components/lesson-complete';
+import { warmVoxelStage } from '@/components/voxel/voxel-stage';
 import { LessonSegmentBar } from '@/components/lesson-segment-bar';
 import { SegmentFinishCard, type SegmentNext } from '@/components/segment-finish-card';
 import { InteractiveGraph, type InteractiveGraphControlValue } from '@/components/interactive-graph';
@@ -380,12 +381,6 @@ export default function Lesson() {
   }, [segmented, segmentRecord, segments]);
 
   const [idx, setIdx] = useState(0);
-
-  // The lesson-complete screen already celebrates visually (wipe, confetti, rays, rolling XP); it
-  // was silent. One chime as it lands. Keyed on reaching DONE so it plays once per completion.
-  useEffect(() => {
-    if (idx === DONE && total > 0) feedback('lessonComplete');
-  }, [idx, DONE, total]);
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   /**
@@ -484,7 +479,8 @@ export default function Lesson() {
   // First-try results by screen, for the combo chip and the finish-screen stats (lib/combo.ts).
   const [firstTryLog, setFirstTryLog] = useState<FirstTryLog>({});
   // Create the lesson's sound players up front so the first Check is not the one that loads audio.
-  useEffect(warmLesson, []);
+  // The voxel shader too: the finish starts on a beat, and compiling it then would eat the first notes.
+  useEffect(() => { warmLesson(); warmVoxelStage(); }, []);
   const [recentMistakes, setRecentMistakes] = useState<string[]>([]);
   const [graphControlState, setGraphControlState] = useState<{
     stepIndex: number;
@@ -1884,15 +1880,15 @@ export default function Lesson() {
             {/*
               * ONE MOMENT, not a stack (owner decision 5, 2026-09-22). This replaced
               * CelebrationWipe + Confetti + CelebrationRays + Atlas's arrive-and-hop + three
-              * RewardPops + a speech bubble: Atlas now rises once out of the lesson's own path node
-              * on a pixel beam, and the same XP, euphorium and streak chips land in one row.
+              * RewardPops + a speech bubble: a gold trophy stacks up, Atlas bursts out of it, and the
+              * same XP, euphorium and streak chips land in one row. It plays its own sound, because the
+              * picture and the sound have to start together.
               * The euphorium amount is completeLesson's arithmetic, min(lessonMax, lessonMin + xp),
               * passed in rather than restated. Still inside the ScrollView: at AX5 the unscrolled
               * version pushed content off both ends.
               */}
             <ScrollView contentContainerStyle={styles.introContent} showsVerticalScrollIndicator={false}>
               <LessonComplete
-                courseId={courseId}
                 lessonTitle={lesson.title}
                 /* What THIS screen pays: the lesson's XP less what the part cards already paid.
                    `xp` here would announce the Learn and Vocab XP a second time. The euphorium

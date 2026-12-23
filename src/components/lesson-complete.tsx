@@ -1,148 +1,84 @@
 /**
- * <LessonComplete>: the lesson-complete screen as ONE Atlas moment rising out of the lesson's own
- * path node (design M6, owner decision 5).
+ * <LessonComplete>: the end of a lesson as ONE moment you can hear (owner, 2026-12-22: the old finish
+ * animation and its sound were not good enough).
  *
- * WHY THIS REPLACES THE OLD STACK. The done block in lesson.tsx layered seven effects on each other:
- * CelebrationWipe, Confetti, CelebrationRays, an Atlas `arrive` entrance plus a celebrate hop, three
- * RewardPop springs and a speech bubble. AGENTS.md asks for "one action-driven, orchestrated moment
- * over scattered ambient effects", and the Brilliant reference (research2/frames/brilliant/hi/
- * complete_01.jpg) is exactly that: the node lights, a beam grows out of it, the mascot rises up the
- * beam, and the words land after. Everything happens in one place on the screen, so the eye never
- * has to hunt between a confetti field, a ray burst and three popping pills.
+ * WHAT HAPPENS. A gold trophy stacks up block by block, trembles, and Atlas bursts out of the cup in a
+ * shower of gold cubes. Every block that lands is a marimba note and a light tap in the hand, and the
+ * burst is the chord. It is the website's finish (src/lib/voxel/victoryScene.ts, copied by
+ * scripts/sync-voxels.mjs), so a learner gets the same ending on both.
  *
- * NOTHING THE OLD SCREEN SAID IS LOST. Same title, the same three chips with the same values (XP,
- * the euphorium earned, the streak after today), the same count-up, the coin and flame playing
- * `once`, and Atlas's own line in his own bubble. Only the choreography changed.
+ * ONE CLOCK. The sound file was mixed to VICTORY's times, so everything here runs from the moment the
+ * sound is really heard (`born`), not from when it was asked for: a player takes about a tenth of a
+ * second to begin, which is long enough to see every block land before its note. With the sound off, or
+ * one that has not begun in WAIT_MS, the picture goes without it.
  *
- * TIMELINE (COMPLETE_BEATS below, pinned by scripts/lesson-complete-pin.mjs):
- *     0ms  the node, still showing play (the node you tapped to start this lesson)
- *   400ms  the node turns done in its course accent, and the PixelBeam starts growing up out of it
- *   500ms  Atlas rises 32pt out of the node, landing by ~1000ms. The ONLY spring on the screen:
- *          it is a character move, and overshoot is reserved for Atlas and rewards (AGENTS.md).
- *  1100ms  the title
- *  1300ms  one ring of 8 pixel sparkles
- *  1700ms  the reward chips, in one row
- *  1900ms  Atlas's line
+ * WHAT IT REPLACED. Atlas rising 32pt out of the lesson's path node on a pixel beam (design M6). The
+ * words and numbers that screen carried are all still here: the title, XP, euphorium and streak chips
+ * with the same values, the accuracy line, and Atlas's own line in his bubble.
  *
- * REDUCED MOTION = THE END STATE. Every value is set to where it finishes, the node is already
- * done, and the chips mount live. Nothing is removed, nothing moves.
+ * TIMELINE in ms (COMPLETE_BEATS, held to the scene by scripts/lesson-complete-pin.mjs):
+ *   120 to 750  seven blocks land
+ *        1050   Atlas bursts out; Success is felt here and nowhere earlier
+ *        1120   the title
+ *        1480   the reward chips, in one row
+ *        1900   Atlas's line
+ * The Continue button lives in lesson.tsx's footer and is there from the start, so none of this blocks.
  *
- * INTEGRATION (lesson.tsx, done by the integrator): render this inside the existing ScrollView with
- * `styles.introContent` in place of the whole CelebrationWipe/Confetti/CelebrationRays/Atlas/
- * RewardPop/AtlasSpeech block, and drop those imports if nothing else uses them. The Continue
- * button stays in lesson.tsx's footer, so the screen is never blocked by its own animation.
+ * REDUCED MOTION = THE END STATE. The trophy is built, Atlas stands in it, every value is where it
+ * finishes. The sound still plays: it is not motion, and it has its own switch in Settings.
  */
-import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import Animated, {
-  type SharedValue,
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withDelay,
-  withSpring,
-  withTiming,
-} from 'react-native-reanimated';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { PixelRatio, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
-import { Atlas } from '@/components/atlas';
 import { AtlasSpeech } from '@/components/atlas-speech';
-import { PathNode, type PathNodeState } from '@/components/path-node';
-import { PixelBeam } from '@/components/pixel-beam';
 import { ThemedText } from '@/components/themed-text';
+import { VoxelStage } from '@/components/voxel/voxel-stage';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { courseAccent } from '@/lib/course-accents';
+import { feedback } from '@/lib/feedback';
 import { PixelSpriteView, coin as coinSprite, flame as flameSprite } from '@/lib/pixel';
+import { fadeSfx, sfxTime } from '@/lib/sfx';
+import { VICTORY, VICTORY_SIZE, victoryBody, victoryLoose } from '@/lib/voxel/victoryScene';
 import { NumberRollup } from '@/shared/motion/number-rollup';
-import { Duration, Ease, Spring } from '@/shared/motion/tokens';
+import { Duration, Ease } from '@/shared/motion/tokens';
 
 // PURE:BEGIN (scripts/lesson-complete-pin.mjs strips the types from this region and runs it, so a
-// timeline or ring edit is checked as numbers rather than as a regex over the source.)
+// timeline or size edit is checked as numbers rather than as a regex over the source.)
 
-/** The one timeline, in ms from mount. Values are design M6's; the pin holds them to it. */
+/** When each thing arrives, in ms from mount. `pop` is the scene's, said again here so the words can follow it. */
 export const COMPLETE_BEATS = {
-  node: 0,
-  beam: 400,
-  atlasFrom: 500,
-  atlasTo: 1000,
-  title: 1100,
-  sparkles: 1300,
-  chips: 1700,
+  pop: 1050,
+  title: 1120,
+  chips: 1480,
   line: 1900,
 } as const;
 
-/** How far Atlas rises out of the node, in points (design M6). */
-export const ATLAS_RISE = 32;
+/** Rows at the top and bottom of the picture that only falling and thrown cubes reach. */
+export const BLEED = 24;
 
 /**
- * Ring positions for the sparkles, relative to Atlas's centre, rounded to whole points.
- *
- * Offset by half a step (22.5 degrees for 8) so no sparkle sits dead on the vertical axis: one there
- * lands on top of the beam and another on Atlas's crown, and both read as a stray pixel on the
- * character rather than as a ring around him. Rounded because a sparkle centred on a half point
- * blurs its 3pt art pixels into 4pt smears on a 2x or 3x screen.
+ * Points per art pixel: bigger on a taller phone, and always a whole number of real pixels, so every
+ * square of the picture is the same size. 1.5 on a 667pt iPhone SE, 2 on an 874pt iPhone 17 Pro.
  */
-export function sparkleRing(count: number, radius: number): { x: number; y: number }[] {
-  const n = Math.max(1, Math.floor(count));
-  return Array.from({ length: n }, (_, i) => {
-    const a = ((i + 0.5) / n) * Math.PI * 2;
-    return { x: Math.round(Math.cos(a) * radius), y: Math.round(Math.sin(a) * radius) };
-  });
+export function artPoint(screenHeight: number, ratio: number): number {
+  return Math.max(1, Math.round((screenHeight / 437) * ratio)) / ratio;
+}
+
+/** Art pixels across: the whole screen, so a thrown cube leaves at the edge of the glass and not in mid air. Even, so the trophy stays centred. */
+export function artWidth(screenWidth: number, point: number): number {
+  return 2 * Math.ceil(screenWidth / point / 2);
 }
 // PURE:END
 
-/* ── stage geometry ─────────────────────────────────────────────────────────────────────────────
- * Laid out top to bottom: sparkle headroom, Atlas, the beam (whose top passes behind Atlas's base
- * and whose bottom tucks behind the node face), the node. Fixed numbers rather than flex, because
- * the beam has to START inside the node and END under Atlas; with flex the two ends drift apart as
- * soon as Dynamic Type grows anything around the stage. */
-const ATLAS = 112;
-const ATLAS_H = Math.round(ATLAS * 1.04); // Atlas draws in a 100x104 box (atlas.tsx)
-const RING_R = 84;
-const ATLAS_TOP = 36;
-const ATLAS_CY = ATLAS_TOP + ATLAS_H / 2;
-const BEAM_H = 88;
-const BEAM_TOP = ATLAS_TOP + ATLAS_H - 24;
-const NODE = 72;
-const NODE_TOP = BEAM_TOP + BEAM_H - 30;
-const STAGE_W = 2 * RING_R + 32;
-const STAGE_H = NODE_TOP + NODE + 8;
-/** Sparkle art pixel. 3pt keeps a 5x5 sparkle at 15pt, small beside a 112pt Atlas. */
-const PX = 3;
-
-/** The five pixels of a small sparkle and the nine of a large one, as [col, row] on a 5x5 grid.
- *  Squares only: a round dot beside pixel sprites reads as a different product (CONSTITUTION 5.5). */
-const SMALL: [number, number][] = [[2, 1], [1, 2], [2, 2], [3, 2], [2, 3]];
-const LARGE: [number, number][] = [[2, 0], [2, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [2, 3], [2, 4]];
-
-function Sparkle({ x, y, large, color, progress }: {
-  x: number; y: number; large: boolean; color: string; progress: SharedValue<number>;
-}) {
-  const style = useAnimatedStyle(() => {
-    const p = progress.get();
-    /* Drifts OUT along its own spoke, 10pt, on a monotonic curve. It never springs: a sparkle is
-       light, not a character, and a sparkle overshooting its ring reads as the ring wobbling. */
-    const k = (RING_R - 10 + 10 * p) / RING_R;
-    return { opacity: p, transform: [{ translateX: x * k }, { translateY: y * k }] };
-  });
-  const cells = large ? LARGE : SMALL;
-  return (
-    <Animated.View
-      style={[
-        styles.sparkle,
-        { left: Math.round(STAGE_W / 2 - (5 * PX) / 2), top: Math.round(ATLAS_CY - (5 * PX) / 2) },
-        style,
-      ]}>
-      {cells.map(([c, r]) => (
-        <View key={`${String(c)}-${String(r)}`} style={{ position: 'absolute', left: c * PX, top: r * PX, width: PX, height: PX, backgroundColor: color }} />
-      ))}
-    </Animated.View>
-  );
-}
+/** The longest the picture waits for its sound. */
+const WAIT_MS = 300;
+/** Before the first block is in sight: what the picture shows while it waits. */
+const EMPTY = -0.24;
+/** How long the numbers count up. */
+const COUNT_MS = 700;
 
 export type LessonCompleteProps = {
-  /** Picks the node's accent: the finished node wears its course, as it does on the Learn path. */
-  courseId: string;
   /** Only for the stage's VoiceOver label. The title stays "Lesson complete!", as before. */
   lessonTitle: string;
   xp: number;
@@ -159,100 +95,93 @@ export type LessonCompleteProps = {
   stats?: string | null;
 };
 
-export function LessonComplete({
-  courseId,
-  lessonTitle,
-  xp,
-  coins,
-  streakDays,
-  line,
-  perfect = false,
-  stats = null,
-}: LessonCompleteProps) {
+export function LessonComplete({ lessonTitle, xp, coins, streakDays, line, perfect = false, stats = null }: LessonCompleteProps) {
   const atlasLine = line ?? (perfect ? 'Not a single miss.' : 'Atlas is proud of you.');
   const theme = useTheme();
   const reduced = useReducedMotion();
-  const accent = courseAccent(courseId);
+  const screen = useWindowDimensions();
+  const point = artPoint(screen.height, PixelRatio.get());
+  const wide = artWidth(screen.width, point);
+  /* A 375pt phone: smaller chips, so the three stay on one row and the keepsake below keeps its room. */
+  const tight = screen.width < 390;
+  const chip = [styles.chip, tight && styles.chipTight];
+  const chipText = tight ? FontSize.body : FontSize.subhead;
 
-  const rise = useSharedValue(reduced ? 0 : ATLAS_RISE);
-  const atlasIn = useSharedValue(reduced ? 1 : 0);
   const titleIn = useSharedValue(reduced ? 1 : 0);
-  const ring = useSharedValue(reduced ? 1 : 0);
   const chipsIn = useSharedValue(reduced ? 1 : 0);
-  const [nodeLit, setNodeLit] = useState(false);
   /*
-   * THE CHIPS MOUNT LIVE AT THEIR BEAT, not at screen mount. NumberRollup counts from 0 on MOUNT,
-   * and the coin/flame sprites play `once` on mount. In the old block all three were mounted at
-   * t=0 inside RewardPops that only became visible at 1180-1500ms, so the 700ms count had already
-   * finished and the coin had already spun while nobody could see them. Re-keying the row when it
-   * appears starts both at the moment the eye arrives.
+   * THE CHIPS MOUNT LIVE AT THEIR BEAT, not at screen mount. NumberRollup counts from 0 on MOUNT, and
+   * the coin and flame play `once` on mount, so mounted early they would finish while still invisible.
    */
   const [chipsTimer, setChipsTimer] = useState(false);
-  // Derived, not set in the effect: Reduce Motion is the end state from the first frame, with no
-  // second render in which the node still shows play and the chips are still blank.
-  const nodeState: PathNodeState = reduced || nodeLit ? 'done' : 'current';
   const chipsLive = reduced || chipsTimer;
+  /** 'once' parks on a sprite's last frame, which for the coin is edge on, so it is let go when the count is done. */
+  const [coinSpun, setCoinSpun] = useState(false);
+
+  /** When the sound began. The picture is drawn at the time since then. */
+  const born = useRef(0);
+  const clock = useCallback(() => (born.current ? (performance.now() - born.current) / 1000 : EMPTY), []);
 
   useEffect(() => {
+    const asked = performance.now();
+    feedback('lessonComplete');
+    const leave = () => fadeSfx('complete');
     if (reduced) {
       // End state, every value. Cancels anything in flight if the setting flips mid-sequence.
-      rise.set(0);
-      atlasIn.set(1);
       titleIn.set(1);
-      ring.set(1);
       chipsIn.set(1);
-      return;
+      feedback('trophyPop');
+      return leave;
     }
-    const enter = { duration: Duration.base, easing: Ease.enter };
-    atlasIn.set(withDelay(COMPLETE_BEATS.atlasFrom, withTiming(1, { duration: Duration.fast, easing: Ease.enter })));
-    // The one overshoot on the screen, and it belongs to Atlas (AGENTS.md). Spring.bouncy carries
-    // its own mass, so this does not fall to Reanimated 4's mass-4 default (motion-invariants).
-    rise.set(withDelay(COMPLETE_BEATS.atlasFrom, withSpring(0, Spring.bouncy)));
-    titleIn.set(withDelay(COMPLETE_BEATS.title, withTiming(1, enter)));
-    ring.set(withDelay(COMPLETE_BEATS.sparkles, withTiming(1, { duration: Duration.slow, easing: Ease.out })));
-    chipsIn.set(withDelay(COMPLETE_BEATS.chips, withTiming(1, enter)));
-    const tNode = setTimeout(() => setNodeLit(true), COMPLETE_BEATS.beam);
-    const tChips = setTimeout(() => setChipsTimer(true), COMPLETE_BEATS.chips);
-    return () => {
-      clearTimeout(tNode);
-      clearTimeout(tChips);
+    let raf = 0;
+    let beats: ReturnType<typeof setTimeout>[] = [];
+    const begin = () => {
+      const heard = sfxTime('complete');
+      if (heard === 0 && performance.now() - asked < WAIT_MS) { raf = requestAnimationFrame(begin); return; }
+      const into = (heard ?? 0) * 1000;
+      born.current = performance.now() - into;
+      const enter = { duration: Duration.base, easing: Ease.enter };
+      titleIn.set(withDelay(COMPLETE_BEATS.title - into, withTiming(1, enter)));
+      chipsIn.set(withDelay(COMPLETE_BEATS.chips - into, withTiming(1, enter)));
+      beats = [
+        ...VICTORY.lands.map((at) => setTimeout(() => feedback('trophyLand'), at * 1000 - into)),
+        setTimeout(() => feedback('trophyPop'), COMPLETE_BEATS.pop - into),
+        setTimeout(() => setChipsTimer(true), COMPLETE_BEATS.chips - into),
+        setTimeout(() => setCoinSpun(true), COMPLETE_BEATS.chips + COUNT_MS - into),
+      ];
     };
-  }, [reduced, rise, atlasIn, titleIn, ring, chipsIn]);
+    begin();
+    return () => {
+      cancelAnimationFrame(raf);
+      beats.forEach(clearTimeout);
+      leave();
+    };
+  }, [reduced, titleIn, chipsIn]);
 
-  const atlasStyle = useAnimatedStyle(() => ({ opacity: atlasIn.get(), transform: [{ translateY: rise.get() }] }));
   // Text and chips lift 8pt on a monotonic ease. No spring: these are words and numbers, and a
   // number that overshoots its own resting place implies a value it never had.
   const titleStyle = useAnimatedStyle(() => ({ opacity: titleIn.get(), transform: [{ translateY: 8 * (1 - titleIn.get()) }] }));
   const chipsStyle = useAnimatedStyle(() => ({ opacity: chipsIn.get(), transform: [{ translateY: 8 * (1 - chipsIn.get()) }] }));
 
-  const points = sparkleRing(8, RING_R);
-
   return (
     <View style={styles.root}>
-      {/* The stage is ONE VoiceOver stop. PathNode only applies its label when it is pressable, and
-          this node is decoration, so without this the lesson's name was announced nowhere and the
-          stage read as an unlabelled Atlas button (his tap-to-spin) plus eight hidden sparkles. */}
-      <View style={styles.stage} accessible accessibilityRole="image" accessibilityLabel={`${lessonTitle}, complete`}>
-        <View style={[styles.abs, { top: BEAM_TOP, left: 0, right: 0, alignItems: 'center' }]} pointerEvents="none">
-          {/* PixelBeam reads Reduce Motion itself and renders its bands static, so no branch here. */}
-          <PixelBeam bands={5} baseWidth={44} height={BEAM_H} order="up" delay={COMPLETE_BEATS.beam} stagger={50} />
-        </View>
-        <View style={[styles.abs, { top: NODE_TOP, left: (STAGE_W - NODE) / 2 }]}>
-          <PathNode
-            state={nodeState}
-            size={NODE}
-            doneColor={accent}
-            accessibilityLabel={`${lessonTitle}, complete`}
-          />
-        </View>
-        <Animated.View style={[styles.abs, { top: ATLAS_TOP, left: (STAGE_W - ATLAS) / 2, width: ATLAS, height: ATLAS_H }, atlasStyle]}>
-          <Atlas size={ATLAS} expression="proud" idle />
-        </Animated.View>
-        <View style={StyleSheet.absoluteFill} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          {points.map((p, i) => (
-            <Sparkle key={i} x={p.x} y={p.y} large={i % 2 === 0} color={i % 2 === 0 ? theme.iconGold : accent} progress={ring} />
-          ))}
-        </View>
+      {/* Over his head, in room kept for it from the start, so nothing moves when he speaks. It reaches into
+          the picture's own empty rows above him. */}
+      <View style={[styles.line, { marginBottom: -8 * point }]}>
+        <AtlasSpeech text={atlasLine} delay={reduced ? 0 : COMPLETE_BEATS.line} tail="bottom" tailAlign="center" maxWidth={300} />
+      </View>
+
+      {/* ONE VoiceOver stop, named after the lesson: the picture has nothing else to say. */}
+      <View style={{ width: screen.width, height: (VICTORY_SIZE[1] - 2 * BLEED) * point }} pointerEvents="none" accessible accessibilityRole="image" accessibilityLabel={`${lessonTitle}, complete`}>
+        <VoxelStage
+          scene={victoryBody}
+          loose={victoryLoose}
+          clock={clock}
+          quick={VICTORY.calm}
+          size={[wide, VICTORY_SIZE[1]]}
+          width={wide * point}
+          style={[styles.art, { top: -BLEED * point, left: (screen.width - wide * point) / 2 }]}
+        />
       </View>
 
       <Animated.View style={titleStyle}>
@@ -264,38 +193,33 @@ export function LessonComplete({
       {/* One row. flexWrap stays so the largest Dynamic Type sizes break it onto two lines rather
           than pushing the streak chip off the right edge. */}
       <Animated.View key={chipsLive ? 'live' : 'wait'} style={[styles.rewardRow, chipsStyle]}>
-        <View style={[styles.chip, { backgroundColor: theme.primary + '1F', borderColor: theme.primary + '4D' }]}>
-          <NumberRollup value={xp} prefix="+" suffix=" XP" duration={700} type="heading" style={{ color: theme.iconLilac, fontSize: FontSize.subhead }} />
+        <View style={[chip, { backgroundColor: theme.primary + '1F', borderColor: theme.primary + '4D' }]}>
+          <NumberRollup value={xp} prefix="+" suffix=" XP" duration={COUNT_MS} type="heading" style={{ color: theme.iconLilac, fontSize: chipText }} />
         </View>
-        <View style={[styles.chip, { backgroundColor: theme.iconGold + '18', borderColor: theme.iconGold + '40' }]}>
-          <PixelSpriteView sprite={coinSprite} size={18} play={chipsLive ? 'once' : 'none'} />
-          <NumberRollup value={coins} prefix="+" duration={700} type="heading" style={{ color: theme.iconGold, fontSize: FontSize.body }} />
+        <View style={[chip, { backgroundColor: theme.iconGold + '18', borderColor: theme.iconGold + '40' }]}>
+          <PixelSpriteView sprite={coinSprite} size={18} play={chipsLive && !coinSpun && !reduced ? 'once' : 'none'} />
+          <NumberRollup value={coins} prefix="+" duration={COUNT_MS} type="heading" style={{ color: theme.iconGold, fontSize: FontSize.body }} />
         </View>
-        <View style={[styles.chip, { backgroundColor: theme.streak + '18', borderColor: theme.streak + '40' }]}>
+        <View style={[chip, { backgroundColor: theme.streak + '18', borderColor: theme.streak + '40' }]}>
           <PixelSpriteView sprite={flameSprite} size={18} play={chipsLive ? 'once' : 'none'} />
-          <NumberRollup value={streakDays} suffix=" day streak" duration={700} type="heading" style={{ color: theme.streak, fontSize: FontSize.subhead }} />
+          <NumberRollup value={streakDays} suffix=" day streak" duration={COUNT_MS} type="heading" style={{ color: theme.streak, fontSize: chipText }} />
         </View>
         {/* Rides the chips beat: one row of numbers, not a second entrance. */}
         {stats ? (
           <ThemedText type="bodyMedium" style={styles.stats}>{stats}</ThemedText>
         ) : null}
       </Animated.View>
-
-      <View style={styles.line}>
-        <AtlasSpeech text={atlasLine} delay={reduced ? 0 : COMPLETE_BEATS.line} tail="top" tailAlign="center" maxWidth={300} />
-      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: { alignItems: 'center', width: '100%' },
-  stage: { width: STAGE_W, height: STAGE_H },
-  abs: { position: 'absolute' },
-  sparkle: { position: 'absolute', width: 5 * PX, height: 5 * PX },
+  art: { position: 'absolute' },
   title: { textAlign: 'center', marginTop: Spacing.two, paddingHorizontal: Spacing.two },
   rewardRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: Spacing.two, marginTop: Spacing.three },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 10, borderRadius: Radius.pill, borderWidth: 1 },
-  line: { marginTop: Spacing.three, alignItems: 'center' },
+  chipTight: { paddingHorizontal: 11 },
+  line: { minHeight: 48, justifyContent: 'flex-end', alignItems: 'center', zIndex: 1 },
   stats: { width: '100%', textAlign: 'center' },
 });

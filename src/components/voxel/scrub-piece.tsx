@@ -9,7 +9,7 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 import { useLessonStepState } from '@/components/lesson-step-session';
 import { ThemedText } from '@/components/themed-text';
-import { Figures, PieceStage, said, PinnedLabels, stillCtx, TONE, useEasedScene, usePlayer, type PlayerProps } from '@/components/voxel/piece-kit';
+import { Figures, PieceStage, said, PinnedLabels, stillCtx, TONE, useEasedScene, usePlayer, useSlideTick, type PlayerProps } from '@/components/voxel/piece-kit';
 import { StepRow } from '@/components/voxel/step-row';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
@@ -23,6 +23,7 @@ export function ScrubPiece({ spec, ...player }: { spec: ScrubSpec } & PlayerProp
   const [value, setValue] = useLessonStepState<number>(`voxel.${spec.id}.value`, c.start);
   /** The value it was found at: once found it stays found, and its line keeps that value. */
   const [foundAt, setFoundAt] = useLessonStepState<number | null>(`voxel.${spec.id}.found`, null);
+  useSlideTick(value);
   const found = foundAt !== null;
   const scene = useEasedScene((t, ctx) => spec.scene(t, value, ctx), found);
   const cam = useMemo(() => spec.scene(0, value, stillCtx).camera, [spec, value]);

@@ -13,6 +13,7 @@ import { fitPicture } from '@/lib/voxel-native/crop';
 import type { Driver, Hands, Move, Point } from '@/components/voxel/hands';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
+import { slideTick } from '@/lib/feedback';
 import { project, type VoxelCamera, type VoxelScene } from '@/lib/voxel/engine';
 import type { Piece, Remark, Rows, SceneCtx, SceneFrame, SortZone, Tone } from '@/lib/voxel/interactive/kit';
 import { spreadLabels } from '@/lib/voxel/interactive/spread';
@@ -46,6 +47,16 @@ const DOT: Record<Tone, string> = { ...TONE, plain: LessonColors.accent };
 
 /** A placed thing's age under Reduce Motion: long past landing, so it is drawn at rest. */
 const LANDED = 99;
+
+/** A soft tick each time a slider's value changes, whoever moved it. */
+export function useSlideTick(value: unknown) {
+  const before = useRef(value);
+  useEffect(() => {
+    if (before.current === value) return;
+    before.current = value;
+    slideTick();
+  }, [value]);
+}
 
 /** When things were placed, for the drop the scene draws as they land. */
 export function useAges() {

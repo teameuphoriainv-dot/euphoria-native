@@ -203,6 +203,10 @@ export interface PlayerProps {
   onMiss?: () => void;
   /** Called when the learner touches the piece themselves. */
   onTouch?: () => void;
+  /** Something landed where it belongs (or flipped): the screen's chance to make a sound. */
+  onPlace?: () => void;
+  /** An amount is moving, and where it is from 0 to 1. */
+  onSlide?: (at: number) => void;
   driver?: { current: PieceDriver | null };
 }
 

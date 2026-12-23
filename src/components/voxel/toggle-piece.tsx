@@ -14,7 +14,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Figures, PieceStage, said, stillCtx, useEasedScene, usePlayer, type PlayerProps } from '@/components/voxel/piece-kit';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
-import * as Haptics from '@/lib/haptics';
+import { feedback } from '@/lib/feedback';
 import { project } from '@/lib/voxel/engine';
 import type { Remark, ToggleSpec } from '@/lib/voxel/interactive/kit';
 import { solveToggle } from '@/lib/voxel/interactive/solve';
@@ -34,6 +34,7 @@ export function TogglePiece({ spec, ...player }: { spec: ToggleSpec } & PlayerPr
   const cam = useMemo(() => spec.scene(0, on, stillCtx).camera, [spec, on]);
 
   const flip = (id: string) => {
+    feedback('place');
     setTouched(true);
     setList((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
   };
@@ -44,7 +45,7 @@ export function TogglePiece({ spec, ...player }: { spec: ToggleSpec } & PlayerPr
     return id ? { from: `toggle:${id}`, drop: () => flip(id) } : null;
   });
 
-  const press = (id: string) => { Haptics.selectionAsync(); player.onTouch(); flip(id); };
+  const press = (id: string) => { player.onTouch(); flip(id); };
   /** The thing nearest a tap on the picture, if one is near enough to have been meant. */
   const tapped = (e: GestureResponderEvent) => {
     const r = hands.rect('stage');

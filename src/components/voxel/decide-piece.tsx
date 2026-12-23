@@ -16,6 +16,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Figures, PieceStage, said, useAges, useEasedScene, usePlayer, type PlayerProps } from '@/components/voxel/piece-kit';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
+import { feedback } from '@/lib/feedback';
 import type { DecideSpec, Placed, Remark, SortItem } from '@/lib/voxel/interactive/kit';
 import { Spring } from '@/shared/motion/tokens';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
@@ -49,6 +50,7 @@ export function DecidePiece({ spec, ...player }: { spec: DecideSpec } & PlayerPr
     if (!current) return;
     if (choice !== current.zone) { home(); setMiss(Date.now()); player.onMiss(); return; }
     mark(current.id);
+    feedback('place');
     dx.set(0);
     setMiss(null);
     setIndex(index + 1);

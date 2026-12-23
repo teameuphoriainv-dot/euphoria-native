@@ -8,6 +8,8 @@
  *  2. LOOK. The phone draws with a shader and the website with a rasteriser. This renders both and
  *     compares the pixels, so a change to one light or outline number cannot split the two products.
  *     The blank rows a card crops (crop.ts) are measured here too, so art never slides under a name.
+ *     The end of a lesson is held to both as well: the trophy to the grid, and the cubes thrown outside it
+ *     (loose.ts) to the website's picture.
  *  3. WORDS. Every piece has a phone ask within ASK_MAX, with no dash.
  *  4. PLACES. Every row of weave.ts lands on the lesson a learner really gets, in a deck that still
  *     holds one interactive and at most DECK_MAX_CARDS cards. withVoxels leaves a row out when it no
@@ -22,11 +24,11 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = join(import.meta.dirname, '..');
 const load = (p) => import(pathToFileURL(join(ROOT, p)).href);
-const [{ sceneById }, { VOXEL_DEMOS }, { INTERACTIVES }, grid, { VOXEL_SKSL }, { VOXEL_ASKS }, { checkVoxel }, { VOXEL_WEAVE, withVoxels }, { DECK_MAX_CARDS }, { BLANK }, { drawVoxels }] = await Promise.all([
+const [{ sceneById }, { VOXEL_DEMOS }, { INTERACTIVES }, grid, { VOXEL_SKSL }, { VOXEL_ASKS }, { checkVoxel }, { VOXEL_WEAVE, withVoxels }, { DECK_MAX_CARDS }, { BLANK }, { drawVoxels }, victory, { looseTris }] = await Promise.all([
   load('src/lib/voxel/sceneById.ts'), load('src/lib/voxel/demos/index.ts'), load('src/lib/voxel/interactive/index.ts'),
   load('src/lib/voxel-native/grid.ts'), load('src/lib/voxel-native/shader.ts'), load('src/lib/voxel-native/asks.ts'),
   load('src/lib/voxel-native/spec.ts'), load('src/lib/voxel-native/weave.ts'), load('src/lib/mobile-lesson/types.ts'), load('src/lib/voxel-native/crop.ts'),
-  load('scripts/voxel-reference.ts'),
+  load('scripts/voxel-reference.ts'), load('src/lib/voxel/victoryScene.ts'), load('src/lib/voxel-native/loose.ts'),
 ]);
 const selftest = process.argv.includes('--selftest');
 
@@ -50,6 +52,13 @@ function fit(sceneOf = (id) => sceneById(id)) {
   }
   return bad;
 }
+/** The finish moves all the time, so it is looked at sixty times a second until it is calm. */
+function finishFit(body = victory.victoryBody) {
+  const g = grid.makeGrid();
+  let worst = 0;
+  for (let t = 0; t < victory.VICTORY.calm + 1; t += 1 / 60) worst = Math.max(worst, grid.fillGrid(g, body(t).voxels).dropped);
+  return worst ? [`the finish loses ${worst} cubes: it is bigger than the grid in src/lib/voxel-native/grid.ts`] : [];
+}
 
 /* ── 2. look ── */
 const LOOK = [['budget-jars', 1], ['net-worth', 6], ['credit-use', 250]];
@@ -57,7 +66,15 @@ const LOOK = [['budget-jars', 1], ['net-worth', 6], ['credit-use', 250]];
 const W = 150, H = 96;
 /** Share of the picture allowed to differ: edges the two round differently. Measured 0.0% to 0.6%. */
 const LOOK_MAX = 0.02;
-async function look(sksl = VOXEL_SKSL) {
+/** How far off each picture is, printed under --shots. */
+const shown = [];
+/** Times in the finish: the burst, the shower at its widest, and cubes bouncing on the floor. */
+const FINISH_AT = [1.3, 1.7, 2.5];
+/** Small cubes are mostly edge, which the two round differently. Measured 4.1% to 7.8%, and 15.5% with the ring drawn too thin. */
+const FINISH_MAX = 0.1;
+/** The grid snaps the trophy and Atlas to whole cells, so the website's picture is drawn that way too; thrown cubes stay between cells in both. */
+const snapped = (all, body) => all.map((v, i) => (i < body ? [Math.round(v[0]), Math.round(v[1]), Math.round(v[2]), ...v.slice(3)] : v));
+async function look(sksl = VOXEL_SKSL, finish = victory.victoryLoose) {
   const require = createRequire(join(ROOT, 'package.json'));
   const bin = join(ROOT, 'node_modules/canvaskit-wasm/bin/');
   const CK = await require('canvaskit-wasm')({ locateFile: (f) => bin + f });
@@ -66,29 +83,40 @@ async function look(sksl = VOXEL_SKSL) {
   if (!fx) return [`the shader does not compile: ${why}`];
   const bad = [];
   const info = (width, height) => ({ width, height, colorType: CK.ColorType.RGBA_8888, alphaType: CK.AlphaType.Unpremul, colorSpace: CK.ColorSpace.SRGB });
-  for (const [id, p] of LOOK) {
-    const s = sceneById(id);
-    const f = s.scene(2, p);
-    const camera = { ...f.camera, unit: (f.camera.unit * W) / s.size[0] };
-    const g = grid.fillGrid(grid.makeGrid(), f.voxels);
+  const shots = [
+    ...LOOK.map(([id, p]) => { const s = sceneById(id), f = s.scene(2, p); return { id, max: LOOK_MAX, w: W, h: H, site: f.voxels, phone: f.voxels, camera: { ...f.camera, unit: (f.camera.unit * W) / s.size[0] }, loose: [] }; }),
+    ...FINISH_AT.map((t) => { const [w, h] = victory.VICTORY_SIZE, body = victory.victoryBody(t); return { id: `the finish at ${t}s`, max: FINISH_MAX, w, h, site: snapped(victory.victoryScene(t).voxels, body.voxels.length), phone: body.voxels, camera: body.camera, loose: finish(t) }; }),
+  ];
+  for (const { id, max, w, h, camera, loose, ...both } of shots) {
+    const g = grid.fillGrid(grid.makeGrid(), both.phone);
     const u = grid.cameraUniforms(camera, 1);
     const cells = CK.MakeImage(info(grid.TEX_W, grid.TEX_H), g.bytes, grid.TEX_W * 4);
     const child = cells.makeShaderOptions(CK.TileMode.Clamp, CK.TileMode.Clamp, CK.FilterMode.Nearest, CK.MipmapMode.None);
-    const surface = CK.MakeSurface(W, H);
+    const surface = CK.MakeSurface(w, h);
+    const canvas = surface.getCanvas();
+    // as voxel-stage.tsx does it: what flies behind, the scene, what flies in front
+    const flat = new CK.Paint();
+    flat.setColor(CK.WHITE);
+    flat.setAntiAlias(false);
+    const tris = looseTris(loose, camera, w, h);
+    const fly = ({ points, colors }) => points.length && canvas.drawVertices(CK.MakeVertices(CK.VertexMode.Triangles, points.flatMap((p) => [p.x, p.y]), null, Float32Array.from(colors.flatMap((c) => [...c]))), CK.BlendMode.Modulate, flat);
     const paint = new CK.Paint();
-    paint.setShader(fx.makeShaderWithChildren([W, H, ...u.trig, u.unit, ...u.target, ...g.min], [child]));
-    surface.getCanvas().drawPaint(paint);
-    const phone = surface.makeImageSnapshot().readPixels(0, 0, info(W, H));
+    paint.setShader(fx.makeShaderWithChildren([w, h, ...u.trig, u.unit, ...u.target, ...g.min], [child]));
+    fly(tris.back);
+    canvas.drawPaint(paint);
+    fly(tris.front);
+    const phone = surface.makeImageSnapshot().readPixels(0, 0, info(w, h));
     let site = null;
-    drawVoxels({ canvas: { width: W, height: H }, createImageData: (w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }), putImageData: (i) => { site = i.data; } }, f.voxels, camera);
+    drawVoxels({ canvas: { width: w, height: h }, createImageData: (a, b) => ({ width: a, height: b, data: new Uint8ClampedArray(a * b * 4) }), putImageData: (i) => { site = i.data; } }, both.site, camera);
     let off = 0, n = 0;
     for (let i = 0; i < site.length; i += 4) {
       if (!site[i + 3] && !phone[i + 3]) continue;
       n++;
       if ([0, 1, 2, 3].some((c) => Math.abs(site[i + c] - phone[i + c]) > 14)) off++;
     }
+    if (process.argv.includes('--shots')) shown.push({ id, off: off / n });
     if (n < 500) bad.push(`${id} drew only ${n} pixels`);
-    else if (off / n > LOOK_MAX) bad.push(`${id}: ${((100 * off) / n).toFixed(1)}% of the phone's picture differs from the website's`);
+    else if (off / n > max) bad.push(`${id}: ${((100 * off) / n).toFixed(1)}% of the phone's picture differs from the website's`);
   }
   return bad;
 }
@@ -191,6 +219,9 @@ if (selftest) {
   const must = (name, bad, want) => { if (!bad.some((b) => want.test(b))) { console.error(`voxel-scene-pin --selftest: "${name}" was not caught`, bad); process.exit(1); } };
   must('a scene too big for the grid', fit((id) => (id === 'net-worth' ? { scene: () => ({ voxels: [[0, 0, 0, '#FFFFFF'], [80, 0, 0, '#FFFFFF']] }) } : { scene: () => ({ voxels: [] }) })), /net-worth loses 1/);
   must('a different light', await look(VOXEL_SKSL.replace('0.52 + 0.48', '0.42 + 0.58')), /differs from the website/);
+  must('a finish too big for the grid', finishFit(() => ({ voxels: [[0, 0, 0, '#FFFFFF'], [0, 60, 0, '#FFFFFF']] })), /finish loses 1/);
+  must('a finish with no shower', await look(VOXEL_SKSL, () => []), /finish at 1.7s.*differs/);
+  must('a shower in the wrong place', await look(VOXEL_SKSL, (t) => victory.victoryLoose(t + 0.12)), /finish at 1.7s.*differs/);
   must('a shader that will not compile', await look(VOXEL_SKSL.replace('half4 main', 'half4 mian')), /does not compile/);
   must('art that moved under a header', blank({ ...BLANK, 'egg-baskets': { ...BLANK['egg-baskets'], under: 60 } }), /off for egg-baskets/);
   must('a missing ask', words({}), /no ask/);
@@ -200,9 +231,10 @@ if (selftest) {
   console.log('voxel-scene-pin --selftest: every broken case was caught');
 } else {
   const [looked, placed, coloured] = await Promise.all([look(), places(), colour()]);
-  const bad = [...fit(), ...looked, ...blank(), ...words(), ...placed.bad, ...coloured];
+  const bad = [...fit(), ...finishFit(), ...looked, ...blank(), ...words(), ...placed.bad, ...coloured];
   for (const b of bad) console.error(`  ${b}`);
   if (bad.length) { console.error(`voxel-scene-pin: ${bad.length} FAILED`); process.exit(1); }
-  console.log(`voxel-scene-pin: ${SCENES.length} scenes fit the grid, ${LOOK.length} match the website's picture, ${Object.values(VOXEL_WEAVE).flat().length} cards sit in ${Object.keys(VOXEL_WEAVE).length} lessons`);
+  console.log(`voxel-scene-pin: ${SCENES.length} scenes fit the grid, ${LOOK.length} and the finish match the website's picture, ${Object.values(VOXEL_WEAVE).flat().length} cards sit in ${Object.keys(VOXEL_WEAVE).length} lessons`);
+  for (const p of shown) console.log(`${p.id}: ${(100 * p.off).toFixed(1)}% differs`);
   if (process.argv.includes('--where')) console.log(placed.where.sort().join('\n'));
 }

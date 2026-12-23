@@ -16,6 +16,7 @@ import { columnAt, Figures, PieceStage, said, useAges, useEasedScene, usePlayer,
 import type { Point } from '@/components/voxel/hands';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
+import { feedback } from '@/lib/feedback';
 import type { Placed, Remark, SortItem, SortSpec } from '@/lib/voxel/interactive/kit';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 
@@ -65,6 +66,7 @@ export function SortPiece({ spec, ...player }: { spec: SortSpec } & PlayerProps)
 
   const place = (id: string) => {
     mark(id);
+    feedback('place');
     setPlaced((p) => (p.includes(id) ? p : [...p, id]));
     setMiss(null);
   };

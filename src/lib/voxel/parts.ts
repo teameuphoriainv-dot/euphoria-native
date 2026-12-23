@@ -189,9 +189,10 @@ export function coinEdge(v: Voxel[], x: number, y: number, z: number) {
  * same layout as the 2D logo), big eyes with a glint in the top two rings, and
  * his floating hands. About 22 wide and 24 tall, centred on (cx, cz) with his
  * lowest ring at y. `blink` closes the eyes to a line; `look` shifts the pupils
- * (-1 left, 0 ahead, 1 right).
+ * (-1 left, 0 ahead, 1 right); `cheer` lifts his left and right hand by that
+ * many voxels.
  */
-export function atlas(v: Voxel[], cx: number, y: number, cz: number, opts: { blink?: boolean; look?: number; dim?: number } = {}) {
+export function atlas(v: Voxel[], cx: number, y: number, cz: number, opts: { blink?: boolean; look?: number; dim?: number; cheer?: [number, number] } = {}) {
   const dim = opts.dim ?? 0;
   const ORCHID = '#B862ED', LIGHT = '#D29BF7', DEEP = '#9A47D8';
   // overlapping loops, like the logo's pinwheel; one colour, the light does the shading
@@ -209,12 +210,12 @@ export function atlas(v: Voxel[], cx: number, y: number, cz: number, opts: { bli
     const ex = cx + Math.round(rx), ey = y + Math.round(ry) - 2, ez = cz + 3;
     for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) {
       if (Math.hypot(i, j) > 2.5) continue;
-      if (opts.blink) { if (j === 0) v.push([ex + i, ey + j, ez, '#1A1523']); continue; }
+      if (opts.blink) { v.push([ex + i, ey + j, ez, j === 0 ? '#1A1523' : mix(LIGHT, BG, dim)]); continue; }
       const pupil = Math.abs(i - look) <= 1 && j >= -1 && j <= 0;
       const glint = i - look === -1 && j === 0;
       v.push([ex + i, ey + j, ez, glint ? '#FFFFFF' : pupil ? '#1A1523' : '#FFFFFF']);
     }
   }
   // floating hands
-  for (const hx of [cx - 12, cx + 11]) for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) v.push([hx + i, y + 8 + j, cz + k, mix(LIGHT, BG, dim)]);
+  [cx - 12, cx + 11].forEach((hx, side) => box(v, hx, y + 8 + (opts.cheer?.[side] ?? 0), cz, 2, 2, 2, mix(LIGHT, BG, dim)));
 }

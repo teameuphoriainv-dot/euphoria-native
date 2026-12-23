@@ -173,9 +173,10 @@ const styles = StyleSheet.create({
   tailLeft: { left: Spacing.four },
   /* For a bubble hanging over a mascot parked at the right edge (the lesson's floating Atlas). */
   tailRight: { right: 17 },
-  // -7, not -9. The tail path is `M0 11 L18 11 L7 0 Z` — its POINT is at x=7, not at the midpoint
-  // of the 18pt box, so pulling back by half the width left the point 2pt off centre.
-  tailCenter: { left: '50%', marginLeft: -7 },
+  // Edge to edge with the tail centred in it, not `left: '50%'`: on a short line under a wide maxWidth the
+  // percentage was taken of the wider box, and the tail hung near the right end (seen 2026-12-22 on the
+  // finish screen). The path's POINT is at x=7 of its 18pt box, so 4pt of padding puts the point on centre.
+  tailCenter: { left: 0, right: 0, alignItems: 'center', paddingLeft: 4 },
   tailBottom: { bottom: -10 },
   tailTop: { top: -10 },
 });
