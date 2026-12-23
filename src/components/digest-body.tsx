@@ -25,6 +25,7 @@ import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
 import { Fonts, FontSize, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { feedback } from '@/lib/feedback';
 import type { DigestChart as ChartSpec, DigestSource } from '@/lib/digest-content';
 
 export type Block =
@@ -296,7 +297,7 @@ export function Blocks({ blocks, charts }: { blocks: Block[]; charts?: Record<st
                     key={s.url}
                     accessibilityRole="link"
                     accessibilityLabel={s.label}
-                    onPress={() => openLink(s.url)}
+                    onPress={() => { feedback('tap'); openLink(s.url); }}
                     style={styles.sourceRow}>
                     <ThemedText type="small" style={[styles.link, { flex: 1, color: theme.textSecondary, textDecorationColor: theme.border }]}>
                       {s.label}

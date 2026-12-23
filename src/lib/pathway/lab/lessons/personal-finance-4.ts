@@ -106,15 +106,16 @@ export const steps: LabStep[] = [
     type: 'lab',
     kind: 'do',
     prompt: 'Her big bank pays just 0.05% on her $7,500: less than $4 a year. Find a savings rate that earns her at least $300 a year.',
-    model: personalFinance[4],
-    at: { fund: 7500, rate: 3 },
-    goal: 'fund == 7500 && fund*rate/100 >= 300',
+    // Her fund is given, so it is not a slider here: moved to $8,000, a rate that earns $320 used to be refused.
+    model: { ...personalFinance[4], sliders: personalFinance[4].sliders.filter((s) => s.key !== 'fund'), consts: { ...personalFinance[4].consts, fund: 7500 } },
+    at: { rate: 3 },
+    goal: 'fund*rate/100 >= 300',
     hints: [
-      'Keep the fund at $7,500 and slide the rate up.',
+      'Slide the rate up and watch the interest in year one.',
       '$300 out of $7,500 is 4%.',
     ],
     solve: { rate: 4 },
-    done: 'At 4%, her $7,500 earns $300 a year instead of less than $4. Same money, same safety: both kinds of account are insured by the government.',
+    done: 'At 4% or more, her $7,500 earns at least $300 a year instead of less than $4. Same money, same safety: both kinds of account are insured by the government.',
   },
   {
     type: 'lab',

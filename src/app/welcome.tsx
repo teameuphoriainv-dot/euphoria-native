@@ -43,6 +43,7 @@ import { ThemedText } from '@/components/themed-text';
 import { SlabButton } from '@/components/ui/button';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { feedback } from '@/lib/feedback';
 import { bolt as boltSprite, chartUp as chartSprite, coin as coinSprite, PixelSpriteView, star as starSprite, type PixelSprite } from '@/lib/pixel';
 import { Duration } from '@/shared/motion/tokens';
 
@@ -192,7 +193,7 @@ export default function Welcome() {
           never under it, and Atlas gets his own taps back once the scene is still. */}
       {!finished ? (
         <Pressable
-          onPress={skip}
+          onPress={() => { feedback('tap'); skip(); }}
           style={StyleSheet.absoluteFill}
           accessibilityRole="button"
           accessibilityLabel="Skip the introduction"

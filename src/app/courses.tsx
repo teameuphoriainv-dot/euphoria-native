@@ -80,7 +80,7 @@ export default function Courses() {
       <AmbientBackground starCount={45} />
 
       <View style={styles.header}>
-        <SpringPressable haptic={false} scaleTo={0.85} onPress={() => router.back()} style={styles.back} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">
+        <SpringPressable scaleTo={0.85} onPress={() => router.back()} style={styles.back} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">
           <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
         </SpringPressable>
         <ThemedText type="title" style={{ fontSize: FontSize.titleSm }}>Courses</ThemedText>
@@ -90,7 +90,7 @@ export default function Courses() {
         {TIERS.map((t) => {
           const active = t.tier === tier;
           return (
-            <SpringPressable key={t.tier} haptic={false} scaleTo={0.94} onPress={() => jump(t.tier)}>
+            <SpringPressable key={t.tier} scaleTo={0.94} onPress={() => jump(t.tier)}>
               <View style={[styles.chip, { borderColor: active ? theme.primary : theme.border, backgroundColor: active ? theme.primary + '24' : 'transparent' }]}>
                 <ThemedText type="smallBold" style={{ color: active ? theme.text : theme.mutedForeground, fontSize: FontSize.small }}>{t.label}</ThemedText>
               </View>

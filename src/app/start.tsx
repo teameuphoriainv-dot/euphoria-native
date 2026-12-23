@@ -213,7 +213,7 @@ export default function Start() {
       <View style={styles.footer}>
         <RiseIn delay={420}>
           <SlabButton label={guide ? "Read today's guide" : 'Start your first lesson'} loading={lesson === undefined} full onPress={begin} />
-          <SpringPressable haptic={false} onPress={later} style={styles.later} accessibilityRole="button" accessibilityLabel="Maybe later">
+          <SpringPressable onPress={later} style={styles.later} accessibilityRole="button" accessibilityLabel="Maybe later">
             <ThemedText type="bodyMedium" themeColor="mutedForeground">Maybe later</ThemedText>
           </SpringPressable>
         </RiseIn>

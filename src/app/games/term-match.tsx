@@ -146,7 +146,7 @@ export default function TermMatch() {
     <SafeAreaView style={styles.safe}>
       <AmbientBackground starCount={35} />
       <View style={styles.header}>
-        <SpringPressable haptic={false} scaleTo={0.85} onPress={() => router.back()} style={styles.back} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">
+        <SpringPressable scaleTo={0.85} onPress={() => router.back()} style={styles.back} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">
           <UIcon name="close" size={22} color={theme.mutedForeground} />
         </SpringPressable>
         <PixelSpriteView sprite={lightbulb} size={26} />

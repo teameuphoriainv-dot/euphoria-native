@@ -47,7 +47,6 @@ export function ProfileButton() {
 
   return (
     <SpringPressable
-      haptic={false}
       scaleTo={0.92}
       onPress={() => { router.push('/you'); }}
       hitSlop={8}

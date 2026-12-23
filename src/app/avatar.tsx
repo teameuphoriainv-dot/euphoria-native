@@ -137,7 +137,6 @@ export default function AvatarPicker() {
 
       <View style={styles.header}>
         <SpringPressable
-          haptic={false}
           scaleTo={0.85}
           onPress={() => router.back()}
           hitSlop={10}

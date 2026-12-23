@@ -210,7 +210,7 @@ export default function Money2048() {
       <AmbientBackground starCount={30} />
 
       <View style={styles.header}>
-        <SpringPressable haptic={false} scaleTo={0.85} onPress={() => { router.back(); }} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">
+        <SpringPressable scaleTo={0.85} onPress={() => { router.back(); }} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">
           <UIcon name="close" size={22} color={theme.mutedForeground} />
         </SpringPressable>
         <PixelSpriteView sprite={stackCash} size={26} />

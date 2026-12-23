@@ -83,8 +83,8 @@ export function VoxelCard({ spec, onWorked }: { spec: VoxelSpec; onWorked: () =>
     return () => { live = false; clearTimeout(id); stop(); };
   }, [ready, ask, setPhase, showOne, stop]);
 
+  /** Silent: every press on the piece runs it, and each of those already has its own buzz. */
   const takeOver = useCallback(() => {
-    feedback('tap');
     stop();
     setPhase((p) => (p === 'watch' ? 'yours' : p));
   }, [stop, setPhase]);
@@ -131,7 +131,7 @@ export function VoxelCard({ spec, onWorked }: { spec: VoxelSpec; onWorked: () =>
             <View style={styles.head}>
               <ThemedText style={[styles.label, solved && styles.right, wrong && styles.wrong]} maxFontSizeMultiplier={1.4}>{label}</ThemedText>
               {phase === 'watch' ? (
-                <Pressable onPress={takeOver} hitSlop={14} accessibilityRole="button"><ThemedText style={styles.link} maxFontSizeMultiplier={1.4}>I’ll do it</ThemedText></Pressable>
+                <Pressable onPress={() => { feedback('tap'); takeOver(); }} hitSlop={14} accessibilityRole="button"><ThemedText style={styles.link} maxFontSizeMultiplier={1.4}>I’ll do it</ThemedText></Pressable>
               ) : canHelp ? (
                 <Pressable onPress={() => { feedback('tap'); void showOne(false); }} hitSlop={14} accessibilityRole="button"><ThemedText style={styles.link} maxFontSizeMultiplier={1.4}>Show me one</ThemedText></Pressable>
               ) : null}

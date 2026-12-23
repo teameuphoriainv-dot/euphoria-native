@@ -72,7 +72,7 @@ export default function CompoundLab() {
     <SafeAreaView edges={['top']} style={styles.safe}>
       <AmbientBackground starCount={30} glow={false} />
       <View style={styles.content}>
-        <SpringPressable haptic={false} onPress={() => router.back()} style={styles.back}>
+        <SpringPressable onPress={() => router.back()} style={styles.back}>
           <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
           {/* "Explore" named a section that does not exist — this is reached from a lesson step. */}
           <ThemedText type="small" themeColor="mutedForeground">Back</ThemedText>

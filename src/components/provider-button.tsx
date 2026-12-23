@@ -59,7 +59,6 @@ export function ProviderButton({
 
   return (
     <SpringPressable
-      haptic={false}
       scaleTo={0.98}
       onPress={onPress}
       disabled={disabled}

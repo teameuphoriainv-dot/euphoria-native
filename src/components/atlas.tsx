@@ -4,6 +4,7 @@
  * the logo as an inner <Image>, whites + expression pupils drawn on top at the EXACT web
  * coords. Body spins on tap (eyes stay upright); idle blink; 6 expressions.
  */
+import { feedback } from '@/lib/feedback';
 import { useIsFocused } from 'expo-router';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
@@ -888,7 +889,7 @@ export function Atlas({
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={accessibilityHint}
       hitSlop={onPress ? 4 : undefined}
-      onPress={handlePress}>
+      onPress={() => { feedback('tap'); handlePress(); }}>
       <Animated.View style={wrapStyle}>
         <Animated.View style={breathStyle}>{svg}</Animated.View>
       </Animated.View>

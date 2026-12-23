@@ -18,6 +18,7 @@ import { ThemedText } from '@/components/themed-text';
 import { SlabButton } from '@/components/ui/button';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { feedback } from '@/lib/feedback';
 import { useApp } from '@/lib/store';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { childDelay } from '@/shared/motion/step-transition';
@@ -116,7 +117,7 @@ export default function WidgetTutorial() {
           style={styles.skip}
           accessibilityRole="button"
           accessibilityLabel={step === 0 ? 'Not now' : 'Back'}
-          onPress={() => {
+          onPress={() => { feedback('tap');
             if (step === 0) router.back();
             else setStep((n) => n - 1);
           }}>

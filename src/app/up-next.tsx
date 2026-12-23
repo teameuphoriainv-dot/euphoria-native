@@ -143,7 +143,7 @@ export default function UpNext() {
       <View style={styles.footer}>
         <RiseIn delay={320}>
           <SlabButton label={label} full onPress={start} accessibilityLabel={`Start lesson ${String(next.num)}, ${next.title}`} />
-          <SpringPressable haptic={false} onPress={notNow} style={styles.later} accessibilityRole="button" accessibilityLabel="Not now">
+          <SpringPressable onPress={notNow} style={styles.later} accessibilityRole="button" accessibilityLabel="Not now">
             <ThemedText type="bodyMedium" themeColor="mutedForeground">Not now</ThemedText>
           </SpringPressable>
         </RiseIn>

@@ -5468,10 +5468,10 @@ const lessons: PathwayLesson[] = [
   L(20,'When Your Feed Picks Stocks',40,[
     hookOpener(
       'When Your Feed Picks Stocks',
-      'In one week of 2021, a stock forum grew from 1.8 million to 9.8 million people. GameStop shot up 1,600%.',
+      'In January 2021, a stock forum grew from 2 million to 6 million people in five days. GameStop shot up 1,600% that month.',
       'Learn one simple rule that beats the hype.',
       'Timeline of WallStreetBets membership growth vs. GameStop price in January 2021',
-      { type: 'bars', title: 'One Forum, One Week', items: [{ label: 'Before', value: 1.8, displayValue: '1.8 million', sprite: 'phone', explain: 'A busy place, but most people had never heard of it.' }, { label: 'A week later', value: 9.8, displayValue: '9.8 million', sprite: 'crowd', explain: 'Most of these people showed up after the price had already jumped.' }], footer: 'Most people arrived late', sentiment: 'negative' }
+      { type: 'bars', title: 'One Forum, Five Days', items: [{ label: 'Before', value: 2.06, displayValue: '2 million', sprite: 'phone', explain: 'A busy place, but most people had never heard of it.' }, { label: 'Five days later', value: 6.2, displayValue: '6 million', sprite: 'crowd', explain: 'Most of these people showed up after the price had already jumped.' }], footer: 'Most people arrived late', sentiment: 'negative' }
     ),
     stakesCard(
       { label: 'Social Media-Driven Investor', detail: 'Gets stock ideas from TikTok, buys based on Reddit hype, panic-sells on Twitter crashes. Every bias we\'ve studied is amplified 100x by algorithmic feeds designed to maximize engagement, not returns.' },
@@ -5565,7 +5565,7 @@ const lessons: PathwayLesson[] = [
     fb('After you see a hot stock post, wait ___ hours before you do anything.', ['4', '24', '48', '72'], 2),
     tr('How Does Your Phone Trick You?', [
       ['Confirmation Bias', 'Your feed shows you more of what you already agree with', { stat: 'You only hear one side', sprite: 'lock' }],
-      ['Herd Behavior', 'If thousands are buying, it feels safe to buy too', { stat: '8 million new members in 7 days', sprite: 'crowd' }],
+      ['Herd Behavior', 'If thousands are buying, it feels safe to buy too', { stat: '4 million new members in 5 days', sprite: 'crowd' }],
       ['FOMO', 'Other people’s wins make sitting still feel awful', { stat: 'GameStop was up 1,600%', sprite: 'bolt' }],
       ['Survivorship Bias', 'Winners post their screenshots, and losers stay quiet', { stat: 'You never see the losses', sprite: 'trophy' }],
       ['Attention Cascade', 'Posts bring buyers, buyers push the price up, and that brings more posts', { stat: '10 million people overnight', sprite: 'bank-run' }]

@@ -94,7 +94,6 @@ export default function News() {
       <AmbientBackground starCount={24} glow={false} />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <SpringPressable
-          haptic={false}
           onPress={() => router.back()}
           style={styles.back}
           accessibilityRole="button"

@@ -46,6 +46,7 @@ import { DismissalOfferSheet } from '@/components/dismissal-offer-sheet';
 import { SlabButton } from '@/components/ui/button';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { feedback } from '@/lib/feedback';
 import { Ev, track } from '@/lib/analytics';
 import { dismissalOfferAvailable } from '@/lib/dismissal-offer';
 import { IAP_ENABLED } from '@/lib/purchases';
@@ -237,7 +238,7 @@ export function GateSheet({
         style={[styles.scrim, { backgroundColor: theme.background + '99' }]}
         accessibilityRole="button"
         accessibilityLabel="Dismiss"
-        onPress={dismiss}
+        onPress={() => { feedback('tap'); dismiss(); }}
       />
       </Animated.View>
       <Animated.View style={[styles.dock, sheet]} pointerEvents="box-none">
@@ -253,7 +254,7 @@ export function GateSheet({
             hitSlop={12}
             accessibilityRole="button"
             accessibilityLabel="Close"
-            onPress={dismiss}>
+            onPress={() => { feedback('tap'); dismiss(); }}>
             <UIcon name="close" size={18} color={theme.textSecondary} />
           </Pressable>
 
@@ -289,7 +290,7 @@ export function GateSheet({
             hitSlop={8}
             accessibilityRole="button"
             accessibilityLabel="Why isn't Euphoria free?"
-            onPress={onWhyNotFree}>
+            onPress={() => { feedback('tap'); onWhyNotFree(); }}>
             <ThemedText type="small" themeColor="mutedForeground">
               Why isn&apos;t Euphoria free?
             </ThemedText>

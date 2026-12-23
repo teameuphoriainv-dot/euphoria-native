@@ -19,6 +19,7 @@ import { SlabButton } from '@/components/ui/button';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import type { AtlasExpression } from '@/components/atlas';
+import { feedback } from '@/lib/feedback';
 import { WIDGET_ASKS, type WidgetAskVariant } from '@/lib/widget-ask';
 import { useSheetEntrance } from '@/shared/motion/sheet-entrance';
 
@@ -52,7 +53,7 @@ export function WidgetPromo({
         style={[styles.scrim, { backgroundColor: theme.background + '99' }]}
         accessibilityRole="button"
         accessibilityLabel="Dismiss"
-        onPress={onDismiss}
+        onPress={() => { feedback('tap'); onDismiss(); }}
       />
       </Animated.View>
       <Animated.View style={[styles.dock, sheet]} pointerEvents="box-none">
@@ -93,7 +94,7 @@ export function WidgetPromo({
             style={styles.notNow}
             accessibilityRole="button"
             accessibilityLabel="Not now"
-            onPress={onDismiss}>
+            onPress={() => { feedback('tap'); onDismiss(); }}>
             <ThemedText type="small" themeColor="mutedForeground">
               Not now
             </ThemedText>

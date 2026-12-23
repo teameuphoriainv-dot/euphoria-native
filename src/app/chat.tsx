@@ -52,6 +52,7 @@ import { AmbientBackground } from '@/components/ambient-background';
 import { Atlas } from '@/components/atlas';
 import { DismissalOfferSheet } from '@/components/dismissal-offer-sheet';
 import { GateSheet } from '@/components/gate-sheet';
+import { feedback } from '@/lib/feedback';
 import { Ev, track } from '@/lib/analytics';
 import { dismissalOfferAvailable } from '@/lib/dismissal-offer';
 import { IAP_ENABLED } from '@/lib/purchases';
@@ -318,7 +319,7 @@ export default function ChatScreen() {
       <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
         <AmbientBackground starCount={24} />
         <View style={[styles.header, { borderBottomColor: theme.border }]}>
-          <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel="Close chat">
+          <Pressable onPress={() => { feedback('tap'); router.back(); }} hitSlop={12} accessibilityRole="button" accessibilityLabel="Close chat">
             <UIcon name="close" size={22} color={theme.mutedForeground} />
           </Pressable>
           <View style={styles.headerText}>
@@ -335,7 +336,7 @@ export default function ChatScreen() {
         <View style={styles.expiredFooter}>
           <SlabButton label="See Euphoria Pro" full onPress={() => router.push('/onboarding?step=paywall')} />
           <Pressable
-            onPress={leaveWall}
+            onPress={() => { feedback('tap'); leaveWall(); }}
             style={styles.expiredOut}
             accessibilityRole="button"
             accessibilityLabel="Not now">
@@ -369,7 +370,7 @@ export default function ChatScreen() {
           showing a bare screen title. */}
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
         <Pressable
-          onPress={() => router.back()}
+          onPress={() => { feedback('tap'); router.back(); }}
           hitSlop={12}
           accessibilityRole="button"
           accessibilityLabel="Close chat"
@@ -391,7 +392,7 @@ export default function ChatScreen() {
         {!isPro && !expired &&
           (remaining <= WARN_AT ? (
             <Pressable
-              onPress={() => router.push('/onboarding?step=paywall')}
+              onPress={() => { feedback('tap'); router.push('/onboarding?step=paywall'); }}
               hitSlop={8}
               accessibilityRole="button"
               accessibilityLabel={`${remaining} questions left. Go Pro for unlimited.`}
@@ -441,7 +442,7 @@ export default function ChatScreen() {
                 {STARTERS.map((s) => (
                   <Pressable
                     key={s}
-                    onPress={() => send(s)}
+                    onPress={() => { feedback('tap'); send(s); }}
                     style={[styles.starter, { backgroundColor: theme.card, borderColor: theme.border }]}
                     accessibilityRole="button"
                     accessibilityLabel={s}
@@ -494,7 +495,7 @@ export default function ChatScreen() {
               {FOLLOW_UPS.map((f) => (
                 <Pressable
                   key={f}
-                  onPress={() => send(f)}
+                  onPress={() => { feedback('tap'); send(f); }}
                   style={[styles.chip, styles.chipInline, { backgroundColor: theme.card, borderColor: theme.border }]}
                   accessibilityRole="button"
                   accessibilityLabel={f}
@@ -504,7 +505,7 @@ export default function ChatScreen() {
               ))}
               {/* "Ask again" — verbatim from Gauth, which keeps it on every answer. */}
               <Pressable
-                onPress={regenerate}
+                onPress={() => { feedback('tap'); regenerate(); }}
                 style={[styles.chip, styles.chipInline, styles.chipIcon, { backgroundColor: theme.card, borderColor: theme.border }]}
                 accessibilityRole="button"
                 accessibilityLabel="Ask again"
@@ -518,7 +519,7 @@ export default function ChatScreen() {
               in the header — both, not either. Only after a real reply, so it never greets you. */}
           {!isPro && !exhausted && remaining <= WARN_AT && !pending && turns.length > 0 && (
             <Pressable
-              onPress={() => router.push('/onboarding?step=paywall')}
+              onPress={() => { feedback('tap'); router.push('/onboarding?step=paywall'); }}
               style={[styles.warnBanner, { backgroundColor: theme.primary + '14', borderColor: theme.primary + '3A' }]}
               accessibilityRole="button"
               accessibilityLabel={`${remaining} free questions left. Go Pro for unlimited.`}
@@ -569,7 +570,7 @@ export default function ChatScreen() {
             {lessonModes.map((mode) => (
               <Pressable
                 key={mode}
-                onPress={() => send(mode)}
+                onPress={() => { feedback('tap'); send(mode); }}
                 disabled={pending}
                 style={[
                   styles.lessonMode,
@@ -598,7 +599,7 @@ export default function ChatScreen() {
             onSubmitEditing={() => send(draft)}
           />
           <Pressable
-            onPress={() => send(draft)}
+            onPress={() => { feedback('tap'); send(draft); }}
             disabled={!draft.trim() || pending || exhausted}
             hitSlop={10}
             style={[styles.sendBtn, { backgroundColor: theme.primary, opacity: !draft.trim() || pending || exhausted ? 0.4 : 1 }]}

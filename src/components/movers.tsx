@@ -58,7 +58,6 @@ export function Movers() {
           {(['gainers', 'losers'] as const).map((d) => (
             <SpringPressable
               key={d}
-              haptic={false}
               scaleTo={0.94}
               onPress={() => setDir(d)}
               accessibilityRole="button"

@@ -161,7 +161,6 @@ export function PortfolioChart() {
           return (
             <SpringPressable
               key={r.key}
-              haptic={false}
               scaleTo={0.92}
               onPress={() => setRangeKey(r.key)}
               accessibilityRole="button"

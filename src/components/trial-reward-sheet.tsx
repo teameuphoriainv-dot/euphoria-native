@@ -48,6 +48,7 @@ import { SlabButton } from '@/components/ui/button';
 import { UIcon } from '@/components/ui-icon';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { feedback } from '@/lib/feedback';
 import { Ev, track } from '@/lib/analytics';
 import { useApp } from '@/lib/store';
 import { useSheetEntrance } from '@/shared/motion/sheet-entrance';
@@ -93,7 +94,7 @@ export function TrialRewardSheet({
         style={[styles.scrim, { backgroundColor: theme.background + '99' }]}
         accessibilityRole="button"
         accessibilityLabel="Dismiss"
-        onPress={dismiss}
+        onPress={() => { feedback('tap'); dismiss(); }}
       />
       </Animated.View>
       <Animated.View style={[styles.dock, sheet]} pointerEvents="box-none">
@@ -110,7 +111,7 @@ export function TrialRewardSheet({
             hitSlop={12}
             accessibilityRole="button"
             accessibilityLabel="Close"
-            onPress={dismiss}>
+            onPress={() => { feedback('tap'); dismiss(); }}>
             <UIcon name="close" size={18} color={theme.textSecondary} />
           </Pressable>
 
@@ -131,7 +132,7 @@ export function TrialRewardSheet({
             hitSlop={8}
             accessibilityRole="button"
             accessibilityLabel="Not now"
-            onPress={dismiss}>
+            onPress={() => { feedback('tap'); dismiss(); }}>
             <ThemedText type="small" themeColor="mutedForeground">
               Not now
             </ThemedText>

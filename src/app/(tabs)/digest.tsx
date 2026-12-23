@@ -223,7 +223,7 @@ function DoneCard({ post, streak, fresh = false }: { post: ExtraPost; streak: nu
         </View>
       </View>
 
-      <SpringPressable haptic={false} onPress={() => router.push(`/digest/${post.slug}`)}>
+      <SpringPressable onPress={() => router.push(`/digest/${post.slug}`)}>
         <View style={[styles.doneRead, { borderColor: theme.border }]}>
           <Hero post={post} size={40} />
           <ThemedText type="bodyMedium" maxFontSizeMultiplier={1.6} style={{ flex: 1, lineHeight: 20 }} numberOfLines={2}>

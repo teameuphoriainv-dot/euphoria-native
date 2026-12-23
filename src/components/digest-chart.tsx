@@ -32,6 +32,7 @@ import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
 import { Fonts, FontSize, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { feedback } from '@/lib/feedback';
 import type { DigestChart as ChartSpec } from '@/lib/digest-content';
 
 /*
@@ -274,7 +275,7 @@ export function DigestChart({ spec }: { spec: ChartSpec }) {
             <HorizontalBars spec={spec} progress={progress} ink={ink} track={theme.muted} />
           ) : (
             <Pressable
-              onPress={(e) => onTap(e.nativeEvent.locationX)}
+              onPress={(e) => { feedback('tap'); onTap(e.nativeEvent.locationX); }}
               accessible
               accessibilityRole="image"
               accessibilityLabel={`${spec.title}. The figures are listed under Show the numbers.`}>
@@ -403,7 +404,7 @@ export function DigestChart({ spec }: { spec: ChartSpec }) {
         </View>
 
         <Pressable
-          onPress={() => setShowTable((v) => !v)}
+          onPress={() => { feedback('tap'); setShowTable((v) => !v); }}
           accessibilityRole="button"
           accessibilityState={{ expanded: showTable }}
           style={styles.toggle}>

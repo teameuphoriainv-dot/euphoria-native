@@ -114,7 +114,7 @@ export default function League() {
       <AmbientBackground starCount={40} />
 
       <View style={styles.header}>
-        <SpringPressable haptic={false} scaleTo={0.85} onPress={() => router.back()} style={styles.back} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">
+        <SpringPressable scaleTo={0.85} onPress={() => router.back()} style={styles.back} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">
           <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
         </SpringPressable>
       </View>
@@ -184,7 +184,7 @@ export default function League() {
       <View style={styles.tabs} onLayout={(e) => setTabsW(e.nativeEvent.layout.width)}>
         <TabIndicator index={tab === 'league' ? 0 : 1} width={Math.max(0, tabsW - Spacing.three * 2) / 2} color={theme.primary} />
         {(['league', 'friends'] as const).map((t) => (
-          <SpringPressable key={t} haptic={false} onPress={() => setTab(t)} style={{ flex: 1 }}>
+          <SpringPressable key={t} onPress={() => setTab(t)} style={{ flex: 1 }}>
             <View style={[styles.tab, { borderBottomColor: 'transparent' }]}>
               <ThemedText type="smallBold" themeColor={tab === t ? 'text' : 'mutedForeground'}>
                 {t === 'league' ? 'League' : 'Friends'}

@@ -25,7 +25,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, wri
 import { dirname, join, relative } from 'node:path';
 
 /** The web commit the app's voxel scenes were last taken from. */
-const PINNED = '2941378a9d864588370594446cb4034b1f7de47e';
+const PINNED = '09d533445770155481f2b0bbca01dcbd0b4a03cf';
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };

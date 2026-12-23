@@ -111,7 +111,6 @@ export default function Search() {
 
       <View style={styles.head}>
         <SpringPressable
-          haptic={false}
           onPress={() => router.back()}
           hitSlop={10}
           accessibilityRole="button"

@@ -35,6 +35,7 @@ import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
 import { Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { feedback } from '@/lib/feedback';
 import { deleteServerAccount } from '@/lib/auth';
 import { setAnalyticsConsent } from '@/lib/analytics';
 import { SlabButton } from '@/components/ui/button';
@@ -105,7 +106,7 @@ function Row({
   );
   if (!onPress) return body;
   return (
-    <SpringPressable haptic={false} onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>
+    <SpringPressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>
       {body}
     </SpringPressable>
   );
@@ -132,7 +133,8 @@ function ToggleRow({
   return (
     <SpringPressable
       haptic={false}
-      onPress={() => onValueChange(!value)}
+      // After the change, not before: turning Haptics ON answers with a tap, and turning it off is quiet.
+      onPress={() => { onValueChange(!value); feedback('tap'); }}
       accessibilityRole="switch"
       accessibilityLabel={label}
       accessibilityState={{ checked: value }}
@@ -178,7 +180,7 @@ function AccountSection({ forceBillingIssue = false }: { forceBillingIssue?: boo
             Wording is deliberately not alarming: the overwhelming majority of these are an expired
             card, not a failed human. COPY IS UNAPPROVED (§20). */}
         {(billingIssue || forceBillingIssue) && (
-          <Pressable onPress={openManageSubscriptions} accessibilityRole="button" accessibilityLabel="Fix payment method">
+          <Pressable onPress={() => { feedback('tap'); openManageSubscriptions(); }} accessibilityRole="button" accessibilityLabel="Fix payment method">
             <View style={[styles.billingIssue, { backgroundColor: theme.cardElevated, borderColor: theme.warning }]}>
               <UIcon name="bell" size={18} color={theme.warning} />
               <View style={{ flex: 1, gap: 2 }}>
@@ -535,7 +537,6 @@ function PreferencesSection() {
         * screenshot the number.
         */}
       <SpringPressable
-        haptic={false}
         onPress={() => { setPerfHud(!perfHud); }}
         accessibilityRole="switch"
         accessibilityState={{ checked: perfHud }}
@@ -558,7 +559,6 @@ function PreferencesSection() {
         return (
           <SpringPressable
             key={t.key}
-            haptic={false}
             onPress={() => setThemePref(t.key)}
             accessibilityRole="radio"
             accessibilityState={{ selected: on }}
@@ -582,7 +582,7 @@ function PreferencesSection() {
     </Section>
     <Section title="SOUND & HAPTICS">
       <ToggleRow label="Sound effects" sub="Chimes for answers and rewards." value={soundOn} onValueChange={(v) => setProfile({ soundOn: v })} />
-      <ToggleRow label="Haptics" sub="Taps you feel on answers and rewards." value={hapticsOn} onValueChange={(v) => setProfile({ hapticsOn: v })} last />
+      <ToggleRow label="Haptics" sub="Taps you feel on buttons, answers and rewards." value={hapticsOn} onValueChange={(v) => setProfile({ hapticsOn: v })} last />
     </Section>
     <Section title="DAILY GOAL">
       {GOALS.map((g, i) => {
@@ -590,7 +590,6 @@ function PreferencesSection() {
         return (
           <SpringPressable
             key={g.minutes}
-            haptic={false}
             onPress={() => setProfile({ dailyMinutes: g.minutes })}
             accessibilityRole="radio"
             accessibilityState={{ selected: on }}
@@ -627,7 +626,6 @@ export default function SettingsSection() {
     <SafeAreaView edges={['top']} style={styles.safe}>
       <AmbientBackground starCount={25} glow={false} />
       <SpringPressable
-        haptic={false}
         onPress={() => router.back()}
         style={styles.back}
         accessibilityRole="button"

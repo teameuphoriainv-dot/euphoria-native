@@ -511,7 +511,6 @@ export default function Auth() {
         {AUTH_ENABLED ? (
           <View style={styles.modeRow}>
             <SpringPressable
-              haptic={false}
               hitSlop={12}
               style={styles.modeAction}
               onPress={() => {
@@ -531,7 +530,6 @@ export default function Auth() {
             </SpringPressable>
             {mode === 'signin' && (
               <SpringPressable
-                haptic={false}
                 hitSlop={12}
                 style={styles.modeAction}
                 onPress={() => { Keyboard.dismiss(); forgot(); }}
@@ -542,7 +540,7 @@ export default function Auth() {
             )}
           </View>
         ) : (
-          <SpringPressable haptic={false} onPress={resume} accessibilityRole="button" accessibilityLabel="Sign back in" style={styles.signin}>
+          <SpringPressable onPress={resume} accessibilityRole="button" accessibilityLabel="Sign back in" style={styles.signin}>
             {/* "Existing user? Sign in" implied ACCOUNT RECOVERY. There is none — a returning user
                 on a new phone signs in and gets an empty account, because there was never an account.
                 The only real journey through here is somebody who signed out on THIS device (you.tsx

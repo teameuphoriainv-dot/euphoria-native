@@ -81,7 +81,6 @@ export function AskAtlasButton({ topic, context }: { topic?: string; context?: A
 
   return (
     <SpringPressable
-      haptic={false}
       scaleTo={reduced ? 1 : 0.9}
       onPress={() => { open(topic, context); }}
       hitSlop={4}
@@ -180,7 +179,6 @@ export function AskAtlasRow({ topic, label, context }: { topic?: string; label?:
   const theme = useTheme();
   return (
     <SpringPressable
-      haptic={false}
       onPress={() => open(topic, context)}
       accessibilityRole="button"
       accessibilityLabel={label ?? (topic ? `Ask Atlas about ${topic}` : 'Ask Atlas')}

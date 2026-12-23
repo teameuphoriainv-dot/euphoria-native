@@ -61,7 +61,7 @@ export default function BudgetBalancer() {
       <SafeAreaView style={styles.safe}>
         <AmbientBackground />
         <View style={styles.header}>
-          <SpringPressable haptic={false} scaleTo={0.85} onPress={() => { router.back(); }}
+          <SpringPressable scaleTo={0.85} onPress={() => { router.back(); }}
             accessibilityRole="button" accessibilityLabel="Back to games">
             <UIcon name="chevronLeft" size={26} color={theme.text} />
           </SpringPressable>
@@ -245,7 +245,7 @@ function Run({ onRestart, qaOver }: { onRestart: () => void; qaOver: boolean }) 
     <SafeAreaView style={styles.safe}>
       <AmbientBackground />
       <View style={styles.header}>
-        <SpringPressable haptic={false} scaleTo={0.85} onPress={() => { router.back(); }}
+        <SpringPressable scaleTo={0.85} onPress={() => { router.back(); }}
           accessibilityRole="button" accessibilityLabel="Back to games">
           <UIcon name="chevronLeft" size={26} color={theme.text} />
         </SpringPressable>

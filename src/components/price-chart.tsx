@@ -315,7 +315,6 @@ export function PriceChart({
           return (
             <SpringPressable
               key={r}
-              haptic={false}
               scaleTo={0.92}
               onPress={() => setRange(r)}
               accessibilityRole="button"

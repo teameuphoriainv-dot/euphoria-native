@@ -458,7 +458,6 @@ function AvatarStep() {
           return (
             <SpringPressable
               key={a.id}
-              haptic={false}
               scaleTo={0.92}
               onPress={() => { setAvatarId(a.id); }}
               accessibilityRole="button"
@@ -1573,7 +1572,7 @@ export default function Onboarding() {
             * the failure is usually a flaky network.
             */}
           {IAP_ENABLED ? (
-            <SpringPressable haptic={false} onPress={retryOffers} accessibilityRole="button" accessibilityLabel="Try again">
+            <SpringPressable onPress={retryOffers} accessibilityRole="button" accessibilityLabel="Try again">
               <ThemedText type="small" maxFontSizeMultiplier={PAYWALL_MAX_FONT_SCALE} style={[styles.fine, { color: theme.iconLilac }]}>Try again</ThemedText>
             </SpringPressable>
           ) : null}
@@ -1610,7 +1609,6 @@ export default function Onboarding() {
             * 26 + 18 = 44 at the default size, 45.7 at AX5. Pinned by scripts/paywall-layout-pin.mjs.
             */}
           <SpringPressable
-            haptic={false}
             onPress={dismissPaywall}
             /* NO tight variant here: maybeLaterTight cut paddingTop to 4, and 4 + lineHeight 18 +
                hitSlop 18 is a 40pt target, under the 44pt floor in CONSTITUTION 5.10. The 4pt it
@@ -1628,7 +1626,6 @@ export default function Onboarding() {
               44pt target is bought below the row instead, into the footer's bottom padding. */}
           <View style={[styles.legalRow, paywallTight && styles.legalRowTight]}>
             <SpringPressable
-              haptic={false}
               onPress={() => openLegal(LEGAL.terms)}
               style={styles.legalAction}
               hitSlop={{ top: 4, bottom: 22 }}
@@ -1638,7 +1635,6 @@ export default function Onboarding() {
             </SpringPressable>
             <ThemedText type="small" themeColor="mutedForeground" maxFontSizeMultiplier={PAYWALL_MAX_FONT_SCALE} style={styles.legalDot}>·</ThemedText>
             <SpringPressable
-              haptic={false}
               onPress={() => openLegal(LEGAL.privacy)}
               style={styles.legalAction}
               hitSlop={{ top: 4, bottom: 22 }}
@@ -1648,7 +1644,6 @@ export default function Onboarding() {
             </SpringPressable>
             <ThemedText type="small" themeColor="mutedForeground" maxFontSizeMultiplier={PAYWALL_MAX_FONT_SCALE} style={styles.legalDot}>·</ThemedText>
             <SpringPressable
-              haptic={false}
               onPress={restore}
               style={styles.legalAction}
               hitSlop={{ top: 4, bottom: 22 }}

@@ -299,7 +299,6 @@ export function AtlasTour() {
           * nothing to skip anyway: the label is the whole line from the first frame.
           */}
         <SpringPressable
-          haptic={false}
           scaleTo={1}
           accessible={false}
           onPress={() => setSkipKey((n) => n + 1)}
@@ -309,7 +308,6 @@ export function AtlasTour() {
 
         <View style={styles.controls}>
           <SpringPressable
-            haptic={false}
             onPress={finish}
             style={styles.skip}
             hitSlop={{ top: 13, bottom: 13, left: 8, right: 8 }}

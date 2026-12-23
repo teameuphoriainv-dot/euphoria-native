@@ -459,7 +459,6 @@ export function BackChevron({ onPress }: { onPress?: () => void }) {
   // nothing else — the one control that gets a user OUT of onboarding was unnamed.
   return (
     <SpringPressable
-      haptic={false}
       onPress={onPress}
       style={styles.chevron}
       scaleTo={0.85}

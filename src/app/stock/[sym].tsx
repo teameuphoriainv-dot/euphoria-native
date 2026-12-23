@@ -303,7 +303,7 @@ export default function StockDetail() {
         onScroll={(e) => {
           if (!belowFold && e.nativeEvent.contentOffset.y > 40) setBelowFold(true);
         }}>
-        <SpringPressable haptic={false} onPress={() => router.back()} style={styles.back} accessibilityRole="button" accessibilityLabel="Back to Trade">
+        <SpringPressable onPress={() => router.back()} style={styles.back} accessibilityRole="button" accessibilityLabel="Back to Trade">
           <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
           <ThemedText type="small" themeColor="mutedForeground">Trade</ThemedText>
         </SpringPressable>
@@ -362,7 +362,6 @@ export default function StockDetail() {
 
         <RiseIn delay={110}>
           <SpringPressable
-            haptic={false}
             onPress={() => toggleWatch(sym)}
             accessibilityRole="button"
             accessibilityLabel={watching ? `Unfollow ${name}` : `Follow ${name}`}
@@ -396,7 +395,6 @@ export default function StockDetail() {
 
         <RiseIn delay={180}>
           <SpringPressable
-            haptic={false}
             onPress={() => router.push(`/news?sym=${sym}`)}
             accessibilityRole="button"
             accessibilityLabel={`News about ${name}`}
@@ -419,7 +417,6 @@ export default function StockDetail() {
               <ThemedText type="bodyMedium">Shares</ThemedText>
               <View style={styles.stepper}>
                 <SpringPressable
-                  haptic={false}
                   onPress={() => setQty((n) => Math.max(1, n - 1))}
                   accessibilityRole="button"
                   accessibilityLabel="One share fewer"
@@ -430,7 +427,6 @@ export default function StockDetail() {
                 </SpringPressable>
                 <ThemedText type="heading" style={styles.qtyNum}>{qty}</ThemedText>
                 <SpringPressable
-                  haptic={false}
                   onPress={() => setQty((n) => n + 1)}
                   accessibilityRole="button"
                   accessibilityLabel="One share more"

@@ -62,7 +62,7 @@ export const globalEconomics: Record<number, GraphModel> = {
     ],
     challenge: {
       ask: 'Keep the Fed at 5% or more, and get the payment under $1,500.',
-      check: 'fed >= 5 && loan <= 200000',
+      check: 'fed >= 5 && loan*((3+0.9*fed)/1200)/(1-(1+(3+0.9*fed)/1200)^(-360)) < 1500',
       done: 'You had to pick a cheaper house. That’s how the Fed slows down home prices.',
     },
   },

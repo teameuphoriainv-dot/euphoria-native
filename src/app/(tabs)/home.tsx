@@ -533,7 +533,6 @@ export default function Home() {
                 * is the fuller version and is not done here.
                 */}
               <SpringPressable
-                haptic={false}
                 scaleTo={0.98}
                 onPress={() => router.push('/you')}
                 accessibilityRole="button"
@@ -1041,7 +1040,6 @@ export default function Home() {
           {/* Folded into the band in every variant but the control. */}
           {BAND === 'none' && (<>
           <SpringPressable
-            haptic={false}
             scaleTo={0.995}
             onPress={() => setQuestsOpen((v) => !v)}
             accessibilityRole="button"

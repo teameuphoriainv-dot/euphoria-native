@@ -1,3 +1,4 @@
+import { feedback } from '@/lib/feedback';
 import * as Haptics from '@/lib/haptics';
 import { useCallback, useEffect, useRef } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -86,7 +87,7 @@ export function MasteryChallengeIntro({ visible, onDone }: { visible: boolean; o
     <Animated.View style={[styles.overlay, overlayStyle]}>
       <Pressable
         style={styles.pressable}
-        onPress={dismiss}
+        onPress={() => { feedback('tap'); dismiss(); }}
         accessibilityRole="button"
         accessibilityLabel="Start the challenge"
         accessibilityHint="Skips the introduction and reveals the mastery questions">

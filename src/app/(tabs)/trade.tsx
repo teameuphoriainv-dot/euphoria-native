@@ -248,7 +248,6 @@ export default function Trade() {
               <ThemedText type="title" style={{ fontSize: FontSize.titleSm }}>Trade</ThemedText>
             </View>
             <SpringPressable
-              haptic={false}
               onPress={() => router.push('/search')}
               accessibilityRole="button"
               accessibilityLabel="Search stocks"
@@ -317,7 +316,6 @@ export default function Trade() {
             ).map((a) => (
               <SpringPressable
                 key={a.label}
-                haptic={false}
                 scaleTo={0.95}
                 onPress={() => router.push(a.to)}
                 accessibilityRole="button"
@@ -450,7 +448,6 @@ export default function Trade() {
               {ideas.map((idea, i) => (
                 <SpringPressable
                   key={idea.id}
-                  haptic={false}
                   scaleTo={0.98}
                   onPress={() => router.push(tradeIdeaRoute(idea))}
                   accessibilityRole="button"

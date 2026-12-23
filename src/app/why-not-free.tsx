@@ -25,6 +25,7 @@
  * Approved: the third reason's body ("No ads, and we never sell your data…"), per C103.
  * Still unapproved: the title, the lead, the first two reasons, and the closing line.
  */
+import { feedback } from '@/lib/feedback';
 import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -61,7 +62,7 @@ export default function WhyNotFree() {
         hitSlop={12}
         accessibilityRole="button"
         accessibilityLabel="Close"
-        onPress={() => router.back()}>
+        onPress={() => { feedback('tap'); router.back(); }}>
         <UIcon name="close" size={18} color={theme.textSecondary} />
       </Pressable>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>

@@ -29,6 +29,7 @@
 import assert from 'node:assert';
 import { readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import ts from 'typescript';
 
 const FILE = 'src/components/atlas-speech.tsx';
 const src = readFileSync(FILE, 'utf8');
@@ -42,33 +43,53 @@ const files = readdirSync('src', { recursive: true }).map(String).filter((f) => 
 const ungated = files.filter((f) => f !== 'src/lib/haptics.ts' && /from 'expo-haptics'/.test(readFileSync(f, 'utf8')));
 assert.deepEqual(ungated, [], 'only src/lib/haptics.ts may import expo-haptics: any other import buzzes with the Settings switch off');
 
-// ── 1b. No silent button in a lesson ────────────────────────────────────────────────────────
-// <SpringPressable> buzzes unless told `haptic={false}`; a plain <Pressable> never does. In a lesson
-// each of those must reach feedback() itself. ALLOWED names the ones whose handler does, or that
-// only put the keyboard away.
-const ALLOWED = { 'src/components/atlas-conversation.tsx': 1, 'src/components/calc-blanks.tsx': 1, 'src/components/drag-sort.tsx': 1, 'src/components/progressive-calc.tsx': 1, 'src/components/tap-reveal.tsx': 1 };
-const LESSON = files.filter((f) => /^src\/(app\/lesson\.tsx|components\/(graph|voxel|mobile-lesson)\/|components\/(atlas-conversation|calc-blanks|drag-sort|progressive-calc|teaching-slide|lesson-visual|lesson-atlas-sheet|leave-lesson-sheet|mastery-challenge-round|step-mode-transition|tap-reveal|matching-pairs|order-steps|multi-select|true-false-sequence)\.tsx)/.test(f));
-assert(LESSON.length > 20, 'the lesson files moved: this check is looking at nothing');
-for (const f of LESSON) {
-  const code = readFileSync(f, 'utf8');
-  const muted = (code.match(/haptic=\{false\}/g) ?? []).length;
-  const max = ALLOWED[f] ?? 0;
-  assert(muted <= max, `${f} has ${muted} button(s) with haptic={false}, expected at most ${max}: a lesson tap must be felt`);
-  for (const [, press] of code.matchAll(/<Pressable\b[^>]*?onPress=\{([^\n]*)/g)) {
-    if (/^\(event\) => event\.stopPropagation\(\)\}/.test(press)) continue; // the inside of a popup, not a button
-    if (f.endsWith('voxel/toggle-piece.tsx') && press.startsWith('tapped}')) continue; // the whole picture: it buzzes through `press` when the tap lands near a switch
-    // Its own words, plus the whole body of whatever local function it calls, and of what that calls.
-    const bodyOf = (text, depth) => text + (depth ? [...new Set([...text.matchAll(/\b(\w+)(?=[(}])/g)].map((m) => m[1]))].map((name) => {
-      const at = code.search(new RegExp(`\\n  const ${name} = `));
-      if (at < 0) return '';
-      const line = code.slice(at + 1, code.indexOf('\n', at + 1));
-      return bodyOf(/[{(]$/.test(line) ? code.slice(at + 1, code.indexOf('\n  }', at + 1)) : line, depth - 1);
-    }).join('') : '');
-    const body = bodyOf(press, 2);
-    // A zone hands over to sort-piece's `attempt`, in another file, which feels of its own.
-    assert.match(body, /feedback\(|Haptics\.|onZone/, `${f}: a plain <Pressable> with no buzz (onPress={${press.slice(0, 60)})`);
-  }
+// ── 1b. No silent button anywhere in the app ────────────────────────────────────────────────
+// <SpringPressable> buzzes unless told `haptic={false}`; a plain <Pressable> never does. Either way the
+// press must reach feedback() or Haptics. Widened 2026-12-23 from the lesson files to all of src: 102 of
+// the app's 227 buttons were silent, the tab bar and every Back button among them.
+// ALLOWED is a count per file, each with its reason. Fewer is fine; one more has to be argued for here.
+const ALLOWED = {
+  'src/app/auth.tsx': 1, // "Done typing" only puts the keyboard away
+  'src/app/avatar.tsx': 1, // the same
+  'src/components/calc-blanks.tsx': 1, // the same
+  'src/components/teaching-slide.tsx': 1, // the inside of a popup swallows taps; it is not a button
+  'src/components/voxel/piece-kit.tsx': 1, // hands over to sort-piece's `attempt`, which buzzes
+  'src/app/dev-lesson-art.tsx': 2, // developer screen
+};
+let buttons = 0;
+for (const f of files.filter((x) => x.endsWith('.tsx'))) {
+  const sf = ts.createSourceFile(f, readFileSync(f, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const fns = new Map(); // every function in the file, by name, so a handler can be followed to its buzz
+  const learn = (n) => {
+    if (ts.isVariableDeclaration(n) && n.initializer && ts.isIdentifier(n.name)) fns.set(n.name.text, n.initializer.getText(sf));
+    if (ts.isFunctionDeclaration(n) && n.name) fns.set(n.name.text, n.body?.getText(sf) ?? '');
+    ts.forEachChild(n, learn);
+  };
+  learn(sf);
+  const follow = (text, depth, seen = new Set()) => text + (depth ? [...text.matchAll(/\b[a-zA-Z_]\w*\b/g)].map(([w]) => {
+    if (seen.has(w) || !/=>|\{/.test(fns.get(w) ?? '')) return '';
+    seen.add(w);
+    return follow(fns.get(w), depth - 1, seen);
+  }).join('') : '');
+  const silent = [];
+  const look = (n) => {
+    if (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) {
+      const tag = n.tagName.getText(sf);
+      const prop = (name) => n.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText(sf) === name)?.initializer?.getText(sf);
+      if (/^(\w*Pressable|Touchable\w+)$/.test(tag) && prop('onPress')) {
+        buttons += 1;
+        const buzzesItself = tag === 'SpringPressable' && prop('haptic') !== '{false}';
+        if (!buzzesItself && !/feedback\(|Haptics\./.test(follow(prop('onPress'), 3))) {
+          silent.push(`${f}:${sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1} ${prop('accessibilityLabel') ?? prop('onPress').slice(0, 60)}`);
+        }
+      }
+    }
+    ts.forEachChild(n, look);
+  };
+  look(sf);
+  assert(silent.length <= (ALLOWED[f] ?? 0), `a tap here is never felt:\n  ${silent.join('\n  ')}\nCall feedback('tap'), or drop haptic={false}.`);
 }
+assert(buttons > 200, `only ${buttons} buttons found: this check is looking at nothing`);
 
 assert.match(src, /void Haptics\.selectionAsync\(\);/,
   'the typing tick must use selectionAsync');
@@ -115,7 +136,7 @@ assert.match(src, /if \(skipKey > 0\) \{ setN\(text\.length\); return; \}/,
 if (!process.argv.includes('--live')) {
   console.log(`PASS — Atlas's typing tick is wired: selectionAsync, throttled 1-per-${N} chars `
     + `(~${requestedGapMs}ms requested), inside the typing interval, silent under Reduced Motion `
-    + 'and on skip. Re-run with --live against a booted simulator to count the calls iOS receives.');
+    + `and on skip. ${buttons} buttons in the app, none silent by accident. ` + 'Re-run with --live against a booted simulator to count the calls iOS receives.');
   process.exit(0);
 }
 

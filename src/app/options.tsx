@@ -63,7 +63,6 @@ function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () 
   const theme = useTheme();
   return (
     <SpringPressable
-      haptic={false}
       scaleTo={0.94}
       onPress={onPress}
       accessibilityRole="button"
@@ -123,7 +122,6 @@ function ChainRow({
     itm: boolean,
   ) => (
     <SpringPressable
-      haptic={false}
       scaleTo={0.97}
       onPress={() => data && onPick(side)}
       accessibilityRole="button"
@@ -447,7 +445,7 @@ export default function Options() {
       <SafeAreaView edges={['top']} style={styles.safe}>
         <AmbientBackground starCount={26} glow={false} />
         <ScrollView contentContainerStyle={styles.content}>
-          <SpringPressable haptic={false} onPress={() => router.back()} style={styles.back} accessibilityRole="button" accessibilityLabel="Back to Trade">
+          <SpringPressable onPress={() => router.back()} style={styles.back} accessibilityRole="button" accessibilityLabel="Back to Trade">
             <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
             <ThemedText type="small" themeColor="mutedForeground">Trade</ThemedText>
           </SpringPressable>
@@ -493,7 +491,7 @@ export default function Options() {
           offsetY.current = e.nativeEvent.contentOffset.y;
         }}
       >
-        <SpringPressable haptic={false} onPress={() => router.back()} style={styles.back} accessibilityRole="button" accessibilityLabel="Back to Trade">
+        <SpringPressable onPress={() => router.back()} style={styles.back} accessibilityRole="button" accessibilityLabel="Back to Trade">
           <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
           <ThemedText type="small" themeColor="mutedForeground">Trade</ThemedText>
         </SpringPressable>
@@ -543,7 +541,6 @@ export default function Options() {
             <View style={[styles.colHead, { borderBottomColor: theme.border }]}>
               {show !== 'put' && (
                 <SpringPressable
-                  haptic={false}
                   onPress={() => setShow(show === 'call' ? 'both' : 'call')}
                   accessibilityRole="button"
                   accessibilityLabel={show === 'call' ? 'Show puts as well' : 'Show calls only'}
@@ -557,7 +554,6 @@ export default function Options() {
               </View>
               {show !== 'call' && (
                 <SpringPressable
-                  haptic={false}
                   onPress={() => setShow(show === 'put' ? 'both' : 'put')}
                   accessibilityRole="button"
                   accessibilityLabel={show === 'put' ? 'Show calls as well' : 'Show puts only'}

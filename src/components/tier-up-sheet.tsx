@@ -35,6 +35,7 @@ import { ThemedText } from '@/components/themed-text';
 import { SlabButton } from '@/components/ui/button';
 import { Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { feedback } from '@/lib/feedback';
 import { TIERS, TIER_UP_BONUS } from '@/lib/league';
 import { PixelSpriteView, coin as coinSprite } from '@/lib/pixel';
 import { SemanticMotion } from '@/shared/motion/semantic-motion';
@@ -101,7 +102,7 @@ export function TierUpSheet({ tier, onClaim }: { tier: string | null; onClaim: (
           style={[styles.scrim, { backgroundColor: theme.background + 'E6' }]}
           accessibilityRole="button"
           accessibilityLabel="Dismiss"
-          onPress={onClaim}
+          onPress={() => { feedback('tap'); onClaim(); }}
         />
       </Animated.View>
       <Animated.View style={[styles.dock, sheet]} pointerEvents="box-none">

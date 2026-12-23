@@ -65,7 +65,7 @@ export default function Shop() {
     <SafeAreaView edges={['top']} style={styles.safe}>
       <AmbientBackground starCount={26} />
       <View style={styles.header}>
-        <SpringPressable haptic={false} scaleTo={0.85} onPress={() => router.back()} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">
+        <SpringPressable scaleTo={0.85} onPress={() => router.back()} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">
           <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
         </SpringPressable>
         <View style={{ flex: 1 }}>

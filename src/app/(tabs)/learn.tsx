@@ -464,7 +464,7 @@ export default function Learn() {
       <RiseIn>
         <View style={styles.header}>
           <View style={styles.headerRow}>
-            <SpringPressable haptic={false} onPress={() => router.push('/courses')} style={{ flex: 1 }}>
+            <SpringPressable onPress={() => router.push('/courses')} style={{ flex: 1 }}>
               {/*
                 * AX5 REDUCED THIS HEADER TO "Be..." AND "0% co...". Captured on device before
                 * changing anything. Two characters is not a graceful truncation — the learning
@@ -544,7 +544,6 @@ export default function Learn() {
           return (
             <SpringPressable
               key={c.id}
-              haptic={false}
               scaleTo={0.95}
               onPress={() => setActiveCourse(c.id)}
               disabled={!available}

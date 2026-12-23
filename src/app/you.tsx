@@ -226,7 +226,6 @@ export default function You() {
         */}
       <View style={styles.backRow}>
         <SpringPressable
-          haptic={false}
           scaleTo={0.85}
           onPress={() => { router.back(); }}
           hitSlop={10}
@@ -267,7 +266,6 @@ export default function You() {
                 hats go on the mascot rather than on an invented player character. */}
             {/* Tapping your own face is where every game puts this, so it is where it goes. */}
             <SpringPressable
-              haptic={false}
               scaleTo={0.93}
               onPress={() => router.push('/avatar')}
               accessibilityRole="button"
@@ -446,7 +444,7 @@ export default function You() {
         {/* League hero — the page's headline is the tier, not the person */}
         <RiseIn>
           {/* The crest is the tap target, so the Leaderboard row could go. */}
-          <SpringPressable haptic={false} onPress={() => router.push('/league')}>
+          <SpringPressable onPress={() => router.push('/league')}>
           <Card style={styles.hero} elevated tint={tier.color}>
             <LeagueCrest tier={tier} size={104} />
             <ThemedText type="label" themeColor="mutedForeground" style={styles.heroKicker}>
@@ -510,7 +508,6 @@ export default function You() {
                       condition ("Finish 7 lessons to start competing"), which is the pattern. */}
                   <SpringPressable
                     scaleTo={0.92}
-                    haptic={false}
                     onPress={() => router.push('/league')}
                     accessibilityRole="button"
                     accessibilityLabel={
@@ -549,7 +546,7 @@ export default function You() {
           <ThemedText type="label" themeColor="mutedForeground" style={styles.sectionLabel}>PROFILE &amp; PEOPLE</ThemedText>
           <Card padded={false}>
             {PLAY_ROWS.map((s, i) => (
-              <SpringPressable key={s.label} haptic={false} onPress={() => router.push(s.route as never)}>
+              <SpringPressable key={s.label} onPress={() => router.push(s.route as never)}>
                 <View style={[styles.settingRow, i < PLAY_ROWS.length - 1 && { borderBottomColor: theme.border, borderBottomWidth: StyleSheet.hairlineWidth }]}>
                   <UIcon name={s.icon} size={20} color={s.accent ? theme.iconLilac : theme.mutedForeground} />
                   <ThemedText type="bodyMedium" style={{ flex: 1, color: s.accent ? theme.iconLilac : theme.text }}>{s.label}</ThemedText>
@@ -563,7 +560,7 @@ export default function You() {
           <ThemedText type="label" themeColor="mutedForeground" style={styles.sectionLabel}>SETTINGS</ThemedText>
           <Card padded={false}>
             {SETTINGS_ROWS.map((s, i) => (
-              <SpringPressable key={s.label} haptic={false} onPress={() => router.push(s.route as never)}>
+              <SpringPressable key={s.label} onPress={() => router.push(s.route as never)}>
                 <View style={[styles.settingRow, i < SETTINGS_ROWS.length - 1 && { borderBottomColor: theme.border, borderBottomWidth: StyleSheet.hairlineWidth }]}>
                   <UIcon name={s.icon} size={20} color={s.accent ? theme.iconLilac : theme.mutedForeground} />
                   <ThemedText type="bodyMedium" style={{ flex: 1, color: s.accent ? theme.iconLilac : theme.text }}>{s.label}</ThemedText>
@@ -573,7 +570,7 @@ export default function You() {
           </Card>
         </RiseIn>
 
-        <SpringPressable haptic={false} onPress={() => { void useApp.getState().signOut().finally(() => router.replace('/auth' as never)); }} style={styles.logout}>
+        <SpringPressable onPress={() => { void useApp.getState().signOut().finally(() => router.replace('/auth' as never)); }} style={styles.logout}>
           <ThemedText type="bodyMedium" style={{ color: theme.destructive }}>Log out</ThemedText>
         </SpringPressable>
       </ScrollView>

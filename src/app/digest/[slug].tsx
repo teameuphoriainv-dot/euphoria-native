@@ -208,7 +208,7 @@ export default function DigestArticle() {
       <AmbientBackground starCount={30} />
 
       <View style={styles.header}>
-        <SpringPressable haptic={false} scaleTo={0.85} onPress={() => exitDigest()} style={styles.close} hitSlop={10} accessibilityRole="button" accessibilityLabel="Close">
+        <SpringPressable scaleTo={0.85} onPress={() => exitDigest()} style={styles.close} hitSlop={10} accessibilityRole="button" accessibilityLabel="Close">
           <UIcon name="close" size={22} color={theme.mutedForeground} />
         </SpringPressable>
         {/* segmented rather than one continuous track: Brilliant's pattern, and it also tells you
@@ -314,7 +314,7 @@ export default function DigestArticle() {
           <SlabButton label={i === 0 ? 'Start reading' : 'Continue'} full onPress={advance} />
         )}
         {last ? (
-          <SpringPressable haptic={false} onPress={() => exitDigest()} style={styles.done}>
+          <SpringPressable onPress={() => exitDigest()} style={styles.done}>
             <ThemedText type="small" themeColor="mutedForeground">Back to Digest</ThemedText>
           </SpringPressable>
         ) : null}

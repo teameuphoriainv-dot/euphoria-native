@@ -116,7 +116,6 @@ export function TabBar({ state, navigation }: TabBarProps) {
         return (
           <SpringPressable
             key={route.key}
-            haptic={false}
             scaleTo={0.9}
             style={styles.tab}
             onPress={() => {
