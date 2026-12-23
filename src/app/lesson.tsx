@@ -820,8 +820,13 @@ export default function Lesson() {
     setChecked(false);
   };
 
+  /* A double tap on Continue must not also walk past the screen that just arrived. */
+  const screenSettled = useRef(0);
+  useEffect(() => { screenSettled.current = Date.now() + SCREEN_SETTLE_MS; }, [idx]);
+
   const advance = () => {
     Keyboard.dismiss();
+    if (Date.now() < screenSettled.current) return;
 
     /*
      * NOTHING ADVANCES WHILE A PART CARD IS UP. The card is an overlay: the step underneath is
@@ -1806,6 +1811,7 @@ export default function Lesson() {
                     const showRight = settled && optionCorrect && (norm.sourceType !== 'scenario' || isPick || verdict === 'answer');
                     const showWrong = checked && isPick && !optionCorrect;
                     // A miss is AMBER (LessonColors.warning), never destructive: owner decision 4.
+                    const markSize = !isFillBlank && layout !== 'stack' ? 14 : 20;
                     const border = showRight ? theme.success : showWrong ? theme.warning : isPick ? theme.primary : theme.border;
                     const background = showRight
                       ? theme.success + '1A'
@@ -1830,15 +1836,19 @@ export default function Lesson() {
                            silently drop `disabled` and VoiceOver would offer a locked option as tappable. */
                         accessibilityState={{ selected: isPick, disabled: checked || eliminated }}
                         style={[isFillBlank ? styles.fillBlankOptionWrap : layout === 'grid' ? styles.gridOptionWrap : layout === 'row' && styles.rowOptionWrap, eliminated && styles.eliminated]}>
-                        <View style={[styles.option, (isFillBlank || layout !== 'stack') && styles.fillBlankOption, { borderColor: border, backgroundColor: background }]}> 
+                        <View style={[styles.option, (isFillBlank || layout !== 'stack') && styles.fillBlankOption, !isFillBlank && layout !== 'stack' && styles.tileOption, { borderColor: border, backgroundColor: background }]}> 
                           <ThemedText type="bodyMedium" style={[styles.optionText, (isFillBlank || layout !== 'stack') && styles.fillBlankOptionText, eliminated && styles.eliminatedText]}>{o}</ThemedText>
                           {/* Every state carries an ICON, not just a border colour. Selection and
                               correctness were previously signalled by hue alone on two of the three
                               states, which is invisible to a colour-blind user and is the defect
                               3 of the 4 ScreensDesign quiz references avoid. */}
-                          {showRight && <UIcon name="check" size={20} color={theme.success} strokeWidth={3} />}
-                          {showWrong && <UIcon name="close" size={20} color={theme.warning} strokeWidth={3} />}
-                          {isPick && !checked && !isFillBlank && <UIcon name="check" size={20} color={theme.primary} strokeWidth={3} />}
+                          {/* In a tile the mark sits in the corner: beside the text it took a third of the width and
+                              broke the word that was just picked in two ("Co mpa ny A"). */}
+                          <View style={!isFillBlank && layout !== 'stack' ? styles.tileMark : undefined}>
+                            {showRight && <UIcon name="check" size={markSize} color={theme.success} strokeWidth={3} />}
+                            {showWrong && <UIcon name="close" size={markSize} color={theme.warning} strokeWidth={3} />}
+                            {isPick && !checked && !isFillBlank && <UIcon name="check" size={markSize} color={theme.primary} strokeWidth={3} />}
+                          </View>
                         </View>
                       </SpringPressable>
                     );
@@ -2110,6 +2120,9 @@ export default function Lesson() {
  *  Re-measure with `idb ui describe-all` and compare FRAMES, never anchors — an anchor is a
  *  point, not a box, and comparing anchors is what made 96 look sufficient. */
 const FOOTER_CLEARANCE = 170;
+
+/** A tap this soon after a screen arrives was meant for the one before it. */
+const SCREEN_SETTLE_MS = 400;
 /** An iPhone SE is 667pt tall. Under this, the gap below the header gives way to the lesson. */
 const SHORT_PHONE = 700;
 
@@ -2252,6 +2265,9 @@ const styles = StyleSheet.create({
   fillBlankOptionWrap: { flexBasis: '45%', flexGrow: 1, maxWidth: '49%' },
   option: { minHeight: 64, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 20, borderRadius: 12, borderWidth: 1 },
   fillBlankOption: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 10 },
+  /* Fills its slot, so a two-line answer and a one-line answer in one row are the same height. */
+  tileOption: { flexGrow: 1, paddingHorizontal: 10 },
+  tileMark: { position: 'absolute', top: 5, right: 5 },
   optionText: { flex: 1, fontSize: 17, lineHeight: 24 },
   fillBlankOptionText: { textAlign: 'center' },
   fillBlankSubmit: { alignItems: 'center', marginTop: 24 },

@@ -30,6 +30,18 @@ export const GRID_MAX_CHARS = 14;
  */
 export const TILE_MAX_FONT_SCALE = 1.35;
 
+/**
+ * The longest single WORD a tile holds on a 375pt phone without breaking it in two: a third of the
+ * width is 91pt (69 inside its padding), a half is 142pt (120 inside).
+ *
+ * Prevents: "Comp any A" and "Both equall y" (investing-fundamentals:14, seen 2026-12-23). The answer
+ * was under ROW_MAX_CHARS, and nothing asked whether its longest word fit.
+ */
+export const THIRD_MAX_WORD = 6;
+export const HALF_MAX_WORD = 11;
+const longestWord = (options: readonly string[]): number =>
+  Math.max(...options.flatMap((o) => o.trim().split(/[\s-]+/)).map(chars));
+
 /** Characters as a reader counts them: code points, trimmed, so "$1,200" is 6 and an emoji is 1. */
 const chars = (s: string): number => Array.from(s.trim()).length;
 
@@ -49,6 +61,7 @@ export function pickAnswerLayout(options: readonly string[], fontScale = 1): Ans
   // for no reason. The stack at least shows the row for what it is.
   if (options.some((o) => chars(o) === 0)) return 'stack';
   const longest = Math.max(...options.map(chars));
+  if (longestWord(options) > (n === ROW_MAX_OPTIONS ? THIRD_MAX_WORD : HALF_MAX_WORD)) return 'stack';
   if (n <= ROW_MAX_OPTIONS && n >= 2 && longest <= ROW_MAX_CHARS) return 'row';
   if (n === GRID_OPTIONS && longest <= GRID_MAX_CHARS) return 'grid';
   return 'stack';

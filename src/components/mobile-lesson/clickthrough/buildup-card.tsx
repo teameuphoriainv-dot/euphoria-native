@@ -29,7 +29,7 @@
  * hide while it is the active card (CLIP_DRAWS_ATLAS in pixel-stage.tsx, the integrator's job).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { AccessibilityInfo, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -48,6 +48,7 @@ import {
   StageFrame,
   useClipTimeline,
 } from '@/components/mobile-lesson/clickthrough/pixel-stage';
+import { useOverflowHint } from '@/components/mobile-lesson/parts/overflow-hint';
 import { ThemedText } from '@/components/themed-text';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import {
@@ -65,6 +66,8 @@ import { SpringPressable } from '@/shared/motion/spring-pressable';
 
 /** Connector length between flow nodes, in cells (16pt). */
 const CONNECTOR_CELLS = 4;
+/** The same connector on a phone too short for the whole card (`tight`, overflow-hint.ts). */
+const CONNECTOR_CELLS_TIGHT = 2;
 /** Connector and tier marker thickness, in cells. */
 const MARK_CELLS = 2;
 /** Gap between stack tiers, in cells: tiers touch in a waterfall, but a seam keeps them countable. */
@@ -157,11 +160,23 @@ export function BuildupCard({ spec, onWorked }: { spec: BuildSpec; onWorked: () 
    */
   const controls = useMemo(() => ({ ...timeline, busy: timeline.busy || !built }), [timeline, built]);
 
+  /* An iPhone SE leaves this card about 455pt and it wants about 500, so Atlas's sentence printed over the
+     deck's Back (personal-finance:13:2, 2026-12-23). It tightens first, and scrolls if it still must. */
+  const { ref: scrollRef, overflows, tight, onLayout: onScrollLayout, onContentSizeChange } = useOverflowHint();
+
   const cueKey = focusOn ? -focus.n : timeline.seq;
   const caption = spec.pieces[shown]?.caption ?? '';
 
   return (
-    <View style={styles.card}>
+    <ScrollView
+      ref={scrollRef}
+      style={styles.scroll}
+      contentContainerStyle={[styles.card, tight && styles.cardTight]}
+      showsVerticalScrollIndicator={overflows}
+      indicatorStyle="white"
+      onLayout={onScrollLayout}
+      onContentSizeChange={onContentSizeChange}
+    >
       <ThemedText style={styles.title} accessibilityRole="header">
         {spec.title}
       </ThemedText>
@@ -170,7 +185,7 @@ export function BuildupCard({ spec, onWorked }: { spec: BuildSpec; onWorked: () 
           {spec.pieces.map((piece, k) => (
             <View key={k}>
               {spec.mode === 'flow' && k > 0 ? (
-                <Connector buildSeq={buildSeq} k={k} reduced={reduced} />
+                <Connector buildSeq={buildSeq} k={k} reduced={reduced} cells={tight ? CONNECTOR_CELLS_TIGHT : CONNECTOR_CELLS} />
               ) : null}
               <PieceRow
                 piece={piece}
@@ -184,6 +199,7 @@ export function BuildupCard({ spec, onWorked }: { spec: BuildSpec; onWorked: () 
                 reduced={reduced}
                 onTap={onTap}
                 total={spec.pieces.length}
+                tight={tight}
               />
             </View>
           ))}
@@ -196,7 +212,7 @@ export function BuildupCard({ spec, onWorked }: { spec: BuildSpec; onWorked: () 
         </View>
       </View>
       {spec.footer ? <ThemedText style={styles.footer}>{spec.footer}</ThemedText> : null}
-    </View>
+    </ScrollView>
   );
 }
 
@@ -210,20 +226,20 @@ function estimateCells(spec: BuildSpec, maxWeight: number): number {
  * The line from piece k-1 down to piece k. Top-anchored, so it grows DOWN out of the node above,
  * in whole cells (floor, like CellRect: a half cell would draw an anti-aliased seam).
  */
-function Connector({ buildSeq, k, reduced }: { buildSeq: number; k: number; reduced: boolean }) {
+function Connector({ buildSeq, k, reduced, cells }: { buildSeq: number; k: number; reduced: boolean; cells: number }) {
   const t = pieceTiming(k);
-  const n = useSharedValue(reduced ? CONNECTOR_CELLS : 0);
+  const n = useSharedValue(reduced ? cells : 0);
   useEffect(() => {
     if (reduced) {
-      n.set(CONNECTOR_CELLS);
+      n.set(cells);
       return;
     }
     n.set(0);
-    n.set(withDelay(t.connectorAt, withTiming(CONNECTOR_CELLS, { duration: t.connectorMs, easing: Ease.out })));
-  }, [buildSeq, reduced, t.connectorAt, t.connectorMs, n]);
+    n.set(withDelay(t.connectorAt, withTiming(cells, { duration: t.connectorMs, easing: Ease.out })));
+  }, [buildSeq, reduced, t.connectorAt, t.connectorMs, n, cells]);
   const style = useAnimatedStyle(() => ({ height: Math.floor(n.get()) * CELL_PT }));
   return (
-    <View style={styles.connectorSlot} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+    <View style={[styles.connectorSlot, { height: cells * CELL_PT }]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       <Animated.View style={[styles.connector, style]} />
     </View>
   );
@@ -241,6 +257,7 @@ function PieceRow({
   reduced,
   onTap,
   total,
+  tight,
 }: {
   piece: BuildPiece;
   k: number;
@@ -253,6 +270,7 @@ function PieceRow({
   reduced: boolean;
   onTap: (k: number) => void;
   total: number;
+  tight: boolean;
 }) {
   const t = pieceTiming(k);
   const [box, setBox] = useState({ w: 0, h: 0 });
@@ -313,7 +331,7 @@ function PieceRow({
             durationMs={t.fillMs}
           />
         </Svg>
-        <Animated.View style={[styles.rowText, labelStyle]}>
+        <Animated.View style={[styles.rowText, tight && styles.rowTextTight, labelStyle]}>
           {/* 1.6x cap: past it a five-tier stack no longer fits a 667pt screen with the controls. */}
           <ThemedText style={styles.label} maxFontSizeMultiplier={1.6}>
             {piece.label}
@@ -330,7 +348,9 @@ function PieceRow({
 }
 
 const styles = StyleSheet.create({
-  card: { width: '100%', gap: CELL_PT * 3 },
+  scroll: { flex: 1, width: '100%' },
+  card: { flexGrow: 1, gap: CELL_PT * 3 },
+  cardTight: { gap: CELL_PT * 2 },
   title: { ...LessonTypography.heading, color: LessonColors.text },
   column: { position: 'absolute', top: 0, left: 0, right: 0 },
   // Square on purpose: a rounded row clipped the 2-cell marker into a half-pill, a round shape in
@@ -349,10 +369,11 @@ const styles = StyleSheet.create({
     paddingRight: CELL_PT * 3,
     paddingVertical: CELL_PT * 2,
   },
+  rowTextTight: { paddingVertical: CELL_PT },
   label: { ...LessonTypography.smallBold, color: LessonColors.text },
   tag: { ...LessonTypography.small, color: CLIP_MUTED },
   // paddingLeft = the row border width, so the connector sits exactly over the marker inside it.
-  connectorSlot: { height: CONNECTOR_CELLS * CELL_PT, paddingLeft: 2 },
+  connectorSlot: { paddingLeft: 2 },
   connector: { width: MARK_CELLS * CELL_PT, backgroundColor: LessonColors.accent },
   atlasRow: { flexDirection: 'row', alignItems: 'center', gap: CELL_PT * 3 },
   captionCol: { flex: 1 },

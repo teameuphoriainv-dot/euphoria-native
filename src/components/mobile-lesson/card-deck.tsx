@@ -16,7 +16,7 @@
  * than leaving the step. Leaving from the middle of a deck would discard cards the learner has read
  * and is the kind of small wrongness that makes an app feel careless.
  */
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { FadeIn, Keyframe, useReducedMotion } from 'react-native-reanimated';
 
@@ -69,6 +69,8 @@ export function cardDrawsAtlas(card: MobileCard | undefined): boolean {
 const CARD_EXIT_MS = 100;
 const CARD_BLANK_MS = 100;
 const CARD_IN_MS = 200;
+/** Until the new card has landed, a tap was meant for the one before it. */
+const SETTLE_MS = CARD_EXIT_MS + CARD_BLANK_MS + CARD_IN_MS;
 const cardExit = new Keyframe({
   0: { opacity: 1, transform: [{ translateX: 0 }] },
   100: { opacity: 0, transform: [{ translateX: -8 }] },
@@ -171,7 +173,12 @@ export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onFooterHeight
     setWorked((w) => (w[index] ? w : { ...w, [index]: true }));
   }, [index, setWorked]);
 
+  /* A double tap on Got it must not walk past the card that just arrived. `settled` moves when the card does. */
+  const settled = useRef(0);
+  useEffect(() => { settled.current = Date.now() + SETTLE_MS; }, [index]);
+
   const advance = useCallback(() => {
+    if (Date.now() < settled.current) return;
     if (last) { onComplete(); return; }
     setForward(true);
     setIndex((i) => Math.min(i + 1, deck.cards.length - 1));

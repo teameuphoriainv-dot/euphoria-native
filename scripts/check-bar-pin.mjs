@@ -95,6 +95,11 @@ check(L.pickAnswerLayout(['Stocks', 'Bonds', 'Cash']) === 'row', 'three short op
 check(L.pickAnswerLayout(['a', 'b', 'c', 'd', 'e']) === 'stack', 'five options must stack');
 check(L.pickAnswerLayout(['$1,200,000 in total', 'b', 'c', 'd']) === 'stack', 'a 19-character option must push a 4-option set to the stack');
 check(L.pickAnswerLayout(['9', '', '12', '15']) === 'stack', 'an empty option must never become a blank tile');
+// A word too long for its tile broke in two on a 375pt phone ("Comp any A", seen 2026-12-23).
+check(L.pickAnswerLayout(['Both equally', 'Company A', 'Company B']) === 'stack', 'three answers with a 7-letter word must stack: a third of a 375pt screen holds 6 letters');
+check(L.pickAnswerLayout(['Same odds', 'Jo', 'Sam']) === 'row', 'short words still share a row, on two lines if they need to');
+check(L.pickAnswerLayout(['Loss aversion', 'Overconfidence', 'Anchoring', 'Sunk cost']) === 'stack', 'a 14-letter word must push a 2x2 grid to the stack');
+check(/styles\.tileMark/.test(source('src/app/lesson.tsx')) && /tileMark: \{ position: 'absolute'/.test(source('src/app/lesson.tsx')), 'the check mark in an answer tile must sit in its corner; beside the text it breaks the word that was just picked');
 
 // Corpus totals, measured here so the report is a number and not a guess.
 const all = [...inv, ...pf];

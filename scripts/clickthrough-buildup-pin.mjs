@@ -185,6 +185,7 @@ check('pieces are buttons', /accessibilityRole="button"/.test(code));
 for (const kit of ['useClipTimeline', 'ClipControls', 'AtlasCue', 'CellRect', 'StageFrame', 'ClipCaption']) {
   check(`card uses the shared kit's ${kit}`, new RegExp(`\\b${kit}\\b`).test(code));
 }
+check('card tightens, then scrolls, on a short phone (Atlas printed over Back on an SE, 2026-12-23)', /useOverflowHint\(\)/.test(code) && /<ScrollView/.test(code) && /tight \? CONNECTOR_CELLS_TIGHT/.test(code));
 check('card has no hex literal', !/#[0-9A-Fa-f]{6}\b/.test(code));
 check('card never reads an authored colour', !/\.color\b|segments|\.nodes\b/.test(code));
 check('reduced motion builds on the first frame', /const built = reduced \|\|/.test(code));
