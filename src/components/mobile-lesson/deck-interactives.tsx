@@ -27,6 +27,7 @@ import { BuildupCard } from '@/components/mobile-lesson/clickthrough/buildup-car
 import { PlaceCard } from '@/components/mobile-lesson/clickthrough/place-card';
 import { PredictCard } from '@/components/mobile-lesson/clickthrough/predict-card';
 import { StageCard } from '@/components/mobile-lesson/clickthrough/stage-card';
+import { VoxelCard } from '@/components/voxel/voxel-card';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { growValue, paidIn } from '@/lib/mobile-lesson/grow-math';
@@ -294,6 +295,8 @@ export function DeckInteractive({ spec, onWorked }: { spec: MobileInteractive; o
   if (spec.kind === 'story') return <StoryCard spec={spec} onWorked={onWorked} />;
   if (spec.kind === 'toggle') return <ToggleSceneCard spec={spec} onWorked={onWorked} />;
   if (spec.kind === 'ledger') return <GrowthLedgerCard spec={spec} onWorked={onWorked} />;
+  // The voxel pieces, run by Atlas (lib/voxel-native/spec.ts).
+  if (spec.kind === 'voxel') return <VoxelCard key={spec.piece} spec={spec} onWorked={onWorked} />;
   /*
    * Unreachable while every member of MobileInteractive has a line above, and deliberately not a
    * throw. If a kind is added and someone forgets this switch, a learner should get a card that is

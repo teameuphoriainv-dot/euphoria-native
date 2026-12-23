@@ -41,6 +41,7 @@ const N = await imported('src/lib/native-lessons/index.ts');
 const { segmentsOf } = await imported('src/lib/lesson-segments.ts');
 const { expandSteps, normalizeStep } = await imported('src/lib/lesson-steps.ts');
 const { hasMasteryChallenge } = await imported('src/lib/mastery-challenge-model.ts');
+const { withVoxels } = await imported('src/lib/voxel-native/weave.ts');
 const { isArchetype } = await imported('src/lib/mobile-lesson/archetypes.ts');
 const { CARD_BUDGET, DECK_MAX_CARDS } = await imported('src/lib/mobile-lesson/types.ts');
 
@@ -465,7 +466,8 @@ async function checkOverride(key) {
   const native = await N.loadNativeLesson(key);
   const before = W.deckDerivationCount();
   const wrapped = await W.getMobileLesson(course, num);
-  if (JSON.stringify(wrapped?.steps) !== JSON.stringify(native.steps)) P.push(`${key}: the wrapped loader does not return the native steps`);
+  // plus its hands-on voxel screens, which voxel-native/weave.ts adds and voxel-scene-pin.mjs checks
+  if (JSON.stringify(wrapped?.steps) !== JSON.stringify(withVoxels(native.steps, course, num, true))) P.push(`${key}: the wrapped loader does not return the native steps`);
   if (JSON.stringify(wrapped?.challenge) !== JSON.stringify(native.challenge)) P.push(`${key}: the wrapped loader does not return the native challenge`);
   if (W.deckDerivationCount() !== before) P.push(`${key}: reading the native lesson derived a deck`);
   // Negative control: the same loader, fed a source that changed, must fall back to the synced lesson.

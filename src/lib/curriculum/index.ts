@@ -28,6 +28,7 @@ import { fixedChallenge, fixedStep } from '../mobile-lesson/question-fixes';
 import { stepId } from '../mobile-lesson/stepId';
 import { resolveNativeLessons } from '../native-lessons/index';
 import type { NativeLesson } from '../native-lessons/types';
+import { withVoxels } from '../voxel-native/weave';
 import { segmentsOf } from '../lesson-segments';
 import { expandSteps } from '../lesson-steps';
 import type { LessonStep, PathwayLesson } from './types';
@@ -328,9 +329,11 @@ export function withMobileDecks(
       configurable: true,
       get() {
         // A copy of the native array, so nothing downstream can edit the data module's own list.
-        const steps = native
+        const plain = native
           ? (native.steps.slice() as unknown as LessonStep[])
           : withCappedPractice(mobileSteps(authored, courseId, lesson.num));
+        // Last, so a hands-on card lands on the lesson exactly as the learner gets it (voxel-native/weave.ts).
+        const steps = withVoxels(plain, courseId, lesson.num, !!native);
         // Redefined on `out`, not `this`, so a read through a prototype or proxy still memoizes
         // on the lesson itself instead of deriving again on every read.
         Object.defineProperty(out, 'steps', { value: steps, enumerable: true, configurable: true, writable: true });

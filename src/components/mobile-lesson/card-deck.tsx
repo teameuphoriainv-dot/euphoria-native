@@ -31,6 +31,7 @@ import { SCENE_DRAWS_ATLAS } from '@/lib/mobile-lesson/parts/scene';
 import { STORY_HIDES_FLOAT } from '@/lib/mobile-lesson/parts/story';
 import { TOGGLE_HIDES_FLOAT } from '@/lib/mobile-lesson/parts/toggle';
 import { LEDGER_HIDES_FLOAT } from '@/lib/mobile-lesson/parts/ledger';
+import { VOXEL_DRAWS_ATLAS } from '@/lib/voxel-native/spec';
 import type { MobileCard, MobileDeck } from '@/lib/mobile-lesson/types';
 
 /**
@@ -54,6 +55,7 @@ export function cardDrawsAtlas(card: MobileCard | undefined): boolean {
   if (k === 'story') return STORY_HIDES_FLOAT;
   if (k === 'toggle') return TOGGLE_HIDES_FLOAT;
   if (k === 'ledger') return LEDGER_HIDES_FLOAT;
+  if (k === 'voxel') return VOXEL_DRAWS_ATLAS;
   return false;
 }
 

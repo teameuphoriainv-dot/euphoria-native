@@ -54,6 +54,7 @@ const { deriveDeck, isHeavyStep } = await imported('src/lib/mobile-lesson/derive
 const { stepId } = await imported('src/lib/mobile-lesson/stepId.ts');
 const { applyPlacement } = await imported('src/lib/mobile-lesson/parts/placements.ts');
 const { fixedStep } = await imported('src/lib/mobile-lesson/question-fixes.ts');
+const { withVoxels } = await imported('src/lib/voxel-native/weave.ts');
 /*
  * NATIVE LESSONS (src/lib/native-lessons, owner 2026-10-12): while a rewrite's fingerprint is
  * active, the wrapped getter hands back its hand-written steps instead of deriving, so for those
@@ -123,7 +124,7 @@ if (typeof shorten === 'function') {
         const beforeNative = probe();
         const steps = lazy?.steps;
         check(probe() === beforeNative, `${key} is a native lesson but reading its steps derived ${probe() - beforeNative} decks`);
-        if (JSON.stringify(steps) !== JSON.stringify((await loadNativeLesson(key))?.steps)) failures.push(`${key} lazy steps differ from its native lesson`);
+        if (JSON.stringify(steps) !== JSON.stringify(withVoxels((await loadNativeLesson(key))?.steps ?? [], course.id, rawLesson.num, true))) failures.push(`${key} lazy steps differ from its native lesson`);
         continue;
       }
       // The eager path includes applyPlacement over the RAW steps, as index.ts does, or the 9
@@ -131,14 +132,15 @@ if (typeof shorten === 'function') {
       // Capped like the loader caps it (withCappedPractice, 2026-10-01): practice runs five screens on the phone.
       // App-only question fixes (question-fixes.ts, 2026-10-15) are applied first, as index.ts does, and
       // skip the shortener: a fixed question is written for the phone.
-      const eager = native.withCappedPractice(rawLesson.steps.map((step, index) => {
+      // Voxel cards go in last (voxel-native/weave.ts), again as index.ts does.
+      const eager = withVoxels(native.withCappedPractice(rawLesson.steps.map((step, index) => {
         const fixed = fixedStep(course.id, rawLesson.num, index, step);
         if (fixed) return fixed;
         if (!isHeavyStep(step)) return shorten(step);
         const id = stepId(course.id, rawLesson.num, index, step);
         const deck = deriveDeck(step, id);
         return deck ? applyPlacement(deck, id, rawLesson.steps) : step;
-      }));
+      })), course.id, rawLesson.num, false);
       const lazy = nativeLessons.find((l) => l.num === rawLesson.num);
       compared += 1;
       if (!lazy) { failures.push(`${course.id}:${rawLesson.num} missing from the wrapped loader`); continue; }

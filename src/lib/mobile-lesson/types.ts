@@ -29,6 +29,7 @@ import type { PlaceBuilt } from './clickthrough/place';
 import type { StorySpec } from './parts/story';
 import type { ToggleSpec } from './parts/toggle';
 import type { LedgerSpec } from './parts/ledger';
+import type { VoxelSpec } from '../voxel-native/spec';
 
 /**
  * A pixel scene on a card.
@@ -164,7 +165,12 @@ export type MobileInteractive =
    */
   | StorySpec
   | ToggleSpec
-  | LedgerSpec;
+  | LedgerSpec
+  /*
+   * THE VOXEL PIECES (lib/voxel-native/spec.ts): the website's hands-on 3D pixel art scenes, run by
+   * Atlas. Never derived: placed by hand (parts/placements.ts) or written into a native lesson.
+   */
+  | VoxelSpec;
 
 /**
  * One card in a deck.
