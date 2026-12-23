@@ -61,7 +61,6 @@ import { StepModeTransition } from '@/components/step-mode-transition';
 import { TapReveal } from '@/components/tap-reveal';
 import { Skeleton } from '@/components/skeleton';
 import { ThemedText } from '@/components/themed-text';
-import { TileBuilder } from '@/components/tile-builder';
 import { TrueFalseSequence } from '@/components/true-false-sequence';
 import { TeachingSlide } from '@/components/teaching-slide';
 import { DismissalOfferSheet } from '@/components/dismissal-offer-sheet';
@@ -476,6 +475,7 @@ export default function Lesson() {
   const [confirmLeave, setConfirmLeave] = useState(false);
   /** Tutor memory mirrors the web runner but stays session-local to this lesson attempt. */
   const [correctSoFar, setCorrectSoFar] = useState(0);
+  const sumPage = useRef<ScrollView>(null);
   // First-try results by screen, for the combo chip and the finish-screen stats (lib/combo.ts).
   const [firstTryLog, setFirstTryLog] = useState<FirstTryLog>({});
   // Create the lesson's sound players up front so the first Check is not the one that loads audio.
@@ -1312,7 +1312,7 @@ export default function Lesson() {
    * itself belongs in this set; steps that only need "keep going" (reveal, order, match) leave the
    * footer alone.
    */
-  const selfAdvancing = norm?.kind === 'deck' || norm?.kind === 'hook' || norm?.kind === 'dragSort' || norm?.kind === 'vocab' || norm?.kind === 'progressiveCalc' || norm?.kind === 'calc' || norm?.kind === 'reveal' || norm?.kind === 'line';
+  const selfAdvancing = norm?.kind === 'deck' || norm?.kind === 'hook' || norm?.kind === 'dragSort' || norm?.kind === 'vocab' || norm?.kind === 'progressiveCalc' || norm?.kind === 'build' || norm?.kind === 'calc' || norm?.kind === 'reveal' || norm?.kind === 'line';
   const ownsItsCta = OWN_CTA_STEPS.has(norm?.kind ?? '') && (selfAdvancing || !solved);
 
   const gated = norm ? gates(norm) && !solved : false;
@@ -1667,12 +1667,12 @@ export default function Lesson() {
                 />
               </ScrollView>
             )}
-            {norm.kind === 'build' && <ScrollView style={styles.midScroll} contentContainerStyle={styles.midContent} showsVerticalScrollIndicator={false}><TileBuilder spec={norm.spec} onSolvedChange={captureSolved} /></ScrollView>}
             {norm.kind === 'calc' && <ScrollView style={styles.midScroll} contentContainerStyle={styles.midContent} showsVerticalScrollIndicator={false} keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled"><CalcBlanks spec={norm.spec} onComplete={(passed) => { captureSolved(passed); advance(); }} /></ScrollView>}
-            {norm.kind === 'progressiveCalc' && (
-              <ScrollView style={styles.midScroll} contentContainerStyle={styles.midContent} showsVerticalScrollIndicator={false}>
+            {(norm.kind === 'progressiveCalc' || norm.kind === 'build') && (
+              <ScrollView ref={sumPage} style={styles.midScroll} contentContainerStyle={[styles.midContent, styles.sumContent]} showsVerticalScrollIndicator={false}>
                 <ProgressiveCalc
                   spec={norm.spec}
+                  scroller={sumPage}
                   onComplete={(passed) => {
                     captureSolved(passed);
                     advance();
@@ -2126,7 +2126,7 @@ const CHECK_BAR_GAP = 16;
 
 /** Step kinds that render their OWN validate control. The footer must not stack a second CTA on
  *  top of these — see `ownsItsCta`. */
-const OWN_CTA_STEPS = new Set(['deck', 'hook', 'teaching', 'graph', 'dragSort', 'match', 'multi', 'trueFalse', 'line', 'tree', 'vocab', 'progressiveCalc', 'calc', 'reveal']);
+const OWN_CTA_STEPS = new Set(['deck', 'hook', 'teaching', 'graph', 'dragSort', 'match', 'multi', 'trueFalse', 'line', 'tree', 'vocab', 'build', 'progressiveCalc', 'calc', 'reveal']);
 
 /** Close (40) + gap (4) + back (40): the left slot, mirrored by the count on the right. */
 const NAV_SLOT = 84;
@@ -2214,6 +2214,8 @@ const styles = StyleSheet.create({
    * The scroll fixed the CLIPPING; this fixes the OCCLUSION.
    */
   midContent: { flexGrow: 1, justifyContent: 'center', paddingBottom: FOOTER_CLEARANCE },
+  /* No footer here, only Atlas (134pt up), so the question stays in view beside its answer. */
+  sumContent: { paddingBottom: 140 },
   // Intro card. flexGrow keeps it vertically centred while the content is short, and lets it
   // scroll once Dynamic Type makes it taller than the screen — at AX5 it was overflowing off
   // BOTH ends, putting the course label above the status bar. FOOTER_CLEARANCE is the same

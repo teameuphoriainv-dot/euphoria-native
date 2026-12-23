@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { StyleSheet, View, type ScrollView } from 'react-native';
 import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
 
 import { useLessonStepState } from '@/components/lesson-step-session';
@@ -7,6 +7,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { FontSize, Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { feedback } from '@/lib/feedback';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { Duration } from '@/shared/motion/tokens';
 
@@ -25,6 +26,8 @@ export type ProgressiveCalcWalkthrough = {
 
 export type ProgressiveCalcSpec = {
   title: string;
+  /** What to do, under the title. The website's buildIt screens have one; its sums do not. */
+  instruction?: string;
   calcSteps: (ProgressiveCalcQuiz | ProgressiveCalcWalkthrough)[];
 };
 
@@ -35,16 +38,20 @@ const isWalkthrough = (
 /**
  * The production web progressive-calculation scene, kept as one authored lesson step.
  *
- * Quiz calculations advance internally after 800ms unless the author supplied working-out, in
- * which case the learner explicitly continues after reading it. Walkthrough calculations reveal
- * one authored line at a time. The outer lesson progress advances only after the whole calculation
+ * It also plays the website's buildIt screens: the same thing, one question at a time and then why.
+ *
+ * A right answer with nothing to add advances internally after 800ms. Working-out to read, or a miss
+ * to look at, waits for the learner. Walkthrough calculations reveal one authored line at a time. The outer lesson progress advances only after the whole calculation
  * finishes, matching the website rather than turning one authored scene into 3–8 native screens.
  */
 export function ProgressiveCalc({
   spec,
+  scroller,
   onComplete,
 }: {
   spec: ProgressiveCalcSpec;
+  /** The page this sits on, so the reason is brought into view and the next question starts at the top. */
+  scroller?: RefObject<ScrollView | null>;
   onComplete: (passed: boolean) => void;
 }) {
   const theme = useTheme();
@@ -53,8 +60,11 @@ export function ProgressiveCalc({
   const [score, setScore] = useLessonStepState('progressive.score', 0);
   const [selected, setSelected] = useLessonStepState<number | null>('progressive.selected', null);
   const [revealed, setRevealed] = useLessonStepState('progressive.revealed', 1);
-  const [finished, setFinished] = useLessonStepState('progressive.finished', false);
+  /* Per visit, never saved: Previous brings a finished sum back with its last answer showing, and its
+     Continue has to work again. Saved, this left the learner on a dead button (23 Dec 2026). */
+  const left = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [moving, setMoving] = useState(false);
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
@@ -65,8 +75,8 @@ export function ProgressiveCalc({
   const walkthrough = isWalkthrough(steps[0]);
 
   const finish = (passed: boolean) => {
-    if (finished) return;
-    setFinished(true);
+    if (left.current) return;
+    left.current = true;
     onComplete(passed);
   };
 
@@ -74,6 +84,8 @@ export function ProgressiveCalc({
     if (index + 1 < steps.length) {
       setIndex(index + 1);
       setSelected(null);
+      setMoving(false);
+      scroller?.current?.scrollTo({ y: 0, animated: false });
       return;
     }
     finish(nextScore >= Math.ceil(steps.length / 2));
@@ -85,7 +97,9 @@ export function ProgressiveCalc({
     const nextScore = score + (correct ? 1 : 0);
     setSelected(optionIndex);
     if (correct) setScore(nextScore);
-    if (current.explanation) return;
+    feedback(correct ? 'correct' : 'wrong');
+    if (current.explanation || !correct) return;
+    setMoving(true);
     timer.current = setTimeout(() => advanceQuiz(nextScore), reduced ? 0 : 800);
   };
 
@@ -138,12 +152,17 @@ export function ProgressiveCalc({
 
   const quiz = current as ProgressiveCalcQuiz;
   const selectedCorrect = selected === quiz.correct;
+  // Two across only while every answer is short; words get a full row. The website's rule.
+  const paired = quiz.options.every((option) => option.length <= 14);
   return (
     <View style={styles.root}>
       <ThemedText type="heading" style={styles.center}>{spec.title}</ThemedText>
-      <ThemedText type="small" themeColor="mutedForeground" style={styles.center}>
-        {`Step ${index + 1} of ${steps.length}`}
-      </ThemedText>
+      {spec.instruction ? <ThemedText type="body" style={styles.center}>{spec.instruction}</ThemedText> : null}
+      {steps.length > 1 ? (
+        <ThemedText type="small" themeColor="mutedForeground" style={styles.center}>
+          {spec.instruction ? `${index + 1} of ${steps.length}` : `Step ${index + 1} of ${steps.length}`}
+        </ThemedText>
+      ) : null}
 
       <Animated.View
         key={index}
@@ -158,55 +177,39 @@ export function ProgressiveCalc({
           const isSelected = selected === optionIndex;
           const showCorrect = selected !== null && optionIndex === quiz.correct;
           const showWrong = isSelected && !showCorrect;
-          const borderColor = showCorrect
-            ? theme.success
-            : showWrong
-              ? theme.destructive
-              : isSelected
-                ? theme.primary
-                : theme.border;
-          const backgroundColor = showCorrect
-            ? theme.success + '1A'
-            : showWrong
-              ? theme.destructive + '1A'
-              : isSelected
-                ? theme.primary + '1A'
-                : theme.card;
+          const mark = showCorrect ? theme.success : showWrong ? theme.destructive : null;
           return (
             <SpringPressable
               key={`${optionIndex}-${option}`}
+              haptic={false}
               disabled={selected !== null}
               onPress={() => pick(optionIndex)}
               accessibilityRole="button"
               accessibilityLabel={showCorrect ? `${option}. Correct answer.` : showWrong ? `${option}. Incorrect.` : option}
               accessibilityState={{ disabled: selected !== null, selected: isSelected }}
-              style={[styles.option, { borderColor, backgroundColor }]}>
+              style={[
+                styles.option,
+                paired ? styles.optionPaired : styles.optionRow,
+                { borderColor: mark ?? theme.border, backgroundColor: mark ? mark + '1A' : theme.card },
+              ]}>
               <ThemedText type="smallBold" style={styles.optionText}>{option}</ThemedText>
             </SpringPressable>
           );
         })}
       </View>
 
-      {quiz.explanation && selected !== null ? (
+      {selected !== null ? (
         <Animated.View
           entering={reduced ? undefined : FadeIn.duration(Duration.base)}
-          style={[styles.explanation, { borderColor: theme.border, backgroundColor: theme.card }]}>
-          <ThemedText type="small" themeColor="mutedForeground">{quiz.explanation}</ThemedText>
-          <Button
-            label="Continue"
-            onPress={() => advanceQuiz(score)}
-            style={styles.explanationAction}
-          />
-        </Animated.View>
-      ) : null}
-
-      {selected !== null && !quiz.explanation ? (
-        <ThemedText
+          onLayout={() => scroller?.current?.scrollToEnd({ animated: !reduced })}
           accessibilityLiveRegion="polite"
-          type="smallBold"
-          style={[styles.center, { color: selectedCorrect ? theme.success : theme.destructive }]}>
-          {selectedCorrect ? 'Correct' : 'Not quite'}
-        </ThemedText>
+          style={[styles.explanation, { borderColor: theme.border, backgroundColor: theme.card }]}>
+          <ThemedText type="smallBold" style={{ color: selectedCorrect ? theme.success : theme.destructive }}>
+            {selectedCorrect ? 'Correct' : 'Not quite'}
+          </ThemedText>
+          {quiz.explanation ? <ThemedText type="body">{quiz.explanation}</ThemedText> : null}
+          {moving ? null : <Button label="Continue" onPress={() => advanceQuiz(score)} />}
+        </Animated.View>
       ) : null}
     </View>
   );
@@ -218,8 +221,6 @@ const styles = StyleSheet.create({
     maxWidth: 700,
     alignSelf: 'center',
     gap: Spacing.three,
-    paddingHorizontal: Spacing.four,
-    paddingBottom: Spacing.five,
   },
   center: { textAlign: 'center' },
   stack: { gap: 10 },
@@ -245,11 +246,10 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  optionPaired: { flexBasis: '45%', flexGrow: 1, maxWidth: '49%' },
+  optionRow: { width: '100%' },
   option: {
     minHeight: 48,
-    minWidth: '47%',
-    flexGrow: 1,
-    flexBasis: 150,
     borderWidth: StyleSheet.hairlineWidth,
     borderRadius: Radius.md,
     paddingHorizontal: Spacing.three,
@@ -267,7 +267,6 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderRadius: Radius.lg,
     padding: Spacing.three,
-    gap: Spacing.three,
+    gap: Spacing.two,
   },
-  explanationAction: { alignSelf: 'flex-start', minWidth: 140 },
 });

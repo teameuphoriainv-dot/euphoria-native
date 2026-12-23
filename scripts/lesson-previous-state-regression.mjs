@@ -22,10 +22,10 @@ const familySnapshots = {
   order: { order: [0, 1, 2], selected: null },
   line: { value: 72, checked: true },
   trueFalse: { index: 2, score: 2, phase: 'explanation', answeredIndex: 2, lastCorrect: true },
-  build: { placed: ['Needs', 'Wants', 'Savings'] },
+  build: { index: 1, score: 1, selected: 2, revealed: 1 },
   tree: { current: 2, chosen: 1, allCorrect: false, done: true },
   vocab: { index: 5, picked: 2, score: 1 },
-  progressiveCalc: { index: 2, score: 2, selected: null, revealed: 1, finished: false },
+  progressiveCalc: { index: 2, score: 2, selected: null, revealed: 1 },
 };
 
 let stepIndex = 10;
@@ -62,14 +62,15 @@ const componentSlots = {
   'order-steps.tsx': ['order.order', 'order.selected'],
   'number-line.tsx': ['line.value', 'line.checked'],
   'true-false-sequence.tsx': ['trueFalse.flow'],
-  'tile-builder.tsx': ['build.placed'],
   'decision-tree.tsx': ['tree.current', 'tree.chosen', 'tree.allCorrect', 'tree.done'],
   'atlas-conversation.tsx': ['vocab.index', 'vocab.picked', 'vocab.score'],
-  'progressive-calc.tsx': ['progressive.index', 'progressive.score', 'progressive.selected', 'progressive.revealed', 'progressive.finished'],
+  'progressive-calc.tsx': ['progressive.index', 'progressive.score', 'progressive.selected', 'progressive.revealed'],
 };
 for (const [file, slots] of Object.entries(componentSlots)) {
   const source = readFileSync(new URL(`../src/components/${file}`, import.meta.url), 'utf8');
   assert.ok(source.includes('useLessonStepState'), `${file} does not use the lesson session`);
+  // Sums, the word chat and tap-to-reveal answered in silence until 23 Dec 2026 (owner: "our sound effects have disappeared").
+  assert.match(source, /\b(?:feedback|answerFeedback)\(/, `${file} answers the learner without a sound`);
   for (const slot of slots) assert.ok(source.includes(`'${slot}'`), `${file} does not persist ${slot}`);
 }
 

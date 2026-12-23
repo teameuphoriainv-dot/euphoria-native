@@ -22,6 +22,7 @@ import {
   type AtlasConversationBeat,
   type VocabTerm,
 } from '@/lib/vocab-conversation';
+import { feedback } from '@/lib/feedback';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 
 const TYPEWRITER_CPS = 46;
@@ -120,6 +121,7 @@ export function AtlasConversation({
     if (beat.kind !== 'ask' || picked !== null) return;
     setPicked(optionIndex);
     if (optionIndex === beat.correct) setScore((value) => value + 1);
+    feedback(optionIndex === beat.correct ? 'correct' : 'wrong');
   };
 
   const advance = () => {
@@ -226,7 +228,7 @@ export function AtlasConversation({
                 return (
                   <SpringPressable
                     key={`${String(optionIndex)}-${option}`}
-                    haptic={!answered}
+                    haptic={false}
                     scaleTo={0.97}
                     disabled={answered}
                     onPress={() => pick(optionIndex)}

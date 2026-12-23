@@ -83,6 +83,8 @@ const { buildVocabConversation } = await import(pathToFileURL(`${ROOT}/src/lib/v
 
 const counters = { conversation: 0, scroll: 0 };
 const flags = { reduced: false };
+/** Every sound the conversation asked for, in order. */
+const heard = [];
 const h = React.createElement;
 const passthrough = (type) => ({ children, ...props }) => h(type, props, children);
 const chain = () => new Proxy(function preset() {}, { get: () => chain, apply: () => chain() });
@@ -110,6 +112,7 @@ const STUBS = {
   // Only AtlasConversation calls useTheme, so this counts exactly its renders.
   '@/hooks/use-theme': { useTheme: () => { counters.conversation += 1; return { success: '#00AA00', destructive: '#AA0000', mutedForeground: '#888888', text: '#FFFFFF', primary: '#A650E7' }; } },
   '@/shared/motion/spring-pressable': { SpringPressable: passthrough('Pressable') },
+  '@/lib/feedback': { feedback: (event) => { heard.push(event); } },
 };
 globalThis.__typewriterPinStubs = STUBS;
 
@@ -255,7 +258,9 @@ async function walk({ reduced, tapAfter = null }) {
     if (beat.kind === 'ask') {
       const option = pressable(container, beat.options[beat.correct]);
       check(Boolean(option), `beat ${String(i)}: options did not appear once typing finished`);
+      heard.length = 0;
       if (option) await act(async () => { option.props.onPress(); });
+      check(heard.join() === 'correct', `beat ${String(i)}: a right answer played "${heard.join()}", expected one "correct"`);
     }
     const label = beat.kind === 'say' && beat.cta ? beat.cta : i + 1 === worst.beats.length ? 'Finish' : 'Next';
     const next = pressable(container, label);

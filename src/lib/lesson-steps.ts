@@ -19,7 +19,6 @@ import type { DragSortSpec } from '@/lib/drag-sort-model';
 import type { RevealSpec } from '@/components/tap-reveal';
 import type { CalcSpec } from '@/components/calc-blanks';
 import type { DecisionTreeSpec } from '@/components/decision-tree';
-import type { TileSpec } from '@/components/tile-builder';
 import type { TrueFalseSpec } from '@/lib/true-false-model';
 import type { VocabTerm } from '@/lib/vocab-conversation';
 import type { TeachingSlideSpec } from '@/lib/teaching-slide';
@@ -105,7 +104,7 @@ export type Normalized =
   | { kind: 'line'; spec: NumberLineSpec }
   | { kind: 'multi'; spec: MultiSpec }
   | { kind: 'trueFalse'; spec: TrueFalseSpec; scene?: QuestionScene }
-  | { kind: 'build'; spec: TileSpec }
+  | { kind: 'build'; spec: ProgressiveCalcSpec }
   | { kind: 'calc'; spec: CalcSpec }
   | { kind: 'tree'; spec: DecisionTreeSpec }
   | { kind: 'graph'; spec: InteractiveGraphStep | ExplorableStepData }
@@ -280,9 +279,6 @@ const withScene = <T extends Normalized>(n: T, raw: unknown): T => {
   const scene = sceneOf(raw);
   return scene ? { ...n, scene } : n;
 };
-
-/** de-duplicate a tray while preserving author order — repeated distractors would be unplaceable */
-const uniq = (xs: string[]): string[] => Array.from(new Set(xs));
 
 const choice = (
   prompt: string,
@@ -504,13 +500,18 @@ export function normalizeStep(step: LessonStep): Normalized {
       };
     }
     case 'buildIt': {
-      const slots = (s.slots ?? []) as { label: string; options: string[]; correct: number }[];
+      /* Each slot is a question with its own answers and its own reason, so it plays one at a time like
+         a sum. One shared tray mixed every question's answers together and had nowhere for the reason. */
+      const slots = (s.slots ?? []) as { label: string; options: string[]; correct: number; why?: string }[];
       return {
         kind: 'build',
         spec: {
-          title: s.instruction || s.title,
-          slots: slots.map((x) => ({ label: x.label, correct: x.options[x.correct] })),
-          tray: uniq(slots.flatMap((x) => x.options)),
+          title: String(s.title ?? ''),
+          instruction: String(s.instruction ?? ''),
+          calcSteps: slots.map((x) => {
+            const { options, correct } = stableOptions(x.options, x.correct);
+            return { prompt: x.label, options, correct, explanation: x.why };
+          }),
         },
       };
     }

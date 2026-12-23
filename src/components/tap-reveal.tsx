@@ -10,6 +10,7 @@ import { ThemedText } from '@/components/themed-text';
 import { useLessonStepState } from '@/components/lesson-step-session';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { feedback } from '@/lib/feedback';
 import { getSprite, PixelSpriteView } from '@/lib/pixel';
 import { Duration, Ease } from '@/shared/motion/tokens';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
@@ -146,7 +147,7 @@ export function TapReveal({ spec, onComplete }: { spec: RevealSpec; onComplete: 
 
   const reveal = (i: number) => {
     if (revealed[i]) return;
-    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    feedback('place');
     setRevealed((prev) => {
       const next = prev.map((open, idx) => (idx === i ? true : open));
       if (next.every(Boolean)) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);

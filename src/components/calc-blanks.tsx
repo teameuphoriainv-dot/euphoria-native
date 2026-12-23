@@ -19,6 +19,7 @@ import { useMemo } from 'react';
 import { InputAccessoryView, Keyboard, Platform, StyleSheet, TextInput, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
+import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useLessonStepState } from '@/components/lesson-step-session';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
@@ -64,7 +65,7 @@ export function CalcBlanks({ spec, onComplete }: { spec: CalcSpec; onComplete: (
     <View style={styles.root}>
       <ThemedText type="heading" style={styles.title}>{spec.title}</ThemedText>
       <Card style={styles.formulaCard}>
-        <ThemedText type="code" style={styles.formula}>{spec.formula}</ThemedText>
+        <ThemedText type="body" style={styles.formula}>{spec.formula}</ThemedText>
       </Card>
 
       <View style={styles.rows}>
@@ -108,21 +109,25 @@ export function CalcBlanks({ spec, onComplete }: { spec: CalcSpec; onComplete: (
             setChecked(true);
             const allCorrect = results.every((r) => r.ok);
             feedback(allCorrect ? 'correct' : 'wrong');
-            setTimeout(() => onComplete(allCorrect), 1400);
           }}
           style={[styles.check, { backgroundColor: canCheck ? theme.primary : theme.primary + '3D' }]}
         >
           <ThemedText type="smallBold" style={{ color: '#fff' }}>Check Answers</ThemedText>
         </SpringPressable>
       ) : (
-        <ThemedText
-          type="smallBold"
-          style={[styles.summary, { color: results.every((r) => r.ok) ? theme.success : theme.destructive }]}
-        >
-          {results.every((r) => r.ok)
-            ? 'All values correct!'
-            : `${String(results.filter((r) => r.ok).length)} of ${spec.blanks.length} correct`}
-        </ThemedText>
+        /* A button, not a timer: a miss shows the right numbers, and 1.4 seconds was not long enough to read
+           them. It is also still here when Previous brings this screen back. */
+        <>
+          <ThemedText
+            type="smallBold"
+            style={[styles.summary, { color: results.every((r) => r.ok) ? theme.success : theme.destructive }]}
+          >
+            {results.every((r) => r.ok)
+              ? 'All values correct!'
+              : `${String(results.filter((r) => r.ok).length)} of ${spec.blanks.length} correct`}
+          </ThemedText>
+          <Button label="Continue" full onPress={() => onComplete(results.every((r) => r.ok))} />
+        </>
       )}
 
       {Platform.OS === 'ios' ? (
@@ -147,7 +152,7 @@ const styles = StyleSheet.create({
   root: { gap: Spacing.three, width: '100%' },
   title: { textAlign: 'center' },
   formulaCard: { padding: 20 },
-  formula: { textAlign: 'center', lineHeight: 20 },
+  formula: { textAlign: 'center' },
   rows: { gap: 12, width: '100%' },
   row: {
     minHeight: 76,
