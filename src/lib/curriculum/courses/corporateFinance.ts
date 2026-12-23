@@ -987,17 +987,15 @@ const lessons: PathwayLesson[] = [
         explanationWrong: 'Take it today, earn 7%, and you’ll have $107. Waiting only gets you $100.',
       },
       {
-        type: 'explorable',
-        widget: 'compoundGrowthLab',
+        type: 'interactiveGraph',
+        sectionLabel: 'Growing',
         title: 'Grow $24 for 400 Years',
-        prompt: 'Drag the years up. Almost nothing happens for a long time. Then watch.',
-        insight: 'Every year multiplies all the years before it. That’s why the end is so steep.',
-        params: {
-          startingAmount: 24,
-          annualReturn: 7,
-          years: 100,
-          monthlyContribution: 0,
-        },
+        graphType: 'line',
+        description: 'Drag the years up. Almost nothing happens for a long time. Then watch.',
+        paragraphs: ['Every year multiplies all the years before it. That’s why the end is so steep.'],
+        highlightedTerms: [],
+        insights: ['Every year multiplies all the years before it. That’s why the end is so steep.'],
+        sliders: [{ label: 'Years you wait', min: 0, max: 400, default: 100, unit: 'years' }],
       },
       {
         type: 'teachingSlide',
@@ -1148,27 +1146,6 @@ const lessons: PathwayLesson[] = [
             myth: 'Discounting is only for Wall Street analysts.',
             truth: 'Every choice between money now and money later is a discounting problem.',
             explanation: 'Choosing a payment plan, waiting for a sale, or lending a friend $50 until next summer all involve comparing dollars across time. The math is one division per year of waiting.',
-          },
-        ],
-      },
-      {
-        type: 'trueFalse',
-        statements: [
-          {
-            s: 'A dollar today is worth more than a dollar next year because today\'s dollar can be invested and grow.',
-            a: true,
-          },
-          {
-            s: 'When the discount rate is positive, the present value of a future payment is bigger than the payment itself.',
-            a: false,
-          },
-          {
-            s: 'A company\'s cost of capital is the return its projects must beat to be worth funding.',
-            a: true,
-          },
-          {
-            s: 'Raising the discount rate makes future cash flows worth more today.',
-            a: false,
           },
         ],
       },

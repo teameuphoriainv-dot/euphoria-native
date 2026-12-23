@@ -42,6 +42,7 @@ export function formatValue(n: number, unit: GraphUnit): string {
   const abs = Math.abs(n);
   const sign = n < 0 ? '-' : '';
   if (unit === '$') {
+    if (abs >= 1e12) return `${sign}$${+(abs / 1e12).toFixed(1)}T`;
     if (abs >= 1e9) return `${sign}$${+(abs / 1e9).toFixed(1)}B`;
     if (abs >= 1e6) return `${sign}$${+(abs / 1e6).toFixed(abs >= 1e7 ? 1 : 2)}M`;
     // Under $10 the cents matter: a $1.10 euro must not read as $1.

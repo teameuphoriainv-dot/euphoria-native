@@ -267,7 +267,9 @@ for (const course of COURSES) {
 }
 
 // 289 -> 294 on 2026-12-23: the website's rewrite of all 300 lessons turned five more slides into graphs.
-ok(graphs === 294, `expected 294 interactive graphs, found ${graphs}`);
-ok(compoundLabs >= 2, `expected at least two authored compound-growth labs, found ${compoundLabs}`);
+// 294 -> 295 the same day: Corporate Finance 3's "$24 for 400 Years" became a real graph that runs 400 years.
+ok(graphs === 295, `expected 295 interactive graphs, found ${graphs}`);
+// 2 -> 1 for the same reason: Corporate Finance 3 was the other one. Investing Fundamentals 1 still has its lab.
+ok(compoundLabs === 1, `expected one authored compound-growth lab, found ${compoundLabs}`);
 ok(failures.length === 0, `unrenderable graph models:\n${failures.slice(0, 20).join('\n')}`);
 console.log(`interactive graph model ok — ${graphs} graphs + ${compoundLabs} compound labs, DALBAR semantics verified`);

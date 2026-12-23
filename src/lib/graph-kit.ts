@@ -19,7 +19,7 @@ export function niceMax(v: number): number {
 export function tick(n: number, unit: GraphUnit): string {
   if (unit === '$' && Math.abs(n) >= 1000) {
     const a = Math.abs(n);
-    return `${n < 0 ? '-' : ''}$${a >= 1e9 ? `${+(a / 1e9).toFixed(2)}B` : a >= 1e6 ? `${+(a / 1e6).toFixed(2)}M` : `${+(a / 1e3).toFixed(1)}K`}`;
+    return `${n < 0 ? '-' : ''}$${a >= 1e12 ? `${+(a / 1e12).toFixed(1)}T` : a >= 1e9 ? `${+(a / 1e9).toFixed(2)}B` : a >= 1e6 ? `${+(a / 1e6).toFixed(2)}M` : `${+(a / 1e3).toFixed(1)}K`}`;
   }
   return formatValue(n, unit === 'yrs' || unit === 'mo' ? '' : unit);
 }

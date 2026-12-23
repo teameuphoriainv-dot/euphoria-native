@@ -56,6 +56,7 @@ evidence and, where parity is claimed, a matching live-web recording.
 - [x] Pin generated curriculum to the deployed production SHA `49e91490e19318f9be5919ab604346a9fa4d04d9`
   - Moved to `92159187699ab979aa49bc99cc363cc355e43faa` on 2026-10-13, when euphoriaweb#4 (Behavioral Finance fact fixes) deployed to production. `curriculum:sync` and `curriculum:check` use it; the screen-parity harness (`scripts/parity/`) keeps the 49e9149 baseline it was built against.
   - Moved to `615217e90f0959c4b7c1c88e45a779f8ba1845c1` on 2026-12-23, when the website's rewrite of all 300 lessons went live: 2,459 authored screens (from 3,750), same 12 courses, 300 lessons and 1,485 checkpoint questions. The graphs, hands-on lessons and voxel scenes come across with `scripts/sync-voxels.mjs`, pinned to the same commit.
+  - Moved to `2941378a9d864588370594446cb4034b1f7de47e` the same day: Corporate Finance 3 promised "$24 for 400 Years" on a chart that stopped at 100 here and at 50 on the website once you dragged it, so it is a real 400-year graph now. Nothing else in the lessons changed.
       and prove semantic equality: 12 courses, 300 lessons, 4,050 raw steps, 1,485 challenges.
 - [ ] Expand the sync contract beyond data. Inventory and port the production viewer, dispatcher,
       template renderers, animated visual system, lesson visuals, Atlas conversation runtime,

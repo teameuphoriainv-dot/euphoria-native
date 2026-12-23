@@ -97,7 +97,7 @@ export function unplaced(course, authored, lessons, recipes, replaced) {
 function checkKit() {
   assert.deepEqual([0, -5, 1, 7, 13, 101, 4200].map(niceMax), [1, 1, 1, 8, 15, 120, 5000]);
   for (let v = 1; v < 1e7; v = v * 1.37 + 0.3) assert.ok(niceMax(v) >= v && niceMax(v) <= v * 2, `an axis for ${String(v)} tops out at ${String(niceMax(v))}`);
-  assert.deepEqual([tick(40000, '$'), tick(-2500, '$'), tick(3_250_000, '$'), tick(20, '%'), tick(12, 'yrs')], ['$40K', '-$2.5K', '$3.25M', '20%', '12']);
+  assert.deepEqual([tick(40000, '$'), tick(-2500, '$'), tick(3_250_000, '$'), tick(15e12, '$'), tick(20, '%'), tick(12, 'yrs')], ['$40K', '-$2.5K', '$3.25M', '$15T', '20%', '12']);
   const line = [{ x: 0, y: 0 }, { x: 10, y: 100 }, { x: 20, y: 50 }];
   assert.deepEqual([-1, 0, 5, 10, 15, 99].map((x) => valueAt(line, x)), [0, 0, 50, 100, 75, 50]);
   const slider = { key: 'k', label: 'k', min: 5, max: 30, step: 2.5, default: 5, unit: '' };
@@ -153,7 +153,8 @@ if (process.argv.includes('--selftest')) {
     shown += cardsOf(lessons.flatMap((l) => l.steps)).filter((c) => c.kind === 'interactive' && c.spec.kind === 'graph').length;
   }
   for (const key of Object.keys(LAB_LOADERS)) for (const [i, s] of (await LAB_LOADERS[key]()).steps.entries()) if (s.kind === 'explore') problems.push(...graphProblems(`${key} screen ${String(i + 1)}`, s.model));
-  assert.equal(recipes, 251, 'the number of graph recipes moved: a sync added or dropped some, so look at which');
+  // 251 -> 252 on 2026-12-23: Corporate Finance 3's "$24 for 400 Years" got a recipe of its own.
+  assert.equal(recipes, 252, 'the number of graph recipes moved: a sync added or dropped some, so look at which');
   if (problems.length) { console.error(`graph-card-pin: ${String(problems.length)} problem(s)\n  ${problems.join('\n  ')}`); process.exit(1); }
   console.log(`graph-card-pin: OK (${String(recipes)} recipes work at both ends of every slider, ${String(shown)} graph cards in the lessons, every graph step has its own)`);
 }

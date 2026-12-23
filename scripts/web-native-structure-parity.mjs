@@ -53,8 +53,9 @@ const EXPECTED_LESSONS = 300;
  *  2,908. Then 2,459 on 2026-12-23, when the website rewrote all 300 lessons. That is every authored
  *  screen, so the cap now has nothing left to remove. */
 const EXPECTED_SCREENS = 2459;
-/** teachingSlide 432 + interactiveGraph 294, measured over the 12 synced courses. */
-const EXPECTED_SUBSTITUTIONS = 726;
+/** teachingSlide 432 + interactiveGraph 295, measured over the 12 synced courses. 726 -> 727 on 2026-12-23:
+ *  Corporate Finance 3's "$24 for 400 Years" went from an explorable to an interactiveGraph. */
+const EXPECTED_SUBSTITUTIONS = 727;
 const SUBSTITUTED = new Set(['teachingSlide', 'interactiveGraph']);
 
 // A GREEN RUN MEANS NOTHING UNLESS THE LANE CAN GO RED.
