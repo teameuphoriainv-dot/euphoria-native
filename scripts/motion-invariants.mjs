@@ -20,6 +20,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SRC = 'src';
+const REANIMATED = JSON.parse(readFileSync('package.json', 'utf8')).dependencies['react-native-reanimated'].replace(/^[~^]/, '');
 
 function walk(dir, out = []) {
   for (const e of readdirSync(dir)) {
@@ -273,6 +274,24 @@ const INVARIANTS = [
       return hits;
     },
   },
+  {
+    name: 'a finished animation is never forgotten',
+    why: 'Lesson screens went blank when JS was busy for a second after a fade (24 Dec 2026): Reanimated 4.5.1 '
+       + 'deletes the last value before React has it. Fixed for good in 4.5.5, which needs a new native build.',
+    test(file, src, _raw, version = REANIMATED) {
+      const [major, minor, patch] = version.split('.').map(Number);
+      const fixed = major > 4 || (major === 4 && (minor > 5 || (minor === 5 && patch >= 5)));
+      if (file.endsWith('src/app/_layout.tsx')) {
+        const guarded = /^import '@\/lib\/keep-finished-animations';$/m.test(src);
+        if (!fixed && !guarded) return ['the app no longer loads keep-finished-animations'];
+        if (fixed && guarded) return [`Reanimated ${version} does this itself; remove keep-finished-animations`];
+      }
+      if (!fixed && file.endsWith('keep-finished-animations.ts') && !/check\.unregisterInterval\(\);\s*check\.registerInterval = \(\) => \{\};/.test(src)) {
+        return ['the check that deletes finished values is running again'];
+      }
+      return [];
+    },
+  },
 ];
 
 function run(files) {
@@ -388,7 +407,14 @@ if (process.argv.includes('--selftest')) {
   ok(!simInv.test('src/components/ambient-background.tsx',
       'const isDevice = true;\n    if (!isDevice) {\n      glowPulse.set(1);\n      return;\n    }\n    twinkle(t0);').length,
     'a gated simulator starfield was wrongly flagged');
-  console.log('motion-invariants selftest ok — 15 regressions caught, 17 harmless edits ignored');
+  const keepInv = INVARIANTS.find((x) => x.name === 'a finished animation is never forgotten');
+  const loads = "import '@/lib/keep-finished-animations';\n";
+  ok(keepInv.test('src/app/_layout.tsx', '', '', '4.5.1').length, 'the app forgetting finished animations was NOT caught');
+  ok(!keepInv.test('src/app/_layout.tsx', loads, '', '4.5.1').length, 'the guarded app was wrongly flagged');
+  ok(keepInv.test('src/app/_layout.tsx', loads, '', '4.5.5').length, 'the guard outliving the Reanimated fix was NOT caught');
+  ok(!keepInv.test('src/app/_layout.tsx', '', '', '4.6.0').length, 'a fixed Reanimated without the guard was wrongly flagged');
+  ok(keepInv.test('src/lib/keep-finished-animations.ts', 'check.unregisterInterval();', '', '4.5.1').length, 'a guard that no longer stops the check was NOT caught');
+  console.log('motion-invariants selftest ok — 18 regressions caught, 19 harmless edits ignored');
   process.exit(0);
 }
 
