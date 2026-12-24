@@ -28,4 +28,6 @@ assert.match(component, /fontSize: 36/, 'authored stats must retain canonical hi
 assert.match(component, /onComplete: \(correct: boolean\) => void/, 'tap reveal must own the canonical Continue action');
 assert.match(lesson, /'progressiveCalc', 'calc', 'reveal'/, 'tap reveal must own its CTA instead of stacking the fixed footer');
 
+assert.match(component, /<View style=\{styles\.asks\}>\s*<Atlas /, 'Atlas sits beside the title: floating, he covered a card and its hint bubble did too (risk-management:23)');
+
 console.log('tap reveal parity ok');

@@ -67,6 +67,23 @@ export function pickAnswerLayout(options: readonly string[], fontScale = 1): Ans
   return 'stack';
 }
 
+/**
+ * Fill in the blank keeps its own two columns, but the same word has to fit in the same half.
+ *
+ * Prevents: "overconfiden ce" and "componen t VaR" (risk-management:22 and :20, seen 2026-12-24).
+ */
+export function fillBlankFitsTwo(options: readonly string[], fontScale = 1): boolean {
+  return fontScale <= TILE_MAX_FONT_SCALE && longestWord(options) <= HALF_MAX_WORD;
+}
+
+/**
+ * What stands in the hole: a gap wide enough to notice, then the picked answer. Hard spaces, and a
+ * word joiner on each side of a hyphen, so the answer moves to the next line whole. With plain ones
+ * "component VaR" left half its colour behind.
+ */
+export const fillBlankSlot = (answer: string | null): string =>
+  answer === null ? '\u00A0'.repeat(16) : ` ${answer} `.replace(/ /g, '\u00A0').replace(/-/g, '\u2060-\u2060');
+
 // ─── 2. The check flow ───────────────────────────────────────────────────────
 
 /**

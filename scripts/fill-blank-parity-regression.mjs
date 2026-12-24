@@ -4,9 +4,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { COURSES, loadCourseLessons } from '../src/lib/curriculum/courseIndex.ts';
+import { fillBlankFitsTwo, fillBlankSlot, HALF_MAX_WORD } from '../src/lib/answer-layout.ts';
 import { normalizeStep } from '../src/lib/lesson-steps.ts';
 
 let steps = 0;
+let wide = 0;
 for (const course of COURSES) {
   for (const lesson of await loadCourseLessons(course.id)) {
     for (const raw of lesson.steps ?? []) {
@@ -17,6 +19,10 @@ for (const course of COURSES) {
       assert.equal(normalized.sourceType, 'fillBlank');
       assert.equal(normalized.submitMode, 'confirm');
       assert.match(normalized.prompt, /___/, `${course.id} lesson ${String(lesson.num)} lost its inline blank`);
+      // Two columns only when every word fits in half a phone: "overconfiden ce" (risk-management:22, 2026-12-24).
+      const long = normalized.options.flatMap((o) => o.split(/[\s-]+/)).find((w) => w.length > HALF_MAX_WORD);
+      if (long) wide += 1;
+      assert.equal(fillBlankFitsTwo(normalized.options), !long, `${course.id} lesson ${String(lesson.num)}: "${String(long)}" would break in two`);
     }
   }
 }
@@ -27,7 +33,17 @@ for (const course of COURSES) {
  */
 assert.equal(steps, 63, `expected 63 fill-blank steps, found ${String(steps)}`);
 
+assert.ok(wide > 0, 'no fill-blank answer is long any more, so this rule is no longer tested by a real lesson');
+assert.equal(fillBlankFitsTwo(['aid', 'advice'], 2), false, 'big text gets full-width answers');
+
+assert.equal(fillBlankSlot('component VaR'), '\u00A0component\u00A0VaR\u00A0', 'the picked answer must stay in one piece in the sentence');
+assert.equal(fillBlankSlot('debt-to-GDP').split('\u2060-\u2060').length, 3, 'nor may it break at a hyphen');
+assert.ok(/^\u00A0{12,}$/.test(fillBlankSlot(null)), 'the hole must be wide enough to see');
+
 const runner = readFileSync('src/app/lesson.tsx', 'utf8');
+assert.match(runner, /const tiled = isFillBlank \? fillBlankFitsTwo\(norm\.options, fontScale\)/, 'the answer screen must ask whether the words fit');
+assert.match(runner, /isFillBlank \? \(tiled \? styles\.fillBlankOptionWrap : styles\.fillBlankOptionWide\)/, 'a word too long for half a phone gets the full width');
+assert.match(runner, /<View style=\{tiled \? styles\.tileMark : undefined\}>/, 'the mark sits in the corner of a tile: beside the text it broke "component VaR" in two');
 assert.match(runner, /const isFillBlank = isChoice && norm\.sourceType === 'fillBlank'/);
 assert.match(runner, /norm\.prompt\.split\('___'\)/, 'fill blank must render the sentence around an inline answer slot');
 assert.match(runner, /styles\.fillBlankOptions/, 'fill blank must use the web two-column option grid');
@@ -55,7 +71,7 @@ assert.match(runner, /fillBlankSlot: \{[^}]*backgroundColor: 'rgba\(166,80,231,0
  * Fixed to say what the message always said.
  */
 assert.doesNotMatch(runner, /Quick check/, 'fill blank must not gain the generic Quick check label');
-assert.match(runner, /isFillBlank && pick !== null[\s\S]*?norm\.options\[pick\]/, 'the selected word must appear inside the sentence blank');
+assert.match(runner, /\{fillBlankSlot\(pick === null \? null : norm\.options\[pick\]\)\}/, 'the selected word must appear inside the sentence blank');
 // "Check", not the web's "Submit": every choice step now commits with Check and grades on the
 // slide-up check bar (owner decision 4, 2026-09-22). The inline placement and geometry still match.
 assert.match(runner, /isFillBlank && pick !== null && !checked[\s\S]*?label="Check"/, 'selection must reveal the inline Check action');
