@@ -20,10 +20,11 @@ export function guessIncrement(s: SliderStep): number {
   return gap > 1000 ? 10 ** (Math.floor(Math.log10(gap)) - 2) : 1;
 }
 
-/** "7.73" with "$" reads $7.73, and "43" with "countries" reads 43 countries. */
+/** "7.73" with "$" reads $7.73, "43" with "countries" reads 43 countries, and 1 of them is 1 country. */
 export function guessLabel(value: number, unit: string): string {
   const n = Number(value.toFixed(2)).toLocaleString('en-US');
-  const u = unit.trim();
+  const many = unit.trim();
+  const u = value === 1 && /[a-z]{2}s$/i.test(many) && many !== 'bps' ? many.replace(/ies$/, 'y').replace(/(ss|x)es$/, '$1').replace(/([^s])s$/, '$1') : many;
   if (u.startsWith('$')) return `$${n}${u.slice(1)}`;
   return /^[a-z]{3,}/i.test(u) && u !== 'bps' ? `${n} ${u}` : `${n}${u}`;
 }

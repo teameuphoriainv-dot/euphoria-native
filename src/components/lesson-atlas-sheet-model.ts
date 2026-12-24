@@ -13,11 +13,14 @@ export function lessonAtlasModes(context: AtlasLessonContext): string[] {
   ];
 }
 
+/** Screens with nothing to answer. A hint makes no sense there, and the bubble sat on the deck's Back button. */
+const READING = new Set(['mobileDeck', 'hookOpener', 'concept', 'keyTermsCards', 'teachingSlide']);
+
 export function lessonAtlasProactivePrompt(context: AtlasLessonContext): string | null {
   if (context.attempt.attempted && context.attempt.wasCorrect === false) {
     return 'Want to know why that one was tricky?';
   }
   if (context.step.index === 0) return 'Stuck on anything? Tap me.';
-  if (context.recentMistakes.length >= 2) return 'That was a tough run. Want a hint on this one?';
+  if (context.recentMistakes.length >= 2 && !READING.has(context.step.type)) return 'That was a tough run. Want a hint on this one?';
   return null;
 }

@@ -11,7 +11,8 @@ export const LessonColors = {
   ...Colors.dark,
   text: '#F4F4F5',
   textSecondary: '#F4F4F5',
-  mutedForeground: '#6F6F7B',
+  // The website's grey since 2026-12-23 (hsl 260 8% 68%). The one before, #6F6F7B, was 3.8:1 on a card: under the 4.5 floor.
+  mutedForeground: '#ABA7B4',
   background: '#09090B',
   backgroundElement: '#101014',
   backgroundSelected: '#22222A',

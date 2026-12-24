@@ -47,6 +47,11 @@ assert.equal(
   'a repeated-mistake run must offer the canonical contextual hint',
 );
 assert.equal(
+  lessonAtlasProactivePrompt({ ...context, step: { ...context.step, type: 'mobileDeck' }, recentMistakes: ['a', 'b'] }),
+  null,
+  'there is nothing to hint at on a reading card, and the bubble covered its Back button (quantitative-analysis:1, 2026-12-24)',
+);
+assert.equal(
   lessonAtlasProactivePrompt({ ...context, step: { ...context.step, index: 7 } }),
   null,
   'Atlas must stay quiet when no proactive condition applies',

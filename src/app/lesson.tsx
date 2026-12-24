@@ -2206,7 +2206,7 @@ const styles = StyleSheet.create({
   barRow: { flexDirection: 'row', alignSelf: 'stretch', height: 8 },
   /* COMPUTED, NOT EYEBALLED (CONSTITUTION 5.9), and composited: the header is
      rgba(7,3,15,0.7) over LessonColors.background #09090B, which resolves to rgb(7.6,4.8,13.8).
-     White at 0.6 measures 7.32:1 there. `LessonColors.mutedForeground` (#6F6F7B), the grey the
+     White at 0.6 measures 7.32:1 there. The old lesson grey (#6F6F7B), which the
      step label beside it uses, measures 4.09:1 on the same composite and is BELOW the 4.5 floor,
      so reusing it would have added a second sub-floor label rather than one. rgba and not a new
      hex, which is both the header's own idiom (track) and the design-rules ratchet. Since the

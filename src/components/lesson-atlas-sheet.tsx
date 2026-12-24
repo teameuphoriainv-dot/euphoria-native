@@ -40,7 +40,7 @@ const COLORS = {
   surface: '#14121C',
   border: '#1C1C22',
   text: '#F4F4F5',
-  muted: '#6F6F7B',
+  muted: '#ABA7B4',
   primary: '#A650E7',
   atlasBubble: 'rgba(255,255,255,0.05)',
   atlasBorder: 'rgba(255,255,255,0.10)',

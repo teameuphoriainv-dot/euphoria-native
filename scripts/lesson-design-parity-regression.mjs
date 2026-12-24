@@ -26,7 +26,7 @@ console.log('\nCanonical web lesson design parity\n');
 
 for (const [name, value] of Object.entries({
   text: '#F4F4F5',
-  mutedForeground: '#6F6F7B',
+  mutedForeground: '#ABA7B4', // was #6F6F7B until the website brightened it, 2026-12-23
   background: '#09090B',
   card: '#101014',
   border: '#1C1C22',
@@ -35,6 +35,14 @@ for (const [name, value] of Object.entries({
   ctaDepth: '#811CCE',
 })) {
   requires(tokens, new RegExp(`${name}: '${value}'`), `lesson token ${name} must remain ${value}`);
+}
+
+{
+  // Openers, sorting prompts and captions are this grey, so it has to be readable, whatever hex it is.
+  const hex = /mutedForeground: '#([0-9A-F]{6})'/.exec(tokens)?.[1] ?? '000000';
+  const lum = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (lum(hex) + 0.05) / (lum('101014') + 0.05);
+  if (contrast < 4.5) failures.push(`lesson grey #${hex} is ${contrast.toFixed(1)}:1 on a card, under the 4.5 floor`);
 }
 
 requires(tokens, /display: \{ fontFamily: Fonts\.black, fontSize: 30, lineHeight: 36, letterSpacing: -0\.75 \}/, 'web lesson h1 must remain DM Sans Black 30/36 with -0.75 tracking');
