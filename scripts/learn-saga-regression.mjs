@@ -16,12 +16,26 @@ const includes = (needle, message) => assert.ok(source.includes(needle), message
 const nodeSource = readFileSync(new URL('../src/components/path-node.tsx', import.meta.url), 'utf8');
 const nodeDefines = (needle, message) => assert.ok(nodeSource.includes(needle), message);
 
-includes('const SAGA_NODE = 56;', 'standard saga pods must stay at the compact 56pt scale');
-includes('const SAGA_CURRENT = 64;', 'the current saga pod must stay at the compact 64pt scale');
-includes('const SAGA_PITCH = 124;', 'saga stops must keep enough rhythm for a two-line label');
-includes('const SAGA_AMPLITUDE = 48;', 'the compact pathway must retain a readable 48pt sway');
-includes('const SAGA_LABEL_WIDTH = 136;', 'lesson labels must fit full two-line titles without becoming wide cards');
-includes('const SAGA_LABEL_HEIGHT = 46;', 'labels must not reserve the old oversized block');
+/*
+ * GEOMETRY REWRITTEN 2026-12-24 for the owner's refresh. The flat 56pt pods with titles underneath
+ * became discs lying on one unbroken road, with each title beside its disc. The old numbers existed
+ * so a title could fit between two pods; the ones below exist so Atlas fits above the current disc.
+ */
+const disc = readFileSync(new URL('../src/components/learn/trail-disc.tsx', import.meta.url), 'utf8');
+const num = (name) => {
+  const found = new RegExp(`const ${name} = ([0-9.]+);`).exec(source + disc);
+  assert.ok(found, `${name} is gone, so the road's spacing cannot be checked`);
+  return Number(found[1]);
+};
+const tilt = num('DISC_TILT');
+const halfDisc = (w) => (w * tilt) / 2;
+assert.ok(halfDisc(num('SAGA_NODE')) * 2 >= 44, 'a disc face must stay at least 44pt tall, the touch minimum');
+assert.ok(num('SAGA_CURRENT') > num('SAGA_NODE'), 'the current disc must be the largest one');
+assert.ok(
+  num('SAGA_PITCH') + num('SAGA_ATLAS_ROOM') - num('SAGA_ATLAS') - 15 >= halfDisc(num('SAGA_NODE')) + num('SAGA_NODE') * 0.15,
+  'Atlas, standing on the current disc, must clear the disc before it',
+);
+assert.ok(num('SAGA_PITCH') >= 80 + 12, 'three lines of title beside one disc must not reach the title beside the next');
 includes(
   'Math.sin((lessonIndex / 2.5) * Math.PI) * SAGA_AMPLITUDE',
   'the pathway must retain the production sinusoidal stagger',
@@ -30,13 +44,13 @@ nodeDefines("export const NODE_CURRENT_COLOR = '#22C55E';", 'the actionable less
 nodeDefines("export const NODE_CHALLENGE_COLOR = '#F59E0B';", 'completed challenge pods must remain amber');
 includes('const SAGA_CURRENT_COLOR = NODE_CURRENT_COLOR;', 'learn must source its green from PathNode, not a second copy');
 includes('const SAGA_CHALLENGE_COLOR = NODE_CHALLENGE_COLOR;', 'learn must source its amber from PathNode, not a second copy');
-includes('styles.specialNode', 'challenge and capstone pods must retain their diamond silhouette');
-includes('<SagaCrown />', 'the capstone must retain its crown silhouette');
-includes('<SagaBolt />', 'challenge nodes must retain their bolt silhouette');
-includes('name="check"', 'completed lessons must retain a check');
-includes('name="lock"', 'locked lessons must retain a lock');
-includes('<View style={styles.playIcon} />', 'the current lesson must retain a play glyph');
-includes('strokeWidth={2}', 'compact nodes need a continuous connector that remains visible');
+includes("capstone ? 'trophy' : challenge ? 'star' : undefined", 'the challenge and the last lesson must each carry their own object');
+const draws = (needle, message) => assert.ok(disc.includes(needle), message);
+draws('done: ', 'completed lessons must retain a check');
+draws('current: ', 'the current lesson must retain a play glyph');
+draws('locked: ', 'locked lessons must retain a lock');
+includes("locked ? 'locked' : active ? 'current' : done ? 'done' : 'open'", 'each stop must draw the glyph of its real state');
+includes('strokeWidth={SAGA_ROAD}', 'the stops need one continuous road between them');
 includes(
   'strokeDasharray={SAGA_CONNECTOR_DRAW}',
   'only the one-shot completion overlay may use a dash to draw the connector',
@@ -54,14 +68,16 @@ includes('<SagaNodeMotion', 'a newly completed lesson must receive one earned no
 includes('<EarnedConnector', 'a newly completed lesson must draw the connector to the next node');
 includes('takeLessonTrailCelebration()', 'the completion animation must be consumed once on focus');
 includes('<LivingStreakFlame />', 'Learn streak must mount the dedicated living flame treatment');
-includes('<PixelSpriteView sprite={flameSprite} size={16} play="loop"', 'Learn streak must use the looping canonical pixel flame');
+includes('<CleanIcon name="flame"', 'Learn streak must use the same flame as Home and the website');
 includes('withRepeat(', 'the small header flame must have a visible physical motion loop');
 includes('useReducedMotion()', 'the header flame motion must honor Reduced Motion');
 assert.ok(!source.includes('<UIcon name="flame"'), 'Learn must not reintroduce the mismatched vector flame');
 
-// A current node plus its lip, label gap, and two-line label must fit before the next stop. The old
-// 78 + 5 + 8 + 58 stack was 149pt inside a 132pt pitch, so labels collided with the next node.
-assert.ok(64 + 4 + 8 + 46 <= 124, 'current node and label overlap the next saga stop');
+/* One mascot per screen: he stands on the current stop, so the header button is a chat bubble. */
+assert.equal((source.match(/<Atlas\b/g) ?? []).length, 1, 'Learn draws Atlas once, on the current stop');
+const ask = readFileSync(new URL('../src/components/ask-atlas.tsx', import.meta.url), 'utf8');
+assert.match(ask, /styles\.round[\s\S]{0,260}<CleanIcon name="chat"/, 'the header Ask Atlas button must not draw a second Atlas');
+includes('settleTrail(', 'Learn must open at the current lesson, not at lesson 1');
 
 // Pin the existing behavior around the visual pathway: this redesign must not bypass data,
 // progression, entitlement, or navigation.

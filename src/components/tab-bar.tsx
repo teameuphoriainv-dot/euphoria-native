@@ -5,24 +5,21 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSprin
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
-import { PixelSpriteView, book, chartUp, controller, house, newspaper, type PixelSprite } from '@/lib/pixel';
+import { CleanIcon, type CleanIconName } from '@/components/art/block-art';
 import { useTheme } from '@/hooks/use-theme';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { Spring } from '@/shared/motion/tokens';
 
 /**
- * Route -> pixel sprite. The tab bar was the last vector surface the user looks at on every single
- * screen, which made it the one place the app still contradicted itself.
- *
- * `games` was `target` — the DAILY GOAL mark — so the tab and the goal pill wore the same symbol
- * for unrelated things. It is a controller now, which says what the tab is without the label.
+ * Route -> icon. The same flat three-tone set as the website, replacing the 24px pixel sprites the
+ * owner called low quality and outdated (2026-12-23).
  */
-const TAB_ART: Record<string, PixelSprite> = {
-  home: house,
-  learn: book,
-  trade: chartUp,
-  digest: newspaper,
-  games: controller,
+const TAB_ART: Record<string, CleanIconName> = {
+  home: 'house',
+  learn: 'book',
+  trade: 'chartUp',
+  digest: 'newspaper',
+  games: 'controller',
 };
 
 /** How far the selected tab's glyph rides above the others, in pt. */
@@ -51,7 +48,7 @@ const LIFT = 3;
  * `reduced_motion_audit.py` documents. Colour and stroke weight already changed on focus and still
  * do in both modes, so selection is never conveyed by motion alone.
  */
-function TabGlyph({ sprite, focused }: { sprite: PixelSprite; focused: boolean }) {
+function TabGlyph({ icon, focused }: { icon: CleanIconName; focused: boolean }) {
   const reduced = useReducedMotion();
   // seeded from `focused` so the tab that is already selected at mount does not animate into place
   const lift = useSharedValue(focused ? 1 : 0);
@@ -63,7 +60,7 @@ function TabGlyph({ sprite, focused }: { sprite: PixelSprite; focused: boolean }
   /*
    * OPACITY NOW CARRIES SELECTION IN BOTH MODES, not just under reduced motion.
    *
-   * A sprite brings its own palette, so the colour and stroke-weight changes this used to make on
+   * An icon brings its own palette, so the colour and stroke-weight changes this used to make on
    * focus are gone. Without replacing them, selection would be conveyed by MOTION ALONE, which is
    * exactly what the note above says must never happen. The lift is still the flourish; the fade
    * is the actual signal, and it survives reduced motion untouched.
@@ -83,7 +80,7 @@ function TabGlyph({ sprite, focused }: { sprite: PixelSprite; focused: boolean }
         * of surrounding surface and a tab gives it none. Presence is the icon relative to its
         * container, not its raw pt. 28 is Apple's own tab-bar glyph size for a compact bar.
         */}
-      <PixelSpriteView sprite={sprite} size={28} />
+      <CleanIcon name={icon} size={28} />
     </Animated.View>
   );
 }
@@ -112,7 +109,8 @@ export function TabBar({ state, navigation }: TabBarProps) {
       ]}>
       {state.routes.map((route, i) => {
         const focused = state.index === i;
-        const color = focused ? theme.primary : theme.mutedForeground;
+        // Text, not theme.primary: at 10pt the purple measured 4.4:1 on the bar, under the 4.5 floor.
+        const color = focused ? theme.text : theme.mutedForeground;
         return (
           <SpringPressable
             key={route.key}
@@ -122,7 +120,7 @@ export function TabBar({ state, navigation }: TabBarProps) {
               const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
               if (!focused && !event.defaultPrevented) navigation.navigate(route.name);
             }}>
-            <TabGlyph sprite={TAB_ART[route.name] ?? house} focused={focused} />
+            <TabGlyph icon={TAB_ART[route.name] ?? 'house'} focused={focused} />
             {/*
               * AX5 CLIPPED EVERY TAB LABEL MID-WORD — "Hom Lear Trad Dige You". Captured on
               * device at accessibility-extra-extra-extra-large, not inferred from a grep.

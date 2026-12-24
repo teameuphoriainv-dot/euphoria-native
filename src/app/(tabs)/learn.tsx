@@ -17,24 +17,28 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
   FadeIn,
+  FadeInUp,
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
-import Svg, { Circle, Defs, G, Mask, Path, Rect } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 
 import { AmbientBackground } from '@/components/ambient-background';
-import { AskAtlasButton } from '@/components/ask-atlas';
+import { AskAtlasButton, openAtlasChat } from '@/components/ask-atlas';
+import { CleanIcon } from '@/components/art/block-art';
 import { CourseMark } from '@/components/art/course-mark';
+import { Pedestal } from '@/components/art/pedestal';
+import { Atlas } from '@/components/atlas';
+import { TrailBeam, TrailDisc, DISC_TILT, discDepth, discHeight, type DiscState } from '@/components/learn/trail-disc';
+import { SlabButton } from '@/components/ui/button';
 import { GateSheet } from '@/components/gate-sheet';
 import { RetryNotice } from '@/components/retry-notice';
 import { entitled, type Refusal } from '@/lib/entitlement';
 import { ThemedText } from '@/components/themed-text';
-import { Card } from '@/components/ui/card';
 import { NODE_CHALLENGE_COLOR, NODE_CURRENT_COLOR, NODE_LOCKED_COLOR, NODE_UPCOMING_COLOR } from '@/components/path-node';
-import { UIcon } from '@/components/ui-icon';
-import { BottomTabInset, Radius, Spacing, FontSize } from '@/constants/theme';
+import { Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { courseAccent } from '@/lib/course-accents';
+import { courseAccent, courseHeroFill, shade } from '@/lib/course-accents';
 import { COURSES, getCourseById, isCourseAvailable, loadCourseLessons, type PathwayLesson } from '@/lib/curriculum';
 import { LESSONS_PER_UNIT, unitNameFor } from '@/lib/course-units';
 import { expandSteps } from '@/lib/lesson-steps';
@@ -50,20 +54,26 @@ import { Nudge } from '@/shared/motion/nudge';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { Duration, Ease } from '@/shared/motion/tokens';
 import { ProfileButton } from '@/components/profile-button';
-import { PixelSpriteView, flame as flameSprite } from '@/lib/pixel';
 
-/* Production web 49e saga geometry. The lesson state belongs to the pod itself: one solid dome,
-   one darker front lip, and one glyph. Rings and lesson art made the three states look like three
-   different components, while the compact list erased the sense of a journey altogether. */
-const SAGA_NODE = 56;
-const SAGA_CURRENT = 64;
-const SAGA_LIP = 4;
-const SAGA_PITCH = 124;
-const SAGA_LABEL_WIDTH = 136;
-const SAGA_LABEL_HEIGHT = 46;
-const SAGA_AMPLITUDE = 48;
-/* Sourced from <PathNode>, not redeclared. Home renders the same node shape from that component;
- * keeping a second copy of these four hex values here is how the two screens would drift apart. */
+/*
+ * THE ROAD (2026-12-24 refresh). Each unit is a winding road; each lesson is a disc lying on it.
+ * Titles sit BESIDE their disc, on the side the road is bending away from, so the road is one
+ * unbroken line. They used to sit underneath, which meant masking the line out behind every title
+ * and left only small ticks of it showing.
+ */
+const SAGA_NODE = 78;
+const SAGA_CURRENT = 94;
+const SAGA_PITCH = 108;
+const SAGA_AMPLITUDE = 54;
+const SAGA_ROAD = 12;
+const SAGA_LABEL_GAP = 14;
+/** Atlas stands on the current disc, so that stop needs his height clear above it. */
+const SAGA_ATLAS = 66;
+const SAGA_ATLAS_ROOM = 54;
+/** The challenge and the last lesson carry an object instead of a tick. */
+const SAGA_OBJECT_ROOM = 30;
+const SAGA_BEAM_HEIGHT = 136;
+/* Sourced from <PathNode>, not redeclared: Home's onboarding path uses the same two colours. */
 const SAGA_CURRENT_COLOR = NODE_CURRENT_COLOR;
 const SAGA_LOCKED_COLOR = NODE_LOCKED_COLOR;
 const SAGA_UPCOMING_COLOR = NODE_UPCOMING_COLOR;
@@ -71,27 +81,8 @@ const SAGA_CHALLENGE_COLOR = NODE_CHALLENGE_COLOR;
 const SAGA_CONNECTOR_DRAW = 180;
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
-/*
- * THE PART RING SITS OUTSIDE THE POD FACE, AND OUTSIDE ITS LIP.
- *
- * 8pt, and the second number is why it is not smaller. The first cut used 5 and the bottom of the
- * ring came out of the simulator half eaten: `nodeLip` is a full-size pill offset SAGA_LIP (4)
- * BELOW the face, so the pod's real silhouette reaches nodeSize/2 + 4 from the centre, not
- * nodeSize/2. SegmentRing measures its radius to the CENTRE of a 4pt stroke, so at 5 the stroke
- * ran from nodeSize/2 + 3 to nodeSize/2 + 7 and the lip covered its inner pixels along the whole
- * bottom arc. At 8 the stroke runs from nodeSize/2 + 6 outward and is tangent to the lip at worst.
- *
- * A ring drawn ON the face would also collide with the 15%-white specular strip and read as a
- * second border on a pod that already has one.
- *
- * Challenge and capstone pods are the same square rotated 45 degrees (styles.specialNode), so
- * their silhouette is the face's DIAGONAL, not its side. A circle sized for the side would be cut
- * by all four corners. Math.SQRT2 is that diagonal, and it is why this is a function of `special`
- * rather than one constant.
- */
-const SAGA_RING_CLEARANCE = 8;
-const sagaRingSize = (nodeSize: number, special: boolean) =>
-  (special ? nodeSize * Math.SQRT2 : nodeSize) + SAGA_RING_CLEARANCE * 2;
+/** Room between the current disc and its part ring. */
+const SAGA_RING_CLEARANCE = 10;
 
 /**
  * A stable empty shape for every node that is not the current one.
@@ -99,39 +90,16 @@ const sagaRingSize = (nodeSize: number, special: boolean) =>
  * A fresh `[]` per node per render would be a new identity in a list of 25, which is how a
  * `useMemo` or a memoised child downstream quietly stops memoising.
  */
+/** Height of the course object's stage at the top of the road. */
+const STAGE_HEIGHT = 190;
+/** Unit header plus its gap, for scrolling to a stop inside the unit. */
+const UNIT_HEADER = 84;
+
 const NO_KINDS: SegmentKind[] = [];
 
 function sagaSegment(from: { x: number; y: number }, to: { x: number; y: number }) {
   const bend = (to.y - from.y) / 2;
   return `M ${String(from.x)} ${String(from.y)} C ${String(from.x)} ${String(from.y + bend)}, ${String(to.x)} ${String(to.y - bend)}, ${String(to.x)} ${String(to.y)}`;
-}
-
-function shade(hex: string, amount: number) {
-  const value = hex.replace('#', '');
-  if (!/^[0-9A-Fa-f]{6}$/.test(value)) return hex;
-
-  const factor = 1 - amount;
-  const channel = (offset: number) => Math.round(Number.parseInt(value.slice(offset, offset + 2), 16) * factor)
-    .toString(16)
-    .padStart(2, '0');
-  return `#${channel(0)}${channel(2)}${channel(4)}`;
-}
-
-function SagaCrown() {
-  return (
-    <Svg width={25} height={25} viewBox="0 0 32 32" aria-hidden>
-      <Path d="M4 9.5 10.5 15 16 6l5.5 9L28 9.5l-2.2 14H6.2L4 9.5Z" fill="#FFFFFF" />
-      <Path d="M7 26h18" stroke="#FFFFFF" strokeWidth={2.5} strokeLinecap="round" />
-    </Svg>
-  );
-}
-
-function SagaBolt() {
-  return (
-    <Svg width={24} height={24} viewBox="0 0 30 30" aria-hidden>
-      <Path d="M17.2 2.8 6.8 17h7l-1 10.2L23.2 13h-7l1-10.2Z" fill="#FFFFFF" />
-    </Svg>
-  );
 }
 
 function EarnedConnector({ d, color }: { d: string; color: string }) {
@@ -155,7 +123,7 @@ function EarnedConnector({ d, color }: { d: string; color: string }) {
       d={d}
       fill="none"
       stroke={color}
-      strokeWidth={3}
+      strokeWidth={SAGA_ROAD}
       strokeLinecap="round"
       strokeDasharray={SAGA_CONNECTOR_DRAW}
       animatedProps={animatedProps}
@@ -176,7 +144,7 @@ function SagaConnector({
 }) {
   return (
     <>
-      <Path d={d} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" />
+      <Path d={d} fill="none" stroke={color} strokeWidth={SAGA_ROAD} strokeLinecap="round" />
       {earned && <EarnedConnector d={d} color={accent} />}
     </>
   );
@@ -187,9 +155,7 @@ function SagaNodeMotion({ earned, children }: { earned: boolean; children: React
 }
 
 /**
- * The header flame uses the same authored pixel frames as the warmup, then adds one small physical
- * beat so that the motion survives at 16pt: the crest flickers while the mark lifts, leans, and
- * breathes by only two points. Keeping the wrapper here makes this a streak-specific motion cue,
+ * The header flame has one small physical beat: it lifts, leans and breathes by only two points. Keeping the wrapper here makes this a streak-specific motion cue,
  * rather than turning every flame in the app into an idle loop.
  */
 function LivingStreakFlame() {
@@ -223,7 +189,7 @@ function LivingStreakFlame() {
 
   return (
     <Animated.View style={[styles.streakFlame, motionStyle]} accessible={false}>
-      <PixelSpriteView sprite={flameSprite} size={16} play="loop" />
+      <CleanIcon name="flame" size={20} />
     </Animated.View>
   );
 }
@@ -446,6 +412,30 @@ export default function Learn() {
    * for eleven of the twelve. Each chip reports its real x on layout instead, and the scroll uses
    * the measured value — the same reason §0.3 exists, applied to a layout constant.
    */
+  const openLesson = (num: number) => {
+    const refusal = entitled(useApp.getState(), 'lesson');
+    if (!refusal.ok) {
+      setGate(refusal);
+      return;
+    }
+    router.push({ pathname: '/lesson', params: { course: trailCourseId, num: String(num) } });
+  };
+
+  /* OPEN AT YOUR LESSON. The trail is about 2,900pt tall and always opened at lesson 1, so lesson
+     20 was nine swipes away. The first layout of the unit holding the current lesson places it a
+     third of the way down; finishing a lesson then glides to the next one. */
+  const reduced = useReducedMotion();
+  const trail = useRef<ScrollView>(null);
+  const settledAt = useRef<string | null>(null);
+  const settleTrail = (unitY: number, nodeY: number) => {
+    const key = `${trailCourseId}:${String(current)}`;
+    if (settledAt.current === key) return;
+    const glide = !reduced && settledAt.current?.startsWith(`${trailCourseId}:`) === true;
+    settledAt.current = key;
+    // Lesson 1 opens at the very top, so a new student meets the course object first.
+    trail.current?.scrollTo({ y: current === 0 ? 0 : Math.max(0, unitY + nodeY - 250), animated: glide });
+  };
+
   const rail = useRef<ScrollView>(null);
   const chipX = useRef<Record<string, number>>({});
   useEffect(() => {
@@ -554,6 +544,9 @@ export default function Learn() {
               accessibilityState={{ selected: on, disabled: !available }}
               onLayout={(e) => {
                 chipX.current[c.id] = e.nativeEvent.layout.x;
+                // On open the effect above ran before any chip had a position, so the selected one
+                // could sit cut off at the screen edge.
+                if (on) rail.current?.scrollTo({ x: Math.max(0, e.nativeEvent.layout.x - Spacing.four), animated: false });
               }}>
               <View
                 style={[
@@ -578,7 +571,7 @@ export default function Learn() {
         })}
       </ScrollView>
 
-      <ScrollView style={styles.trailScroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={trail} style={styles.trailScroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {total === 0 ? (
           <View style={styles.empty}>
             {pending ? <ActivityIndicator color={accent} /> : null}
@@ -596,98 +589,63 @@ export default function Learn() {
           </View>
         ) : (
           <TrailFade key={trailCourseId} stale={stale} style={[styles.sagaCourse, { width: sagaWidth }]}>
+            <View style={styles.stage}>
+              <Pedestal id={`learn-${trailCourseId}`} accent={accent} width={sagaWidth} height={STAGE_HEIGHT} radius={104} floor={58} depth={13} shadows={[{ x: sagaWidth / 2, y: 6, r: 46 }]} />
+              <CourseMark id={trailCourseId} size={124} />
+            </View>
             {units.map((unit) => {
               const centerX = sagaWidth / 2;
+              let y = SAGA_CURRENT * DISC_TILT / 2 + Spacing.two;
               const nodes = unit.lessons.map((lesson, localIndex) => {
                 const lessonIndex = unit.start + localIndex;
+                const special = (lessonIndex + 1) % 10 === 0 || lessonIndex === lessons.length - 1;
+                if (localIndex > 0) y += SAGA_PITCH;
+                y += lessonIndex === current ? SAGA_ATLAS_ROOM : special ? SAGA_OBJECT_ROOM : 0;
                 return {
                   lesson,
                   lessonIndex,
+                  special,
                   x: centerX + Math.sin((lessonIndex / 2.5) * Math.PI) * SAGA_AMPLITUDE,
-                  y: SAGA_CURRENT / 2 + localIndex * SAGA_PITCH,
+                  y,
                 };
               });
-              const sagaHeight = nodes.length
-                ? nodes[nodes.length - 1].y + SAGA_NODE / 2 + SAGA_LABEL_HEIGHT
-                : 0;
+              const sagaHeight = y + SAGA_CURRENT * DISC_TILT / 2 + discDepth(SAGA_CURRENT) + Spacing.two;
+              const here = nodes.find((node) => node.lessonIndex === current);
 
               return (
-                <View key={unit.index} style={styles.sagaUnit}>
-                  <Card padded={false} tint={accent} depthColor={accent + '80'} style={styles.levelHeader}>
-                    {/* Unit number and progress: the banner named the unit but never said where you are in it. */}
-                    <ThemedText type="smallBold" themeColor="mutedForeground" style={styles.levelTitle}>
-                      {`Unit ${String(unit.index + 1)} · ${String(nodes.filter((n) => doneFlags[n.lessonIndex]).length)}/${String(nodes.length)}`}
+                <View
+                  key={unit.index}
+                  style={styles.sagaUnit}
+                  onLayout={here ? (e) => settleTrail(e.nativeEvent.layout.y + UNIT_HEADER, here.y) : undefined}>
+                  {/* White on the course colour at hero depth: course-hero-contrast-pin measures it. */}
+                  <View style={[styles.levelHeader, { backgroundColor: courseHeroFill(trailCourseId)[1], borderBottomColor: shade(accent, 0.72) }]}>
+                    <View style={styles.levelWords}>
+                      <ThemedText type="smallBold" style={styles.levelCount}>{`Unit ${String(unit.index + 1)}`}</ThemedText>
+                      <ThemedText type="heading" numberOfLines={2} style={styles.onCourse}>{unit.title}</ThemedText>
+                    </View>
+                    <ThemedText type="heading" style={styles.onCourse} accessibilityLabel={`${String(nodes.filter((n) => doneFlags[n.lessonIndex]).length)} of ${String(nodes.length)} lessons done`}>
+                      {`${String(nodes.filter((n) => doneFlags[n.lessonIndex]).length)}/${String(nodes.length)}`}
                     </ThemedText>
-                    <ThemedText type="heading" numberOfLines={2} style={styles.levelTitle}>{unit.title}</ThemedText>
-                  </Card>
+                  </View>
 
                   <View style={[styles.sagaTrail, { width: sagaWidth, height: sagaHeight }]}>
                     <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width={sagaWidth} height={sagaHeight}>
-                      {/* The connector is CUT OUT under each title (mask), so it never strikes through
-                          text and the real background shows through at any scroll position. A solid
-                          backing could not match the ambient gradient and read as a box. */}
-                      <Defs>
-                        <Mask id={`saga-labels-${String(unit.index)}`}>
-                          <Rect x={0} y={0} width={sagaWidth} height={sagaHeight} fill="white" />
-                          {nodes.map((node) => {
-                            const size = node.lessonIndex === current ? SAGA_CURRENT : SAGA_NODE;
-                            const special = (node.lessonIndex + 1) % 10 === 0 || node.lessonIndex === lessons.length - 1;
-                            return (
-                              <Rect
-                                key={node.lessonIndex}
-                                x={node.x - SAGA_LABEL_WIDTH / 2}
-                                y={node.y + size / 2 + SAGA_LIP + Spacing.two + (special ? 12 : 0) - 4}
-                                width={SAGA_LABEL_WIDTH}
-                                height={SAGA_LABEL_HEIGHT - Spacing.two + 4}
-                                rx={Radius.sm}
-                                fill="black"
-                              />
-                            );
-                          })}
-                          {/* ...and around each node's ring, so the line starts outside it instead of
-                              running through the gap between the button and its ring. */}
-                          {nodes.map((node) => {
-                            const size = node.lessonIndex === current ? SAGA_CURRENT : SAGA_NODE;
-                            const special = (node.lessonIndex + 1) % 10 === 0 || node.lessonIndex === lessons.length - 1;
-                            return (
-                              <Circle
-                                key={`r${String(node.lessonIndex)}`}
-                                cx={node.x}
-                                cy={node.y + SAGA_LIP / 2}
-                                r={(sagaRingSize(size, special) + SAGA_LIP) / 2 + 1}
-                                fill="black"
-                              />
-                            );
-                          })}
-                        </Mask>
-                      </Defs>
-                      <G mask={`url(#saga-labels-${String(unit.index)})`}>
                       {nodes.slice(0, -1).map((node, localIndex) => {
                         const next = nodes[localIndex + 1];
-                        const nextDone = doneFlags[next.lessonIndex];
-                        const nextActive = next.lessonIndex === current;
-                        const segment = sagaSegment(node, next);
-                        /*
-                         * A PART NEVER DRAWS THE CONNECTOR. `celebrating.segment` is set only by a
-                         * non-final part credit, and the connector means "the next node is open".
-                         * The next node is still locked after Learn, because `doneFlags` reads
-                         * `completedLessons` and the part credit never writes it (design 3b). A
-                         * line drawn to a pod the learner cannot press is a promise the trail
-                         * cannot keep.
-                         */
+                        /* Drawn only when the LESSON finished. A celebration for one part of a
+                           lesson leaves the next stop locked, so a line to it would be a lie. */
                         const earned = celebrating?.segment === undefined
                           && celebrating?.lessonId === lessonKey(trailCourseId, node.lesson.num);
                         return (
                           <SagaConnector
                             key={node.lessonIndex}
-                            d={segment}
-                            color={nextDone ? accent + '66' : nextActive ? SAGA_CURRENT_COLOR + '55' : theme.border}
+                            d={sagaSegment(node, next)}
+                            color={doneFlags[node.lessonIndex] ? shade(accent, 0.5) : theme.muted}
                             accent={SAGA_CURRENT_COLOR}
                             earned={earned}
                           />
                         );
                       })}
-                      </G>
                     </Svg>
 
                     {nodes.map((node) => {
@@ -697,30 +655,15 @@ export default function Learn() {
                       const locked = current >= 0 && lessonIndex > current;
                       const challenge = (lessonIndex + 1) % 10 === 0;
                       const capstone = lessonIndex === lessons.length - 1;
-                      const special = challenge || capstone;
                       const nodeSize = active ? SAGA_CURRENT : SAGA_NODE;
                       const completedFace = challenge ? SAGA_CHALLENGE_COLOR : accent;
                       const nodeId = lessonKey(trailCourseId, lesson.num);
-                      /* Same rule as the connector above: the node's "earned" bounce means the
-                       * whole lesson is finished, so a part must not fire it. */
+                      /* Same rule as the road above: the bounce means the whole lesson finished. */
                       const earned = celebrating?.segment === undefined && celebrating?.lessonId === nodeId;
-                      /*
-                       * THE RING BELONGS TO THE POD YOU ARE ON, AND ONLY TO IT.
-                       *
-                       * A done pod already carries a check, and a ring reading 3 of 3 beside it
-                       * would state the same fact twice (design rule 1). A locked pod has nothing
-                       * to report. Every other pod is either before `current` (done) or after it
-                       * (locked), so `active` is the only node that can ever be part way through:
-                       * `current` is the first lesson not in `completedLessons`, which is exactly
-                       * the lesson a part credit can belong to.
-                       *
-                       * Two-part and three-part lessons both get one. A lesson that plays as one
-                       * part (21 of them since 2026-12-23) gets none: a one-arc circle says nothing.
-                       */
                       const kinds = active ? currentKinds : NO_KINDS;
                       const ringFilled = active ? currentFilled : 0;
                       const showRing = active && kinds.length > 1;
-                      const ringSize = sagaRingSize(nodeSize, special);
+                      const ringSize = nodeSize + SAGA_RING_CLEARANCE * 2;
                       const face = locked
                         ? SAGA_LOCKED_COLOR
                         : active
@@ -728,182 +671,99 @@ export default function Learn() {
                           : done
                             ? completedFace
                             : SAGA_UPCOMING_COLOR;
-                      const lip = locked ? '#09090D' : shade(face, 0.45);
+                      const state: DiscState = locked ? 'locked' : active ? 'current' : done ? 'done' : 'open';
+                      const faceTop = node.y - (nodeSize * DISC_TILT) / 2;
+                      const labelLeft = node.x > centerX + 1;
+                      const labelEdge = nodeSize / 2 + (showRing ? SAGA_RING_CLEARANCE : 0) + SAGA_LABEL_GAP;
 
                       return (
-                        <View
-                          key={lessonIndex}
-                          style={[
-                            styles.sagaStop,
-                            {
-                              left: node.x - nodeSize / 2,
-                              top: node.y - nodeSize / 2,
-                              width: nodeSize,
-                              height: nodeSize + SAGA_LIP + SAGA_LABEL_HEIGHT,
-                            },
-                          ]}>
-                          <SagaNodeMotion key={earned ? 'earned' : 'still'} earned={earned}>
-                            <Nudge trigger={nudge?.index === lessonIndex ? nudge.n : 0}>
-                            <SpringPressable
-                            haptic={!locked}
-                            scaleTo={locked ? 0.97 : 0.91}
-                            onPress={() => {
-                              if (locked) {
-                                setNudge((cur) => ({ index: lessonIndex, n: (cur?.n ?? 0) + 1 }));
-                                return;
-                              }
-                              const refusal = entitled(useApp.getState(), 'lesson');
-                              if (!refusal.ok) {
-                                setGate(refusal);
-                                return;
-                              }
-                              router.push({ pathname: '/lesson', params: { course: trailCourseId, num: String(lesson.num) } });
-                            }}
-                            accessibilityRole="button"
-                            accessibilityState={{ disabled: locked }}
-                            /*
-                             * THE RING IS THE ONLY THING SOME LEARNERS CANNOT SEE.
-                             *
-                             * "Start here" is still right for an untouched lesson, and it is the
-                             * whole truth there: the arcs say how many parts are coming and the
-                             * count is in the lesson itself. Once a part is banked, "Start here"
-                             * is actively wrong, because the runner resumes at the next part. The
-                             * label states which one, so VoiceOver gets what the filled arcs say.
-                             */
-                            accessibilityLabel={
-                              locked
-                                ? `${lesson.title}. Finish the lesson before this one to unlock it.`
-                                : `${lesson.title}${
-                                    done
-                                      ? '. Complete'
-                                      : active && showRing && ringFilled > 0
-                                        ? `. Part ${String(currentNextPart + 1)} of ${String(kinds.length)} next`
-                                        : active
-                                          ? '. Start here'
-                                          : ''
-                                  }`
-                            }>
-                            <View style={[styles.nodeShell, special && styles.specialNode]}>
-                              <View
-                                style={[
-                                  styles.nodeLip,
-                                  special && styles.specialFace,
-                                  { width: nodeSize, height: nodeSize, top: locked ? 3 : SAGA_LIP, backgroundColor: lip },
-                                ]}
-                              />
-                              <View
-                                style={[
-                                  styles.sagaNode,
-                                  special && styles.specialFace,
-                                  {
-                                    width: nodeSize,
-                                    height: nodeSize,
-                                    backgroundColor: face,
-                                    shadowColor: '#000000',
-                                  },
-                                ]}>
-                                {/*
-                                  * NOT ON A LOCKED NODE.
-                                  *
-                                  * This is a 15%-white specular strip. On a saturated face it blends
-                                  * into a lighter shade of that colour and reads as gloss on a raised
-                                  * button. The locked face is near-black, so there is no colour to blend
-                                  * with, so the same strip renders as a separate grey pill floating
-                                  * inside the circle — reported as "why is there a curved rectangle on
-                                  * the top of the circle".
-                                  *
-                                  * The locked node also loses its lip to the background (black wall on
-                                  * a black page), so the strip is the only thing left on it and reads
-                                  * as an artifact rather than as lighting. Suppressing it is also the
-                                  * honest state: gloss says "raised, press me", and a locked node is
-                                  * inert.
-                                  */}
-                                {locked ? null : <View pointerEvents="none" style={styles.nodeHighlight} />}
-                                <View style={special ? styles.specialGlyph : undefined}>
-                                  {capstone && !locked ? (
-                                    <SagaCrown />
-                                  ) : challenge && !locked ? (
-                                    <SagaBolt />
-                                  ) : done ? (
-                                    <UIcon name="check" size={24} color="#FFFFFF" strokeWidth={3.25} />
-                                  ) : active ? (
-                                    <View style={styles.playIcon} />
-                                  ) : locked ? (
-                                    <UIcon name="lock" size={19} color="#777381" />
-                                  ) : (
-                                    <ThemedText type="bodyMedium" style={styles.lessonNumber}>{lesson.num}</ThemedText>
-                                  )}
-                                </View>
-                              </View>
+                        <View key={lessonIndex} pointerEvents="box-none" style={StyleSheet.absoluteFill}>
+                          {active && (
+                            <View pointerEvents="none" style={[styles.placed, { left: node.x - 70, top: node.y - SAGA_BEAM_HEIGHT + 25 }]}>
+                              <TrailBeam id={`beam-${String(lessonIndex)}`} color={face} width={140} height={SAGA_BEAM_HEIGHT} />
                             </View>
-                            </SpringPressable>
-                            </Nudge>
-                          </SagaNodeMotion>
-
-                          {/*
-                            * CENTRED ON THE FACE, NOT ON THE SHELL, AND PAINTED AFTER IT.
-                            *
-                            * The pod's stack is the face at the top of this box plus a 4pt lip
-                            * BELOW it plus a label, so the shell's own centre sits well under the
-                            * circle a learner sees. Ringing the shell would hang the arc low and
-                            * off-axis. The face occupies (0,0)..(nodeSize,nodeSize) of this box,
-                            * so its centre is nodeSize / 2 on both axes and the ring is inset by
-                            * half the difference.
-                            *
-                            * AFTER the pressable, not before. Drawn first, the lip and the pod's
-                            * own shadow ate the bottom arc: caught on the simulator, where a 1 of
-                            * 3 ring looked like an arc with a bite out of it. React Native paints
-                            * siblings in order with no z-index here, so "after" is the whole fix.
-                            *
-                            * pointerEvents="none" so it can never eat a tap. The pod is a 44pt-plus
-                            * target and this box now sits ON TOP of it, so without that every press
-                            * near the pod's edge would land on nothing.
-                            */}
+                          )}
+                          {/* The parts of this lesson as a ring lying on the ground round the disc. */}
                           {showRing && (
                             <View
                               pointerEvents="none"
-                              style={[
-                                styles.nodeRing,
-                                /* Centred on the WHOLE button (face + its SAGA_LIP bottom edge), not the
-                                   face alone: same top, SAGA_LIP larger. Centred on the face, the lip
-                                   ran into the bottom arc and the gap was uneven top vs bottom. */
-                                { left: (nodeSize - ringSize - SAGA_LIP) / 2, top: (nodeSize - ringSize) / 2 },
-                              ]}>
-                              {/*
-                                * ONE BEAT WHEN A PART LANDS, keyed so it replays per part rather
-                                * than once per mount. 'mastery-increase' and not 'lesson-complete':
-                                * the motion audits read 'lesson-complete' as a finished lesson, and
-                                * a part is not one. SemanticMotion resolves every event immediately
-                                * under Reduced Motion, so the filled arc still arrives.
-                                */}
+                              style={[styles.placed, styles.groundRing, { left: node.x - ringSize / 2, top: node.y + discDepth(nodeSize) / 2 - ringSize / 2 }]}>
+                              {/* Bank a part and the ring answers; the disc itself did not change state. */}
                               <SemanticMotion
                                 key={String(ringFilled)}
                                 event="mastery-increase"
                                 enabled={celebrating?.segment !== undefined && celebrating.lessonId === nodeId}>
-                                <SegmentRing
-                                  size={ringSize + SAGA_LIP}
-                                  segments={kinds.length}
-                                  filled={ringFilled}
-                                  accent={accent}
-                                  track={theme.border}
-                                />
+                                <SegmentRing size={ringSize} segments={kinds.length} filled={ringFilled} accent={accent} track={theme.border} />
                               </SemanticMotion>
                             </View>
                           )}
-
+                          <View style={[styles.placed, { left: node.x - nodeSize / 2, top: faceTop, width: nodeSize, height: discHeight(nodeSize) }]}>
+                            <SagaNodeMotion key={earned ? 'earned' : 'still'} earned={earned}>
+                              <Nudge trigger={nudge?.index === lessonIndex ? nudge.n : 0}>
+                                <SpringPressable
+                                  haptic={!locked}
+                                  scaleTo={1}
+                                  sink={locked ? 2 : discDepth(nodeSize) / 2}
+                                  onPress={() => {
+                                    if (locked) {
+                                      setNudge((cur) => ({ index: lessonIndex, n: (cur?.n ?? 0) + 1 }));
+                                      return;
+                                    }
+                                    openLesson(lesson.num);
+                                  }}
+                                  accessibilityRole="button"
+                                  accessibilityState={{ disabled: locked }}
+                                  accessibilityLabel={
+                                    locked
+                                      ? `${lesson.title}. Finish the lesson before this one to unlock it.`
+                                      : `${lesson.title}${
+                                          done
+                                            ? '. Complete'
+                                            : active && showRing && ringFilled > 0
+                                              ? `. Part ${String(currentNextPart + 1)} of ${String(kinds.length)} next`
+                                              : active
+                                                ? '. Start here'
+                                                : ''
+                                        }`
+                                  }>
+                                  <TrailDisc
+                                    id={`disc-${String(lessonIndex)}`}
+                                    width={nodeSize}
+                                    face={face}
+                                    state={state}
+                                    standing={active ? undefined : capstone ? 'trophy' : challenge ? 'star' : undefined}
+                                  />
+                                </SpringPressable>
+                              </Nudge>
+                            </SagaNodeMotion>
+                          </View>
+                          {active && (
+                            <Animated.View
+                              entering={reduced ? undefined : FadeInUp.delay(160).duration(Duration.slow).springify().dampingRatio(0.7)}
+                              style={[styles.placed, { left: node.x - SAGA_ATLAS / 2, top: node.y - SAGA_ATLAS - 15 }]}>
+                              <Atlas
+                                size={SAGA_ATLAS}
+                                expression="happy"
+                                idle
+                                onPress={() => openAtlasChat(course?.title)}
+                                accessibilityLabel="Ask Atlas"
+                              />
+                            </Animated.View>
+                          )}
                           <View
                             pointerEvents="none"
                             style={[
                               styles.nodeLabel,
-                              {
-                                left: (nodeSize - SAGA_LABEL_WIDTH) / 2,
-                                top: nodeSize + SAGA_LIP + Spacing.two + (special ? 12 : 0),
-                              },
+                              { top: node.y + discDepth(nodeSize) / 2 - 40 },
+                              labelLeft
+                                ? { left: 0, width: node.x - labelEdge }
+                                : { left: node.x + labelEdge, width: sagaWidth - node.x - labelEdge },
                             ]}>
                             <ThemedText
-                              type={active ? 'smallBold' : 'small'}
-                              numberOfLines={2}
-                              style={[styles.nodeTitle, { color: active ? theme.text : theme.mutedForeground }]}>
+                              type={active ? 'heading' : 'bodyMedium'}
+                              numberOfLines={3}
+                              maxFontSizeMultiplier={1.4}
+                              style={[styles.nodeTitle, labelLeft && styles.nodeTitleLeft, { color: active ? theme.text : theme.mutedForeground }, locked && styles.lockedTitle]}>
                               {nudge?.index === lessonIndex ? 'Finish the lesson before this one' : lesson.title}
                             </ThemedText>
                           </View>
@@ -917,6 +777,18 @@ export default function Learn() {
           </TrailFade>
         )}
       </ScrollView>
+
+      {/* Always in reach, wherever the road is scrolled to. Not the title again: the lit stop has it. */}
+      {currentLesson && !pending && (
+        <View style={[styles.startBar, { backgroundColor: theme.background, borderTopColor: theme.border }]}>
+          <SlabButton
+            label={`${currentDone.length > 0 || doneCount > 0 ? 'Continue' : 'Start'} lesson ${String(currentLesson.num)}`}
+            tone="neutral"
+            full
+            onPress={() => openLesson(currentLesson.num)}
+          />
+        </View>
+      )}
 
       {/*
         * Rendered INSIDE the screen, so the path stays mounted behind it. Verify on device: with the
@@ -1002,60 +874,31 @@ const styles = StyleSheet.create({
      Course accent rather than mutedForeground: grey subtext is the app-wide quality complaint
      this is meant to answer, not repeat. */
   trailScroll: { flex: 1 },
-  content: { alignItems: 'center', paddingHorizontal: Spacing.three, paddingBottom: BottomTabInset + Spacing.five },
+  content: { alignItems: 'center', paddingHorizontal: Spacing.three, paddingBottom: Spacing.five },
   empty: { paddingTop: Spacing.six, alignItems: 'center', gap: Spacing.two },
 
   sagaCourse: { marginTop: Spacing.two },
-  sagaUnit: { width: '100%', marginBottom: Spacing.five },
+  stage: { height: STAGE_HEIGHT, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 44, marginBottom: Spacing.two },
+  sagaUnit: { width: '100%', marginBottom: Spacing.four },
   levelHeader: {
-    minHeight: 52,
+    minHeight: 68,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 1,
+    gap: Spacing.three,
     paddingHorizontal: Spacing.three,
-    paddingVertical: 6,
+    paddingVertical: Spacing.two + 2,
+    borderRadius: Radius.lg,
+    borderBottomWidth: 5,
   },
-  levelTitle: { textAlign: 'center' },
-  sagaTrail: { position: 'relative', marginTop: 12 },
-  sagaStop: { position: 'absolute' },
-  /* Left and top are computed per node from the face size, so only the positioning mode lives
-     here. Width and height come from the ring itself. */
-  nodeRing: { position: 'absolute' },
-  nodeShell: {
-    position: 'relative',
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.36,
-    shadowRadius: 0,
-    elevation: 4,
-  },
-  specialNode: { transform: [{ rotate: '45deg' }] },
-  nodeLip: { position: 'absolute', left: 0, borderRadius: Radius.pill },
-  sagaNode: { alignItems: 'center', justifyContent: 'center', borderRadius: Radius.pill },
-  specialFace: { borderRadius: 17 },
-  nodeHighlight: {
-    position: 'absolute',
-    // Inset to the circle's chord at this height; at 9pt it poked past the round face.
-    top: 6,
-    left: 16,
-    right: 16,
-    height: 6,
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    borderRadius: Radius.pill,
-  },
-  specialGlyph: { transform: [{ rotate: '-45deg' }] },
-  playIcon: {
-    width: 0,
-    height: 0,
-    marginLeft: 4,
-    borderTopWidth: 10,
-    borderBottomWidth: 10,
-    borderLeftWidth: 17,
-    borderTopColor: 'transparent',
-    borderBottomColor: 'transparent',
-    borderLeftColor: '#FFFFFF',
-  },
-  lessonNumber: { color: '#F4F4F5' },
-  nodeLabel: { position: 'absolute', width: SAGA_LABEL_WIDTH, alignItems: 'center' },
-  nodeTitle: { textAlign: 'center' },
-  currentLabel: { marginTop: 2, fontSize: 10, lineHeight: 13 },
+  levelWords: { flex: 1 },
+  onCourse: { color: 'white' },
+  levelCount: { color: 'rgba(255,255,255,0.86)' },
+  sagaTrail: { position: 'relative', marginTop: Spacing.three },
+  placed: { position: 'absolute' },
+  groundRing: { transform: [{ scaleY: DISC_TILT }] },
+  nodeLabel: { position: 'absolute', height: 80, justifyContent: 'center' },
+  nodeTitle: { textAlign: 'left' },
+  nodeTitleLeft: { textAlign: 'right' },
+  lockedTitle: { opacity: 0.72 },
+  startBar: { paddingHorizontal: Spacing.three, paddingTop: Spacing.two + Spacing.one, paddingBottom: Spacing.two, borderTopWidth: StyleSheet.hairlineWidth },
 });

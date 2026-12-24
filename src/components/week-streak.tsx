@@ -1,14 +1,14 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { useReducedMotion, withSpring, withTiming } from 'react-native-reanimated';
 
-import { Atlas } from '@/components/atlas';
+import { CleanIcon } from '@/components/art/block-art';
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
 import { Duration, Spring } from '@/shared/motion/tokens';
 
-/** Atlas ARRIVES into the circle from 0.6 rather than growing out of a point at 0 (audit finding):
- *  0 reads as appearing from nothing, 0.6 gives the overshoot something to land on. */
-function atlasArrive() {
+/** The flame ARRIVES into the circle from 0.6 rather than growing out of a point at 0 (audit
+ *  finding): 0 reads as appearing from nothing, 0.6 gives the overshoot something to land on. */
+function flameArrive() {
   'worklet';
   return {
     initialValues: { opacity: 0, transform: [{ scale: 0.6 }] },
@@ -23,9 +23,10 @@ const WEEK_2 = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 export const STREAK_DOT = 34;
 
 /**
- * The Today card's week. A done day holds Atlas in its circle and joins a tinted band with its
- * neighbours, so a run reads as one unbroken streak; today is a bright ring, the rest are small grey pips.
- * Atlas springs in once when a day is earned (not on every mount -- `entering` only fires when
+ * Home's week. A done day holds a flame and joins a warm band with its neighbours, so a run reads
+ * as one unbroken streak; today is a bright ring, the rest are small grey pips. It held Atlas's
+ * head until 2026-12-24: Atlas now stands in the scene above, and one mascot per screen is the rule.
+ * The flame springs in once when a day is earned (not on every mount -- `entering` only fires when
  * the node first appears, which is exactly the moment the day flips to done).
  */
 export function WeekStreak({ isDone, todayIdx, onRowLayout }: {
@@ -59,7 +60,7 @@ export function WeekStreak({ isDone, todayIdx, onRowLayout }: {
                 <View
                   style={[
                     styles.wkBand,
-                    { backgroundColor: theme.primary + '26' },
+                    { backgroundColor: theme.streak + '2E' },
                     joinL ? { left: 0 } : { left: '50%', marginLeft: -(STREAK_DOT / 2 + 3), borderTopLeftRadius: 99, borderBottomLeftRadius: 99 },
                     joinR ? { right: 0 } : { right: '50%', marginRight: -(STREAK_DOT / 2 + 3), borderTopRightRadius: 99, borderBottomRightRadius: 99 },
                   ]}
@@ -69,14 +70,14 @@ export function WeekStreak({ isDone, todayIdx, onRowLayout }: {
                 style={[
                   styles.wkDot,
                   done
-                    ? { borderColor: theme.primary, backgroundColor: theme.card }
+                    ? { borderColor: 'transparent' }
                     : today
                       ? { borderColor: theme.text }
                       : [styles.wkPip, { backgroundColor: theme.border }],
                 ]}>
                 {done && (
-                  <Animated.View entering={reduced ? undefined : atlasArrive}>
-                    <Atlas size={24} expression="happy" accessibilityLabel="" />
+                  <Animated.View entering={reduced ? undefined : flameArrive}>
+                    <CleanIcon name="flame" size={26} />
                   </Animated.View>
                 )}
               </View>

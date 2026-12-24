@@ -13,6 +13,9 @@ const forbidMatch = (source, pattern, message) => {
 };
 
 const home = read('src/app/(tabs)/home.tsx');
+const quests = read('src/components/home/quest-list.tsx');
+const scene = read('src/components/home/course-scene.tsx');
+const week = read('src/components/week-streak.tsx');
 const tabs = read('src/app/(tabs)/_layout.tsx');
 const profile = read('src/app/you.tsx');
 const banner = read('src/components/profile-banner.tsx');
@@ -21,8 +24,8 @@ const lesson = read('src/app/lesson.tsx');
 const warmup = read('src/components/lesson-warmup.tsx');
 
 requireMatch(tabs, /Tabs\.Screen name="games"/, 'Games must remain a first-class tab');
-requireMatch(home, /import \{[\s\S]*?\bcontroller\b[\s\S]*?\} from '@\/lib\/pixel';/, 'Home game quest art must import the controller binding');
-requireMatch(home, /game: controller/, 'Home game quest art must use the imported controller binding');
+// 2026-12-24 refresh: quests moved to components/home/quest-list.tsx and draw the website's clean icons.
+requireMatch(quests, /game: 'controller'/, 'Home game quest art must stay the controller');
 /*
  * THE GAMES CARD ASSERTION WAS REMOVED ON 2026-09-01, at the owner's direct instruction:
  * "remove the games button and CTA completely from the main page".
@@ -30,7 +33,7 @@ requireMatch(home, /game: controller/, 'Home game quest art must use the importe
  * The two checks above it stay and are the ones that still matter. Games remains a FIRST-CLASS
  * TAB, so unlike the note this replaces it is not losing its only route in — it is permanently on
  * screen, one tap away, which is precisely why a card duplicating it was the clutter being cut.
- * `game: controller` also stays: the quest art still uses that binding.
+ * The controller check also stays: the quest row still uses that picture.
  */
 forbidMatch(profile, /label: 'Games'/, 'Profile must not duplicate the Games tab');
 forbidMatch(profile, /label: 'Ask Atlas'/, 'Profile must not duplicate the persistent Atlas entry');
@@ -45,14 +48,16 @@ forbidMatch(profile, /label: 'Ask Atlas'/, 'Profile must not duplicate the persi
  * only status, because getting you into the next lesson is the screen's whole job. See
  * scripts/home-layout-revert-regression.mjs, which pins the removals as absences.
  */
+/*
+ * REWRITTEN 2026-12-24 for the owner's refresh ("take inspiration from Brilliant and make that level
+ * of quality"). Home opens on one scene, one title and one button; streak, quests and league follow.
+ */
 const homeOrder = [
   ['greeting', 'Hey there'],
-  ['streak card', 'styles.streakCard'],
-  ['lesson card', 'styles.hero'],
-  ['daily quests', 'TODAY&apos;S QUESTS'],
-  // 2026-09-24 owner decision: the course list (which repeated the hero and the Learn tab) was
-  // replaced by the league card. Matched on the ELEMENT, not a word: 'YOUR PATH' survives in
-  // comments, which would let this pass after the section itself is gone.
+  ['course scene', '<CourseScene'],
+  ['next lesson button', 'label={heroVerb}'],
+  ['streak', '<StreakSection'],
+  ['daily quests', '<QuestList'],
   ['league card', '<LeagueCard'],
 ];
 let previousHomeIndex = -1;
@@ -62,6 +67,13 @@ for (const [label, token] of homeOrder) {
   else if (index <= previousHomeIndex) fail(`Home must keep ${label} in the owner-approved ordering`);
   previousHomeIndex = index;
 }
+
+requireMatch(quests, /Today&apos;s quests/, 'The quest panel must keep its heading');
+/* One mascot per screen: Atlas stands in the scene, so the week row and the header must not draw him too. */
+requireMatch(scene, /<Atlas\b/, 'Atlas must stand in the Home scene');
+forbidMatch(home, /<Atlas\b/, 'Home must not draw a second Atlas beside the one in the scene');
+forbidMatch(week, /<Atlas\b/, 'The week row must not draw Atlas: he is already in the scene above it');
+requireMatch(scene, /useReducedMotion\(\)/, 'The Home scene must be in place at once under Reduced Motion');
 
 requireMatch(profile, /const bannerId = useApp\(\(s\) => s\.bannerId\)/, 'Profile must subscribe to the selected banner');
 requireMatch(profile, /<ProfileBanner\b[\s\S]*?bannerId=\{bannerId\}/, 'Profile must render the selected ProfileBanner');

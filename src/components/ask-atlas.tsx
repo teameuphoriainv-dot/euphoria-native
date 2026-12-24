@@ -19,6 +19,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
+import { CleanIcon } from '@/components/art/block-art';
 import { Atlas } from '@/components/atlas';
 import { AtlasSpeech } from '@/components/atlas-speech';
 import { LessonAtlasSheet } from '@/components/lesson-atlas-sheet';
@@ -88,7 +89,8 @@ export function AskAtlasButton({ topic, context }: { topic?: string; context?: A
       accessibilityLabel={label}
     >
       <View style={[styles.round, { backgroundColor: theme.card, borderColor: theme.border }]}>
-        <Atlas size={26} expression="watching" interactive={false} />
+        {/* A chat bubble, not his face: he already stands on the screen this opens from. */}
+        <CleanIcon name="chat" size={24} />
       </View>
     </SpringPressable>
   );

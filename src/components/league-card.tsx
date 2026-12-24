@@ -7,9 +7,8 @@
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import { LeagueCrest } from '@/components/league-crest';
+import { BlockArt } from '@/components/art/block-art';
 import { ThemedText } from '@/components/themed-text';
-import { Card } from '@/components/ui/card';
 import { Fonts, FontSize, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { tierForXp } from '@/lib/league';
@@ -47,43 +46,46 @@ export function LeagueCard() {
       accessibilityLabel={`${tier.name} League. ${String(weekly)} of ${String(goal.xp)} XP this week. ${
         done ? `${cleared.label}, plus ${String(cleared.coins)} coins.` : `Reach ${String(goal.xp)} XP for plus ${String(goal.coins)} coins.`
       } ${daysLeft()}. Practice rank ${String(rank)} of ${String(total)}.`}>
-      <Card style={styles.card}>
-        <View style={styles.head}>
-          <LeagueCrest tier={tier} size={36} />
-          <ThemedText type="title" style={styles.title}>{`${tier.name} League`}</ThemedText>
-          <ThemedText type="small" themeColor="mutedForeground">{daysLeft()}</ThemedText>
-        </View>
-        {/* Day zero leads with what to do, not a zero (Duolingo hides zero scores). */}
-        {weekly === 0 ? (
-          <ThemedText type="bodyMedium" themeColor="mutedForeground">
-            Finish a lesson to join the league
-          </ThemedText>
-        ) : (
-          <View style={styles.xpLine}>
-            <AppNumberFlow
-              value={weekly}
-              spinTiming={{ duration: Duration.slow, easing: Ease.out.factory() }}
-              style={{ fontFamily: Fonts.black, fontSize: FontSize.title, color: tier.color }}
-            />
+      <View style={[styles.panel, { backgroundColor: theme.card }]}>
+        <BlockArt name="trophy" size={76} />
+        <View style={styles.body}>
+          <View style={styles.head}>
+            <ThemedText type="heading" style={styles.title}>{`${tier.name} League`}</ThemedText>
+            <ThemedText type="small" themeColor="mutedForeground">{daysLeft()}</ThemedText>
+          </View>
+          {/* Day zero leads with what to do, not a zero (Duolingo hides zero scores). */}
+          {weekly === 0 ? (
             <ThemedText type="bodyMedium" themeColor="mutedForeground">
-              {done ? ` XP · ${cleared.label}` : ` / ${goal.xp.toLocaleString('en-US')} XP · +${String(goal.coins)} coins`}
+              Finish a lesson to join the league
             </ThemedText>
-          </View>
-        )}
-        {weekly > 0 && (
-          <View style={[styles.track, { backgroundColor: theme.muted }]}>
-            <ProgressFill ratio={ratio} color={done ? theme.success : tier.color} style={styles.fill} fillOnMount />
-          </View>
-        )}
-      </Card>
+          ) : (
+            <>
+              <View style={styles.xpLine}>
+                <AppNumberFlow
+                  value={weekly}
+                  spinTiming={{ duration: Duration.slow, easing: Ease.out.factory() }}
+                  style={{ fontFamily: Fonts.black, fontSize: FontSize.headingLg, color: theme.text }}
+                />
+                <ThemedText type="bodyMedium" themeColor="mutedForeground">
+                  {done ? ` XP, ${cleared.label}` : ` of ${goal.xp.toLocaleString('en-US')} XP for ${String(goal.coins)} coins`}
+                </ThemedText>
+              </View>
+              <View style={[styles.track, { backgroundColor: theme.muted }]}>
+                <ProgressFill ratio={ratio} color={done ? theme.success : theme.iconGold} style={styles.fill} fillOnMount />
+              </View>
+            </>
+          )}
+        </View>
+      </View>
     </SpringPressable>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { gap: Spacing.three },
-  head: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
-  title: { flex: 1, fontSize: FontSize.titleSm },
+  panel: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, borderRadius: Radius.xl, padding: Spacing.three },
+  body: { flex: 1, gap: Spacing.two },
+  head: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: Spacing.two },
+  title: { flexGrow: 1 },
   xpLine: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
   track: { height: 8, borderRadius: Radius.chip, overflow: 'hidden' },
   fill: { height: 8, borderRadius: Radius.chip },
