@@ -25,6 +25,7 @@ import Animated, {
 
 import { CardDeck } from '@/components/mobile-lesson/card-deck';
 import { QuestionSceneView } from '@/components/mobile-lesson/parts/question-scene';
+import { useAnswerRoom } from '@/components/mobile-lesson/parts/answer-room';
 import { useSceneFit } from '@/components/mobile-lesson/parts/scene-fit';
 import { AmbientBackground } from '@/components/ambient-background';
 import { LessonAtlasButton, buildAtlasLessonContext } from '@/components/ask-atlas';
@@ -508,6 +509,15 @@ export default function Lesson() {
   const verdict: Verdict | null = !isChoice || !checked || attempts.length === 0
     ? null
     : attempts[attempts.length - 1] ? 'correct' : revealed || attempts.length >= MAX_TRIES ? 'answer' : 'retry';
+  // The answers move clear of the check bar, and of the floating Atlas (answer-room.ts).
+  const reducedMotion = useReducedMotion();
+  const answerRoom = useAnswerRoom({
+    screenKey: `${lesson ? `${String(lesson.num)}:${lesson.title}` : ''}:${String(idx)}`,
+    answer: verdict === 'answer' && isChoice ? norm.options.findIndex((_o, i) => isChoiceCorrect(norm, i)) : pick,
+    // The bar once it is up; before that the Check button, which a picked last answer sat under.
+    covered: checkBarH > 0 ? checkBarH + CHECK_BAR_GAP : pick !== null && !isFillBlank ? footerH : 0,
+    reduced: reducedMotion,
+  });
   const whyOpen = isChoice && checked && showWhy && hasExplanationScreen(gradedChoice);
   /** Row, 2x2 grid or stack, from the options as shown (answer-layout.ts; fillBlank keeps its own). */
   const layout = isChoice ? pickAnswerLayout(norm.options, fontScale) : 'stack';
@@ -1760,8 +1770,11 @@ export default function Lesson() {
                  * unanswered question needs for the Check footer.
                  */
                 contentContainerStyle={[styles.choiceContent, { paddingBottom: Math.max(FOOTER_CLEARANCE, checkBarH + CHECK_BAR_GAP) }]}
-                onLayout={sceneFit.onLayout}
+                ref={answerRoom.scroller}
+                onLayout={(e) => { sceneFit.onLayout(e); answerRoom.onView(e); }}
                 onContentSizeChange={sceneFit.onContentSizeChange}
+                onScroll={answerRoom.onScroll}
+                scrollEventThrottle={16}
                 showsVerticalScrollIndicator={false}>
                 {/* The hint's row, only for a learner who has one. Held open empty it pushed the last of four
                     answers under Atlas on a 375pt phone (personal-finance:12 and :14, 2026-12-23). */}
@@ -1800,7 +1813,7 @@ export default function Lesson() {
                 ) : (
                   <ThemedText type="heading" style={styles.choicePrompt}>{norm.prompt}</ThemedText>
                 )}
-                <View style={[styles.options, isFillBlank ? styles.fillBlankOptions : layout !== 'stack' && styles.tileOptions]}>
+                <View onLayout={answerRoom.onAnswers} style={[styles.options, isFillBlank ? styles.fillBlankOptions : layout !== 'stack' && styles.tileOptions]}>
                   {norm.options.map((o, i) => {
                     const isPick = pick === i;
                     const optionCorrect = isChoiceCorrect(norm, i);
@@ -1823,6 +1836,7 @@ export default function Lesson() {
                     return (
                       <SpringPressable
                         key={`${i}-${o}`}
+                        onLayout={(e) => answerRoom.onAnswer(i, e)}
                         scaleTo={0.97}
                         disabled={checked || eliminated}
                         haptic={!checked && !eliminated}
@@ -1854,6 +1868,10 @@ export default function Lesson() {
                     );
                   })}
                 </View>
+                {/* No room for him in the corner: he stands after the last answer, and the floating one leaves. */}
+                {answerRoom.atlasAfterAnswers && verdict === null ? (
+                  <View style={styles.atlasAfterAnswers}><Atlas size={44} /></View>
+                ) : null}
                 {isFillBlank && pick !== null && !checked ? (
                   <View style={styles.fillBlankSubmit}>
                     <Button label="Check" style={styles.fillBlankSubmitButton} onPress={advance} />
@@ -2224,6 +2242,8 @@ const styles = StyleSheet.create({
    *
    * The scroll fixed the CLIPPING; this fixes the OCCLUSION.
    */
+  // Takes no height of its own (the footer's clearance is already there), so the story still never shrinks for him.
+  atlasAfterAnswers: { alignSelf: 'flex-end', height: 44, marginTop: 4, marginBottom: -48 },
   midContent: { flexGrow: 1, justifyContent: 'center', paddingBottom: FOOTER_CLEARANCE },
   /* No footer here, only Atlas (134pt up), so the question stays in view beside its answer. */
   sumContent: { paddingBottom: 140 },

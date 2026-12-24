@@ -206,6 +206,29 @@ if (!UNIT_ONLY) {
   const deck = strip(source('src/components/mobile-lesson/card-deck.tsx'));
   check(/<View style=\{styles\.footer\} onLayout=\{onFooterLayout\}>/.test(deck),
     'the deck footer does not measure itself, so the float sits on Got it');
+
+  // 6c. THE ANSWERS MOVE CLEAR (24 Dec 2026, applied-accounting:12 on a 375pt phone): the right answer turned
+  // green half under the bar, and four two-line answers ran under the floating Atlas.
+  check(/ref=\{answerRoom\.scroller\}/.test(lesson) && /onScroll=\{answerRoom\.onScroll\}/.test(lesson) && /answerRoom\.onView\(e\)/.test(lesson),
+    'the question does not tell answer-room where it is scrolled, so no answer can move clear of the bar');
+  check(/onLayout=\{answerRoom\.onAnswers\}/.test(lesson) && /onLayout=\{\(e\) => answerRoom\.onAnswer\(i, e\)\}/.test(lesson),
+    'the answers are not measured, so none can move clear of the bar');
+  check(/covered: checkBarH > 0 \? checkBarH \+ CHECK_BAR_GAP : pick !== null && !isFillBlank \? footerH : 0/.test(lesson),
+    'the answers must clear the measured check bar, and the Check button before it');
+  check(/answer: verdict === 'answer' && isChoice \? norm\.options\.findIndex/.test(lesson), 'when the bar gives the answer, the right answer is the one to bring into view');
+  check(/answerRoom\.atlasAfterAnswers && verdict === null \? \([\s\S]{0,90}?<Atlas /.test(lesson), 'a full screen of answers has no Atlas of its own, so the floating one stands on the last answer');
+}
+
+// ---- 7. answer-room sums, on the measured iPhone SE screen --------------------------------------------
+{
+  const { scrollToClear, answersReachAtlas, ATLAS_LANE } = await imported('src/lib/mobile-lesson/parts/answer-room.ts');
+  const at = (o) => scrollToClear({ top: 400, bottom: 490, scrollY: 0, view: 600, covered: 190, ...o });
+  check(at({}) === 80, `an answer 80pt under the bar must scroll 80pt, got ${at({})}`);
+  check(at({ covered: 100 }) === null, 'an answer already clear of the bar must not move');
+  check(at({ scrollY: 80 }) === null, 'an answer already scrolled clear must not move again');
+  check(at({ top: 40, bottom: 640 }) === 28, 'an answer taller than the room keeps its first line on screen');
+  check(at({ top: 4, bottom: 640 }) === null, 'an answer at the top never scrolls backwards');
+  check(answersReachAtlas(600 - ATLAS_LANE + 1, 600) && !answersReachAtlas(600 - ATLAS_LANE, 600), 'Atlas steps aside exactly when the answers enter his lane');
 }
 
 if (failures.length) {
