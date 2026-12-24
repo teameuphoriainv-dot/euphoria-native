@@ -84,7 +84,7 @@ export const personalFinance2: Record<number, GraphModel> = {
       y: { unit: '$' },
       series: [
         { label: 'With {extra} extra', y: 'max(0, owe*(1+i)^(12*x) - (owe*i/(1-(1+i)^(-120))+extra)*((1+i)^(12*x)-1)/i)' },
-        { label: 'Normal payment', y: 'max(0, owe*(1+i)^(12*x) - (owe*i/(1-(1+i)^(-120)))*((1+i)^(12*x)-1)/i)', dashed: true },
+        { label: 'No extra', y: 'max(0, owe*(1+i)^(12*x) - (owe*i/(1-(1+i)^(-120)))*((1+i)^(12*x)-1)/i)', dashed: true },
       ],
     },
     readouts: [
@@ -93,7 +93,7 @@ export const personalFinance2: Record<number, GraphModel> = {
       { label: 'Total interest', value: '(owe*i/(1-(1+i)^(-120))+extra)*(-ln(1-owe*i/(owe*i/(1-(1+i)^(-120))+extra))/ln(1+i)) - owe', unit: '$', tone: 'bad' },
     ],
     tour: [
-      { say: 'You owe $30,000 at 5.5%. The normal payment is about $326 a month for 10 years.', focus: 'readout:0' },
+      { say: 'You owe $30,000 at 5.5%. To clear it in 10 years, you pay about $326 a month.', focus: 'readout:0' },
       { say: 'Along the way you’d pay about $9,070 in interest.', focus: 'readout:2' },
       { say: 'Now add $100 a month. The line hits zero about three years sooner.', set: { extra: 100 }, focus: 'readout:1' },
       { say: 'Your interest drops to about $6,300. That $100 a month saved you more than $2,700.', focus: 'readout:2' },

@@ -320,7 +320,7 @@ export function choiceFeedback(step: Extract<Normalized, { kind: 'choice' }>, se
 }
 
 /** An answer named inside a sentence. One that is already speech keeps its own marks, so they never double. */
-const quoted = (answer: string) => (/^["“].*["”][.!?]?$/.test(answer) ? answer : `“${answer}”`);
+export const quoted = (answer: string) => (/^["“].*["”][.!?]?$/.test(answer) ? answer : `“${answer}”`);
 
 /**
  * Canonical answer response shared by quiz and scenario presentation.

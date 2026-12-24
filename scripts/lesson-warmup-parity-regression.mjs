@@ -17,9 +17,10 @@ assert.doesNotMatch(warmup, /PRIMERS|how are you feeling|focus check/i, 'retired
 assert.doesNotMatch(warmup, /RadialGradient|warmup-flame/, 'production warmup has no flame halo');
 assert.match(warmup, /PixelSpriteView sprite=\{flameSprite\} scale=\{9\} play="loop"/, 'warmup must use the canonical 144px looping pixel flame');
 assert.match(warmup, /First, a quick check on what you have already covered\./, 'recall intro copy must match production');
-assert.match(warmup, /FROM LESSON/, 'recall questions must identify their source lesson');
+assert.match(warmup, /From lesson \{current\.fromLesson\}/, 'recall questions must identify their source lesson');
+assert.doesNotMatch(warmup, /type="label"|toUpperCase/, 'no small capitals above the question (the website dropped them 2026-12-23)');
 assert.match(warmup, /beat < available\.length \? 'Next' : 'Start lesson'/, 'answered recalls must advance manually');
-assert.match(warmup, /AtlasSpeech text=\{`It was/, 'wrong recall answers must get the canonical Atlas correction');
+assert.match(warmup, /AtlasSpeech text=\{`It was \$\{quoted\(/, 'wrong recall answers must get the canonical Atlas correction, with one set of quote marks');
 
 assert.deepEqual(
   completedLessonNumbers('personal-finance', ['personal-finance:1', 'global-economics:2', 'personal-finance:4', 'personal-finance:nope']),

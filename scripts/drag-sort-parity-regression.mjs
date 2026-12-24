@@ -95,6 +95,9 @@ for (const [needle, message] of [
   ['accessibilityRole="progressbar"', 'round progress is not exposed to assistive technology'],
   ['accessibilityState={{ selected: chosen, disabled: answered }}', 'answer state is not exposed to assistive technology'],
 ]) assert.ok(component.includes(needle), message);
+// The website dropped the small "ROUND 1 OF 3" above the question (2026-12-24); the bar shows it and VoiceOver says it.
+assert.doesNotMatch(component, /ROUND \{/, 'a small label is back above the question');
+assert.ok(component.includes('${quoted(round.correct'), 'an answer that is already a quote gets a second set of marks');
 
 const runner = readFileSync(new URL('../src/app/lesson.tsx', import.meta.url), 'utf8');
 assert.ok(runner.includes("norm.kind === 'dragSort'"), 'lesson runner does not mount the production dragSort component');

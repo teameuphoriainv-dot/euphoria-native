@@ -3200,18 +3200,18 @@ const lessons: PathwayLesson[] = [
       'comparison',
       'How you repay your loans matters as much as how much you borrow. The right strategy depends on your income, career path, and goals.',
       [
-        'Standard repayment: 10 years, fixed payments. On $30K at 5.5%, you pay $326/month and $9,090 total interest. This is the fastest and cheapest option if you can afford the payments. Total cost: $39,090.',
-        'Income-driven repayment (IDR): Payments capped at 5-10% of discretionary income. On $30K with a $35K salary, you might pay ~$50/month. Remaining balance forgiven after 20-25 years. You may pay more total interest but have manageable monthly payments. If you pursue PSLF in public service, forgiveness comes at 10 years and is tax-free.',
-        'Aggressive payoff: Pay more than the minimum. Adding just $100/month to your standard payment on $30K at 5.5% saves $2,000+ in interest and eliminates the loan 3 years faster. The "avalanche method" (highest interest first) is mathematically optimal. The "snowball method" (smallest balance first) is psychologically optimal. Both work.'
+        'Standard repayment: the same payment every month. For federal loans made on or after July 1, 2026, how long it takes depends on what you owe: 10 years under $25,000, 15 years under $50,000, 20 years under $100,000, and 25 years above that. On $30K at 5.5%, you pay about $245 a month for 15 years. That is $14,123 of interest.',
+        'Income-driven repayment (IDR): your payment depends on what you earn. For new federal loans, the one plan like this is the Repayment Assistance Plan. You pay 1% to 10% of your yearly income, split over 12 months. On a $35K salary that is 3%, or about $88 a month. What is left is forgiven after 30 years of payments. If you work in public service, PSLF can forgive it after 10 years, tax-free.',
+        'Aggressive payoff: Pay more than the minimum. Adding $100 a month to that $30K loan saves about $5,800 in interest and clears it more than 5 years sooner. The "avalanche method" (highest interest first) saves the most money. The "snowball method" (smallest balance first) gives you quick wins. Both work.'
       ],
       [
         { term: 'Avalanche Method', definition: 'Paying off highest-interest debt first to minimize total interest paid.', example: 'Pay minimums on all loans, throw extra money at the 6.8% loan before the 4.5% loan.' },
         { term: 'Snowball Method', definition: 'Paying off smallest balances first for psychological wins that maintain motivation.', example: 'Pay off the $2,000 loan first (even at 4.5%) before the $15,000 loan (at 6.8%) for a quick win.' }
       ],
       [
-        'Standard: $326/month, $9,090 interest, 10 years on $30K at 5.5%',
-        'IDR (SAVE): ~$50/month on $35K income, forgiveness at 20-25 years',
-        'Extra $100/month saves $2,000+ and eliminates loan 3 years early',
+        'Standard: about $245/month for 15 years on $30K at 5.5%, $14,123 interest',
+        'Repayment Assistance Plan: about $88/month on a $35K income, forgiven after 30 years',
+        'Extra $100/month saves about $5,800 and clears the loan 5 years early',
         'PSLF: tax-free forgiveness after 10 years of qualifying employment'
       ],
       [
@@ -3224,12 +3224,12 @@ const lessons: PathwayLesson[] = [
       'Two Teachers, Two Strategies: $60K in Student Loans',
       [
         { date: 'Year 1', event: 'Same starting point', context: 'Maria and David both graduate with $60K in federal student loans at 5.5% average interest. Both become public school teachers earning $45K/year.' },
-        { date: 'Year 1-3', event: 'Different strategies', context: 'David tries standard repayment: $651/month. It\'s crushing on a $45K salary. He switches to forbearance twice, adding $6,600 in capitalized interest. Maria enrolls in income-driven repayment (SAVE) and PSLF from day one. Her payment: ~$130/month.' },
-        { date: 'Year 5', event: 'The divergence', context: 'David owes $52K (paid $28K but $6.6K was capitalized interest). He\'s stressed and considering leaving teaching for higher pay. Maria owes $55K but has 60 qualifying PSLF payments. She\'s on track for forgiveness in 5 more years.' },
-        { date: 'Year 10', event: 'Maria\'s payoff', context: 'Maria makes her 120th qualifying payment. Her remaining $40K balance is forgiven tax-free under PSLF. Total paid out-of-pocket: ~$15,600. David still owes $35K and has paid $42K total, he\'ll pay for 6 more years.' },
-        { date: 'The math', event: '$40K+ difference', context: 'Maria paid $15,600 total. David will pay $78,120 total. Same loans, same career, different strategy, $62,520 difference. Knowledge of repayment options saved Maria enough for a house down payment.' }
+        { date: 'Month 1', event: 'Different plans', context: 'David picks the standard plan: about $413 a month for 20 years. Maria picks the Repayment Assistance Plan, which takes 4% of a $45K income. She pays $150 a month and signs up for PSLF right away.' },
+        { date: 'Year 5', event: 'Halfway for Maria', context: 'Maria has made 60 payments that count for PSLF. David has paid about $24,800 so far. None of his payments count, because the standard plan for new loans does not work with PSLF.' },
+        { date: 'Year 10', event: 'Maria is done', context: 'Maria makes payment number 120. What she still owes is forgiven, tax-free. If her pay stayed at $45K, she paid $18,000 in all. David has paid about $49,500 and has 10 years to go.' },
+        { date: 'The math', event: 'About $81,000 apart', context: 'David will pay about $99,000 in all. Maria paid $18,000. Same loans, same job, different plan. If Maria gets raises her payment goes up too, so the real gap would be smaller, but it is still huge.' }
       ],
-      'Maria and David had identical loans and careers. The only difference: Maria understood PSLF and income-driven repayment. Financial literacy literally saved her $62,000.'
+      'Maria and David had the same loans and the same job. The only difference was the plan. Rules like these change, so check studentaid.gov before you pick one.'
     ),
     misconceptions(
       'Student Loan Myths', 'Misconceptions that cost borrowers thousands',
@@ -3243,14 +3243,14 @@ const lessons: PathwayLesson[] = [
     keyTermsCards([
       { term: 'Subsidized Loan', definition: 'Government pays interest while you\'re in school', example: '$5,500 in school costs $0 interest until graduation', sentence: 'Always exhaust ___ loans first, the government covers interest while you\'re enrolled.' },
       { term: 'PSLF', definition: 'Forgiveness after 120 qualifying payments in public service', example: 'Teacher makes IDR payments for 10 years → remaining balance forgiven', sentence: '___ forgave $62B+ for 800,000+ borrowers, it works if you qualify.' },
-      { term: 'Income-Driven Repayment', definition: 'Payments capped at 5-10% of discretionary income', example: '$35K income → ~$50/month on SAVE plan', sentence: '___ keeps payments manageable and enables forgiveness after 20-25 years.' },
+      { term: 'Income-Driven Repayment', definition: 'Your payment depends on how much you earn', example: '$35K income → about $88/month on the Repayment Assistance Plan', sentence: '___ keeps payments small when your paycheck is small.' },
       { term: 'FAFSA', definition: 'Free Application for Federal Student Aid, unlocks grants, loans, and work-study', example: '30-minute form that unlocks $4K-7K/year in potential free aid', sentence: '$3 billion in grants goes unclaimed because students skip the ___.' },
       { term: 'Loan-to-Income Ratio', definition: 'Total student debt compared to expected first-year salary', example: '$30K debt on $60K salary = 0.5x ratio (good)', sentence: 'Keep your ___ ratio below 1x for manageable repayment.' }
     ]),
     fb('The government pays interest on ___ loans while you\'re enrolled in school.', ['private', 'unsubsidized', 'subsidized', 'parent PLUS'], 2),
     q('A good rule: don’t borrow more in total than you’ll earn in your first year of work. Why?',
       ['It’s the law', 'Lenders won’t lend you more than that', 'So the payments fit in your paycheck', 'You lose your degree if you owe more'],
-      2, '$30,000 of loans costs about $326 a month for 10 years. On a $60,000 salary, that’s doable.'),
+      2, 'To clear $30,000 of loans in 10 years, you pay about $326 a month. On a $60,000 salary, that’s doable.'),
     pc('What Does the Loan Really Cost?', [
       { prompt: 'You borrow $30,000 at 5.5%, and interest starts right away. How much interest builds up in 4 years of school?', options: ['$0', '$3,300', '$6,600', '$12,000'], correct: 2, explanation: '5.5% of $30,000 is $1,650 a year. Four years of that is $6,600.' },
       { prompt: 'You owe $30,000 at 5.5% and pay an extra $100 a month. About how much do you save?', options: ['$500', '$1,000', '$2,750', '$5,000'], correct: 2, explanation: 'You’re done in about 7 years instead of 10, so you skip three years of interest.' }
@@ -3283,7 +3283,7 @@ const lessons: PathwayLesson[] = [
     ]),
     m('Student Loan Concepts', [
       ['Subsidized', 'Government pays interest while enrolled'],
-      ['IDR / SAVE', 'Payments capped at 5-10% of discretionary income'],
+      ['Income-driven repayment', 'Your payment depends on how much you earn'],
       ['PSLF', 'Forgiveness after 120 payments in public service'],
       ['FAFSA', 'Free application unlocking grants, loans, work-study'],
       ['Avalanche Method', 'Pay highest-interest loan first']
@@ -3295,7 +3295,7 @@ const lessons: PathwayLesson[] = [
           prompt: 'You\'re admitted to State U ($12K/year) and Private U ($45K/year). Both offer the same program. Private U offers $15K/year in scholarships. Your expected starting salary is $55K.',
           options: [
             { label: 'Private U, the name brand is worth it ($30K/year × 4 = $120K net cost)', consequence: 'Total debt: $120K on a $55K salary. Debt-to-income ratio: 2.2x. Standard payment: $1,380/month. That\'s 40%+ of your after-tax income. This will dominate your finances for 10-20 years.', score: 3 },
-            { label: 'State U, strong program, $48K total ($12K × 4)', consequence: 'Total debt: $48K on a $55K salary. Ratio: 0.87x. Standard payment: $552/month, manageable. You\'ll be debt-free in 10 years with money left for investing. Smart ROI calculation.', score: 10 },
+            { label: 'State U, strong program, $48K total ($12K × 4)', consequence: 'Total debt: $48K on a $55K salary. Ratio: 0.87x. About $552/month clears it in 10 years, manageable, with money left for investing. Smart ROI calculation.', score: 10 },
             { label: 'Private U but take a gap year to save up', consequence: 'You\'d need to save $30K+ during a gap year on an entry-level salary, unlikely. The ROI math still doesn\'t work for $120K in debt on a $55K salary.', score: 4 }
           ]
         },
@@ -3311,7 +3311,7 @@ const lessons: PathwayLesson[] = [
           prompt: 'After graduation with $22K in federal loans (all subsidized), you get a job at a nonprofit ($42K/year). Which repayment strategy?',
           options: [
             { label: 'Standard 10-year plan: $238/month', consequence: 'Affordable at $42K, but you\'re at a qualifying nonprofit. You\'re leaving forgiveness on the table.', score: 5 },
-            { label: 'Enroll in IDR (SAVE) + PSLF immediately: ~$45/month for 10 years, remaining balance forgiven tax-free', consequence: 'Optimal! At a qualifying nonprofit, PSLF forgives remaining balance after 120 payments. Your payments: ~$45/month × 120 = $5,400 total paid. Forgiveness saves you $15K+. Start PSLF paperwork from month one.', score: 10 },
+            { label: 'Repayment Assistance Plan + PSLF right away: about $140/month for 10 years, then the rest is forgiven tax-free', consequence: 'Best choice! At a qualifying nonprofit, PSLF forgives what is left after 120 payments. $140 × 120 = $16,800, and the standard plan costs about $28,650. Send in the PSLF form from the first year.', score: 10 },
             { label: 'Refinance to private loan at 4% to save on interest', consequence: 'NEVER refinance federal loans when pursuing PSLF! You\'d lose forgiveness, IDR, and all federal protections. This mistake would cost you $15,000+.', score: 1 }
           ]
         }
@@ -3339,7 +3339,7 @@ const lessons: PathwayLesson[] = [
       1, 'PSLF requires 120 qualifying monthly payments (10 years) while working full-time for a qualifying public service employer. Forgiveness is tax-free.'),
     cq('A good rule for total student debt is:',
       ['Borrow as much as the school will allow, since education always pays off', 'Total debt should not exceed expected first-year salary', 'Never borrow any amount, since all student debt is harmful to avoid', 'Only borrow from private lenders, since they offer the most flexible terms'],
-      1, 'The 1x salary rule ensures manageable repayment. $30K debt on $60K salary = ~$326/month standard payment. Above 1x, repayment becomes increasingly burdensome.'),
+      1, 'The 1x salary rule ensures manageable repayment. $30K debt on $60K salary = about $326/month to clear it in 10 years. Above 1x, repayment becomes increasingly burdensome.'),
     cq('Why is refinancing federal loans to private loans risky?',
       ['Private refinance loans always carry higher interest rates than federal loans do', 'You permanently lose income-driven repayment, PSLF, and federal protections', 'The act of refinancing causes a lasting drop in your overall credit score', 'Refinancing federal loans triggers a large one-time government penalty fee'],
       1, 'Refinancing to private permanently eliminates IDR plans, PSLF forgiveness, and hardship protections (forbearance/deferment). A small rate reduction rarely justifies these losses.')

@@ -9,6 +9,7 @@ import { AtlasSpeech } from '@/components/atlas-speech';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
 import { useTheme } from '@/hooks/use-theme';
+import { quoted } from '@/lib/lesson-steps';
 import { PixelSpriteView, flame as flameSprite } from '@/lib/pixel';
 import type { SceneArt } from '@/lib/pixel/scenes';
 import {
@@ -117,8 +118,8 @@ export function LessonWarmup({
             ))}
           </View>
 
-          <ThemedText type="label" themeColor="mutedForeground" style={styles.source}>
-            FROM LESSON {current.fromLesson}: {current.fromTitle.toUpperCase()}
+          <ThemedText type="small" themeColor="mutedForeground" style={styles.source}>
+            From lesson {current.fromLesson}: {current.fromTitle}
           </ThemedText>
           <ThemedText type="heading" style={styles.question}>{current.question}</ThemedText>
 
@@ -163,7 +164,7 @@ export function LessonWarmup({
               {!correct ? (
                 <View style={styles.correction}>
                   <Atlas size={52} expression="oops" interactive={false} />
-                  <AtlasSpeech text={`It was “${current.options[current.correct]}”.`} maxWidth={300} />
+                  <AtlasSpeech text={`It was ${quoted(current.options[current.correct])}.`} maxWidth={300} />
                 </View>
               ) : null}
               {/* The same slab as the intro beat's Start lesson. This was a bare pressable with
@@ -194,7 +195,7 @@ const styles = StyleSheet.create({
   recall: { width: '100%', maxWidth: 576, alignItems: 'center' },
   beats: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 20 },
   beat: { height: 6, borderRadius: 999 },
-  source: { textAlign: 'center', fontSize: 11, lineHeight: 15, letterSpacing: 1.3, marginBottom: 8 },
+  source: { textAlign: 'center', marginBottom: 8 },
   question: { textAlign: 'center', fontSize: 20, lineHeight: 28, marginBottom: 24 },
   options: { width: '100%', gap: 10 },
   option: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingVertical: 14, borderRadius: 16, borderWidth: 1 },

@@ -1,5 +1,6 @@
 /** Production 49e dragSort: adjacent head-to-head calls, then the authored full order. */
 import { feedback } from '@/lib/feedback';
+import { quoted } from '@/lib/lesson-steps';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeInRight, useReducedMotion } from 'react-native-reanimated';
 
@@ -167,9 +168,6 @@ export function DragSort({ spec, onComplete }: { spec: DragSortSpec; onComplete:
         ))}
       </View>
 
-      <ThemedText type="label" themeColor="mutedForeground">
-        ROUND {flow.index + 1} OF {rounds.length}
-      </ThemedText>
       {/*
         The ordering rule ("from least to most wealth at 65") was never drawn, so "Which one comes first?"
         could not be answered on its own: first by what? (2026-10-15 build-up audit, IF14 screen 7; true of
@@ -197,7 +195,7 @@ export function DragSort({ spec, onComplete }: { spec: DragSortSpec; onComplete:
           {right ? <View style={styles.sparkAnchor}><SparkBurst size={120} /></View> : null}
           <AtlasCorrection
             show={!right}
-            answer={`"${round.correct === 'left' ? round.left : round.right}" comes first.`}
+            answer={`${quoted(round.correct === 'left' ? round.left : round.right)} comes first.`}
           />
           <SlabButton
             label={flow.index + 1 < rounds.length ? 'Next round' : 'See the full order'}
