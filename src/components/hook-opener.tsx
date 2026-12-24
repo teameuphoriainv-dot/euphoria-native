@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInUp, Keyframe, useReducedMotion } from 'react-native-reanimated';
 
+import { Atlas } from '@/components/atlas';
 import { AuthoredSvg } from '@/components/authored-svg';
 import { LessonVisual } from '@/components/lesson-visual';
+import { useOverflowHint } from '@/components/mobile-lesson/parts/overflow-hint';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { LessonDesign } from '@/constants/lesson-design';
@@ -16,7 +18,7 @@ import type { HookOpenerSpec } from '@/lib/lesson-steps';
  *
  * It used to be the last thing in the scroll, so it landed at a different height on every one of
  * the 300 hooks: mid-screen on a short one, half below the bottom edge on applied-accounting 5. The
- * floating Atlas rests at a fixed spot, so his "Stuck on anything? Tap me." bubble (which fires on
+ * floating Atlas rested at a fixed spot, so his "Stuck on anything? Tap me." bubble (which fires on
  * this exact screen, step index 0) covered Begin on some hooks whichever side of him it was drawn.
  * Both were reproduced on the iPhone 17 simulator. Pinned, Begin is always in the one lane the
  * learner's thumb already knows, and `onFooterHeight` lets the lesson lift Atlas above it the same
@@ -31,6 +33,8 @@ export function HookOpener({ spec, onComplete, onFooterHeight }: {
   useEffect(() => () => onFooterHeight?.(0), [onFooterHeight]);
   const theme = useTheme();
   const reduced = useReducedMotion();
+  // The longest openers are about 30pt taller than an iPhone SE leaves them, which hid Atlas's line under Begin.
+  const { ref, overflows, tight, onLayout, onContentSizeChange } = useOverflowHint();
   const textEntrance = reduced ? FadeIn.duration(0) : FadeInUp.duration(500);
   const visualEntrance = reduced
     ? FadeIn.duration(0)
@@ -43,12 +47,16 @@ export function HookOpener({ spec, onComplete, onFooterHeight }: {
   return (
     <View style={styles.shell}>
     <ScrollView
+      ref={ref}
       style={styles.scroll}
-      showsVerticalScrollIndicator={false}
-      contentContainerStyle={styles.content}>
-      <View style={styles.inner}>
-        <Animated.View entering={textEntrance} style={styles.copy}>
-          <ThemedText type="display" style={styles.center}>{spec.title}</ThemedText>
+      showsVerticalScrollIndicator={overflows}
+      indicatorStyle="white"
+      onLayout={onLayout}
+      onContentSizeChange={onContentSizeChange}
+      contentContainerStyle={[styles.content, tight && styles.contentTight]}>
+      <View style={[styles.inner, tight && styles.innerTight]}>
+        <Animated.View entering={textEntrance} style={[styles.copy, tight && styles.copyTight]}>
+          <ThemedText type="display" style={[styles.center, tight && styles.titleTight]}>{spec.title}</ThemedText>
           <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>{spec.fact}</ThemedText>
         </Animated.View>
 
@@ -62,7 +70,10 @@ export function HookOpener({ spec, onComplete, onFooterHeight }: {
         </Animated.View>
 
         <Animated.View entering={outcomeEntrance} style={styles.outcome}>
-          <ThemedText type="small" style={styles.center}>{spec.outcome}</ThemedText>
+          {/* Atlas says what you will learn. Floating, he and his bubble covered this very line on a
+              375pt phone (corporate-finance:18, 2026-12-23); in the flow nothing can. */}
+          <Atlas size={tight ? 40 : 48} expression="happy" interactive={false} />
+          <ThemedText type="small" style={styles.says}>{spec.outcome}</ThemedText>
         </Animated.View>
       </View>
     </ScrollView>
@@ -89,8 +100,12 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 24,
   },
+  contentTight: { paddingTop: 0, paddingBottom: 4 },
   inner: { width: '100%', maxWidth: 720, alignItems: 'center', gap: 12 },
+  innerTight: { gap: 8 },
   copy: { width: '100%', alignItems: 'center', gap: Spacing.two },
+  copyTight: { gap: Spacing.one },
+  titleTight: { fontSize: 25, lineHeight: 30 },
   center: { textAlign: 'center' },
   visualStage: {
     width: '100%',
@@ -99,7 +114,8 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderRadius: Radius.lg,
   },
-  outcome: { width: '100%', alignItems: 'center', gap: Spacing.three },
+  outcome: { width: '100%', flexDirection: 'row', alignItems: 'center', gap: 12 },
+  says: { flex: 1 },
   /* The deck footer's own geometry (card-deck.tsx), so Begin, Got it and Continue share one lane. */
   footer: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 12 },
 });

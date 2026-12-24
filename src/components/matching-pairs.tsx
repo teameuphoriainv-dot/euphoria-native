@@ -4,6 +4,7 @@
  * shuffled once on mount. onSolvedChange(true) when every pair is matched. Sibling to
  * OrderSteps/MultiSelect.
  */
+import { Atlas } from '@/components/atlas';
 import { feedback } from '@/lib/feedback';
 import * as Haptics from '@/lib/haptics';
 import { useEffect, useRef } from 'react';
@@ -137,11 +138,17 @@ export function MatchingPairs({
 
   return (
     <View>
-      <ThemedText type="label" style={{ color: theme.primary, marginBottom: Spacing.two }}>✦ MATCH THE PAIRS</ThemedText>
-      <ThemedText type="title" style={{ marginBottom: Spacing.two }}>{spec.title}</ThemedText>
-      <ThemedText type="small" themeColor="mutedForeground" style={{ marginBottom: Spacing.three }}>
-        {matched.length} of {spec.pairs.length} matched · Tap a term, then tap its match.
-      </ThemedText>
+      {/* Atlas asks, in the board's own flow. He used to float over it, and on a 375pt phone he and his
+          "tough run" bubble covered the last row of answers for 7 seconds (corporate-finance:15, 2026-12-23). */}
+      <View style={styles.asks}>
+        <Atlas size={52} expression={matched.length === spec.pairs.length ? 'proud' : wrong !== null ? 'oops' : 'default'} interactive={false} />
+        <View style={styles.speech}>
+          <ThemedText type="heading" accessibilityRole="header">{spec.title}</ThemedText>
+          <ThemedText type="small" themeColor="mutedForeground">
+            {matched.length} of {spec.pairs.length} matched. Tap a word, then what it means.
+          </ThemedText>
+        </View>
+      </View>
 
       {/* ROWS, NOT COLUMNS. This rendered every term stacked in one column and every match
           stacked below it at a fixed 90pt: four pairs made eight tall cards, the matches sat
@@ -252,6 +259,8 @@ export function MatchingPairs({
 }
 
 const styles = StyleSheet.create({
+  asks: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: Spacing.three },
+  speech: { flex: 1, gap: 4 },
   board: { gap: 10 },
   row: { flexDirection: 'row', alignItems: 'stretch', gap: 10 },
   slot: { flex: 1 },

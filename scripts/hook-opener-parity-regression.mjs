@@ -43,6 +43,9 @@ assert.match(component, /delay\(250\)/, 'the visual must retain the canonical 25
 assert.match(component, /delay\(500\)/, 'the outcome must retain the canonical 500ms entrance delay');
 assert.match(component, /duration\(600\)/, 'the visual stage must retain the canonical 600ms entrance');
 assert.match(component, /AuthoredSvg/, 'the two authored raw-SVG hooks need a real native render path');
+// 23 Dec 2026: the floating Atlas and his bubble printed over the outcome line on a 375pt phone (corporate-finance:18).
+assert.match(component, /<Atlas size=\{tight \? 40 : 48\}[^>]*\/>\s*<ThemedText type="small" style=\{styles\.says\}>\{spec\.outcome\}/, 'Atlas must say the outcome in the flow, never float over it');
+assert.match(component, /useOverflowHint\(\)/, 'a long opener must tighten, then scroll, on a short phone');
 assert.match(component, /label="Begin"/, 'the hook must retain the canonical Begin action');
 assert.match(lesson, /norm\.kind === 'hook'[\s\S]*?<HookOpener/, 'the lesson viewer must route hooks to the dedicated stage');
 assert.match(lesson, /OWN_CTA_STEPS = new Set\(\[[^\]]*'hook'/, 'the generic Continue footer must not stack over Begin');

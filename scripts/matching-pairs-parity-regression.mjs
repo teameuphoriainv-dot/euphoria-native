@@ -67,4 +67,10 @@ for (const course of COURSES) {
 assert.equal(rawMatchCount, 25, 'the authored match count changed');
 assert.equal(normalizedMatchCount, rawMatchCount, 'a matching source step bypasses the shared native renderer');
 
+// 23 Dec 2026: the floating Atlas covered the last row of answers on a 375pt phone (corporate-finance:15). An Atlas in the
+// board's own flow makes the floating one leave (lesson-atlas-presence.tsx).
+const board = (await import('node:fs')).readFileSync('src/components/matching-pairs.tsx', 'utf8');
+assert.match(board, /<View style=\{styles\.asks\}>\s*<Atlas size=\{52\}/, 'Atlas must ask in the board, never float over the answers');
+assert.doesNotMatch(board, /MATCH THE PAIRS/, 'no small label above the heading');
+
 console.log(`matching-pairs parity regression ok — ${normalizedMatchCount} matching screens inherit the two-miss Skip escape`);
