@@ -129,6 +129,7 @@ export function StoryCard({ spec, onWorked }: { spec: StorySpec; onWorked: () =>
       <StoryPlayer
         scale={scale}
         stageH={stageH}
+        ready={status === 'ready'}
         onLayout={onLayout}
         footer={
           <View style={styles.captionBar}>

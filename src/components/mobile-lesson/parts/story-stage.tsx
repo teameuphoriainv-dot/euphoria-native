@@ -26,6 +26,7 @@ import { memo, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   Easing,
+  FadeIn,
   useAnimatedProps,
   useAnimatedStyle,
   useReducedMotion,
@@ -60,6 +61,7 @@ import { actorTrack, type ActorTrack, type TrackEase, type TrackSeg } from '@/li
 import { compileSprite, PixelSpriteView, type PixelSprite } from '@/lib/pixel';
 import { pathsFor } from '@/lib/pixel/PixelSprite';
 import { loadStoryArt, STORY_ART_LOADERS, storyArtFor, type StoryArt } from '@/lib/pixel/stories';
+import { PAGE_IN_MS } from '@/shared/motion/page-turn';
 import { Ease } from '@/shared/motion/tokens';
 
 /* ── the art ───────────────────────────────────────────────────────────────────────────────────── */
@@ -463,22 +465,28 @@ export const STAGE_BLEED = 16;
  * the cast (story-motion-pin, 2026-10-16: 24 problems in IF1 alone). With it every iPhone the app runs
  * on gets 4x (375 - 32 = 343pt for a 320pt stage), the one scale the pin plays.
  */
-export function StoryPlayer({ scale, stageH, onLayout, children, footer }: {
+export function StoryPlayer({ scale, stageH, ready, onLayout, children, footer }: {
   /** 0 until measured. */
   scale: number;
   /** The stage's height in points; 0 folds the stage away (no art: the words carry the card). */
   stageH: number;
+  /** The art has loaded. */
+  ready: boolean;
   onLayout: (e: LayoutChangeEvent) => void;
   children: ReactNode;
   footer: ReactNode;
 }) {
+  const reduced = useReducedMotion();
   return (
     <View style={styles.player}>
       <View onLayout={onLayout} style={[styles.playerStage, { height: stageH }]}>
         {stageH > 0 && scale ? (
-          <StoryVignette width={STORY_W * scale} height={STORY_H * scale} scale={scale}>
-            {children}
-          </StoryVignette>
+          // Art that arrives after its words fades in. Dropped in at full strength it read as a flash.
+          <Animated.View key={ready ? 'art' : 'waiting'} entering={ready && !reduced ? FadeIn.duration(PAGE_IN_MS) : undefined}>
+            <StoryVignette width={STORY_W * scale} height={STORY_H * scale} scale={scale}>
+              {children}
+            </StoryVignette>
+          </Animated.View>
         ) : (
           children
         )}

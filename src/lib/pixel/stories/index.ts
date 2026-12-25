@@ -66,6 +66,8 @@ export const STORY_ART_LOADERS: Record<string, () => Promise<{ story: StoryArt }
 };
 
 const loaded = new Map<string, StoryArt>();
+/** Loads under way, so a card that opens while its art is still coming shares that load. */
+const coming = new Map<string, Promise<StoryArt | null>>();
 
 /** The art if it has loaded, else null. Synchronous, for render. */
 export function storyArtFor(key: string): StoryArt | null {
@@ -84,7 +86,25 @@ export function storyArtFor(key: string): StoryArt | null {
  *
  * A failure is not cached (CONSTITUTION 6.3): the next card to ask tries again.
  */
-export async function loadStoryArt(key: string): Promise<StoryArt | null> {
+export function loadStoryArt(key: string): Promise<StoryArt | null> {
+  const running = coming.get(key);
+  if (running) return running;
+  const load = loadOnce(key).finally(() => { coming.delete(key); });
+  coming.set(key, load);
+  return load;
+}
+
+/**
+ * Loads every story a lesson draws from while its title screen is still up, so no picture arrives after
+ * the words it belongs to. ONE AT A TIME: each load borrows the app's fatal handler and puts back the one
+ * it found, so two different stories at once could leave the wrong one in place.
+ */
+export async function warmStoryArt(steps: unknown): Promise<void> {
+  const keys = new Set(Array.from(JSON.stringify(steps ?? null).matchAll(/"artKey":"([^"]+)"/g), (m) => m[1]));
+  for (const key of keys) await loadStoryArt(key);
+}
+
+async function loadOnce(key: string): Promise<StoryArt | null> {
   const hit = loaded.get(key);
   if (hit) return hit;
   const load = STORY_ART_LOADERS[key];

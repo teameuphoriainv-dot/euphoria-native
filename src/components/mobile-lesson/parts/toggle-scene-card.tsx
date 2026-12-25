@@ -140,6 +140,7 @@ export function ToggleSceneCard({ spec, onWorked }: { spec: ToggleSpec; onWorked
       <StoryPlayer
         scale={scale}
         stageH={stageH}
+        ready={status === 'ready'}
         onLayout={onLayout}
         footer={
           <View style={styles.captionBox} accessibilityLiveRegion="polite">

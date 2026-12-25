@@ -105,6 +105,7 @@ import { hasMasteryChallenge, lessonProgressPercent } from '@/lib/mastery-challe
 import { shouldAnnouncePractice } from '@/lib/step-mode-transition';
 import { applyDailyNudge, notificationsNeverAsked } from '@/lib/notifications';
 import { loadLessonArt, type LessonArtSet } from '@/lib/pixel/scenes';
+import { warmStoryArt } from '@/lib/pixel/stories';
 import { lessonKey, useApp, type AppState } from '@/lib/store';
 import { accuracy, bestCombo, comboAt, comboRate, COMBO_MIN, isPerfect, type FirstTryLog } from '@/lib/combo';
 import { feedback, warmLesson } from '@/lib/feedback';
@@ -601,6 +602,7 @@ export default function Lesson() {
         setLessonArt(art);
         setLesson(found);
         setNotFound(!found);
+        if (found) void warmStoryArt(found.steps);
         /*
          * A NEW LESSON GETS A CLEAN RUNNER. `idx` and the two per-attempt maps used to be seeded
          * once per MOUNT while the lesson itself is loaded by an effect keyed on the params, so if
