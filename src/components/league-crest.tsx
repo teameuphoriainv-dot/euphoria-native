@@ -1,80 +1,44 @@
 /**
- * LeagueCrest — the tier badge.
+ * LeagueCrest: the object each rank earns.
  *
- * WAS a ~400-line semi-3D SVG: gradient body, gradient face, a RadialGradient glow behind the
- * whole crest, a specular sliver, and an animated white sheen sweeping across it on a timer.
- * Every one of those is named in the cofounder design doc as the thing to remove — "I don't like
- * the gradient look that we've put across the entire app", "they can't have the vibe-coded glow
- * behind them". The glow was, precisely, a radial gradient behind the badge.
+ * It has been a 400 line glossy SVG and then a pixel shield per tier. Seven shields in seven colors all
+ * said "badge" and none said which one, so since the 2026-12-24 refresh every rank is a THING from the
+ * block set, and the ladder reads by itself: a coin, stacks of them, then the tools of the trade, then
+ * the trophy and the crown. None of them doubles as a course's object (course-mark.tsx).
  *
- * NOW a pixel sprite per tier (src/lib/pixel/sprites-crests.ts), which is the app's actual visual
- * identity. The art, the hardware ladder and the reason the web was not copied are documented
- * there; this file is now only mounting and motion.
- *
- * WHAT SURVIVED THE REWRITE, deliberately:
+ * Kept from the older versions on purpose:
  *   - the public API (`tier`, `size`, `locked`), so no caller moved;
- *   - the fixed box, so the crest cannot resize a hero, a ladder row or a friends row;
- *   - the float, which is what stops the badge looking printed on the card. The design doc
- *     objects to gloss, not to motion;
- *   - `memo`, for the reason the old file gave: SVG is the dominant render cost in the lesson
- *     flow. A crest is still a few hundred rects.
+ *   - the fixed box, so a crest cannot resize a hero, a ladder row or a friends row;
+ *   - `memo`, which motion-invariants pins.
  *
- * WHAT DID NOT: the glint. A white sheen sliding across a surface IS the vibe-coded gloss.
+ * It no longer floats. A block object stands on something, and a page's one moving figure is Atlas.
  */
-import { memo, useEffect } from 'react';
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withRepeat,
-  withTiming,
-} from 'react-native-reanimated';
+import { memo } from 'react';
+import { View } from 'react-native';
 
-import { CRESTS, CRESTS_LOCKED, PixelSpriteView } from '@/lib/pixel';
+import { BlockArt, type BlockName } from '@/components/art/block-art';
 import type { Tier } from '@/lib/league';
 
-/** Kept at the old value, not at the sprite's own 24/22, so every existing caller's layout is
- *  byte-identical to before. The sprite centres inside the box. */
+/** By name, in the order of lib/league.ts TIERS. course-mark-pin asserts every tier has one of its own. */
+export const RANK_BLOCK: Record<string, BlockName> = {
+  Saver: 'coin',
+  Investor: 'coins',
+  Analyst: 'magnifier',
+  Strategist: 'compass',
+  'Portfolio Manager': 'scales',
+  Partner: 'trophy',
+  Magnate: 'crown',
+};
+
 const BOX_ASPECT = 1.12;
+/** A rank not reached yet keeps its color and loses its light: a grey silhouette would hide what it is. */
+const LOCKED_OPACITY = 0.34;
 
-function LeagueCrestInner({
-  tier,
-  size = 96,
-  locked = false,
-}: {
-  tier: Tier;
-  size?: number;
-  /** Tiers not yet reached: drained toward the card surface, but keeping their hue. */
-  locked?: boolean;
-}) {
-  const bob = useSharedValue(0);
-  const reduced = useReducedMotion();
-  // An unearned tier must not look alive, and reduced motion is honoured the same way every other
-  // figure in this app honours it.
-  const still = reduced || locked;
-
-  useEffect(() => {
-    if (still) return;
-    bob.set(
-      withRepeat(withTiming(1, { duration: 1900, easing: Easing.inOut(Easing.ease) }), -1, true),
-    );
-  }, [still, bob]);
-
-  const floatStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -3 * bob.get() }] }));
-
-  // Falls back rather than rendering nothing: a tier with no art must still occupy its slot, or
-  // the ladder silently loses a rung.
-  const sprite = (locked ? CRESTS_LOCKED : CRESTS)[tier.name] ?? CRESTS.Saver;
-
+function LeagueCrestInner({ tier, size = 96, locked = false }: { tier: Tier; size?: number; locked?: boolean }) {
   return (
-    <Animated.View
-      style={[
-        { width: size, height: size * BOX_ASPECT, alignItems: 'center', justifyContent: 'center' },
-        floatStyle,
-      ]}>
-      <PixelSpriteView sprite={sprite} size={size} />
-    </Animated.View>
+    <View style={{ width: size, height: size * BOX_ASPECT, alignItems: 'center', justifyContent: 'center' }}>
+      <BlockArt name={RANK_BLOCK[tier.name] ?? 'coin'} size={size} style={locked ? { opacity: LOCKED_OPACITY } : undefined} />
+    </View>
   );
 }
 

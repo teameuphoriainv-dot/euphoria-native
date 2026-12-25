@@ -10,50 +10,53 @@
  * The tier name and crest come from src/lib/league.ts so this screen and the You tab can never
  * disagree. They previously did: You said "Saver" while this said "Diamond League".
  *
+ * RESTAGED 2026-12-24 on the shared platform scene (components/art/atlas-scene.tsx), your rank's object
+ * standing on it. "Top 3 advance", the promotion line and the demotion line are GONE because none of
+ * them was true: nothing moves a tier but lifetime XP, and nobody is ever moved down. What a week really
+ * does is pay coins at two fixed XP targets (lib/league-week.ts), so that is what the page shows.
+ *
  * The field comes from src/lib/people.ts, which is FABRICATED and shared with the friends
  * directory so the two features cannot invent contradictory populations. Nothing user-facing may
  * describe those people as real.
  */
 import { useEffect, useMemo, useState } from 'react';
 import { router } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { AmbientBackground } from '@/components/ambient-background';
+import { AtlasScene, SCENE_OBJECT } from '@/components/art/atlas-scene';
+import { CleanIcon } from '@/components/art/block-art';
 import { LeagueCrest } from '@/components/league-crest';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
+import { Panel } from '@/components/ui/panel';
 import { BottomTabInset, Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
-import { tierForXp } from '@/lib/league';
-import { PixelSpriteView, bolt, coin as coinSprite, star } from '@/lib/pixel';
+import { tierProgress } from '@/lib/league';
+import { PixelSpriteView, star } from '@/lib/pixel';
 import { ITEM_ART } from '@/lib/item-art';
 import { avatarFor } from '@/lib/avatars';
-import { labelFor } from '@/lib/league-week';
-import { daysLeft, PROMOTE } from '@/lib/league-standings';
+import { labelFor, targetFor, WEEK_TARGETS } from '@/lib/league-week';
+import { daysLeft, standingFor } from '@/lib/league-standings';
 import { PEOPLE } from '@/lib/people';
 import { useApp } from '@/lib/store';
+import { ProgressFill } from '@/shared/motion/progress-fill';
 import { Spring, STAGGER_CAP } from '@/shared/motion/tokens';
 
-const DEMOTE = 7; // rank 8+ (index >= 7) demote
+/** The paying targets, lowest first, as marks along one bar that ends at the top one. */
+const GOALS = [...WEEK_TARGETS].filter((g) => g.coins > 0).reverse();
+const TOP_GOAL = GOALS[GOALS.length - 1].xp;
 
 function commas(n: number) {
   return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
-
-function Zone({ label, color }: { label: string; color: string }) {
-  return (
-    <View style={styles.zone}>
-      <View style={[styles.zoneLine, { backgroundColor: color }]} />
-      <ThemedText type="label" style={{ color }}>{label}</ThemedText>
-      <View style={[styles.zoneLine, { backgroundColor: color }]} />
-    </View>
-  );
-}
+/** 1st, 2nd, 3rd, 4th: the board has ten places, so the teens never come up. */
+const place = (n: number) => `${String(n)}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 
 /** The League/Friends underline slides between tabs (Spring.smooth, no overshoot -- navigation). */
 function TabIndicator({ index, width, color }: { index: number; width: number; color: string }) {
@@ -75,7 +78,10 @@ export default function League() {
   // Resolved on Home, shown here. Null until a week has actually finished — which is not the same
   // as never having played, so it must not render an empty "you finished #0" state.
   const lastWeek = useApp((s) => s.lastWeekOutcome);
-  const tier = tierForXp(xp);
+  const { width } = useWindowDimensions();
+  const { tier, next, xpToNext } = tierProgress(xp);
+  const { rank } = standingFor(weekly);
+  const cleared = targetFor(weekly);
   // Standings use WEEKLY xp; the header tier above uses lifetime. See the note at the top.
   const [tab, setTab] = useState<'league' | 'friends'>('league');
   // NOT useApp((s) => s.friendIds()): that getter builds a fresh array per call, so zustand sees a
@@ -84,9 +90,7 @@ export default function League() {
   const following = useApp((s) => s.following);
   const followers = useApp((s) => s.followers);
   const friendIds = useMemo(() => following.filter((id) => followers.includes(id)), [following, followers]);
-  // Duolingo splits the same board into Leagues and Friends. Friends ranks only mutual follows,
-  // so promotion and demotion zones are hidden there: you cannot be relegated out of your own
-  // friend group, and drawing the lines would imply otherwise.
+  // Duolingo splits the same board into Leagues and Friends. Friends ranks only mutual follows.
   const field = tab === 'friends' ? PEOPLE.filter((p) => friendIds.includes(p.id)) : PEOPLE;
   /*
    * YOUR mark in the standings is the badge you EQUIPPED, which is the first place the shop shows
@@ -102,12 +106,8 @@ export default function League() {
     ...field.map((p) => ({ name: p.name, xp: p.weeklyXp, color: p.color, avatar: p.avatar, me: false })),
     { name: 'You', xp: weekly, color: '#A451E6', avatar: myAvatar, me: true },
   ].sort((a, b) => b.xp - a.xp);
-  const zoned = tab === 'league';
-  // Never zero: a divide-by-zero here would make every bar NaN% wide, which React Native renders
-  // as full width — every player would look tied with the leader.
-  const leader = Math.max(1, ...players.map((p) => p.xp));
   const medal = (i: number) =>
-    i === 0 ? theme.iconGold : i === 1 ? theme.textSecondary : i === 2 ? theme.warning : theme.mutedForeground;
+    i === 0 ? theme.iconGold : i === 1 ? theme.textSecondary : i === 2 ? theme.streak : theme.mutedForeground;
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -119,200 +119,146 @@ export default function League() {
         </SpringPressable>
       </View>
 
-      {/*
-        The crest is the SUBJECT now. It was rendered at 30pt beside the title, which made the one
-        piece of authored art on this screen smaller than the avatars beneath it — the screen read
-        as a generic ranked list that happened to have a badge, rather than as a place you are
-        trying to climb out of.
-      */}
-      <RiseIn>
-        <View style={styles.crestBlock}>
-          <LeagueCrest tier={tier} size={84} />
-          {/*
-            * NOT reproduced on device, and the reason is worth recording: this account sits in
-            * "Saver", which is short enough to fit at AX5, so a device check here returns a
-            * FALSE PASS. The tier list runs to "Unstoppable" and "Impressive" — at 3.12x a 24pt
-            * title is ~75pt, so "Unstoppable" needs roughly 410pt against the ~350pt this block
-            * actually has. The defect is in the data the user has not reached yet.
-            *
-            * Unlike the header and lesson card this is a full-width vertical block, so it needs
-            * no layout change; capping the growth and allowing a second line is enough.
-            */}
-          <ThemedText type="title" maxFontSizeMultiplier={2} style={{ fontSize: FontSize.title }} numberOfLines={2}>{tier.name}</ThemedText>
-          <View style={[styles.timePill, { backgroundColor: theme.card, borderColor: theme.border }]}>
-            <PixelSpriteView sprite={bolt} size={14} />
-            <ThemedText type="small" themeColor="textSecondary">Top {PROMOTE} advance · {daysLeft()}</ThemedText>
-          </View>
-          {/*
-            COPY: owner SELECTED this option; the wording is mine — delegated, not owner-authored
-            (§0.7). The standings come from `lib/people.ts`, which is fabricated and whose header
-            forbids presenting its names as real people. Promotion and demotion against invented
-            rivals, with nothing saying so, is the same claim the friends note was making.
-          */}
-          <ThemedText type="small" themeColor="mutedForeground" style={styles.practiceNote}>
-            A practice league. Real rivals arrive when accounts do.
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <AtlasScene
+          id="league"
+          accent={tier.color}
+          width={width}
+          line={weekly === 0 ? 'One lesson puts you on the board!' : rank === 1 ? "You're in first this week!" : `You're ${place(rank)} this week. Keep going!`}
+          expression={weekly === 0 ? 'happy' : rank === 1 ? 'proud' : 'happy'}
+          object={<LeagueCrest tier={tier} size={SCENE_OBJECT} />}
+        />
+        <RiseIn style={styles.rank}>
+          {/* The tier list runs to "Portfolio Manager": capped growth and a second line keep it whole at AX5. */}
+          <ThemedText type="title" maxFontSizeMultiplier={2} style={styles.rankName} numberOfLines={2} accessibilityRole="header">{tier.name}</ThemedText>
+          <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>
+            {next ? `${commas(xpToNext)} XP to ${next.name}. Your rank never drops.` : 'The top rank. It never drops.'}
           </ThemedText>
-        </View>
-      </RiseIn>
+        </RiseIn>
 
-      {/*
-        * LAST WEEK'S RESULT. Until this existed the promotion zone was decoration: the line was
-        * drawn, the week ended, and the app never once said what happened. A ladder you can climb
-        * but are never told you climbed is not a ladder.
-        */}
-      {lastWeek && (
-        <RiseIn delay={40}>
-          <View style={[styles.lastWeek, { borderColor: theme.border, backgroundColor: theme.card }]}>
-            <View style={{ flex: 1, gap: 2 }}>
-              <ThemedText type="label" themeColor="mutedForeground">LAST WEEK</ThemedText>
-              <ThemedText type="bodyMedium">
-                {`${commas(lastWeek.xp)} XP · ${labelFor(lastWeek.result)}`}
-              </ThemedText>
+        {/* THE WEEK, AND WHAT IT PAYS. Fixed targets from league-week.ts, measured against you and not
+            against the practice rivals below, which is why it sits above the board and not in it. */}
+        <RiseIn delay={60} style={styles.inset}>
+          <Panel style={styles.week}>
+            <View style={styles.weekTop}>
+              <ThemedText type="heading">This week</ThemedText>
+              <ThemedText type="small" themeColor="mutedForeground">{daysLeft()}</ThemedText>
             </View>
-            {lastWeek.coins > 0 && (
-              <View style={styles.lastWeekPay}>
-                <PixelSpriteView sprite={coinSprite} size={15} />
-                <ThemedText type="smallBold" style={{ color: theme.iconGold }}>
-                  {`+${String(lastWeek.coins)}`}
+            <View
+              accessible
+              accessibilityLabel={`${commas(weekly)} XP this week. ${GOALS.map((g) => `${String(g.coins)} coins at ${String(g.xp)} XP${weekly >= g.xp ? ', reached' : ''}`).join('. ')}.`}>
+              <View style={styles.weekXp}>
+                <ThemedText type="title" style={NUM}>{commas(weekly)}</ThemedText>
+                <ThemedText type="bodyMedium" themeColor="mutedForeground">
+                  {cleared.coins > 0 ? `XP, ${cleared.label.toLowerCase()}` : 'XP so far'}
                 </ThemedText>
+              </View>
+              <View style={[styles.goalTrack, { backgroundColor: theme.muted }]}>
+                <ProgressFill ratio={Math.min(1, weekly / TOP_GOAL)} color={theme.iconGold} style={styles.goalFill} fillOnMount />
+              </View>
+              <View style={styles.goals}>
+                {GOALS.map((g) => (
+                  <View key={g.key} style={[styles.goal, { width: `${(g.xp / TOP_GOAL) * 100}%` }]}>
+                    <View style={[styles.goalTick, { backgroundColor: weekly >= g.xp ? theme.iconGold : theme.border }]} />
+                    <View style={styles.goalPay}>
+                      <CleanIcon name="coin" size={18} />
+                      <ThemedText type="smallBold" style={{ color: theme.iconGold }}>{g.coins}</ThemedText>
+                    </View>
+                    <ThemedText type="small" themeColor="mutedForeground" style={NUM}>{`${String(g.xp)} XP`}</ThemedText>
+                  </View>
+                ))}
+              </View>
+            </View>
+            {/* Null until a week has actually finished, which is not the same as never having played. */}
+            {lastWeek && (
+              <View style={[styles.lastWeek, { borderTopColor: theme.border }]}>
+                <ThemedText type="small" themeColor="mutedForeground" style={styles.fill1}>
+                  {`Last week: ${commas(lastWeek.xp)} XP, ${labelFor(lastWeek.result).toLowerCase()}`}
+                </ThemedText>
+                {lastWeek.coins > 0 && (
+                  <View style={styles.goalPay}>
+                    <CleanIcon name="coin" size={18} />
+                    <ThemedText type="smallBold" style={{ color: theme.iconGold }}>{`+${String(lastWeek.coins)}`}</ThemedText>
+                  </View>
+                )}
               </View>
             )}
-          </View>
+          </Panel>
         </RiseIn>
-      )}
 
-      <View style={styles.tabs} onLayout={(e) => setTabsW(e.nativeEvent.layout.width)}>
-        <TabIndicator index={tab === 'league' ? 0 : 1} width={Math.max(0, tabsW - Spacing.three * 2) / 2} color={theme.primary} />
-        {(['league', 'friends'] as const).map((t) => (
-          <SpringPressable key={t} onPress={() => setTab(t)} style={{ flex: 1 }}>
-            <View style={[styles.tab, { borderBottomColor: 'transparent' }]}>
-              <ThemedText type="smallBold" themeColor={tab === t ? 'text' : 'mutedForeground'}>
-                {t === 'league' ? 'League' : 'Friends'}
-              </ThemedText>
-            </View>
-          </SpringPressable>
-        ))}
-      </View>
-
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        {tab === 'friends' && friendIds.length === 0 && (
-          <ThemedText type="small" themeColor="mutedForeground" style={styles.friendsEmpty}>
-            No friends yet. Follow practice profiles here. Mutual friends arrive when real accounts do.
-          </ThemedText>
-        )}
-        {/* Keyed by tab so a League/Friends switch re-cascades every row -- rows present in both
-            lists (you) used to stay put while the rest changed, so the switch read as nothing. */}
-        {players.map((p, i) => (
-          <View key={`${tab}:${p.name}`}>
-            {/*
-              * The BOUNDARY is correct — PROMOTE is 3, this renders before index 3, so the rule
-              * falls between rank 3 and rank 4 and the top three above it advance, matching the
-              * "Top 3 advance" pill exactly. Verified against the code, not assumed.
-              *
-              * THE LABEL IS WHAT IS AMBIGUOUS. "Promotion zone" is a noun phrase naming a REGION,
-              * drawn as a divider between two regions with nothing saying which one it means. A
-              * green rule reading PROMOTION ZONE sitting directly above rank 4 reads just as easily
-              * as "the zone starts here", which is exactly inverted, and a user cannot check it
-              * against anything on this screen.
-              *
-              * Fixed by TINTING the rows the label refers to rather than by rewording it: the
-              * grouping then survives without anyone having to parse a divider, and it needs no new
-              * copy (§0.7). Same trick the demotion end gets, in the opposite colour.
-              */}
-            {zoned && i === PROMOTE && <Zone label="Promotion zone" color={theme.success} />}
-            {zoned && i === DEMOTE && <Zone label="Demotion zone" color={theme.destructive} />}
-            <RiseIn delay={Math.min(i * 40, STAGGER_CAP)}>
-              <View
-                style={[
-                  styles.row,
-                  {
-                    // `me` still wins: knowing where YOU are beats knowing which band a row is in.
-                    backgroundColor: p.me ? theme.primary + '22' : theme.card,
-                    borderColor: p.me
-                      ? theme.primary
-                      : zoned && i < PROMOTE
-                        ? theme.success + '55'
-                        : zoned && i >= DEMOTE
-                          ? theme.destructive + '55'
-                          : theme.border,
-                    borderWidth: p.me ? 1.5 : zoned && (i < PROMOTE || i >= DEMOTE) ? 1 : StyleSheet.hairlineWidth,
-                  },
-                ]}>
-                <ThemedText
-                  type="heading"
-                  style={{ width: 24, fontSize: FontSize.body, fontVariant: ['tabular-nums'], color: medal(i) }}>
-                  {i + 1}
-                </ThemedText>
-                {/*
-                  The person's colour stays a RING, and their mark inside it is now a sprite rather
-                  than the first letter of an invented name. Nine lettered circles read as a
-                  contacts list, which is the one thing on this screen that did not look like the
-                  rest of the app. The ring still carries their colour, so the row is identifiable
-                  twice over.
-                */}
-                <View style={[styles.avatar, { backgroundColor: theme.cardElevated, borderColor: p.color }]}>
-                  <PixelSpriteView sprite={p.avatar} size={22} />
-                </View>
-                <View style={styles.who}>
-                  <ThemedText type="bodyMedium" numberOfLines={1}>{p.me ? 'You' : p.name}</ThemedText>
-                  {/*
-                    Relative to the LEADER, so the list reads as a race rather than a table of
-                    numbers. This is the whole point of a league: the gap is the information, and
-                    a column of right-aligned figures hides it.
-                  */}
-                  <View style={[styles.track, { backgroundColor: theme.muted }]}>
-                    <View
-                      style={[
-                        styles.fill,
-                        { backgroundColor: p.me ? theme.primary : theme.iconViolet, width: `${Math.max(4, Math.round((p.xp / leader) * 100))}%` },
-                      ]}
-                    />
-                  </View>
-                </View>
-                <ThemedText
-                  type="smallBold"
-                  style={{ fontVariant: ['tabular-nums'], color: p.me ? theme.text : theme.textSecondary }}>
-                  {commas(p.xp)}
+        <View style={styles.tabs} onLayout={(e) => setTabsW(e.nativeEvent.layout.width)}>
+          <TabIndicator index={tab === 'league' ? 0 : 1} width={Math.max(0, tabsW - Spacing.three * 2) / 2} color={theme.primary} />
+          {(['league', 'friends'] as const).map((k) => (
+            <SpringPressable key={k} onPress={() => setTab(k)} style={styles.fill1} accessibilityRole="tab" accessibilityState={{ selected: tab === k }}>
+              <View style={styles.tab}>
+                <ThemedText type="bodyMedium" themeColor={tab === k ? 'text' : 'mutedForeground'}>
+                  {k === 'league' ? 'League' : 'Friends'}
                 </ThemedText>
               </View>
+            </SpringPressable>
+          ))}
+        </View>
+        {/* The names below are invented (lib/people.ts), and that file's header says nothing may present
+            them as real people. The page says so where the names are. */}
+        <ThemedText type="small" themeColor="mutedForeground" style={styles.note}>
+          {tab === 'friends' && friendIds.length === 0
+            ? 'No friends yet. Follow practice players to fill this board.'
+            : 'These are practice players, not real people.'}
+        </ThemedText>
+
+        {/* Keyed by tab so a League/Friends switch re-cascades every row: a row present in both lists
+            (you) used to stay put while the rest changed, so the switch read as nothing. */}
+        <Panel key={tab} style={styles.board}>
+          {players.map((p, i) => (
+            <RiseIn key={p.name} delay={Math.min(i * 40, STAGGER_CAP)}>
+              <View style={[styles.row, p.me && { backgroundColor: theme.primary + '2E' }]}>
+                <ThemedText type="heading" style={[styles.place, NUM, { color: medal(i) }]}>{i + 1}</ThemedText>
+                {/* The ring carries the person's color, so a row is identifiable twice over. */}
+                <View style={[styles.avatar, { backgroundColor: theme.cardElevated, borderColor: p.color }]}>
+                  <PixelSpriteView sprite={p.avatar} size={26} />
+                </View>
+                <ThemedText type="bodyMedium" numberOfLines={1} style={styles.fill1}>{p.name}</ThemedText>
+                <ThemedText type="smallBold" style={[NUM, { color: p.me ? theme.text : theme.textSecondary }]}>{`${commas(p.xp)} XP`}</ThemedText>
+              </View>
             </RiseIn>
-          </View>
-        ))}
+          ))}
+        </Panel>
       </ScrollView>
     </SafeAreaView>
   );
 }
 
+/** Fixed-width digits, or a column of numbers jitters sideways as it climbs. */
+const NUM = { fontVariant: ['tabular-nums' as const] };
+
 const styles = StyleSheet.create({
   // Starts inside `tabs`' horizontal padding, so it lines up under the tab labels.
-  tabIndicator: { position: 'absolute', left: Spacing.three, bottom: 0, height: 2, borderRadius: 1 },
+  tabIndicator: { position: 'absolute', left: Spacing.three, bottom: 0, height: 3, borderRadius: Radius.hairline },
   safe: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, paddingHorizontal: Spacing.three, paddingTop: Spacing.one },
+  fill1: { flex: 1 },
+  center: { textAlign: 'center' },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.three, paddingTop: Spacing.one },
   back: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
-  titleRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
-  content: { padding: Spacing.three, paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.two + 2 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two + 4, paddingHorizontal: Spacing.three, paddingVertical: Spacing.two + 2, borderRadius: Radius.lg },
-  avatar: { width: 36, height: 36, borderRadius: 18, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  practiceNote: { marginTop: Spacing.two, textAlign: 'center' },
-  crestBlock: { alignItems: 'center', gap: Spacing.two, paddingTop: Spacing.one, paddingBottom: Spacing.three },
-  timePill: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, paddingHorizontal: Spacing.three, paddingVertical: Spacing.one + 2, borderRadius: Radius.pill, borderWidth: StyleSheet.hairlineWidth },
-  who: { flex: 1, gap: 5 },
-  track: { height: 4, borderRadius: Radius.hairline, overflow: 'hidden' },
-  fill: { height: 4, borderRadius: Radius.hairline },
+  content: { paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.three },
+  inset: { paddingHorizontal: Spacing.three },
+  rank: { alignItems: 'center', gap: Spacing.one, paddingHorizontal: Spacing.four, marginTop: -Spacing.two },
+  rankName: { fontSize: FontSize.displayLg, lineHeight: 42, textAlign: 'center' },
+  week: { paddingVertical: Spacing.three, gap: Spacing.two },
+  weekTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  weekXp: { flexDirection: 'row', alignItems: 'baseline', gap: Spacing.one + 2, marginBottom: Spacing.two },
+  goalTrack: { height: 12, borderRadius: Radius.chip, overflow: 'hidden' },
+  goalFill: { height: 12, borderRadius: Radius.chip },
+  // Each goal is as wide as its share of the bar, so its right edge IS its mark on the bar.
+  goals: { height: 56 },
+  goal: { position: 'absolute', left: 0, top: 0, alignItems: 'flex-end', paddingTop: Spacing.two },
+  goalTick: { position: 'absolute', right: 0, top: 0, width: 2, height: 6 },
+  goalPay: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one },
+  lastWeek: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, borderTopWidth: StyleSheet.hairlineWidth, paddingTop: Spacing.two },
   tabs: { flexDirection: 'row', paddingHorizontal: Spacing.three, marginTop: Spacing.two },
-  tab: { alignItems: 'center', paddingVertical: Spacing.two, borderBottomWidth: 2 },
-  friendsEmpty: { textAlign: 'center', lineHeight: 20, paddingHorizontal: Spacing.three, paddingBottom: Spacing.two },
-  lastWeek: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.two,
-    marginHorizontal: Spacing.three,
-    marginBottom: Spacing.two,
-    padding: Spacing.three,
-    borderRadius: Radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-  },
-  lastWeekPay: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  zone: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, paddingVertical: Spacing.two },
-  zoneLine: { flex: 1, height: 1 },
+  tab: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  note: { textAlign: 'center', paddingHorizontal: Spacing.four },
+  board: { marginHorizontal: Spacing.three, paddingHorizontal: 0, paddingVertical: Spacing.two },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingHorizontal: Spacing.three, paddingVertical: Spacing.two + 2 },
+  place: { width: 24, textAlign: 'center' },
+  avatar: { width: 42, height: 42, borderRadius: 21, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
 });

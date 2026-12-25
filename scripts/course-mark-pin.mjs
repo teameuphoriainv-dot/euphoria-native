@@ -36,4 +36,13 @@ const sprites = [...readFileSync('src/components/art/course-mark.tsx', 'utf8')
 const dupes = sprites.filter((v, i) => sprites.indexOf(v) !== i);
 assert.deepEqual([...new Set(dupes)], [], 'two courses share a sprite — the rail cannot be scanned');
 
-console.log(`course-mark-pin: OK — ${courses.length} courses, ${marks.size} marks, all distinct.`);
+// The league's ranks draw from the same block set, and a rank must not borrow a course's object.
+const ranks = [...readFileSync('src/lib/league.ts', 'utf8').matchAll(/^\s{2}\{ name: '([^']+)'/gm)].map((m) => m[1]);
+const rankArt = new Map([...readFileSync('src/components/league-crest.tsx', 'utf8')
+  .matchAll(/^\s{2}(?:'([^']+)'|(\w+)): '(\w+)',/gm)].map((m) => [m[1] ?? m[2], m[3]]));
+assert.ok(ranks.length >= 7, `parsed only ${ranks.length} ranks: the regex has drifted`);
+assert.deepEqual(ranks.filter((r) => !rankArt.has(r)), [], 'ranks with no object of their own: they would all draw the first coin');
+assert.equal(new Set(rankArt.values()).size, rankArt.size, 'two ranks share an object: the ladder cannot be read');
+assert.deepEqual([...rankArt.values()].filter((v) => sprites.includes(v)), [], 'a rank uses a course object');
+
+console.log(`course-mark-pin: OK — ${courses.length} courses, ${marks.size} marks, ${rankArt.size} ranks, all distinct.`);
