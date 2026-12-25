@@ -164,6 +164,8 @@ function authMessage(raw: string | undefined): string {
   if (m.includes('invalid login credentials')) return 'That login and password do not match.';
   if (m.includes('already registered') || m.includes('already exists'))
     return 'That email already has an account. Try signing in instead.';
+  // A parent who says no pauses the account on the server, for the app and the website alike.
+  if (m.includes('user is banned')) return 'This account is paused. If a parent or guardian said no, ask your teacher to send them a new link.';
   if (m.includes('email not confirmed'))
     return 'Confirm your email address first. Check your inbox for the link.';
   if (m.includes('password') && /\b(?:6|8)\b/.test(m)) {
