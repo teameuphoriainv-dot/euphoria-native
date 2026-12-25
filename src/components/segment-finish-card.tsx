@@ -36,8 +36,10 @@
 import * as Haptics from '@/lib/haptics';
 import { useEffect } from 'react';
 import { AccessibilityInfo, StyleSheet, View } from 'react-native';
-import Animated, { FadeOut, useReducedMotion } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AmbientBackground } from '@/components/ambient-background';
 import { Atlas } from '@/components/atlas';
 import { ThemedText } from '@/components/themed-text';
 import { Button, SlabButton } from '@/components/ui/button';
@@ -177,6 +179,7 @@ export function SegmentFinishCard({
 }: SegmentFinishCardProps) {
   const theme = useTheme();
   const reduced = useReducedMotion();
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     if (!visible) return;
@@ -200,12 +203,18 @@ export function SegmentFinishCard({
      *
      * It leaves last. The answered question is still under it and takes Duration.exit to fade, so a card
      * that vanished at once showed that question again for a blink before the next one (2026-12-24).
+     * It arrives as the page under it turns away, for the same reason: the page used to be gone in one frame.
      */
     <Animated.View
+      entering={reduced ? undefined : FadeIn.duration(PAGE_EXIT_MS)}
       exiting={reduced ? undefined : FadeOut.delay(Duration.exit).duration(PAGE_EXIT_MS)}
       style={[styles.overlay, { backgroundColor: theme.background }]}
       accessibilityViewIsModal
       testID={`segment-finish-${kind}`}>
+      {/* The lesson's own sky, lined up with the one behind the header, so the card has no visible top edge. */}
+      <View pointerEvents="none" style={[styles.sky, { top: -(insets.top + LessonDesign.headerHeight), bottom: -insets.bottom }]}>
+        <AmbientBackground starCount={40} />
+      </View>
       {/* playKey so part 2's card replays the beat rather than inheriting part 1's finished one. */}
       <SemanticMotion event="mastery-increase" playKey={partIndex} style={styles.stage}>
         {/* The only mascot on screen. `interactive={false}`: a tap here must reach a decision, and
@@ -261,10 +270,12 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     zIndex: 60,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: LessonDesign.outerGutter,
   },
+  sky: { position: 'absolute', left: 0, right: 0 },
   stage: { width: '100%', maxWidth: LessonDesign.cta.maxWidth, alignItems: 'center', gap: Spacing.four },
   copy: { alignItems: 'center', gap: Spacing.two },
   heading: { textAlign: 'center' },
