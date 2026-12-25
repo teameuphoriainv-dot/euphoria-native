@@ -32,18 +32,16 @@
  */
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AmbientBackground } from '@/components/ambient-background';
-import { Atlas } from '@/components/atlas';
-import { LessonArt } from '@/components/lesson-art';
-import { PathNode } from '@/components/path-node';
-import { PixelBeam } from '@/components/pixel-beam';
+import { AtlasScene, SCENE_OBJECT } from '@/components/art/atlas-scene';
+import { BlockArt } from '@/components/art/block-art';
+import { COURSE_BLOCK } from '@/components/art/course-mark';
 import { ThemedText } from '@/components/themed-text';
 import { SlabButton } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Radius, Spacing, FontSize } from '@/constants/theme';
+import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { Ev, track } from '@/lib/analytics';
 import { courseAccent } from '@/lib/course-accents';
 import { getCourseById, loadCourseLessons, type PathwayLesson } from '@/lib/curriculum';
@@ -130,125 +128,73 @@ export default function Start() {
   };
 
   const guide = lesson === null;
+  const { width: windowW } = useWindowDimensions();
+  const width = Math.min(windowW, MaxContentWidth);
 
   return (
     <SafeAreaView style={styles.safe}>
       <AmbientBackground starCount={40} />
       <View style={styles.content}>
         {/*
-         * REBUILT 2026-09-30 (owner: "this page needs UI work"). It was Atlas, a bubble, a card and
-         * a button, four things in a column with nothing joining them. Now it is the path itself:
-         * the same node-beam-Atlas composition the reveal and lesson-complete use, node 1 lit in
-         * the course accent with the beam rising out of it into Atlas, so "this is where your
-         * path starts" is DRAWN rather than typed in a bubble. The bubble is gone (one text block,
-         * not two, per the owner on the onboarding screens); the title says it.
+         * REBUILT 2026-12-24 (owner: "make the onboarding and every single part of the app feel as
+         * updated as the website"). The plan the learner just watched being built ends on their first
+         * course's object, standing on the lit platform. This screen opens on that same object on the
+         * same platform, so it reads as the next beat of the plan and not as a new page. The numbered
+         * node, the pixel beam and the tinted card are gone; the lesson's own title is the headline.
          */}
-        <RiseIn>
-          <View style={styles.stage} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-            {lesson ? (
-              <View style={styles.beam}>
-                <PixelBeam bands={5} baseWidth={28} step={8} height={BEAM_H} order="up" delay={150} stagger={50} />
-              </View>
-            ) : null}
-            {lesson ? (
-              <View style={styles.node}>
-                <PathNode state="done" size={NODE} label={String(lesson.num)} doneColor={accent} accessibilityLabel={`Lesson ${String(lesson.num)}`} />
-              </View>
-            ) : null}
-            <View style={styles.atlas}>
-              <Atlas size={ATLAS} expression="happy" interactive={false} entrance="bounce" idle />
-            </View>
-          </View>
-        </RiseIn>
-
-        <RiseIn delay={120}>
-          <ThemedText type="display" style={styles.headline}>
-            {guide ? "Start with today's guide" : 'Your path starts here'}
-          </ThemedText>
-          <ThemedText type="body" themeColor="mutedForeground" style={styles.sub}>
-            {guide
-              ? 'Atlas will show you what to practice after.'
-              : 'Atlas walks you through it, one idea at a time.'}
-          </ThemedText>
-        </RiseIn>
-
-        <RiseIn delay={320}>
+        <AtlasScene
+          id="start"
+          accent={accent}
+          width={width}
+          expression="happy"
+          // One line while the lesson loads and after it has: a new line would make him start talking again.
+          line={guide ? "Let's start with today's guide." : 'Your path starts here!'}
+          object={<BlockArt name={guide ? 'book' : COURSE_BLOCK[firstCourse]} size={SCENE_OBJECT} />}
+        />
+        <View style={styles.words}>
           {lesson ? (
-            /*
-             * THE SAME OBJECTS AS THE REVEAL, not a plain Card: the course accent tint and border
-             * (planRowLead), the COURSE's own LessonArt mark exactly as the reveal shows
-             * it, so the row the learner was just shown is visibly the row they are starting.
-             */
-            <View style={[styles.lead, { backgroundColor: `${accent}14`, borderColor: `${accent}59` }]}>
-              <LessonArt courseId={firstCourse} size={56} />
-              <View style={styles.leadText}>
-                <ThemedText type="label" style={{ color: accent }}>
-                  {`LESSON ${String(lesson.num)} · ${(course?.title ?? '').toUpperCase()}`}
-                </ThemedText>
-                <ThemedText type="title" style={styles.title}>{lesson.title}</ThemedText>
-                <ThemedText type="small" themeColor="mutedForeground" style={styles.mins}>
-                  {`${String(lesson.xp)} XP`}
-                </ThemedText>
-              </View>
-            </View>
-          ) : lesson === undefined ? null : (
-            // Fallback only (course failed to load or every lesson is done): a guide is not a
-            // node on the path, so it keeps the plain card rather than borrowing the path's shape.
-            <Card style={styles.card} elevated>
-              <ThemedText type="label" themeColor="mutedForeground">
-                {`TODAY · ${post.category.toUpperCase()}`}
+            <RiseIn style={styles.stack}>
+              <ThemedText type="smallBold" style={[styles.center, { color: accent }]}>
+                {`Lesson ${String(lesson.num)} of ${course?.title ?? ''}`}
               </ThemedText>
-              <ThemedText type="title" style={styles.title}>{post.title}</ThemedText>
-              <ThemedText type="body" themeColor="mutedForeground" style={styles.excerpt}>
-                {post.excerpt}
+              <ThemedText type="display" style={styles.center} accessibilityRole="header">{lesson.title}</ThemedText>
+              <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>
+                {`One idea at a time, and ${String(lesson.xp)} XP at the end.`}
               </ThemedText>
-              <ThemedText type="small" themeColor="mutedForeground" style={styles.mins}>
-                {`${String(post.readMinutes)} min read`}
+            </RiseIn>
+          ) : guide ? (
+            // Fallback only: the course failed to load, or every lesson is done.
+            <RiseIn style={styles.stack}>
+              <ThemedText type="smallBold" themeColor="mutedForeground" style={styles.center}>
+                {`${post.category}, ${String(post.readMinutes)} min read`}
               </ThemedText>
-            </Card>
-          )}
-        </RiseIn>
+              <ThemedText type="title" style={styles.center} accessibilityRole="header">{post.title}</ThemedText>
+              <ThemedText type="body" themeColor="mutedForeground" style={styles.center} numberOfLines={3}>{post.excerpt}</ThemedText>
+            </RiseIn>
+          ) : null}
+        </View>
       </View>
 
       <View style={styles.footer}>
-        <RiseIn delay={420}>
-          <SlabButton label={guide ? "Read today's guide" : 'Start your first lesson'} loading={lesson === undefined} full onPress={begin} />
-          <SpringPressable onPress={later} style={styles.later} accessibilityRole="button" accessibilityLabel="Maybe later">
-            <ThemedText type="bodyMedium" themeColor="mutedForeground">Maybe later</ThemedText>
-          </SpringPressable>
-        </RiseIn>
+        <SlabButton label={guide ? "Read today's guide" : 'Start your first lesson'} loading={lesson === undefined} full onPress={begin} />
+        <SpringPressable onPress={later} style={styles.later} accessibilityRole="button" accessibilityLabel="Maybe later">
+          <ThemedText type="bodyMedium" themeColor="mutedForeground">Maybe later</ThemedText>
+        </SpringPressable>
       </View>
     </SafeAreaView>
   );
 }
 
-/* ── stage geometry: Atlas, the beam whose top tucks behind his base, the node its bottom tucks
- * behind. Fixed numbers, as on lesson-complete, so the beam always touches both ends. ── */
-const ATLAS = 96;
-const ATLAS_H = Math.round(ATLAS * 1.04);
-const BEAM_H = 64;
-const NODE = 52;
-const BEAM_TOP = ATLAS_H - 22;
-const NODE_TOP = BEAM_TOP + BEAM_H - 26;
-const STAGE_H = NODE_TOP + NODE + 6;
+/** Room for the lesson's words, held while they load so the scene above never jumps. */
+const WORDS_H = 148;
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  content: { flex: 1, justifyContent: 'center', paddingHorizontal: Spacing.four, gap: Spacing.three },
-  stage: { height: STAGE_H, width: '100%', alignItems: 'center' },
-  beam: { position: 'absolute', top: BEAM_TOP, alignItems: 'center' },
-  node: { position: 'absolute', top: NODE_TOP },
-  atlas: { position: 'absolute', top: 0 },
-  headline: { textAlign: 'center' },
-  sub: { textAlign: 'center', marginTop: Spacing.two, paddingHorizontal: Spacing.four, lineHeight: 22 },
-  card: { gap: 6 },
-  // Same tint and border alphas as the reveal's lead row (planRowLead), so it reads as that row.
-  lead: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, padding: Spacing.three, borderRadius: Radius.lg, borderWidth: 1 },
-  leadText: { flex: 1 },
-  title: { fontSize: FontSize.titleSm, marginTop: 2 },
-  excerpt: { lineHeight: 22 },
-  mins: { marginTop: Spacing.one },
-  footer: { paddingHorizontal: Spacing.four, paddingBottom: Spacing.four },
+  content: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: Spacing.two },
+  words: { minHeight: WORDS_H, width: '100%', maxWidth: MaxContentWidth, paddingHorizontal: Spacing.four },
+  stack: { gap: Spacing.two },
+  center: { textAlign: 'center' },
+  footer: { paddingHorizontal: Spacing.four, paddingBottom: Spacing.four, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
   // 44pt target: 22 of line plus 11 each side.
   later: { alignItems: 'center', paddingVertical: 11, marginTop: Spacing.one },
 });
