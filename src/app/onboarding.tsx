@@ -27,9 +27,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AmbientBackground } from '@/components/ambient-background';
 import type { AtlasExpression } from '@/components/atlas';
+import { BlockArt, type BlockName } from '@/components/art/block-art';
+import { COURSE_BLOCK } from '@/components/art/course-mark';
 import {
-  ATLAS_SIZE,
-  AtlasStage,
   PAYWALL_MAX_FONT_SCALE,
   PAYWALL_ROOMY_COST,
   type Choice,
@@ -43,18 +43,20 @@ import {
   StepHeading,
   PremiumBenefits } from '@/components/onboarding-parts';
 import { AtlasGuide } from '@/components/onboarding/atlas-guide';
+import { AtlasStage } from '@/components/onboarding/atlas-stage';
 import { AvatarHero, heroAvatarId } from '@/components/onboarding/avatar-hero';
 import { DoubleItCheckBar, DoubleItStep, useDoubleIt, type DoubleItEvent } from '@/components/onboarding/double-it-step';
 import { PathAssemblyLoader } from '@/components/onboarding/path-assembly-loader';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
 import { SlabButton } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Radius, Spacing, FontSize, Fonts } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { ALL_AVATARS } from '@/lib/avatars';
+import { courseAccent } from '@/lib/course-accents';
 import { Ev, track } from '@/lib/analytics';
 import { useTier } from '@/lib/entitlement';
+import { FREE_LESSONS_A_DAY } from '@/lib/free-plan';
 import { IAP_DISABLED_REASON, IAP_ENABLED, getPackages, readPlanOffer, type PlanOffer, purchase, restore as restorePurchases, purchaseErrorMessage } from '@/lib/purchases';
 import { AVAILABLE_COURSES, AVAILABLE_LESSON_COUNT } from '@/lib/curriculum';
 import { estimateWeeks, hasAccount, lessonsPerDay, recommendPathDetailed, type Profile } from '@/lib/onboarding-path';
@@ -64,11 +66,7 @@ import { NAME_MAX, useApp } from '@/lib/store';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { CHILD_BASE, childDelay, useStepTransition } from '@/shared/motion/step-transition';
-import {
-  PixelSpriteView, bolt, book, chartDown, chartUp, checkBadge, clock, compass, flame, globe,
-  graduationCap, hourglass, lock, question, rocket, seedling, star, trophy, wallet,
-  type PixelSprite,
-} from '@/lib/pixel';
+import { PixelSpriteView } from '@/lib/pixel';
 
 /**
  * PRICING — one place, with the arithmetic written out so a later edit cannot quietly break the
@@ -96,16 +94,16 @@ const PRICING = {
 
 
 const GOALS: Choice[] = [
-  { key: 'wealth', icon: wallet, title: 'Grow my wealth', sub: 'Build long-term investing habits' },
-  { key: 'learn', icon: graduationCap, title: 'Learn how investing works', sub: 'Start from the fundamentals' },
-  { key: 'trade', icon: bolt, title: 'Trade with confidence', sub: 'Practice without real risk' },
-  { key: 'economy', icon: globe, title: 'Understand the economy', sub: 'Make sense of money & markets' },
+  { key: 'wealth', icon: 'coins', title: 'Grow my wealth', sub: 'Build long-term investing habits' },
+  { key: 'learn', icon: 'cap', title: 'Learn how investing works', sub: 'Start from the fundamentals' },
+  { key: 'trade', icon: 'phone', title: 'Trade with confidence', sub: 'Practice without real risk' },
+  { key: 'economy', icon: 'globe', title: 'Understand the economy', sub: 'Make sense of money & markets' },
 ];
 
 const LEVELS: Choice[] = [
-  { key: 'beginner', icon: seedling, title: 'Total beginner', sub: "I'm starting from zero" },
-  { key: 'basics', icon: book, title: 'I know the basics', sub: 'Stocks, saving, a little more' },
-  { key: 'experienced', icon: rocket, title: "I'm experienced", sub: 'I want to sharpen my edge' },
+  { key: 'beginner', icon: 'seedling', title: 'Total beginner', sub: "I'm starting from zero" },
+  { key: 'basics', icon: 'book', title: 'I know the basics', sub: 'Stocks, saving, a little more' },
+  { key: 'experienced', icon: 'rocket', title: "I'm experienced", sub: 'I want to sharpen my edge' },
 ];
 
 /*
@@ -124,13 +122,13 @@ const LEVELS: Choice[] = [
  * and in the "12 available courses" proof-screen claim. Trimming chips does not answer that.
  */
 const TOPICS: Choice[] = [
-  { key: 'stocks', icon: chartUp, title: 'Stocks & ETFs' },
-  { key: 'budgeting', icon: wallet, title: 'Budgeting & debt' },
-  { key: 'economy', icon: globe, title: 'The economy' },
-  { key: 'psychology', icon: star, title: 'Investing psychology' },
-  { key: 'risk', icon: lock, title: 'Risk & hedging' },
-  { key: 'crypto', icon: bolt, title: 'Crypto & alternatives' },
-  { key: 'retirement', icon: trophy, title: 'Retirement & taxes' },
+  { key: 'stocks', icon: 'chart', title: 'Stocks & ETFs' },
+  { key: 'budgeting', icon: 'card', title: 'Budgeting & debt' },
+  { key: 'economy', icon: 'globe', title: 'The economy' },
+  { key: 'psychology', icon: 'brain', title: 'Investing psychology' },
+  { key: 'risk', icon: 'umbrella', title: 'Risk & hedging' },
+  { key: 'crypto', icon: 'coin', title: 'Crypto & alternatives' },
+  { key: 'retirement', icon: 'piggy', title: 'Retirement & taxes' },
 ];
 
 /*
@@ -147,20 +145,19 @@ const TOPICS: Choice[] = [
  * planted that takes a year, and still reading up.
  */
 const HORIZONS: Choice[] = [
-  { key: 'now', icon: chartUp, title: "I've already started" },
-  { key: 'soon', icon: clock, title: 'In the next few months' },
-  // graduationCap, not seedling: RISK already spends seedling on "Wait it out" one screen
-  // later, and the same sprite for two different meanings in consecutive questions reads as a
-  // mistake. A year out is the horizon with room to study first, which is what this now says.
-  { key: 'year', icon: graduationCap, title: 'Within a year' },
-  { key: 'unsure', icon: book, title: "I'm not sure yet" },
+  { key: 'now', icon: 'chart', title: "I've already started" },
+  { key: 'soon', icon: 'clock', title: 'In the next few months' },
+  // The same picture never means two things in back to back questions, so nothing here is reused by
+  // RISK on the next screen. A year out is the horizon with room to study first: a graduation cap.
+  { key: 'year', icon: 'cap', title: 'Within a year' },
+  { key: 'unsure', icon: 'question', title: "I'm not sure yet" },
 ];
 
 /** Behavioural signal, not a risk score — see the regulatory note in onboarding-path.ts. */
 const RISK: Choice[] = [
-  { key: 'sell', icon: flame, title: 'Sell, I want out', sub: 'Protect what I have left' },
-  { key: 'wait', icon: seedling, title: 'Wait it out', sub: 'Do nothing and hold' },
-  { key: 'buy', icon: rocket, title: 'Buy more', sub: "It's on sale" },
+  { key: 'sell', icon: 'shield', title: 'Sell, I want out', sub: 'Protect what I have left' },
+  { key: 'wait', icon: 'hourglass', title: 'Wait it out', sub: 'Do nothing and hold' },
+  { key: 'buy', icon: 'tag', title: 'Buy more', sub: "It's on sale" },
 ];
 
 
@@ -186,11 +183,11 @@ const RISK: Choice[] = [
  * five times down a list.
  */
 const BLOCKERS: Choice[] = [
-  { key: 'jargon', icon: question, title: 'The jargon is overwhelming' },
-  { key: 'time', icon: hourglass, title: "I never find the time" },
-  { key: 'fear', icon: chartDown, title: 'I’m scared of losing money' },
-  { key: 'start', icon: compass, title: "I don't know where to start" },
-  { key: 'trust', icon: checkBadge, title: "I don't know who to trust" },
+  { key: 'jargon', icon: 'question', title: 'The jargon is overwhelming' },
+  { key: 'time', icon: 'clock', title: "I never find the time" },
+  { key: 'fear', icon: 'drop', title: 'I’m scared of losing money' },
+  { key: 'start', icon: 'compass', title: "I don't know where to start" },
+  { key: 'trust', icon: 'magnifier', title: "I don't know who to trust" },
 ];
 
 /**
@@ -250,10 +247,10 @@ const AGES: Choice[] = [
  *     fabricated reviews and testimonials a civil-penalty offence.
  * Real reviews can be surfaced post-launch via SKStoreReviewController / App Store Connect.
  */
-const PROOF: { icon: PixelSprite; title: string; sub: string }[] = [
-  { icon: book, title: `${AVAILABLE_LESSON_COUNT} lessons`, sub: `Across ${AVAILABLE_COURSES.length} available courses, from first principles to advanced.` },
-  { icon: chartUp, title: 'Practice without risk', sub: 'Paper trading uses simulated money, never your own.' },
-  { icon: star, title: 'Atlas explains anything', sub: 'Ask mid-lesson and get it in plain English.' },
+const PROOF: { icon: BlockName; title: string; sub: string }[] = [
+  { icon: 'book', title: `${AVAILABLE_LESSON_COUNT} lessons`, sub: `Across ${AVAILABLE_COURSES.length} available courses, from first principles to advanced.` },
+  { icon: 'phone', title: 'Practice without risk', sub: 'Paper trading uses simulated money, never your own.' },
+  { icon: 'bulb', title: 'Atlas explains anything', sub: 'Ask mid-lesson and get it in plain English.' },
 ];
 
 /*
@@ -356,7 +353,7 @@ function NameStep({ value, onChange }: { value: string; onChange: (v: string) =>
         returnKeyType="done"
         onSubmitEditing={Keyboard.dismiss}
         accessibilityLabel="Your name"
-        style={[styles.nameInput, { backgroundColor: theme.card, borderColor: theme.border, color: theme.text }]}
+        style={[styles.nameInput, { backgroundColor: theme.background, borderColor: value ? theme.primary : theme.border, color: theme.text }]}
       />
     </View>
   );
@@ -521,6 +518,13 @@ const TRY_ATLAS = 64;
 
 const REVEAL_INDEX = TOTAL - 2;
 
+/** How long a tapped answer stays up before the next question: long enough for its object to drop
+ *  onto Atlas's platform and settle, which is the only place the app shows it heard you. */
+const PICK_HOLD_MS = 620;
+
+/** What stands beside Atlas on a step nobody answers. */
+const SCENERY: Partial<Record<'chart' | 'proof', BlockName>> = { chart: 'flame', proof: 'gift' };
+
 export default function Onboarding() {
   const theme = useTheme();
   const scrollRef = useRef<ScrollView>(null);
@@ -547,6 +551,8 @@ export default function Onboarding() {
     useApp.getState().setDisplayName(v);
   };
   const [nodKey, setNodKey] = useState(0);
+  /** The step whose answer was tapped last, so only a fresh answer drops onto the platform. */
+  const [tappedStep, setTappedStep] = useState(-1);
   /*
    * THE TRY STEP'S STATE lives here, not in the step, because its Check bar replaces the pinned
    * footer outside the ScrollView (double-it-step.tsx header). Its events drive the persistent
@@ -654,25 +660,38 @@ export default function Onboarding() {
     return () => cancelAnimationFrame(id);
   }, [tryResolved, tryLive, reducedMotion]);
 
+  /*
+   * WHO IS LOOKING AT THIS SCREEN. A Pro member must never be asked to buy (that is where "I already
+   * paid" mail comes from). Everyone else is on the free plan, which has no end, so nothing here may
+   * say or imply that their time is running out.
+   */
+  const tierNow = useTier();
+  const isProNow = tierNow === 'pro';
+
   // Derived, not stored: a store getter returning a fresh array would give zustand an
   // unstable snapshot and loop renders (see you.tsx:43).
   // Detailed picks carry the reason each course was chosen, so the reveal can show its working.
   const picks = useMemo(() => recommendPathDetailed(profile), [profile]);
   const path = useMemo(() => picks.map((x) => x.course), [picks]);
-  const perDay = lessonsPerDay(profile.dailyMinutes);
-  const weeks = estimateWeeks(profile, path);
+  // The pace they will really have. The free plan opens one new lesson a day whatever the daily goal
+  // says, so promising two here would be broken on day one.
+  const goalPace = lessonsPerDay(profile.dailyMinutes);
+  const perDay = isProNow ? goalPace : Math.min(goalPace, FREE_LESSONS_A_DAY);
+  const weeks = estimateWeeks(path, perDay);
   const tierLabel = profile.experience === 'experienced' ? 'advanced' : profile.experience === 'basics' ? 'intermediate' : 'beginner';
 
   /** Single-select write. Every remaining single-select field is a string, so no coercion. */
   const answer = (field: keyof Profile, value: string) => {
     setProfile({ [field]: value } as Partial<Profile>);
     setNodKey((n) => n + 1);
+    setTappedStep(step);
   };
 
   const toggle = (field: keyof Profile, value: string) => {
     const current = (profile[field] as string[]) ?? [];
     setProfile({ [field]: current.includes(value) ? current.filter((v) => v !== value) : [...current, value] } as Partial<Profile>);
     setNodKey((n) => n + 1);
+    setTappedStep(step);
   };
 
   const selected = (field: keyof Profile): string | null => {
@@ -834,22 +853,14 @@ export default function Onboarding() {
   const stepRef = useRef(step);
   // In an effect, not during render: assigning a ref in the render body is a lint error and,
   // under concurrent rendering, a render that gets thrown away would still have mutated it.
-  // The 260ms timeout below always fires after commit, so the effect has run by then.
+  // The timeout below always fires after commit, so the effect has run by then.
   useEffect(() => { stepRef.current = step; }, [step]);
   const advanceAfterPick = () => {
     const from = step;
     setTimeout(() => {
       if (stepRef.current === from) next();
-    }, 260);
+    }, reducedMotion ? 260 : PICK_HOLD_MS);
   };
-
-  /*
-   * WHO IS LOOKING AT THIS SCREEN. A Pro member must never be asked to buy (that is where "I already
-   * paid" mail comes from). Everyone else is on the free plan, which has no end, so nothing here may
-   * say or imply that their time is running out.
-   */
-  const tierNow = useTier();
-  const isProNow = tierNow === 'pro';
 
   /*
    * ── THE TRIAL IS APPLE'S NOW, NOT A COUNTER IN AsyncStorage (2.1(b), build 24) ───────────────
@@ -1139,6 +1150,19 @@ export default function Onboarding() {
       : atlasLineFor(stepKeyOf(def), { ...profile, tryResult: tryResult ?? undefined });
   const guide = <AtlasGuide line={guideLine} showAtlas={false} delay={CHILD_BASE} />;
 
+  /* The object on Atlas's platform: your answer, the newest one when you may pick several, and the
+     first course once the plan exists. */
+  const pickedIcon = (d: typeof def): BlockName | null => {
+    if (!d) return null;
+    if (d.kind === 'single') return d.options.find((o) => o.key === selected(d.field))?.icon ?? null;
+    if (d.kind === 'multi') {
+      const last = ((profile[d.field] as string[] | undefined) ?? []).at(-1);
+      return d.options.find((o) => o.key === last)?.icon ?? null;
+    }
+    if (d.kind === 'statement') return d.body ? SCENERY[d.body] ?? null : null;
+    return d.kind === 'reveal' && picks[0] ? COURSE_BLOCK[picks[0].course.id] ?? null : null;
+  };
+
   /*
    * A screen under 720pt has no slack to give. Same threshold StatementStep uses to decide whether
    * it can centre a statement's evidence, reused rather than reinvented so the two cannot drift.
@@ -1257,15 +1281,13 @@ export default function Onboarding() {
               <View style={{ gap: proofTight ? Spacing.two : Spacing.two + 4, marginTop: proofTight ? Spacing.two : Spacing.four }}>
                 {PROOF.map((p, i) => (
                   <RiseIn key={p.title} delay={childDelay(i)}>
-                    <Card style={styles.proofCard}>
-                      <View style={[styles.proofIcon, proofTight && styles.proofIconTight, { backgroundColor: theme.primary + '1F' }]}>
-                        <PixelSpriteView sprite={p.icon} size={proofTight ? 18 : 20} />
-                      </View>
+                    <View style={styles.proofRow}>
+                      <BlockArt name={p.icon} size={proofTight ? 48 : 68} />
                       <View style={{ flex: 1 }}>
-                        <ThemedText type="heading" style={{ fontSize: FontSize.body }}>{p.title}</ThemedText>
-                        <ThemedText type="small" themeColor="mutedForeground" style={{ marginTop: 2, lineHeight: 18 }}>{p.sub}</ThemedText>
+                        <ThemedText type="heading">{p.title}</ThemedText>
+                        <ThemedText type="body" themeColor="mutedForeground" style={styles.proofSub}>{p.sub}</ThemedText>
                       </View>
-                    </Card>
+                    </View>
                   </RiseIn>
                 ))}
               </View>
@@ -1576,7 +1598,10 @@ export default function Onboarding() {
         // (size is a dependency of Atlas's celebrate effect).
         celebrateKey={renderStep === REVEAL_INDEX ? 1 : 0}
         nodKey={renderStep < REVEAL_INDEX ? nodKey : 0}
-        size={def?.kind === 'try' ? TRY_ATLAS : ATLAS_SIZE}
+        size={def?.kind === 'try' ? TRY_ATLAS : undefined}
+        accent={renderStep === REVEAL_INDEX && picks[0] ? courseAccent(picks[0].course.id) : undefined}
+        object={pickedIcon(def)}
+        landing={tappedStep === renderStep}
       />
       )}
 
@@ -1612,9 +1637,8 @@ export default function Onboarding() {
                 Atlas's reaction bubble over the question bubble, two boxes with two tails, and the
                 reaction said nothing the learner needed. The line survives only where it carries
                 information: the try step's verdict (its own slot), the paywall's compact row, and
-                the reveal, where it sits UNDER the body so the beam runs from node 1 into Atlas. */}
+                nowhere else: the plan's own title already says what his line there said. */}
             {body()}
-            {def?.kind === 'reveal' ? guide : null}
           </View>
         </Animated.View>
         {renderStep === PAYWALL_INDEX && !isLoader ? actionFooter : null}
@@ -1642,12 +1666,11 @@ const styles = StyleSheet.create({
   content: { padding: Spacing.four, paddingTop: Spacing.two, paddingBottom: Spacing.six, flexGrow: 1, justifyContent: 'flex-start' },
   paywallContent: { paddingTop: 0, paddingBottom: 0 },
   paywallGuide: { paddingHorizontal: Spacing.four },
-  proofCard: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two + 4 },
-  proofIcon: { width: 44, height: 44, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
-  proofIconTight: { width: 34, height: 34 },
+  proofRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
+  proofSub: { marginTop: Spacing.half, fontSize: FontSize.smallPlus, lineHeight: 20 },
   /** Opens the flex chain so a child can claim the leftover viewport height. */
   grow: { flexGrow: 1 },
-  nameInput: { marginTop: Spacing.four, minHeight: 52, borderRadius: Radius.md, borderWidth: 1, paddingHorizontal: Spacing.three, fontSize: FontSize.bodyLg, fontFamily: Fonts.body },
+  nameInput: { marginTop: Spacing.four, minHeight: 60, borderRadius: Radius.xl, borderCurve: 'continuous', borderWidth: 2, paddingHorizontal: Spacing.four, fontSize: FontSize.bodyLg, fontFamily: Fonts.body },
   avatarHero: { alignItems: 'center', marginTop: Spacing.three },
   avatarGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two, marginTop: Spacing.three },
   avatarTile: { width: 62, height: 62, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },

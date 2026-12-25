@@ -40,7 +40,7 @@ function options(name) {
   const block = onboarding.match(new RegExp(`const ${name}: Choice\\[\\] = \\[([\\s\\S]*?)\\n\\];`));
   assert.ok(block, `${name} not found in onboarding.tsx — was it renamed or removed?`);
   const rows = block[1].split('\n').filter((l) => /key:\s*'/.test(l));
-  const out = rows.map((l) => ({ key: /key:\s*'([^']+)'/.exec(l)[1], icon: /icon:\s*\w+/.test(l) ? 'sprite' : undefined }));
+  const out = rows.map((l) => ({ key: /key:\s*'([^']+)'/.exec(l)[1], icon: /icon:\s*'\w+'/.test(l) ? 'sprite' : undefined }));
   assert.ok(out.length > 0, `${name} has no options`);
   return out;
 }
@@ -130,7 +130,7 @@ if (!existsSync(join(ROOT, LOADER))) failures.push(`loader: ${LOADER} does not e
 const loader = existsSync(join(ROOT, LOADER)) ? strip(read(LOADER)) : '';
 if (!/picks\.map\(/.test(loader)) failures.push('loader: does not render one column per pick (no picks.map)');
 if (!/<PickColumn[\s\S]*?pick=\{pick\}/.test(loader)) failures.push('loader: picks.map does not hand each pick to its column');
-if (!/<PixelSpriteView[\s\S]*?sprite=\{sprite\}/.test(loader)) failures.push('loader: the column does not draw the answer sprite');
+if (!/<BlockArt[\s\S]*?name=\{sprite\}/.test(loader)) failures.push('loader: the column does not draw the answer sprite');
 if (!/pickOption\(pick, options\)/.test(loader)) failures.push('loader: sprite not resolved through pickOption');
 if (!/useReducedMotion\(\)/.test(loader)) failures.push('loader: no useReducedMotion');
 if (/withSpring/.test(loader)) failures.push('loader: withSpring on loader geometry (data motion must be monotonic)');

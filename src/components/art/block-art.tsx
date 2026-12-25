@@ -7,7 +7,7 @@
  *   CleanIcon flat three-tone icons (assets/icons, 144px). For 40pt and down: tab bar, rows, chips.
  *
  * Block art is unreadable small and an icon looks empty large, so each has its own size range.
- * Sources: Euphoria/voxel-icons (models.py, models_app.py and models_app2.py, render_app.py) and voxel-icons/site.
+ * Sources: Euphoria/voxel-icons (models.py, models_app.py to models_app4.py, render_app.py) and voxel-icons/site.
  *
  * Every picture is decoration: the words beside it carry the meaning, so both are hidden from
  * VoiceOver.
@@ -16,6 +16,13 @@ import { Image, type ImageSourcePropType, type ImageStyle, type StyleProp } from
 
 const BLOCKS = {
   bolt: require('../../../assets/blocks/bolt.webp'),
+  brain: require('../../../assets/blocks/brain.webp'),
+  clock: require('../../../assets/blocks/clock.webp'),
+  compass: require('../../../assets/blocks/compass.webp'),
+  drop: require('../../../assets/blocks/drop.webp'),
+  hourglass: require('../../../assets/blocks/hourglass.webp'),
+  question: require('../../../assets/blocks/question.webp'),
+  tag: require('../../../assets/blocks/tag.webp'),
   book: require('../../../assets/blocks/book.webp'),
   chart: require('../../../assets/blocks/chart.webp'),
   coin: require('../../../assets/blocks/coin.webp'),

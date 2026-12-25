@@ -330,10 +330,10 @@ export function lessonsPerDay(dailyMinutes: number | null): number {
   return Math.max(1, Math.round((dailyMinutes ?? 10) / MINUTES_PER_LESSON));
 }
 
-/** Rough weeks to finish the recommended path, for the reveal screen's pacing line. */
-export function estimateWeeks(p: Profile, path: CourseMeta[]): number {
+/** Rough weeks to finish the recommended path at `perDay` lessons a day, for the reveal's pacing. */
+export function estimateWeeks(path: readonly CourseMeta[], perDay: number): number {
   const lessons = path.reduce((n, c) => n + c.totalLessons, 0);
-  return Math.max(1, Math.ceil(lessons / lessonsPerDay(p.dailyMinutes) / 7));
+  return Math.max(1, Math.ceil(lessons / perDay / 7));
 }
 
 // The failure mode here is SILENT and total: a recommender that quietly returns the same three

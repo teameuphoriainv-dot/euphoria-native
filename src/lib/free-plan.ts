@@ -5,6 +5,9 @@
  * KEEP THIS FILE ERASABLE-SYNTAX-ONLY. Node strips the types rather than compiling them.
  */
 
+/** What the rule below adds up to, for screens that have to say it. */
+export const FREE_LESSONS_A_DAY = 1;
+
 export type FreePlanState = {
   isPro: boolean;
   /** Local day key on which the day's free lesson was finished, or '' for never. */

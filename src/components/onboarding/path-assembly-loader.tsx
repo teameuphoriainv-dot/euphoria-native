@@ -39,6 +39,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { BlockArt, type BlockName } from '@/components/art/block-art';
 import { PathNode } from '@/components/path-node';
 import { PixelBurst } from '@/components/pixel-burst';
 import { ThemedText } from '@/components/themed-text';
@@ -46,11 +47,10 @@ import { FontSize, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { courseAccent } from '@/lib/course-accents';
 import { pickOption, type PathPick, type PathSource } from '@/lib/onboarding-path';
-import { PixelSpriteView, type PixelSprite } from '@/lib/pixel';
 import { Duration } from '@/shared/motion/tokens';
 
 /** The shape of one onboarding option. Choice from onboarding-parts satisfies it. */
-export type AnswerOption = { key: string; icon?: PixelSprite };
+export type AnswerOption = { key: string; icon?: BlockName };
 
 /** The same length as the old Duration.count * 3, so the reveal lands when it did. */
 const TOTAL_MS = Duration.count * 3; // 2700
@@ -68,7 +68,7 @@ const NAME_FROM_MS = 80;
 const NAME_MS = 240;
 const RISE_PT = 26;
 const NODE = 56;
-const SPRITE = 32;
+const SPRITE = 56;
 const COLUMN = 94;
 const DOT = 4;
 const DOTS = 3;
@@ -159,7 +159,7 @@ function PickColumn({
 }: {
   pick: PathPick;
   index: number;
-  sprite: PixelSprite | null;
+  sprite: BlockName | null;
   clock: SharedValue<number>;
 }) {
   const start = slotStart(index);
@@ -205,7 +205,7 @@ function PickColumn({
       <Animated.View style={[styles.spriteBox, riseStyle]}>
         {/* An empty socket, not a stand-in icon, when the pick cites no answer: a generic sprite
             here would claim the learner chose something they did not (see PathPick). */}
-        {sprite ? <PixelSpriteView sprite={sprite} size={SPRITE} /> : null}
+        {sprite ? <BlockArt name={sprite} size={SPRITE} /> : null}
       </Animated.View>
       <Animated.View style={nameStyle}>
         <ThemedText type="small" numberOfLines={2} style={[styles.name, { color: accent }]}>{pick.course.title}</ThemedText>
@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
   // Room under the node for the lip, which PathNode draws below its face.
   nodeBox: { width: NODE, height: NODE + 6 },
   // Starts RISE_PT + 8 below the node so the risen sprite stops 8pt short of the lip, not on it.
-  spriteBox: { width: SPRITE, height: SPRITE, marginTop: RISE_PT + 8 },
+  spriteBox: { width: SPRITE, height: SPRITE, marginTop: Spacing.two },
   name: { textAlign: 'center', marginTop: Spacing.two, fontSize: FontSize.label, lineHeight: 16 },
   dots: { flexDirection: 'row', gap: DOT + 2, marginTop: NODE / 2 - DOT / 2, marginHorizontal: 2 },
   dot: { width: DOT, height: DOT },

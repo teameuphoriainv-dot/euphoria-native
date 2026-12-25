@@ -46,7 +46,8 @@ assert.match(hero, /FIRST_GRID\s*=\s*CHARACTER_AVATARS\[0\]/, 'the hero fallback
  * Owner decision 2 (2026-09-22) had the guide bubble head every step; on 2026-09-30 the owner cut
  * that ("the double text boxes are annoying and Atlas's lines don't even matter"): a question step
  * stacked the reaction bubble over the question bubble. The line survives on the try step (its
- * verdict slot), the reveal (under the body) and the paywall (the compact row). The guide bubble
+ * verdict slot) and the paywall (the compact row). The reveal lost its copy on 2026-12-24: Atlas stands on
+ * the platform at the top now, so a bubble under the list pointed at nobody and repeated the title. The guide bubble
  * still sits under the persistent AtlasStage with showAtlas={false}; the paywall swaps the stage
  * for the compact row, which draws the only Atlas there. A guide with its own Atlas under the
  * stage, or the stage kept on the paywall beside the compact row, is two mascots on one screen.
@@ -61,7 +62,8 @@ assert.ok(!/<Atlas(?:Stage)?[\s/>]/.test(paywallBranch),
   'onboarding: the paywall draws another Atlas beside the compact guide, which already draws him');
 assert.ok(!/def\.kind !== 'try' && def\.kind !== 'paywall' && def\.kind !== 'reveal' \? guide : null/.test(ob),
   'onboarding: the guide bubble heads ordinary steps again, stacking two text boxes on every question (owner, 2026-09-30)');
-assert.match(ob, /def\?\.kind === 'reveal' \? guide : null/, 'onboarding: the reveal lost its guide line under the body');
+assert.ok(!/def\?\.kind === 'reveal' \? guide/.test(ob),
+  'onboarding: the reveal says "your path is ready" twice, once as its title and once in a bubble with no Atlas over it');
 assert.match(ob, /<DoubleItStep ctl=\{tryCtl\} atlas=\{guide\}/, 'onboarding: the try step lost its verdict guide');
 assert.match(ob, /case 'try':\s*return <DoubleItStep ctl=\{tryCtl\} atlas=\{guide\}/, 'onboarding: the try step lost its guide slot');
 assert.match(ob, /def\?\.kind === 'reveal' \? guide : null/, 'onboarding: the reveal lost its guide');

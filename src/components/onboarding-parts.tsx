@@ -5,14 +5,11 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
-import type { SharedValue } from 'react-native-reanimated';
 import Animated, { useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 
-import { Atlas, type AtlasExpression } from '@/components/atlas';
-import { LessonArt } from '@/components/lesson-art';
-import { PathNode } from '@/components/path-node';
-import { PixelBeam } from '@/components/pixel-beam';
+import { BlockArt, type BlockName } from '@/components/art/block-art';
+import { CourseMark } from '@/components/art/course-mark';
 import { AtlasSpeech } from '@/components/atlas-speech';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
@@ -26,79 +23,9 @@ import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { childDelay } from '@/shared/motion/step-transition';
 import { Duration, Ease, Spring } from '@/shared/motion/tokens';
-import { PixelSpriteView, type PixelSprite } from '@/lib/pixel';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-
-export const ATLAS_SIZE = 96;
-/** Exit travel. The stage is sized to contain it: Android clips children that fall outside
- *  the parent box regardless of overflow:'visible', so the mascot must never leave it. */
-export const ATLAS_RISE = 28;
-export const ATLAS_STAGE_H = Math.round(ATLAS_SIZE * 1.04) + ATLAS_RISE;
-
-/**
- * The mascot's fixed home for the whole onboarding flow. Mounts ONCE — it must never
- * remount, or the entrance animation re-fires on every step, which was the original
- * "Atlas bounces up and down" bug. `t` drives exit (1->0) and entry (0->1) along one path,
- * so the mascot rises away and descends back in without any extra state.
- */
-export function AtlasStage({
-  t,
-  expression,
-  celebrateKey,
-  nodKey = 0,
-  size = ATLAS_SIZE,
-}: {
-  t: SharedValue<number>;
-  expression: AtlasExpression;
-  celebrateKey: number;
-  /** Per-tap acknowledgement. Separate from `celebrateKey` on purpose: a tap gets a nod, and
-   *  the hop is reserved for the one moment that earns it. */
-  nodKey?: number;
-  /** Per-step override. Safe to vary ONLY because callers zero `celebrateKey` on the steps
-   *  that resize — `size` is a dependency of Atlas's celebrate effect, so changing it while
-   *  a celebrate is armed would re-fire the hop. */
-  size?: number;
-}) {
-  const style = useAnimatedStyle(() => {
-    const p = t.get();
-    return {
-      // Reaches full opacity at p=0.625, so it is solid for most of the entry and gone
-      // early on the exit.
-      opacity: Math.min(1, Math.max(0, p * 1.6)),
-      // NO translateY. The step transition used to move the mascot vertically by ATLAS_RISE on
-      // EVERY step, which is the same gesture the celebrate hop uses to mean "you earned this"
-      // — and the routine version fired ~20x more often, so the reward stopped reading as one.
-      //
-      // Vertical translation is now reserved for earned moments (see
-      // refs/ATLAS_REACTION_MAP.md §0). Everything else deforms, rotates or fades. The scale
-      // range is widened 0.88->0.86 to keep the transition legible without it.
-      transform: [{ scale: 0.86 + 0.14 * p }],
-    };
-  });
-  return (
-    // rise headroom scales with the mascot, so a small mascot doesn't reserve a big gap
-    <View style={[styles.atlasStage, { height: Math.round(size * 1.04) + Math.round((ATLAS_RISE * size) / ATLAS_SIZE) }]} pointerEvents="box-none">
-      <Animated.View style={style}>
-        {/* idle breath is sub-pixel below ~96px — not worth the frame callback there */}
-        <Atlas
-          size={size}
-          expression={expression}
-          idle={size >= ATLAS_SIZE}
-          celebrate={celebrateKey > 0}
-          celebrateKey={celebrateKey}
-          // Full cartoon beat. Atlas's default gain is the timid per-tap value, which was only
-          // ever right because the hop used to fire on taps. The one celebrate left in the flow
-          // is the finished plan, so it should land at full size.
-          celebrateGain={1}
-          nod={nodKey > 0}
-          nodKey={nodKey}
-        />
-      </Animated.View>
-    </View>
-  );
-}
 
 /**
  * THE LARGEST DYNAMIC TYPE THE PURCHASE SCREEN SUPPORTS, stated once, here.
@@ -472,21 +399,8 @@ function CheckBox({ selected }: { selected: boolean }) {
   );
 }
 
-export function RadioDot({ selected }: { selected: boolean }) {
-  const theme = useTheme();
-  const reduced = useReducedMotion();
-  const fill = useSharedValue(selected ? 1 : 0);
-  useEffect(() => {
-    fill.set(reduced ? (selected ? 1 : 0) : withSpring(selected ? 1 : 0, Spring.bouncy));
-  }, [selected, reduced, fill]);
-  const inner = useAnimatedProps(() => ({ r: 5.5 * fill.get() }));
-  return (
-    <Svg width={24} height={24} viewBox="0 0 24 24">
-      <Circle cx={12} cy={12} r={10} stroke={selected ? theme.primary : theme.border} strokeWidth={2} fill="none" />
-      <AnimatedCircle cx={12} cy={12} fill={theme.primary} animatedProps={inner} />
-    </Svg>
-  );
-}
+/** How thick an answer's bottom edge is, and how far it sinks under a finger. */
+const OPTION_LIP = 3;
 
 export function OptionCard({
   icon,
@@ -500,15 +414,15 @@ export function OptionCard({
   tall = false,
   midList = false,
 }: {
-  /** Omit for text-only choices (attribution, age band) — the icon bubble is then dropped. */
-  icon?: PixelSprite;
+  /** Omit for text-only choices (the age bands). */
+  icon?: BlockName;
   title: string;
   sub?: string;
   selected: boolean;
   onPress: () => void;
   /** Tighter row for long lists, where a full icon+subtitle card would swamp the screen. */
   compact?: boolean;
-  /** Multi-select: draw a checkbox, because a radio dot tells the user to pick only one. */
+  /** Multi-select: draw a checkbox. A single choice draws nothing: tapping it answers the question. */
   multi?: boolean;
   /** Three options and nothing else on screen — one more size step. See optionXl. */
   tall?: boolean;
@@ -542,40 +456,35 @@ export function OptionCard({
    * which is a 3% inward move bound to the touch rather than an outward pop after it.
    */
   return (
-    <SpringPressable onPress={onPress} style={{ marginBottom: Spacing.two + 4 }}>
+    <SpringPressable
+      onPress={onPress}
+      accessibilityRole={multi ? 'checkbox' : 'radio'}
+      accessibilityState={multi ? { checked: selected } : { selected }}
+      accessibilityLabel={sub && !compact ? `${title}. ${sub}` : title}
+      sink={OPTION_LIP}
+      style={{ marginBottom: Spacing.two + 2 }}>
       <Animated.View
         style={[
           styles.option,
+          !icon && styles.optionText,
           compact && styles.optionSm,
           midList && styles.optionSmPlus,
           roomy && styles.optionLg,
           tall && styles.optionXl,
           {
-            backgroundColor: selected ? theme.primary + '14' : theme.card,
+            // The page color, not a card fill: a list of filled boxes is the grey stack the owner
+            // turned down. The outline and its lip say "press me"; purple says "this one".
+            backgroundColor: selected ? `${theme.primary}2E` : theme.background,
             borderColor: selected ? theme.primary : theme.border,
-            borderWidth: selected ? 1.5 : StyleSheet.hairlineWidth,
           },
         ]}>
-        {icon ? (
-          <View style={[styles.bubble, compact && styles.bubbleSm, midList && styles.bubbleSmPlus, roomy && styles.bubbleLg, tall && styles.bubbleXl, { backgroundColor: theme.primary + '1F' }]}>
-            <PixelSpriteView sprite={icon} size={midList ? 26 : compact ? 18 : tall ? 46 : roomy ? 40 : 22} />
-          </View>
-        ) : null}
+        {icon ? <BlockArt name={icon} size={tall ? 60 : roomy ? 52 : midList ? 44 : 38} /> : null}
         <View style={{ flex: 1 }}>
-          {/*
-            * 18pt for anything that can afford it, 16pt only where the list genuinely cannot.
-            *
-            * The size was tied to `roomy` (<= 4 rows), which left every compact list at 16 —
-            * including ageBand with 176pt of spare screen under it and blockers with 106pt. They
-            * wore the tight setting for no reason other than sharing a flag with topics.
-            *
-            * midList (5-6 rows) joins roomy at 18. Topics stays at 16 because it is still the
-            * binding constraint in this file: nine rows and ~75pt of slack, where four more
-            * points a row is four more points nine times.
-            */}
+          {/* 18pt where the row can afford it. The longest answers sit in the five-row list, and at 18
+              three of them broke onto a second line for one word. */}
           <ThemedText
             type="heading"
-            style={roomy || midList
+            style={roomy
               ? { fontSize: FontSize.subhead, lineHeight: 24 }
               : { fontSize: FontSize.body, lineHeight: 21 }}>{title}</ThemedText>
           {sub && !compact ? (
@@ -600,7 +509,7 @@ export function OptionCard({
               : { marginTop: 2, opacity: 0.78 }}>{sub}</ThemedText>
           ) : null}
         </View>
-        {multi ? <CheckBox selected={selected} /> : <RadioDot selected={selected} />}
+        {multi ? <CheckBox selected={selected} /> : null}
       </Animated.View>
     </SpringPressable>
   );
@@ -699,7 +608,7 @@ export function GrowthChart({ delay = 0 }: { delay?: number }) {
   const dotProps = useAnimatedProps(() => ({ opacity: dot.get(), r: 5 * dot.get() }));
 
   return (
-    <View style={[styles.chartCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
+    <View style={styles.chartCard}>
       <ThemedText type="small" themeColor="mutedForeground" style={{ fontSize: FontSize.label, lineHeight: 15 }}>Skill</ThemedText>
       {/* The plot claims the leftover height between the two axis labels. The viewBox is set to the
           MEASURED point size, so one user unit is one point in both directions and every stroke
@@ -787,7 +696,7 @@ export function GrowthChart({ delay = 0 }: { delay?: number }) {
  * the last vector art in a flow the rest of the app no longer matches. Typing it as PixelSprite
  * rather than a string key means a choice added without art will not compile.
  */
-export type Choice = { key: string; title: string; sub?: string; icon?: PixelSprite };
+export type Choice = { key: string; title: string; sub?: string; icon?: BlockName };
 
 /**
  * `speech` puts the line in Atlas's mouth instead of setting it as a page title.
@@ -817,21 +726,12 @@ export function StepHeading({ title, sub, speech }: { title: string; sub?: strin
         <ThemedText type="display" style={styles.stepQ}>{title}</ThemedText>
       )}
       {sub ? (
-        /*
-         * CENTRED UNDER A BUBBLE, LEFT-ALIGNED WITHOUT ONE.
-         *
-         * The sub was always full-width left-aligned while `speech` centres the bubble above it,
-         * so on every conversational step the reassurance sat visually adrift — the right words
-         * belonging to nobody. Reported on riskComfort, where the line ("There's no wrong
-         * answer") is doing the most work of any sub in the flow and looked the most abandoned.
-         *
-         * Alignment, not a new element: under a bubble this is Atlas still talking, so it tracks
-         * him. The statement steps keep the left-aligned display heading and its left sub.
-         */
+        // Centred with or without a bubble: Atlas stands in the middle of the platform above, and a
+        // left-aligned line under him read as belonging to somebody else.
         <ThemedText
           type="body"
           themeColor="mutedForeground"
-          style={[styles.stepSub, speech && styles.stepSubSpeech]}>{sub}</ThemedText>
+          style={styles.stepSub}>{sub}</ThemedText>
       ) : null}
     </View>
   );
@@ -962,120 +862,18 @@ export function StatementStep({ title, sub, children }: { title: string; sub?: s
   );
 }
 
-/**
- * "Building your plan" — a determinate ring plus rotating status lines. Determinate on
- * purpose: an indeterminate spinner reads as "loading", while a filling ring reads as
- * work being done on your behalf, which is the point of the beat.
- */
-export function LoaderStep({ lines, onDone }: { lines: string[]; onDone: () => void }) {
-  const theme = useTheme();
-  const reduced = useReducedMotion();
-  const p = useSharedValue(0);
-  const [i, setI] = useState(0);
-  const R = 46;
-  const C = 2 * Math.PI * R;
-
-  useEffect(() => {
-    if (reduced) {
-      p.set(1);
-      onDone();
-      return;
-    }
-    const total = Duration.count * 3; // 2700ms — long enough to feel considered, not stalled
-    p.set(withTiming(1, { duration: total, easing: Ease.inOut }));
-    const per = total / lines.length;
-    const tick = setInterval(() => setI((n) => Math.min(n + 1, lines.length - 1)), per);
-    const finish = setTimeout(onDone, total + Duration.base);
-    return () => {
-      clearInterval(tick);
-      clearTimeout(finish);
-    };
-    // mount-only: re-running would restart the plan build mid-flight
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const ring = useAnimatedProps(() => ({ strokeDashoffset: C * (1 - p.get()) }));
-
-  return (
-    <View style={styles.loaderWrap}>
-      <Svg width={R * 2 + 12} height={R * 2 + 12} viewBox={`0 0 ${R * 2 + 12} ${R * 2 + 12}`}>
-        <Circle cx={R + 6} cy={R + 6} r={R} stroke={theme.muted} strokeWidth={6} fill="none" />
-        <AnimatedCircle
-          cx={R + 6}
-          cy={R + 6}
-          r={R}
-          stroke={theme.primary}
-          strokeWidth={6}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={C}
-          animatedProps={ring}
-          // start the sweep at 12 o'clock rather than 3
-          transform={`rotate(-90 ${R + 6} ${R + 6})`}
-        />
-      </Svg>
-      <ThemedText type="display" style={styles.loaderTitle}>Building your plan</ThemedText>
-      <ThemedText type="body" themeColor="mutedForeground" style={styles.loaderLine}>{lines[i]}</ThemedText>
-    </View>
-  );
-}
-
 /*
- * THE REVEAL BEAT (design.md 1.2 step 11), timed from the moment the step mounts:
- *     0ms  node 1 is already there, in the lead course's accent, numbered like the loader's node
- *   150ms  a 5-band pixel beam grows UP out of the node toward Atlas, one band every 50ms
- *   ~400ms Atlas's celebrate hop (owned by <AtlasStage> in onboarding.tsx, not timed here)
+ * THE REVEAL BEAT, timed from the moment the step mounts:
+ *   ~400ms Atlas's celebrate hop on the platform, beside the first course's block object (both are
+ *          <AtlasStage> in onboarding.tsx)
  *   700ms  the stats start rolling up
  *
- * WHY THE NODE AND NOT A NEW PEDESTAL. The loader (onboarding/path-assembly-loader.tsx) lights
- * three PathNodes, numbered 1-3, in each course's accent. If the reveal drew a different object for
- * course 1, the thing the learner just watched light up would vanish on the next screen and a new
- * shape would claim to be the same course. Drawing the same PathNode (state 'done', label '1',
- * courseAccent) is what makes Atlas read as rising out of the path they built, the Brilliant
- * pattern where the completion disc IS the map node (research2/frames/brilliant/hi/complete_01.jpg).
+ * The first course's object is the join: the loader set it down in slot 1, it stands on the platform
+ * here, it leads the list below, and /start and Home open on the same picture. (Until 2026-12-24 a
+ * pixel beam and a numbered node did that job. They were drawn in the old pixel style, and a second
+ * pedestal under a lit platform would have been two.)
  */
-const REVEAL_BEAM_DELAY = 150;
-const REVEAL_BEAM_STAGGER = 50;
 const REVEAL_STATS_AT = 700;
-const REVEAL_NODE = 44;
-/* 5 bands of 8pt: 8 is two of the 4pt art pixels <PixelSpriteView scale={4}> draws, so the stair
- * edges land on the same grid as the sprites around them (CONSTITUTION 5.5). */
-const REVEAL_BEAM_H = 40;
-/*
- * The beam's narrow end is HALF the node, not the node's width. The node is a circle: a 40pt flat
- * band laid on a 44pt circle has its two bottom corners hanging about 13pt above the curve, so the
- * light read as a slab balanced on a ball instead of coming out of it. At 24pt the corners sit
- * within 4pt of the curve, and REVEAL_BEAM_SINK tucks them behind the node's face (the node is
- * drawn after the beam, so it paints over the overlap).
- */
-const REVEAL_BEAM_BASE = 24;
-const REVEAL_BEAM_SINK = 4;
-
-/**
- * Node 1 with the beam standing on it. Sits first in the reveal body so its top edge touches the
- * AtlasStage directly above: the beam's wide end is under Atlas and its narrow end in the node.
- * Decorative only; the lead course row below says the same course in words, so VoiceOver skips
- * this rather than reading "1" with no context.
- */
-function RevealPedestal({ courseId, courseTitle }: { courseId: string; courseTitle: string }) {
-  return (
-    <View style={styles.pedestal} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {/* Timing curve inside PixelBeam, never a spring: the beam is light, not a character, so it
-          must not overshoot. Under Reduce Motion PixelBeam renders every band in place. */}
-      <View style={{ marginBottom: -REVEAL_BEAM_SINK }}>
-        <PixelBeam
-          bands={5}
-          baseWidth={REVEAL_BEAM_BASE}
-          height={REVEAL_BEAM_H}
-          order="up"
-          delay={REVEAL_BEAM_DELAY}
-          stagger={REVEAL_BEAM_STAGGER}
-        />
-      </View>
-      <PathNode state="done" size={REVEAL_NODE} label="1" doneColor={courseAccent(courseId)} accessibilityLabel={courseTitle} />
-    </View>
-  );
-}
 
 /**
  * A stat that starts rolling at REVEAL_STATS_AT instead of on mount.
@@ -1106,6 +904,9 @@ function RevealStat({ value, color }: { value: number; color: string }) {
     : <ThemedText type="display" style={{ color }} accessibilityLabel={String(value)}>0</ThemedText>;
 }
 
+/** The width every course picture in the plan sits in, sized to the first one. */
+const PLAN_ART = 64;
+
 /** The payoff: the answers become a named, ordered path of REAL courses. */
 export function PlanRevealStep({
   tierLabel,
@@ -1122,94 +923,46 @@ export function PlanRevealStep({
   const theme = useTheme();
   const totalLessons = picks.reduce((n, x) => n + x.course.totalLessons, 0);
   return (
-    // Spread across the leftover viewport height instead of packing to the top — the stats used
-    // to sit directly under the last course card with a dead band beneath them.
+    // Spread across the leftover viewport height instead of packing to the top.
     <View style={styles.planBody}>
-      {/* Grouped with the heading so planBody's space-between cannot open a gap between the node
-          and Atlas: the beam only reads as rising out of the node into Atlas if it touches both. */}
-      <View>
-      {picks[0] ? <RevealPedestal courseId={picks[0].course.id} courseTitle={picks[0].course.title} /> : null}
-      {/* "a advanced track" — tierLabel is data, so the article has to agree with it. */}
-      <StepHeading
-        title="Your path is ready"
-        sub={`Tuned for ${/^[aeiou]/i.test(tierLabel) ? 'an' : 'a'} ${tierLabel} track, ${perDay} lesson${perDay === 1 ? '' : 's'} a day.`}
-      />
+      <View style={styles.planHead}>
+        <ThemedText type="display" style={styles.planTitle}>Your path is ready</ThemedText>
+        {/* "a advanced track" — tierLabel is data, so the article has to agree with it. The pace is
+            the one this learner's plan really has, never a wish (see `perDay` in onboarding.tsx). */}
+        <ThemedText type="body" themeColor="mutedForeground" style={styles.planSub}>
+          {`Tuned for ${/^[aeiou]/i.test(tierLabel) ? 'an' : 'a'} ${tierLabel}, ${perDay === 1 ? 'one new lesson' : `${String(perDay)} lessons`} a day.`}
+        </ThemedText>
       </View>
-      {/*
-        * PROMOTED from the bottom of the screen.
-        *
-        * ScreensDesign, "plan is ready" screens at $550k-$1M/mo (Praktika 121966, BetterMe
-        * 125522, BitePal 178415, Astra 323504): 3 of 4 make the forward projection the visual
-        * centrepiece, and 4 of 4 put a block reflecting the user's own answers near the TOP.
-        * None of them ends on the outcome in bare digits.
-        *
-        * This screen already had the right content in the wrong order: the course catalogue led,
-        * and the commitment the user is actually agreeing to - how much, how long - was two loose
-        * numerals under a hairline at the very bottom. Same numbers, given the weight they earn.
-        */}
-      <View style={[styles.planSummary, { backgroundColor: theme.card, borderColor: theme.border }]}>
+      {/* The commitment they are agreeing to, up here and in the open: no box around it. */}
+      <View style={styles.planSummary}>
         <View style={styles.planStat}>
-          <RevealStat value={totalLessons} color={theme.primary} />
+          <RevealStat value={totalLessons} color={theme.iconLilac} />
           <ThemedText type="small" themeColor="mutedForeground">lessons</ThemedText>
         </View>
         <View style={[styles.planDivider, { backgroundColor: theme.border }]} />
         <View style={styles.planStat}>
-          <RevealStat value={weeks} color={theme.primary} />
-          <ThemedText type="small" themeColor="mutedForeground">weeks</ThemedText>
+          <RevealStat value={weeks} color={theme.iconLilac} />
+          <ThemedText type="small" themeColor="mutedForeground">{weeks === 1 ? 'week' : 'weeks'}</ThemedText>
         </View>
       </View>
-      <View style={{ marginTop: Spacing.three }}>
+      <View>
         {picks.map(({ course: c, reason }, i) => {
-          // Every course now carries its OWN identity. The app already ships `courseAccent`
-          // (12 distinct hues) and `LessonArt` (a per-course gradient mark) — Home uses both for
-          // its hero — but this screen rendered all three rows in the same `theme.card` grey and
-          // differentiated them with nothing but a small numbered circle. That is what made the
-          // payoff screen read as bland: the moment the path is revealed, the path looked
-          // generic.
-          //
-          // Hierarchy is explicit rather than incidental: course 1 is the one actually starting,
-          // so it takes the tinted card, the larger mark, and the `description` that was already
-          // being passed into this component and thrown away.
-          // Plain View, not RewardPop. Three cards popping in on a stagger read as parts
-          // arriving separately rather than a plan being revealed. RewardPop is the EARNED
-          // gesture — same reasoning that cut Atlas's vertical travel from 28pt to 2.0pt:
-          // spend the reward motion on rewards or it stops meaning anything. The step already
-          // crossfades in as a unit via bodyOpacity, so the rows need no entrance of their own.
+          // Course 1 is the one actually starting, so it is the only outlined row and carries the big
+          // picture. The other two follow it on the open page, joined by the path's own line.
+          // Plain View, not RewardPop: three cards popping in on a stagger read as parts arriving
+          // separately rather than a plan being revealed.
           const accent = courseAccent(c.id);
           const lead = i === 0;
           return (
-            <View key={c.id} style={{ marginBottom: Spacing.two }}>
-              <View
-                style={[
-                  styles.planRow,
-                  lead && styles.planRowLead,
-                  {
-                    backgroundColor: lead ? `${accent}14` : theme.card,
-                    borderColor: lead ? `${accent}59` : theme.border,
-                  },
-                ]}>
-                <LessonArt courseId={c.id} size={lead ? 58 : 40} />
+            <View key={c.id}>
+              {i > 0 ? <View style={[styles.planLink, { backgroundColor: theme.border }]} /> : null}
+              <View style={[styles.planRow, lead && [styles.planRowLead, { backgroundColor: theme.background, borderColor: accent }]]}>
+                <View style={styles.planArt}><CourseMark id={c.id} size={lead ? 64 : 48} /></View>
                 <View style={{ flex: 1 }}>
-                  <ThemedText type="label" style={{ color: accent, marginBottom: 2 }}>
-                    {lead ? 'START HERE' : `${c.totalLessons} LESSONS`}
-                  </ThemedText>
-                  <ThemedText type="heading" style={{ fontSize: lead ? 18 : 16, lineHeight: lead ? 23 : 21 }}>
-                    {c.title}
-                  </ThemedText>
-                  {/* The reason is the whole point: it is drawn from the user's OWN answers, so
-                      the path stops looking like three courses that fell out of the sky. Shown
-                      on every row, not just the lead — the ranking is only legible if each
-                      slot explains itself. */}
-                  {/* Lifted from `small` to `body`. This is the user's OWN answer quoted back,
-                      which is the 4/4 pattern across the pulled references - it was the strongest
-                      content on the screen rendered in its smallest type. */}
-                  <ThemedText
-                    type="body"
-                    themeColor="mutedForeground"
-                    style={{ marginTop: 3, fontSize: FontSize.smallPlus, lineHeight: 19 }}
-                    numberOfLines={2}>
-                    {reason}
-                  </ThemedText>
+                  <ThemedText type="heading">{c.title}</ThemedText>
+                  {/* The reason is the whole point: it is drawn from the user's OWN answers, so the
+                      path stops looking like three courses that fell out of the sky. */}
+                  <ThemedText type="small" themeColor="mutedForeground" style={styles.planReason} numberOfLines={2}>{reason}</ThemedText>
                 </View>
               </View>
             </View>
@@ -1233,8 +986,6 @@ export function Stars({ count = 5 }: { count?: number }) {
 }
 
 const styles = StyleSheet.create({
-  // flex-end parks the mascot at the bottom so its whole -ATLAS_RISE exit stays in bounds.
-  atlasStage: { height: ATLAS_STAGE_H, alignItems: 'center', justifyContent: 'flex-end' },
   // trial timeline — the rail column is fixed-width so every title starts on the same x
   plan: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two + 4, padding: Spacing.three + 4, borderRadius: Radius.lg },
   /** 20pt of padding twice over is 32pt of the no-scroll budget on a 667pt SE (PAYWALL_MAX_FONT_SCALE). */
@@ -1250,59 +1001,23 @@ const styles = StyleSheet.create({
   segFill: { height: 7, borderRadius: Radius.chipLg },
   track: { flex: 1, height: 6, borderRadius: Radius.chip, overflow: 'hidden' },
   fill: { height: 6, borderRadius: Radius.chip },
-  option: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two + 4, padding: Spacing.three, borderRadius: Radius.lg },
-  optionSm: { paddingVertical: Spacing.two, gap: Spacing.two },
-  bubble: { width: 46, height: 46, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
-  bubbleSm: { width: 34, height: 34 },
-  /*
-   * COMPACT LISTS THAT STILL HAVE ROOM.
-   *
-   * `compact` fires at > 4 options and has to serve both blockers (5 rows, ~200pt of screen left
-   * under them) and topics (9 rows, 78pt — the binding constraint on every size decision in this
-   * file). One style cannot be right for both: sized for topics it strands blockers, sized for
-   * blockers it pushes topics past the fold.
-   *
-   * So this is gated on 5-6 rows, which is blockers and ageBand. Topics keeps plain `optionSm`
-   * and is untouched by construction, verified after the change rather than assumed.
-   *
-   * ~20pt a row: 12 from padding, 8 from the icon bubble growing 34 -> 42 with its sprite. Held
-   * deliberately short of closing the gap entirely — "slightly bigger", not "stretched to fit",
-   * and a five-row list that reaches the button looks as wrong as one that stops halfway.
-   */
-  optionSmPlus: { paddingVertical: Spacing.two + 10 },
-  bubbleSmPlus: { width: 42, height: 42 },
+  /* One look for every answer row: outlined, with a lip. The block picture carries no tile of its
+     own, so its size is the row's height and the padding only has to keep it off the outline. */
+  option: {
+    flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingHorizontal: Spacing.three, paddingVertical: Spacing.two,
+    borderRadius: Radius.xl, borderCurve: 'continuous', borderWidth: 2, borderBottomWidth: 2 + OPTION_LIP,
+  },
+  /* No picture: the words hold the row open to a comfortable target on their own. */
+  optionText: { minHeight: 56, paddingHorizontal: Spacing.four },
+  /* Seven topics is the longest list in the flow, so it sets the smallest row: 38pt of picture. */
+  optionSm: { paddingVertical: Spacing.one, gap: Spacing.two + 4 },
+  /* Five or six rows. */
+  optionSmPlus: { paddingVertical: Spacing.two },
   checkBox: { width: 22, height: 22, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
-  /*
-   * HEIGHT FROM CONTENT, NOT FROM AIR.
-   *
-   * The first pass at this bought height with padding alone: +14pt a side around a 56pt bubble
-   * holding a 28pt sprite. The cards filled the screen and measured correctly — 321pt of dead
-   * space down to 226 — and looked inflated, because roughly two thirds of each card was empty.
-   * A 28pt icon centred in a 56pt bubble also reads as an empty plate, and the slack inside the
-   * bubble is what made the gap to the text look wide.
-   *
-   * So the padding comes back down (30 -> 22) and the difference is paid for by content: the
-   * sprite fills its bubble (28 -> 40 in 60), the title steps body -> subhead, the sub steps
-   * small -> bodySm. Slightly shorter cards than the inflated pass, with the content share up
-   * from ~48% to ~58% of the card.
-   */
-  optionLg: { paddingVertical: Spacing.three + 6 },
-  bubbleLg: { width: 60, height: 60 },
-  /*
-   * ONE MORE STEP FOR THREE-OPTION SCREENS.
-   *
-   * `roomy` was binary at <= 4, so a three-option question got a four-option question's card and
-   * inherited the missing card as empty screen. Measured on iPhone 17 Pro (402x874):
-   *
-   *   4 options (goal, horizon)   100-121pt dead
-   *   3 options (experience, risk)      181pt dead
-   *
-   * The 60-80pt gap is exactly one card. Split across three, that is ~20pt each — taken from
-   * content first (sprite 40 -> 46 in a 64pt bubble) and padding second, because buying height
-   * with padding alone is what made these cards read as inflated the first time.
-   */
-  optionXl: { paddingVertical: Spacing.three + 12 },
-  bubbleXl: { width: 64, height: 64 },
+  /* Four rows, then three: the picture grows first and the padding second, because height bought
+     with padding alone is what made these cards read as inflated the first time. */
+  optionLg: { paddingVertical: Spacing.two + 4 },
+  optionXl: { paddingVertical: Spacing.three },
   // one idea per screen: the heading owns the top of the viewport, options sit well below it
   stepHead: { marginTop: Spacing.two },
   // Centred: the bubble hangs from Atlas, who is centred in the persistent stage above.
@@ -1310,25 +1025,24 @@ const styles = StyleSheet.create({
   // 18pt, not the bubble's default 15. Still well below `display`, which is the trade the
   // conversational framing costs — a question Atlas asks is a line of dialogue, not a headline.
   stepQSpeech: { fontSize: FontSize.subhead, lineHeight: 25 },
-  stepQ: { textAlign: 'left', lineHeight: 34 },
-  stepSub: { marginTop: Spacing.two, lineHeight: 21 },
-  stepSubSpeech: { textAlign: 'center', paddingHorizontal: Spacing.two },
+  stepQ: { textAlign: 'center', lineHeight: 36 },
+  stepSub: { marginTop: Spacing.two, lineHeight: 21, textAlign: 'center', paddingHorizontal: Spacing.two },
   stepOptions: { marginTop: Spacing.four },
-  /* flexGrow + centre: the step now fills the viewport (see fillsViewport), so the ring sits in
-     the middle of the screen it occupies rather than at the top of it. */
-  loaderWrap: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingTop: Spacing.four },
-  loaderTitle: { marginTop: Spacing.four, textAlign: 'center' },
-  loaderLine: { marginTop: Spacing.two, textAlign: 'center' },
-  planRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two + 4, padding: Spacing.three, borderRadius: Radius.lg, borderWidth: StyleSheet.hairlineWidth },
-  /** Course 1 only: a real border (not a hairline) so the accent tint reads as deliberate. */
-  planRowLead: { borderWidth: 1, alignItems: 'flex-start' },
-  /** Heading / course list / stats, spread across whatever height is left over. */
-  // The beam's wide top band meets the AtlasStage above; the node's 4pt lip needs the bottom room.
-  // marginTop cancels the ScrollView's own paddingTop (Spacing.two, `content` in onboarding.tsx):
-  // without it an 8pt empty band separated the beam's wide end from Atlas, so the light stopped
-  // short of him instead of carrying him.
-  pedestal: { alignItems: 'center', marginTop: -Spacing.two, marginBottom: Spacing.two + 4 },
-  planBody: { flexGrow: 1, justifyContent: 'space-between', gap: Spacing.two, paddingBottom: Spacing.two },
+  planRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingHorizontal: Spacing.three + 2, paddingVertical: Spacing.one },
+  /** Course 1 only: outlined in its own color, with the same lip an answer row has. */
+  planRowLead: {
+    paddingHorizontal: Spacing.three, paddingVertical: Spacing.two + 4, borderRadius: Radius.xl, borderCurve: 'continuous',
+    borderWidth: 2, borderBottomWidth: 2 + OPTION_LIP,
+  },
+  /** One column for every picture, so the names line up and the line below runs through the middles. */
+  planArt: { width: PLAN_ART, alignItems: 'center' },
+  planReason: { marginTop: Spacing.half, lineHeight: 18 },
+  planLink: { width: 2, height: Spacing.two + 4, marginLeft: Spacing.three + 2 + PLAN_ART / 2 - 1 },
+  planHead: { alignItems: 'center' },
+  planTitle: { textAlign: 'center', lineHeight: 38 },
+  planSub: { textAlign: 'center', marginTop: Spacing.one },
+  /** Heading, numbers and course list, spread across whatever height is left over. */
+  planBody: { flexGrow: 1, justifyContent: 'space-between', gap: Spacing.three, paddingBottom: Spacing.two },
   /** Opens the flex chain from the step down to its body. Paired with `fillsViewport` in
    *  onboarding.tsx, which is what gives this height to claim in the first place. */
   statementBody: { flexGrow: 1 },
@@ -1357,8 +1071,7 @@ const styles = StyleSheet.create({
    * tall screen gets the balance; the short screen is left precisely as it was found.
    */
   statementCentre: { justifyContent: 'center' },
-  planSummary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.four,
-    marginTop: Spacing.three, paddingVertical: Spacing.three, borderRadius: Radius.lg, borderWidth: StyleSheet.hairlineWidth },
+  planSummary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.five },
   planStat: { alignItems: 'center' },
   planDivider: { width: StyleSheet.hairlineWidth, height: 34 },
   /*
@@ -1374,7 +1087,7 @@ const styles = StyleSheet.create({
    * over and the extra space splits evenly above and below, which is a balanced screen rather
    * than a bottom-heavy one.
    */
-  chartCard: { borderRadius: Radius.lg, borderWidth: StyleSheet.hairlineWidth, padding: Spacing.three, gap: Spacing.one,
+  chartCard: { paddingHorizontal: Spacing.one, gap: Spacing.one,
     flexGrow: 1, flexShrink: 1, maxHeight: CHART_MAX_H + 96 },
   /** The plot itself: everything the card has left after Skill, Time and the legend. */
   chartPlot: { flexGrow: 1, flexShrink: 1, minHeight: CHART_MIN_H, maxHeight: CHART_MAX_H },
