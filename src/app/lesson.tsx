@@ -407,6 +407,7 @@ export default function Lesson() {
   const [showWhy, setShowWhy] = useState(false);
   /** The active deck card draws its own Atlas (card-deck.tsx cardDrawsAtlas), so the float hides. */
   const [deckAtlas, setDeckAtlas] = useState(false);
+  const [deckBack, setDeckBack] = useState(false);
   /** A mascot is drawn inside the step (lesson-atlas-presence), so the float must not draw one. */
   const [contentAtlas, setContentAtlas] = useState(false);
   /** Bumped by a tap on that in-content Atlas: it opens the float's tutor sheet. */
@@ -1606,6 +1607,7 @@ export default function Lesson() {
                  */
                 onExit={backAllowed ? previousScreen : undefined}
                 onAtlasCard={setDeckAtlas}
+                onBackShown={setDeckBack}
                 onFooterHeight={setDeckFooterH}
               />
             )}
@@ -1979,6 +1981,7 @@ export default function Lesson() {
             topic={lesson.title}
             context={atlasContext}
             hidden={!(atlasContext && !deckAtlas && !contentAtlas && norm?.kind !== 'vocab' && verdict === null && segmentBreak === null)}
+            quiet={deckBack}
             openKey={askAtlasKey}
           />
         </View>

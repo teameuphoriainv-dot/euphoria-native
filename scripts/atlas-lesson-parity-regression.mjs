@@ -36,6 +36,12 @@ assert.match(layout, /sheetAllowedDetents:\s*\[0\.72,\s*1\]/, 'lesson Atlas shee
 assert.match(lessonAtlasRoute, /from ['"]\.\/chat['"]/, 'the lesson sheet must reuse the one chat implementation');
 
 assert.match(lesson, /<LessonAtlasButton[^]*context=\{atlasContext\}/, 'every rendered lesson step must expose Atlas before an answer is submitted');
+// 24 Dec 2026: on the second card of a deck his greeting covered the Back button (personal-finance:4 and six more).
+const deck = read('src/components/mobile-lesson/card-deck.tsx');
+assert.match(deck, /useEffect\(\(\) => \{ onBackShown\?\.\(hasBack\); \}, \[hasBack, onBackShown\]\)/, 'the deck must say when its Back button is up');
+assert.match(deck, /useEffect\(\(\) => \(\) => onBackShown\?\.\(false\), \[onBackShown\]\)/, 'leaving a deck must let Atlas speak again');
+assert.match(lesson, /onBackShown=\{setDeckBack\}[^]*<LessonAtlasButton[^]*quiet=\{deckBack\}/, 'the lesson must keep his bubble off Back');
+assert.match(askAtlas, /promptVisible = !hidden && !quiet &&/, 'a quiet Atlas must not open his bubble');
 assert.match(lesson, /styles\.atlasFloat/, 'lesson Atlas must float over the lesson like the web tutor instead of squeezing the progress header');
 assert.match(askAtlas, /PROACTIVE_SHOW_AT_MS\s*=\s*1200/, 'proactive lesson prompts must wait for the step to settle');
 assert.match(askAtlas, /<AtlasSpeech[^]*delay=\{PROACTIVE_SHOW_AT_MS\}/, 'proactive prompts must reuse the verified Atlas typewriter animation');

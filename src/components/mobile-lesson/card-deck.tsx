@@ -110,6 +110,8 @@ export interface CardDeckProps {
   onExit?: () => void;
   /** Told whether the active card draws its own Atlas, so the lesson can hide its floating one. */
   onAtlasCard?: (drawsAtlas: boolean) => void;
+  /** Told whether this card shows Back, so Atlas keeps his bubble off it (personal-finance:4, 2026-12-24). */
+  onBackShown?: (shown: boolean) => void;
   /**
    * Told the height of the Back / Got it footer, so the lesson can float Ask-Atlas ABOVE it.
    *
@@ -121,7 +123,7 @@ export interface CardDeckProps {
   onFooterHeight?: (height: number) => void;
 }
 
-export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onFooterHeight }: CardDeckProps) {
+export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onBackShown, onFooterHeight }: CardDeckProps) {
   const reduced = useReducedMotion();
   /*
    * POSITION SURVIVES STEPPING BACK INTO THE DECK.
@@ -197,6 +199,8 @@ export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onFooterHeight
    */
   const alone = deck.cards.length === 1;
   const hasBack = !alone && (index > 0 || !!onExit);
+  useEffect(() => { onBackShown?.(hasBack); }, [hasBack, onBackShown]);
+  useEffect(() => () => onBackShown?.(false), [onBackShown]);
   useEffect(() => { if (footerH) onFooterHeight?.(footerH - (hasBack && backH ? backH + FOOTER_GAP : 0)); }, [footerH, backH, hasBack, onFooterHeight]);
 
   // A deck with no cards cannot happen: scripts/mobile-deck-audit.mjs fails the build on one. The

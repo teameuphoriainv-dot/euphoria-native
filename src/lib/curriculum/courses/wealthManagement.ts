@@ -5599,7 +5599,7 @@ const lessons: PathwayLesson[] = [
     ]),
 
     // Step 12, Drag and Sort
-    ds('Which one leaves you with the most money in one stock? Put that last.',[
+    ds('Which one leaves you with the least money in one stock? Put that first.',[
       'Sell it all today',
       'Sell most of it this year',
       'Sell a little for 3 years',

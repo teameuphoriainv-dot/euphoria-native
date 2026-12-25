@@ -81,6 +81,7 @@ strictEqual(/progressive\.finished/.test(component), false, 'a finished sum is d
 match(component, /\{moving \? null : <Button label="Continue"/, 'an answered question can be left with no way on');
 match(component, /scrollToEnd\(/, 'the reason can sit under Atlas on a short phone');
 match(component, /scrollTo\(\{ y: 0/, 'the next question can start behind the top bar');
+match(component, /<View style=\{styles\.asks\}>\s*<Atlas /, 'Atlas sits beside the title: floating, he covered the fourth answer and his hint bubble did too (personal-finance:13)');
 match(runner, /norm\.kind === 'progressiveCalc' \|\| norm\.kind === 'build'/, 'lesson runner does not dispatch the calculation scene');
 match(runner, /OWN_CTA_STEPS = new Set\(\[[^\]]*'build', 'progressiveCalc'/,
   'generic lesson footer can overlap the calculation CTA');

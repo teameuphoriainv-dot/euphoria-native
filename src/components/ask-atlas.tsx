@@ -102,10 +102,13 @@ export function AskAtlasButton({ topic, context }: { topic?: string; context?: A
 export function LessonAtlasButton({
   context,
   hidden = false,
+  quiet = false,
   openKey = 0,
 }: {
   topic: string;
   context: AtlasLessonContext;
+  /** Atlas stays, his bubble waits: a deck card with a Back button has that button where the bubble goes. */
+  quiet?: boolean;
   /** The step already shows Atlas (lesson-atlas-presence), so the float draws nothing. It stays
    *  mounted so that Atlas can still open this sheet: one mascot, same tutor. */
   hidden?: boolean;
@@ -125,7 +128,7 @@ export function LessonAtlasButton({
   const says = lessonAtlasProactivePrompt(context);
   const contextKey = lessonAtlasContextKey(context);
   const promptKey = `${contextKey}:${String(context.attempt.attempted)}:${String(context.attempt.wasCorrect)}:${String(context.recentMistakes.length)}:${String(speechCycle)}`;
-  const promptVisible = !hidden && Boolean(says) && !sheetOpen && hiddenPromptKey !== promptKey;
+  const promptVisible = !hidden && !quiet && Boolean(says) && !sheetOpen && hiddenPromptKey !== promptKey;
 
   useEffect(() => {
     if (!promptVisible) return;

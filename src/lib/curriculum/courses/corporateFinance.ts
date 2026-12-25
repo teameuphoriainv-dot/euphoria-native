@@ -1069,7 +1069,7 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'fillBlank',
-        sentence: 'To compare later money with money today, you shrink it by a ____ rate.',
+        sentence: 'To compare later money with money today, you shrink it by a ___ rate.',
         options: [
           'growth',
           'discount',
@@ -1414,7 +1414,7 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'fillBlank',
-        sentence: 'A company sells new shares, so every old slice gets smaller. That’s ____.',
+        sentence: 'A company sells new shares, so every old slice gets smaller. That’s ___.',
         options: [
           'dilution',
           'leverage',
@@ -1742,7 +1742,7 @@ const lessons: PathwayLesson[] = [
       },
       {
         type: 'fillBlank',
-        sentence: 'A share costs $40 and earns $2 a year. Its P/E is ____.',
+        sentence: 'A share costs $40 and earns $2 a year. Its P/E is ___.',
         options: [
           '20',
           '80',

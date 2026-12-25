@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { StyleSheet, View, type ScrollView } from 'react-native';
 import Animated, { FadeIn, FadeOut, useReducedMotion } from 'react-native-reanimated';
 
+import { Atlas } from '@/components/atlas';
 import { useLessonStepState } from '@/components/lesson-step-session';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
@@ -156,13 +157,20 @@ export function ProgressiveCalc({
   const paired = quiz.options.every((option) => option.length <= 14);
   return (
     <View style={styles.root}>
-      <ThemedText type="heading" style={styles.center}>{spec.title}</ThemedText>
-      {spec.instruction ? <ThemedText type="body" style={styles.center}>{spec.instruction}</ThemedText> : null}
-      {steps.length > 1 ? (
-        <ThemedText type="small" themeColor="mutedForeground" style={styles.center}>
-          {spec.instruction ? `${index + 1} of ${steps.length}` : `Step ${index + 1} of ${steps.length}`}
-        </ThemedText>
-      ) : null}
+      {/* Atlas asks, beside the title like on the matching board. The floating one stood on the fourth answer
+          and his hint bubble covered it (personal-finance:13, 14 and 16, 2026-12-24). */}
+      <View style={styles.asks}>
+        <Atlas size={52} expression="default" interactive={false} />
+        <View style={styles.speech}>
+          <ThemedText type="heading" accessibilityRole="header">{spec.title}</ThemedText>
+          {spec.instruction ? <ThemedText type="body">{spec.instruction}</ThemedText> : null}
+          {steps.length > 1 ? (
+            <ThemedText type="small" themeColor="mutedForeground">
+              {spec.instruction ? `${index + 1} of ${steps.length}` : `Step ${index + 1} of ${steps.length}`}
+            </ThemedText>
+          ) : null}
+        </View>
+      </View>
 
       <Animated.View
         key={index}
@@ -223,6 +231,8 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
   },
   center: { textAlign: 'center' },
+  asks: { flexDirection: 'row', alignItems: 'center', gap: 12, width: '100%' },
+  speech: { flex: 1, gap: 4 },
   stack: { gap: 10 },
   walkthroughCard: {
     minHeight: 68,
