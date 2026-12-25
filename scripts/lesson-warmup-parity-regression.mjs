@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+import { COURSES, loadCourseLessons as loadAuthoredLessons } from '../src/lib/curriculum/courseIndex.ts';
 import {
   buildRecallQuiz,
   completedLessonNumbers,
@@ -33,4 +34,32 @@ assert.equal(recall.length, 2, 'warmup must cap recall at two questions');
 assert.ok(recall.every((question) => question.fromLesson < 5), 'warmup must only draw from earlier completed lessons');
 assert.deepEqual(recall, await buildRecallQuiz('investing-fundamentals', 5, [1, 2, 3, 4, 8]), 'warmup selection must be deterministic');
 
-console.log('lesson warmup parity regression: passed');
+/*
+ * EVERY LESSON, ALONE. Each one is recalled as the only lesson finished, so a bad question cannot hide
+ * behind a better neighbour, and by four later lessons, because each picks its own two.
+ */
+const silent = [], hidden = [], long = [], broken = [];
+let most = 0;
+for (const course of COURSES) {
+  const authored = await loadAuthoredLessons(course.id);
+  for (const { num, challenge } of authored) {
+    const old = new Set((challenge ?? []).map((question) => question.question));
+    const asked = (await Promise.all([1, 2, 3, 4].map((later) => buildRecallQuiz(course.id, num + later, [num])))).flat();
+    const key = `${course.id}:${num}`;
+    if (!asked.length) silent.push(key);
+    for (const { question, options, correct } of asked) {
+      const words = [question, ...options].join(' ').split(/\s+/).length;
+      most = Math.max(most, words);
+      if (words > 85) long.push(`${key} (${words} words)`);
+      if (old.has(question)) hidden.push(key);
+      if (options.length < 2 || new Set(options).size !== options.length || !options[correct]) broken.push(key);
+    }
+  }
+}
+const some = (list) => `${new Set(list).size}: ${[...new Set(list)].slice(0, 12).join(', ')}`;
+assert.ok(!silent.length, `lessons that leave nothing to recall, ${some(silent)}`);
+assert.ok(!hidden.length, `lessons recalled with the round no learner sees, ${some(hidden)}`);
+assert.ok(!long.length, `recall questions too long for a small phone, ${some(long)}`);
+assert.ok(!broken.length, `recall questions without one real answer, ${some(broken)}`);
+
+console.log(`lesson warmup parity regression: passed (all 300 lessons, the longest question is ${most} words)`);
