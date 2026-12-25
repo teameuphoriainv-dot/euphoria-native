@@ -41,7 +41,10 @@ const CHAR_MS = 26;
  */
 const HAPTIC_EVERY_N_CHARS = 5;
 
-export function Typewriter({ text, delay = 0, style, skipKey = 0 }: { text: string; delay?: number; style?: object; skipKey?: number }) {
+/** See `maxGrowth` below. */
+export const BUBBLE_GROWTH = 1.4;
+
+export function Typewriter({ text, delay = 0, style, skipKey = 0, maxGrowth }: { text: string; delay?: number; style?: object; skipKey?: number; maxGrowth?: number }) {
   const reduced = useReducedMotion();
   const [n, setN] = useState(reduced ? text.length : 0);
 
@@ -89,9 +92,9 @@ export function Typewriter({ text, delay = 0, style, skipKey = 0 }: { text: stri
    * whatever the animation has reached.
    */
   return (
-    <ThemedText type="bodyMedium" accessibilityLabel={text} style={[styles.line, style]}>
+    <ThemedText type="bodyMedium" accessibilityLabel={text} maxFontSizeMultiplier={maxGrowth} style={[styles.line, style]}>
       {text.slice(0, n)}
-      <ThemedText style={styles.untyped}>{text.slice(n)}</ThemedText>
+      <ThemedText maxFontSizeMultiplier={maxGrowth} style={styles.untyped}>{text.slice(n)}</ThemedText>
     </ThemedText>
   );
 }
@@ -105,6 +108,7 @@ export function AtlasSpeech({
   textStyle,
   tailAlign = 'left',
   skipKey = 0,
+  maxGrowth,
 }: {
   text: string;
   delay?: number;
@@ -122,6 +126,9 @@ export function AtlasSpeech({
    *  question in one), and swallowing those taps would break controls to fix a pace. The owning
    *  screen decides what a tap means and bumps this. */
   skipKey?: number;
+  /** The most the text may grow with the phone's text size. Only for a bubble in a space of fixed
+   *  height, where it would otherwise climb over the title: pass BUBBLE_GROWTH there. */
+  maxGrowth?: number;
 }) {
   const theme = useTheme();
   const reduced = useReducedMotion();
@@ -144,7 +151,7 @@ export function AtlasSpeech({
   return (
     <Animated.View style={[{ maxWidth }, style]}>
       <View style={[styles.bubble, { backgroundColor: theme.card, borderColor: theme.border }]}>
-        <Typewriter text={text} delay={delay + 180} style={textStyle} skipKey={skipKey} />
+        <Typewriter text={text} delay={delay + 180} style={textStyle} skipKey={skipKey} maxGrowth={maxGrowth} />
       </View>
       <View style={[styles.tailWrap, tail === 'right' ? styles.tailBeside : tailAlign === 'center' ? styles.tailCenter : tailAlign === 'right' ? styles.tailRight : styles.tailLeft, tail === 'bottom' ? styles.tailBottom : tail === 'top' ? styles.tailTop : null]}>
         <Svg width={18} height={11} viewBox="0 0 18 11">

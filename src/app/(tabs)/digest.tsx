@@ -22,7 +22,7 @@ import { UIcon } from '@/components/ui-icon';
 import { AtlasScene, SCENE_OBJECT } from '@/components/art/atlas-scene';
 import { BlockArt, CleanIcon } from '@/components/art/block-art';
 import { Atlas } from '@/components/atlas';
-import { AtlasSpeech } from '@/components/atlas-speech';
+import { AtlasSpeech, BUBBLE_GROWTH } from '@/components/atlas-speech';
 import { SlabButton } from '@/components/ui/button';
 import { BottomTabInset, Fonts, FontSize, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import {
@@ -75,7 +75,7 @@ function TodayGuide({ post, width }: { post: ExtraPost; width: number }) {
         <View style={styles.todayAtlas}>
           <Atlas size={76} expression="happy" idle />
           <View style={styles.todayBubble} pointerEvents="none">
-            <AtlasSpeech text={`Got ${String(post.readMinutes)} minutes? Read this one!`} delay={350} maxWidth={190} />
+            <AtlasSpeech text={`Got ${String(post.readMinutes)} minutes? Read this one!`} delay={350} maxWidth={190} maxGrowth={BUBBLE_GROWTH} />
           </View>
         </View>
       </View>
