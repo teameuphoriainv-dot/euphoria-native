@@ -18,6 +18,8 @@
  * MOTION. The bar slides in with withTiming + Ease.out over BAR_IN_MS: it is UI, not a character or
  * a reward, so it gets no spring and no overshoot (AGENTS.md). The XP chip fades in XP_AFTER_MS later
  * as its own beat. Under Reduce Motion the bar is simply there and the chip shows with no delay.
+ * It LEAVES the way it came, down past the bottom edge. It used to be there one frame and gone the next,
+ * which on a phone read as the screen flashing at every Continue and Try again (owner, 2026-12-24).
  *
  * ACCESSIBILITY (CONSTITUTION 5.10): every action is a button of at least 44pt, the verdict is
  * announced when it changes, and the verdict is said in words and an icon, never by hue alone.
@@ -25,6 +27,8 @@
 import { useEffect, useRef } from 'react';
 import { AccessibilityInfo, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
+  Easing,
+  Keyframe,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -55,6 +59,13 @@ const TARGET = 44;
  * slide from.
  */
 const UNMEASURED_OFFSET = 600;
+
+/** Farther than any bar is tall, so it is always fully off the screen when it is removed. */
+const LEAVE_PT = 280;
+const leave = new Keyframe({
+  0: { transform: [{ translateY: 0 }] },
+  100: { transform: [{ translateY: LEAVE_PT }], easing: Easing.in(Easing.quad) },
+}).duration(Duration.exit);
 
 export type LessonCheckBarProps = {
   /** Null hides the bar and the footer underneath shows as normal. */
@@ -167,6 +178,9 @@ export function LessonCheckBar({
   const tone = LessonColors[VERDICT_TONE[verdict]];
 
   return (
+    // Two layers, because the way in is a style and the way out is a layout animation, and both move
+    // the same thing: on one view the second would start from wherever the first left off.
+    <Animated.View exiting={reduced ? undefined : leave} style={styles.dock} pointerEvents="box-none">
     <Animated.View
       onLayout={onLayout}
       // No accessibilityLiveRegion: the effect above already announces the verdict, and a live
@@ -211,15 +225,13 @@ export function LessonCheckBar({
         </View>
       )}
     </Animated.View>
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
+  dock: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   bar: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
     backgroundColor: LessonColors.cardElevated,
     borderTopWidth: 2,
     paddingTop: 16,

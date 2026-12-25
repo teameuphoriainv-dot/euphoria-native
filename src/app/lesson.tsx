@@ -116,8 +116,8 @@ import { IAP_ENABLED } from '@/lib/purchases';
 import { dismissalOfferAvailable } from '@/lib/dismissal-offer';
 import { trialRewardAvailable } from '@/lib/trial-reward';
 import { semanticMotionForLessonStep } from '@/lib/semantic-motion';
-import { MAX_TRIES, fillBlankFitsTwo, fillBlankSlot, firstTryCounts, pickAnswerLayout, type Verdict } from '@/lib/answer-layout';
-import { pageExit } from '@/shared/motion/page-turn';
+import { BAR_IN_MS, MAX_TRIES, fillBlankFitsTwo, fillBlankSlot, firstTryCounts, pickAnswerLayout, type Verdict } from '@/lib/answer-layout';
+import { PAGE_EXIT_MS, pageExit } from '@/shared/motion/page-turn';
 import { SemanticMotion } from '@/shared/motion/semantic-motion';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { Duration } from '@/shared/motion/tokens';
@@ -2000,9 +2000,16 @@ export default function Lesson() {
 
       {/* Choice steps show Check once something is picked; once checked, the bar replaces it. */}
       {footerShown ? (
-        <View style={styles.footer} onLayout={(e) => setFooterH(e.nativeEvent.layout.height)}>
+        <Animated.View
+          // Check stays put until the verdict bar has covered it. Taken away first, it left the bottom of
+          // the screen empty for as long as the phone took to draw the bar. Every other footer turns with
+          // its page, so a step's own Finish and the next screen's Continue are never up together.
+          entering={reducedMotion || isChoice ? undefined : FadeIn.delay(PAGE_EXIT_MS).duration(PAGE_EXIT_MS)}
+          exiting={reducedMotion ? undefined : isChoice ? FadeOut.delay(BAR_IN_MS + PAGE_EXIT_MS).duration(PAGE_EXIT_MS) : pageExit}
+          style={styles.footer}
+          onLayout={(e) => setFooterH(e.nativeEvent.layout.height)}>
           <SlabButton label={ctaLabel} full disabled={ctaDisabled} onPress={advance} />
-        </View>
+        </Animated.View>
       ) : null}
 
       {/*
