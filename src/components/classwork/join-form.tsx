@@ -2,7 +2,7 @@
  * Join a class: type the code, SEE whose class it is, then join. The class is shown first because
  * one wrong letter can be somebody else's class, and joining is what lets a teacher see your work.
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, StyleSheet, TextInput, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
@@ -20,16 +20,21 @@ export function JoinForm({ onJoined }: { onJoined?: () => void }) {
   const [found, setFound] = useState<FoundClass | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** The code on screen. A slow answer about an older one is dropped, or the wrong class would show. */
+  const latest = useRef('');
 
   const look = (typed: string) => {
     const next = typed.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, CODE_LENGTH);
+    latest.current = next;
     setCode(next);
     setFound(null);
     setError(null);
+    setBusy(false);
     if (next.length < CODE_LENGTH) return;
     setBusy(true);
     lookupClass(next)
       .then((c) => {
+        if (latest.current !== next) return;
         Keyboard.dismiss();
         if (!c) setError('No class uses that code. Check it with your teacher.');
         else if (c.alreadyIn) setError('You are already in this class.');
@@ -37,8 +42,8 @@ export function JoinForm({ onJoined }: { onJoined?: () => void }) {
         else if (c.full) setError('This class is full.');
         else setFound(c);
       })
-      .catch((e: unknown) => { setError(readable(e)); })
-      .finally(() => { setBusy(false); });
+      .catch((e: unknown) => { if (latest.current === next) setError(readable(e)); })
+      .finally(() => { if (latest.current === next) setBusy(false); });
   };
 
   const join = () => {
