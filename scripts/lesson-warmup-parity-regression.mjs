@@ -39,6 +39,7 @@ assert.deepEqual(recall, await buildRecallQuiz('investing-fundamentals', 5, [1, 
  * behind a better neighbour, and by four later lessons, because each picks its own two.
  */
 const silent = [], hidden = [], long = [], broken = [];
+const seat = [0, 0, 0, 0];
 let most = 0;
 for (const course of COURSES) {
   const authored = await loadAuthoredLessons(course.id);
@@ -48,6 +49,7 @@ for (const course of COURSES) {
     const key = `${course.id}:${num}`;
     if (!asked.length) silent.push(key);
     for (const { question, options, correct } of asked) {
+      if (options.length === 4) seat[correct] += 1;
       const words = [question, ...options].join(' ').split(/\s+/).length;
       most = Math.max(most, words);
       if (words > 85) long.push(`${key} (${words} words)`);
@@ -61,5 +63,6 @@ assert.ok(!silent.length, `lessons that leave nothing to recall, ${some(silent)}
 assert.ok(!hidden.length, `lessons recalled with the round no learner sees, ${some(hidden)}`);
 assert.ok(!long.length, `recall questions too long for a small phone, ${some(long)}`);
 assert.ok(!broken.length, `recall questions without one real answer, ${some(broken)}`);
+assert.ok(Math.max(...seat) / seat.reduce((a, b) => a + b, 0) < 0.3, `the right answer sits in one place too often: of four seats it takes them ${seat.join(', ')} times`);
 
 console.log(`lesson warmup parity regression: passed (all 300 lessons, the longest question is ${most} words)`);

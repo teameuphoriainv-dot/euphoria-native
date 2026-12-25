@@ -34,6 +34,22 @@ export function completedLessonNumbers(courseId: string, completedLessonIds: str
 }
 
 /**
+ * The answers in a mixed order, the website's way (warmupRecall.ts there). The authors put the right one
+ * first or second nearly every time, and the lesson's own screens mix them, so a warmup that did not
+ * could be passed without reading. Seeded like pickIndices, so opening it again shows the same order.
+ */
+function mixed({ question, options, correct }: Asked, seed: number): Asked {
+  const order = options.map((_, index) => index);
+  let state = [...question].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 233280, seed * 7919);
+  for (let index = order.length - 1; index > 0; index--) {
+    state = (state * 9301 + 49297) % 233280;
+    const other = Math.floor((state / 233280) * (index + 1));
+    [order[index], order[other]] = [order[other], order[index]];
+  }
+  return { question, options: order.map((index) => options[index]), correct: order.indexOf(correct) };
+}
+
+/**
  * The questions to recall a lesson with, by the website's rule (warmupRecall.ts there): the ones the
  * learner answered inside it, so the warmup never asks about something the lesson did not say. A
  * hands-on lesson keeps its own list, and a story lesson its own questions.
@@ -73,9 +89,7 @@ export async function buildRecallQuiz(
       if (!question?.question || !question.options?.length) continue;
       if (!(question.correct >= 0 && question.correct < question.options.length)) continue;
       pool.push({
-        question: question.question,
-        options: question.options,
-        correct: question.correct,
+        ...mixed(question, currentLesson),
         fromLesson: lesson.num,
         fromTitle: lesson.title,
       });
