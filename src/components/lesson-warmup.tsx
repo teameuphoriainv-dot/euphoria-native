@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated';
 
@@ -6,6 +6,7 @@ import { SlabButton } from '@/components/ui/button';
 import { Atlas } from '@/components/atlas';
 import { PixelSceneView } from '@/components/pixel-scene-view';
 import { AtlasSpeech } from '@/components/atlas-speech';
+import { useOverflowHint } from '@/components/mobile-lesson/parts/overflow-hint';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
 import { SHORT_PHONE } from '@/constants/lesson-design';
@@ -41,7 +42,8 @@ export function LessonWarmup({
   const theme = useTheme();
   const reduced = useReducedMotion();
   const { width, height } = useWindowDimensions();
-  const scroller = useRef<ScrollView>(null);
+  const { ref: scroller, overflows, onLayout, onContentSizeChange } = useOverflowHint();
+  const short = height < SHORT_PHONE;
   /* THE LESSON'S OWN OPENING SCENE, where it has one (lib/pixel/scenes). Every lesson used to open
      on the same flame; a lesson with art opens on a picture of what it teaches. Whole-number scale
      only, so art pixels stay on whole points: 4 on every current iPhone, 3 if the 24pt gutters
@@ -108,16 +110,20 @@ export function LessonWarmup({
          * SCROLLS, like every other question. As a plain centred View a long question ran off both ends
          * on a 375pt phone: its first line sat under the header, the last answer and Next were below the
          * screen, and nothing could be scrolled to (corporate-finance:15, behavioral-finance:20, 2026-12-24).
-         * Keyed per question, so the second one starts at its top.
+         * Keyed per question, so the second one starts at its top. The longest still run past the fold, so
+         * the scroll bar shows and flashes, and a short phone closes the empty gaps and uses its full width.
          */
         <ScrollView
           key={`recall-${String(beat)}`}
           ref={scroller}
           style={styles.recallScroll}
-          contentContainerStyle={[styles.recallPage, height < SHORT_PHONE && styles.recallPageShort]}
-          showsVerticalScrollIndicator={false}>
+          contentContainerStyle={[styles.recallPage, short && styles.recallPageShort]}
+          showsVerticalScrollIndicator={overflows}
+          indicatorStyle="white"
+          onLayout={onLayout}
+          onContentSizeChange={onContentSizeChange}>
         <Animated.View entering={enter} style={styles.recall}>
-          <View style={styles.beats}>
+          <View style={[styles.beats, short && styles.beatsShort]}>
             {available.map((_question, index) => (
               <View
                 key={index}
@@ -135,9 +141,9 @@ export function LessonWarmup({
           <ThemedText type="small" themeColor="mutedForeground" style={styles.source}>
             From lesson {current.fromLesson}: {current.fromTitle}
           </ThemedText>
-          <ThemedText type="heading" style={styles.question}>{current.question}</ThemedText>
+          <ThemedText type="heading" style={[styles.question, short && styles.questionShort]}>{current.question}</ThemedText>
 
-          <View style={styles.options}>
+          <View style={[styles.options, short && styles.optionsShort]}>
             {current.options.map((option, index) => {
               const isCorrect = index === current.correct;
               const chosen = picked === index;
@@ -161,7 +167,7 @@ export function LessonWarmup({
                   scaleTo={0.97}
                   disabled={answered}
                   onPress={() => setPicked(index)}
-                  style={[styles.option, { borderColor, backgroundColor }, answered && !isCorrect && !chosen && styles.mutedOption]}
+                  style={[styles.option, short && styles.optionShort, { borderColor, backgroundColor }, answered && !isCorrect && !chosen && styles.mutedOption]}
                   accessibilityRole="button"
                   accessibilityLabel={option}
                   accessibilityState={{ selected: chosen, disabled: answered }}>
@@ -210,14 +216,18 @@ const styles = StyleSheet.create({
   buttonText: { color: '#FFFFFF' },
   recallScroll: { alignSelf: 'stretch', flex: 1 },
   recallPage: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 40 },
-  recallPageShort: { paddingVertical: 16 },
+  recallPageShort: { paddingHorizontal: 16, paddingVertical: 8 },
   recall: { width: '100%', maxWidth: 576, alignItems: 'center' },
   beats: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 20 },
+  beatsShort: { marginBottom: 10 },
   beat: { height: 6, borderRadius: 999 },
   source: { textAlign: 'center', marginBottom: 8 },
   question: { textAlign: 'center', fontSize: 20, lineHeight: 28, marginBottom: 24 },
+  questionShort: { marginBottom: 14 },
   options: { width: '100%', gap: 10 },
+  optionsShort: { gap: 8 },
   option: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 16, paddingVertical: 14, borderRadius: 16, borderWidth: 1 },
+  optionShort: { minHeight: 48, paddingHorizontal: 12, paddingVertical: 9 },
   optionText: { flex: 1, color: '#F1EFF5', fontSize: 15, lineHeight: 21 },
   mutedOption: { opacity: 0.5 },
   feedback: { width: '100%', alignItems: 'center', marginTop: 20 },

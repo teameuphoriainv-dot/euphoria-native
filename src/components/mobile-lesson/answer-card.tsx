@@ -4,7 +4,7 @@
  * by line, whether they got there or asked.
  */
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
 
 import { Atlas } from '@/components/atlas';
@@ -12,7 +12,7 @@ import { useLessonStepState } from '@/components/lesson-step-session';
 import { CLIP_MUTED } from '@/components/mobile-lesson/clickthrough/pixel-stage';
 import { useOverflowHint } from '@/components/mobile-lesson/parts/overflow-hint';
 import { ThemedText } from '@/components/themed-text';
-import { LessonColors, LessonTypography } from '@/constants/lesson-design';
+import { LessonColors, LessonTypography, SHORT_PHONE } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
 import { feedback } from '@/lib/feedback';
 import * as Haptics from '@/lib/haptics';
@@ -30,6 +30,8 @@ export function AnswerCard({ spec, onWorked }: { spec: AnswerSpec; onWorked: () 
   /** The answer on screen has been marked wrong; typing again clears that. */
   const [wrong, setWrong] = useState(false);
   const { ref, overflows, onLayout, onContentSizeChange } = useOverflowHint();
+  /** A hint under a four-line question pushed Check behind the main button on an iPhone SE (personal-finance:7). */
+  const short = useWindowDimensions().height < SHORT_PHONE;
 
   const press = (key: string) => {
     void Haptics.selectionAsync();
@@ -48,7 +50,7 @@ export function AnswerCard({ spec, onWorked }: { spec: AnswerSpec; onWorked: () 
   const label = end === 'right' ? 'You got it' : end ? 'Here’s how' : wrong ? 'Not quite' : 'Your turn';
 
   return (
-    <ScrollView ref={ref} style={styles.root} contentContainerStyle={styles.wrap} scrollEnabled={overflows} showsVerticalScrollIndicator={overflows} indicatorStyle="white" onLayout={onLayout} onContentSizeChange={onContentSizeChange}>
+    <ScrollView ref={ref} style={styles.root} contentContainerStyle={[styles.wrap, short && styles.wrapShort]} scrollEnabled={overflows} showsVerticalScrollIndicator={overflows} indicatorStyle="white" onLayout={onLayout} onContentSizeChange={onContentSizeChange}>
       <View style={styles.says}>
         <Atlas size={52} expression={end === 'right' ? 'proud' : wrong ? 'oops' : 'default'} interactive={false} celebrate={end === 'right'} />
         <View style={styles.speech}>
@@ -69,11 +71,11 @@ export function AnswerCard({ spec, onWorked }: { spec: AnswerSpec; onWorked: () 
         </Animated.View>
       ) : (
         <>
-          <View style={[styles.box, wrong && styles.boxWrong]} accessible accessibilityRole="text" accessibilityLabel={text ? `Your answer: ${shown(text, spec.unit)}` : 'No answer yet'}>
+          <View style={[styles.box, short && styles.boxShort, wrong && styles.boxWrong]} accessible accessibilityRole="text" accessibilityLabel={text ? `Your answer: ${shown(text, spec.unit)}` : 'No answer yet'}>
             <ThemedText style={[styles.answer, !text && styles.empty]} maxFontSizeMultiplier={1.2}>{shown(text || '0', spec.unit)}</ThemedText>
           </View>
           {hint ? <ThemedText style={styles.hint} accessibilityLiveRegion="polite" maxFontSizeMultiplier={1.4}>{hint}</ThemedText> : null}
-          <View style={styles.pad}>
+          <View style={[styles.pad, short && styles.padShort]}>
             {KEYS.map((row, i) => (
               <View key={i} style={styles.row}>
                 {row.map((k) => (
@@ -96,6 +98,7 @@ export function AnswerCard({ spec, onWorked }: { spec: AnswerSpec; onWorked: () 
 const styles = StyleSheet.create({
   root: { flex: 1, width: '100%' },
   wrap: { flexGrow: 1, justifyContent: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 4 },
+  wrapShort: { gap: 6, paddingVertical: 0 },
   says: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   speech: { flex: 1 },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 24 },
@@ -106,11 +109,13 @@ const styles = StyleSheet.create({
   line: { ...LessonTypography.bodyMedium, lineHeight: 22, color: LessonColors.text },
   note: { ...LessonTypography.small, marginTop: 4, color: CLIP_MUTED },
   box: { alignSelf: 'center', minWidth: 170, paddingHorizontal: 20, paddingVertical: 4, alignItems: 'center', borderBottomWidth: 3, borderBottomColor: LessonColors.accent },
+  boxShort: { paddingVertical: 0 },
   boxWrong: { borderBottomColor: LessonColors.destructive },
   answer: { ...LessonTypography.display, color: LessonColors.text, fontVariant: ['tabular-nums'] },
   empty: { color: LessonColors.mutedForeground },
   hint: { ...LessonTypography.small, textAlign: 'center', color: LessonColors.warning },
   pad: { alignSelf: 'center', width: '100%', maxWidth: 320, gap: 6 },
+  padShort: { gap: 4 },
   row: { flexDirection: 'row', gap: 6 },
   cell: { flex: 1 },
   key: { height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: Radius.md, backgroundColor: LessonColors.backgroundSelected },
