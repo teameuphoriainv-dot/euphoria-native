@@ -88,6 +88,11 @@ assert.match(read('src/app/settings/[section].tsx'), /deleteProfile\(\);\s*forge
 assert.match(read('src/lib/entitlement.ts'), /closedLessons\.includes\(lesson\)\)[^\n]*closed-by-teacher[^\n]*\n\s*if \(s\.isPro\)/, 'a lesson a teacher closed must stay closed for Pro too');
 assert.match(read('src/lib/classwork/index.ts'), /multiRemove\(keys\.filter\(\(k\) => k\.startsWith\(DRAFT\)\)\)/, 'deleting an account must also delete half-written quizzes');
 assert.match(read('src/lib/auth.ts'), /@euphoria\.local/, 'a username from a teacher can no longer sign in');
+const auth = read('src/app/auth.tsx');
+assert.match(read('src/app/classwork/index.tsx'), /mode: 'signin', next: 'classwork'/, 'signing in from My class must say where to come back to');
+assert.match(auth, /params\.next === 'classwork'\) router\.dismissTo\('\/classwork'/, 'a student who signs in from My class must land back in it, not on Home');
+assert.ok(auth.indexOf('{authError && (') > auth.indexOf('secureTextEntry'), 'a wrong password must say so even where the Apple and Google buttons are missing');
+assert.match(read('src/components/classwork/join-form.tsx'), /if \(latest\.current !== next\) return;/, 'a slow answer about an old code could show one class and join another');
 assert.match(read('src/app/you.tsx'), /route: '\/classwork'/, 'no way to reach classwork from Settings');
 
 console.log(`classwork regression: PASS (${cases.length} cases)`);

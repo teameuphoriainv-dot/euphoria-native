@@ -23,7 +23,7 @@ export function Question({
   number?: number;
 }) {
   const theme = useTheme();
-  const input = [styles.input, { color: theme.text, backgroundColor: theme.card }];
+  const paint = { color: theme.text, backgroundColor: theme.card };
   const right = answer && rightAnswer(q, answer);
   const verdict = grade && (grade.earned === null ? 'Your teacher is reading this one' : `${String(grade.earned)} of ${String(grade.max)} ${grade.max === 1 ? 'point' : 'points'}`);
   return (
@@ -65,11 +65,11 @@ export function Question({
         </View>
       ) : q.type === 'written' ? (
         <TextInput accessibilityLabel={q.prompt} value={String(value ?? '')} onChangeText={onChange} multiline maxLength={8000}
-          placeholder="Write your answer" placeholderTextColor={theme.mutedForeground} textAlignVertical="top" style={[input, styles.long]} />
+          placeholder="Write your answer" placeholderTextColor={theme.mutedForeground} textAlignVertical="top" style={[styles.input, styles.long, paint]} />
       ) : (
         <TextInput accessibilityLabel={q.prompt} value={String(value ?? '')} onChangeText={onChange} maxLength={300} autoCorrect={false}
           keyboardType={q.type === 'number' ? 'numbers-and-punctuation' : 'default'} returnKeyType="done"
-          placeholder={q.type === 'number' ? 'Type a number' : 'Type your answer'} placeholderTextColor={theme.mutedForeground} style={input} />
+          placeholder={q.type === 'number' ? 'Type a number' : 'Type your answer'} placeholderTextColor={theme.mutedForeground} style={[styles.input, paint]} />
       )}
 
       {verdict && <ThemedText type="smallBold" style={{ color: grade.correct === false ? theme.destructive : grade.correct ? theme.success : theme.mutedForeground }}>{verdict}</ThemedText>}

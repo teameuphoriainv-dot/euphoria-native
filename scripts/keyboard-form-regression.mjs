@@ -55,7 +55,7 @@ requires(
 );
 requires(
   auth,
-  /accessibilityLabel="Email"[\s\S]*?returnKeyType=\{AUTH_ENABLED \? 'next' : 'done'\}/,
+  /accessibilityLabel=(?:"Email"|\{emailLabel\})[\s\S]*?returnKeyType=\{AUTH_ENABLED \? 'next' : 'done'\}/,
   'the email return key must advance to password when accounts are enabled',
 );
 requires(

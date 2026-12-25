@@ -116,7 +116,7 @@ export default function MyClass() {
               <ThemedText type="title" style={styles.center}>Sign in to see your class</ThemedText>
               <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>Use the same login you use on the website, or the username your teacher gave you.</ThemedText>
             </View>
-            <SlabButton label="Sign in" tone="neutral" full onPress={() => router.push({ pathname: '/auth', params: { mode: 'signin' } })} />
+            <SlabButton label="Sign in" tone="neutral" full onPress={() => router.push({ pathname: '/auth', params: { mode: 'signin', next: 'classwork' } })} />
           </>
         ) : !view ? (
           error ? (

@@ -91,6 +91,11 @@ export default function Auth() {
    */
   const landing = (): string =>
     backToPaywall ? '/onboarding?step=paywall&firstRun=1' : firstRunDoneAt ? '/(tabs)/home' : '/start';
+  /** A student who came from My class goes back to it, so their work is the next thing they see. */
+  const leave = () => {
+    if (params.next === 'classwork') router.dismissTo('/classwork' as never);
+    else router.replace(landing() as never);
+  };
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   /** null until the OS answers. The Apple button renders only on `true` — an iPad on iOS 12 or an
@@ -110,7 +115,8 @@ export default function Auth() {
   const passwordRef = useRef<TextInput>(null);
   // `?mode=signin` comes from the classwork page, where the student already has a login.
   const [mode, setMode] = useState<'signup' | 'signin'>(params.mode === 'signin' ? 'signin' : 'signup');
-  const emailLabel = mode === 'signin' && AUTH_ENABLED ? 'Email or username' : 'Email';
+  const signingIn = mode === 'signin' && AUTH_ENABLED;
+  const emailLabel = signingIn ? 'Email or username' : 'Email';
   const [pending, setPending] = useState(false);
   /** A non-error message, e.g. "check your inbox". Kept apart from authError so a success is not
    *  painted in the destructive colour. */
@@ -155,7 +161,7 @@ export default function Auth() {
     signIn();
     // A brand new account gets one concrete thing to do; a returning user signing back in must
     // never see it. The stamp lives on the profile, so it survives a relaunch.
-    router.replace(landing() as never);
+    leave();
   };
 
   /**
@@ -253,7 +259,7 @@ export default function Auth() {
     }
     setAuthError(null);
     signIn();
-    router.replace(landing() as never);
+    leave();
   };
 
   /** Reset link. Reports success even for an unknown address, on purpose: see sendPasswordReset. */
@@ -292,7 +298,7 @@ export default function Auth() {
     if (h && !useApp.getState().profile.handle) patch.handle = h;
     setProfile(patch);
     signIn();
-    router.replace(landing() as never);
+    leave();
   };
 
   /** Shared by both providers. `null` back means the user cancelled — that is not an error and
@@ -356,7 +362,7 @@ export default function Auth() {
         <RiseIn>
           <View style={styles.head}>
             <Atlas size={72} expression="happy" interactive={false} idle />
-            <ThemedText type="title" style={styles.title}>Create your free profile</ThemedText>
+            <ThemedText type="title" style={styles.title}>{signingIn ? 'Sign in' : 'Create your free profile'}</ThemedText>
             {/*
               * "Save your streak, XP, and learning plan." WAS FALSE, and false on the screen where a
               * user decides whether to trust this app. Nothing on this screen saves anything
@@ -402,21 +408,19 @@ export default function Auth() {
                 <ActivityIndicator size="small" color={theme.mutedForeground} />
               </View>
             )}
-            {authError && (
-              <ThemedText type="small" style={[styles.authError, { color: theme.destructive }]}>
-                {authError}
-              </ThemedText>
-            )}
           </RiseIn>
         )}
 
         <RiseIn delay={160}>
-          <View style={styles.orRow}>
-            <View style={[styles.line, { backgroundColor: theme.border }]} />
-            <ThemedText type="small" themeColor="mutedForeground">OR</ThemedText>
-            <View style={[styles.line, { backgroundColor: theme.border }]} />
-          </View>
-          <TextInput
+          {(appleOk || GOOGLE_ENABLED) && (
+            <View style={styles.orRow}>
+              <View style={[styles.line, { backgroundColor: theme.border }]} />
+              <ThemedText type="small" themeColor="mutedForeground">OR</ThemedText>
+              <View style={[styles.line, { backgroundColor: theme.border }]} />
+            </View>
+          )}
+          {/* Only a new account needs a name. */}
+          {!signingIn && <TextInput
             value={name}
             onChangeText={setName}
             placeholder="Your name"
@@ -428,7 +432,7 @@ export default function Auth() {
             inputAccessoryViewID={Platform.OS === 'ios' ? PROFILE_CREATE_KEYBOARD_ACCESSORY_ID : undefined}
             onSubmitEditing={() => emailRef.current?.focus()}
             style={[styles.input, { borderColor: theme.border, color: theme.text, backgroundColor: theme.card, marginBottom: Spacing.two }]}
-          />
+          />}
           <TextInput
             ref={emailRef}
             value={email}
@@ -489,6 +493,13 @@ export default function Auth() {
               </View>
             </InputAccessoryView>
           ) : null}
+          {/* Under the fields, not under the Apple and Google buttons: where those are missing, a wrong
+              password said nothing at all. */}
+          {authError && (
+            <ThemedText type="small" accessibilityLiveRegion="polite" style={[styles.authError, { color: theme.destructive }]}>
+              {authError}
+            </ThemedText>
+          )}
           {notice ? (
             <ThemedText type="small" themeColor="mutedForeground" style={{ marginTop: Spacing.two }}>
               {notice}
