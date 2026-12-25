@@ -170,6 +170,8 @@ function AccountSection({ forceBillingIssue = false }: { forceBillingIssue?: boo
   const atlasLeft = useApp((s) => s.atlasLeft());
   const planTier = useTier();
   const lessonUsed = useFreeLessonUsed();
+  const perfHud = useApp((s) => s.perfHud);
+  const setPerfHud = useApp((s) => s.setPerfHud);
 
   return (
     <>
@@ -369,7 +371,9 @@ function AccountSection({ forceBillingIssue = false }: { forceBillingIssue?: boo
           }
         />
       </Section>
-      <ThemedText type="small" themeColor="mutedForeground" style={[styles.version, { color: theme.mutedForeground }]}>
+      {/* Hold the version number to show the frame counter (components/perf-hud.tsx). It is for us, on a
+          real phone, so it is no longer a row that every student reads. Resets when the app restarts. */}
+      <ThemedText type="small" themeColor="mutedForeground" onLongPress={() => { setPerfHud(!perfHud); }} suppressHighlighting style={[styles.version, { color: theme.mutedForeground }]}>
         {`Euphoria ${Constants.expoConfig?.version ?? ''}`.trim()}
       </ThemedText>
     </>
@@ -500,9 +504,8 @@ const THEMES = [
 
 function PreferencesSection() {
   const theme = useTheme();
-  const perfHud = useApp((s) => s.perfHud);
-  const setPerfHud = useApp((s) => s.setPerfHud);
   const dailyMinutes = useApp((s) => s.dailyGoalMinutes());
+  const isPro = useApp((s) => s.isPro);
   const setProfile = useApp((s) => s.setProfile);
   const themePref = useApp((s) => s.themePref);
   const setThemePref = useApp((s) => s.setThemePref);
@@ -515,13 +518,15 @@ function PreferencesSection() {
     <Section title="Daily goal">
       {GOALS.map((g, i) => {
         const on = dailyMinutes === g.minutes;
+        // The free plan opens one new lesson a day, so a bigger goal says what it needs.
+        const sub = isPro || g.minutes === 5 ? g.sub : `${g.sub} with Pro`;
         return (
           <SpringPressable
             key={g.minutes}
             onPress={() => setProfile({ dailyMinutes: g.minutes })}
             accessibilityRole="radio"
             accessibilityState={{ selected: on }}
-            accessibilityLabel={`${g.label}, ${g.sub}`}
+            accessibilityLabel={`${g.label}, ${sub}`}
           >
             <View
               style={[
@@ -531,7 +536,7 @@ function PreferencesSection() {
             >
               <View style={styles.rowText}>
                 <ThemedText type="body">{g.label}</ThemedText>
-                <ThemedText type="small" themeColor="mutedForeground">{g.sub}</ThemedText>
+                <ThemedText type="small" themeColor="mutedForeground">{sub}</ThemedText>
               </View>
               {on ? <UIcon name="check" size={20} color={theme.primary} strokeWidth={3} /> : null}
             </View>
@@ -581,31 +586,6 @@ function PreferencesSection() {
         }}
         last
       />
-    </Section>
-    <Section title="Diagnostics">
-      {/*
-        * A JS-thread frame counter, off by default and NOT persisted, so it cannot survive a
-        * relaunch into a real user's session. It exists because every performance number in this
-        * repo was measured in the simulator and the app is reported laggy on real hardware, where
-        * there is no profiler and console.log does not reach the syslog. Turn it on, use the app,
-        * screenshot the number.
-        */}
-      <SpringPressable
-        onPress={() => { setPerfHud(!perfHud); }}
-        accessibilityRole="switch"
-        accessibilityState={{ checked: perfHud }}
-        accessibilityLabel="Performance overlay"
-      >
-        <View style={styles.row}>
-          <View style={styles.rowText}>
-            <ThemedText type="body">Performance overlay</ThemedText>
-            <ThemedText type="small" themeColor="mutedForeground">
-              Shows frames per second and the worst frame. Resets when the app restarts.
-            </ThemedText>
-          </View>
-          {perfHud ? <UIcon name="check" size={20} color={theme.primary} strokeWidth={3} /> : null}
-        </View>
-      </SpringPressable>
     </Section>
     </>
   );

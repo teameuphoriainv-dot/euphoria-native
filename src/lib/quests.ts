@@ -149,14 +149,22 @@ export function questsForToday(s: QuestState, now: Date): Quest[] {
     : q('lesson', 'Finish a lesson', lessonsToday, 1);
 
   const pool = [
-    // Pro only. The free plan opens one new lesson a day, so this was a goal a free student could not reach.
-    s.isPro && lessonsDone >= 3 ? q('lesson', 'Finish 2 lessons', lessonsToday, 2) : null,
+    lessonsDone >= 3 ? q('lesson', 'Finish 2 lessons', lessonsToday, 2) : null,
     everTraded ? q('trade', 'Place 2 paper trades', tradesToday, 2)
       : lessonsDone >= 2 ? q('trade', 'Place your first paper trade', tradesToday, 1) : null,
     q('guide', 'Read a guide', guidesToday, 1),
     lessonsDone >= 1 ? q('game', 'Play a game', playedGame, 1) : null,
   ].filter((x): x is Quest => x !== null);
 
+  /*
+   * FREE PLAN: no minutes quest. Only lessons earn minutes and the free plan opens one new lesson a
+   * day, so a 10-minute goal was usually out of reach and the day's reward with it. A free day is a
+   * lesson, a guide, and a trade or a game, and all of those are open to everybody.
+   */
+  if (!s.isPro) {
+    const extra = pool.filter((x) => x.kind === 'trade' || x.kind === 'game');
+    return [primary, q('guide', 'Read a guide', guidesToday, 1), extra.length ? extra[seedFor(today) % extra.length] : q('game', 'Play a game', playedGame, 1)];
+  }
   return [goalQuest, primary, pool[seedFor(today) % pool.length]];
 }
 
@@ -191,6 +199,7 @@ if (__DEV__) {
     guidesToday: 0,
     lastGameDay: '',
     profile: { dailyMinutes: 10 },
+    isPro: true,
   } as unknown as QuestState;
 
   const fresh = questsForToday(base, now);
@@ -207,9 +216,19 @@ if (__DEV__) {
       break;
     }
   }
+  // ONE lesson must be enough for a free student to finish the whole day, on any day.
+  for (let d = 0; d < 400; d++) {
+    const day = new Date(2026, 0, 1 + d, 12);
+    const free = { ...base, isPro: false, completedLessons: ['a:1', 'a:2', 'a:3'], lastActiveDay: dayKey(day), lessonsToday: 1, minutesToday: 1, guidesDay: dayKey(day), guidesToday: 1, lastGameDay: dayKey(day), valueHistory: [{ t: day.getTime(), v: 1 }, { t: day.getTime(), v: 1 }] };
+    const set = questsForToday(free, day);
+    if (!questsComplete(set) || new Set(set.map((x) => x.kind)).size !== 3) {
+      console.error('[quests] a free student cannot finish the day with one lesson');
+      break;
+    }
+  }
   if (fresh.some((q) => q.done)) console.error('[quests] a fresh day must have nothing done');
   if (questsComplete(fresh)) console.error('[quests] a fresh day must not read as complete');
-  if (!fresh.some((q) => q.kind === 'goal')) console.error('[quests] the goal quest must always be present');
+  if (!fresh.some((q) => q.kind === 'goal')) console.error('[quests] the goal quest must always be present on Pro');
 
   // A higher-count quest must NOT read as done on partial progress — the bug that would pay out a
   // reward card for one lesson when the quest asked for three.

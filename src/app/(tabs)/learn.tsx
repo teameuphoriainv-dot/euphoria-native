@@ -4,6 +4,7 @@
  * that course's real lessons in the production web pathway language. Progress comes from
  * `completedLessons` in the store.
  */
+import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
@@ -530,6 +531,7 @@ export default function Learn() {
         * The richer presentation still exists: the header taps through to /courses, which is the
         * surface that can afford course art.
         */}
+      <View>
       <ScrollView
         ref={rail}
         horizontal
@@ -580,6 +582,9 @@ export default function Learn() {
           );
         })}
       </ScrollView>
+      {/* The last chip fades out instead of being cut by the screen edge: there is more this way. */}
+      <LinearGradient pointerEvents="none" colors={[theme.background + '00', theme.background]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.railFade} />
+      </View>
 
       <ScrollView ref={trail} style={styles.trailScroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {total === 0 ? (
@@ -900,6 +905,7 @@ const styles = StyleSheet.create({
   // fixed, unshrinkable — RN gives ScrollView flexShrink:1, and the trail below is ~1500pt of
   // content, so without this the chip row gets squeezed and clips.
   chipScroll: { flexGrow: 0, flexShrink: 0, height: 44 + Spacing.two + Spacing.two },
+  railFade: { position: 'absolute', right: 0, top: 0, bottom: 0, width: Spacing.five },
   chipRow: { gap: Spacing.two, paddingHorizontal: Spacing.three, paddingTop: Spacing.two, paddingBottom: Spacing.two },
   // 44pt exactly: the HIG touch minimum, and the number the whole density fix is spending.
   chip: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: Spacing.two, paddingHorizontal: 14, borderRadius: Radius.pill },
