@@ -17,6 +17,7 @@ import { Atlas } from '@/components/atlas';
 import { ThemedText } from '@/components/themed-text';
 import { PixelSpriteView, heart, lightbulb } from '@/lib/pixel';
 import { CHALLENGE_INTRO_EXIT_MS, CHALLENGE_INTRO_MS } from '@/lib/mastery-challenge-model';
+import { PAGE_EXIT_MS } from '@/shared/motion/page-turn';
 
 const LINE = 'Alright. Time for a quick check.';
 
@@ -25,7 +26,7 @@ export function MasteryChallengeIntro({ visible, onDone }: { visible: boolean; o
   const doneRef = useRef(onDone);
   const dismissing = useRef(false);
   const exitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const overlay = useSharedValue(1);
+  const overlay = useSharedValue(reduced ? 1 : 0);
   const atlasScale = useSharedValue(reduced ? 1 : 0.45);
   const atlasY = useSharedValue(reduced ? 0 : 26);
   const atlasOpacity = useSharedValue(reduced ? 1 : 0);
@@ -45,8 +46,8 @@ export function MasteryChallengeIntro({ visible, onDone }: { visible: boolean; o
   useEffect(() => {
     if (!visible) return;
     dismissing.current = false;
-    overlay.set(1);
     if (reduced) {
+      overlay.set(1);
       atlasScale.set(1);
       atlasY.set(0);
       atlasOpacity.set(1);
@@ -54,6 +55,9 @@ export function MasteryChallengeIntro({ visible, onDone }: { visible: boolean; o
       detail.set(1);
     } else {
       const ease = Easing.bezier(0.16, 1, 0.3, 1);
+      // Over the page as that page turns away: dropped in at full strength it cut to black in one frame.
+      overlay.set(0);
+      overlay.set(withTiming(1, { duration: PAGE_EXIT_MS }));
       atlasScale.set(withTiming(1, { duration: 620, easing: ease }));
       atlasY.set(withSequence(
         withTiming(-4, { duration: 384, easing: ease }),

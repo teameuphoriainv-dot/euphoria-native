@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
@@ -13,6 +13,8 @@ import Animated, {
 import { Atlas } from '@/components/atlas';
 import { ThemedText } from '@/components/themed-text';
 import { feedback } from '@/lib/feedback';
+import { PAGE_EXIT_MS } from '@/shared/motion/page-turn';
+import { Duration } from '@/shared/motion/tokens';
 
 const BEAT_MS = 2200;
 const EXIT_MS = 380;
@@ -21,7 +23,8 @@ export function StepModeTransition({ visible, onDone }: { visible: boolean; onDo
   const reduced = useReducedMotion();
   const { height } = useWindowDimensions();
   const doneRef = useRef(onDone);
-  const overlayOpacity = useSharedValue(1);
+  const overlayOpacity = useSharedValue(reduced ? 1 : 0);
+  const leaving = useRef<ReturnType<typeof setTimeout> | null>(null);
   const scale = useSharedValue(reduced ? 1 : 0.15);
   const rotate = useSharedValue(reduced ? 0 : -320);
   const translateY = useSharedValue(reduced ? 0 : -40);
@@ -31,14 +34,18 @@ export function StepModeTransition({ visible, onDone }: { visible: boolean; onDo
 
   useEffect(() => {
     if (!visible) return;
-    overlayOpacity.set(1);
+    leaving.current = null;
     if (reduced) {
+      overlayOpacity.set(1);
       scale.set(1);
       rotate.set(0);
       translateY.set(0);
       bubble.set(1);
     } else {
       const ease = Easing.bezier(0.16, 1, 0.3, 1);
+      // Comes up over the page as that page turns away, so neither edge of this beat is a one-frame cut.
+      overlayOpacity.set(0);
+      overlayOpacity.set(withTiming(1, { duration: PAGE_EXIT_MS }));
       scale.set(withSequence(withTiming(0.98, { duration: 570, easing: ease }), withTiming(1, { duration: 380, easing: ease })));
       rotate.set(withSequence(withTiming(10, { duration: 570, easing: ease }), withTiming(-5, { duration: 220, easing: ease }), withTiming(0, { duration: 160, easing: ease })));
       translateY.set(withSequence(withTiming(6, { duration: 570, easing: ease }), withTiming(-3, { duration: 220, easing: ease }), withTiming(0, { duration: 160, easing: ease })));
@@ -46,8 +53,20 @@ export function StepModeTransition({ visible, onDone }: { visible: boolean; onDo
     }
     const fade = setTimeout(() => overlayOpacity.set(withTiming(0, { duration: EXIT_MS, easing: Easing.out(Easing.quad) })), BEAT_MS - EXIT_MS);
     const done = setTimeout(() => doneRef.current(), BEAT_MS);
-    return () => { clearTimeout(fade); clearTimeout(done); };
+    return () => { clearTimeout(fade); clearTimeout(done); if (leaving.current) clearTimeout(leaving.current); };
   }, [bubble, overlayOpacity, reduced, rotate, scale, translateY, visible]);
+
+  // A tap ends the beat early, and it still fades: a full-screen Atlas gone in one frame read as a flash.
+  const skip = useCallback(() => {
+    if (leaving.current) return;
+    feedback('tap');
+    if (reduced) {
+      doneRef.current();
+      return;
+    }
+    overlayOpacity.set(withTiming(0, { duration: Duration.exit }));
+    leaving.current = setTimeout(() => doneRef.current(), Duration.exit);
+  }, [overlayOpacity, reduced]);
 
   const overlayStyle = useAnimatedStyle(() => ({ opacity: overlayOpacity.get() }));
   const atlasStyle = useAnimatedStyle(() => ({
@@ -62,7 +81,7 @@ export function StepModeTransition({ visible, onDone }: { visible: boolean; onDo
   const atlasSize = Math.min(height * 0.42, 340);
   return (
     <Animated.View style={[styles.overlay, overlayStyle]}>
-      <Pressable style={styles.pressable} onPress={() => { feedback('tap'); doneRef.current(); }} accessibilityRole="button" accessibilityLabel="Skip to the question">
+      <Pressable style={styles.pressable} onPress={skip} accessibilityRole="button" accessibilityLabel="Skip to the question">
         <Animated.View style={[styles.atlas, { width: atlasSize, height: atlasSize }, atlasStyle]}>
           <Atlas expression="silly" size={atlasSize} interactive={false} />
         </Animated.View>
