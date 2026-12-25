@@ -4,7 +4,9 @@
  *
  * HOW IT FITS. Atlas's lines, the figures and the sliders take what they need and the chart gets what
  * is left. The tallest of his lines is measured before anything is drawn, so the chart never moves
- * while he is talking. On a phone too short for all of it the card scrolls.
+ * while he is talking. A hint the learner asks for is the one thing that can push it: the chart gives up
+ * that much, so the slider the hint talks about stays in reach (personal-finance:7 on an SE, 2026-12-24).
+ * On a phone too short for all of it the card scrolls.
  *
  * WORKED once Atlas has shown it or the learner has taken it from him. The goal is a try-it, as on the
  * website: nobody is held on a screen by a puzzle. A lab puzzle (`spec.puzzle`) is the exception,
@@ -41,19 +43,21 @@ const CHART_MIN = 124;
 /** And the tallest: past this the lines are only steeper. */
 const CHART_MAX = 300;
 const GAP = 10;
+/** On a phone too short for it all the empty gaps close first, or the last of four sliders waited below the fold. */
+const TIGHT_GAP = 4;
 
 export function GraphCard({ spec, onWorked }: { spec: GraphSpec; onWorked: () => void }) {
   const { model, puzzle } = spec;
   const reduced = useReducedMotion();
   const [values, setValues] = useLessonStepState<number[]>('graph.values', () => model.sliders.map((s) => s.default));
   const [hinted, setHinted] = useState(0);
-  const [size, setSize] = useState({ w: 0, view: 0, says: 0, legend: 0, rest: 0 });
+  const [size, setSize] = useState({ w: 0, view: 0, says: 0, top: 0, legend: 0, rest: 0 });
   const measure = (key: keyof typeof size, of: 'width' | 'height' = 'height') => (e: LayoutChangeEvent) => {
     const n = Math.ceil(e.nativeEvent.layout[of]);
     setSize((all) => (all[key] === n || (key === 'says' && n < all.says) ? all : { ...all, [key]: n }));
   };
   const { root, hands } = useHands();
-  const { ref: scroll, overflows, onLayout: onScrollLayout, onContentSizeChange } = useOverflowHint();
+  const { ref: scroll, overflows, tight, onLayout: onScrollLayout, onContentSizeChange } = useOverflowHint();
   /** Which end of a card too tall for the phone is showing. */
   const end = useRef<'sliders' | 'chart'>('chart');
   const reveal = useCallback((what: 'sliders' | 'chart') => {
@@ -105,14 +109,14 @@ export function GraphCard({ spec, onWorked }: { spec: GraphSpec; onWorked: () =>
           : link('Show me', () => void tour.showAnswer());
   const legend = out.chart.kind === 'lines' ? out.chart.series.map((s, i) => ({ label: s.label, color: SERIES[i % SERIES.length] }))
     : out.chart.kind === 'bars' && stacked ? out.chart.bars[0].segments.map((s, i, all) => ({ label: s.label, color: stackColor(i, all.length) })) : [];
-  const chart = { width: size.w, height: Math.max(CHART_MIN, Math.min(CHART_MAX, size.view - size.says - size.legend - size.rest - GAP - 8)), hands };
+  const chart = { width: size.w, height: Math.max(CHART_MIN, Math.min(CHART_MAX, size.view - Math.max(size.says, size.top) - size.legend - size.rest - (tight ? TIGHT_GAP : GAP + 8))), hands };
 
   return (
     <View ref={root} collapsable={false} style={styles.root}>
       <ScrollView
         ref={scroll}
         style={styles.root}
-        contentContainerStyle={styles.wrap}
+        contentContainerStyle={[styles.wrap, tight && styles.wrapTight]}
         scrollEnabled={overflows}
         showsVerticalScrollIndicator={overflows}
         indicatorStyle="white"
@@ -120,7 +124,7 @@ export function GraphCard({ spec, onWorked }: { spec: GraphSpec; onWorked: () =>
         onContentSizeChange={onContentSizeChange}
         onMomentumScrollEnd={(e) => { end.current = e.nativeEvent.contentOffset.y > 4 ? 'sliders' : 'chart'; }}
       >
-        <View style={[styles.says, size.says > 0 && { minHeight: size.says }]}>
+        <View style={[styles.says, size.says > 0 && { minHeight: size.says }]} onLayout={measure('top')}>
           <Atlas size={52} expression={face} interactive={false} celebrate={phase === 'solved'} />
           <View style={styles.speech}>
             <View style={styles.head}>
@@ -159,7 +163,7 @@ export function GraphCard({ spec, onWorked }: { spec: GraphSpec; onWorked: () =>
               : out.chart.kind === 'bars' && c.kind === 'bars' ? <BarsChart c={out.chart} yUnit={c.y.unit} focusBar={focus.bar} compareTo={c.compareTo} {...chart} />
                 : out.chart.kind === 'buckets' && c.kind === 'buckets' ? <JarsChart c={out.chart} unit={c.unit} focusBar={focus.bar} handle={handle} {...chart} /> : null}
 
-          <View style={styles.rest} onLayout={measure('rest')}>
+          <View style={[styles.rest, tight && styles.restTight]} onLayout={measure('rest')}>
             {out.readouts.length ? (
               <View style={styles.figures}>
                 {out.readouts.map((r, i) => (
@@ -184,6 +188,7 @@ export function GraphCard({ spec, onWorked }: { spec: GraphSpec; onWorked: () =>
 const styles = StyleSheet.create({
   root: { flex: 1, width: '100%' },
   wrap: { flexGrow: 1, justifyContent: 'center', gap: GAP, paddingHorizontal: 16, paddingVertical: 4 },
+  wrapTight: { gap: TIGHT_GAP, paddingVertical: 0 },
   says: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   speech: { flex: 1 },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 24 },
@@ -200,6 +205,7 @@ const styles = StyleSheet.create({
   swatch: { width: 14, height: 4, borderRadius: 2 },
   entryText: { ...LessonTypography.small, fontSize: 13, lineHeight: 17, color: LessonColors.text },
   rest: { gap: 6, paddingHorizontal: 8, paddingTop: 2, paddingBottom: 8 },
+  restTight: { gap: 4, paddingBottom: 4 },
   figures: { paddingHorizontal: 6 },
   figure: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 24 },
   figureName: { ...LessonTypography.small, fontSize: 13, lineHeight: 17, color: CLIP_MUTED, flexShrink: 1 },

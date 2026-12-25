@@ -184,6 +184,8 @@ const EMBER_CLEAR = ATLAS_PT / 2 + 48;
  *  frames late; these are driven by one shared value set inside the fall's completion worklet, so
  *  the first debris is on screen on the landing frame itself and the confetti takes over after. */
 const SPARKS = 18;
+/** Air above the flame and under the week, kept when the whole thing is scaled down to a short phone. */
+const FIT_PAD = 12;
 const SPARK_PT = 9;
 const SPARK_REACH = ATLAS_PT * 0.62;
 /** The crown starts as a banked grey tuft and dips on the crouch before it ignites. At 0.66 its
@@ -359,6 +361,21 @@ export function StreakIgnite({
   const heroAt = useRef<Pt>({ x: 0, y: 0 });
   const weekAt = useRef({ x: 0, y: 0, h: 0 });
   const rowAt = useRef({ x: 0, y: 0, w: 0 });
+  /*
+   * DRAWN SMALLER WHERE IT DOES NOT FIT. The column is about 560pt of fixed sizes and an iPhone SE has 507
+   * above Collect, so the centred column ran off both ends and the week row sat under the button, on the last
+   * screen of every lesson (2026-12-24). The whole composition is laid out in a box `fit` times too big and
+   * scaled back as one, so every measured point below (crown, week, ember path) still agrees with the others.
+   */
+  const [room, setRoom] = useState({ w: 0, h: 0 });
+  const [column, setColumn] = useState(0);
+  const fit = room.h && column ? Math.min(1, room.h / (column + 2 * FIT_PAD)) : 1;
+  /** Hero's top to week's foot. Taken once, from the first layout, where the two were measured together; the
+   *  hero is narrower than any phone, so its x says it has been. */
+  const measureColumn = () => {
+    const { h, y } = weekAt.current;
+    if (h && heroAt.current.x) setColumn((was) => was || Math.ceil(y + h - heroAt.current.y));
+  };
 
   const todayIdx = (new Date().getDay() + 6) % 7;
 
@@ -730,8 +747,14 @@ export function StreakIgnite({
   });
 
   return (
+    <View
+      style={styles.room}
+      onLayout={(e) => {
+        const { width: w, height: h } = e.nativeEvent.layout;
+        setRoom((was) => (was.w === w && was.h === h ? was : { w, h }));
+      }}>
     <Animated.View
-      style={[styles.wrap, wrapStyle]}
+      style={[styles.wrap, wrapStyle, fit < 1 && [styles.fitted, { width: room.w / fit, height: room.h / fit, transform: [{ scale: fit }] }]]}
       accessibilityRole="text"
       accessibilityLabel={`${String(days)} day streak reached`}>
       {/* HeroUnit: the ONLY actor. Crown, bloom and faces are its children, so they share one
@@ -742,6 +765,7 @@ export function StreakIgnite({
           const { x, y } = e.nativeEvent.layout;
           heroAt.current = { x, y };
           setCrown({ x: x + CROWN_X, y: y + CROWN_MID_Y });
+          measureColumn();
         }}>
         {!reduced && (
           <Animated.View pointerEvents="none" style={[styles.bloom, bloomStyle]}>
@@ -822,6 +846,7 @@ export function StreakIgnite({
         onLayout={(e) => {
           const { x, y, height } = e.nativeEvent.layout;
           weekAt.current = { x, y, h: height };
+          measureColumn();
         }}>
         <WeekStreak
           todayIdx={todayIdx}
@@ -851,13 +876,16 @@ export function StreakIgnite({
         </>
       )}
     </Animated.View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   // Fills its screen so the confetti has room to fall. Every child has a fixed size from frame 0,
   // so the column's height never changes after mount and the centring never shifts.
+  room: { flex: 1, alignSelf: 'stretch', justifyContent: 'center' },
   wrap: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingVertical: 24 },
+  fitted: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', alignSelf: 'center' },
   hero: { width: HERO_W, height: HERO_H, transformOrigin: 'bottom', overflow: 'visible' },
   fill: { width: '100%', height: '100%' },
   bloom: {

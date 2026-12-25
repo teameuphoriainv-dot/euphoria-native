@@ -100,6 +100,7 @@ export function AskAtlasButton({ topic, context }: { topic?: string; context?: A
 export function LessonAtlasButton({
   context,
   hidden = false,
+  quiet = false,
   openKey = 0,
 }: {
   topic: string;
@@ -107,6 +108,8 @@ export function LessonAtlasButton({
   /** The step already shows Atlas (lesson-atlas-presence), so the float draws nothing. It stays
    *  mounted so that Atlas can still open this sheet: one mascot, same tutor. */
   hidden?: boolean;
+  /** There is something to read or tap beside him: he stands there, but says nothing over it. */
+  quiet?: boolean;
   /** Bump to open the tutor sheet from outside, i.e. a tap on the in-content Atlas. */
   openKey?: number;
 }) {
@@ -123,7 +126,7 @@ export function LessonAtlasButton({
   const says = lessonAtlasProactivePrompt(context);
   const contextKey = lessonAtlasContextKey(context);
   const promptKey = `${contextKey}:${String(context.attempt.attempted)}:${String(context.attempt.wasCorrect)}:${String(context.recentMistakes.length)}:${String(speechCycle)}`;
-  const promptVisible = !hidden && Boolean(says) && !sheetOpen && hiddenPromptKey !== promptKey;
+  const promptVisible = !hidden && !quiet && Boolean(says) && !sheetOpen && hiddenPromptKey !== promptKey;
 
   useEffect(() => {
     if (!promptVisible) return;

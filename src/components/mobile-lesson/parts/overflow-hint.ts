@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import type { LayoutChangeEvent, ScrollView } from 'react-native';
 
 /**
@@ -31,4 +31,20 @@ export function useOverflowHint() {
   }, []);
   const onContentSizeChange = useCallback((_w: number, h: number) => setContentH((v) => (v === h ? v : h)), []);
   return { ref, overflows, tight, onLayout, onContentSizeChange };
+}
+
+/**
+ * Brings Atlas's explanation of a tapped chart row into view. It opens under the chart, and on a short phone that
+ * was under the main button, so a tap seemed to do nothing (corporate-finance:2 and :13 on an SE, 2026-12-24).
+ * `grew` goes with the scroller's onContentSizeChange: the scroll waits for the new height, and a page that fits
+ * does not move.
+ */
+export function useFollowExplanation(ref: RefObject<ScrollView | null>, reduced: boolean) {
+  const open = useRef(false);
+  const onExplain = useCallback((now: boolean) => {
+    open.current = now;
+    if (!now) ref.current?.scrollTo({ y: 0, animated: !reduced });
+  }, [ref, reduced]);
+  const grew = useCallback(() => { if (open.current) ref.current?.scrollToEnd({ animated: !reduced }); }, [ref, reduced]);
+  return { onExplain, grew };
 }

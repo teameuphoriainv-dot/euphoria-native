@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
   middle: { flex: 1, minHeight: 44, justifyContent: 'center', gap: 9, paddingBottom: 7 },
   words: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 },
   name: { ...LessonTypography.small, fontSize: 13, lineHeight: 17, color: CLIP_MUTED, flexShrink: 1 },
-  reading: { ...LessonTypography.smallBold, lineHeight: 18, color: LessonColors.text, textAlign: 'right', fontVariant: ['tabular-nums'] },
+  reading: { ...LessonTypography.smallBold, lineHeight: 18, color: LessonColors.text, textAlign: 'right', flexShrink: 0, fontVariant: ['tabular-nums'] },
   lit: { color: LessonColors.accent },
   track: { height: 6, borderRadius: Radius.track, backgroundColor: LessonColors.backgroundSelected },
   fill: { height: 6, borderRadius: Radius.track, backgroundColor: LessonColors.primary },

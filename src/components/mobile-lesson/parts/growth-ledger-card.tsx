@@ -31,7 +31,7 @@
  * ONE MASCOT PER SCREEN: no Atlas; LEDGER_HIDES_FLOAT hides the lesson's floating one.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AccessibilityInfo, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { AccessibilityInfo, ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming, type SharedValue } from 'react-native-reanimated';
 import Svg, { Line } from 'react-native-svg';
 
@@ -39,7 +39,7 @@ import { useLessonStepState } from '@/components/lesson-step-session';
 import { CLIP_MUTED, StageFrame } from '@/components/mobile-lesson/clickthrough/pixel-stage';
 import { SceneCaption } from '@/components/mobile-lesson/parts/scene-card';
 import { ThemedText } from '@/components/themed-text';
-import { LessonColors, LessonTypography } from '@/constants/lesson-design';
+import { LessonColors, LessonTypography, SHORT_PHONE } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
 import { DRAW_MS } from '@/lib/mobile-lesson/clickthrough/timing';
 import { askYear, cents, ledgerRows, money, moneyIn, moneyWords, scaleCeil, simpleTotal, type LedgerSpec } from '@/lib/mobile-lesson/parts/ledger';
@@ -59,6 +59,8 @@ const JUMP_GROW_MS = DRAW_MS * 2;
 /** Older rows step back so the newest is the one thing at full strength (Mayer, signaling). */
 const OLDER_OPACITY = 0.6;
 const ROW_H = 36;
+/** On an iPhone SE, where "Next year" sat 65pt below the fold (2026-12-24). Still taller than its words and its bar. */
+const SHORT_ROW_H = 28;
 /** The far year's row: 60, so the tick's label clears the gap row's words above it (was 52, touching). */
 const TALL_ROW_H = 60;
 const GAP_ROW_H = 24;
@@ -101,7 +103,7 @@ type Row = {
  * shared scale, with a 1pt card-coloured gap between segments. Three styles, one per segment, so a
  * rescale moves every edge on the UI thread together.
  */
-function Bar({ row, start, amt, lane, scaleD }: { row: Row; start: number; amt: SharedValue<number>; lane: SharedValue<number>; scaleD: SharedValue<number> }) {
+function Bar({ row, rowH, start, amt, lane, scaleD }: { row: Row; rowH: number; start: number; amt: SharedValue<number>; lane: SharedValue<number>; scaleD: SharedValue<number> }) {
   const prev = Math.max(row.prev, start);
   const base = useAnimatedStyle(() => ({ left: 0, width: Math.min(amt.get(), start) * (lane.get() / scaleD.get()) }));
   const earlier = useAnimatedStyle(() => {
@@ -118,7 +120,7 @@ function Bar({ row, start, amt, lane, scaleD }: { row: Row; start: number; amt: 
     return { left: b + e + (n > 1 ? 1 : 0), width: Math.max(0, n - 1) };
   });
   return (
-    <View style={styles.barLane} pointerEvents="none">
+    <View style={[styles.barLane, { bottom: (rowH - BAR_H) / 2 }]} pointerEvents="none">
       <Animated.View style={[styles.seg, { backgroundColor: BASE_FILL }, base]} />
       <Animated.View style={[styles.seg, { backgroundColor: EARLIER_FILL }, earlier]} />
       <Animated.View style={[styles.seg, { backgroundColor: NEWEST_FILL }, newest]} />
@@ -126,8 +128,10 @@ function Bar({ row, start, amt, lane, scaleD }: { row: Row; start: number; amt: 
   );
 }
 
-function LedgerRow({ row, start, shown, unknown, older, play, arrive, growAt, growMs, lane, scaleD, tick, reduced }: {
+function LedgerRow({ row, rowH, start, shown, unknown, older, play, arrive, growAt, growMs, lane, scaleD, tick, reduced }: {
   row: Row;
+  /** An ordinary row's height; the far year's is always TALL_ROW_H. */
+  rowH: number;
   start: number;
   /** Revealed: the bar and total are mounted. */
   shown: boolean;
@@ -187,7 +191,7 @@ function LedgerRow({ row, start, shown, unknown, older, play, arrive, growAt, gr
 
   return (
     <Animated.View
-      style={[styles.row, { height: row.tall ? TALL_ROW_H : ROW_H }, rowStyle]}
+      style={[styles.row, { height: row.tall ? TALL_ROW_H : rowH }, rowStyle]}
       accessible={!placeholder}
       accessibilityLabel={label}
       accessibilityElementsHidden={placeholder}
@@ -195,7 +199,7 @@ function LedgerRow({ row, start, shown, unknown, older, play, arrive, growAt, gr
     >
       <ThemedText style={[styles.name, placeholder && styles.namePending]} numberOfLines={1} maxFontSizeMultiplier={1.3}>{row.name}</ThemedText>
       <Animated.View style={[styles.lane, contentStyle]}>
-        {shown ? <Bar row={row} start={start} amt={amt} lane={lane} scaleD={scaleD} /> : null}
+        {shown ? <Bar row={row} rowH={rowH} start={start} amt={amt} lane={lane} scaleD={scaleD} /> : null}
         {shown && tick ? (
           <Animated.View pointerEvents="none" style={[styles.tickBox, { left: tick.at - TICK_BOX_W / 2 }, totalStyle]}>
             <ThemedText style={styles.tickText} maxFontSizeMultiplier={1.2}>{tick.text}</ThemedText>
@@ -219,6 +223,8 @@ function LedgerRow({ row, start, shown, unknown, older, play, arrive, growAt, gr
 
 export function GrowthLedgerCard({ spec, onWorked }: { spec: LedgerSpec; onWorked: () => void }) {
   const reduced = !!useReducedMotion();
+  const short = useWindowDimensions().height < SHORT_PHONE;
+  const rowH = short ? SHORT_ROW_H : ROW_H;
   const W = spec.workedYears;
   const ASK = W + 1;
   const RIGHT = W + 2;
@@ -308,11 +314,11 @@ export function GrowthLedgerCard({ spec, onWorked }: { spec: LedgerSpec; onWorke
   const tickAt = laneW > 0 ? (flat / scaleCeil(farRow.total)) * laneW : 0;
 
   return (
-    <ScrollView style={styles.scroll} contentContainerStyle={styles.wrap} showsVerticalScrollIndicator={false}>
+    <ScrollView style={styles.scroll} contentContainerStyle={[styles.wrap, short && styles.wrapShort]} showsVerticalScrollIndicator={false}>
       <ThemedText style={styles.title} accessibilityRole="header" accessibilityLabel={`${spec.title}. ${spec.tag}.`}>{spec.title}</ThemedText>
 
       <StageFrame
-        height={(rows.length) * ROW_H + GAP_ROW_H + TALL_ROW_H}
+        height={(rows.length) * rowH + GAP_ROW_H + TALL_ROW_H}
         footer={
           <View style={styles.captionBar}>
             {/*
@@ -344,6 +350,7 @@ export function GrowthLedgerCard({ spec, onWorked }: { spec: LedgerSpec; onWorke
             <LedgerRow
               key={r.key}
               row={r}
+              rowH={rowH}
               start={spec.start}
               shown={shown}
               unknown={isAsk && step === ASK}
@@ -373,6 +380,7 @@ export function GrowthLedgerCard({ spec, onWorked }: { spec: LedgerSpec; onWorke
         </View>
         <LedgerRow
           row={farRow}
+          rowH={rowH}
           start={spec.start}
           shown={jumped}
           unknown={false}
@@ -443,6 +451,7 @@ function Action({ label, onPress }: { label: string; onPress: () => void }) {
 const styles = StyleSheet.create({
   scroll: { flex: 1, width: '100%' },
   wrap: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 8 },
+  wrapShort: { gap: 6, paddingVertical: 0 },
   title: { ...LessonTypography.heading, color: LessonColors.text, textAlign: 'center' },
   captionBar: { gap: 8 },
   tag: { alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 2, borderRadius: Radius.hairline, backgroundColor: LessonColors.backgroundSelected },
@@ -452,7 +461,7 @@ const styles = StyleSheet.create({
   name: { ...LessonTypography.smallBold, color: CLIP_MUTED, width: NAME_W },
   namePending: { opacity: 0.4 },
   lane: { flex: 1, alignSelf: 'stretch', justifyContent: 'flex-end' },
-  barLane: { position: 'absolute', left: 0, right: 0, bottom: (ROW_H - BAR_H) / 2, height: BAR_H },
+  barLane: { position: 'absolute', left: 0, right: 0, height: BAR_H },
   seg: { position: 'absolute', top: 0, bottom: 0 },
   totalCol: { width: TOTAL_W, alignItems: 'flex-end', justifyContent: 'center' },
   total: { ...LessonTypography.smallBold, color: LessonColors.text, fontVariant: ['tabular-nums'] },

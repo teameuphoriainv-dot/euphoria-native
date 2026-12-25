@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated';
 
 import { SlabButton } from '@/components/ui/button';
@@ -8,6 +8,7 @@ import { PixelSceneView } from '@/components/pixel-scene-view';
 import { AtlasSpeech } from '@/components/atlas-speech';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
+import { SHORT_PHONE } from '@/constants/lesson-design';
 import { useTheme } from '@/hooks/use-theme';
 import { quoted } from '@/lib/lesson-steps';
 import { PixelSpriteView, flame as flameSprite } from '@/lib/pixel';
@@ -39,7 +40,8 @@ export function LessonWarmup({
 }: LessonWarmupProps) {
   const theme = useTheme();
   const reduced = useReducedMotion();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const scroller = useRef<ScrollView>(null);
   /* THE LESSON'S OWN OPENING SCENE, where it has one (lib/pixel/scenes). Every lesson used to open
      on the same flame; a lesson with art opens on a picture of what it teaches. Whole-number scale
      only, so art pixels stay on whole points: 4 on every current iPhone, 3 if the 24pt gutters
@@ -102,7 +104,19 @@ export function LessonWarmup({
           />
         </Animated.View>
       ) : current ? (
-        <Animated.View key={`recall-${String(beat)}`} entering={enter} style={styles.recall}>
+        /*
+         * SCROLLS, like every other question. As a plain centred View a long question ran off both ends
+         * on a 375pt phone: its first line sat under the header, the last answer and Next were below the
+         * screen, and nothing could be scrolled to (corporate-finance:15, behavioral-finance:20, 2026-12-24).
+         * Keyed per question, so the second one starts at its top.
+         */
+        <ScrollView
+          key={`recall-${String(beat)}`}
+          ref={scroller}
+          style={styles.recallScroll}
+          contentContainerStyle={[styles.recallPage, height < SHORT_PHONE && styles.recallPageShort]}
+          showsVerticalScrollIndicator={false}>
+        <Animated.View entering={enter} style={styles.recall}>
           <View style={styles.beats}>
             {available.map((_question, index) => (
               <View
@@ -160,7 +174,8 @@ export function LessonWarmup({
           </View>
 
           {answered ? (
-            <View style={styles.feedback}>
+            /* Next arrives below the answers, so it is brought into view; a question that fits does not move. */
+            <View style={styles.feedback} onLayout={() => scroller.current?.scrollToEnd({ animated: !reduced })}>
               {!correct ? (
                 <View style={styles.correction}>
                   <Atlas size={52} expression="oops" interactive={false} />
@@ -178,20 +193,24 @@ export function LessonWarmup({
             </View>
           ) : null}
         </Animated.View>
+        </ScrollView>
       ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 40 },
-  intro: { width: '100%', maxWidth: 448, alignItems: 'center' },
+  root: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  intro: { width: '100%', maxWidth: 496, alignItems: 'center', paddingHorizontal: 24, paddingVertical: 40 },
   flameStage: { alignItems: 'center', justifyContent: 'center', padding: 40, marginBottom: 16 },
   sceneStage: { alignItems: 'center', justifyContent: 'center', marginBottom: 24 },
   title: { textAlign: 'center', lineHeight: 32 },
   subtitle: { textAlign: 'center', lineHeight: 20, marginTop: 12 },
   primaryButton: { marginTop: 32, alignSelf: 'center', minWidth: 200 },
   buttonText: { color: '#FFFFFF' },
+  recallScroll: { alignSelf: 'stretch', flex: 1 },
+  recallPage: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 40 },
+  recallPageShort: { paddingVertical: 16 },
   recall: { width: '100%', maxWidth: 576, alignItems: 'center' },
   beats: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 20 },
   beat: { height: 6, borderRadius: 999 },

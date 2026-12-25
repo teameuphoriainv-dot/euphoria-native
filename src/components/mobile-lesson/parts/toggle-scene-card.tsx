@@ -203,7 +203,7 @@ export function ToggleSceneCard({ spec, onWorked }: { spec: ToggleSpec; onWorked
 const styles = StyleSheet.create({
   scroll: { flex: 1, width: '100%' },
   wrap: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: STAGE_BLEED, paddingVertical: 6 },
-  tight: { gap: 4, paddingVertical: 0 },
+  tight: { gap: 3, paddingVertical: 0 },
   title: { ...LessonTypography.heading, color: LessonColors.text, textAlign: 'center' },
   stageBox: { alignItems: 'center', justifyContent: 'center' },
   /*
@@ -223,14 +223,15 @@ const styles = StyleSheet.create({
     minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 8,
+    // 8 broke "Substitutes" before its last letter on a 375pt phone (business-strategy:1, 2026-12-24).
+    paddingHorizontal: 5,
     paddingVertical: 6,
     borderRadius: Radius.md,
     backgroundColor: LessonColors.backgroundElement,
     borderWidth: 1,
     borderColor: LessonColors.border,
   },
-  chipOn: { backgroundColor: LessonColors.backgroundSelected, borderColor: LessonColors.accent, borderWidth: 2 },
+  chipOn: { backgroundColor: LessonColors.backgroundSelected, borderColor: LessonColors.accent, borderWidth: 2, paddingHorizontal: 4, paddingVertical: 5 },
   chipText: { ...LessonTypography.smallBold, color: CLIP_MUTED, textAlign: 'center' },
   chipTextOn: { color: LessonColors.text },
   // Square, like a pixel: a round dot beside pixel art reads as another product (CONSTITUTION 5.5).

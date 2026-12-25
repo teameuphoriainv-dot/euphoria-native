@@ -3,12 +3,13 @@
  */
 import * as Haptics from '@/lib/haptics';
 import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { Atlas } from '@/components/atlas';
 import { ThemedText } from '@/components/themed-text';
 import { useLessonStepState } from '@/components/lesson-step-session';
+import { SHORT_PHONE } from '@/constants/lesson-design';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { feedback } from '@/lib/feedback';
@@ -110,6 +111,7 @@ function RevealFaces({
   const theme = useTheme();
   const reduced = useReducedMotion();
   const t = useSharedValue(isOpen ? 1 : 0);
+  const short = useWindowDimensions().height < SHORT_PHONE;
 
   useEffect(() => {
     if (reduced) t.set(isOpen ? 1 : 0);
@@ -122,6 +124,7 @@ function RevealFaces({
     <View
       style={[
         styles.card,
+        short && styles.cardShort,
         isOpen
           ? { borderColor: theme.iconGold + '4D', backgroundColor: theme.cardElevated }
           : { borderColor: theme.border, backgroundColor: theme.card },
@@ -129,7 +132,7 @@ function RevealFaces({
       {isOpen ? <RevealedCard term={term} def={def} stat={stat} sprite={sprite} /> : null}
       <Animated.View
         pointerEvents="none"
-        style={[styles.front, isOpen ? styles.frontLeaving : null, frontStyle]}>
+        style={[styles.front, isOpen ? styles.frontLeaving : null, isOpen && short ? styles.frontLeavingShort : null, frontStyle]}>
         <ThemedText type="bodyMedium" style={styles.closedTerm} maxFontSizeMultiplier={1.6}>
           {term}
         </ThemedText>
@@ -224,10 +227,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  /* An iPhone SE showed two closed cards of four, each mostly empty. */
+  cardShort: { minHeight: 124, padding: 16 },
   front: { justifyContent: 'center', alignItems: 'center', gap: Spacing.two },
   // Absolute only while fading out, so the leaving face adds no height (315b150). It sits on the
   // card's border box, so it needs the card's own 24 inset to stay put as it fades.
   frontLeaving: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, padding: 24 },
+  frontLeavingShort: { padding: 16 },
   closedTerm: { textAlign: 'center' },
   revealed: { alignItems: 'center', gap: 10 },
   stat: { fontSize: 36, lineHeight: 40, fontWeight: '900', textAlign: 'center', fontVariant: ['tabular-nums'] },
