@@ -50,7 +50,15 @@ least important thing on it.
 Weight and colour go to what you want tapped. Reuse a colour already on the screen so the palette
 does not grow: that line now uses the streak colour the flame pill beside it already carries.
 
-## 5. Pixel art is the system, not a decoration
+## 5. Block art big, clean icons small (2026-12-24)
+
+The owner asked for clean icons "but keep some pixel elements". So a thing drawn at 40pt or more is
+`BlockArt`, a thing drawn smaller is `CleanIcon` (both in `src/components/art/block-art.tsx`), and one
+large object stands on the lit platform with Atlas beside it (`AtlasScene`). Lists sit in one soft
+`Panel`, never a stack of outlined boxes. Old sprites remain where a person's own picture or a game
+still draws them; the notes below are for those.
+
+### Where a pixel sprite is still used
 
 **Round shapes sitting beside pixel sprites read as a different product.** The Learn trail node was a
 true circle holding a pixel checkBadge and a pixel lock. Squaring it off cost nothing and made the
