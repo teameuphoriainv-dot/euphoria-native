@@ -25,7 +25,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, wri
 import { dirname, join, relative } from 'node:path';
 
 /** The web commit the app's voxel scenes were last taken from. */
-const PINNED = 'de5a29af970e40aef3cc8078ee1cfa6645864095';
+const PINNED = '47e8fd1daf8eafe27c282a2584d6a0dcf8d1b9db';
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
@@ -42,7 +42,7 @@ const SETS = [
   {
     // recipes/index.ts loads every course at once, so the app has its own (src/lib/lesson-graphs.ts)
     from: 'src/features/pathway/', out: 'src/lib/pathway', least: 45, own: ['types.ts', 'story/types.ts'],
-    wanted: [/^sliderGuess\.ts$/, /^graph\/(compute|expr)\.ts$/, /^graph\/recipes\/(?!index\.ts)[^/]+\.ts$/, /^lab\/types\.ts$/, /^lab\/lessons\/[^/]+\.ts$/, /^story\/(cuts|closingRun)\.ts$/, /^story\/lessons\/personal-finance-[2-6]\.ts$/],
+    wanted: [/^sliderGuess\.ts$/, /^graph\/(compute|expr)\.ts$/, /^graph\/recipes\/(?!index\.ts)[^/]+\.ts$/, /^lab\/(types|recall)\.ts$/, /^lab\/lessons\/[^/]+\.ts$/, /^story\/(cuts|closingRun)\.ts$/, /^story\/lessons\/personal-finance-[2-6]\.ts$/],
   },
 ];
 /** The website's renderer, kept only so voxel-scene-pin.mjs can compare the phone's picture with it. */

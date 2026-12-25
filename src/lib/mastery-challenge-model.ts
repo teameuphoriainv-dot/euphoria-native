@@ -19,7 +19,8 @@ export type ShuffledChallengeQuestion = Omit<ChallengeQuestion, 'options' | 'cor
  *
  * None does since 2026-12-23, on the website or here: the round asked what the lesson had just asked,
  * in harder words. `CHALLENGE_ROUND` is the website's own switch, copied with its closing-run rule, so
- * the two cannot disagree. The questions are still written and still come back as later warmups.
+ * the two cannot disagree. A course lesson's questions are still written, but nothing asks them: warmups
+ * use what the lesson itself asked (lesson-warmup-recall.ts).
  */
 export function hasMasteryChallenge(questions: ChallengeQuestion[] | undefined, round: boolean = CHALLENGE_ROUND): boolean {
   return round && (questions?.length ?? 0) >= ACTIVE_CHALLENGE_QUESTIONS;

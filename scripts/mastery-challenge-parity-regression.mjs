@@ -25,14 +25,20 @@ const {
   shuffleChallengeQuestions,
 } = await import(pathToFileURL(join(ROOT, 'src/lib/mastery-challenge-model.ts')).href);
 
+const { CHALLENGE_ROUND } = await import(pathToFileURL(join(ROOT, 'src/lib/pathway/story/closingRun.ts')).href);
+
+// The website switched the round off on 2026-12-23, and CHALLENGE_ROUND is its own switch, copied. The
+// round's code stays for the day it comes back, so the rules below run with the switch held on.
+assert.equal(CHALLENGE_ROUND, false, 'the website turned the challenge round back on: count the corpus below again');
 assert.equal(ACTIVE_CHALLENGE_QUESTIONS, 4);
 assert.equal(CHALLENGE_HEARTS, 3);
 assert.equal(CHALLENGE_INTRO_MS, 2_600);
 assert.equal(CHALLENGE_FAILURE_HOLD_MS, 1_200);
 assert.equal(FREE_CHALLENGE_HINTS, 2);
 assert.equal(CHALLENGE_HINT_RESET_MS, 2 * 60 * 60 * 1_000);
-assert.equal(hasMasteryChallenge(Array(3).fill(null)), false);
-assert.equal(hasMasteryChallenge(Array(4).fill(null)), true);
+assert.equal(hasMasteryChallenge(Array(3).fill(null), true), false);
+assert.equal(hasMasteryChallenge(Array(4).fill(null), true), true);
+assert.equal(hasMasteryChallenge(Array(4).fill(null)), false, 'the round is off, so no lesson may end with it');
 
 const sample = [
   { question: 'Q', options: ['A', 'B', 'C', 'D'], correct: 2, explanation: 'Because C.' },
@@ -50,13 +56,15 @@ assert.equal(lessonProgressPercent({ authoredIndex: 15, authoredTotal: 16, phase
 
 let lessons = 0;
 let eligibleLessons = 0;
+let shownLessons = 0;
 let activeQuestions = 0;
 let happyPathScreens = 0;
 let runtimeStates = 0;
 for (const course of COURSES) {
   for (const lesson of await loadCourseLessons(course.id)) {
     lessons += 1;
-    if (!hasMasteryChallenge(lesson.challenge)) continue;
+    if (hasMasteryChallenge(lesson.challenge)) shownLessons += 1;
+    if (!hasMasteryChallenge(lesson.challenge, true)) continue;
     eligibleLessons += 1;
     activeQuestions += lesson.challenge.slice(0, ACTIVE_CHALLENGE_QUESTIONS).length;
     happyPathScreens += challengeHappyPathScreens(lesson.challenge);
@@ -64,8 +72,8 @@ for (const course of COURSES) {
   }
 }
 assert.deepEqual(
-  { lessons, eligibleLessons, activeQuestions, happyPathScreens, runtimeStates },
-  { lessons: 300, eligibleLessons: 295, activeQuestions: 1_180, happyPathScreens: 1_770, runtimeStates: 2_065 },
+  { lessons, shownLessons, eligibleLessons, activeQuestions, happyPathScreens, runtimeStates },
+  { lessons: 300, shownLessons: 0, eligibleLessons: 295, activeQuestions: 1_180, happyPathScreens: 0, runtimeStates: 0 },
   'challenge runtime corpus accounting changed',
 );
 
@@ -105,4 +113,4 @@ assert.ok(driver.includes("'submit'"), 'native driver cannot submit challenge an
 assert.ok(driver.includes("'start the challenge'"), 'native driver cannot dismiss the challenge introduction');
 assert.ok(solver.includes("lesson.get('challenge', [])"), 'native solver cannot resolve challenge answer keys');
 
-console.log('mastery challenge parity passed — 295 lessons / 1,180 questions / 1,770 happy-path runtime screens');
+console.log('mastery challenge parity passed: the round is off in all 300 lessons, and 295 still have its questions written');
