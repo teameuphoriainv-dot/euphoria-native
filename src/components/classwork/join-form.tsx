@@ -61,6 +61,8 @@ export function JoinForm({ onJoined }: { onJoined?: () => void }) {
 
   return (
     <View style={styles.form}>
+      {/* Gone once the class is found, so the Join button fits on a small iPhone. */}
+      {!found && <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>Type the 6 letters and numbers your teacher gave you.</ThemedText>}
       <TextInput
         value={code}
         onChangeText={look}

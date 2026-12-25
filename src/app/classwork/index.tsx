@@ -132,7 +132,6 @@ export default function MyClass() {
             </View>
             <View style={styles.hero}>
               <ThemedText type="title" style={styles.center}>Join your class</ThemedText>
-              <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>Type the 6 letters and numbers your teacher gave you.</ThemedText>
             </View>
             <JoinForm />
           </>

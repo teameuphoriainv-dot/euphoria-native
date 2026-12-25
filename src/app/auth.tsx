@@ -113,6 +113,19 @@ export default function Auth() {
   const [password, setPassword] = useState('');
   const emailRef = useRef<TextInput>(null);
   const passwordRef = useRef<TextInput>(null);
+  const scrollRef = useRef<ScrollView>(null);
+  const pageRef = useRef<View>(null!);
+  /** Sits right above the first box. */
+  const fieldsRef = useRef<View>(null);
+
+  // The keyboard only makes room for the box being typed in, so the next one down stayed hidden.
+  // Start the page at the first box instead, and all of them show.
+  useEffect(() => {
+    const up = Keyboard.addListener('keyboardDidShow', () => {
+      fieldsRef.current?.measureLayout(pageRef.current, (_x, y) => { scrollRef.current?.scrollTo({ y: y - Spacing.two }); });
+    });
+    return () => { up.remove(); };
+  }, []);
   // `?mode=signin` comes from the classwork page, where the student already has a login.
   const [mode, setMode] = useState<'signup' | 'signin'>(params.mode === 'signin' ? 'signin' : 'signup');
   const signingIn = mode === 'signin' && AUTH_ENABLED;
@@ -353,6 +366,8 @@ export default function Auth() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
       <ScrollView
+        ref={scrollRef}
+        innerViewRef={pageRef}
         style={styles.flex}
         contentContainerStyle={styles.content}
         keyboardDismissMode="interactive"
@@ -419,6 +434,7 @@ export default function Auth() {
               <View style={[styles.line, { backgroundColor: theme.border }]} />
             </View>
           )}
+          <View ref={fieldsRef} collapsable={false} />
           {/* Only a new account needs a name. */}
           {!signingIn && <TextInput
             value={name}
@@ -505,14 +521,50 @@ export default function Auth() {
               {notice}
             </ThemedText>
           ) : null}
+          {/* In the page, not pinned under the button: there, with the keyboard up on a small iPhone or
+              with large text, they covered the password box. "Sign back in" is only for a build with
+              no accounts, where it is the one way back in. */}
+          {AUTH_ENABLED ? (
+            <View style={styles.modeRow}>
+              <SpringPressable
+                hitSlop={12}
+                style={styles.modeAction}
+                onPress={() => {
+                  Keyboard.dismiss();
+                  setMode(mode === 'signup' ? 'signin' : 'signup');
+                  setAuthError(null);
+                  setNotice(null);
+                }}
+                accessibilityRole="button"
+                accessibilityLabel={mode === 'signup' ? 'Switch to signing in' : 'Switch to creating an account'}>
+                <ThemedText type="small" themeColor="mutedForeground" style={styles.modeText}>
+                  {mode === 'signup' ? 'Already have an account? ' : 'Need an account? '}
+                  <ThemedText type="smallBold" style={[styles.modeText, { color: theme.iconLilac }]}>
+                    {mode === 'signup' ? 'Sign in' : 'Create one'}
+                  </ThemedText>
+                </ThemedText>
+              </SpringPressable>
+              {mode === 'signin' && (
+                <SpringPressable
+                  hitSlop={12}
+                  style={styles.modeAction}
+                  onPress={() => { Keyboard.dismiss(); forgot(); }}
+                  accessibilityRole="button"
+                  accessibilityLabel="Send a password reset link">
+                  <ThemedText type="small" style={[styles.modeText, { color: theme.iconLilac }]}>Forgot password?</ThemedText>
+                </SpringPressable>
+              )}
+            </View>
+          ) : (
+            <SpringPressable onPress={resume} accessibilityRole="button" accessibilityLabel="Sign back in" style={styles.signin}>
+              {/* "Existing user? Sign in" implied ACCOUNT RECOVERY. There is none — a returning user
+                  on a new phone signs in and gets an empty account, because there was never an account.
+                  The only real journey through here is somebody who signed out on THIS device (you.tsx
+                  routes signOut to /auth), which is what the line now describes. */}
+              <ThemedText type="small" themeColor="mutedForeground">Signed out? <ThemedText type="smallBold" style={{ color: theme.iconLilac }}>Sign back in</ThemedText></ThemedText>
+            </SpringPressable>
+          )}
         </RiseIn>
-
-        {/*
-          * HIDDEN ONCE ACCOUNTS ARE REAL. With AUTH_ENABLED the mode toggle above already offers
-          * "Already have an account? Sign in", and two sign-in affordances on one screen is design
-          * rule 1: say a thing once. This line survives only for the local-profile build, where it
-          * is the ONLY way back in and its copy is accurate.
-          */}
       </ScrollView>
 
       {/* Keep the primary action inside the keyboard-avoiding shell but outside the scrolling
@@ -526,46 +578,6 @@ export default function Auth() {
           disabled={pending}
           onPress={submitForm}
         />
-        {AUTH_ENABLED ? (
-          <View style={styles.modeRow}>
-            <SpringPressable
-              hitSlop={12}
-              style={styles.modeAction}
-              onPress={() => {
-                Keyboard.dismiss();
-                setMode(mode === 'signup' ? 'signin' : 'signup');
-                setAuthError(null);
-                setNotice(null);
-              }}
-              accessibilityRole="button"
-              accessibilityLabel={mode === 'signup' ? 'Switch to signing in' : 'Switch to creating an account'}>
-              <ThemedText type="small" themeColor="mutedForeground" style={styles.modeText}>
-                {mode === 'signup' ? 'Already have an account? ' : 'Need an account? '}
-                <ThemedText type="smallBold" style={[styles.modeText, { color: theme.iconLilac }]}>
-                  {mode === 'signup' ? 'Sign in' : 'Create one'}
-                </ThemedText>
-              </ThemedText>
-            </SpringPressable>
-            {mode === 'signin' && (
-              <SpringPressable
-                hitSlop={12}
-                style={styles.modeAction}
-                onPress={() => { Keyboard.dismiss(); forgot(); }}
-                accessibilityRole="button"
-                accessibilityLabel="Send a password reset link">
-                <ThemedText type="small" style={[styles.modeText, { color: theme.iconLilac }]}>Forgot password?</ThemedText>
-              </SpringPressable>
-            )}
-          </View>
-        ) : (
-          <SpringPressable onPress={resume} accessibilityRole="button" accessibilityLabel="Sign back in" style={styles.signin}>
-            {/* "Existing user? Sign in" implied ACCOUNT RECOVERY. There is none — a returning user
-                on a new phone signs in and gets an empty account, because there was never an account.
-                The only real journey through here is somebody who signed out on THIS device (you.tsx
-                routes signOut to /auth), which is what the line now describes. */}
-            <ThemedText type="small" themeColor="mutedForeground">Signed out? <ThemedText type="smallBold" style={{ color: theme.iconLilac }}>Sign back in</ThemedText></ThemedText>
-          </SpringPressable>
-        )}
       </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
