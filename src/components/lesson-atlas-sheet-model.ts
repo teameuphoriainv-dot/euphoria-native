@@ -20,7 +20,8 @@ export function lessonAtlasProactivePrompt(context: AtlasLessonContext): string 
   if (context.attempt.attempted && context.attempt.wasCorrect === false) {
     return 'Want to know why that one was tricky?';
   }
-  if (context.step.index === 0) return 'Stuck on anything? Tap me.';
+  // On a card the space beside him is the Back button's, and the greeting sat on it for 7 seconds.
+  if (context.step.index === 0) return context.step.type === 'mobileDeck' ? null : 'Stuck on anything? Tap me.';
   if (context.recentMistakes.length >= 2 && !READING.has(context.step.type)) return 'That was a tough run. Want a hint on this one?';
   return null;
 }

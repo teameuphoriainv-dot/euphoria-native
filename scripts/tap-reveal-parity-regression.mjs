@@ -23,7 +23,12 @@ assert.match(component, /if \(reduced\) t\.set\(isOpen \? 1 : 0\)/, 'reduced mot
 assert.match(component, /duration:\s*(?:280|Duration\.base)/, 'revealed content must use the canonical 280ms entrance');
 assert.match(component, /translateY/, 'revealed content must rise eight points while fading in');
 assert.match(component, /Tap to reveal/, 'closed cards must use canonical copy');
-assert.match(component, /minHeight: 210/, 'cards must use canonical phone minimum height');
+// Was minHeight 210, the web value. Changed on purpose 2026-12-24: every step that uses these cards
+// (risk-management:23, behavioral-finance:20 and :22) has four or five of them, so at least two closed
+// cards and Continue sat below the screen on every phone. A closed card holds one line and "Tap to reveal",
+// and it still grows when its answer needs the room.
+assert.match(component, /card: \{\s*minHeight: 92,/, 'five closed cards and Continue must fit one phone screen');
+assert.match(component, /cardShort: \{ minHeight: 74,/, 'five closed cards and Continue must fit an iPhone SE');
 assert.match(component, /fontSize: 36/, 'authored stats must retain canonical hierarchy');
 assert.match(component, /onComplete: \(correct: boolean\) => void/, 'tap reveal must own the canonical Continue action');
 assert.match(lesson, /'progressiveCalc', 'calc', 'reveal'/, 'tap reveal must own its CTA instead of stacking the fixed footer');

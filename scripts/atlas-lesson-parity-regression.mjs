@@ -40,7 +40,7 @@ assert.match(lesson, /<LessonAtlasButton[^]*context=\{atlasContext\}/, 'every re
 const deck = read('src/components/mobile-lesson/card-deck.tsx');
 assert.match(deck, /useEffect\(\(\) => \{ onBackShown\?\.\(hasBack\); \}, \[hasBack, onBackShown\]\)/, 'the deck must say when its Back button is up');
 assert.match(deck, /useEffect\(\(\) => \(\) => onBackShown\?\.\(false\), \[onBackShown\]\)/, 'leaving a deck must let Atlas speak again');
-assert.match(lesson, /onBackShown=\{setDeckBack\}[^]*<LessonAtlasButton[^]*quiet=\{deckBack\}/, 'the lesson must keep his bubble off Back');
+assert.match(lesson, /onBackShown=\{setDeckBack\}[^]*<LessonAtlasButton[^]*quiet=\{deckBack \|\| sumCrowded\}/, 'the lesson must keep his bubble off Back');
 assert.match(askAtlas, /promptVisible = !hidden && !quiet &&/, 'a quiet Atlas must not open his bubble');
 assert.match(lesson, /styles\.atlasFloat/, 'lesson Atlas must float over the lesson like the web tutor instead of squeezing the progress header');
 assert.match(askAtlas, /PROACTIVE_SHOW_AT_MS\s*=\s*1200/, 'proactive lesson prompts must wait for the step to settle');

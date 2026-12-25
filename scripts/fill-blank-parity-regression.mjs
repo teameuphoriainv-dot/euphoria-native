@@ -43,7 +43,7 @@ assert.ok(/^\u00A0{12,}$/.test(fillBlankSlot(null)), 'the hole must be wide enou
 const runner = readFileSync('src/app/lesson.tsx', 'utf8');
 assert.match(runner, /const tiled = isFillBlank \? fillBlankFitsTwo\(norm\.options, fontScale\)/, 'the answer screen must ask whether the words fit');
 assert.match(runner, /isFillBlank \? \(tiled \? styles\.fillBlankOptionWrap : styles\.fillBlankOptionWide\)/, 'a word too long for half a phone gets the full width');
-assert.match(runner, /<View style=\{tiled \? styles\.tileMark : undefined\}>/, 'the mark sits in the corner of a tile: beside the text it broke "component VaR" in two');
+assert.match(runner, /<View style=\{tiled \? styles\.tileMark : isFillBlank \? undefined : /, 'the mark sits in the corner of a tile: beside the text it broke "component VaR" in two');
 assert.match(runner, /const isFillBlank = isChoice && norm\.sourceType === 'fillBlank'/);
 assert.match(runner, /norm\.prompt\.split\('___'\)/, 'fill blank must render the sentence around an inline answer slot');
 assert.match(runner, /styles\.fillBlankOptions/, 'fill blank must use the web two-column option grid');

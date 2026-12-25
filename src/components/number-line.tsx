@@ -14,11 +14,13 @@
  */
 import { feedback } from '@/lib/feedback';
 import * as Haptics from '@/lib/haptics';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type RefObject } from 'react';
 import {
   type LayoutChangeEvent,
   PanResponder,
+  type ScrollView,
   StyleSheet,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
@@ -28,6 +30,7 @@ import { AtlasCorrection } from '@/components/atlas-correction';
 import { useLessonStepState } from '@/components/lesson-step-session';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
+import { SHORT_PHONE } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import {
@@ -46,11 +49,14 @@ export type { NumberLineSpec } from '@/lib/number-line-model';
 type NumberLineProps = {
   spec: NumberLineSpec;
   onSolvedChange: (solved: boolean) => void;
+  /** The page this sits on, so Continue is brought into view when it arrives. */
+  scroller?: RefObject<ScrollView | null>;
   onComplete: (passed: boolean) => void;
 };
 
-export function NumberLine({ spec, onSolvedChange, onComplete }: NumberLineProps) {
+export function NumberLine({ spec, scroller, onSolvedChange, onComplete }: NumberLineProps) {
   const theme = useTheme();
+  const short = useWindowDimensions().height < SHORT_PHONE;
   const reduced = useReducedMotion();
   const fmt = spec.format ?? ((current: number) => `${String(current)}${spec.unit ?? ''}`);
   const [width, setWidth] = useState(0);
@@ -128,7 +134,7 @@ export function NumberLine({ spec, onSolvedChange, onComplete }: NumberLineProps
     : FadeInDown.duration(280).withInitialValues({ opacity: 0, transform: [{ translateY: 20 }] });
 
   return (
-    <Animated.View entering={enter} style={styles.root}>
+    <Animated.View entering={enter} style={[styles.root, short && styles.rootShort]}>
       <Animated.View
         entering={promptEntry}
         style={styles.atlasRow}>
@@ -207,6 +213,7 @@ export function NumberLine({ spec, onSolvedChange, onComplete }: NumberLineProps
             entering={revealEnter}
             style={[
               styles.reveal,
+              short && styles.revealShort,
               isClose
                 ? { backgroundColor: theme.success + '14', borderColor: theme.success + '55' }
                 : { backgroundColor: theme.primary + '14', borderColor: theme.primary + '33' },
@@ -225,7 +232,10 @@ export function NumberLine({ spec, onSolvedChange, onComplete }: NumberLineProps
             answer={`It is about ${fmt(spec.target)}.`}
             reason={spec.explanation}
           />
-          <Button label="Continue" full onPress={() => onComplete(isClose)} style={styles.continueButton} />
+          {/* It arrives below the reason, so it is brought into view; a page that fits does not move. */}
+          <View style={styles.next} onLayout={() => scroller?.current?.scrollToEnd({ animated: !reduced })}>
+            <Button label="Continue" full onPress={() => onComplete(isClose)} style={styles.continueButton} />
+          </View>
         </>
       ) : phase === 'waiting' ? null : (
         <Button label="Submit" onPress={submit} style={styles.submitButton} />
@@ -236,6 +246,10 @@ export function NumberLine({ spec, onSolvedChange, onComplete }: NumberLineProps
 
 const styles = StyleSheet.create({
   root: { position: 'relative', width: '100%', alignItems: 'center', gap: 24, paddingHorizontal: 8 },
+  /* An iPhone SE: with the answer open the page was up to 72pt too tall, and Continue was below the screen. */
+  rootShort: { gap: 14 },
+  revealShort: { paddingVertical: 12 },
+  next: { width: '100%', alignItems: 'center' },
   atlasRow: { width: '100%', flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   promptBubble: { position: 'relative', flex: 1, minWidth: 0, borderRadius: 16, borderTopLeftRadius: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.12)', backgroundColor: '#14121C', paddingHorizontal: 16, paddingVertical: 14 },
   promptTail: { position: 'absolute', left: -6, top: 16, width: 10, height: 10, transform: [{ rotate: '45deg' }], backgroundColor: '#14121C', borderLeftWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.12)' },

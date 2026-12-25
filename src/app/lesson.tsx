@@ -72,7 +72,7 @@ import { TrialRewardSheet } from '@/components/trial-reward-sheet';
 import { UIcon } from '@/components/ui-icon';
 import { PixelSpriteView, heart as heartSprite, lightbulb as lightbulbSprite } from '@/lib/pixel';
 import { Button, SlabButton } from '@/components/ui/button';
-import { LessonColors } from '@/constants/lesson-design';
+import { LessonColors, SHORT_PHONE } from '@/constants/lesson-design';
 import { Radius, Spacing, FontSize } from '@/constants/theme';
 import { Ev, track } from '@/lib/analytics';
 import { useTheme } from '@/hooks/use-theme';
@@ -477,6 +477,9 @@ export default function Lesson() {
   /** Tutor memory mirrors the web runner but stays session-local to this lesson attempt. */
   const [correctSoFar, setCorrectSoFar] = useState(0);
   const sumPage = useRef<ScrollView>(null);
+  /* The page keeps 140pt free for Atlas, so while it fits, nothing is beside him. Once it overflows an answer is, and
+     his bubble covered it for 7 seconds (personal-finance:16, "A savings account", 2026-12-24): he stays quiet. */
+  const [sumRoom, setSumRoom] = useState({ view: 0, page: 0 });
   // First-try results by screen, for the combo chip and the finish-screen stats (lib/combo.ts).
   const [firstTryLog, setFirstTryLog] = useState<FirstTryLog>({});
   // Create the lesson's sound players up front so the first Check is not the one that loads audio.
@@ -492,6 +495,7 @@ export default function Lesson() {
   }, [idx]);
 
   const norm = useMemo(() => (idx >= 1 && idx <= total ? normalizeStep(steps[idx - 1]) : null), [idx, total, steps]);
+  const sumCrowded = (norm?.kind === 'progressiveCalc' || norm?.kind === 'build') && sumRoom.view > 0 && sumRoom.page > sumRoom.view + 1;
   // A question's story still shrinks on a short phone rather than run the answers under the footer (scene-fit.ts).
   const sceneFit = useSceneFit(
     `${lesson ? `${String(lesson.num)}:${lesson.title}` : ''}:${String(idx)}`,
@@ -1654,9 +1658,10 @@ export default function Lesson() {
             )}
             {norm.kind === 'order' && <ScrollView style={styles.midScroll} contentContainerStyle={styles.midContent} showsVerticalScrollIndicator={false}><OrderSteps spec={norm.spec} onSolvedChange={captureSolved} /></ScrollView>}
             {norm.kind === 'line' && (
-              <ScrollView style={styles.midScroll} contentContainerStyle={styles.midContent} showsVerticalScrollIndicator={false}>
+              <ScrollView ref={sumPage} style={styles.midScroll} contentContainerStyle={[styles.midContent, windowH < SHORT_PHONE && styles.lineShort]} showsVerticalScrollIndicator={false}>
                 <NumberLine
                   spec={norm.spec}
+                  scroller={sumPage}
                   onSolvedChange={captureSolved}
                   onComplete={(passed) => {
                     captureSolved(true);
@@ -1686,7 +1691,13 @@ export default function Lesson() {
             )}
             {norm.kind === 'calc' && <ScrollView style={styles.midScroll} contentContainerStyle={styles.midContent} showsVerticalScrollIndicator={false} keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled"><CalcBlanks spec={norm.spec} onComplete={(passed) => { captureSolved(passed); advance(); }} /></ScrollView>}
             {(norm.kind === 'progressiveCalc' || norm.kind === 'build') && (
-              <ScrollView ref={sumPage} style={styles.midScroll} contentContainerStyle={[styles.midContent, styles.sumContent]} showsVerticalScrollIndicator={false}>
+              <ScrollView
+                ref={sumPage}
+                style={styles.midScroll}
+                contentContainerStyle={[styles.midContent, styles.sumContent]}
+                onLayout={(e) => { const { height } = e.nativeEvent.layout; setSumRoom((was) => ({ ...was, view: height })); }}
+                onContentSizeChange={(_w, height) => setSumRoom((was) => ({ ...was, page: height }))}
+                showsVerticalScrollIndicator={false}>
                 <ProgressiveCalc
                   spec={norm.spec}
                   scroller={sumPage}
@@ -1855,7 +1866,7 @@ export default function Lesson() {
                            silently drop `disabled` and VoiceOver would offer a locked option as tappable. */
                         accessibilityState={{ selected: isPick, disabled: checked || eliminated }}
                         style={[isFillBlank ? (tiled ? styles.fillBlankOptionWrap : styles.fillBlankOptionWide) : layout === 'grid' ? styles.gridOptionWrap : layout === 'row' && styles.rowOptionWrap, eliminated && styles.eliminated]}>
-                        <View style={[styles.option, (isFillBlank || tiled) && styles.fillBlankOption, tiled && styles.tileOption, { borderColor: border, backgroundColor: background }]}> 
+                        <View style={[styles.option, windowH < SHORT_PHONE && styles.optionShort, (isFillBlank || tiled) && styles.fillBlankOption, tiled && styles.tileOption, { borderColor: border, backgroundColor: background }]}> 
                           <ThemedText type="bodyMedium" style={[styles.optionText, (isFillBlank || tiled) && styles.fillBlankOptionText, eliminated && styles.eliminatedText]}>{o}</ThemedText>
                           {/* Every state carries an ICON, not just a border colour. Selection and
                               correctness were previously signalled by hue alone on two of the three
@@ -1863,7 +1874,7 @@ export default function Lesson() {
                               3 of the 4 ScreensDesign quiz references avoid. */}
                           {/* In a tile the mark sits in the corner: beside the text it took a third of the width and
                               broke the word that was just picked in two ("Co mpa ny A"). */}
-                          <View style={tiled ? styles.tileMark : undefined}>
+                          <View style={tiled ? styles.tileMark : isFillBlank ? undefined : styles.optionMark}>
                             {showRight && <UIcon name="check" size={markSize} color={theme.success} strokeWidth={3} />}
                             {showWrong && <UIcon name="close" size={markSize} color={theme.warning} strokeWidth={3} />}
                             {isPick && !checked && !isFillBlank && <UIcon name="check" size={markSize} color={theme.primary} strokeWidth={3} />}
@@ -1981,7 +1992,7 @@ export default function Lesson() {
             topic={lesson.title}
             context={atlasContext}
             hidden={!(atlasContext && !deckAtlas && !contentAtlas && norm?.kind !== 'vocab' && verdict === null && segmentBreak === null)}
-            quiet={deckBack}
+            quiet={deckBack || sumCrowded}
             openKey={askAtlasKey}
           />
         </View>
@@ -2147,8 +2158,6 @@ const FOOTER_CLEARANCE = 170;
 
 /** A tap this soon after a screen arrives was meant for the one before it. */
 const SCREEN_SETTLE_MS = 400;
-/** An iPhone SE is 667pt tall. Under this, the gap below the header gives way to the lesson. */
-const SHORT_PHONE = 700;
 
 /** Gap between the bottom CTA lane and the floating Atlas above it, and the lane's height before
  *  anything has measured itself (a lesson footer is a ~50pt SlabButton inside 8/16 padding). */
@@ -2253,6 +2262,8 @@ const styles = StyleSheet.create({
   midContent: { flexGrow: 1, justifyContent: 'center', paddingBottom: FOOTER_CLEARANCE },
   /* No footer here, only Atlas (134pt up), so the question stays in view beside its answer. */
   sumContent: { paddingBottom: 140 },
+  /* The slider question draws its own button and its own Atlas, so on an iPhone SE nothing needs that room kept. */
+  lineShort: { paddingBottom: 24 },
   // Intro card. flexGrow keeps it vertically centred while the content is short, and lets it
   // scroll once Dynamic Type makes it taller than the screen — at AX5 it was overflowing off
   // BOTH ends, putting the course label above the status bar. FOOTER_CLEARANCE is the same
@@ -2293,8 +2304,14 @@ const styles = StyleSheet.create({
   option: { minHeight: 64, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 20, borderRadius: 12, borderWidth: 1 },
   fillBlankOption: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 10 },
   /* Fills its slot, so a two-line answer and a one-line answer in one row are the same height. */
+  /* An iPhone SE: four two-line answers were about 90pt taller than the space above Check, so the last one waited
+     under it. 52pt is still over the 44pt touch floor (2026-12-24). */
+  optionShort: { minHeight: 52, paddingVertical: 12 },
   tileOption: { flexGrow: 1, paddingHorizontal: 10 },
   tileMark: { position: 'absolute', top: 5, right: 5 },
+  /* The tick's place, kept before there is one: arriving, it took 20pt from the words, a one-line answer became two
+     and every answer under it moved down as it was tapped (personal-finance:18, 2026-12-24). Half of it is margin. */
+  optionMark: { width: 20, marginRight: -10, alignItems: 'flex-end' },
   optionText: { flex: 1, fontSize: 17, lineHeight: 24 },
   fillBlankOptionText: { textAlign: 'center' },
   fillBlankSubmit: { alignItems: 'center', marginTop: 24 },

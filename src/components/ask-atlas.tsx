@@ -107,7 +107,7 @@ export function LessonAtlasButton({
 }: {
   topic: string;
   context: AtlasLessonContext;
-  /** Atlas stays, his bubble waits: a deck card with a Back button has that button where the bubble goes. */
+  /** Atlas stays, his bubble waits: something to read or tap is where it goes (a deck's Back button, an answer). */
   quiet?: boolean;
   /** The step already shows Atlas (lesson-atlas-presence), so the float draws nothing. It stays
    *  mounted so that Atlas can still open this sheet: one mascot, same tutor. */

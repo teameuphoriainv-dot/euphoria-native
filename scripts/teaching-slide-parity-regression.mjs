@@ -113,7 +113,7 @@ strictEqual(visualComponent.includes("style={{ color: accent }}>{r.value}"), fal
 strictEqual(visualComponent.includes("comparisonHeader: { fontSize: 13, lineHeight: 18, borderBottomWidth"), true, 'comparison headers must use the compact divided web treatment');
 strictEqual(visualComponent.includes("comparisonRow: { paddingHorizontal: 6, paddingVertical: 4"), true, 'comparison rows must be visually compact like web');
 strictEqual(visualComponent.includes("comparisonLabel: { flex: 1, fontSize: 12, lineHeight: 15"), true, 'comparison labels must match web sizing');
-strictEqual(visualComponent.includes("comparisonValue: { flexShrink: 0, fontSize: 12.5, lineHeight: 16"), true, 'comparison values must match web sizing');
+strictEqual(/comparisonValue: \{ flexShrink: 1, maxWidth: '64%', [^}]*fontSize: 12\.5, lineHeight: 16/.test(visualComponent), true, 'comparison values must match web sizing');
 strictEqual(runner.includes("norm.kind === 'teaching'"), true, 'lesson runner does not dispatch teaching slides');
 strictEqual(runner.includes("'teaching'"), true, 'lesson runner may render a duplicate footer CTA');
 

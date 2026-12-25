@@ -5,7 +5,7 @@ import Animated, { FadeIn, FadeInUp, Keyframe, useReducedMotion } from 'react-na
 import { Atlas } from '@/components/atlas';
 import { AuthoredSvg } from '@/components/authored-svg';
 import { LessonVisual } from '@/components/lesson-visual';
-import { useOverflowHint } from '@/components/mobile-lesson/parts/overflow-hint';
+import { useFollowExplanation, useOverflowHint } from '@/components/mobile-lesson/parts/overflow-hint';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { LessonDesign } from '@/constants/lesson-design';
@@ -35,6 +35,7 @@ export function HookOpener({ spec, onComplete, onFooterHeight }: {
   const reduced = useReducedMotion();
   // The longest openers are about 30pt taller than an iPhone SE leaves them, which hid Atlas's line under Begin.
   const { ref, overflows, tight, onLayout, onContentSizeChange } = useOverflowHint();
+  const { onExplain, grew } = useFollowExplanation(ref, reduced);
   const textEntrance = reduced ? FadeIn.duration(0) : FadeInUp.duration(500);
   const visualEntrance = reduced
     ? FadeIn.duration(0)
@@ -52,7 +53,7 @@ export function HookOpener({ spec, onComplete, onFooterHeight }: {
       showsVerticalScrollIndicator={overflows}
       indicatorStyle="white"
       onLayout={onLayout}
-      onContentSizeChange={onContentSizeChange}
+      onContentSizeChange={(w, h) => { onContentSizeChange(w, h); grew(); }}
       contentContainerStyle={[styles.content, tight && styles.contentTight]}>
       <View style={[styles.inner, tight && styles.innerTight]}>
         <Animated.View entering={textEntrance} style={[styles.copy, tight && styles.copyTight]}>
@@ -63,7 +64,7 @@ export function HookOpener({ spec, onComplete, onFooterHeight }: {
         <Animated.View
           entering={visualEntrance}
           style={[styles.visualStage, { backgroundColor: 'rgba(255,255,255,0.03)', borderColor: theme.primary + '24' }]}>
-          {spec.visual ? <LessonVisual visual={spec.visual} bare /> : null}
+          {spec.visual ? <LessonVisual visual={spec.visual} bare onExplain={onExplain} /> : null}
           {!spec.visual && spec.chartSvg ? (
             <AuthoredSvg xml={spec.chartSvg} label={spec.visualDescription || spec.title} />
           ) : null}

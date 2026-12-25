@@ -13,7 +13,7 @@
  * and its "Tap any of these" line painted over the deck's Back button. A card that fits is laid out
  * exactly as before (flexGrow + centre); only a card that cannot fit scrolls, inside its own stage.
  */
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode, type RefObject } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
@@ -22,6 +22,7 @@ import { AuthoredSvg } from '@/components/authored-svg';
 import { LessonVisual } from '@/components/lesson-visual';
 import { SoftEdge } from '@/components/ui/soft-edge';
 import { ThemedText } from '@/components/themed-text';
+import { useFollowExplanation } from '@/components/mobile-lesson/parts/overflow-hint';
 import { PixelScene } from '@/components/mobile-lesson/PixelScene';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
 import { Radius } from '@/constants/theme';
@@ -43,7 +44,7 @@ function useEnter(reduced: boolean) {
  * The indicator only shows when there is somewhere to scroll to, so a card that fits looks exactly
  * like the old static column.
  */
-function CardFrame({ children }: { children: ReactNode }) {
+function CardFrame({ children, scroller, onGrow }: { children: ReactNode; scroller?: RefObject<ScrollView | null>; onGrow?: () => void }) {
   const [frame, setFrame] = useState(0);
   const [content, setContent] = useState(0);
   const overflows = frame > 0 && content > frame + 1;
@@ -66,13 +67,14 @@ function CardFrame({ children }: { children: ReactNode }) {
         />
       }>
       <ScrollView
+        ref={scroller}
         style={styles.frame}
         contentContainerStyle={[styles.centre, overflows && styles.centreScrolling]}
         showsVerticalScrollIndicator={overflows}
         scrollEnabled={overflows}
         bounces={overflows}
         onLayout={(e) => setFrame(e.nativeEvent.layout.height)}
-        onContentSizeChange={(_w, h) => setContent(h)}>
+        onContentSizeChange={(_w, h) => { setContent(h); onGrow?.(); }}>
         {children}
       </ScrollView>
     </SoftEdge>
@@ -187,13 +189,15 @@ export function TermCard({ card }: { card: Extract<MobileCard, { kind: 'term' }>
  */
 export function ChartCard({ card }: { card: Extract<MobileCard, { kind: 'chart' }> }) {
   const reduced = useReducedMotion();
+  const scroller = useRef<ScrollView>(null);
+  const { onExplain, grew } = useFollowExplanation(scroller, reduced);
   return (
-    <CardFrame>
+    <CardFrame scroller={scroller} onGrow={grew}>
       {/* The card's title repeats the chart's own on most chart cards ("Compounding $10,000 at 10%"),
           so it is a heading only when the chart has not already said it. */}
       {sameWords(card.title, card.visual?.title) ? null : <ThemedText style={styles.title}>{card.title}</ThemedText>}
       <Animated.View entering={reduced ? undefined : FadeIn.duration(280)} style={styles.chartWrap}>
-        {card.visual ? <LessonVisual visual={card.visual} /> : null}
+        {card.visual ? <LessonVisual visual={card.visual} onExplain={onExplain} /> : null}
         {!card.visual && card.svg ? <AuthoredSvg xml={card.svg} label={card.title} /> : null}
       </Animated.View>
     </CardFrame>

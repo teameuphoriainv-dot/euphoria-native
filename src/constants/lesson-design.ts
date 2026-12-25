@@ -47,6 +47,10 @@ export const LessonTypography = {
   code: { fontFamily: Fonts.mono, fontSize: 13 },
 } as const;
 
+/** Points. Below this the window is an iPhone SE (667), where a lesson has about 180pt less than on a 17:
+ *  the gaps close up there and nowhere else. */
+export const SHORT_PHONE = 700;
+
 export const LessonDesign = {
   headerHeight: 56,
   outerGutter: 16,

@@ -4,6 +4,7 @@ import { quoted } from '@/lib/lesson-steps';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeInRight, useReducedMotion } from 'react-native-reanimated';
 
+import { Atlas } from '@/components/atlas';
 import { AtlasCorrection } from '@/components/atlas-correction';
 import { SparkBurst } from '@/components/lesson-feedback';
 import { useLessonStepState } from '@/components/lesson-step-session';
@@ -58,13 +59,20 @@ export function DragSort({ spec, onComplete }: { spec: DragSortSpec; onComplete:
       <Animated.View
         entering={reduced ? FadeIn.duration(Duration.fast) : FadeInDown.duration(Duration.base)}
         style={styles.shell}>
-        <ThemedText type="title" style={styles.center}>The order that matters</ThemedText>
-        <ThemedText
-          type="small"
-          themeColor="mutedForeground"
-          accessibilityLabel={`You called ${String(flow.score)} of ${String(rounds.length)} right.`}>
-          You called {flow.score} of {rounds.length} right.
-        </ThemedText>
+        {/* Atlas gives the score, beside the title like on the reveal cards. The floating one stood on Continue, and
+            his hint bubble covered its label (global-economics:3 on an SE, 2026-12-24). */}
+        <View style={styles.says}>
+          <Atlas size={52} expression={passedDragSort(flow.score, rounds.length) ? 'proud' : 'default'} interactive={false} />
+          <View style={styles.speech}>
+            <ThemedText type="title">The order that matters</ThemedText>
+            <ThemedText
+              type="small"
+              themeColor="mutedForeground"
+              accessibilityLabel={`You called ${String(flow.score)} of ${String(rounds.length)} right.`}>
+              You called {flow.score} of {rounds.length} right.
+            </ThemedText>
+          </View>
+        </View>
 
         <View style={styles.fullOrder} accessibilityRole="list">
           {spec.items.map((item, index) => (
@@ -211,6 +219,8 @@ export function DragSort({ spec, onComplete }: { spec: DragSortSpec; onComplete:
 const styles = StyleSheet.create({
   shell: { width: '100%', maxWidth: 680, alignSelf: 'center', alignItems: 'center', gap: Spacing.three, paddingBottom: Spacing.four },
   center: { textAlign: 'center' },
+  says: { width: '100%', flexDirection: 'row', alignItems: 'center', gap: 12 },
+  speech: { flex: 1, gap: 4 },
   question: { fontSize: 20, lineHeight: 28 },
   rule: { lineHeight: 22 },
   progress: { width: '100%', flexDirection: 'row', gap: Spacing.two },

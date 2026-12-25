@@ -269,7 +269,7 @@ function parseVisualNumber(raw: string | number | undefined): number | null {
   return value;
 }
 
-export function LessonVisual({ visual, bare = false, chartMaxHeight }: {
+export function LessonVisual({ visual, bare = false, chartMaxHeight, onExplain }: {
   visual: AnimatedVisual;
   bare?: boolean;
   /**
@@ -281,6 +281,8 @@ export function LessonVisual({ visual, bare = false, chartMaxHeight }: {
    * label underneath it. The explanation is deliberately OUTSIDE this cap and reflows the panel.
    */
   chartMaxHeight?: number;
+  /** Atlas's explanation of a tapped row has opened, or closed: it opens at the foot, which may be off the screen. */
+  onExplain?: (open: boolean) => void;
 }) {
   const theme = useTheme();
   const reduced = useReducedMotion();
@@ -299,7 +301,9 @@ export function LessonVisual({ visual, bare = false, chartMaxHeight }: {
   const toggle = (index: number) => {
     const row = rows[index];
     if (!row?.explain) return;
-    setOpenRow((current) => current === index ? null : index);
+    const next = openRow === index ? null : index;
+    setOpenRow(next);
+    onExplain?.(next !== null);
   };
 
   const pressable = (row: any, index: number, content: ReactNode) => {
@@ -773,7 +777,8 @@ const styles = StyleSheet.create({
   comparisonRow: { paddingHorizontal: 6, paddingVertical: 4, borderRadius: Radius.md },
   comparisonBetween: { flexDirection: 'row', alignItems: 'baseline', gap: 12 },
   comparisonLabel: { flex: 1, fontSize: 12, lineHeight: 15, opacity: 0.8 },
-  comparisonValue: { flexShrink: 0, fontSize: 12.5, lineHeight: 16, fontVariant: ['tabular-nums'] },
+  // Unshrinkable, a sentence for a value ran off the card: "...and the numbe" (business-strategy:21, 2026-12-24).
+  comparisonValue: { flexShrink: 1, maxWidth: '64%', textAlign: 'right', fontSize: 12.5, lineHeight: 16, fontVariant: ['tabular-nums'] },
   comparisonPrompt: { fontSize: 11, lineHeight: 15 },
   legend: { gap: 4 },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },

@@ -17,7 +17,7 @@
  * and is the kind of small wrongness that makes an app feel careless.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { FadeIn, Keyframe, useReducedMotion } from 'react-native-reanimated';
 
 import { useLessonStepState } from '@/components/lesson-step-session';
@@ -25,7 +25,7 @@ import { Button } from '@/components/ui/button';
 import { ChartCard, IdeaCard, TakeawayCard, TermCard } from '@/components/mobile-lesson/cards';
 import { DeckInteractive } from '@/components/mobile-lesson/deck-interactives';
 import { PictureCard } from '@/components/voxel/picture-card';
-import { LessonColors } from '@/constants/lesson-design';
+import { LessonColors, SHORT_PHONE } from '@/constants/lesson-design';
 import { CLIP_DRAWS_ATLAS } from '@/components/mobile-lesson/clickthrough/pixel-stage';
 import { STORY_HIDES_FLOAT } from '@/lib/mobile-lesson/parts/story';
 import { TOGGLE_HIDES_FLOAT } from '@/lib/mobile-lesson/parts/toggle';
@@ -125,6 +125,7 @@ export interface CardDeckProps {
 
 export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onBackShown, onFooterHeight }: CardDeckProps) {
   const reduced = useReducedMotion();
+  const { height: windowH } = useWindowDimensions();
   /*
    * POSITION SURVIVES STEPPING BACK INTO THE DECK.
    *
@@ -216,7 +217,7 @@ export function CardDeck({ deck, onComplete, onExit, onAtlasCard, onBackShown, o
 
   return (
     <View style={styles.shell}>
-      <View style={styles.header}>
+      <View style={[styles.header, windowH < SHORT_PHONE && styles.headerShort]}>
         {alone ? null : (
           <View style={styles.dots} accessibilityRole="progressbar"
             accessibilityLabel={`Card ${index + 1} of ${deck.cards.length}`}>
@@ -262,6 +263,8 @@ const FOOTER_GAP = 10;
 const styles = StyleSheet.create({
   shell: { flex: 1, justifyContent: 'space-between' },
   header: { alignItems: 'center', gap: 10, paddingTop: 8, paddingHorizontal: 24 },
+  /* An iPhone SE: these 8pt are what the picture cards were short of, and their last line sat under Back. */
+  headerShort: { paddingTop: 0 },
   dots: { flexDirection: 'row', gap: 6 },
   dot: {
     width: 8,
