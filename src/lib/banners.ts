@@ -7,7 +7,7 @@
  * new persistence and no new predicate. `unlockedBanners` is a lookup against earned achievements,
  * nothing more.
  *
- * NO NEW ART. A banner is a flat colour band with one sprite from the EXISTING catalogue repeated
+ * NO NEW ART. A banner is a flat colour band with one icon from the EXISTING set repeated
  * across it. That is rung two of the ladder: authoring ten wide sprites would be a second art
  * library for one screen, and the catalogue already holds the exact motifs these want — the flame
  * for a streak, the trophy for a league, the crest for a tier. Flat bands also keep the standing
@@ -18,10 +18,7 @@
  * avatar does. The ink is picked to clear 4.5:1 on its own band, checked per row.
  */
 import { ACHIEVEMENTS, earnedAchievements, type AchievementState } from './achievements';
-import {
-  bolt, book, crown, diamondRing, flame, gem, rocket, star, target, trophy,
-} from './pixel/sprites';
-import type { PixelSprite } from './pixel/types';
+import type { CleanIconName } from '@/components/art/block-art';
 
 export type Banner = {
   id: string;
@@ -32,24 +29,24 @@ export type Banner = {
   band: string;
   /** Name/ink colour, chosen to clear 4.5:1 against `band`. */
   ink: string;
-  /** Repeated motif, drawn faintly across the band. From the shared catalogue, never authored. */
-  motif: PixelSprite;
+  /** Repeated motif, drawn faintly across the band. From the app's clean icon set, never authored. */
+  motif: CleanIconName;
 };
 
 export const DEFAULT_BANNER_ID = 'slate';
 
 export const BANNERS: Banner[] = [
-  { id: 'slate',     label: 'Slate',     requires: null,               band: '#1B1A24', ink: '#EDE6FA', motif: star },
-  { id: 'first',     label: 'First Step', requires: 'first-lesson',    band: '#123026', ink: '#8FE3C0', motif: rocket },
-  { id: 'scholar',   label: 'Scholar',   requires: 'ten-lessons',      band: '#152B4A', ink: '#9EC9FF', motif: book },
-  { id: 'marksman',  label: 'Marksman',  requires: 'course-done',      band: '#3A0F2A', ink: '#FFA8D0', motif: target },
-  { id: 'brilliant', label: 'Brilliant', requires: 'hundred-lessons',  band: '#0E2E38', ink: '#96E3F5', motif: diamondRing },
-  { id: 'ember',     label: 'Ember',     requires: 'streak-7',         band: '#3A1A0E', ink: '#FFB27A', motif: flame },
-  { id: 'furnace',   label: 'Furnace',   requires: 'streak-30',        band: '#4A1206', ink: '#FFC49A', motif: flame },
-  { id: 'centurion', label: 'Centurion', requires: 'streak-100',       band: '#2B0E38', ink: '#E5B8FF', motif: crown },
-  { id: 'podium',    label: 'Podium',    requires: 'xp-5000',          band: '#3B2E08', ink: '#FFDD8A', motif: trophy },
-  { id: 'circuit',   label: 'Circuit',   requires: 'first-option',     band: '#221640', ink: '#CBA8FF', motif: bolt },
-  { id: 'whale',     label: 'Whale',     requires: 'whale',            band: '#2A2410', ink: '#F0D98A', motif: gem },
+  { id: 'slate',     label: 'Slate',     requires: null,               band: '#1B1A24', ink: '#EDE6FA', motif: 'star' },
+  { id: 'first',     label: 'First Step', requires: 'first-lesson',    band: '#123026', ink: '#8FE3C0', motif: 'rocket' },
+  { id: 'scholar',   label: 'Scholar',   requires: 'ten-lessons',      band: '#152B4A', ink: '#9EC9FF', motif: 'book' },
+  { id: 'marksman',  label: 'Marksman',  requires: 'course-done',      band: '#3A0F2A', ink: '#FFA8D0', motif: 'target' },
+  { id: 'brilliant', label: 'Brilliant', requires: 'hundred-lessons',  band: '#0E2E38', ink: '#96E3F5', motif: 'gem' },
+  { id: 'ember',     label: 'Ember',     requires: 'streak-7',         band: '#3A1A0E', ink: '#FFB27A', motif: 'flame' },
+  { id: 'furnace',   label: 'Furnace',   requires: 'streak-30',        band: '#4A1206', ink: '#FFC49A', motif: 'flame' },
+  { id: 'centurion', label: 'Centurion', requires: 'streak-100',       band: '#2B0E38', ink: '#E5B8FF', motif: 'crown' },
+  { id: 'podium',    label: 'Podium',    requires: 'xp-5000',          band: '#3B2E08', ink: '#FFDD8A', motif: 'trophy' },
+  { id: 'circuit',   label: 'Circuit',   requires: 'first-option',     band: '#221640', ink: '#CBA8FF', motif: 'bolt' },
+  { id: 'whale',     label: 'Whale',     requires: 'whale',            band: '#2A2410', ink: '#F0D98A', motif: 'coin' },
 ];
 
 export const bannerById = (id: string): Banner =>

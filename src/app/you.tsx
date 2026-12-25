@@ -25,11 +25,9 @@ import { useApp } from '@/lib/store';
 
 import { SlabButton } from '@/components/ui/button';
 import { AmbientBackground } from '@/components/ambient-background';
-import { ProfileBanner } from '@/components/profile-banner';
-import { ProfileAvatar } from '@/components/profile-avatar';
+import { ProfileStage } from '@/components/profile-stage';
 import { PixelSpriteView } from '@/lib/pixel';
 import { CleanIcon, type CleanIconName } from '@/components/art/block-art';
-import { Pedestal } from '@/components/art/pedestal';
 import { StatMark, type StatMarkName } from '@/components/art/stat-mark';
 import { LeagueCrest } from '@/components/league-crest';
 import { ThemedText } from '@/components/themed-text';
@@ -39,7 +37,6 @@ import { ProgressBar } from '@/components/ui/progress-bar';
 import { BottomTabInset, Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useFreeLessonUsed, useTier } from '@/lib/entitlement';
-import { bannerById } from '@/lib/banners';
 import { TIERS, tierProgress } from '@/lib/league';
 import { money } from '@/lib/stocks';
 import { RiseIn } from '@/shared/motion/rise-in';
@@ -99,18 +96,10 @@ const SETTINGS_ROWS: Row[] = [
 ];
 
 /** Counters that change need fixed-width digits, or the number jitters sideways as it climbs. */
-/** Profile theme tints, keyed by item id. Values are the theme's own name on web. */
-const THEME_TINT: Record<string, string> = {
-  theme_neon: '#22D3EE',
-  theme_midnight: '#3B82F6',
-  theme_gold: '#F0A72B',
-};
 
 const NUM = { fontVariant: ['tabular-nums' as const] };
 
 /** The band's height and half the platform's width. */
-const STAGE = 196;
-const PLATFORM = 104;
 
 export default function You() {
   const theme = useTheme();
@@ -125,7 +114,6 @@ export default function You() {
   /* Equipped cosmetics (N21). Read here rather than inside the card so the card stays presentational. */
   const equipped = useApp((s) => s.equipped);
   const bannerId = useApp((s) => s.bannerId);
-  const profileBanner = bannerById(bannerId);
   /* The title only renders while it is still EARNED. Reading the predicate rather than trusting
    * the stored id means a reset, or a threshold that moves, cannot leave a stale claim on screen. */
   const titleId = useApp((s) => s.titleId);
@@ -147,7 +135,6 @@ export default function You() {
   /* Was a ternary enumerating exactly two badges, so any badge added later equipped to an
    * invisible profile. Shared map now — see src/lib/item-art.ts. */
   const badgeSprite = equipped.badge ? ITEM_ART[equipped.badge] : undefined;
-  const cardTint = equipped.theme ? (THEME_TINT[equipped.theme] ?? undefined) : undefined;
   const lessons = useApp((s) => s.completedLessons.length);
   const guides = useApp((s) => s.readPosts.length);
   // Was in the store and invisible on every screen until now.
@@ -220,30 +207,8 @@ export default function You() {
           * rather than inventing anything.
           */}
         <RiseIn>
-          {/* An equipped profile theme tints the band's edge. THEME_TINT is keyed by the item's own id. */}
-          <ProfileBanner
-            bannerId={bannerId}
-            name={name ?? 'Your profile'}
-            title={wornTitle ?? undefined}
-            height={STAGE}
-            customContent
-            style={[styles.band, { borderColor: cardTint ?? profileBanner.ink + '33' }]}
-          >
-            <View style={[styles.stage, { width: stageW, marginLeft: -Spacing.four }]}>
-              {/* The platform takes the color of the banner you chose. The plain default banner has none, so it is purple. */}
-              <Pedestal id="you" accent={bannerId === profileBanner.id && profileBanner.requires ? profileBanner.ink : theme.primary} width={stageW} height={STAGE} radius={PLATFORM} floor={62} depth={13}
-                shadows={[{ x: stageW / 2, y: 6, r: 40 }]} />
-              {/* Tapping your own face is where every game puts this, so it is where it goes. */}
-              <SpringPressable
-                scaleTo={0.93}
-                onPress={() => router.push('/avatar')}
-                style={styles.you}
-                accessibilityRole="button"
-                accessibilityLabel="Change your avatar">
-                <ProfileAvatar size={112} />
-              </SpringPressable>
-            </View>
-          </ProfileBanner>
+          {/* Tapping your own face is where every game puts this, so it is where it goes. */}
+          <ProfileStage id="you" width={stageW} name={name ?? 'Your profile'} title={wornTitle ?? undefined} bannerId={bannerId} onPress={() => router.push('/avatar')} />
         </RiseIn>
         <RiseIn delay={40} style={styles.who}>
           <View style={styles.identityTop}>
@@ -451,10 +416,7 @@ const styles = StyleSheet.create({
   // One vertical rhythm for the column, from `gap`, so a section added later cannot sit flush against
   // the one above it. Reported 2026-08-22: "Top half is too compressed".
   content: { padding: Spacing.three, paddingTop: Spacing.two, paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.three },
-  band: { borderWidth: 1, borderRadius: Radius.xl },
   // marginLeft undoes ProfileBanner's own gutter, so the platform is centered on the band itself.
-  stage: { height: STAGE, alignItems: 'center' },
-  you: { position: 'absolute', bottom: 50 },
   who: { alignItems: 'center', gap: 2 },
   identityTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.two },
   name: { flexShrink: 1, textAlign: 'center' },

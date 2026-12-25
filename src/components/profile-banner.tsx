@@ -1,7 +1,7 @@
 /**
  * <ProfileBanner> — the strip behind your avatar on the profile screen.
  *
- * A flat band with one catalogue sprite repeated faintly across it. No new art and no gradient:
+ * A flat band with one icon repeated faintly across it. No new art and no gradient:
  * both are deliberate (see banners.ts), and the flat band is what keeps the standing "no
  * vibe-coded glow" rule true here without anyone having to remember it.
  *
@@ -12,9 +12,9 @@
  */
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { CleanIcon } from '@/components/art/block-art';
 import { ThemedText } from '@/components/themed-text';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
-import { PixelSpriteView } from '@/lib/pixel';
 import { bannerById } from '@/lib/banners';
 
 /** How many motifs march across the band. 7 fills a 340pt strip without becoming a texture. */
@@ -47,14 +47,9 @@ export function ProfileBanner({
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
         <View style={styles.motifs}>
           {Array.from({ length: MOTIFS }, (_, i) => (
-            <PixelSpriteView
-              key={i}
-              sprite={b.motif}
-              size={i % 2 === 0 ? 26 : 18}
-              // Alternating drop keeps the row from reading as a ruler. Derived from the index, so
-              // it is identical on every render.
-              canvas="dark"
-            />
+            // Alternating size keeps the row from reading as a ruler. Derived from the index, so it is
+            // identical on every render.
+            <CleanIcon key={i} name={b.motif} size={i % 2 === 0 ? 30 : 20} />
           ))}
         </View>
       </View>

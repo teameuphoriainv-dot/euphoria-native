@@ -11,74 +11,55 @@
  *
  * SELECTION IS IMMEDIATE. No Save button, no confirm. The choice is free, reversible and visible
  * everywhere the moment it is made, so a commit step would be ceremony around nothing.
+ *
+ * YOU STAY ON SCREEN (2026-12-24): the lit platform from Profile sits above the scroll, so a face or a
+ * banner picked at the bottom of the page still changes in front of you.
  */
 import { router } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
-import { InputAccessoryView, Keyboard, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { InputAccessoryView, Keyboard, Platform, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AmbientBackground } from '@/components/ambient-background';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
-import { BottomTabInset, FontSize, Radius, Spacing, Fonts } from '@/constants/theme';
+import { BottomTabInset, FontSize, Fonts, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { Atlas } from '@/components/atlas';
-import { ATLAS_AVATAR_ID, CHARACTER_AVATARS, MARK_AVATARS, type Avatar } from '@/lib/avatars';
+import { avatarFor, CHARACTER_AVATARS, MARK_AVATARS, type Avatar } from '@/lib/avatars';
 import { PixelSpriteView } from '@/lib/pixel';
 import { useShallow } from 'zustand/react/shallow';
 
 import { NAME_MAX, useApp } from '@/lib/store';
 import { achievementById, pickAchievementState } from '@/lib/achievements';
 import { BANNERS, unlockedBanners } from '@/lib/banners';
-import { ProfileBanner } from '@/components/profile-banner';
-import { ProfileAvatar } from '@/components/profile-avatar';
+import { ProfileStage } from '@/components/profile-stage';
+import { CleanIcon } from '@/components/art/block-art';
+import { Panel } from '@/components/ui/panel';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { STAGGER_CAP } from '@/shared/motion/tokens';
 
 const PROFILE_AVATAR_KEYBOARD_ACCESSORY_ID = 'profile-avatar-name-keyboard-accessory';
 
-/** One cell. Extracted so the two groups are provably the same control, not two lookalikes. */
-function Tile({
-  label,
-  on,
-  onPress,
-  delay,
-  children,
-}: {
-  label: string;
-  on: boolean;
-  onPress: () => void;
-  delay: number;
-  children: ReactNode;
-}) {
+/** One face. Extracted so the two groups are provably the same control, not two lookalikes. */
+function Face({ label, on, onPress, delay, children }: { label: string; on: boolean; onPress: () => void; delay: number; children: ReactNode }) {
   const theme = useTheme();
   return (
     <View style={styles.cell}>
       <RiseIn delay={delay}>
         <SpringPressable
           onPress={onPress}
+          style={styles.face}
           accessibilityRole="radio"
           accessibilityState={{ selected: on }}
           accessibilityLabel={label}>
-          <View
-            style={[
-              styles.tile,
-              {
-                backgroundColor: on ? theme.primary + '22' : theme.card,
-                borderColor: on ? theme.primary : theme.border,
-                borderWidth: on ? 2 : StyleSheet.hairlineWidth,
-              },
-            ]}>
+          <View style={[styles.disc, { backgroundColor: on ? theme.primary + '2E' : theme.backgroundSelected, borderColor: on ? theme.primary : theme.backgroundSelected }]}>
             {children}
           </View>
+          <ThemedText type={on ? 'smallBold' : 'small'} themeColor={on ? 'text' : 'mutedForeground'} numberOfLines={1} maxFontSizeMultiplier={1.4}>
+            {label}
+          </ThemedText>
         </SpringPressable>
-        <ThemedText
-          type="small"
-          numberOfLines={1}
-          style={{ textAlign: 'center', marginTop: 6, color: on ? theme.text : theme.mutedForeground }}>
-          {label}
-        </ThemedText>
       </RiseIn>
     </View>
   );
@@ -86,7 +67,9 @@ function Tile({
 
 export default function AvatarPicker() {
   const theme = useTheme();
-  const avatarId = useApp((s) => s.avatarId);
+  const { width } = useWindowDimensions();
+  // The face you are WEARING: before you ever pick one, that is the first character.
+  const avatarId = (avatarFor(useApp((s) => s.avatarId)) ?? CHARACTER_AVATARS[0]).id;
   const setAvatarId = useApp((s) => s.setAvatarId);
   const bannerId = useApp((s) => s.bannerId);
   const setBannerId = useApp((s) => s.setBannerId);
@@ -130,6 +113,7 @@ export default function AvatarPicker() {
   };
 
   const earnedTitle = titleId ? achievementById(titleId)?.title ?? '' : '';
+  const stageW = Math.min(width, MaxContentWidth) - Spacing.three * 2;
 
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
@@ -144,16 +128,17 @@ export default function AvatarPicker() {
           accessibilityLabel="Back">
           <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
         </SpringPressable>
+        <ThemedText type="title" accessibilityRole="header">Avatar and banner</ThemedText>
       </View>
 
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        {/* A LIVE PREVIEW, first. Every control below changes this exact strip, which is what makes
-            the screen a profile editor rather than three unrelated pickers. */}
-        <ProfileBanner bannerId={bannerId} name={draft || name} title={earnedTitle}>
-          <ProfileAvatar size={56} />
-        </ProfileBanner>
+      {/* A LIVE PREVIEW, above the scroll. Every control below changes this exact picture. */}
+      <View style={styles.preview}>
+        <ProfileStage id="avatar" width={stageW} name={draft || name} title={earnedTitle} bannerId={bannerId} />
+      </View>
 
-        <ThemedText type="label" themeColor="mutedForeground" style={styles.groupLabel}>DISPLAY NAME</ThemedText>
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+        <View style={styles.column}>
+        <ThemedText type="heading" accessibilityRole="header">Name</ThemedText>
         <TextInput
           value={draft}
           onChangeText={setDraft}
@@ -165,11 +150,12 @@ export default function AvatarPicker() {
           placeholder="Your name"
           placeholderTextColor={theme.mutedForeground}
           accessibilityLabel="Display name"
-          style={[styles.input, { color: theme.text, backgroundColor: theme.card, borderColor: theme.border }]}
+          style={[styles.input, { color: theme.text, backgroundColor: theme.card }]}
         />
-          <ThemedText type="small" themeColor="mutedForeground" style={{ marginTop: 4 }}>
-          {`${String(draft.length)}/${String(NAME_MAX)}`}
-        </ThemedText>
+        {/* Only near the limit. A counter under a four letter name is noise. */}
+        {draft.length >= NAME_MAX - 4 ? (
+          <ThemedText type="small" themeColor="mutedForeground">{`${String(draft.length)} of ${String(NAME_MAX)} letters`}</ThemedText>
+        ) : null}
 
         {Platform.OS === 'ios' ? (
           <InputAccessoryView nativeID={PROFILE_AVATAR_KEYBOARD_ACCESSORY_ID}>
@@ -187,94 +173,66 @@ export default function AvatarPicker() {
           </InputAccessoryView>
         ) : null}
 
-        <ThemedText type="label" themeColor="mutedForeground" style={styles.groupLabel}>BANNER</ThemedText>
-        <View style={styles.bannerGrid}>
-          {BANNERS.map((b) => {
-            const open = unlocked.has(b.id);
-            const req = b.requires ? achievementById(b.requires) : null;
-            const selected = bannerId === b.id;
-            return (
-              <View key={b.id} style={styles.bannerCell}>
-                <SpringPressable
-                  disabled={!open}
-                  onPress={() => { setBannerId(b.id); }}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected, disabled: !open }}
-                  accessibilityLabel={open ? `Use the ${b.label} banner` : `${b.label} banner, locked. ${req?.hint ?? ''}`}>
-                  <View
-                    style={[
-                      styles.bannerOption,
-                      {
-                        backgroundColor: theme.card,
-                        borderColor: selected ? theme.primary : theme.border,
-                        borderWidth: selected ? 2 : StyleSheet.hairlineWidth,
-                      },
-                    ]}>
-                    <View style={[styles.bannerSwatch, { backgroundColor: b.band }]}>
-                      <PixelSpriteView sprite={b.motif} size={24} canvas="dark" />
-                      <ThemedText type="bodyMedium" numberOfLines={1} style={[styles.bannerName, { color: b.ink }]}>
-                        {b.label}
-                      </ThemedText>
-                      <View style={[styles.bannerStatus, { backgroundColor: b.band }]}>
-                        <UIcon
-                          name={selected ? 'check' : open ? 'sparkle' : 'lock'}
-                          size={14}
-                          color={b.ink}
-                        />
-                      </View>
-                    </View>
-                    <ThemedText
-                      type="small"
-                      themeColor="mutedForeground"
-                      numberOfLines={2}
-                      style={styles.bannerMeta}>
-                      {selected ? 'Selected' : open ? 'Available' : req?.hint ?? 'Locked'}
-                    </ThemedText>
-                  </View>
-                </SpringPressable>
-              </View>
-            );
-          })}
-        </View>
-
-
-        <ThemedText type="label" themeColor="mutedForeground" style={styles.groupLabel}>CHARACTERS</ThemedText>
-        <View style={styles.grid}>
-          {/* Atlas first, and pickable. He is the default and the brand; a picker that lets you
-              leave him but not come back would be a one-way door. He renders as the mascot rather
-              than a sprite because the standing decision is that Atlas stays vector. */}
-          <Tile
-            label="Atlas"
-            on={avatarId === ATLAS_AVATAR_ID}
-            onPress={() => setAvatarId(ATLAS_AVATAR_ID)}
-            delay={0}>
-            <Atlas size={40} expression="happy" interactive={false} />
-          </Tile>
-
+        <ThemedText type="heading" accessibilityRole="header" style={styles.group}>Characters</ThemedText>
+        <Panel style={styles.grid}>
+          {/* No Atlas here. Your picture is YOU (profile-avatar.tsx draws a person for the 'atlas' id on
+              purpose), so until 2026-12-24 tapping his tile showed somebody else's face. */}
           {CHARACTER_AVATARS.map((a: Avatar, i: number) => (
-            <Tile
+            <Face
               key={a.id}
               label={a.label}
               on={a.id === avatarId}
               onPress={() => setAvatarId(a.id)}
-              delay={Math.min((i + 1) * 18, STAGGER_CAP)}>
+              delay={Math.min(i * 18, STAGGER_CAP)}>
               <PixelSpriteView sprite={a.sprite} size={40} />
-            </Tile>
+            </Face>
           ))}
-        </View>
+        </Panel>
 
-        <ThemedText type="label" themeColor="mutedForeground" style={styles.groupLabel}>MARKS</ThemedText>
-        <View style={styles.grid}>
+        <ThemedText type="heading" accessibilityRole="header" style={styles.group}>Marks</ThemedText>
+        <Panel style={styles.grid}>
           {MARK_AVATARS.map((a: Avatar, i: number) => (
-            <Tile
+            <Face
               key={a.id}
               label={a.label}
               on={a.id === avatarId}
               onPress={() => setAvatarId(a.id)}
               delay={Math.min(i * 14, STAGGER_CAP)}>
               <PixelSpriteView sprite={a.sprite} size={38} />
-            </Tile>
+            </Face>
           ))}
+        </Panel>
+
+        <ThemedText type="heading" accessibilityRole="header" style={styles.group}>Banner</ThemedText>
+        <View style={styles.banners}>
+          {BANNERS.map((b) => {
+            const open = unlocked.has(b.id);
+            const req = b.requires ? achievementById(b.requires) : null;
+            const selected = bannerId === b.id;
+            return (
+              <SpringPressable
+                key={b.id}
+                disabled={!open}
+                onPress={() => { setBannerId(b.id); }}
+                style={styles.bannerCell}
+                accessibilityRole="radio"
+                accessibilityState={{ selected, disabled: !open }}
+                accessibilityLabel={open ? `Use the ${b.label} banner` : `${b.label} banner, locked. ${req?.hint ?? ''}`}>
+                <View style={[styles.swatch, { backgroundColor: b.band, borderColor: selected ? theme.primary : b.band }]}>
+                  <CleanIcon name={b.motif} size={34} style={open ? undefined : styles.dim} />
+                  <View style={styles.fill}>
+                    <ThemedText type="bodyMedium" numberOfLines={1} maxFontSizeMultiplier={1.3} style={{ color: b.ink }}>{b.label}</ThemedText>
+                    {/* What it takes, on the ones still locked. An open one needs no words. */}
+                    {open ? null : (
+                      <ThemedText type="small" numberOfLines={2} maxFontSizeMultiplier={1.3} style={{ color: b.ink }}>{req?.hint ?? 'Locked'}</ThemedText>
+                    )}
+                  </View>
+                  {selected || !open ? <UIcon name={selected ? 'check' : 'lock'} size={16} color={b.ink} strokeWidth={2.4} /> : null}
+                </View>
+              </SpringPressable>
+            );
+          })}
+        </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -283,48 +241,22 @@ export default function AvatarPicker() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  header: { paddingHorizontal: Spacing.three, paddingTop: Spacing.two, paddingBottom: Spacing.one },
-  scroll: { paddingHorizontal: Spacing.three, paddingBottom: BottomTabInset + Spacing.six },
-  input: {
-    fontFamily: Fonts.body,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.md,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.three,
-    fontSize: FontSize.bodyLg,
-  },
+  fill: { flex: 1 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingHorizontal: Spacing.three, paddingTop: Spacing.two, paddingBottom: Spacing.two },
+  preview: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', paddingHorizontal: Spacing.three },
+  scroll: { alignItems: 'center', paddingTop: Spacing.three, paddingBottom: BottomTabInset + Spacing.four },
+  column: { width: '100%', maxWidth: MaxContentWidth, paddingHorizontal: Spacing.three, gap: Spacing.two },
+  group: { marginTop: Spacing.three },
+  input: { fontFamily: Fonts.body, borderRadius: Radius.lg, paddingHorizontal: Spacing.three, minHeight: 52, fontSize: FontSize.bodyLg },
   keyboardAccessory: { minHeight: 46, borderTopWidth: StyleSheet.hairlineWidth, alignItems: 'flex-end', justifyContent: 'center', paddingHorizontal: Spacing.three },
   keyboardDoneButton: { minWidth: 64, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  bannerGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two, marginTop: Spacing.two },
-  bannerCell: { width: '48.5%' },
-  bannerOption: { borderRadius: Radius.lg, padding: Spacing.one, minHeight: 92 },
-  bannerSwatch: {
-    height: 52,
-    borderRadius: Radius.md,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.two,
-    paddingHorizontal: Spacing.two,
-  },
-  bannerName: { flex: 1 },
-  bannerStatus: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: '#FFFFFF33',
-  },
-  bannerMeta: { minHeight: 30, paddingHorizontal: Spacing.one, paddingTop: Spacing.one },
-  groupLabel: { marginTop: Spacing.four },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: Spacing.two },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: Spacing.two, paddingTop: Spacing.three, paddingBottom: Spacing.one },
   /** Four across. 25% each with the gap taken as padding, so the wrap cannot round into three. */
-  cell: { width: '25%', paddingHorizontal: Spacing.one, marginBottom: Spacing.three },
-  tile: {
-    aspectRatio: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: Radius.lg,
-  },
+  cell: { width: '25%', marginBottom: Spacing.three },
+  face: { alignItems: 'center', gap: Spacing.one + Spacing.half },
+  disc: { width: 64, height: 64, borderRadius: 32, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  banners: { gap: Spacing.two },
+  bannerCell: { width: '100%' },
+  swatch: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: Spacing.three, borderRadius: Radius.xl, borderWidth: 2, paddingHorizontal: Spacing.three, paddingVertical: Spacing.two },
+  dim: { opacity: 0.45 },
 });

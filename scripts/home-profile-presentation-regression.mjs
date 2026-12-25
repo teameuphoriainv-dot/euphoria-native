@@ -19,6 +19,7 @@ const week = read('src/components/week-streak.tsx');
 const tabs = read('src/app/(tabs)/_layout.tsx');
 const profile = read('src/app/you.tsx');
 const banner = read('src/components/profile-banner.tsx');
+const stage = read('src/components/profile-stage.tsx');
 const settings = read('src/app/settings/[section].tsx');
 const lesson = read('src/app/lesson.tsx');
 const warmup = read('src/components/lesson-warmup.tsx');
@@ -76,7 +77,10 @@ forbidMatch(week, /<Atlas\b/, 'The week row must not draw Atlas: he is already i
 requireMatch(scene, /useReducedMotion\(\)/, 'The Home scene must be in place at once under Reduced Motion');
 
 requireMatch(profile, /const bannerId = useApp\(\(s\) => s\.bannerId\)/, 'Profile must subscribe to the selected banner');
-requireMatch(profile, /<ProfileBanner\b[\s\S]*?bannerId=\{bannerId\}/, 'Profile must render the selected ProfileBanner');
+// Since 2026-12-24 the banner, the platform and the person are one piece that Profile and the avatar page share.
+requireMatch(profile, /<ProfileStage\b[^>]*?bannerId=\{bannerId\}/, 'Profile must hand the selected banner to the stage');
+requireMatch(stage, /<ProfileBanner\b[\s\S]*?bannerId=\{bannerId\}/, 'The profile stage must render the selected ProfileBanner');
+requireMatch(read('src/app/avatar.tsx'), /<ProfileStage\b[^>]*?bannerId=\{bannerId\}/, 'The avatar page must preview the same stage Profile shows');
 requireMatch(banner, /customContent\?: boolean/, 'ProfileBanner must accept the richer profile identity content');
 requireMatch(banner, /minHeight: height/, 'ProfileBanner must grow instead of clipping Dynamic Type');
 
