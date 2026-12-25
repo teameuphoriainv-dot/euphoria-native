@@ -95,14 +95,12 @@ const footer = onboarding.slice(footerStart, onboarding.indexOf('\n  return (', 
 
 const benefits = parts.slice(parts.indexOf('export function PremiumBenefits'), parts.indexOf('const pb = StyleSheet.create'));
 const planCard = parts.slice(parts.indexOf('export function PlanCard'), parts.indexOf('export function BackChevron'));
-const trialStep = parts.slice(parts.indexOf('export function TrialStep'), parts.indexOf('/**\n * THE LARGEST DYNAMIC TYPE'));
 
 const uncapped = [
   ...uncappedTexts(body, 'paywall body'),
   ...uncappedTexts(footer, 'paywall footer'),
   ...uncappedTexts(benefits, 'PremiumBenefits'),
   ...uncappedTexts(planCard, 'PlanCard'),
-  ...uncappedTexts(trialStep, 'TrialStep'),
 ];
 assert.equal(
   uncapped.length,
@@ -139,7 +137,7 @@ for (const consumer of ['<PremiumBenefits tight={paywallTight}', 'tight={paywall
 // dismiss). The owner reported taps on Maybe later opening the privacy policy (2026-09-30). The
 // links buy their 44pt below the row instead; a `top` over 4 here is the same defect from the
 // other side.
-const dismiss = /<SpringPressable\b[^>]*accessibilityLabel="Maybe later">/s.exec(
+const dismiss = /<SpringPressable\b[^>]*accessibilityLabel=\{enteredWithCompletedOnboarding \? 'Not now' : 'Continue with the free plan'\}>/s.exec(
   onboarding.slice(onboarding.indexOf('onPress={dismissPaywall}') - 400, onboarding.indexOf('styles.legalRow')),
 );
 assert.ok(dismiss, 'the Maybe later dismiss was not found on the paywall');

@@ -33,7 +33,7 @@ import { TrailBeam, TrailDisc, DISC_TILT, discDepth, discHeight, type DiscState 
 import { SlabButton } from '@/components/ui/button';
 import { GateSheet } from '@/components/gate-sheet';
 import { RetryNotice } from '@/components/retry-notice';
-import { entitled, type Refusal } from '@/lib/entitlement';
+import { entitled, useEntitlement, type Refusal } from '@/lib/entitlement';
 import { ThemedText } from '@/components/themed-text';
 import { NODE_CHALLENGE_COLOR, NODE_CURRENT_COLOR, NODE_LOCKED_COLOR, NODE_UPCOMING_COLOR } from '@/components/path-node';
 import { Radius, Spacing, FontSize } from '@/constants/theme';
@@ -396,6 +396,8 @@ export default function Learn() {
    * unentitled one opens the sheet.
    */
   const [gate, setGate] = useState<Refusal | null>(null);
+  // Today's free lesson is done and the current stop is not classwork: it opens tomorrow.
+  const opensTomorrow = !useEntitlement('lesson', currentLesson ? lessonKey(trailCourseId, currentLesson.num) : undefined).ok && !!currentLesson;
   // A tap on a locked node answers "not yet": shake + haptic, and its title briefly says why.
   const [nudge, setNudge] = useState<{ index: number; n: number } | null>(null);
   useEffect(() => {
@@ -413,7 +415,7 @@ export default function Learn() {
    * the measured value — the same reason §0.3 exists, applied to a layout constant.
    */
   const openLesson = (num: number) => {
-    const refusal = entitled(useApp.getState(), 'lesson');
+    const refusal = entitled(useApp.getState(), 'lesson', lessonKey(trailCourseId, num));
     if (!refusal.ok) {
       setGate(refusal);
       return;
@@ -766,6 +768,9 @@ export default function Learn() {
                               style={[styles.nodeTitle, labelLeft && styles.nodeTitleLeft, { color: active ? theme.text : theme.mutedForeground }, locked && styles.lockedTitle]}>
                               {nudge?.index === lessonIndex ? 'Finish the lesson before this one' : lesson.title}
                             </ThemedText>
+                            {active && opensTomorrow && (
+                              <ThemedText type="smallBold" maxFontSizeMultiplier={1.4} style={[labelLeft && styles.nodeTitleLeft, { color: theme.iconLilac }]}>Opens tomorrow</ThemedText>
+                            )}
                           </View>
                         </View>
                       );
@@ -781,12 +786,22 @@ export default function Learn() {
       {/* Always in reach, wherever the road is scrolled to. Not the title again: the lit stop has it. */}
       {currentLesson && !pending && (
         <View style={[styles.startBar, { backgroundColor: theme.background, borderTopColor: theme.border }]}>
+          {opensTomorrow ? (
+            <View style={styles.tomorrowRow}>
+              <View style={styles.flexOne}>
+                <ThemedText type="bodyMedium">Done for today!</ThemedText>
+                <ThemedText type="small" themeColor="mutedForeground">{`Lesson ${String(currentLesson.num)} opens tomorrow`}</ThemedText>
+              </View>
+              <SlabButton label="Go Pro" tone="premium" accessibilityLabel="Go Pro to keep learning today" onPress={() => router.push('/onboarding?step=paywall')} />
+            </View>
+          ) : (
           <SlabButton
             label={`${currentDone.length > 0 || doneCount > 0 ? 'Continue' : 'Start'} lesson ${String(currentLesson.num)}`}
             tone="neutral"
             full
             onPress={() => openLesson(currentLesson.num)}
           />
+          )}
         </View>
       )}
 
@@ -900,5 +915,7 @@ const styles = StyleSheet.create({
   nodeTitle: { textAlign: 'left' },
   nodeTitleLeft: { textAlign: 'right' },
   lockedTitle: { opacity: 0.72 },
+  tomorrowRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
+  flexOne: { flex: 1 },
   startBar: { paddingHorizontal: Spacing.three, paddingTop: Spacing.two + Spacing.one, paddingBottom: Spacing.two, borderTopWidth: StyleSheet.hairlineWidth },
 });

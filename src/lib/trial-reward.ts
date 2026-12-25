@@ -1,5 +1,5 @@
 /**
- * 17c — WHEN THE TRIAL REWARD OFFER MAY FIRE. One rule, one copy.
+ * 17c — WHEN THE FIRST LESSON REWARD OFFER MAY FIRE. One rule, one copy.
  *
  * WHY THIS IS ITS OWN FILE, and why it takes plain numbers instead of `AppState`:
  * the C113 lesson, applied again. `cost-basis.ts` exists because the portfolio regression had
@@ -14,7 +14,7 @@
  * or a `namespace` here breaks `scripts/trial-reward-regression.mjs`.
  */
 
-/** Mirrors `tier()`'s trial arm: not pro, and inside the granted window. */
+/** Once per install, on the very first finished lesson, and never to someone who already pays. */
 export function trialRewardAvailable(p: {
   /** A configured store. §0.5: with no store there is no better price we could honour, so an
    *  "Open it" would open onto nothing. */
@@ -23,14 +23,12 @@ export function trialRewardAvailable(p: {
   /** Null until spent. ONCE PER INSTALL, EVER — and not cleared by `reset()`, so replaying
    *  onboarding cannot mint a fresh discount. */
   trialRewardSeenAt: number | null;
-  activeDays: number;
-  trialDays: number;
+  /** The sheet says "That's your first lesson done", so it may only show when that is true. */
+  lessonsDone: number;
 }): boolean {
-  // ORDER MIRRORS tier(): pro wins over everything, then the window. A paying member must never be
-  // offered a discount on what they already bought.
+  // Pro wins over everything: a paying member must never be offered a discount on what they bought.
   if (!p.iapEnabled) return false;
   if (p.isPro) return false;
   if (p.trialRewardSeenAt !== null) return false;
-  // `>` not `>=`: tier() grants the trial through day TRIAL_DAYS inclusive and only expires past it.
-  return p.activeDays <= p.trialDays;
+  return p.lessonsDone === 1;
 }

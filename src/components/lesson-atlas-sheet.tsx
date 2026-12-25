@@ -30,7 +30,6 @@ import { UIcon } from '@/components/ui-icon';
 import { Fonts } from '@/constants/theme';
 import { askAtlas, chatErrorMessage, ChatError, type ChatTurn } from '@/lib/atlas-chat';
 import type { AtlasLessonContext } from '@/lib/atlas-lesson-context';
-import { useTier } from '@/lib/entitlement';
 import { feedback } from '@/lib/feedback';
 import { useApp } from '@/lib/store';
 
@@ -98,9 +97,7 @@ export function LessonAtlasSheet({
   const isPro = useApp((state) => state.isPro);
   const questionsLeft = useApp((state) => state.atlasLeft());
   const spendQuestion = useApp((state) => state.spendAtlasMessage);
-  const expired = useTier() === 'expired';
-  const exhausted = !isPro && questionsLeft <= 0;
-  const blocked = expired || exhausted;
+  const blocked = !isPro && questionsLeft <= 0;
   const modes = useMemo(() => lessonAtlasModes(context), [context]);
 
   const [turns, setTurns] = useState<ChatTurn[]>([]);
@@ -293,7 +290,7 @@ export function LessonAtlasSheet({
               {blocked ? (
                 <View style={styles.limitCard}>
                   <ThemedText style={styles.limitTitle}>
-                    {expired ? 'Your free trial has ended.' : 'You have used your free Atlas questions.'}
+                    You have used your free Atlas questions.
                   </ThemedText>
                   <ThemedText style={styles.limitText}>Your lesson stays right behind this sheet.</ThemedText>
                 </View>

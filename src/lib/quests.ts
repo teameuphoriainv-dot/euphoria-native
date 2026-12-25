@@ -61,7 +61,7 @@ export type QuestState = Pick<
   | 'guidesToday'
   | 'lastGameDay'
   | 'profile'
-> & Partial<Pick<AppState, 'streak' | 'completedLessons'>>;
+> & Partial<Pick<AppState, 'streak' | 'completedLessons' | 'isPro'>>;
 
 export type QuestKind = 'lesson' | 'goal' | 'trade' | 'guide' | 'game';
 
@@ -149,7 +149,8 @@ export function questsForToday(s: QuestState, now: Date): Quest[] {
     : q('lesson', 'Finish a lesson', lessonsToday, 1);
 
   const pool = [
-    lessonsDone >= 3 ? q('lesson', 'Finish 2 lessons', lessonsToday, 2) : null,
+    // Pro only. The free plan opens one new lesson a day, so this was a goal a free student could not reach.
+    s.isPro && lessonsDone >= 3 ? q('lesson', 'Finish 2 lessons', lessonsToday, 2) : null,
     everTraded ? q('trade', 'Place 2 paper trades', tradesToday, 2)
       : lessonsDone >= 2 ? q('trade', 'Place your first paper trade', tradesToday, 1) : null,
     q('guide', 'Read a guide', guidesToday, 1),

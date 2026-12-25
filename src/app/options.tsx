@@ -29,7 +29,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AmbientBackground } from '@/components/ambient-background';
 import { AskAtlasRow } from '@/components/ask-atlas';
-import { Atlas } from '@/components/atlas';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
 import { SlabButton } from '@/components/ui/button';
@@ -40,7 +39,6 @@ import { getChain, getExpirations, type Contract } from '@/lib/market';
 import { ASSUMED_VOL, CONTRACT_SIZE, premium, strikesAround } from '@/lib/options';
 import { chainScrollTarget } from '@/lib/options-scroll';
 import { ALL_SYMS, money, priceOf, STOCKS } from '@/lib/stocks';
-import { useTier } from '@/lib/entitlement';
 import { PRO_DERIVATIVE_PREVIEW, useApp } from '@/lib/store';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
@@ -170,13 +168,6 @@ export default function Options() {
   const theme = useTheme();
   const params = useLocalSearchParams<{ qa?: string }>();
   const qa = __DEV__ ? params.qa : undefined;
-  /*
-   * Gate on ACCESS, not on isPro. A trial user is entitled to options — 4/4 reference trials grant
-   * full premium access, and the three-contract cap is a data limit that binds Pro equally. Gating
-   * on isPro locked out exactly the users the trial was meant to convert. §22 C26.
-   */
-  const planTier = useTier();
-  const hasAccess = planTier !== 'expired';
   const cash = useApp((s) => s.cash);
   const left = useApp((s) => s.derivativesLeft());
   const open = useApp((s) => s.openDerivative);
@@ -438,46 +429,7 @@ export default function Options() {
 
   const picked = pick ? rows.find((r) => r.strike === pick.strike) : null;
   const chosen = picked && pick ? (pick.side === 'call' ? picked.call : picked.put) : null;
-  const canTrade = !!chosen && hasAccess && left > 0 && chosen.cost > 0 && chosen.cost <= cash;
-
-  if (!hasAccess) {
-    return (
-      <SafeAreaView edges={['top']} style={styles.safe}>
-        <AmbientBackground starCount={26} glow={false} />
-        <ScrollView contentContainerStyle={styles.content}>
-          <SpringPressable onPress={() => router.back()} style={styles.back} accessibilityRole="button" accessibilityLabel="Back to Trade">
-            <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
-            <ThemedText type="small" themeColor="mutedForeground">Trade</ThemedText>
-          </SpringPressable>
-          <RiseIn>
-            <ThemedText type="title" style={{ fontSize: FontSize.titleLg }}>Options</ThemedText>
-            {/* The live header below carries a subtitle and this one did not, so the gated screen
-                read as unfinished: a title with nothing under it, then a card. Deliberately NOT a
-                shorter version of the card underneath, which already explains what a contract is.
-                Restating the same fact twice on one screen is the defect that was just removed from
-                the Learn tab. This says where options SIT for someone who has only bought shares. */}
-            <ThemedText type="small" themeColor="mutedForeground" style={{ marginTop: 4 }}>
-              Where investing gets interesting.
-            </ThemedText>
-          </RiseIn>
-          <RiseIn delay={80}>
-            <Card style={styles.locked}>
-              <Atlas size={92} expression="watching" interactive={false} idle />
-              <ThemedText type="heading" style={styles.center}>Options are part of Pro</ThemedText>
-              <ThemedText type="small" themeColor="mutedForeground" style={styles.center}>
-                A contract moves on time and volatility, not just direction. Pro reopens{' '}
-                {PRO_DERIVATIVE_PREVIEW} preview contracts on a real chain so you can watch that happen.
-              </ThemedText>
-              <SlabButton label="See Pro" full onPress={() => router.push('/onboarding?step=paywall')} />
-            </Card>
-          </RiseIn>
-          <RiseIn delay={140}>
-            <AskAtlasRow topic="options" label="What even is a call option?" />
-          </RiseIn>
-        </ScrollView>
-      </SafeAreaView>
-    );
-  }
+  const canTrade = !!chosen && left > 0 && chosen.cost > 0 && chosen.cost <= cash;
 
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>

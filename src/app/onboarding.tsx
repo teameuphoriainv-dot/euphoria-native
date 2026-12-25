@@ -41,7 +41,7 @@ import {
   SingleSelectStep,
   StatementStep,
   StepHeading,
-  TrialStep, PremiumBenefits } from '@/components/onboarding-parts';
+  PremiumBenefits } from '@/components/onboarding-parts';
 import { AtlasGuide } from '@/components/onboarding/atlas-guide';
 import { AvatarHero, heroAvatarId } from '@/components/onboarding/avatar-hero';
 import { DoubleItCheckBar, DoubleItStep, useDoubleIt, type DoubleItEvent } from '@/components/onboarding/double-it-step';
@@ -54,7 +54,7 @@ import { Radius, Spacing, FontSize, Fonts } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { ALL_AVATARS } from '@/lib/avatars';
 import { Ev, track } from '@/lib/analytics';
-import { TRIAL_DAYS, trialDayNumber, useTier } from '@/lib/entitlement';
+import { useTier } from '@/lib/entitlement';
 import { IAP_DISABLED_REASON, IAP_ENABLED, getPackages, readPlanOffer, type PlanOffer, purchase, restore as restorePurchases, purchaseErrorMessage } from '@/lib/purchases';
 import { AVAILABLE_COURSES, AVAILABLE_LESSON_COUNT } from '@/lib/curriculum';
 import { estimateWeeks, hasAccount, lessonsPerDay, recommendPathDetailed, type Profile } from '@/lib/onboarding-path';
@@ -84,9 +84,8 @@ import {
  *
  *   saving  9.99 * 12 = 119.88 ; 79.99 / 119.88 = 0.667 -> 33% off. Was "SAVE 50%" at $59.99.
  *
- * The trial length is interpolated from TRIAL_DAYS, never typed as a literal: this screen said
- * "7 days free" while the entitlement engine grants THREE, so the paywall was promising more than
- * the app delivers. Deriving it means that cannot drift again.
+ * No trial length lives here. A free trial is Apple's introductory offer on the subscription, read
+ * from the store, and the app's own free plan has no end (lib/entitlement.ts).
  */
 const PRICING = {
   monthly: '$9.99',
@@ -255,51 +254,6 @@ const PROOF: { icon: PixelSprite; title: string; sub: string }[] = [
   { icon: book, title: `${AVAILABLE_LESSON_COUNT} lessons`, sub: `Across ${AVAILABLE_COURSES.length} available courses, from first principles to advanced.` },
   { icon: chartUp, title: 'Practice without risk', sub: 'Paper trading uses simulated money, never your own.' },
   { icon: star, title: 'Atlas explains anything', sub: 'Ask mid-lesson and get it in plain English.' },
-];
-
-/** Kept to one line each. At two lines the timeline alone ran ~200pt, which pushed "No payment
- *  due now" and the renewal terms off the bottom of the screen.
- *
- *  ── THE NUMBERS WERE WRONG AND SHIPPED THAT WAY ─────────────────────────────────────────────
- *  These beats read "In 5 days — Reminder" and "In 7 days — Billing starts": the reference apps'
- *  7-day shape (Nibble TODAY/DAY 5/DAY 7, Promova Today/In 5 days/In 7 days) copied literally into
- *  a THREE-day trial. So this screen promised billing in 7 days while the badge beneath it said
- *  "3 DAYS FREE" and the engine granted 3. C31 fixed the badge and the renewal terms and missed
- *  these, the heading and the CTA — four contradictions on one screen. Now every one derives.
- *
- *  ── "Day N", NOT "In N days" ────────────────────────────────────────────────────────────────
- *  The trial is measured in DAYS USED, not calendar days (§9.2), so "in 3 days" would be a second
- *  lie: someone who opens the app twice a week reaches day 3 a fortnight from now. "Day 2" and
- *  "Day 3" are the same framing `trialDayNumber` already puts on You and Settings ("Day 3 of 3"),
- *  so all three surfaces now count the same way.
- *
- *  C22 records 3/3 convergence on stating the reminder relative to the END with a real date pill.
- *  Euphoria deliberately has NO date here: a days-used trial has no computable end date (C32), and
- *  inventing one would be §0.4 applied to a promise.
- *
- *  The reminder beat is TRIAL_DAYS - 1 per C13 decision 3. At TRIAL_DAYS < 3 it would collapse into
- *  "Today" and this array needs revisiting rather than deriving.
- */
-const TRIAL_STEPS: { icon: PixelSprite; title: string; sub?: string; tone: 'solid' | 'soft' | 'muted' }[] = [
-  { icon: lock, title: 'Today', sub: 'Every lesson, Atlas coaching, and paper trading.', tone: 'solid' as const },
-  { icon: clock, title: `Day ${TRIAL_DAYS - 1} · Reminder`, sub: "We'll remind you before anything is charged.", tone: 'soft' as const },
-  { icon: wallet, title: `Day ${TRIAL_DAYS} · Billing starts`, tone: 'muted' as const },
-];
-
-/**
- * What Pro REOPENS, shown instead of the trial timeline once the three days are spent.
- *
- * Not a generic benefits list: each line names something the hard wall actually closed, in the same
- * order the gate sheet's one-liner names them ("Every lesson, unlimited Atlas, the full options
- * desk"). A spent user has just been refused by one of these, so the list is a description of their
- * last five minutes rather than marketing.
- */
-const PRO_STEPS: { icon: PixelSprite; title: string; sub?: string; tone: 'solid' | 'soft' | 'muted' }[] = [
-  { icon: lock, title: 'Every lesson reopens', sub: `${AVAILABLE_COURSES.length} courses, ${AVAILABLE_LESSON_COUNT} lessons, no counter.`, tone: 'solid' as const },
-  { icon: star, title: 'Atlas becomes unlimited', sub: 'Ask as much as you like, mid-lesson.', tone: 'soft' as const },
-  // A one-liner like the two above it. Without one this row rendered as a bare title against two
-  // subtitled siblings, which reads as unfinished rather than as a shorter point.
-  { icon: chartUp, title: 'Paper trading and the options desk', sub: 'Trade stocks and options with virtual money.', tone: 'muted' as const },
 ];
 
 /*
@@ -890,48 +844,12 @@ export default function Onboarding() {
   };
 
   /*
-   * ── THE TWO PAYWALLS ON ONE SCREEN (Unit 5) ─────────────────────────────────────────────────
-   *
-   * A FRESH user is being offered the 3-day trial, which is device-local and free. There is nothing
-   * to buy, so the CTA correctly just proceeds — that was right before this unit and still is.
-   *
-   * An EXPIRED user reaching here from the gate sheet is a completely different person, and until
-   * now they got the same screen. Measured on device: someone with activeDays:4 was shown "Start
-   * your 3-day FREE trial to continue" and "No payment due now", and tapping the CTA dropped them
-   * on Home with isPro still false and nothing purchased. The gate sheet's "See Euphoria Pro" led
-   * to a dead end — §0.5's "single largest dead control in the app", and completing the hard wall
-   * is what made it reachable.
-   *
-   * So `spent` branches the whole purchase surface: heading, timeline, badge, reassurance line,
-   * CTA, and the renewal terms. Offering a free trial to someone who has used it is not just a
-   * dead control, it is a false statement about what they are getting.
+   * WHO IS LOOKING AT THIS SCREEN. A Pro member must never be asked to buy (that is where "I already
+   * paid" mail comes from). Everyone else is on the free plan, which has no end, so nothing here may
+   * say or imply that their time is running out.
    */
   const tierNow = useTier();
-  const spent = tierNow === 'expired';
-  /**
-   * EXTENDED 2026-08-22. The paragraph above fixed the EXPIRED user; two more people fell through
-   * the same hole, and both were reported by cofounders on the same day:
-   *
-   *   N15 "tapping the arrow next to the trial banner says 'Start your free trial to continue'
-   *        even when already enrolled."
-   *   N14 "the post-lesson 'open the present' reward offers 'Start your free trial' even to users
-   *        who are already on the free trial."
-   *
-   * They are ONE bug. Both surfaces `router.push('/onboarding?step=paywall')`, and this screen only
-   * asked `spent`. `tier()` answers 'trial' for activeDays 0 THROUGH TRIAL_DAYS, so a person on day
-   * 2 of 3 was indistinguishable from a person who had never opened the app — and the CTA they got
-   * was `next`, which does not even purchase. It advanced onboarding.
-   *
-   * A FOURTH case, not reported and worse: `tier === 'pro'` also yields spent === false, so a
-   * PAYING SUBSCRIBER reaching this screen was told to start a free trial. entitlement.ts:95 warns
-   * about exactly this — "a paying user must never see a trial countdown. That specific bug is what
-   * generates 'I already paid' support mail and refund requests."
-   *
-   * So the question this screen must ask is not "is the trial spent" but "may I offer a trial at
-   * all", which is true for exactly one person: a non-Pro user whose trial clock has not started.
-   */
   const isProNow = tierNow === 'pro';
-  const trialDay = useApp(trialDayNumber);
 
   /*
    * ── THE TRIAL IS APPLE'S NOW, NOT A COUNTER IN AsyncStorage (2.1(b), build 24) ───────────────
@@ -1007,9 +925,7 @@ export default function Onboarding() {
    *  the screen — heading, badge, "No payment due now", CTA label and renewal terms alike. */
   const storeTrialDays = isProNow ? null : (selectedOffer?.freeTrialDays ?? null);
   const offersTrial = storeTrialDays !== null;
-  /** What the copy should say. Falls back to the entitlement engine's length only for the local
-   *  soft gate's own "day X of Y" line, never for anything describing a purchase. */
-  const trialLen = storeTrialDays ?? TRIAL_DAYS;
+  const trialLen = storeTrialDays ?? 0;
   /** A purchase can only be attempted with a real package in hand. */
   const canBuy = IAP_ENABLED && selectedOffer !== null;
   /** Still waiting on the store, as opposed to having been told there is nothing to sell. */
@@ -1397,49 +1313,19 @@ export default function Onboarding() {
               style={[styles.paywallHeading, paywallTight && styles.paywallHeadingTight, paywallRoomy && styles.paywallHeadingRoomy]}>
               {isProNow
                 ? "You're on Euphoria Pro"
-                : spent
-                  ? `Your free ${TRIAL_DAYS} days are up`
-                  : offersTrial
-                    ? `Your first ${trialLen} days are free`
-                    : `You're on day ${trialDay} of ${TRIAL_DAYS}`}
+                : offersTrial
+                  ? `Try Pro free for ${trialLen} days`
+                  : enteredWithCompletedOnboarding
+                    ? 'Learn as much as you want'
+                    : 'Start free or go Pro'}
             </ThemedText>
             {/* The body stays top-packed, and the action follows it in the same scroll stack so no
                 flex spacer can separate Monthly from the purchase action. */}
-            {/* The timeline is about a trial. Showing "Today / Day 2 / Day 3" to someone whose
-                three days are gone describes something that cannot happen to them, so a spent user
-                gets what Pro reopens instead — the gate sheet's one-line promise, expanded. */}
-            {/*
-              * THE CHART TAKES THE TIMELINE'S PLACE. Owner's call 2026-08-22 after seeing three
-              * layouts captured side by side on the simulator.
-              *
-              * The trial timeline (Today / Day 2 — Reminder / Day 3 — Billing starts) was set from
-              * five captured competitor paywalls, so this is not a free swap. What it cost and why
-              * it is still safe:
-              *   - The BILLING DISCLOSURE is not lost. The footer already states it in full: "3
-              *     days free, then <annual> per year, billed annually. Renews until cancelled.
-              *     Cancel anytime in the App Store." That sentence, not the timeline, is what
-              *     App Review reads.
-              *   - What IS lost is the "We'll remind you before anything is charged" trust beat.
-              *     That is a conversion cost, not a compliance one, and it is worth watching: if
-              *     trial starts drop after this ships, this line is the first suspect.
-              *
-              * `spent` users never saw the trial timeline anyway — they get PRO_STEPS — so they
-              * keep their existing screen unchanged.
-              */}
-            {spent ? (
-              <View style={{ marginTop: paywallTight ? Spacing.one : Spacing.three }}>
-                {PRO_STEPS.map((s, i) => (
-                  <RiseIn key={s.title} delay={childDelay(i)}>
-                    <TrialStep icon={s.icon} title={s.title} sub={s.sub} tone={s.tone} last={i === PRO_STEPS.length - 1} />
-                  </RiseIn>
-                ))}
-              </View>
-            ) : (
-              <RiseIn delay={childDelay(0)} style={{ marginTop: Spacing.one }}>
-                <PremiumBenefits tight={paywallTight} roomy={paywallRoomy} />
-              </RiseIn>
-            )}
-            <RiseIn delay={childDelay(TRIAL_STEPS.length)} style={{ marginTop: paywallTight ? 0 : paywallRoomy ? Spacing.three : Spacing.two }}>
+            {/* What each plan really has, side by side. The free column is a plan, not a countdown. */}
+            <RiseIn delay={childDelay(0)} style={{ marginTop: Spacing.one }}>
+              <PremiumBenefits tight={paywallTight} roomy={paywallRoomy} />
+            </RiseIn>
+            <RiseIn delay={childDelay(1)} style={{ marginTop: paywallTight ? 0 : paywallRoomy ? Spacing.three : Spacing.two }}>
               {/* The plan NAME carries the billing period and the price carries the amount you
                   are actually charged. Both cards used to headline a "/mo" figure, so the annual
                   plan read as a second, cheaper monthly plan rather than as a yearly one. */}
@@ -1617,8 +1503,8 @@ export default function Onboarding() {
             style={styles.maybeLater}
             hitSlop={{ top: 18 }}
             accessibilityRole="button"
-            accessibilityLabel="Maybe later">
-            <ThemedText type="small" themeColor="mutedForeground" maxFontSizeMultiplier={PAYWALL_MAX_FONT_SCALE} numberOfLines={1}>Maybe later</ThemedText>
+            accessibilityLabel={enteredWithCompletedOnboarding ? 'Not now' : 'Continue with the free plan'}>
+            <ThemedText type="bodyMedium" maxFontSizeMultiplier={PAYWALL_MAX_FONT_SCALE} numberOfLines={1}>{enteredWithCompletedOnboarding ? 'Not now' : 'Continue with the free plan'}</ThemedText>
           </SpringPressable>
           {/* THE LINKS' SLOP REACHES DOWN, NEVER UP. They used to carry top 13, and the legal row
               renders after the dismiss, so the lower half of "Maybe later" was Privacy's hit box:

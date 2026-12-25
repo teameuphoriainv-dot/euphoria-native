@@ -76,7 +76,7 @@ import { LessonColors } from '@/constants/lesson-design';
 import { Radius, Spacing, FontSize } from '@/constants/theme';
 import { Ev, track } from '@/lib/analytics';
 import { useTheme } from '@/hooks/use-theme';
-import { AVAILABLE_COURSES, isCourseAvailable, loadCourseLessons, type PathwayLesson } from '@/lib/curriculum';
+import { isCourseAvailable, loadCourseLessons, type PathwayLesson } from '@/lib/curriculum';
 import { choiceResponse, expandSteps, expandedStepIdentities, gates, isChoiceCorrect, normalizeStep } from '@/lib/lesson-steps';
 import {
   clampLessonScreen,
@@ -109,7 +109,7 @@ import { lessonKey, useApp, type AppState } from '@/lib/store';
 import { accuracy, bestCombo, comboAt, comboRate, COMBO_MIN, isPerfect, type FirstTryLog } from '@/lib/combo';
 import { feedback, warmLesson } from '@/lib/feedback';
 import { queueLessonTrailCelebration } from '@/lib/lesson-trail-celebration';
-import { TRIAL_DAYS, useTier } from '@/lib/entitlement';
+import { useEntitlement, useTier } from '@/lib/entitlement';
 import { EARN } from '@/lib/shop-items';
 import { IAP_ENABLED } from '@/lib/purchases';
 import { dismissalOfferAvailable } from '@/lib/dismissal-offer';
@@ -287,21 +287,17 @@ export default function Lesson() {
    * digest/[slug].tsx) because every one of them lands on this route. Guarding the list only would
    * leave a locked lesson reachable by deep link.
    *
-   * Asks the entitlement module rather than the old `store.canAccessLesson`, which was deleted with
-   * FREE_LESSON_LIMIT in C27. `useTier()` and not an inlined `!isPro && days > TRIAL_DAYS`: writing
-   * the expiry rule out again here would put a second authority on the money path, which is the C19
-   * defect Unit 3 existed to remove. `useTier` returns a STRING, so it is safe to subscribe to —
-   * `entitled()` returns a fresh object and looping on that once took down the whole Learn tab.
-   *
-   * Lessons are unmetered during the trial now, so expiry is the ONLY thing that can lock this
-   * route. That is why this reads a tier rather than a refusal.
+   * The rule itself lives in lib/entitlement.ts: one new lesson a day on the free plan, while
+   * finished lessons and classwork stay open. It cannot flip under a student mid-lesson. The day's
+   * lesson is only used up by FINISHING one, and the write that uses it up also adds the lesson to
+   * `completedLessons`, which is what keeps it open.
    */
   const tier = useTier();
-  const expired = tier === 'expired';
+  const access = useEntitlement('lesson', lessonKey(courseId, lessonNum));
   // Pro includes unlimited lesson attempts. A subscriber can still have zero persisted hearts
   // from before upgrading, so checking the raw count alone would strand a paying user forever.
   const heartLimited = tier !== 'pro';
-  const locked = !badParams && expired;
+  const locked = !badParams && !access.ok;
 
   useEffect(() => {
     let live = true;
@@ -1065,7 +1061,7 @@ export default function Lesson() {
          * Settings toggle follows.
          */
         /*
-         * 17c fires HERE, on the first lesson finished inside the trial — the win Headway's chest
+         * 17c fires HERE, on the very first lesson finished — the win Headway's chest
          * is anchored to, and the only moment at which the approved copy ("That's your first lesson
          * done") is true. Navigation is DEFERRED rather than raced: `leave()` runs from the sheet's
          * own exit handlers, so the free-stock cards and the offer can never both animate in.
@@ -1080,8 +1076,7 @@ export default function Lesson() {
             iapEnabled: IAP_ENABLED,
             isPro: s.isPro,
             trialRewardSeenAt: s.trialRewardSeenAt,
-            activeDays: s.activeDays.length,
-            trialDays: TRIAL_DAYS,
+            lessonsDone: s.completedLessons.length,
           })
         ) {
           setTrialReward(true);
@@ -1235,20 +1230,18 @@ export default function Lesson() {
       <SafeAreaView style={styles.safe}>
         <AmbientBackground starCount={30} />
         <View style={styles.centered}>
-          <Atlas size={110} expression="watching" idle />
-          {/* C27: the refusal is now always expiry, never a spent lesson count — so the copy says
-              what actually happened. §20.1's headline, matched to the gate sheet's so a user who
-              arrives by deep link reads the same sentence as one who tapped a node. */}
-          <ThemedText type="title" style={styles.title}>Your free {TRIAL_DAYS} days are up.</ThemedText>
+          <Atlas size={110} expression="proud" idle />
+          {/* The gate sheet's own words, so a deep link and a tap on the road say the same thing. */}
+          <ThemedText type="title" style={styles.title}>You&apos;ve done today&apos;s free lesson.</ThemedText>
           <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>
-            Euphoria Pro reopens every available lesson across {AVAILABLE_COURSES.length} courses.
+            This one opens tomorrow. With Pro you can keep going now.
           </ThemedText>
         </View>
         <View style={styles.footer}>
-          <SlabButton label="See Euphoria Pro" full onPress={() => router.push('/onboarding?step=paywall')} />
+          <SlabButton label="See Euphoria Pro" tone="premium" full onPress={() => router.push('/onboarding?step=paywall')} />
           {/*
            * A WAY OUT, and it is not optional. Found by looking at the screenshot: this state
-           * shipped with only the upsell, so an expired user who arrived by cold deep link had no
+           * shipped with only the upsell, so a locked-out user who arrived by cold deep link had no
            * back stack and no dismiss — stranded on a wall. §22 C13 names that consequence
            * explicitly ("a non-dismissible gate would strand the user completely") and the gate
            * sheet obeys it; this route did not.

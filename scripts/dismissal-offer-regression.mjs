@@ -62,7 +62,6 @@ check('pro at lesson 50 — still never', dismissalOfferAvailable({ ...base, isP
  */
 const WALLS = [
   ['src/app/lesson.tsx', 'the hard wall reached by tapping Start on Home'],
-  ['src/app/chat.tsx', 'the expired-Atlas wall'],
   ['src/components/gate-sheet.tsx', 'the contextual gate'],
 ];
 

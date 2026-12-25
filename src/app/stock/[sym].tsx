@@ -35,8 +35,6 @@ import { money, priceOf, shares, STOCKS } from '@/lib/stocks';
 import { RetryNotice } from '@/components/retry-notice';
 import { Ev, track } from '@/lib/analytics';
 import { useApp } from '@/lib/store';
-import { entitled, useTier, type Refusal } from '@/lib/entitlement';
-import { GateSheet } from '@/components/gate-sheet';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -208,30 +206,6 @@ export default function StockDetail() {
       cancelled = true;
     };
   }, [sym, nonce]);
-
-  /*
-   * THE TRADE GATE, done the way Bloom does it (156247, verified in pixels).
-   *
-   * Bloom's locked control is an OUTLINE PILL WITH THE LOCK INSIDE IT, at full contrast and still
-   * tappable — not greyed out, not hidden. Everything around it stays at full contrast too: its
-   * "1/253 unlocked" counter and its unlocked STOCK PRICE card are not dimmed. So here the chart,
-   * key stats, quote, news, follow, quantity stepper and cost row are ALL untouched. Only the
-   * transaction is locked, and tapping it opens the sheet rather than doing nothing.
-   *
-   * WHY NOT `disabled`: a greyed button that cannot say why is the dead end §0.5 forbids, and it is
-   * also not what Bloom ships. A live control that explains itself is the "lock is a promise"
-   * mechanism at 5/5 convergence.
-   *
-   * This REFINES C13 decision 1, which as written closed quotes and news as well — see §22 C40.
-   * Reading the market is what gives a lapsed user a reason to reopen the app at all.
-   *
-   * DECLARED ABOVE the `if (!sym)` early return. Placing these below it made `useTier` and
-   * `useState` conditional and cost two react-hooks/rules-of-hooks ERRORS — lint went 50 -> 52 and
-   * this is the fix, not a suppression.
-   */
-  const expired = useTier() === 'expired';
-  const [gate, setGate] = useState<Refusal | null>(null);
-  const openGate = () => setGate(entitled(useApp.getState(), 'trade'));
 
   if (!sym) {
     return (
@@ -446,34 +420,6 @@ export default function StockDetail() {
             </View>
 
             <View style={styles.actions}>
-              {expired ? (
-                /* CORRECTED. This used to render BOTH actions as the same outline-pill-with-lock,
-                   on the stated grounds that `styles.sell` "is already exactly Bloom's shape".
-                   Pulled in pixels, Bloom `156236` is the opposite: its locked `Invest` is a
-                   SOLID BLUE FULL-WIDTH pill with a white padlock — visually identical to a live
-                   CTA. Counted across four finance apps ≥$250k/mo (Bloom `156236`,
-                   Investing.com `211206` + `211090`, Seeking Alpha `285915`): **4/4 keep the
-                   locked control at full fill, 0/4 demote it.**
-
-                   Demoting Buy to a hairline outline said "broken". Full fill + a lock says
-                   "available, costs money" — the true statement, and the only one that converts.
-                   Sell stays the outline pill because it is the SECONDARY action; every app in
-                   the set elevates exactly one. */
-                <>
-                  <View style={{ flex: 1 }}>
-                    <SlabButton
-                      label="Buy"
-                      full
-                      icon="lock"
-                      onPress={openGate}
-                      accessibilityLabel="Buy. Paper trading is part of Euphoria Pro."
-                    />
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <SlabButton label="Sell" tone="neutral" icon="lock" full onPress={openGate} accessibilityLabel="Sell. Paper trading is part of Euphoria Pro." />
-                  </View>
-                </>
-              ) : (
                 <>
                   <View style={{ flex: 1 }}>
                     <SlabButton
@@ -516,7 +462,6 @@ export default function StockDetail() {
                     />
                   </View>
                 </>
-              )}
             </View>
 
             {/* Says WHY the button is off. A disabled control with no reason is the same dead end
@@ -528,34 +473,15 @@ export default function StockDetail() {
               </Animated.View>
             ) : (
             <ThemedText type="small" themeColor="mutedForeground" style={styles.hint}>
-              {expired
-                ? 'Paper trading is part of Euphoria Pro. Prices and stats stay open.'
-                : !canBuy
-                  ? `Not enough cash. You have ${money(cash)}.`
-                  : `Cash after this buy: ${money(cash - cost)}`}
+              {!canBuy
+                ? `Not enough cash. You have ${money(cash)}.`
+                : `Cash after this buy: ${money(cash - cost)}`}
             </ThemedText>
             )}
           </Card>
         </RiseIn>
       </ScrollView>
 
-      {/* Inside the screen, so the quote and chart stay mounted and readable behind it. */}
-      {gate && (
-        <GateSheet
-          feature="trade"
-          refusal={gate}
-          visible
-          onDismiss={() => setGate(null)}
-          onSeePro={() => {
-            setGate(null);
-            router.push('/onboarding?step=paywall');
-          }}
-          onWhyNotFree={() => {
-            setGate(null);
-            router.push('/why-not-free');
-          }}
-        />
-      )}
     </SafeAreaView>
   );
 }

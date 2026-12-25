@@ -43,6 +43,7 @@ import { Atlas } from '@/components/atlas';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
 import { DismissalOfferSheet } from '@/components/dismissal-offer-sheet';
+import { CleanIcon } from '@/components/art/block-art';
 import { SlabButton } from '@/components/ui/button';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -54,48 +55,26 @@ import type { Feature, Refusal } from '@/lib/entitlement';
 import { useApp } from '@/lib/store';
 import { useSheetEntrance } from '@/shared/motion/sheet-entrance';
 
-/** §20.1's copy deck. One reason at a time — that is the whole point of Refusal carrying one. */
-function headlineFor(refusal: Refusal, feature: Feature): { lead: string; accentTail: string } {
-  if (refusal.ok) return { lead: '', accentTail: '' };
-  if (refusal.reason === 'trial-expired') return { lead: 'Your free 3 days', accentTail: 'are up' };
-  switch (feature) {
-    case 'lesson':
-      return { lead: "That's", accentTail: '5 lessons' };
-    case 'atlas':
-      return { lead: 'Atlas needs', accentTail: 'a break' };
-    case 'options':
-      return { lead: "That's your", accentTail: 'third preview' };
-    default:
-      return { lead: 'Euphoria Pro', accentTail: 'opens this' };
+/** One reason at a time: that is the whole point of Refusal carrying one. */
+function copyFor(refusal: Refusal): { lead: string; accentTail: string; body: string; why: string } {
+  if (refusal.ok) return { lead: '', accentTail: '', body: '', why: '' };
+  if (refusal.reason === 'daily-lesson') {
+    return {
+      lead: "You've done today's",
+      accentTail: 'free lesson',
+      body: 'Your next one opens tomorrow. Games, guides, trading and finished lessons stay open.',
+      why: 'Why one lesson a day?',
+    };
   }
-}
-
-function bodyFor(refusal: Refusal, feature: Feature, guides: number, lessons: number): string {
-  if (refusal.ok) return '';
-  if (refusal.reason === 'trial-expired') {
-    /*
-     * Their OWN numbers, which is the one thing that makes the ask feel earned rather than abrupt.
-     *
-     * If both are zero the sentence is DROPPED rather than reading "You've read 0 guides" — a count
-     * that can legitimately be zero must not drive a message that assumes it is not. That is
-     * trap #24 exactly, in copy instead of in a condition.
-     */
-    if (guides === 0 && lessons === 0) return 'Euphoria Pro keeps every lesson and Atlas open.';
-    const parts: string[] = [];
-    if (guides > 0) parts.push(`read ${guides} guide${guides === 1 ? '' : 's'}`);
-    if (lessons > 0) parts.push(`finished ${lessons} lesson${lessons === 1 ? '' : 's'}`);
-    return `You've ${parts.join(' and ')}. Euphoria Pro keeps them coming.`;
+  if (refusal.feature === 'atlas') {
+    return {
+      lead: 'Atlas needs',
+      accentTail: 'a break',
+      body: `You've used your ${String(refusal.limit)} free questions. With Pro you can ask as many as you like.`,
+      why: 'Why is there a limit?',
+    };
   }
-  switch (feature) {
-    case 'lesson':
-      return 'The free run is five. Pro opens all twelve courses.';
-    case 'atlas':
-      return "You've used your 10 free questions. Pro makes them unlimited.";
-    case 'options':
-      return 'Options previews are capped at three. Pro opens the desk.';
-    default:
-      return 'Pro opens every lesson, unlimited Atlas, and the full options desk.';
-  }
+  return { lead: 'Euphoria Pro', accentTail: 'opens this', body: '', why: 'Why is there a limit?' };
 }
 
 export function GateSheet({
@@ -217,8 +196,7 @@ export function GateSheet({
       />
     );
   }
-  const { lead, accentTail } = headlineFor(refusal, feature);
-  const body = bodyFor(refusal, feature, guides, lessons);
+  const { lead, accentTail, body, why } = copyFor(refusal);
 
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={dismiss}>
@@ -245,7 +223,7 @@ export function GateSheet({
         {/* The mark straddles the sheet's top edge rather than sitting above it (C10). Atlas rather
             than Astra AI's generic star: the mascot in-thread is 5/5 convergence in this dataset. */}
         <View style={styles.markWrap} pointerEvents="none">
-          <Atlas size={72} expression="whoa" interactive={false} />
+          <Atlas size={72} expression={refusal.reason === 'daily-lesson' ? 'proud' : 'whoa'} interactive={false} />
         </View>
 
         <View style={[styles.sheet, { backgroundColor: theme.card, borderColor: theme.border }]}>
@@ -275,13 +253,15 @@ export function GateSheet({
 
           {/* ONE line on what unlocking buys. Astra AI uses exactly one. */}
           <View style={styles.unlockRow}>
-            <UIcon name="lock" size={17} color={theme.iconLilac} />
+            <CleanIcon name="crown" size={20} />
             <ThemedText type="small" themeColor="textSecondary" style={{ flex: 1 }}>
-              Every lesson, unlimited Atlas, the full options desk
+              Pro is as many lessons, questions and hearts as you want
             </ThemedText>
           </View>
 
-          <SlabButton label="See Euphoria Pro" full onPress={onSeePro} />
+          <SlabButton label="See Euphoria Pro" tone="premium" full onPress={onSeePro} />
+          {/* The free answer is a real button, not small print: nothing is wrong with coming back tomorrow. */}
+          <SlabButton label={refusal.reason === 'daily-lesson' ? 'See you tomorrow' : 'Not now'} tone="neutral" full onPress={dismiss} />
 
           {/* The Astra AI move — it answers the resentment instead of ignoring it. For a finance app
               aimed at 18-25s that honesty is a differentiator, not a weakness. */}
@@ -289,10 +269,10 @@ export function GateSheet({
             style={styles.why}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel="Why isn't Euphoria free?"
+            accessibilityLabel={why}
             onPress={() => { feedback('tap'); onWhyNotFree(); }}>
             <ThemedText type="small" themeColor="mutedForeground">
-              Why isn&apos;t Euphoria free?
+              {why}
             </ThemedText>
           </Pressable>
         </View>

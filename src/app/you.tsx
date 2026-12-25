@@ -15,13 +15,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { ITEM_ART } from '@/lib/item-art';
 import { achievementById, isEarned, type AchievementState } from '@/lib/achievements';
-import { FREE_ATLAS_MESSAGES, useApp } from '@/lib/store';
+import { useApp } from '@/lib/store';
 
 import { SlabButton } from '@/components/ui/button';
 import { AmbientBackground } from '@/components/ambient-background';
 import { ProfileBanner } from '@/components/profile-banner';
 import { ProfileAvatar } from '@/components/profile-avatar';
-import { PixelSpriteView, lock, seedling, trophy } from '@/lib/pixel';
+import { PixelSpriteView, seedling, trophy } from '@/lib/pixel';
 import { StatMark, type StatMarkName } from '@/components/art/stat-mark';
 import { LeagueCrest } from '@/components/league-crest';
 import { ThemedText } from '@/components/themed-text';
@@ -30,7 +30,7 @@ import { Card } from '@/components/ui/card';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { BottomTabInset, Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { TRIAL_DAYS, trialDayNumber, useTier } from '@/lib/entitlement';
+import { useFreeLessonUsed, useTier } from '@/lib/entitlement';
 import { bannerById } from '@/lib/banners';
 import { TIERS, tierProgress } from '@/lib/league';
 import { money } from '@/lib/stocks';
@@ -154,7 +154,7 @@ export default function You() {
   const rewardsEarned = useApp((s) => s.rewardsEarned);
   // Plan status. 5/5 of the reference set puts account state in this surface, so it leads the page.
   const planTier = useTier();
-  const trialDay = useApp(trialDayNumber);
+  const lessonUsed = useFreeLessonUsed();
   const atlasLeft = useApp((st) => st.atlasLeft());
   /*
    * Safe to show again: §22 C26 resolved the split. store.derivativesLeft() and
@@ -310,7 +310,7 @@ export default function You() {
                     maxFontSizeMultiplier={1.4}
                     style={{ fontSize: FontSize.tiny, color: profileBanner.ink }}
                   >
-                    {planTier === 'pro' ? 'PRO' : planTier === 'expired' ? 'TRIAL ENDED' : 'FREE TRIAL'}
+                    {planTier === 'pro' ? 'PRO' : 'FREE'}
                   </ThemedText>
                 </View>
               </View>
@@ -363,34 +363,19 @@ export default function You() {
                   thing that GROWS into something, which is the one metaphor in the set that is
                   actually about a beginning. */}
               <PixelSpriteView
-                sprite={planTier === 'pro' ? trophy : planTier === 'expired' ? lock : seedling}
+                sprite={planTier === 'pro' ? trophy : seedling}
                 size={20}
               />
               <ThemedText type="bodyMedium">
-                {planTier === 'pro' ? 'Euphoria Pro' : planTier === 'expired' ? 'Trial ended' : 'Free trial'}
+                {planTier === 'pro' ? 'Euphoria Pro' : 'Free plan'}
               </ThemedText>
               <View style={{ flex: 1 }} />
-              {planTier === 'trial' && (
-                <ThemedText type="smallBold" style={[NUM, { color: theme.iconLilac }]}>
-                  Day {trialDay} of {TRIAL_DAYS}
-                </ThemedText>
+              {planTier === 'free' && (
+                <ThemedText type="smallBold" style={{ color: theme.iconLilac }}>One lesson a day</ThemedText>
               )}
             </View>
-            {/*
-              * The trial's position in its own span, as a PROGRESS OBJECT rather than a number the
-              * reader has to hold. Elevate and Duolingo both render progress this way (3/3 in the
-              * profile pull), and it is what makes the trial state prominent instead of a caption.
-              * Hidden for pro and expired — neither is a span with a position in it.
-              */}
-            {planTier === 'trial' && (
-              <ProgressBar value={Math.min(1, trialDay / TRIAL_DAYS)} height={6} />
-            )}
 
-            {planTier === 'expired' ? (
-              <ThemedText type="small" themeColor="mutedForeground" style={NUM}>
-                Your trial has ended. Pro reopens every lesson and Atlas.
-              </ThemedText>
-            ) : (
+            {(
               /*
                * WHY THIS IS THREE COLUMNS AND NOT ONE SENTENCE.
                *
@@ -412,13 +397,13 @@ export default function You() {
               <View style={[styles.grants, usesLargePlanLayout && styles.grantsLargeText]}>
                 {(planTier === 'pro'
                   ? ([
-                      { label: 'Lessons', value: 'All open' },
+                      { label: 'Lessons', value: 'Unlimited' },
                       { label: 'Atlas', value: 'Unlimited' },
                       { label: 'Options', value: `${optionsLeft} left` },
                     ] as const)
                   : ([
-                      { label: 'Lessons', value: 'All open' },
-                      { label: 'Atlas', value: `${atlasLeft} of ${FREE_ATLAS_MESSAGES}` },
+                      { label: 'New lesson', value: lessonUsed ? 'Tomorrow' : 'Ready now' },
+                      { label: 'Atlas questions', value: `${atlasLeft} left` },
                       { label: 'Paper trading', value: 'Included' },
                     ] as const)
                 ).map((g, i, arr) => (

@@ -50,7 +50,7 @@ import {
 } from '@/lib/notifications';
 import { hourLabel, NudgeTimePicker } from '@/components/nudge-time-picker';
 import { FREE_ATLAS_MESSAGES, useApp } from '@/lib/store';
-import { TRIAL_DAYS, trialDayNumber, useTier } from '@/lib/entitlement';
+import { useFreeLessonUsed, useTier } from '@/lib/entitlement';
 import { IAP_DISABLED_REASON, IAP_ENABLED, openManageSubscriptions, restore as restorePurchases, purchaseErrorMessage } from '@/lib/purchases';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
@@ -165,9 +165,8 @@ function AccountSection({ forceBillingIssue = false }: { forceBillingIssue?: boo
   const name = useApp((s) => s.profile.name);
   const signOut = useApp((s) => s.signOut);
   const atlasLeft = useApp((s) => s.atlasLeft());
-  // Three tiers exist, so a boolean `isPro ? 'Pro' : 'Free'` mislabelled a live trial as "Free".
   const planTier = useTier();
-  const trialDay = useApp(trialDayNumber);
+  const lessonUsed = useFreeLessonUsed();
 
   return (
     <>
@@ -195,18 +194,11 @@ function AccountSection({ forceBillingIssue = false }: { forceBillingIssue?: boo
         )}
         <Row
           label="Status"
-          value={
-            planTier === 'pro'
-              ? 'Euphoria Pro'
-              : planTier === 'expired'
-                ? 'Trial ended'
-                : `Free trial · day ${trialDay} of ${TRIAL_DAYS}`
-          }
+          value={planTier === 'pro' ? 'Euphoria Pro' : 'Free'}
         />
-        {/* C27: the lesson count is gone because lessons are unmetered during the trial. Atlas is
-            the one allowance still worth counting, and it is the one with a real per-message cost. */}
-        {planTier === 'trial' && (
-          <Row label="Remaining" value={`${atlasLeft}/${FREE_ATLAS_MESSAGES} Atlas questions`} />
+        {planTier === 'free' && <Row label="Today's lesson" value={lessonUsed ? 'Done, next one tomorrow' : 'Ready'} />}
+        {planTier === 'free' && (
+          <Row label="Atlas" value={`${String(atlasLeft)} of ${String(FREE_ATLAS_MESSAGES)} questions left`} />
         )}
         {!isPro && <Row label="Upgrade to Pro" onPress={() => router.push('/onboarding?step=paywall')} />}
         <Row

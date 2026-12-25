@@ -24,12 +24,8 @@ export const dayKey = (d: Date = new Date()) =>
   new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
 /**
- * Append today to the trial's active-day set, idempotently.
- *
- * Shared by `markActiveDay` and by the five actions that constitute real use, so the trial clock
- * can never disagree with the thing that advanced it. Slice(-4) is TRIAL_DAYS + 1 — one past the
- * limit is all `tier()` in lib/entitlement.ts needs to answer "expired", and keeping more would
- * grow the array for the life of the install with no reader.
+ * Append today to the set of days with real use, idempotently. Shared by `markActiveDay` and by the
+ * five actions that constitute real use. Keeps the last four, which is all `shouldCountReturn` reads.
  */
 export const withToday = (days: string[]) => {
   const k = dayKey();
@@ -41,7 +37,7 @@ export const withToday = (days: string[]) => {
  *
  * Three conditions, each load-bearing:
  *   - `activeDays.length > 0` — a first-ever install is an install, not a return.
- *   - `!activeDays.includes(k)` — today has not already counted as a trial day.
+ *   - `!activeDays.includes(k)` — today has not already counted as a day of use.
  *   - `lastReturnDay !== k`    — and we have not already counted a return today.
  *
  * The third one was missing, and the first two cannot cover for it. `activeDays` is written by real

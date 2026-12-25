@@ -119,20 +119,16 @@ assert.match(lessonSrc, /<LessonAtlasPresenceProvider[\s\S]*?styles\.body[\s\S]*
 assert.match(lessonSrc, /!contentAtlas/, 'the lesson float ignores an Atlas drawn by the step itself');
 
 /* ── RULE 2: no half-finished rows ────────────────────────────────────────────────────────────
- * Two of the three Pro benefits carried a one-line sub and the third carried none, so it rendered
- * as a bare title against two subtitled siblings and read as unfinished.
+ * Two of the three Pro benefits once carried a one-line sub and the third carried none, so it read
+ * as unfinished. The list is a free / Pro table now (2026-12-24): every row must fill both cells.
  */
-const onboarding = readFileSync(new URL('../src/app/onboarding.tsx', import.meta.url), 'utf8');
-const proSteps = /const PRO_STEPS[^=]*=\s*\[([\s\S]*?)\n\];/.exec(onboarding);
-assert.ok(proSteps, 'PRO_STEPS not found in onboarding.tsx — this pin has drifted from the code');
-const entries = proSteps[1].split('\n').filter((l) => l.trim().startsWith('{ icon:'));
-assert.ok(entries.length >= 2, `expected at least 2 PRO_STEPS entries, found ${String(entries.length)}`);
+const parts = readFileSync(new URL('../src/components/onboarding-parts.tsx', import.meta.url), 'utf8');
+const table = /const PREMIUM_BENEFITS[^=]*=\s*\[([\s\S]*?)\n\];/.exec(parts);
+assert.ok(table, 'PREMIUM_BENEFITS not found in onboarding-parts.tsx: this pin has drifted from the code');
+const entries = table[1].split('\n').filter((l) => l.trim().startsWith('{ label:'));
+assert.ok(entries.length >= 3, `expected at least 3 benefit rows, found ${String(entries.length)}`);
 for (const e of entries) {
-  assert.match(
-    e,
-    /sub:/,
-    `a PRO_STEPS row has no sub, so it renders as an unfinished row beside its siblings: ${e.trim().slice(0, 70)}`,
-  );
+  assert.match(e, /free: (?!''|false).+, pro: (?!''|false)/, `a benefit row leaves a cell empty: ${e.trim().slice(0, 70)}`);
 }
 
 /* ── RULE 8: colour comes from the theme, as a RATCHET ────────────────────────────────────────

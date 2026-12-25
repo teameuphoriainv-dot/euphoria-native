@@ -30,10 +30,10 @@ import { readFileSync } from 'node:fs';
 const src = readFileSync(new URL('../src/app/onboarding.tsx', import.meta.url), 'utf8');
 const ent = readFileSync(new URL('../src/lib/entitlement.ts', import.meta.url), 'utf8');
 
-// 1. the discriminator exists and is defined off real USE, not off tier()
-assert.match(ent, /export const trialStarted = \(s: AppState\) => s\.activeDays\.length > 0;/,
-  'entitlement.trialStarted is gone or no longer reads activeDays — tier() alone CANNOT tell a '
-  + 'fresh install from a user on day 2, which is the whole bug');
+// 1. THERE IS NO IN-APP TRIAL ANY MORE (2026-12-24, the free plan). The app once counted days itself
+//    and offered "a trial" Apple had never heard of; the only trial left is the store's own.
+assert.doesNotMatch(ent, /trialStarted|trialDayNumber|activeDays/,
+  'entitlement.ts counts trial days again; the free plan has no end, and a trial is Apple\'s offer');
 
 // 2. THE TRIAL IS APPLE'S ANSWER, NOT OURS. `offersTrial` must be derived from the introductory
 //    offer on the selected package, so this screen is structurally incapable of promising a trial
@@ -157,7 +157,7 @@ assert.match(src, /const leaveOnboarding = \(\) => \{\s*router\.replace\(useApp\
   'the shared exit must still send a user who has not done the first run to /start');
 assert.doesNotMatch(src, /if \(r\.ok && r\.isPro\) router\.replace\('\/home'\);/,
   'a completed purchase must not skip the guided first action');
-assert.match(src, /accessibilityLabel="Maybe later">/,
+assert.match(src, /accessibilityLabel=\{enteredWithCompletedOnboarding \? 'Not now' : 'Continue with the free plan'\}>/,
   'the dismiss control must remain reachable to App Review and assistive technology');
 
 console.log('PASS — the paywall CTA always opens the App Store purchase sheet, the free trial is '

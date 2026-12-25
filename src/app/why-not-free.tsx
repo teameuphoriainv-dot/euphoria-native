@@ -1,5 +1,6 @@
 /**
- * "Why isn't Euphoria free?" — the honest answer, reachable from the gate sheet.
+ * "Why one lesson a day?": the honest answer, reachable from the gate sheet. Until 2026-12-24 it
+ * was "Why isn't Euphoria free?"; the free plan made that question wrong, and the reasons stayed.
  *
  * Copied in MECHANISM from Astra AI 323575, which carries a "Why isn't Astra AI free?" pill beside
  * its Buy button. It answers the resentment instead of ignoring it, and for a finance app aimed at
@@ -39,12 +40,12 @@ import { STAGGER_CAP, STAGGER_GAP } from '@/shared/motion/tokens';
 
 const REASONS: { title: string; body: string }[] = [
   {
-    title: 'Live prices cost money every time you look',
-    body: 'Every quote, chart and set of key stats is a metered API call. A user who checks ten tickers a day costs real money whether or not they ever pay us.',
+    title: 'Prices cost us money every time you look',
+    body: 'We pay for every quote and chart, and we keep all of them open on the free plan. The same goes for the guides, the games and paper trading.',
   },
   {
     title: 'Atlas costs money every time you ask',
-    body: 'Each question goes to a paid model. Unlimited free answers would mean the heaviest users are funded entirely by nobody.',
+    body: 'Every question goes to an AI we pay for. So the free plan comes with ten questions, and Pro has no limit.',
   },
   {
     title: 'We do not run ads and we do not sell what you do here',
@@ -67,10 +68,10 @@ export default function WhyNotFree() {
       </Pressable>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <ThemedText type="display" style={styles.title}>
-          Why isn&apos;t{'\n'}Euphoria free?
+          Why one{'\n'}lesson a day?
         </ThemedText>
         <ThemedText type="body" themeColor="textSecondary" style={styles.lead}>
-          A fair question, and there is a real answer rather than a marketing one.
+          Because it keeps Euphoria free for you every day, for as long as you like. Here is what it pays for.
         </ThemedText>
         <View style={styles.list}>
           {/*
@@ -91,8 +92,7 @@ export default function WhyNotFree() {
           ))}
         </View>
         <ThemedText type="small" themeColor="textSecondary" style={styles.close2}>
-          A subscription is the only other option we could find that does not involve selling you or
-          your data. That is the whole reason.
+          Students on Pro pay for the rest. That is the whole reason.
         </ThemedText>
       </ScrollView>
     </SafeAreaView>

@@ -59,7 +59,7 @@ check('never active — starts at 1', nextStreak(0, ''), 1);
 console.log('\n withToday — idempotent, and bounded');
 check('adds today once', withToday([]), [today]);
 check('adding twice is a no-op', withToday([today]), [today]);
-check('keeps at most 4 (TRIAL_DAYS + 1)', withToday(['a', 'b', 'c', 'd']).length, 4);
+check('keeps at most 4', withToday(['a', 'b', 'c', 'd']).length, 4);
 check('keeps the NEWEST when it trims', withToday(['a', 'b', 'c', 'd']).at(-1), today);
 
 console.log('\n shouldCountReturn — one return per day, not one per launch');

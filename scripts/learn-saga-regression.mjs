@@ -82,7 +82,8 @@ includes('settleTrail(', 'Learn must open at the current lesson, not at lesson 1
 // Pin the existing behavior around the visual pathway: this redesign must not bypass data,
 // progression, entitlement, or navigation.
 includes('loadCourseLessons(activeCourseId)', 'the pathway must keep loading canonical course lessons');
-includes("entitled(useApp.getState(), 'lesson')", 'lesson taps must retain entitlement gating');
+// With the lesson's own key: the free plan closes NEW lessons only, so a finished one must still open.
+includes("entitled(useApp.getState(), 'lesson', lessonKey(trailCourseId, num))", 'lesson taps must retain entitlement gating');
 includes("pathname: '/lesson'", 'unlocked pods must still navigate into the lesson route');
 
 console.log('learn saga regression passed');

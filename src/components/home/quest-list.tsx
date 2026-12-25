@@ -52,6 +52,7 @@ export function QuestList() {
       profile: st.profile,
       streak: st.streak,
       completedLessons: st.completedLessons,
+      isPro: st.isPro,
     })),
   );
   const quests = useMemo(() => questsForToday(state, now), [state, now]);

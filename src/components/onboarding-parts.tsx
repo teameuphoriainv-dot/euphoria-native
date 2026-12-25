@@ -20,6 +20,7 @@ import { Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { PremiumText, usePremiumRamp } from '@/components/ui/premium';
 import { courseAccent } from '@/lib/course-accents';
+import { FREE_ATLAS_MESSAGES, MAX_HEARTS } from '@/lib/store';
 import { NumberRollup } from '@/shared/motion/number-rollup';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
@@ -99,53 +100,6 @@ export function AtlasStage({
   );
 }
 
-/** One row of the trial timeline (Cal AI paywall pattern): an icon rail on the left with a
- *  gradient spine connecting the dots, title + optional caption on the right. */
-export function TrialStep({
-  icon,
-  title,
-  sub,
-  tone,
-  last = false,
-}: {
-  icon: PixelSprite;
-  title: string;
-  sub?: string;
-  tone: 'solid' | 'soft' | 'muted';
-  last?: boolean;
-}) {
-  const theme = useTheme();
-  /*
-   * THE THREE DOTS WALK THE WEB'S RAMP: purple, then pink, then orange, top to bottom, the same
-   * progression euphoriainv.com uses across its upgrade surfaces. The third was theme.muted, a
-   * flat dark grey, so the last benefit read as disabled rather than as the end of a sequence.
-   *
-   * HEX STOPS ONLY, deliberately. The rail below appends alpha with `dotBg + '22'`, and appending
-   * to an hsl() string produces an unparseable colour that React Native renders at FULL opacity
-   * with no error. theme.primary, premiumFrom and premiumTo are hex; gradientFrom is hsl and is
-   * therefore NOT used here.
-   */
-  const dotBg = tone === 'solid' ? theme.primary : tone === 'soft' ? theme.premiumFrom : theme.premiumTo;
-  return (
-    <View style={styles.tlRow}>
-      <View style={styles.tlRail}>
-        <View style={[styles.tlDot, { backgroundColor: dotBg }]}>
-          <PixelSpriteView sprite={icon} size={22} />
-        </View>
-        {!last && (
-          <LinearGradient colors={[dotBg, dotBg + '22']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.tlBar} />
-        )}
-      </View>
-      {/* Capped like the rest of the purchase screen: this is the `spent` user's paywall body
-          (PRO_STEPS in onboarding.tsx), so it lives under the same no-scroll rule (5.3). */}
-      <View style={styles.tlBody}>
-        <ThemedText type="heading" maxFontSizeMultiplier={PAYWALL_MAX_FONT_SCALE} style={{ fontSize: FontSize.subhead, lineHeight: 24 }}>{title}</ThemedText>
-        {sub ? <ThemedText type="small" themeColor="mutedForeground" maxFontSizeMultiplier={PAYWALL_MAX_FONT_SCALE} style={{ marginTop: 3, lineHeight: 19 }}>{sub}</ThemedText> : null}
-      </View>
-    </View>
-  );
-}
-
 /**
  * THE LARGEST DYNAMIC TYPE THE PURCHASE SCREEN SUPPORTS, stated once, here.
  *
@@ -185,35 +139,17 @@ export const PAYWALL_MAX_FONT_SCALE = 1.3;
 
 /** Selectable pricing tier. The highlighted tier carries a badge tab across its top edge. */
 /**
- * The five differences between Free and Premium. They began as the owner's web pricing page,
- * word for word (design doc refs 4 and 5); since 2026-10-14 they are the owner's shorter,
- * count-free phrasing for the phone (see the first row).
- *
- * `free` is what the free tier actually gets, and it matches the web's Basic card word for word
- * ("First lessons, games, and paper trading") rather than being talked up. Overstating the free
- * tier here would make the chart argue against the upgrade; understating it is a false claim on a
- * purchase screen, which is an App Review problem on an app that already carries an open 2.1(a).
+ * Free and Pro, side by side, and every cell is what lib/entitlement.ts and the hearts rule really
+ * do. A purchase screen that talks the free plan down (or up) is a false claim, so change these
+ * with the rule. The labels stay general phrases (owner, 2026-10-14: no counts of courses or
+ * lessons); the free plan's own allowance is the one number a student needs, so it sits in its cell.
  */
-const PREMIUM_BENEFITS: readonly { label: string; free: boolean }[] = [
-  /*
-   * GENERAL PHRASES, NO COUNTS (owner, 2026-10-14: "not specific numbers but rather smaller and
-   * more specific phrases just generalized"). The first row read '12 courses, 300 lessons available
-   * now' and was later derived from AVAILABLE_COURSES / AVAILABLE_LESSON_COUNT so it could not
-   * drift from the screens before it; with no number on the row there is nothing left to drift.
-   * onboarding-reveal-start-pin.mjs now holds that no row quotes a number.
-   */
-  { label: 'All courses & lessons', free: false },
-  { label: 'Coaching by Atlas', free: false },
-  /*
-   * WAS "AI market simulations", which shipped as a paid claim with no feature behind it: the only
-   * match for it in the app was this label, and trade-ideas.ts exists to explain why the app does
-   * NOT issue directional calls (App Store 2.3.1, FTC 16 CFR Part 465). It became the guides row,
-   * a benefit that is real and gated: the Digest gives free readers FREE_CARDS = 1 card and then
-   * calls entitled(state, 'guide'), so "full" is the actual Pro distinction, not a flourish.
-   */
-  { label: 'Full money guides', free: false },
-  { label: 'Unlimited paper trading', free: false },
-  { label: 'Games, streaks & leaderboards', free: true },
+const PREMIUM_BENEFITS: readonly { label: string; free: string | true; pro: string | true }[] = [
+  { label: 'New lessons', free: '1 a day', pro: 'Unlimited' },
+  { label: 'Questions for Atlas', free: `${String(FREE_ATLAS_MESSAGES)} total`, pro: 'Unlimited' },
+  { label: 'Hearts', free: `${String(MAX_HEARTS)} a day`, pro: 'Unlimited' },
+  { label: 'Money guides and news', free: true, pro: true },
+  { label: 'Games and paper trading', free: true, pro: true },
 ];
 const PREMIUM_BENEFITS_COUNT = PREMIUM_BENEFITS.length;
 
@@ -266,21 +202,22 @@ export function PremiumBenefits({ tight = false, roomy = false }: { tight?: bool
           style={[pb.row, tight && pb.rowTight, roomy && pb.rowRoomy, i > 0 ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.border } : null]}>
           <ThemedText type="small" maxFontSizeMultiplier={PAYWALL_MAX_FONT_SCALE} numberOfLines={2} style={pb.label}>{b.label}</ThemedText>
           <View style={pb.col}>
-            {b.free
+            {b.free === true
               ? <UIcon name="check" size={13} color={theme.mutedForeground} />
-              : <View style={[pb.dash, { backgroundColor: theme.border }]} />}
+              : <ThemedText type="small" themeColor="mutedForeground" maxFontSizeMultiplier={PAYWALL_MAX_FONT_SCALE} numberOfLines={1} adjustsFontSizeToFit>{b.free}</ThemedText>}
           </View>
           <View style={pb.col}>
-            {/* THREE STOPS, not two. The reference's check circles run violet at the top-left
-                through magenta to orange at the bottom-right; dropping gradientFrom left them
-                pink-to-orange, which is the same family as the web and visibly not the same mark. */}
-            <LinearGradient
-              colors={[theme.gradientFrom, theme.premiumFrom, theme.premiumTo]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={pb.tick}>
-              <UIcon name="check" size={11} color="#fff" />
-            </LinearGradient>
+            {/* THREE STOPS, not two: violet at the top-left through magenta to orange, the web's own
+                check mark. Dropping gradientFrom left them pink-to-orange, visibly a different mark. */}
+            {b.pro === true ? (
+              <LinearGradient
+                colors={[theme.gradientFrom, theme.premiumFrom, theme.premiumTo]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={pb.tick}>
+                <UIcon name="check" size={11} color="#fff" />
+              </LinearGradient>
+            ) : <PremiumText type="smallBold" maxFontSizeMultiplier={PAYWALL_MAX_FONT_SCALE}>{b.pro}</PremiumText>}
           </View>
         </View>
       ))}
@@ -299,9 +236,7 @@ const pb = StyleSheet.create({
   rowRoomy: { paddingVertical: PAYWALL_ROOMY_ROW_PAD },
   wrapRoomy: { marginTop: Spacing.four },
   label: { flex: 1 },
-  col: { width: 48, alignItems: 'center' },
-  // a dash, not a cross: the free tier is missing this, it has not failed at it
-  dash: { width: 11, height: 2, borderRadius: 1 },
+  col: { width: 72, alignItems: 'center' },
   tick: { width: 19, height: 19, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
 });
 
@@ -1301,11 +1236,6 @@ const styles = StyleSheet.create({
   // flex-end parks the mascot at the bottom so its whole -ATLAS_RISE exit stays in bounds.
   atlasStage: { height: ATLAS_STAGE_H, alignItems: 'center', justifyContent: 'flex-end' },
   // trial timeline — the rail column is fixed-width so every title starts on the same x
-  tlRow: { flexDirection: "row", gap: Spacing.two + 2 },
-  tlRail: { width: 38, alignItems: 'center' },
-  tlDot: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
-  tlBar: { width: 3, flex: 1, borderRadius: Radius.hairline, marginTop: 2, minHeight: 14 },
-  tlBody: { flex: 1, paddingBottom: Spacing.three },
   plan: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two + 4, padding: Spacing.three + 4, borderRadius: Radius.lg },
   /** 20pt of padding twice over is 32pt of the no-scroll budget on a 667pt SE (PAYWALL_MAX_FONT_SCALE). */
   planTight: { padding: Spacing.two + 4 },

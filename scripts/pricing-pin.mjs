@@ -84,13 +84,11 @@ for (const f of ['dismissal-offer-sheet', 'trial-reward-sheet']) {
   assert.equal(found, null, `${f}.tsx shows a price ${JSON.stringify(found)}; §0.4 says it must not`);
 }
 
-// The trial length must never be typed as a literal in paywall copy. It already drifted
-// once -- the screen promised "7 days free" while the engine granted three.
-assert.ok(/TRIAL_DAYS/.test(src), 'onboarding.tsx must interpolate TRIAL_DAYS, not a literal');
-const store = readFileSync(new URL('../src/lib/store.ts', import.meta.url), 'utf8');
-assert.ok(/export const TRIAL_DAYS = \d+;/.test(store), 'TRIAL_DAYS must stay a single exported const');
-assert.ok(!/\b\d+ days? free/i.test(stripped),
-  'onboarding.tsx writes a literal trial length in copy; interpolate TRIAL_DAYS instead');
+// The trial length must never be typed as a literal in paywall copy. It already drifted once: the
+// screen promised "7 days free" while the engine granted three. Since 2026-12-24 the only trial is
+// Apple's introductory offer, so the length may only come from the store.
+assert.ok(!/\b\d+ days? free|free for \d+ days?/i.test(stripped),
+  'onboarding.tsx writes a literal trial length in copy; use the store offer (trialLen) instead');
 
 console.log(`PASS — paywall pricing is self-consistent: $${monthly}/mo, $${annual}/yr `
   + `= $${perMonth}/mo equivalent, ${savingPct}% off, and no price is hardcoded outside PRICING.`);

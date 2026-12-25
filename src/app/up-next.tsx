@@ -11,6 +11,10 @@
  * learner taps. No next lesson (course done, or it failed to load) sends them where the lesson
  * would have: the screen is never a dead end.
  *
+ * ON THE FREE PLAN there is one new lesson a day (lib/entitlement.ts), so after it this screen does
+ * not queue anything: it says well done, shows what opens tomorrow, and offers Pro. No countdown,
+ * because there is nothing it could honestly start.
+ *
  * Reached from lesson.tsx `leave()` directly, or from the reward screen's last card, with the
  * course and the lesson just finished as params.
  */
@@ -29,6 +33,7 @@ import { SlabButton } from '@/components/ui/button';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
 import { courseAccent } from '@/lib/course-accents';
 import { getCourseById, loadCourseLessons, type PathwayLesson } from '@/lib/curriculum';
+import { useEntitlement } from '@/lib/entitlement';
 import { lessonKey, useApp } from '@/lib/store';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
@@ -54,6 +59,8 @@ export default function UpNext() {
   const [next, setNext] = useState<PathwayLesson | null | undefined>(undefined);
   const [left, setLeft] = useState(COUNTDOWN_S);
   const stopped = useRef(false);
+  const access = useEntitlement('lesson', next ? lessonKey(courseId, next.num) : undefined);
+  const tomorrow = !access.ok;
 
   useEffect(() => {
     let cancelled = false;
@@ -88,7 +95,7 @@ export default function UpNext() {
 
   // The countdown. Timers, not an animation: this is a schedule the learner can read, not motion.
   useEffect(() => {
-    if (!next || reduced) return;
+    if (!next || reduced || tomorrow) return;
     const t = setInterval(() => {
       if (stopped.current) return;
       setLeft((n) => {
@@ -103,7 +110,7 @@ export default function UpNext() {
     return () => clearInterval(t);
     // `start` closes over `next`, which is this effect's own dependency.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [next, reduced]);
+  }, [next, reduced, tomorrow]);
 
   if (!next) return <SafeAreaView style={styles.safe}><AmbientBackground starCount={30} /></SafeAreaView>;
 
@@ -117,12 +124,12 @@ export default function UpNext() {
       <View style={styles.content}>
         <RiseIn>
           <View style={styles.head}>
-            <Atlas size={88} expression="happy" interactive={false} idle />
+            <Atlas size={88} expression={tomorrow ? 'proud' : 'happy'} interactive={false} idle />
           </View>
         </RiseIn>
         <RiseIn delay={100}>
-          <ThemedText type="label" themeColor="mutedForeground" style={styles.kicker}>UP NEXT</ThemedText>
-          <ThemedText type="display" style={styles.title}>Keep going?</ThemedText>
+          <ThemedText type="label" themeColor="mutedForeground" style={styles.kicker}>{tomorrow ? 'DONE FOR TODAY' : 'UP NEXT'}</ThemedText>
+          <ThemedText type="display" style={styles.title}>{tomorrow ? 'See you tomorrow!' : 'Keep going?'}</ThemedText>
         </RiseIn>
         <RiseIn delay={220}>
           <View style={[styles.card, { backgroundColor: `${accent}14`, borderColor: `${accent}59` }]}>
@@ -134,7 +141,7 @@ export default function UpNext() {
                 {`LESSON ${String(next.num)} · ${(course?.title ?? '').toUpperCase()}`}
               </ThemedText>
               <ThemedText type="title" style={styles.lessonTitle}>{next.title}</ThemedText>
-              <ThemedText type="small" themeColor="mutedForeground" style={styles.xp}>{`${String(next.xp)} XP`}</ThemedText>
+              <ThemedText type="small" themeColor="mutedForeground" style={styles.xp}>{tomorrow ? 'Opens tomorrow' : `${String(next.xp)} XP`}</ThemedText>
             </View>
             <LessonArt courseId={courseId} num={next.num} size={48} />
           </View>
@@ -142,10 +149,17 @@ export default function UpNext() {
       </View>
       <View style={styles.footer}>
         <RiseIn delay={320}>
+          {tomorrow ? (
+            <View style={styles.tomorrow}>
+              <SlabButton label="Done for today" tone="neutral" full onPress={notNow} />
+              <SlabButton label="Keep going with Pro" tone="premium" full onPress={() => router.replace('/onboarding?step=paywall' as never)} />
+            </View>
+          ) : (<>
           <SlabButton label={label} full onPress={start} accessibilityLabel={`Start lesson ${String(next.num)}, ${next.title}`} />
           <SpringPressable onPress={notNow} style={styles.later} accessibilityRole="button" accessibilityLabel="Not now">
             <ThemedText type="bodyMedium" themeColor="mutedForeground">Not now</ThemedText>
           </SpringPressable>
+          </>)}
         </RiseIn>
       </View>
     </SafeAreaView>
@@ -163,5 +177,6 @@ const styles = StyleSheet.create({
   lessonTitle: { fontSize: FontSize.titleSm, marginTop: 2 },
   xp: { marginTop: Spacing.one },
   footer: { paddingHorizontal: Spacing.four, paddingBottom: Spacing.four },
+  tomorrow: { gap: Spacing.two },
   later: { alignItems: 'center', paddingVertical: 11, marginTop: Spacing.one },
 });

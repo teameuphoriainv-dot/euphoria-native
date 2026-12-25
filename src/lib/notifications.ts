@@ -14,7 +14,7 @@ import * as Notifications from 'expo-notifications';
 import { Linking, Platform } from 'react-native';
 
 import { Ev, track } from './analytics';
-import { DEFAULT_NUDGE_HOUR, TRIAL_DAYS, useApp } from './store';
+import { DEFAULT_NUDGE_HOUR, useApp } from './store';
 import { canSpend, clampToWindow, dropQueued, prune, type NotifEntry, type NotifKind } from './notif-budget';
 import { getNews } from './market';
 import { dayKey } from './day-keys';
@@ -179,110 +179,14 @@ export async function openNotificationSettings(): Promise<void> {
   await Linking.openSettings().catch(() => undefined);
 }
 
-/* ── THE TRIAL REMINDER ────────────────────────────────────────────────────────────────────────
- *
- * The paywall says "We'll remind you before anything is charged." C13 decision 3 attached an
- * obligation to that exact sentence — "Do not ship the copy on the strength of an intention" — and
- * for a while the app shipped the sentence with nothing behind it. This is the something.
- *
- * WHAT IT SCHEDULES AGAINST, and why that took thought: a days-used trial has NO computable end
- * date (C32). Day 3 might be tomorrow or a fortnight away, so there is no deadline to count back
- * from — which is why every reference app that shows a date pill (Headway April 21, Nibble
- * April 30, Quizlet June 1) is a CALENDAR trial and Euphoria cannot copy that.
- *
- * But the day-2 TRANSITION is exactly computable: it is the moment `activeDays` reaches
- * TRIAL_DAYS - 1. So the reminder is scheduled off the transition rather than off the end, and it
- * warns that the NEXT day of use is the last one. That is the honest version of the promise.
- *
- * COPY IS UNAPPROVED, per the §20 convention. It deliberately does not say "you will be charged",
- * because with no IAP wired nothing can be, and after Unit 5 a days-used trial still is not
- * auto-billed. It says the free days are running out, which is what actually happens.
- */
-const TRIAL_ID = 'euphoria-trial-reminder';
-
-/** Seconds until the next NUDGE_HOUR, pushed a day if that is imminent — a reminder arriving
- *  twenty minutes after the session that triggered it is noise, not a reminder. */
-function secondsToNextNudgeHour(now: Date): number {
-  const target = new Date(now);
-  target.setHours(useApp.getState().nudgeHour, 0, 0, 0);
-  if (target.getTime() - now.getTime() < 60 * 60 * 1000) target.setDate(target.getDate() + 1);
-  return Math.round((target.getTime() - now.getTime()) / 1000);
-}
-
-/**
- * Schedule (or clear) the one-shot trial reminder. Returns what the OS ACTUALLY accepted, never
- * what we asked for — the same rule `applyDailyNudge` documents, and for the same reason.
- *
- * Never requests permission. Asking for notification permission because a trial clock ticked would
- * be a prompt the user did not initiate; if they already granted it for the daily nudge this rides
- * along, and if they did not, it stays silent rather than nagging.
- */
-export async function applyTrialReminder(schedule: boolean, now: Date = new Date()): Promise<boolean> {
-  await Notifications.cancelScheduledNotificationAsync(TRIAL_ID).catch(() => undefined);
-  if (!schedule) return false;
-
-  const { status } = await Notifications.getPermissionsAsync();
-  if (status !== 'granted') return false;
-
-  await Notifications.scheduleNotificationAsync({
-    identifier: TRIAL_ID,
-    content: {
-      title: 'One free day left',
-      body: 'Your next day on Euphoria is the last of your free three. Nothing is charged automatically.',
-      sound: true,
-      data: { kind: 'billing' },
-    },
-    trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-      seconds: secondsToNextNudgeHour(now),
-      repeats: false,
-    },
-  });
-  // Report the truth: read it back rather than assuming the write landed.
-  const all = await scheduledNudges();
-  const accepted = all.some((n) => n.identifier === TRIAL_ID);
-  if (accepted) track(Ev.notificationScheduled, { kind: 'billing' });
-  return accepted;
-}
-
 /*
- * ARMING IT. A module-scope subscription rather than a call site inside `withToday`, because the
- * store must not perform async side effects and the five actions that mark a day should not each
- * have to remember this exists. One place, and it cannot be forgotten by the sixth caller.
- *
- * Fires on the TRANSITION only. Without the `last` guard this would reschedule on every store
- * write — every XP change, every trade — cancelling and re-adding the same notification hundreds of
- * times a session.
- *
- * `_layout.tsx` imports this module for its side effect (beside `global.css`, which is already a
- * side-effect import there) so the subscription is armed for a user who never opens Settings.
+ * THE TRIAL REMINDER IS GONE (2026-12-24, the free plan). "One free day left" is no longer true for
+ * anyone, and a phone that updates may still have one queued from the last version, so it is
+ * cancelled once at launch. Native only: the web server render has no notification module.
  */
-let lastKey = '';
-useApp.subscribe((s) => {
-  const days = s.activeDays.length;
-  /*
-   * Keyed on isPro AS WELL AS the day count. Keying on days alone had the exact bug this file
-   * warns about elsewhere: buying Pro while ON day 2 does not change the count, so the guard
-   * returned early and the trial reminder survived the purchase — a paying user reminded their
-   * trial is ending is what generates "I already paid" mail.
-   */
-  const key = `${days}:${String(s.isPro)}`;
-  if (key === lastKey) return;
-  lastKey = key;
-
-  // One unconditional call. `applyTrialReminder(false)` cancels first and then does nothing, so
-  // this both arms day 2 and clears a stale reminder on every other transition — including a
-  // purchase, an expiry, and a seeded reset. An earlier version branched three ways to decide
-  // whether cancelling was necessary and left one path where it was not.
-  const arm = !s.isPro && days === TRIAL_DAYS - 1;
-  void applyTrialReminder(arm).then((accepted) => {
-    if (__DEV__ && arm && !accepted) {
-      // Not an error: permission may simply not be granted. Logged so a session can tell the
-      // difference between "declined by the OS" and "we never asked".
-      console.log('[trial-reminder] day 2 reached, OS did not accept a schedule (permission?)');
-    }
-  });
-});
+if (Platform.OS !== 'web') {
+  void Notifications.cancelScheduledNotificationAsync('euphoria-trial-reminder').catch(() => undefined);
+}
 
 // The failure this guards is silent by construction: opting in, seeing no error, and simply
 // never being reminded. One dev-only assertion that the schedule really landed.

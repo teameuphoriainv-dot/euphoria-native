@@ -33,6 +33,8 @@ import { getCourseById } from '@/lib/curriculum/courseIndex';
 import { expandSteps } from '@/lib/lesson-steps';
 import { readSegmentRecord, segmentsOf, type SegmentKind } from '@/lib/lesson-segments';
 import { hasMasteryChallenge } from '@/lib/mastery-challenge-model';
+import { PremiumText } from '@/components/ui/premium';
+import { useEntitlement } from '@/lib/entitlement';
 import { dayKey, lessonKey, useApp } from '@/lib/store';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { Reveal, RevealScrollView } from '@/shared/motion/scroll-reveal';
@@ -45,9 +47,10 @@ const PART_LABEL: Record<SegmentKind, string> = { learn: 'Learn', vocab: 'Vocab'
 const HERO_RING_TRACK = 'rgba(255,255,255,0.25)';
 
 /** The one thing Atlas says. Every line is true of the state it is shown in. */
-function atlasLine(s: { lessons: number; today: number; streak: number; repairing: boolean; finished: boolean }): { line: string; face: AtlasExpression } {
+function atlasLine(s: { lessons: number; today: number; streak: number; repairing: boolean; finished: boolean; waiting: boolean }): { line: string; face: AtlasExpression } {
   if (s.finished) return { line: 'You finished the whole course!', face: 'proud' };
   if (s.lessons === 0) return { line: "Let's start here.", face: 'happy' };
+  if (s.waiting) return { line: 'Nice work! Your next lesson opens tomorrow.', face: 'proud' };
   if (s.today > 0) return { line: 'Nice work today. One more?', face: 'happy' };
   if (s.repairing) return { line: "Let's win your streak back.", face: 'watching' };
   if (s.streak > 0) return { line: 'One lesson keeps your streak.', face: 'watching' };
@@ -129,8 +132,10 @@ export default function Home() {
     : null;
 
   const finished = next === null && doneInCourse > 0;
+  // Today's free lesson is done and the next one is not classwork: say so, and offer something open.
+  const waiting = !useEntitlement('lesson', next ? lessonKey(activeCourseId, next.num) : undefined).ok && next !== null;
   const { line, face } = atlasLine({
-    lessons: completedLessons.length, today: lessonsToday, streak, repairing: !!repairLost, finished,
+    lessons: completedLessons.length, today: lessonsToday, streak, repairing: !!repairLost, finished, waiting,
   });
 
   return (
@@ -176,7 +181,14 @@ export default function Home() {
                 </View>
               )}
             </RiseIn>
-            {next ? (
+            {next && waiting ? (
+              <View style={styles.waiting}>
+                <SlabButton label="Play a game" tone="neutral" full onPress={() => router.push('/(tabs)/games' as never)} />
+                <SpringPressable onPress={() => router.push('/onboarding?step=paywall')} style={styles.waitingPro} accessibilityRole="button" accessibilityLabel="Keep learning today with Pro">
+                  <PremiumText type="bodyMedium">Keep learning today with Pro</PremiumText>
+                </SpringPressable>
+              </View>
+            ) : next ? (
               <SlabButton
                 label={heroVerb}
                 tone="neutral"
@@ -214,5 +226,7 @@ const styles = StyleSheet.create({
   scene: { marginHorizontal: -Spacing.three, marginBottom: -Spacing.two },
   heroWords: { gap: Spacing.one, alignItems: 'center' },
   center: { textAlign: 'center' },
+  waiting: { gap: Spacing.one },
+  waitingPro: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   partRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, marginTop: Spacing.one },
 });

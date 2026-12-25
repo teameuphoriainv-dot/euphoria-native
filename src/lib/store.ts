@@ -13,6 +13,7 @@
 import { applyBuy, applyGrant, applySell, clearStaticPricing } from './cost-basis';
 import { signOutServer } from './auth';
 import { dayBeforeKey, dayKey, nextStreak, prevDayKey, weekKey, withToday } from './day-keys';
+import { freeLessonDayAfter } from './free-plan';
 import { resolveDay, type StreakRepair } from './streak-freeze';
 import { applyStreakSafety, STREAK_SAFETY_STORE_VERSION } from './streak-safety-migration';
 import { prune as pruneNotifs, type NotifEntry, type NotifKind } from './notif-budget';
@@ -54,7 +55,7 @@ import {
 const XP_PER_LEVEL = 500;
 
 /** Hearts, mirroring the web's `heart_refill` metadata ({ hearts: 5 }). */
-const MAX_HEARTS = 5;
+export const MAX_HEARTS = 5;
 
 /* MIN_MINUTES_PER_LESSON and MAX_MINUTES_PER_LESSON were defined here, module-private. They moved
  * to `lesson-segment-credit.ts` because a lesson now pays in parts and the ceiling has to be
@@ -62,33 +63,10 @@ const MAX_HEARTS = 5;
  * lesson could have credited 90 minutes against a ten-minute goal. Their docblock moved with them. */
 
 /**
- * Distinct days of real use the trial lasts. **THIS IS THE OFFER.**
- *
- * Defined HERE, beside `activeDays`, and re-exported by lib/entitlement.ts — not the other way
- * round. entitlement.ts imports this module, so a store -> entitlement import would be a genuine
- * cycle. One definition, no duplication of the rule.
- *
- * ── WHAT REPLACED THE OLD OFFER (§22 C27) ─────────────────────────────────────────────────────
- * There used to be a `FREE_LESSON_LIMIT = 5` here whose docblock claimed the same title. It is
- * gone. Content is UNMETERED during the trial — every lesson, every guide — because that is what
- * 4/4 reference trials actually grant: Headway "full access to the Premium experience", Promova
- * "Unlock all lessons", Quizlet "Get instant access", Nibble "Start daily microlearning lessons".
- * A metered trial shows the user a smaller product than the one they are being asked to buy.
- *
- * TWO CAPS SURVIVE, and neither is a trial restriction:
- *   - FREE_ATLAS_MESSAGES — the one feature with a real per-message cost to us.
- *   - PRO_DERIVATIVE_PREVIEW — a DATA limit that binds Pro users equally (§22 C26).
- *
- * So the free/paid line is now purely TIME, and this is the only number that moves it. After the
- * trial the wall is hard on everything except the streak/XP/league loop (§22 C13, C28).
- */
-export const TRIAL_DAYS = 3;
-
-/**
  * Default hour for the daily nudge. Evening, not morning: the nudge exists to rescue a streak
  * before the day ends, which is only actionable while there is still time to do a five-minute
  * lesson. Defined HERE rather than in lib/notifications so the store does not import the module
- * that imports the store — same direction rule as TRIAL_DAYS above.
+ * that imports the store.
  */
 export const DEFAULT_NUDGE_HOUR = 19;
 
@@ -306,6 +284,15 @@ export type AppState = {
    * reported the wrong number of lessons the moment a lesson took anything other than 5 minutes.
    */
   lessonsToday: number;
+  /**
+   * The day (local `dayKey`) on which the day's free NEW lesson was finished. lib/entitlement.ts
+   * turns it into "one a day". Kept by `reset()` and by account deletion, like `isPro`: clearing
+   * progress must not hand out a second lesson.
+   */
+  freeLessonDay: string;
+  /** `lessonKey`s a teacher has set for this student and that are still to do. Never use up the free lesson. */
+  classworkLessons: string[];
+  setClassworkLessons: (keys: string[]) => void;
 
   /**
    * Where the learner is inside a lesson they have not finished, or null.
@@ -717,19 +704,13 @@ export type AppState = {
    */
   installId: string;
   /**
-   * Distinct day keys on which the user did something REAL — finished a lesson, read a guide,
-   * asked Atlas, or placed a trade. NOT app launches: a mis-tap on the home-screen icon must
-   * never burn a trial day.
-   *
-   * DELIBERATELY EXCLUDED FROM `reset()`, for the same reason `isPro` and `installId` are. If
-   * resetting progress restarted the trial, the trial would be a button rather than a limit.
-   *
-   * Capped at TRIAL_DAYS + 1 entries. Once it is over the exact count stops mattering, and an
-   * uncapped array would grow for the life of the install.
+   * The most recent day keys on which the user did something REAL: finished a lesson, read a guide,
+   * asked Atlas, or placed a trade. NOT app launches. `day_return` in analytics reads it. It was the
+   * trial clock until 2026-12-24; nothing locks on it any more.
    */
   activeDays: string[];
   /**
-   * Idempotent. Records today as a trial day. Called from the four actions that already write on
+   * Idempotent. Records today as a day of real use. Called from the four actions that already write on
    * real use; see the call sites in completeLesson / markPostRead / spendAtlasMessage / buy / sell.
    */
   markActiveDay: () => void;
@@ -745,10 +726,8 @@ export type AppState = {
   toggleWatch: (sym: string) => void;
   /** Options contracts opened. Counts against `PRO_DERIVATIVE_PREVIEW`. */
   derivativeTrades: number;
-  /** Preview derivative trades remaining. 0 for anyone who is not Pro — this is a Pro feature. */
+  /** Preview contracts remaining. A data limit, the same for free and Pro (lib/entitlement.ts). */
   derivativesLeft: () => number;
-  /** True once the trial's day allowance is spent. The single definition of expiry. */
-  trialExpired: () => boolean;
   /** Open derivative positions. Simplified: no exercise, no assignment, no expiry processing —
    *  the screen states that plainly rather than implying a settlement engine exists. */
   derivatives: {
@@ -802,6 +781,12 @@ export const useApp = create<AppState>()(
       completedLessons: [],
       minutesToday: 0,
       lessonsToday: 0,
+      freeLessonDay: '',
+      classworkLessons: [],
+      setClassworkLessons: (keys) =>
+        set((s) => (keys.length === s.classworkLessons.length && keys.every((k, i) => k === s.classworkLessons[i])
+          ? s
+          : { classworkLessons: keys })),
       lessonResume: null,
       lessonSegments: {},
       coins: 0,
@@ -949,31 +934,15 @@ export const useApp = create<AppState>()(
           watchlist: s.watchlist.includes(sym) ? s.watchlist.filter((w) => w !== sym) : [...s.watchlist, sym],
         })),
 
-      trialExpired: () => get().activeDays.length > TRIAL_DAYS,
-
       derivativesLeft: () => {
+        // A DATA limit, not a tier: no options provider is connected, so free and Pro get the same.
         const s = get();
-        /*
-         * CORRECTED 2026-08-07. This used to `return 0` for anyone not Pro, which contradicted
-         * lib/entitlement.ts and made the You tab print "0 options previews left" to a trial user
-         * who was in fact entitled to three. See §22 C19 and C26.
-         *
-         * The reframe that resolved it: PRO_DERIVATIVE_PREVIEW is NOT a monetisation tier. It is a
-         * DATA limit — there is no options provider connected, which is why options.tsx says "More
-         * arrives with a full options data plan" and why even Pro gets only three. So the cap
-         * applies to everyone WITH ACCESS, and access is the thing that is gated.
-         *
-         * 4/4 of the reference trials grant full premium access, not metered previews:
-         * Headway "full access to the Premium experience", Promova "Unlock all lessons",
-         * Quizlet "Get instant access", Nibble "Start daily microlearning lessons and quizzes".
-         * A trial user therefore gets the same three a Pro user gets.
-         */
-        if (!s.isPro && s.trialExpired()) return 0; // zero-because-locked
         return Math.max(0, PRO_DERIVATIVE_PREVIEW - s.derivativeTrades);
       },
       openDerivative: (d) =>
         set((s) => {
-          if (!s.isPro) return s;
+          // No isPro test: the screen opened the desk to everyone while this line refused silently, so
+          // "Open contract" did nothing for a student who was not on Pro.
           if (s.derivativeTrades >= PRO_DERIVATIVE_PREVIEW) return s;
           if (d.premium > s.cash) return s;
           const derivatives = [...s.derivatives, { ...d, id: `${d.sym}-${d.kind}-${d.strike}-${s.derivativeTrades}` }];
@@ -1254,6 +1223,7 @@ export const useApp = create<AppState>()(
             ...applyXp(s, (lessonXpRemainder(seg, xp) + bonus) * mult),
             minutesToday: minutes,
             lessonsToday: (s.lastActiveDay === today ? s.lessonsToday : 0) + 1,
+            freeLessonDay: freeLessonDayAfter(s, id, today),
             lastActiveDay: today,
             // nothing incremented this before, so Home's pill and week strip were pinned forever.
             // Reads `streakNext` rather than recomputing: recomputing would ignore the freeze that
@@ -1501,7 +1471,7 @@ export const useApp = create<AppState>()(
       deleteProfile: () =>
         set({
           xp: 0, weeklyXp: 0, weekStart: '', lastGameDay: '', following: [], streak: 0,
-          bestStreak: 0, completedLessons: [], lessonResume: null, lessonSegments: {}, minutesToday: 0, lessonsToday: 0, lastActiveDay: '',
+          bestStreak: 0, completedLessons: [], lessonResume: null, lessonSegments: {}, minutesToday: 0, lessonsToday: 0, lastActiveDay: '', classworkLessons: [],
           readPosts: [], dailyPick: null, cash: STARTING_CASH, positions: {}, costBasis: {},
           valueHistory: [], derivativeTrades: 0, derivatives: [], pendingRewards: [],
           rewardsEarned: 0, watchlist: [],
@@ -1571,7 +1541,7 @@ export const useApp = create<AppState>()(
         }
       },
       // only persist data, not the action fns / derived getters
-      partialize: (s) => ({ signedIn: s.signedIn, xp: s.xp, streak: s.streak, bestStreak: s.bestStreak, completedLessons: s.completedLessons, lessonResume: s.lessonResume, lessonSegments: s.lessonSegments, minutesToday: s.minutesToday, lessonsToday: s.lessonsToday, coins: s.coins, themePref: s.themePref, avatarId: s.avatarId, titleId: s.titleId, bannerId: s.bannerId, gameBest: s.gameBest, lastWeekResolved: s.lastWeekResolved, lastWeekOutcome: s.lastWeekOutcome, pendingTierUp: s.pendingTierUp, inventory: s.inventory, doubleXpUntil: s.doubleXpUntil, streakFreezes: s.streakFreezes, streakRepair: s.streakRepair, freezeMilestoneRun: s.freezeMilestoneRun, hints: s.hints, hearts: s.hearts, heartsDay: s.heartsDay, equipped: s.equipped, lastActiveDay: s.lastActiveDay, activeCourseId: s.activeCourseId, readPosts: s.readPosts, dailyPick: s.dailyPick, profile: s.profile, weeklyXp: s.weeklyXp, weekStart: s.weekStart, lastGameDay: s.lastGameDay, guidesDay: s.guidesDay, guidesToday: s.guidesToday, following: s.following, isPro: s.isPro, specialOfferSeenAt: s.specialOfferSeenAt, trialRewardSeenAt: s.trialRewardSeenAt, atlasTour: s.atlasTour, billingIssue: s.billingIssue, atlasAsked: s.atlasAsked, cash: s.cash, positions: s.positions,
+      partialize: (s) => ({ signedIn: s.signedIn, xp: s.xp, streak: s.streak, bestStreak: s.bestStreak, completedLessons: s.completedLessons, lessonResume: s.lessonResume, lessonSegments: s.lessonSegments, minutesToday: s.minutesToday, lessonsToday: s.lessonsToday, freeLessonDay: s.freeLessonDay, classworkLessons: s.classworkLessons, coins: s.coins, themePref: s.themePref, avatarId: s.avatarId, titleId: s.titleId, bannerId: s.bannerId, gameBest: s.gameBest, lastWeekResolved: s.lastWeekResolved, lastWeekOutcome: s.lastWeekOutcome, pendingTierUp: s.pendingTierUp, inventory: s.inventory, doubleXpUntil: s.doubleXpUntil, streakFreezes: s.streakFreezes, streakRepair: s.streakRepair, freezeMilestoneRun: s.freezeMilestoneRun, hints: s.hints, hearts: s.hearts, heartsDay: s.heartsDay, equipped: s.equipped, lastActiveDay: s.lastActiveDay, activeCourseId: s.activeCourseId, readPosts: s.readPosts, dailyPick: s.dailyPick, profile: s.profile, weeklyXp: s.weeklyXp, weekStart: s.weekStart, lastGameDay: s.lastGameDay, guidesDay: s.guidesDay, guidesToday: s.guidesToday, following: s.following, isPro: s.isPro, specialOfferSeenAt: s.specialOfferSeenAt, trialRewardSeenAt: s.trialRewardSeenAt, atlasTour: s.atlasTour, billingIssue: s.billingIssue, atlasAsked: s.atlasAsked, cash: s.cash, positions: s.positions,
       // Read from the module map, NOT from `s.marks`. `setMark` writes to the map (it cannot touch
       // the store without a cycle), so the state field is only ever a persistence mirror — reading
       // `s.marks` here would save the marks the app STARTED with and quietly discard every quote
