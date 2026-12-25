@@ -21,9 +21,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { SlabButton } from '@/components/ui/button';
 import { ThemedText } from '@/components/themed-text';
-import { UIcon } from '@/components/ui-icon';
-import { useTheme } from '@/hooks/use-theme';
-import { FontSize, Spacing } from '@/constants/theme';
+import { BlockArt } from '@/components/art/block-art';
+import { Spacing } from '@/constants/theme';
 
 /** Maps the market API's error codes to a sentence a person can act on. */
 export function retryMessage(code?: string): string {
@@ -52,14 +51,13 @@ export function RetryNotice({
   message?: string;
   onRetry: () => void;
 }) {
-  const theme = useTheme();
   const text = message ?? retryMessage(code);
   const canRetry = code !== 'plan_required'; // retrying a plan limit just fails again
 
   return (
     <View style={styles.wrap} accessibilityRole="alert">
-      <UIcon name="target" size={22} color={theme.mutedForeground} strokeWidth={2} />
-      <ThemedText style={styles.text} themeColor="mutedForeground">
+      <BlockArt name="hourglass" size={72} />
+      <ThemedText type="body" style={styles.text} themeColor="mutedForeground">
         {text}
       </ThemedText>
       {canRetry && (
@@ -71,7 +69,7 @@ export function RetryNotice({
 
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center', gap: Spacing.two, paddingVertical: Spacing.four },
-  text: { textAlign: 'center', fontSize: FontSize.bodySm, lineHeight: FontSize.bodySm * 1.45 },
+  text: { textAlign: 'center' },
   // 44pt minimum height — Apple HIG, and the touch lane already caught this app shipping a
   // 41pt tab bar and an 18pt link.
 });

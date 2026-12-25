@@ -32,8 +32,8 @@ import { AskAtlasRow } from '@/components/ask-atlas';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
 import { SlabButton } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { BottomTabInset, Radius, Spacing, FontSize } from '@/constants/theme';
+import { Panel } from '@/components/ui/panel';
+import { BottomTabInset, FontSize, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { getChain, getExpirations, type Contract } from '@/lib/market';
 import { ASSUMED_VOL, CONTRACT_SIZE, premium, strikesAround } from '@/lib/options';
@@ -70,7 +70,7 @@ function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () 
       <View
         style={[
           styles.chip,
-          { borderColor: on ? theme.primary : theme.border, backgroundColor: on ? theme.primary + '1A' : 'transparent' },
+          { borderColor: on ? theme.primary : theme.card, backgroundColor: on ? theme.primary + '2E' : theme.card },
         ]}
       >
         <ThemedText type="smallBold" style={{ color: on ? theme.iconLilac : theme.mutedForeground }}>
@@ -376,7 +376,7 @@ export default function Options() {
             ? {
                 cost: cost(x),
                 sub:
-                  (x.iv > 0 ? `IV ${(x.iv * 100).toFixed(0)}% \u00b7 ` : '') +
+                  (x.iv > 0 ? `IV ${(x.iv * 100).toFixed(0)}%  ` : '') +
                   `\u0394${x.delta.toFixed(2)}`,
                 /*
                  * The SECOND line: gamma, theta, vega, compact, per row.
@@ -415,8 +415,8 @@ export default function Options() {
       // `c: undefined` keeps the modelled row the SAME SHAPE as a live one. Without it the two
       // branches union to a type with no `c`, and the ticket cannot ask for greeks at all — which
       // is also the honest answer here: a Black-Scholes row has no greeks worth printing.
-      call: { cost: premium('call', spot, strike, MODEL_DAYS[1]) * CONTRACT_SIZE, sub: 'modelled', greeks: '', c: undefined },
-      put: { cost: premium('put', spot, strike, MODEL_DAYS[1]) * CONTRACT_SIZE, sub: 'modelled', greeks: '', c: undefined },
+      call: { cost: premium('call', spot, strike, MODEL_DAYS[1]) * CONTRACT_SIZE, sub: 'estimate', greeks: '', c: undefined },
+      put: { cost: premium('put', spot, strike, MODEL_DAYS[1]) * CONTRACT_SIZE, sub: 'estimate', greeks: '', c: undefined },
       days: MODEL_DAYS[1],
     }));
   })();
@@ -434,6 +434,12 @@ export default function Options() {
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
       <AmbientBackground starCount={26} glow={false} />
+      <View style={styles.header}>
+        <SpringPressable scaleTo={0.85} onPress={() => router.back()} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back to Trade">
+          <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
+        </SpringPressable>
+        <ThemedText type="title" accessibilityRole="header">Options</ThemedText>
+      </View>
       <ScrollView
         ref={scrollRef}
         contentContainerStyle={styles.content}
@@ -443,31 +449,26 @@ export default function Options() {
           offsetY.current = e.nativeEvent.contentOffset.y;
         }}
       >
-        <SpringPressable onPress={() => router.back()} style={styles.back} accessibilityRole="button" accessibilityLabel="Back to Trade">
-          <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
-          <ThemedText type="small" themeColor="mutedForeground">Trade</ThemedText>
-        </SpringPressable>
-
         <RiseIn>
-          <ThemedText type="title" style={{ fontSize: FontSize.titleLg }}>Options</ThemedText>
+          <ThemedText type="heading">{`${STOCKS[sym]?.name ?? sym} at ${money(spot)}`}</ThemedText>
           <ThemedText type="small" themeColor="mutedForeground" style={{ marginTop: 4 }}>
-            {STOCKS[sym]?.name ?? sym} at {money(spot)} · {left} of {PRO_DERIVATIVE_PREVIEW} preview contracts left
+            {`${String(left)} of ${String(PRO_DERIVATIVE_PREVIEW)} practice contracts left`}
           </ThemedText>
         </RiseIn>
 
         {/* Says which of the two worlds you are in. Never let a model masquerade as a market. */}
         <RiseIn delay={60}>
-          <View style={[styles.notice, { backgroundColor: theme.primary + '12', borderColor: theme.primary + '33' }]}>
+          <View style={[styles.notice, { backgroundColor: theme.primary + '1A' }]}>
             <ThemedText type="small" themeColor="mutedForeground">
               {live
-                ? 'Delayed. Currency in USD. Prices shown are the ask, which is what a buyer actually pays.'
-                : `No live chain connected, so these are Black-Scholes estimates at ${Math.round(ASSUMED_VOL * 100)}% assumed volatility. A teaching model, not quotes.`}
+                ? 'Delayed prices in US dollars. You see the ask, which is what a buyer pays.'
+                : `These are estimates for learning, not real quotes. They come from the Black-Scholes formula at ${Math.round(ASSUMED_VOL * 100)}% volatility.`}
             </ThemedText>
           </View>
         </RiseIn>
 
         <RiseIn delay={100}>
-          <ThemedText type="label" themeColor="mutedForeground" style={styles.label}>Underlying</ThemedText>
+          <ThemedText type="heading" accessibilityRole="header" style={styles.label}>Pick a stock</ThemedText>
           <View style={styles.chipRow}>
             {ALL_SYMS.map((s) => (
               <Chip key={s} label={s} on={s === sym} onPress={() => { resetChainPosition(); setSym(s); }} />
@@ -477,7 +478,7 @@ export default function Options() {
 
         {expiries.length > 0 && (
           <RiseIn delay={180}>
-            <ThemedText type="label" themeColor="mutedForeground" style={styles.label}>Expiry</ThemedText>
+            <ThemedText type="heading" accessibilityRole="header" style={styles.label}>Ends on</ThemedText>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
               {expiries.map((e) => (
                 <Chip key={e} label={e.slice(5)} on={e === expiry} onPress={() => { resetChainPosition(); setExpiry(e); }} />
@@ -487,7 +488,7 @@ export default function Options() {
         )}
 
         <RiseIn delay={220}>
-          <Card padded={false}>
+          <Panel style={styles.flush}>
             {/* Tapping a heading collapses to Robinhood's focused view; tapping it again restores
                 side-by-side. The active heading is the one you are reading. */}
             <View style={[styles.colHead, { borderBottomColor: theme.border }]}>
@@ -498,11 +499,11 @@ export default function Options() {
                   accessibilityLabel={show === 'call' ? 'Show puts as well' : 'Show calls only'}
                   style={{ flex: 1 }}
                 >
-                  <ThemedText type="label" style={{ textAlign: 'center', color: theme.iconLilac }}>CALLS</ThemedText>
+                  <ThemedText type="smallBold" style={{ textAlign: 'center', color: theme.iconLilac }}>Calls</ThemedText>
                 </SpringPressable>
               )}
               <View style={styles.strikeCell}>
-                <ThemedText type="label" themeColor="mutedForeground">STRIKE</ThemedText>
+                <ThemedText type="smallBold" themeColor="mutedForeground">Strike</ThemedText>
               </View>
               {show !== 'call' && (
                 <SpringPressable
@@ -511,7 +512,7 @@ export default function Options() {
                   accessibilityLabel={show === 'put' ? 'Show calls as well' : 'Show puts only'}
                   style={{ flex: 1 }}
                 >
-                  <ThemedText type="label" style={{ textAlign: 'center', color: theme.iconLilac }}>PUTS</ThemedText>
+                  <ThemedText type="smallBold" style={{ textAlign: 'center', color: theme.iconLilac }}>Puts</ThemedText>
                 </SpringPressable>
               )}
             </View>
@@ -593,11 +594,11 @@ export default function Options() {
                 );
               })
             )}
-          </Card>
+          </Panel>
         </RiseIn>
 
         <RiseIn delay={260}>
-          <Card style={styles.ticket}>
+          <Panel style={styles.ticket}>
             <View style={styles.ticketRow}>
               <ThemedText type="small" themeColor="mutedForeground">
                 {pick && chosen
@@ -660,13 +661,13 @@ export default function Options() {
                   ? `Costs more than your ${money(cash)} in cash.`
                   : `One contract covers ${CONTRACT_SIZE} shares. Held to expiry. No exercise or assignment yet.`}
             </ThemedText>
-          </Card>
+          </Panel>
         </RiseIn>
 
         {held.length > 0 && (
           <RiseIn delay={300}>
-            <ThemedText type="label" themeColor="mutedForeground" style={styles.label}>Open contracts</ThemedText>
-            <Card padded={false}>
+            <ThemedText type="heading" accessibilityRole="header" style={styles.label}>Your contracts</ThemedText>
+            <Panel style={styles.flush}>
               {held.map((p, i) => (
                 <View
                   key={p.id}
@@ -678,7 +679,7 @@ export default function Options() {
                   <ThemedText type="bodyMedium">{money(p.premium)}</ThemedText>
                 </View>
               ))}
-            </Card>
+            </Panel>
           </RiseIn>
         )}
 
@@ -692,14 +693,15 @@ export default function Options() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  content: { padding: Spacing.three, paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.three },
-  back: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+  flush: { paddingHorizontal: 0, paddingVertical: 0 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingHorizontal: Spacing.three, paddingVertical: Spacing.two },
+  content: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', padding: Spacing.three, paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.three },
   center: { textAlign: 'center' },
   locked: { alignItems: 'center', gap: Spacing.three, paddingVertical: Spacing.four },
-  notice: { borderWidth: StyleSheet.hairlineWidth, borderRadius: Radius.lg, padding: Spacing.three },
+  notice: { borderRadius: Radius.lg, padding: Spacing.three },
   label: { marginBottom: Spacing.two },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
-  chip: { borderWidth: StyleSheet.hairlineWidth, borderRadius: Radius.pill, paddingVertical: 7, paddingHorizontal: Spacing.three },
+  chip: { borderWidth: 1.5, borderRadius: Radius.pill, minHeight: 40, justifyContent: 'center', paddingHorizontal: Spacing.three },
   loading: { padding: Spacing.four, alignItems: 'center' },
   strikeRow: {
     flexDirection: 'row',
@@ -734,6 +736,6 @@ const styles = StyleSheet.create({
      block. HIG-derived, NOT validated against reference apps — ScreensDesign Pro is lapsed and
      AGENTS.md rule 7 requires that be said out loud rather than implied. */
   cellGreeks: { fontSize: FontSize.label, letterSpacing: 0.2, opacity: 0.75 },
-  ticket: { gap: Spacing.two },
+  ticket: { gap: Spacing.two, paddingVertical: Spacing.three },
   ticketRow: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: Spacing.two, alignItems: 'center' },
 });

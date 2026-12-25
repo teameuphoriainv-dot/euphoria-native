@@ -21,18 +21,18 @@
 import * as Haptics from '@/lib/haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AmbientBackground } from '@/components/ambient-background';
-import { Atlas } from '@/components/atlas';
+import { AtlasScene, SCENE_OBJECT } from '@/components/art/atlas-scene';
+import { BlockArt } from '@/components/art/block-art';
 import { Confetti } from '@/components/confetti';
 import { ThemedText } from '@/components/themed-text';
 import { TickerLogo } from '@/components/ticker-logo';
 import { SlabButton } from '@/components/ui/button';
-import { AtlasSpeech } from '@/components/atlas-speech';
-import { Radius, Spacing, FontSize } from '@/constants/theme';
+import { FontSize, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { money, STOCKS } from '@/lib/stocks';
 import { playSfx } from '@/lib/sfx';
@@ -53,6 +53,8 @@ export default function Reward() {
     useApp.setState({ pendingRewards: [{ sym: 'AAPL', value: 1.24 }, { sym: 'MSFT', value: 0.93 }, { sym: 'NVDA', value: 1.67 }] });
   }, [seed]);
   const claim = useApp((s) => s.claimReward);
+  const { width } = useWindowDimensions();
+  const sceneW = Math.min(width, MaxContentWidth) - Spacing.four * 2;
   // The card most recently revealed. Held locally because the store drops it from `pending` the
   // instant it is claimed — this screen is the only place it is ever shown.
   const [revealed, setRevealed] = useState<{ sym: string; value: number } | null>(null);
@@ -77,18 +79,15 @@ export default function Reward() {
       <SafeAreaView style={styles.safe}>
         <AmbientBackground starCount={30} />
         <ScrollView contentContainerStyle={styles.centre} showsVerticalScrollIndicator={false}>
-          <Atlas size={116} expression="proud" interactive={false} idle />
+          <AtlasScene id="reward-done" accent={theme.primary} width={sceneW} expression={total > 0 ? 'proud' : 'happy'}
+            line={total > 0 ? 'Nice haul!' : 'Go earn one!'}
+            object={<BlockArt name={total > 0 ? 'chart' : 'gift'} size={SCENE_OBJECT} />} />
           <ThemedText type="title" maxFontSizeMultiplier={1.6} style={styles.centreText}>
-            {total > 0 ? `You earned ${money(total)} of stock.` : 'Nothing to claim right now.'}
+            {total > 0 ? `You earned ${money(total)} of stock` : 'No cards to open'}
           </ThemedText>
-          <AtlasSpeech
-            text={total > 0
-              ? 'It is already in your portfolio. Finish another lesson for more.'
-              : 'Finish a lesson to earn free stock.'}
-            tail="top"
-            tailAlign="center"
-            maxWidth={300}
-          />
+          <ThemedText type="body" themeColor="mutedForeground" style={styles.centreText}>
+            {total > 0 ? 'It is already in your portfolio.' : 'Finish a lesson to earn free stock.'}
+          </ThemedText>
         </ScrollView>
         <View style={styles.footer}>
           <SlabButton
@@ -111,35 +110,40 @@ export default function Reward() {
       {revealed ? (
         <View key={`r-${revealed.sym}-${remaining}`} style={styles.centre}>
           <Confetti />
-          <ThemedText type="label" themeColor="mutedForeground" style={styles.centreText}>
-            CONGRATS, YOU GOT
-          </ThemedText>
+          <ThemedText type="title" maxFontSizeMultiplier={1.6} style={styles.centreText}>You got</ThemedText>
           <FlipCard sym={revealed.sym} value={revealed.value} />
         </View>
       ) : (
         <View style={styles.centre}>
-          <RiseIn>
-            <Atlas size={104} expression="happy" interactive={false} idle />
-          </RiseIn>
+          <AtlasScene id="reward" accent={theme.primary} width={sceneW} expression="happy" line="Tap to flip one!"
+            object={<BlockArt name="gift" size={SCENE_OBJECT} />} />
           <RiseIn delay={90}>
             <ThemedText type="title" maxFontSizeMultiplier={1.6} style={styles.centreText}>
-              You earned {remaining} free {remaining === 1 ? 'stock' : 'stocks'}.
+              You earned {remaining} free {remaining === 1 ? 'stock' : 'stocks'}
             </ThemedText>
-            <AtlasSpeech text="Tap a card to see what you got." tail="top" tailAlign="center" maxWidth={300} />
           </RiseIn>
           <RiseIn delay={160}>
             <View style={styles.stack}>
-              {pending.slice(0, 3).map((_, i) => (
-                <View
-                  key={i}
-                  style={[
-                    styles.faceDown,
-                    { backgroundColor: theme.primary + '22', borderColor: theme.primary + '55', marginLeft: i * -18, top: i * 4 },
-                  ]}
-                >
-                  <ThemedText type="display" style={{ fontSize: FontSize.titleLg, color: theme.iconLilac }}>?</ThemedText>
-                </View>
-              ))}
+              {/* Solid cards, fanned: see-through ones showed each other's edges. */}
+              {pending.slice(0, 3).map((_, i, shown) => {
+                const turn = i - (shown.length - 1) / 2;
+                return (
+                  <View
+                    key={i}
+                    style={[
+                      styles.faceDown,
+                      {
+                        backgroundColor: theme.primary,
+                        borderColor: theme.background,
+                        marginLeft: i ? -22 : 0,
+                        transform: [{ rotate: `${String(turn * 9)}deg` }, { translateY: Math.abs(turn) * 9 }],
+                      },
+                    ]}
+                  >
+                    <ThemedText type="display" style={{ fontSize: FontSize.titleLg, color: theme.primaryForeground }}>?</ThemedText>
+                  </View>
+                );
+              })}
             </View>
           </RiseIn>
         </View>
@@ -192,11 +196,11 @@ function FlipCard({ sym, value }: { sym: string; value: number }) {
   }));
   return (
     <View style={styles.flipBox}>
-      <Animated.View style={[styles.card, styles.cardFace, { backgroundColor: theme.primary + '22', borderColor: theme.primary + '55' }, back]}>
-        <ThemedText type="display" style={{ fontSize: FontSize.displayLg, color: theme.iconLilac }}>?</ThemedText>
+      <Animated.View style={[styles.card, styles.cardFace, { backgroundColor: theme.primary }, back]}>
+        <ThemedText type="display" style={{ fontSize: FontSize.displayLg, color: theme.primaryForeground }}>?</ThemedText>
       </Animated.View>
       <Animated.View
-        style={[styles.card, styles.cardFace, { backgroundColor: theme.card, borderColor: theme.border }, face]}
+        style={[styles.card, styles.cardFace, { backgroundColor: theme.card }, face]}
         accessible
         accessibilityRole="text"
         accessibilityLabel={`${STOCKS[sym]?.name ?? sym}, ${money(value)} of stock`}>
@@ -219,22 +223,20 @@ const styles = StyleSheet.create({
   // that put lesson.tsx's course label above the status bar.
   centre: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.three, paddingHorizontal: Spacing.four },
   centreText: { textAlign: 'center' },
-  stack: { flexDirection: 'row', marginTop: Spacing.three, paddingLeft: 18 },
+  stack: { flexDirection: 'row', justifyContent: 'center', marginTop: Spacing.three },
   faceDown: {
     width: 92,
     height: 122,
     borderRadius: Radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 3,
     alignItems: 'center',
     justifyContent: 'center',
-    transform: [{ rotate: '-4deg' }],
   },
   flipBox: { width: 236, height: 300, alignItems: 'center', justifyContent: 'center' },
   card: {
     width: 220,
     height: 280,
-    borderRadius: Radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: Radius.xl,
     paddingVertical: Spacing.four,
     paddingHorizontal: Spacing.three,
     alignItems: 'center',

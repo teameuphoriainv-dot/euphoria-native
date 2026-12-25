@@ -19,15 +19,17 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AmbientBackground } from '@/components/ambient-background';
+import { CleanIcon } from '@/components/art/block-art';
 import { AskAtlasRow } from '@/components/ask-atlas';
 import { KeyStats } from '@/components/key-stats';
 import { PriceChart } from '@/components/price-chart';
 import { ThemedText } from '@/components/themed-text';
+import { TickerLogo } from '@/components/ticker-logo';
 import { UIcon } from '@/components/ui-icon';
 import { SlabButton } from '@/components/ui/button';
 import { feedback } from '@/lib/feedback';
-import { Card } from '@/components/ui/card';
-import { BottomTabInset, Radius, Spacing, FontSize } from '@/constants/theme';
+import { Panel } from '@/components/ui/panel';
+import { BottomTabInset, FontSize, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { getMarks } from '@/lib/market';
 import { markDateOf } from '@/lib/marks';
@@ -58,7 +60,7 @@ function closeLabel(asOf: number | null | undefined): string | null {
   const d = new Date(asOf);
   const stamp = `${MONTHS[d.getMonth()]} ${d.getDate()}`;
   const days = Math.floor((Date.now() - asOf) / 86_400_000);
-  return days >= 2 ? `Previous close · ${stamp} · ${days} days ago` : `Previous close · ${stamp}`;
+  return days >= 2 ? `Closing price from ${stamp}, ${days} days ago` : `Closing price from ${stamp}`;
 }
 
 /** A FILLED order is felt and heard -- the same cash-delta test that files the analytics event, so
@@ -268,6 +270,21 @@ export default function StockDetail() {
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
       <AmbientBackground starCount={28} glow={false} />
+      <View style={styles.header}>
+        <SpringPressable scaleTo={0.85} onPress={() => router.back()} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back to Trade">
+          <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
+        </SpringPressable>
+        <SpringPressable
+          onPress={() => toggleWatch(sym)}
+          accessibilityRole="button"
+          accessibilityLabel={watching ? `Unfollow ${name}` : `Follow ${name}`}
+          accessibilityState={{ selected: watching }}>
+          <View style={[styles.follow, { backgroundColor: watching ? theme.primary + '2E' : theme.card }]}>
+            {watching ? <UIcon name="check" size={14} color={theme.iconLilac} strokeWidth={2.6} /> : null}
+            <ThemedText type="smallBold" maxFontSizeMultiplier={1.6} style={watching ? { color: theme.iconLilac } : undefined}>{watching ? 'Following' : 'Follow'}</ThemedText>
+          </View>
+        </SpringPressable>
+      </View>
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
@@ -277,21 +294,14 @@ export default function StockDetail() {
         onScroll={(e) => {
           if (!belowFold && e.nativeEvent.contentOffset.y > 40) setBelowFold(true);
         }}>
-        <SpringPressable onPress={() => router.back()} style={styles.back} accessibilityRole="button" accessibilityLabel="Back to Trade">
-          <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
-          <ThemedText type="small" themeColor="mutedForeground">Trade</ThemedText>
-        </SpringPressable>
-
-        {/* Non-blocking on purpose: the screen still has a chart, a description and a trade
-            gate worth reading, so a failed QUOTE must not replace all of it. It only has to
-            stop the static fallback price passing itself off as live. */}
-        {quoteErr ? <RetryNotice code={quoteErr} onRetry={retryQuote} /> : null}
-
         <RiseIn>
-          <View style={[styles.ticker, { backgroundColor: theme.primary + '1F' }]}>
-            <ThemedText type="smallBold" style={{ color: theme.iconLilac, fontSize: FontSize.small }}>{sym}</ThemedText>
+          <View style={styles.who}>
+            <TickerLogo sym={sym} size={52} />
+            <View style={styles.fill}>
+              <ThemedText type="title" accessibilityRole="header">{name}</ThemedText>
+              {name === sym ? null : <ThemedText type="small" themeColor="mutedForeground">{sym}</ThemedText>}
+            </View>
           </View>
-          <ThemedText type="title" style={{ fontSize: FontSize.titleLg, marginTop: Spacing.two }}>{name}</ThemedText>
           <View style={styles.priceRow}>
             {/*
               * A PRICE MUST NEVER BREAK. At AX5 this 30pt display reached ~94pt against a
@@ -304,89 +314,44 @@ export default function StockDetail() {
               * wrong figure, and being obviously cut off is safer than being quietly wrong.
               * The 1.6 cap keeps it from reaching the ellipsis in the first place.
               */}
-            <ThemedText type="display" maxFontSizeMultiplier={1.6} numberOfLines={1} style={{ fontSize: FontSize.display }}>{price > 0 ? money(price) : '—'}</ThemedText>
+            <ThemedText type="display" maxFontSizeMultiplier={1.6} numberOfLines={1} style={{ fontSize: FontSize.displayLg }}>{price > 0 ? money(price) : '—'}</ThemedText>
           </View>
           {asOfLabel && !quoteErr ? (
             <ThemedText type="small" themeColor="mutedForeground" style={{ marginTop: 2 }}>{asOfLabel}</ThemedText>
           ) : null}
         </RiseIn>
 
+        {/* Non-blocking on purpose: the screen still has a chart, a description and a trade
+            gate worth reading, so a failed QUOTE must not replace all of it. It only has to
+            stop the static fallback price passing itself off as live, so it sits under that price. */}
+        {quoteErr ? <RetryNotice code={quoteErr} message="The newest price did not load, so this one is older." onRetry={retryQuote} /> : null}
+
         <RiseIn delay={60}>
           <View style={{ marginTop: Spacing.three }}>
-            <PriceChart sym={sym} />
+            {/* Keyed so "Try again" asks for the chart again too, not only the price. */}
+            <PriceChart key={nonce} sym={sym} />
           </View>
         </RiseIn>
 
         {held > 0 && (
           <RiseIn delay={80}>
-            <Card style={styles.posCard}>
+            <Panel style={styles.posCard}>
               <View>
-                <ThemedText type="label" themeColor="mutedForeground">You own</ThemedText>
+                <ThemedText type="small" themeColor="mutedForeground">You own</ThemedText>
                 <ThemedText type="heading" style={{ fontSize: FontSize.subhead, marginTop: 2 }}>
                   {shares(held)} {held === 1 ? 'share' : 'shares'}
                 </ThemedText>
               </View>
               <View style={{ alignItems: 'flex-end' }}>
-                <ThemedText type="label" themeColor="mutedForeground">Value</ThemedText>
+                <ThemedText type="small" themeColor="mutedForeground">Value</ThemedText>
                 <ThemedText type="heading" style={{ fontSize: FontSize.subhead, marginTop: 2 }}>{money(held * price)}</ThemedText>
               </View>
-            </Card>
+            </Panel>
           </RiseIn>
         )}
 
-        <RiseIn delay={110}>
-          <SpringPressable
-            onPress={() => toggleWatch(sym)}
-            accessibilityRole="button"
-            accessibilityLabel={watching ? `Unfollow ${name}` : `Follow ${name}`}
-            accessibilityState={{ selected: watching }}
-          >
-            <View
-              style={[
-                styles.follow,
-                { borderColor: watching ? theme.primary : theme.border, backgroundColor: watching ? theme.primary + '1A' : theme.card },
-              ]}
-            >
-              <UIcon name={watching ? 'check' : 'sparkle'} size={17} color={watching ? theme.iconLilac : theme.mutedForeground} />
-              <ThemedText type="bodyMedium" style={watching ? { color: theme.iconLilac } : undefined}>
-                {watching ? 'Following' : 'Follow'}
-              </ThemedText>
-            </View>
-          </SpringPressable>
-        </RiseIn>
-
-        <RiseIn delay={130}>
-          {/* Gated: KeyStats costs TWO upstream requests and sits below the fold. See onScroll. */}
-          {belowFold ? <KeyStats sym={sym} /> : null}
-        </RiseIn>
-
-        <RiseIn delay={140}>
-          <ThemedText type="label" themeColor="mutedForeground" style={styles.sectionLabel}>About</ThemedText>
-          <ThemedText type="body" themeColor="mutedForeground" style={{ lineHeight: 23 }}>
-            {stock?.blurb ?? `${name} trades as ${sym}. Ask Atlas below for a plain-English explainer.`}
-          </ThemedText>
-        </RiseIn>
-
-        <RiseIn delay={180}>
-          <SpringPressable
-            onPress={() => router.push(`/news?sym=${sym}`)}
-            accessibilityRole="button"
-            accessibilityLabel={`News about ${name}`}
-          >
-            <View style={[styles.newsRow, { backgroundColor: theme.card, borderColor: theme.border }]}>
-              <UIcon name="feed" size={17} color={theme.mutedForeground} />
-              <ThemedText type="body" style={{ flex: 1 }}>News about {name}</ThemedText>
-            </View>
-          </SpringPressable>
-        </RiseIn>
-
-        {/* Two different actions, so two separate blocks: they sat flush and read as one. */}
-        <RiseIn delay={200} style={{ marginTop: Spacing.three }}>
-          <AskAtlasRow topic={name} label="Not sure about this one?" />
-        </RiseIn>
-
-        <RiseIn delay={260}>
-          <Card style={styles.trade}>
+        <RiseIn delay={100}>
+          <Panel style={styles.trade}>
             <View style={styles.qtyRow}>
               <ThemedText type="bodyMedium">Shares</ThemedText>
               <View style={styles.stepper}>
@@ -395,7 +360,7 @@ export default function StockDetail() {
                   accessibilityRole="button"
                   accessibilityLabel="One share fewer"
                 >
-                  <View style={[styles.step, { borderColor: theme.border }]}>
+                  <View style={[styles.step, { backgroundColor: theme.backgroundSelected }]}>
                     <ThemedText type="heading" style={{ fontSize: FontSize.subhead }}>−</ThemedText>
                   </View>
                 </SpringPressable>
@@ -405,7 +370,7 @@ export default function StockDetail() {
                   accessibilityRole="button"
                   accessibilityLabel="One share more"
                 >
-                  <View style={[styles.step, { borderColor: theme.border }]}>
+                  <View style={[styles.step, { backgroundColor: theme.backgroundSelected }]}>
                     <ThemedText type="heading" style={{ fontSize: FontSize.subhead }}>+</ThemedText>
                   </View>
                 </SpringPressable>
@@ -473,13 +438,47 @@ export default function StockDetail() {
               </Animated.View>
             ) : (
             <ThemedText type="small" themeColor="mutedForeground" style={styles.hint}>
-              {!canBuy
+              {!(price > 0)
+                ? 'No price yet, so this one can\'t trade right now.'
+                : !canBuy
                 ? `Not enough cash. You have ${money(cash)}.`
                 : `Cash after this buy: ${money(cash - cost)}`}
             </ThemedText>
             )}
-          </Card>
+          </Panel>
         </RiseIn>
+
+        <RiseIn delay={130}>
+          {/* Gated: KeyStats costs TWO upstream requests and sits below the fold. See onScroll. */}
+          {belowFold ? <KeyStats sym={sym} /> : null}
+        </RiseIn>
+
+        <RiseIn delay={140}>
+          <ThemedText type="heading" accessibilityRole="header" style={styles.sectionLabel}>{`About ${name}`}</ThemedText>
+          <ThemedText type="body" themeColor="mutedForeground" style={{ lineHeight: 23 }}>
+            {stock?.blurb ?? `${name} trades as ${sym}. Ask Atlas below for a plain-English explainer.`}
+          </ThemedText>
+        </RiseIn>
+
+        <RiseIn delay={180}>
+          <SpringPressable
+            onPress={() => router.push(`/news?sym=${sym}`)}
+            accessibilityRole="button"
+            accessibilityLabel={`News about ${name}`}
+          >
+            <Panel style={styles.newsRow}>
+              <CleanIcon name="newspaper" size={30} />
+              <ThemedText type="bodyMedium" style={styles.fill}>News about {name}</ThemedText>
+              <UIcon name="chevronRight" size={16} color={theme.mutedForeground} strokeWidth={2.4} />
+            </Panel>
+          </SpringPressable>
+        </RiseIn>
+
+        {/* Two different actions, so two separate blocks: they sat flush and read as one. */}
+        <RiseIn delay={200} style={{ marginTop: Spacing.three }}>
+          <AskAtlasRow topic={name} label="Not sure about this one?" />
+        </RiseIn>
+
       </ScrollView>
 
     </SafeAreaView>
@@ -489,36 +488,19 @@ export default function StockDetail() {
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   center: { alignItems: 'center', justifyContent: 'center' },
-  content: { padding: Spacing.three, paddingBottom: BottomTabInset + Spacing.four },
-  back: { flexDirection: 'row', alignItems: 'center', gap: 2, marginBottom: Spacing.three },
-  ticker: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 6, borderRadius: Radius.md },
-  priceRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: Spacing.two, marginTop: Spacing.one },
-  posCard: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: Spacing.two, marginTop: Spacing.three },
+  fill: { flex: 1 },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing.three, paddingTop: Spacing.one, minHeight: 48 },
+  content: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', padding: Spacing.three, paddingTop: Spacing.two, paddingBottom: BottomTabInset + Spacing.four },
+  who: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
+  priceRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: Spacing.two, marginTop: Spacing.three },
+  posCard: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: Spacing.two, marginTop: Spacing.three, paddingVertical: Spacing.three },
   sectionLabel: { marginTop: Spacing.four, marginBottom: Spacing.two },
-  follow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: Spacing.two,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.lg,
-    height: 48,
-    marginTop: Spacing.three,
-  },
-  newsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.two,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.lg,
-    paddingHorizontal: Spacing.three,
-    height: 48,
-    marginTop: Spacing.three,
-  },
-  trade: { marginTop: Spacing.four, gap: Spacing.two },
+  follow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one, minHeight: 40, borderRadius: Radius.pill, paddingHorizontal: Spacing.three },
+  newsRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, minHeight: 60, paddingVertical: Spacing.two, marginTop: Spacing.three },
+  trade: { marginTop: Spacing.three, gap: Spacing.two, paddingVertical: Spacing.three },
   qtyRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: Spacing.two },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
-  step: { width: 38, height: 38, borderRadius: 19, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
+  step: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   qtyNum: { fontSize: FontSize.headingLg, minWidth: 34, textAlign: 'center', fontVariant: ['tabular-nums'] },
   costRow: {
     flexDirection: 'row',

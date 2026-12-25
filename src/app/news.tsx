@@ -16,22 +16,52 @@
  */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Linking, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AmbientBackground } from '@/components/ambient-background';
+import { BlockArt } from '@/components/art/block-art';
 import { ago, SentimentBadge } from '@/components/sentiment-badge';
 import { RetryNotice } from '@/components/retry-notice';
 import { SkeletonRows } from '@/components/skeleton';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
-import { Card } from '@/components/ui/card';
-import { BottomTabInset, Spacing, FontSize } from '@/constants/theme';
+import { Panel } from '@/components/ui/panel';
+import { BottomTabInset, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { getNews, type Article } from '@/lib/market';
+import { STOCKS } from '@/lib/stocks';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { STAGGER_CAP } from '@/shared/motion/tokens';
+
+function Story({ article: a, at, last }: { article: Article; at: number; last: boolean }) {
+  const theme = useTheme();
+  // A picture is optional on live data (lib/market.ts), so a missing or broken one leaves a text row.
+  const [broken, setBroken] = useState(false);
+  const picture = a.image && !broken ? a.image : null;
+  return (
+    <SpringPressable
+      scaleTo={0.98}
+      onPress={() => void Linking.openURL(a.url).catch(() => undefined)}
+      accessibilityRole="link"
+      accessibilityLabel={`${a.title}. ${a.publisher}. Opens in your browser.`}>
+      <View style={[styles.row, last ? null : { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: theme.border }]}>
+        <View style={styles.words}>
+          <ThemedText type="bodyMedium">{a.title}</ThemedText>
+          <View style={styles.meta}>
+            <ThemedText type="small" themeColor="mutedForeground" numberOfLines={1} style={styles.source}>{a.publisher}</ThemedText>
+            {a.published ? <ThemedText type="small" themeColor="mutedForeground">{ago(a.published, at)}</ThemedText> : null}
+            <SentimentBadge score={a.sentiment} label={a.sentimentLabel} />
+          </View>
+        </View>
+        {picture ? (
+          <Image source={{ uri: picture }} onError={() => setBroken(true)} style={[styles.thumb, { backgroundColor: theme.cardElevated }]} accessible={false} />
+        ) : null}
+      </View>
+    </SpringPressable>
+  );
+}
 
 export default function News() {
   const theme = useTheme();
@@ -92,64 +122,45 @@ export default function News() {
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
       <AmbientBackground starCount={24} glow={false} />
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <SpringPressable
-          onPress={() => router.back()}
-          style={styles.back}
-          accessibilityRole="button"
-          accessibilityLabel="Back"
-        >
+      <View style={styles.header}>
+        <SpringPressable scaleTo={0.85} onPress={() => router.back()} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">
           <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
-          <ThemedText type="small" themeColor="mutedForeground">Back</ThemedText>
         </SpringPressable>
-
-        <RiseIn>
-          <ThemedText type="title" style={{ fontSize: FontSize.titleLg }}>{sym ? `${sym} news` : 'Market news'}</ThemedText>
-          <ThemedText type="small" themeColor="mutedForeground" style={{ marginTop: 4 }}>
-            {sym ? 'Stories mentioning this company.' : 'What moved, and why.'}
-          </ThemedText>
-          <ThemedText type="small" themeColor="mutedForeground" style={{ marginTop: 4 }}>
-            Third-party headlines for learning, not recommendations.
-          </ThemedText>
-        </RiseIn>
+        <ThemedText type="title" accessibilityRole="header" style={styles.fill}>{sym ? `News about ${STOCKS[sym]?.name ?? sym}` : 'Market news'}</ThemedText>
+      </View>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <ThemedText type="small" themeColor="mutedForeground">
+          Third-party headlines for learning, not recommendations.
+        </ThemedText>
 
         {/* UNIT 13 item 3: the shape of the article rows that are coming, not a bare spinner. */}
         {shownError ? <RetryNotice code={shownError} onRetry={retry} /> : !shownLoaded && <SkeletonRows count={4} height={92} />}
 
         {shownLoaded && (shownArticles?.length ?? 0) === 0 && (
           <RiseIn delay={60}>
-            <Card style={styles.empty}>
+            {/* This branch is now ONLY a genuinely quiet feed. A missing key and an upstream
+                failure both refuse at the API and land in RetryNotice above, so this copy no
+                longer has to carry two meanings, and must not, or it would claim news is
+                switched off on a day it simply had nothing to report. */}
+            <View style={styles.empty}>
+              <BlockArt name="news" size={132} />
+              <ThemedText type="heading" style={styles.center}>No new stories yet</ThemedText>
               <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>
-                {/* This branch is now ONLY a genuinely quiet feed. A missing key and an upstream
-                    failure both refuse at the API and land in RetryNotice above, so this copy no
-                    longer has to carry two meanings — and must not, or it would claim news is
-                    switched off on a day it simply had nothing to report. */}
-                No stories right now.
+                {sym ? 'Nobody has written about this one lately.' : 'It is a quiet day. Check back later.'}
               </ThemedText>
-            </Card>
+            </View>
           </RiseIn>
         )}
 
-        {shownArticles?.map((a, i) => (
-          <RiseIn key={a.id ?? i} delay={60 + Math.min(i * 25, STAGGER_CAP)}>
-            <SpringPressable
-              scaleTo={0.98}
-              onPress={() => void Linking.openURL(a.url).catch(() => undefined)}
-              accessibilityRole="link"
-              accessibilityLabel={`${a.title}. ${a.publisher}. Opens in your browser.`}
-            >
-              <Card style={styles.row}>
-                <View style={styles.metaRow}>
-                  <ThemedText type="label" themeColor="mutedForeground" style={{ flex: 1 }} numberOfLines={1}>
-                    {a.publisher}{a.published ? ` · ${ago(a.published, at)}` : ''}
-                  </ThemedText>
-                  <SentimentBadge score={a.sentiment} label={a.sentimentLabel} />
-                </View>
-                <ThemedText type="bodyMedium" style={styles.headline}>{a.title}</ThemedText>
-              </Card>
-            </SpringPressable>
-          </RiseIn>
-        ))}
+        {shownArticles?.length ? (
+          <Panel>
+            {shownArticles.map((a, i) => (
+              <RiseIn key={a.id ?? i} delay={60 + Math.min(i * 25, STAGGER_CAP)}>
+                <Story article={a} at={at} last={i === shownArticles.length - 1} />
+              </RiseIn>
+            ))}
+          </Panel>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );
@@ -157,11 +168,14 @@ export default function News() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  content: { padding: Spacing.three, paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.three },
-  back: { flexDirection: 'row', alignItems: 'center', gap: 2 },
+  fill: { flex: 1 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingHorizontal: Spacing.three, paddingTop: Spacing.two },
+  content: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', padding: Spacing.three, paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.three },
   center: { textAlign: 'center' },
-  empty: { paddingVertical: Spacing.four },
-  row: { gap: 6 },
-  metaRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
-  headline: { lineHeight: 22 },
+  empty: { alignItems: 'center', gap: Spacing.two, paddingVertical: Spacing.five },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingVertical: Spacing.three },
+  words: { flex: 1, gap: Spacing.one },
+  meta: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: Spacing.two, rowGap: Spacing.one },
+  source: { flexShrink: 1 },
+  thumb: { width: 72, height: 72, borderRadius: Radius.md },
 });

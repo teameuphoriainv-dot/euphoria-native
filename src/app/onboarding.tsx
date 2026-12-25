@@ -1437,7 +1437,7 @@ export default function Onboarding() {
                 ? 'Back to learning'
                 : offersTrial
                   ? `Start my ${trialLen}-day free trial`
-                  : `Get Euphoria Pro · ${selectedPrice}`
+                  : `Get Euphoria Pro for ${selectedPrice}`
               : 'Continue'
         }
         full

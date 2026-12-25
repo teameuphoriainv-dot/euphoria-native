@@ -49,6 +49,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { AmbientBackground } from '@/components/ambient-background';
+import { CleanIcon, type CleanIconName } from '@/components/art/block-art';
 import { Atlas } from '@/components/atlas';
 import { GateSheet } from '@/components/gate-sheet';
 import { feedback } from '@/lib/feedback';
@@ -66,10 +67,10 @@ import { entitled, type Refusal } from '@/lib/entitlement';
 /** Openers for the empty state. Finance-specific and deliberately concrete — "Ask me anything"
  *  produces nothing, a real question produces a real conversation. */
 const STARTERS = [
-  'What is compound interest, simply?',
-  'Why do stock prices move?',
-  'How much should I keep in an emergency fund?',
-];
+  { icon: 'seedling', text: 'What is compound interest, simply?' },
+  { icon: 'chartUp', text: 'Why do stock prices move?' },
+  { icon: 'piggyBank', text: 'How much should I keep in an emergency fund?' },
+] as const satisfies readonly { icon: CleanIconName; text: string }[];
 
 /** Shown under a reply so the thread always offers a next move. Generic on purpose: they have to
  *  make sense after ANY answer, since we do not generate them per-response yet. */
@@ -284,11 +285,11 @@ export default function ChatScreen() {
           <UIcon name="close" size={22} color={theme.mutedForeground} />
         </Pressable>
         <View style={styles.headerText}>
-          <ThemedText type="bodyMedium">Atlas</ThemedText>
+          <ThemedText type="heading" accessibilityRole="header">Atlas</ThemedText>
           {!!topic && (
             <ThemedText type="label" themeColor="mutedForeground" numberOfLines={1}>
               {lessonContext
-                ? `Step ${lessonContext.step.index + 1} of ${lessonContext.step.total} · ${lessonContext.lessonTitle}`
+                ? `Step ${lessonContext.step.index + 1} of ${lessonContext.step.total} in ${lessonContext.lessonTitle}`
                 : topic}
             </ThemedText>
           )}
@@ -330,11 +331,10 @@ export default function ChatScreen() {
             <View style={styles.empty}>
               <View style={styles.emptyHead}>
                 <Atlas size={lessonContext ? 52 : 104} expression="happy" interactive={false} idle={!lessonContext} />
-                <ThemedText type="title" style={styles.emptyTitle}>Hi, I&apos;m Atlas.</ThemedText>
                 <AtlasSpeech
                   text={lessonContext
                     ? 'I can see this step. Ask me anything about it, or pick one below.'
-                    : 'Ask me anything about money. I\'ll keep it short.'}
+                    : 'Hi, I\'m Atlas! Ask me anything about money.'}
                   tail="top"
                   tailAlign="center"
                   maxWidth={300}
@@ -347,13 +347,14 @@ export default function ChatScreen() {
               {!lessonContext && <View style={styles.starters}>
                 {STARTERS.map((s) => (
                   <Pressable
-                    key={s}
-                    onPress={() => { feedback('tap'); send(s); }}
-                    style={[styles.starter, { backgroundColor: theme.card, borderColor: theme.border }]}
+                    key={s.text}
+                    onPress={() => { feedback('tap'); send(s.text); }}
+                    style={({ pressed }) => [styles.starter, { backgroundColor: pressed ? theme.backgroundSelected : theme.card }]}
                     accessibilityRole="button"
-                    accessibilityLabel={s}
+                    accessibilityLabel={s.text}
                   >
-                    <ThemedText type="body" style={styles.starterText}>{s}</ThemedText>
+                    <CleanIcon name={s.icon} size={32} />
+                    <ThemedText type="body" style={styles.starterText}>{s.text}</ThemedText>
                   </Pressable>
                 ))}
               </View>}
@@ -370,7 +371,7 @@ export default function ChatScreen() {
             ) : (
               <Animated.View key={i} entering={FadeIn} style={styles.atlasRow}>
                 <Atlas size={30} interactive={false} />
-                <View style={[styles.atlasBubble, { backgroundColor: theme.card, borderColor: theme.border }]}>
+                <View style={[styles.atlasBubble, { backgroundColor: theme.card }]}>
                   <ThemedText type="body">{t.content}</ThemedText>
                 </View>
               </Animated.View>
@@ -380,7 +381,7 @@ export default function ChatScreen() {
           {pending && (
             <View style={styles.atlasRow} accessibilityLabel="Atlas is thinking">
               <Atlas size={30} expression="thinking" interactive={false} />
-              <View style={[styles.atlasBubble, { backgroundColor: theme.card, borderColor: theme.border }]}>
+              <View style={[styles.atlasBubble, { backgroundColor: theme.card }]}>
                 <ThinkingDots color={theme.primary} />
               </View>
             </View>
@@ -389,7 +390,7 @@ export default function ChatScreen() {
           {!!error && (
             <View style={styles.atlasRow}>
               <Atlas size={30} expression="oops" interactive={false} />
-              <View style={[styles.atlasBubble, { backgroundColor: theme.card, borderColor: theme.border }]}>
+              <View style={[styles.atlasBubble, { backgroundColor: theme.card }]}>
                 <ThemedText type="body" themeColor="mutedForeground">{error}</ThemedText>
               </View>
             </View>
@@ -402,7 +403,7 @@ export default function ChatScreen() {
                 <Pressable
                   key={f}
                   onPress={() => { feedback('tap'); send(f); }}
-                  style={[styles.chip, styles.chipInline, { backgroundColor: theme.card, borderColor: theme.border }]}
+                  style={[styles.chip, styles.chipInline, { backgroundColor: theme.card }]}
                   accessibilityRole="button"
                   accessibilityLabel={f}
                 >
@@ -412,7 +413,7 @@ export default function ChatScreen() {
               {/* "Ask again" — verbatim from Gauth, which keeps it on every answer. */}
               <Pressable
                 onPress={() => { feedback('tap'); regenerate(); }}
-                style={[styles.chip, styles.chipInline, styles.chipIcon, { backgroundColor: theme.card, borderColor: theme.border }]}
+                style={[styles.chip, styles.chipInline, styles.chipIcon, { backgroundColor: theme.card }]}
                 accessibilityRole="button"
                 accessibilityLabel="Ask again"
               >
@@ -450,7 +451,7 @@ export default function ChatScreen() {
               the `atlas` count-limit branch. Both were unreachable: nothing in the app passed
               feature="atlas". The engine and the words were built and never connected. */}
           {exhausted && (
-            <View style={[styles.limit, { backgroundColor: theme.card, borderColor: theme.border }]}>
+            <View style={[styles.limit, { backgroundColor: theme.card }]}>
               <ThemedText type="bodyMedium">You&apos;ve used your {FREE_ATLAS_MESSAGES} free questions.</ThemedText>
               <ThemedText type="small" themeColor="mutedForeground" style={styles.limitSub}>
                 Go Pro to ask as many as you like, and do as many lessons as you want.
@@ -500,7 +501,7 @@ export default function ChatScreen() {
             placeholderTextColor={theme.mutedForeground}
             editable={!exhausted}
             multiline
-            style={[styles.input, { color: theme.text, backgroundColor: theme.card, borderColor: theme.border }]}
+            style={[styles.input, { color: theme.text, backgroundColor: theme.card }]}
             accessibilityLabel="Message Atlas"
             onSubmitEditing={() => send(draft)}
           />
@@ -550,6 +551,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.three,
     paddingHorizontal: Spacing.four,
+    paddingTop: Spacing.two,
     paddingBottom: Spacing.three,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
@@ -559,15 +561,13 @@ const styles = StyleSheet.create({
   thread: { padding: Spacing.four, gap: Spacing.three, flexGrow: 1 },
   empty: { flex: 1, justifyContent: 'center', gap: Spacing.five },
   emptyHead: { alignItems: 'center', gap: Spacing.two },
-  emptyTitle: { fontSize: FontSize.title, textAlign: 'center' },
   emptyLine: { textAlign: 'center', maxWidth: 290 },
   starters: { gap: Spacing.two },
   starter: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.three,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.lg,
+    borderRadius: Radius.xl,
     paddingVertical: Spacing.three,
     paddingHorizontal: Spacing.three,
   },
@@ -588,8 +588,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.two,
   },
   chip: {
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.lg,
+    borderRadius: Radius.xl,
     paddingVertical: Spacing.two + 2,
     paddingHorizontal: Spacing.three,
   },
@@ -608,8 +607,7 @@ const styles = StyleSheet.create({
   atlasBubble: {
     maxWidth: '85%',
     flexShrink: 1,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.lg,
+    borderRadius: Radius.xl,
     paddingVertical: Spacing.two + 2,
     paddingHorizontal: Spacing.three,
   },
@@ -641,8 +639,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
   },
   limit: {
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.lg,
+    borderRadius: Radius.xl,
     padding: Spacing.four,
     gap: Spacing.two,
     marginTop: Spacing.two,
@@ -654,18 +651,18 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
     paddingHorizontal: Spacing.four,
     paddingTop: Spacing.three,
+    paddingBottom: Spacing.two,
     borderTopWidth: StyleSheet.hairlineWidth,
   },
   input: {
     fontFamily: Fonts.body,
     flex: 1,
     maxHeight: 120,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.lg,
+    borderRadius: Radius.xl,
     paddingVertical: Spacing.two + 2,
     paddingHorizontal: Spacing.three,
     fontSize: FontSize.bodySm,
     lineHeight: 21,
   },
-  sendBtn: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
+  sendBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

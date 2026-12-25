@@ -98,7 +98,7 @@ function GalleryCard({ a, at, eager }: { a: Article; at: number; eager: boolean 
           <View style={styles.metaRow}>
             <ThemedText type="label" themeColor="mutedForeground" style={{ flex: 1 }} numberOfLines={1}>
               {a.publisher}
-              {a.published ? ` · ${ago(a.published, at)}` : ''}
+              {a.published ? `  ${ago(a.published, at)}` : ''}
             </ThemedText>
             <SentimentBadge score={a.sentiment} label={a.sentimentLabel} />
           </View>

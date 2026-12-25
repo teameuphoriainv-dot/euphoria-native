@@ -376,7 +376,7 @@ export default function Auth() {
       >
         <RiseIn>
           <View style={styles.head}>
-            <Atlas size={72} expression="happy" interactive={false} idle />
+            <Atlas size={96} expression="happy" interactive={false} idle />
             <ThemedText type="title" style={styles.title}>{signingIn ? 'Sign in' : 'Create your free profile'}</ThemedText>
             {/*
               * "Save your streak, XP, and learning plan." WAS FALSE, and false on the screen where a
@@ -430,7 +430,7 @@ export default function Auth() {
           {(appleOk || GOOGLE_ENABLED) && (
             <View style={styles.orRow}>
               <View style={[styles.line, { backgroundColor: theme.border }]} />
-              <ThemedText type="small" themeColor="mutedForeground">OR</ThemedText>
+              <ThemedText type="small" themeColor="mutedForeground">or</ThemedText>
               <View style={[styles.line, { backgroundColor: theme.border }]} />
             </View>
           )}
@@ -447,7 +447,7 @@ export default function Auth() {
             blurOnSubmit={false}
             inputAccessoryViewID={Platform.OS === 'ios' ? PROFILE_CREATE_KEYBOARD_ACCESSORY_ID : undefined}
             onSubmitEditing={() => emailRef.current?.focus()}
-            style={[styles.input, { borderColor: theme.border, color: theme.text, backgroundColor: theme.card, marginBottom: Spacing.two }]}
+            style={[styles.input, { color: theme.text, backgroundColor: theme.card, marginBottom: Spacing.two }]}
           />}
           <TextInput
             ref={emailRef}
@@ -466,7 +466,7 @@ export default function Auth() {
               else Keyboard.dismiss();
             }}
             inputAccessoryViewID={Platform.OS === 'ios' ? PROFILE_CREATE_KEYBOARD_ACCESSORY_ID : undefined}
-            style={[styles.input, { borderColor: theme.border, color: theme.text, backgroundColor: theme.card }]}
+            style={[styles.input, { color: theme.text, backgroundColor: theme.card }]}
           />
           {/*
             * THE PASSWORD FIELD, and it renders only when accounts are actually configured.
@@ -491,7 +491,7 @@ export default function Auth() {
               returnKeyType="done"
               onSubmitEditing={submitForm}
               inputAccessoryViewID={Platform.OS === 'ios' ? PROFILE_CREATE_KEYBOARD_ACCESSORY_ID : undefined}
-              style={[styles.input, { borderColor: theme.border, color: theme.text, backgroundColor: theme.card, marginTop: Spacing.two }]}
+              style={[styles.input, { color: theme.text, backgroundColor: theme.card, marginTop: Spacing.two }]}
             />
           )}
           {Platform.OS === 'ios' ? (
@@ -571,7 +571,7 @@ export default function Auth() {
           form. On a 402x874 iPhone the keyboard starts at y=534; when this button lived in the
           ScrollView its centre stayed at y=697 and vanished completely. A visible action also
           gives people a natural first-tap way to finish without hunting for keyboard dismissal. */}
-      <View style={[styles.formFooter, { borderTopColor: theme.border, backgroundColor: theme.background }]}>
+      <View style={[styles.formFooter, { backgroundColor: theme.background }]}>
         <SlabButton
           label={!AUTH_ENABLED ? 'Sign up' : mode === 'signup' ? 'Create account' : 'Sign in'}
           full
@@ -610,7 +610,7 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   flex: { flex: 1 },
   content: { flexGrow: 1, justifyContent: 'center', padding: Spacing.four, gap: Spacing.four },
-  formFooter: { paddingHorizontal: Spacing.four, paddingTop: Spacing.two, paddingBottom: Spacing.two, borderTopWidth: StyleSheet.hairlineWidth },
+  formFooter: { paddingHorizontal: Spacing.four, paddingTop: Spacing.two, paddingBottom: Spacing.two },
   head: { alignItems: 'center', gap: Spacing.two },
   title: { fontSize: FontSize.title, textAlign: 'center', marginTop: Spacing.two },
   sub: { textAlign: 'center', maxWidth: 280 },
@@ -625,7 +625,7 @@ const styles = StyleSheet.create({
   authError: { textAlign: 'center', marginTop: Spacing.two },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, marginVertical: Spacing.three },
   line: { flex: 1, height: StyleSheet.hairlineWidth },
-  input: { borderWidth: StyleSheet.hairlineWidth, borderRadius: Radius.md, paddingHorizontal: Spacing.three, paddingVertical: 14, fontSize: FontSize.body, fontFamily: Fonts.body },
+  input: { borderRadius: Radius.lg, minHeight: 54, paddingHorizontal: Spacing.three, paddingVertical: 14, fontSize: FontSize.body, fontFamily: Fonts.body },
   signin: { alignItems: 'center', paddingVertical: Spacing.two },
   keyboardAccessory: { minHeight: 46, borderTopWidth: StyleSheet.hairlineWidth, alignItems: 'flex-end', justifyContent: 'center', paddingHorizontal: Spacing.three },
   keyboardDoneButton: { minWidth: 64, minHeight: 44, alignItems: 'center', justifyContent: 'center' },

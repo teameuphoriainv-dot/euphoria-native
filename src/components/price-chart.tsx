@@ -13,7 +13,7 @@
  * days"; Bloom between "Today" and "Past 5 Years". A chart whose change figure never moves when
  * you change the range reads as decoration, which is exactly what the old hardcoded bezier was.
  *
- * When there is no API key this renders "Live prices aren't switched on" — never a fabricated
+ * When the chart does not arrive this renders "The chart did not load." — never a fabricated
  * line. The whole point of replacing the bezier was to stop drawing data we do not have.
  */
 import { useEffect, useMemo, useState } from "react";
@@ -270,7 +270,7 @@ export function PriceChart({
           </ThemedText>
         ) : (
           <ThemedText type="small" themeColor="mutedForeground">
-            {loading ? " " : "No data for this range"}
+            {" "}
           </ThemedText>
         )}
       </View>
@@ -296,15 +296,17 @@ export function PriceChart({
             dimmed={loading}
           />
         ) : (
-          // Says which of the two it is. "No chart" would hide a missing key behind a missing market.
+          // Says which of the two it is: nothing traded, or the chart never arrived.
           <ThemedText
             type="small"
             themeColor="mutedForeground"
             style={styles.center}
           >
-            {range === "1H"
-              ? "Nothing traded in the last hour."
-              : "Live prices aren’t switched on in this build."}
+            {!chart
+              ? "The chart did not load."
+              : range === "1H"
+                ? "Nothing traded in the last hour."
+                : "Nothing traded in this range."}
           </ThemedText>
         )}
       </View>

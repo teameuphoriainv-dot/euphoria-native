@@ -17,12 +17,14 @@ import { Keyboard, ScrollView, StyleSheet, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AmbientBackground } from '@/components/ambient-background';
+import { BlockArt } from '@/components/art/block-art';
 import { RetryNotice } from '@/components/retry-notice';
 import { SkeletonRows } from '@/components/skeleton';
 import { ThemedText } from '@/components/themed-text';
 import { TickerLogo } from '@/components/ticker-logo';
 import { UIcon } from '@/components/ui-icon';
-import { Radius, Spacing, FontSize, Fonts } from '@/constants/theme';
+import { Panel } from '@/components/ui/panel';
+import { Fonts, FontSize, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { searchTickers, type TickerHit } from '@/lib/market';
 import { RiseIn } from '@/shared/motion/rise-in';
@@ -80,7 +82,7 @@ export default function Search() {
   const term = q.trim();
   const loading = qa === 'loading' || (!qa && term.length > 0 && hits?.term !== term);
   const results = qa === 'empty' ? [] : !term || loading || qa === 'error' ? null : (hits?.results ?? null);
-  const shownError = qa === 'error' ? 'upstream' : err;
+  const shownError = qa === 'error' ? 'upstream' : term ? err : null;
 
   useEffect(() => {
     if (qa) return;
@@ -118,12 +120,12 @@ export default function Search() {
         >
           <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
         </SpringPressable>
-        <View style={[styles.field, { backgroundColor: theme.card, borderColor: theme.border }]}>
+        <View style={[styles.field, { backgroundColor: theme.card }]}>
           <UIcon name="search" size={17} color={theme.mutedForeground} />
           <TextInput
             value={q}
             onChangeText={setQ}
-            placeholder="Search any stock by name or ticker"
+            placeholder="Company name or ticker"
             placeholderTextColor={theme.mutedForeground}
             autoFocus
             autoCapitalize="characters"
@@ -144,13 +146,15 @@ export default function Search() {
           {shownError ? <RetryNotice code={shownError} onRetry={retry} /> : loading && <SkeletonRows count={5} height={60} />}
 
         {!loading && !term && (
-          <EmptyState title="Find a stock to practice with" suggestions={suggestions} onSuggestion={setQ} />
+          <View style={styles.start}>
+            <BlockArt name="magnifier" size={132} />
+            <EmptyState title="Find a stock to practice with" suggestions={suggestions} onSuggestion={setQ} />
+          </View>
         )}
 
         {!loading && results?.length === 0 && (
-          /* Distinguishes "no matches" from "no live data" — collapsing the two hides a missing
-             key behind an apparently empty market. */
-          <EmptyState title={`Nothing matched “${term}”`} sub="Live search may also be switched off in this build." />
+          /* Only a real "no matches": a missing key or a failed request lands in RetryNotice above. */
+          <EmptyState title={`Nothing matched “${term}”`} sub="Try the company name, or its short ticker like AAPL." />
         )}
 
         {/*
@@ -164,30 +168,32 @@ export default function Search() {
           * RiseIn degrades to a fade under Reduced Motion on its own, so no guard is needed here.
           */}
         {results?.length ? (
-          // Attribution the free logo tiers require wherever their logos appear.
-          <ThemedText type="small" themeColor="mutedForeground" style={styles.credit}>
-            {process.env.EXPO_PUBLIC_LOGO_DEV_KEY ? 'Logos by Logo.dev and Elbstream' : 'Logos by Elbstream'}
-          </ThemedText>
+          <>
+            <Panel>
+              {results.map((h, i) => (
+                <RiseIn key={`${h.sym}-${i}`} delay={Math.min(i * STAGGER_GAP, STAGGER_CAP)}>
+                  <SpringPressable
+                    onPress={() => router.push(`/stock/${h.sym}`)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${h.sym}, ${h.name}`}>
+                    <View style={[styles.row, i === results.length - 1 ? null : { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: theme.border }]}>
+                      <TickerLogo sym={h.sym} size={42} />
+                      <View style={styles.fill}>
+                        <ThemedText type="bodyMedium" numberOfLines={1}>{h.name}</ThemedText>
+                        <ThemedText type="small" themeColor="mutedForeground">{h.exchange ? `${h.sym} on ${h.exchange}` : h.sym}</ThemedText>
+                      </View>
+                      <UIcon name="chevronRight" size={16} color={theme.mutedForeground} strokeWidth={2.4} />
+                    </View>
+                  </SpringPressable>
+                </RiseIn>
+              ))}
+            </Panel>
+            {/* Attribution the free logo tiers require wherever their logos appear. */}
+            <ThemedText type="small" themeColor="mutedForeground" style={styles.credit}>
+              {process.env.EXPO_PUBLIC_LOGO_DEV_KEY ? 'Logos by Logo.dev and Elbstream' : 'Logos by Elbstream'}
+            </ThemedText>
+          </>
         ) : null}
-        {results?.map((h, i) => (
-          <RiseIn key={`${h.sym}-${i}`} delay={Math.min(i * STAGGER_GAP, STAGGER_CAP)}>
-          <SpringPressable
-            onPress={() => router.push(`/stock/${h.sym}`)}
-            accessibilityRole="button"
-            accessibilityLabel={`${h.sym}, ${h.name}`}
-          >
-            <View style={[styles.row, { borderBottomColor: theme.border }]}>
-              <TickerLogo sym={h.sym} size={42} />
-              <View style={{ flex: 1 }}>
-                <ThemedText type="bodyMedium" numberOfLines={1}>{h.name}</ThemedText>
-                <ThemedText type="small" themeColor="mutedForeground">
-                  {h.sym}{h.exchange ? ` · ${h.exchange}` : ''}
-                </ThemedText>
-              </View>
-            </View>
-          </SpringPressable>
-          </RiseIn>
-        ))}
       </ScrollView>
     </SafeAreaView>
   );
@@ -201,24 +207,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.lg,
+    borderRadius: Radius.pill,
     paddingHorizontal: Spacing.three,
     // minHeight, not height: 44 is the HIG touch-target floor and must be KEPT, but at AX5 the
     // input text reaches ~50pt inside a 44pt box and clips. minHeight preserves the tap target
     // while letting the field grow — the same shape the price chart's fixed 120pt plot had.
-    minHeight: 44,
+    minHeight: 48,
   },
-  input: { flex: 1, fontSize: FontSize.bodySm, fontFamily: Fonts.body },
-  list: { paddingHorizontal: Spacing.three, paddingBottom: Spacing.six },
-  hint: { textAlign: 'center', marginTop: Spacing.four },
-  credit: { textAlign: 'right', marginBottom: Spacing.one },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingVertical: Spacing.three,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-  },
-  tick: { width: 42, height: 42, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
+  input: { flex: 1, fontSize: FontSize.body, fontFamily: Fonts.body },
+  fill: { flex: 1 },
+  list: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', paddingHorizontal: Spacing.three, paddingBottom: Spacing.six },
+  start: { alignItems: 'center', paddingTop: Spacing.four },
+  credit: { textAlign: 'center', marginTop: Spacing.three },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, minHeight: 64, paddingVertical: Spacing.two },
 });

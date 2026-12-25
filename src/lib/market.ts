@@ -86,9 +86,10 @@ async function safe<T>(path: string, rethrow = false): Promise<T | null> {
 }
 
 /** Every active US ticker matching `q`. This is what makes "search the whole NYSE" real rather
- *  than a filter over seven hardcoded names. */
+ *  than a filter over seven hardcoded names. REJECTS ON FAILURE, like getNews below: a request that
+ *  failed used to come back as an empty list, and the page then said "Nothing matched" about Apple. */
 export const searchTickers = (q: string) =>
-  safe<{ results: TickerHit[] }>(`/api/market?action=search&q=${encodeURIComponent(q)}`).then((d) => d?.results ?? []);
+  safe<{ results: TickerHit[] }>(`/api/market?action=search&q=${encodeURIComponent(q)}`, true).then((d) => d?.results ?? []);
 
 /**
  * A quote, and the ONLY place a live mark enters the app.

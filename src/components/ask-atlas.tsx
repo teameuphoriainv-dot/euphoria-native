@@ -188,11 +188,11 @@ export function AskAtlasRow({ topic, label, context }: { topic?: string; label?:
       accessibilityRole="button"
       accessibilityLabel={label ?? (topic ? `Ask Atlas about ${topic}` : 'Ask Atlas')}
     >
-      <View style={[styles.row, { backgroundColor: theme.card, borderColor: theme.border }]}>
+      <View style={[styles.row, { backgroundColor: theme.card }]}>
         <Atlas size={34} expression="watching" interactive={false} />
         <View style={styles.rowText}>
           <ThemedText type="bodyMedium">{label ?? 'Still not clear?'}</ThemedText>
-          <ThemedText type="label" themeColor="mutedForeground" numberOfLines={1}>
+          <ThemedText type="small" themeColor="mutedForeground" numberOfLines={1}>
             Ask Atlas about {topic ?? 'this'}
           </ThemedText>
         </View>
@@ -239,8 +239,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.three,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.lg,
+    borderRadius: Radius.xl,
     padding: Spacing.three,
   },
   rowText: { flex: 1, gap: 2 },

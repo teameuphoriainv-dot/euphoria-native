@@ -19,7 +19,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Card } from '@/components/ui/card';
+import { Panel } from '@/components/ui/panel';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { compact, getStats, type Stats } from '@/lib/market';
@@ -46,12 +46,12 @@ export function KeyStats({ sym }: { sym: string }) {
   push('Open', stats.open != null ? money(stats.open) : null);
   push(
     "Day's range",
-    stats.dayLow != null && stats.dayHigh != null ? `${money(stats.dayLow)} – ${money(stats.dayHigh)}` : null,
+    stats.dayLow != null && stats.dayHigh != null ? `${money(stats.dayLow)} to ${money(stats.dayHigh)}` : null,
   );
   push(
     '52-week range',
     stats.weekLow52 != null && stats.weekHigh52 != null
-      ? `${money(stats.weekLow52)} – ${money(stats.weekHigh52)}`
+      ? `${money(stats.weekLow52)} to ${money(stats.weekHigh52)}`
       : null,
   );
   push('Volume', stats.volume != null ? compact(stats.volume) : null);
@@ -67,8 +67,8 @@ export function KeyStats({ sym }: { sym: string }) {
 
   return (
     <View>
-      <ThemedText type="label" themeColor="mutedForeground" style={styles.label}>Key statistics</ThemedText>
-      <Card padded={false}>
+      <ThemedText type="heading" accessibilityRole="header" style={styles.label}>Key numbers</ThemedText>
+      <Panel>
         {rows.map((r, i) => (
           <View
             key={r.label}
@@ -81,7 +81,7 @@ export function KeyStats({ sym }: { sym: string }) {
             <ThemedText type="smallBold" style={styles.value}>{r.value}</ThemedText>
           </View>
         ))}
-      </Card>
+      </Panel>
     </View>
   );
 }
@@ -94,7 +94,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.three,
     paddingVertical: Spacing.two + 3,
-    paddingHorizontal: Spacing.three,
   },
   // Ranges and volumes are compared down the column; proportional digits make that jitter.
   value: { fontVariant: ['tabular-nums'] },

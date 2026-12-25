@@ -153,7 +153,7 @@ export function ReadReward({ streak, runKey = 0 }: { streak: number; runKey?: nu
       {/* one quiet line, not two competing pills */}
       <RewardPop delay={TUNE.statAt}>
         <ThemedText type="smallBold" style={{ color: theme.iconLilac, marginTop: 6 }}>
-          +25 XP · {streak} day streak
+          {`+25 XP and a ${String(streak)} day streak`}
         </ThemedText>
       </RewardPop>
     </View>

@@ -28,26 +28,32 @@
  */
 import { feedback } from '@/lib/feedback';
 import { useRouter } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AmbientBackground } from '@/components/ambient-background';
+import { AtlasScene, SCENE_OBJECT } from '@/components/art/atlas-scene';
+import { BlockArt, CleanIcon, type CleanIconName } from '@/components/art/block-art';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
-import { Spacing } from '@/constants/theme';
+import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { STAGGER_CAP, STAGGER_GAP } from '@/shared/motion/tokens';
 
-const REASONS: { title: string; body: string }[] = [
+const REASONS: { icon: CleanIconName; title: string; body: string }[] = [
   {
+    icon: 'chartUp',
     title: 'Prices cost us money every time you look',
     body: 'We pay for every quote and chart, and we keep all of them open on the free plan. The same goes for the guides, the games and paper trading.',
   },
   {
+    icon: 'chat',
     title: 'Atlas costs money every time you ask',
     body: 'Every question goes to an AI we pay for. So the free plan comes with ten questions, and Pro has no limit.',
   },
   {
+    icon: 'shield',
     title: 'We do not run ads and we do not sell what you do here',
     body: 'No ads, and we never sell your data. We do measure how the app gets used so we can make it better. None of that identifies you personally. Those are the two usual ways a free finance app makes money, and we have given both up.',
   },
@@ -56,20 +62,24 @@ const REASONS: { title: string; body: string }[] = [
 export default function WhyNotFree() {
   const theme = useTheme();
   const router = useRouter();
+  const { width } = useWindowDimensions();
+  const sceneW = Math.min(width, MaxContentWidth) - Spacing.four * 2;
   return (
     <SafeAreaView edges={['top']} style={[styles.safe, { backgroundColor: theme.background }]}>
-      <Pressable
-        style={[styles.close, { backgroundColor: theme.cardElevated }]}
-        hitSlop={12}
-        accessibilityRole="button"
-        accessibilityLabel="Close"
-        onPress={() => { feedback('tap'); router.back(); }}>
-        <UIcon name="close" size={18} color={theme.textSecondary} />
-      </Pressable>
+      <AmbientBackground starCount={24} glow={false} />
+      <View style={styles.header}>
+        <Pressable
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel="Close"
+          onPress={() => { feedback('tap'); router.back(); }}>
+          <UIcon name="close" size={22} color={theme.mutedForeground} />
+        </Pressable>
+      </View>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <ThemedText type="display" style={styles.title}>
-          Why one{'\n'}lesson a day?
-        </ThemedText>
+        <AtlasScene id="why" accent={theme.primary} width={sceneW} expression="happy" line="Fair question!"
+          object={<BlockArt name="coins" size={SCENE_OBJECT} />} />
+        <ThemedText type="title" accessibilityRole="header" style={styles.title}>Why one lesson a day?</ThemedText>
         <ThemedText type="body" themeColor="textSecondary" style={styles.lead}>
           Because it keeps Euphoria free for you every day, for as long as you like. Here is what it pays for.
         </ThemedText>
@@ -83,10 +93,11 @@ export default function WhyNotFree() {
           {REASONS.map((r, i) => (
             <RiseIn key={r.title} delay={Math.min(i * STAGGER_GAP, STAGGER_CAP)}>
               <View style={styles.item}>
-                <ThemedText type="bodyMedium">{r.title}</ThemedText>
-                <ThemedText type="small" themeColor="mutedForeground">
-                  {r.body}
-                </ThemedText>
+                <CleanIcon name={r.icon} size={40} />
+                <View style={styles.words}>
+                  <ThemedText type="bodyMedium">{r.title}</ThemedText>
+                  <ThemedText type="small" themeColor="mutedForeground">{r.body}</ThemedText>
+                </View>
               </View>
             </RiseIn>
           ))}
@@ -101,21 +112,12 @@ export default function WhyNotFree() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  close: {
-    position: 'absolute',
-    top: Spacing.six,
-    right: Spacing.four,
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 5,
-  },
-  content: { paddingHorizontal: Spacing.four, paddingTop: Spacing.six + Spacing.two, paddingBottom: Spacing.six },
-  title: { marginBottom: Spacing.two },
-  lead: { marginBottom: Spacing.five },
+  header: { flexDirection: 'row', paddingHorizontal: Spacing.three, paddingTop: Spacing.two },
+  content: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', paddingHorizontal: Spacing.four, paddingBottom: Spacing.six },
+  title: { textAlign: 'center', marginBottom: Spacing.two },
+  lead: { textAlign: 'center', marginBottom: Spacing.five },
   list: { gap: Spacing.four },
-  item: { gap: Spacing.one },
-  close2: { marginTop: Spacing.five },
+  item: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.three },
+  words: { flex: 1, gap: Spacing.one },
+  close2: { textAlign: 'center', marginTop: Spacing.five },
 });
