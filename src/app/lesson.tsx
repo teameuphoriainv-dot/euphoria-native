@@ -115,7 +115,7 @@ import { IAP_ENABLED } from '@/lib/purchases';
 import { dismissalOfferAvailable } from '@/lib/dismissal-offer';
 import { trialRewardAvailable } from '@/lib/trial-reward';
 import { semanticMotionForLessonStep } from '@/lib/semantic-motion';
-import { MAX_TRIES, firstTryCounts, pickAnswerLayout, type Verdict } from '@/lib/answer-layout';
+import { MAX_TRIES, fillBlankFitsTwo, fillBlankSlot, firstTryCounts, pickAnswerLayout, type Verdict } from '@/lib/answer-layout';
 import { SemanticMotion } from '@/shared/motion/semantic-motion';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { Duration } from '@/shared/motion/tokens';
@@ -521,6 +521,7 @@ export default function Lesson() {
   const whyOpen = isChoice && checked && showWhy && hasExplanationScreen(gradedChoice);
   /** Row, 2x2 grid or stack, from the options as shown (answer-layout.ts; fillBlank keeps its own). */
   const layout = isChoice ? pickAnswerLayout(norm.options, fontScale) : 'stack';
+  const tiled = isFillBlank ? fillBlankFitsTwo(norm.options, fontScale) : layout !== 'stack';
   const xp = lesson?.xp ?? 30;
   const atlasContext = useMemo(() => {
     if (!lesson || !norm || idx < 1 || idx > total || challengeStage !== 'none') return undefined;
@@ -1806,14 +1807,14 @@ export default function Lesson() {
                         // Amber, not red: a miss is a Try again now, not a verdict (check-bar-pin).
                         checked && pick !== norm.correct && { color: theme.warning, backgroundColor: theme.warning + '33' },
                       ]}>
-                      {isFillBlank && pick !== null ? ` ${norm.options[pick]} ` : '\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0'}
+                      {fillBlankSlot(pick === null ? null : norm.options[pick])}
                     </ThemedText>
                     {norm.prompt.split('___').slice(1).join('')}
                   </ThemedText>
                 ) : (
                   <ThemedText type="heading" style={styles.choicePrompt}>{norm.prompt}</ThemedText>
                 )}
-                <View onLayout={answerRoom.onAnswers} style={[styles.options, isFillBlank ? styles.fillBlankOptions : layout !== 'stack' && styles.tileOptions]}>
+                <View onLayout={answerRoom.onAnswers} style={[styles.options, isFillBlank ? styles.fillBlankOptions : tiled && styles.tileOptions]}>
                   {norm.options.map((o, i) => {
                     const isPick = pick === i;
                     const optionCorrect = isChoiceCorrect(norm, i);
@@ -1824,7 +1825,7 @@ export default function Lesson() {
                     const showRight = settled && optionCorrect && (norm.sourceType !== 'scenario' || isPick || verdict === 'answer');
                     const showWrong = checked && isPick && !optionCorrect;
                     // A miss is AMBER (LessonColors.warning), never destructive: owner decision 4.
-                    const markSize = !isFillBlank && layout !== 'stack' ? 14 : 20;
+                    const markSize = tiled ? 14 : 20;
                     const border = showRight ? theme.success : showWrong ? theme.warning : isPick ? theme.primary : theme.border;
                     const background = showRight
                       ? theme.success + '1A'
@@ -1849,16 +1850,16 @@ export default function Lesson() {
                            at its line 46 and spreads {...rest} at 59, so a partial object here would
                            silently drop `disabled` and VoiceOver would offer a locked option as tappable. */
                         accessibilityState={{ selected: isPick, disabled: checked || eliminated }}
-                        style={[isFillBlank ? styles.fillBlankOptionWrap : layout === 'grid' ? styles.gridOptionWrap : layout === 'row' && styles.rowOptionWrap, eliminated && styles.eliminated]}>
-                        <View style={[styles.option, (isFillBlank || layout !== 'stack') && styles.fillBlankOption, !isFillBlank && layout !== 'stack' && styles.tileOption, { borderColor: border, backgroundColor: background }]}> 
-                          <ThemedText type="bodyMedium" style={[styles.optionText, (isFillBlank || layout !== 'stack') && styles.fillBlankOptionText, eliminated && styles.eliminatedText]}>{o}</ThemedText>
+                        style={[isFillBlank ? (tiled ? styles.fillBlankOptionWrap : styles.fillBlankOptionWide) : layout === 'grid' ? styles.gridOptionWrap : layout === 'row' && styles.rowOptionWrap, eliminated && styles.eliminated]}>
+                        <View style={[styles.option, (isFillBlank || tiled) && styles.fillBlankOption, tiled && styles.tileOption, { borderColor: border, backgroundColor: background }]}> 
+                          <ThemedText type="bodyMedium" style={[styles.optionText, (isFillBlank || tiled) && styles.fillBlankOptionText, eliminated && styles.eliminatedText]}>{o}</ThemedText>
                           {/* Every state carries an ICON, not just a border colour. Selection and
                               correctness were previously signalled by hue alone on two of the three
                               states, which is invisible to a colour-blind user and is the defect
                               3 of the 4 ScreensDesign quiz references avoid. */}
                           {/* In a tile the mark sits in the corner: beside the text it took a third of the width and
                               broke the word that was just picked in two ("Co mpa ny A"). */}
-                          <View style={!isFillBlank && layout !== 'stack' ? styles.tileMark : undefined}>
+                          <View style={tiled ? styles.tileMark : undefined}>
                             {showRight && <UIcon name="check" size={markSize} color={theme.success} strokeWidth={3} />}
                             {showWrong && <UIcon name="close" size={markSize} color={theme.warning} strokeWidth={3} />}
                             {isPick && !checked && !isFillBlank && <UIcon name="check" size={markSize} color={theme.primary} strokeWidth={3} />}
@@ -2283,6 +2284,7 @@ const styles = StyleSheet.create({
   gridOptionWrap: { flexBasis: '45%', flexGrow: 1, maxWidth: '49%' },
   rowOptionWrap: { flex: 1 },
   fillBlankOptionWrap: { flexBasis: '45%', flexGrow: 1, maxWidth: '49%' },
+  fillBlankOptionWide: { width: '100%' },
   option: { minHeight: 64, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 20, borderRadius: 12, borderWidth: 1 },
   fillBlankOption: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 10 },
   /* Fills its slot, so a two-line answer and a one-line answer in one row are the same height. */

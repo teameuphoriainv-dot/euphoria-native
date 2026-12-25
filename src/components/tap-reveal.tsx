@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { Atlas } from '@/components/atlas';
 import { ThemedText } from '@/components/themed-text';
 import { useLessonStepState } from '@/components/lesson-step-session';
 import { Radius, Spacing } from '@/constants/theme';
@@ -157,8 +158,15 @@ export function TapReveal({ spec, onComplete }: { spec: RevealSpec; onComplete: 
 
   return (
     <View style={styles.root}>
-      <ThemedText type="heading" style={styles.title}>{spec.title}</ThemedText>
-      <ThemedText type="small" themeColor="mutedForeground" style={styles.subtitle}>Tap each card to reveal the answer</ThemedText>
+      {/* Atlas asks, beside the title like on the matching board. The floating one stood on the second card
+          and his hint bubble covered it (risk-management:23, 2026-12-24). */}
+      <View style={styles.asks}>
+        <Atlas size={52} expression={allRevealed ? 'proud' : 'default'} interactive={false} />
+        <View style={styles.speech}>
+          <ThemedText type="heading" accessibilityRole="header">{spec.title}</ThemedText>
+          <ThemedText type="small" themeColor="mutedForeground">Tap each card to reveal the answer</ThemedText>
+        </View>
+      </View>
 
       <View style={styles.grid}>
         {spec.cards.map((card, i) => {
@@ -204,8 +212,8 @@ export function TapReveal({ spec, onComplete }: { spec: RevealSpec; onComplete: 
 
 const styles = StyleSheet.create({
   root: { alignItems: 'center', gap: Spacing.three, width: '100%' },
-  title: { textAlign: 'center' },
-  subtitle: { textAlign: 'center' },
+  asks: { flexDirection: 'row', alignItems: 'center', gap: 12, width: '100%' },
+  speech: { flex: 1, gap: 4 },
   grid: { gap: Spacing.three, width: '100%' },
   cardWrap: { width: '100%' },
   card: {
