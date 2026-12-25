@@ -38,7 +38,7 @@ import { LessonCheckBar } from '@/components/lesson-check-bar';
 import { LessonComplete } from '@/components/lesson-complete';
 import { warmVoxelStage } from '@/components/voxel/voxel-stage';
 import { LessonSegmentBar } from '@/components/lesson-segment-bar';
-import { SegmentFinishCard, type SegmentNext } from '@/components/segment-finish-card';
+import { PART_CARD_LEAVES_MS, SegmentFinishCard, type SegmentNext } from '@/components/segment-finish-card';
 import { InteractiveGraph, type InteractiveGraphControlValue } from '@/components/interactive-graph';
 import { HookOpener } from '@/components/hook-opener';
 import { LessonProse } from '@/components/lesson-prose';
@@ -117,6 +117,7 @@ import { dismissalOfferAvailable } from '@/lib/dismissal-offer';
 import { trialRewardAvailable } from '@/lib/trial-reward';
 import { semanticMotionForLessonStep } from '@/lib/semantic-motion';
 import { MAX_TRIES, fillBlankFitsTwo, fillBlankSlot, firstTryCounts, pickAnswerLayout, type Verdict } from '@/lib/answer-layout';
+import { pageExit } from '@/shared/motion/page-turn';
 import { SemanticMotion } from '@/shared/motion/semantic-motion';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { Duration } from '@/shared/motion/tokens';
@@ -1534,7 +1535,7 @@ export default function Lesson() {
            * Not the params: they change one render before `lesson` does, so a params key remounted
            * the body while it still held the OLD lesson and then handed it the new one in place.
            */
-          <SemanticMotion key={`${lesson ? `${String(lesson.num)}:${lesson.title}` : ''}:s${idx}`} event={semanticMotionForLessonStep(norm.kind)} exit style={styles.stepBody}>
+          <SemanticMotion key={`${lesson ? `${String(lesson.num)}:${lesson.title}` : ''}:s${idx}`} event={semanticMotionForLessonStep(norm.kind)} exit after={segments.some((s, i) => i > 0 && s.first === idx) ? PART_CARD_LEAVES_MS : undefined} style={styles.stepBody}>
             <LessonStepSessionProvider session={lessonStepSession} stepIndex={idx}>
             {norm.kind === 'prose' && (
               showRecap && norm.atlas?.recap ? (
@@ -1759,7 +1760,8 @@ export default function Lesson() {
                  ~190pt, so a four-option step is roughly twice the viewport. As a plain View
                  the overflow fell under the pinned footer and the LAST OPTIONS COULD NOT BE
                  TAPPED AT ALL — a question you cannot answer. */
-              <ScrollView
+              <Animated.ScrollView
+                exiting={reducedMotion ? undefined : pageExit}
                 style={styles.midScroll}
                 /*
                  * The bar's own height, not a constant. The check bar is absolute, so a stacked
@@ -1885,7 +1887,7 @@ export default function Lesson() {
                   fast path put a SparkBurst and a second Continue here, which would now be a
                   second next action on one screen.
                 */}
-              </ScrollView>
+              </Animated.ScrollView>
             )}
             </LessonStepSessionProvider>
           </SemanticMotion>

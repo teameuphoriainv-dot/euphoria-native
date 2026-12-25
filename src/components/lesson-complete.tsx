@@ -102,8 +102,8 @@ export function LessonComplete({ lessonTitle, xp, coins, streakDays, line, perfe
   const screen = useWindowDimensions();
   const point = artPoint(screen.height, PixelRatio.get());
   const wide = artWidth(screen.width, point);
-  /* A 375pt phone: smaller chips, so the three stay on one row and the keepsake below keeps its room. */
-  const tight = screen.width < 390;
+  /* Every phone but the widest: smaller chips, so the three stay on one row and the keepsake below keeps its room. */
+  const tight = screen.width < 430;
   const chip = [styles.chip, tight && styles.chipTight];
   const chipText = tight ? FontSize.body : FontSize.subhead;
 
@@ -194,15 +194,15 @@ export function LessonComplete({ lessonTitle, xp, coins, streakDays, line, perfe
           than pushing the streak chip off the right edge. */}
       <Animated.View key={chipsLive ? 'live' : 'wait'} style={[styles.rewardRow, chipsStyle]}>
         <View style={[chip, { backgroundColor: theme.primary + '1F', borderColor: theme.primary + '4D' }]}>
-          <NumberRollup value={xp} prefix="+" suffix=" XP" duration={COUNT_MS} type="heading" style={{ color: theme.iconLilac, fontSize: chipText }} />
+          <NumberRollup value={xp} steady prefix="+" suffix=" XP" duration={COUNT_MS} type="heading" style={{ color: theme.iconLilac, fontSize: chipText }} />
         </View>
         <View style={[chip, { backgroundColor: theme.iconGold + '18', borderColor: theme.iconGold + '40' }]}>
           <PixelSpriteView sprite={coinSprite} size={18} play={chipsLive && !coinSpun && !reduced ? 'once' : 'none'} />
-          <NumberRollup value={coins} prefix="+" duration={COUNT_MS} type="heading" style={{ color: theme.iconGold, fontSize: FontSize.body }} />
+          <NumberRollup value={coins} steady prefix="+" duration={COUNT_MS} type="heading" style={{ color: theme.iconGold, fontSize: FontSize.body }} />
         </View>
         <View style={[chip, { backgroundColor: theme.streak + '18', borderColor: theme.streak + '40' }]}>
           <PixelSpriteView sprite={flameSprite} size={18} play={chipsLive ? 'once' : 'none'} />
-          <NumberRollup value={streakDays} suffix=" day streak" duration={COUNT_MS} type="heading" style={{ color: theme.streak, fontSize: chipText }} />
+          <NumberRollup value={streakDays} steady suffix=" day streak" duration={COUNT_MS} type="heading" style={{ color: theme.streak, fontSize: chipText }} />
         </View>
         {/* Rides the chips beat: one row of numbers, not a second entrance. */}
         {stats ? (

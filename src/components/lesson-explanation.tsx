@@ -25,6 +25,7 @@ import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-rea
 import { Atlas } from '@/components/atlas';
 import { ThemedText } from '@/components/themed-text';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
+import { PAGE_EXIT_MS } from '@/shared/motion/page-turn';
 
 export interface LessonExplanationProps {
   correct: boolean;
@@ -78,11 +79,12 @@ export function hasExplanationScreen(
 
 export function LessonExplanation({ correct, answer, reason, outcome, shakeKey, children }: LessonExplanationProps) {
   const reduced = useReducedMotion();
-  const enter = (delay: number) => (reduced ? undefined : FadeInDown.duration(280).delay(delay));
+  // The question leaves first (lesson.tsx gives it pageExit), so this waits for it instead of cutting to black.
+  const enter = (delay: number) => (reduced ? undefined : FadeInDown.duration(280).delay(PAGE_EXIT_MS + delay));
 
   return (
     <View style={styles.shell}>
-      <Animated.View entering={reduced ? undefined : FadeIn.duration(240)} style={styles.head}>
+      <Animated.View entering={reduced ? undefined : FadeIn.delay(PAGE_EXIT_MS).duration(240)} style={styles.head}>
         {/*
           `oops` on a miss and `happy` on a hit, matching what lesson.tsx already uses for its own
           wrong state so the app does not wear two faces for one event.

@@ -14,13 +14,13 @@
  * exactly as before (flexGrow + centre); only a card that cannot fit scrolls, inside its own stage.
  */
 import { useState, type ReactNode } from 'react';
-import MaskedView from '@react-native-masked-view/masked-view';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 
 import { AuthoredSvg } from '@/components/authored-svg';
 import { LessonVisual } from '@/components/lesson-visual';
+import { SoftEdge } from '@/components/ui/soft-edge';
 import { ThemedText } from '@/components/themed-text';
 import { PixelScene } from '@/components/mobile-lesson/PixelScene';
 import { LessonColors, LessonTypography } from '@/constants/lesson-design';
@@ -56,9 +56,9 @@ function CardFrame({ children }: { children: ReactNode }) {
    */
   const fade = overflows && frame > 0 ? Math.min(0.12, CARD_EDGE_FADE / frame) : 0;
   return (
-    <MaskedView
+    <SoftEdge
       style={styles.frame}
-      maskElement={
+      mask={
         <LinearGradient
           style={StyleSheet.absoluteFill}
           colors={['transparent', '#000', '#000', 'transparent']}
@@ -75,7 +75,7 @@ function CardFrame({ children }: { children: ReactNode }) {
         onContentSizeChange={(_w, h) => setContent(h)}>
         {children}
       </ScrollView>
-    </MaskedView>
+    </SoftEdge>
   );
 }
 

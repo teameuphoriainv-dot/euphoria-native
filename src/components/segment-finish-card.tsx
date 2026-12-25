@@ -36,6 +36,7 @@
 import * as Haptics from '@/lib/haptics';
 import { useEffect } from 'react';
 import { AccessibilityInfo, StyleSheet, View } from 'react-native';
+import Animated, { FadeOut, useReducedMotion } from 'react-native-reanimated';
 
 import { Atlas } from '@/components/atlas';
 import { ThemedText } from '@/components/themed-text';
@@ -46,6 +47,8 @@ import { useTheme } from '@/hooks/use-theme';
 import type { SegmentKind } from '@/lib/lesson-segments';
 import { PixelSpriteView, flame as flameSprite } from '@/lib/pixel';
 import { SemanticMotion } from '@/shared/motion/semantic-motion';
+import { PAGE_EXIT_MS } from '@/shared/motion/page-turn';
+import { Duration } from '@/shared/motion/tokens';
 
 // PURE:BEGIN (scripts/segment-card-copy-pin.mjs strips the types from this region and RUNS it, so
 // every string the card can render is checked as a VALUE. A regex over the JSX would pass a
@@ -132,6 +135,9 @@ export function cardAnnouncement(
 }
 // PURE:END
 
+/** How long the card covers the lesson after Keep going: the next step waits this long (lesson.tsx). */
+export const PART_CARD_LEAVES_MS = Duration.exit + PAGE_EXIT_MS;
+
 /** CONSTITUTION 5.10 floor. */
 const TARGET = 44;
 
@@ -170,6 +176,7 @@ export function SegmentFinishCard({
   onDoneForNow,
 }: SegmentFinishCardProps) {
   const theme = useTheme();
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     if (!visible) return;
@@ -190,8 +197,12 @@ export function SegmentFinishCard({
     /*
      * accessibilityViewIsModal: without it VoiceOver keeps swiping into the lesson step underneath,
      * which is still mounted, and the learner can answer a question on a screen they cannot see.
+     *
+     * It leaves last. The answered question is still under it and takes Duration.exit to fade, so a card
+     * that vanished at once showed that question again for a blink before the next one (2026-12-24).
      */
-    <View
+    <Animated.View
+      exiting={reduced ? undefined : FadeOut.delay(Duration.exit).duration(PAGE_EXIT_MS)}
       style={[styles.overlay, { backgroundColor: theme.background }]}
       accessibilityViewIsModal
       testID={`segment-finish-${kind}`}>
@@ -237,7 +248,7 @@ export function SegmentFinishCard({
           <Button label={DONE_FOR_NOW} variant="ghost" onPress={onDoneForNow} style={styles.quiet} />
         </View>
       </SemanticMotion>
-    </View>
+    </Animated.View>
   );
 }
 

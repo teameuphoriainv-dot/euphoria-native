@@ -5,6 +5,7 @@ import Animated, {
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
+  withDelay,
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
@@ -30,6 +31,7 @@ export function SemanticMotion({
   enabled = true,
   playKey,
   exit = false,
+  after,
 }: {
   event: SemanticMotionEvent;
   children: ReactNode;
@@ -37,6 +39,8 @@ export function SemanticMotion({
   enabled?: boolean;
   playKey?: string | number | null;
   exit?: boolean;
+  /** Milliseconds to wait before coming in. With `exit` it is the exit's own length unless something else is still in the way. */
+  after?: number;
 }) {
   const reduced = useReducedMotion();
   const plan = SEMANTIC_MOTION_PLANS[event];
@@ -50,14 +54,17 @@ export function SemanticMotion({
     }
 
     progress.set(0);
+    // With `exit`, the one before is still leaving in this same spot: wait for it, or the two questions
+    // are read through each other.
+    const wait = after ?? (exit ? Duration.exit : 0);
     if (plan.settle === 'reward-spring') {
-      progress.set(withSpring(1, Spring.reward));
+      progress.set(withDelay(wait, withSpring(1, Spring.reward)));
     } else if (plan.settle === 'smooth-spring') {
-      progress.set(withSpring(1, Spring.smooth));
+      progress.set(withDelay(wait, withSpring(1, Spring.smooth)));
     } else {
-      progress.set(withTiming(1, { duration: DURATION[plan.duration], easing: Ease.enter }));
+      progress.set(withDelay(wait, withTiming(1, { duration: DURATION[plan.duration], easing: Ease.enter })));
     }
-  }, [event, plan.duration, plan.settle, playKey, progress, shouldAnimate]);
+  }, [after, event, exit, plan.duration, plan.settle, playKey, progress, shouldAnimate]);
 
   const animatedStyle = useAnimatedStyle(() => {
     const value = progress.get();

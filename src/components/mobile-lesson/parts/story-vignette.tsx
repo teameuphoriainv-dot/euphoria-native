@@ -21,11 +21,11 @@
  *
  * STATIC. The mask never animates, so Reduce Motion needs nothing from it (CONSTITUTION 5.10).
  */
-import MaskedView from '@react-native-masked-view/masked-view';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { SoftEdge } from '@/components/ui/soft-edge';
 import { STORY_FEATHER_PX } from '@/lib/mobile-lesson/parts/story';
 
 /*
@@ -63,14 +63,14 @@ export function StoryVignette({ width, height, scale, feather = STORY_FEATHER_PX
   const v = stops(fy);
   const box = { width, height };
   return (
-    <MaskedView
+    <SoftEdge
       style={box}
-      maskElement={<LinearGradient style={StyleSheet.absoluteFill} colors={h.colors} locations={h.locations} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} />}>
-      <MaskedView
+      mask={<LinearGradient style={StyleSheet.absoluteFill} colors={h.colors} locations={h.locations} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} />}>
+      <SoftEdge
         style={box}
-        maskElement={<LinearGradient style={StyleSheet.absoluteFill} colors={v.colors} locations={v.locations} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} />}>
+        mask={<LinearGradient style={StyleSheet.absoluteFill} colors={v.colors} locations={v.locations} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} />}>
         {children}
-      </MaskedView>
-    </MaskedView>
+      </SoftEdge>
+    </SoftEdge>
   );
 }

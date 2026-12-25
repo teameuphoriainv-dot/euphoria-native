@@ -20,7 +20,7 @@
  * Because a circle rotating about its own centre has an unchanged silhouette, that clip stays
  * valid under any per-ring ROTATION. It would need to follow along under translation or scale.
  */
-import { memo } from 'react';
+import { memo, useId } from 'react';
 import Animated from 'react-native-reanimated';
 import Svg, {
   Circle,
@@ -38,6 +38,9 @@ const AnimatedG = Animated.createAnimatedComponent(G);
  *  are the asset's existing tones — no new hue enters the palette. */
 const LIT = '#DEA5F5';
 const DARK = '#A451E6';
+/** That average itself, painted flat under each ring's gradient. A gradient that fails to load used
+ *  to leave only the rim, which is the whole ring in off-white: Atlas turned white. */
+const FLAT = '#C37DE7';
 export const RIM = '#F1EFF5';
 
 const R_MID = 15.53;
@@ -58,7 +61,7 @@ export const RING_CENTRES = [
 /** Per-ring animated transforms, supplied by the caller. `undefined` renders the mark at rest. */
 export type RingProps = Record<string, unknown>[] | undefined;
 
-function Ring({ i, animated }: { i: number; animated?: Record<string, unknown> }) {
+function Ring({ i, id, animated }: { i: number; id: string; animated?: Record<string, unknown> }) {
   const { cx, cy } = RING_CENTRES[i];
   const body = (
     <>
@@ -67,12 +70,13 @@ function Ring({ i, animated }: { i: number; animated?: Record<string, unknown> }
           Drawing violet across the full band and adding rim outside made the mark 2*RIM too
           large and shrank every hole. */}
       <Circle cx={cx} cy={cy} r={R_MID} fill="none" stroke={RIM} strokeWidth={BAND} />
+      <Circle cx={cx} cy={cy} r={R_MID} fill="none" stroke={FLAT} strokeWidth={BAND - RIM_W * 2} />
       <Circle
         cx={cx}
         cy={cy}
         r={R_MID}
         fill="none"
-        stroke={`url(#atlasRing${i})`}
+        stroke={`url(#${id}ring${i})`}
         strokeWidth={BAND - RIM_W * 2}
       />
     </>
@@ -88,27 +92,31 @@ function Ring({ i, animated }: { i: number; animated?: Record<string, unknown> }
 
 /** The mark alone, drawn into an existing <Svg>. Caller owns the viewBox. */
 function AtlasMarkBodyInner({ rings }: { rings?: RingProps }) {
+  // ONE NAME PER ATLAS. In a browser these names belong to the whole page, so a shared one meant the
+  // FIRST Atlas on it, and when that one sat on a hidden screen (Home behind a lesson) every other
+  // Atlas lost its violet.
+  const id = `atlas${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   return (
     <>
       <Defs>
         {RING_CENTRES.map((_, i) => (
           // objectBoundingBox units, so each ring gets its own highlight from one shared
           // definition — a single global gradient would flatten the outer rings
-          <LinearGradient key={i} id={`atlasRing${i}`} x1="0" y1="0" x2="1" y2="1">
+          <LinearGradient key={i} id={`${id}ring${i}`} x1="0" y1="0" x2="1" y2="1">
             <Stop offset="0" stopColor={LIT} />
             <Stop offset="1" stopColor={DARK} />
           </LinearGradient>
         ))}
-        <ClipPath id="atlasWeave">
+        <ClipPath id={`${id}weave`}>
           <Circle cx={RING_CENTRES[0].cx} cy={RING_CENTRES[0].cy} r={R_OUT} />
         </ClipPath>
       </Defs>
       {[3, 2, 1, 0].map((i) => (
-        <Ring key={i} i={i} animated={rings?.[i]} />
+        <Ring key={i} i={i} id={id} animated={rings?.[i]} />
       ))}
       {/* the one crossing z-order cannot express */}
-      <G clipPath="url(#atlasWeave)">
-        <Ring i={3} animated={rings?.[3]} />
+      <G clipPath={`url(#${id}weave)`}>
+        <Ring i={3} id={id} animated={rings?.[3]} />
       </G>
     </>
   );

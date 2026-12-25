@@ -10,7 +10,7 @@
  */
 import { useIsFocused } from 'expo-router';
 import { isDevice } from 'expo-device';
-import { memo, useEffect, useMemo } from 'react';
+import { memo, useEffect, useMemo, useId } from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, {
   Easing,
@@ -133,6 +133,8 @@ function AmbientBackgroundInner({ glow = true, starCount = 70 }: { glow?: boolea
   const g0 = useAnimatedProps(() => ({ opacity: t0.get() }));
   const g1 = useAnimatedProps(() => ({ opacity: t1.get() }));
   const g2 = useAnimatedProps(() => ({ opacity: t2.get() }));
+  // Its own name: in a browser a shared one means the first background on the page, hidden or not.
+  const glowId = `glow${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const glowProps = useAnimatedProps(() => ({ opacity: glowPulse.get() }));
 
   const groups = [g0, g1, g2];
@@ -142,13 +144,13 @@ function AmbientBackgroundInner({ glow = true, starCount = 70 }: { glow?: boolea
       <Svg width={width} height={height * 1.15}>
         {glow && (
           <Defs>
-            <RadialGradient id="glow" cx="50%" cy="8%" r="60%">
+            <RadialGradient id={glowId} cx="50%" cy="8%" r="60%">
               <Stop offset="0" stopColor="#A451E6" stopOpacity={0.16} />
               <Stop offset="1" stopColor="#A451E6" stopOpacity={0} />
             </RadialGradient>
           </Defs>
         )}
-        {glow && <AnimatedRect x={0} y={0} width={width} height={height * 0.7} fill="url(#glow)" animatedProps={glowProps} />}
+        {glow && <AnimatedRect x={0} y={0} width={width} height={height * 0.7} fill={`url(#${glowId})`} animatedProps={glowProps} />}
         {groups.map((props, gi) => (
           <AnimatedG key={gi} animatedProps={props}>
             {stars

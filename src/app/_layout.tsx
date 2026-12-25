@@ -13,6 +13,8 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 
 // Side-effect import, before anything that animates: a finished animation must not be forgotten.
 import '@/lib/keep-finished-animations';
+// The same for a picture: its canvas outlives the card's fade.
+import '@/lib/keep-canvas-until-gone';
 import { PerfHud } from '@/components/perf-hud';
 // NativeWind was unwired 2026-08-21 (see metro.config.js for the full reasoning and how to
 // restore it). This import was already redundant: withNativeWind injected the same runtime

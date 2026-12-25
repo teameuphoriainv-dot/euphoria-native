@@ -4,6 +4,7 @@
  * Renders as a ThemedText so it drops in anywhere a number lives.
  */
 import { useEffect, useRef, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
 import { ThemedText, type ThemedTextProps } from '@/components/themed-text';
@@ -19,12 +20,19 @@ export function NumberRollup({
   prefix = '',
   suffix = '',
   duration = 900,
+  steady = false,
   ...rest
 }: Omit<ThemedTextProps, 'children'> & {
   value: number;
   prefix?: string;
   suffix?: string;
   duration?: number;
+  /**
+   * Hold the width of the FINAL number from the start. Digits are not all as wide as each other, so a
+   * number in a row that hugs it changes the row on every tick: at 390pt the lesson's reward chips broke
+   * onto a second line and back several times a second, and everything under them hopped (2026-12-24).
+   */
+  steady?: boolean;
 }) {
   /*
    * TEXT, NOT A NUMBER, IS THE STATE — because the number changes far more often than the text.
@@ -99,5 +107,21 @@ export function NumberRollup({
     return () => cancelAnimationFrame(raf);
   }, [value, duration, reduced, prefix, suffix]);
 
-  return <ThemedText {...rest}>{text}</ThemedText>;
+  if (!steady) return <ThemedText {...rest}>{text}</ThemedText>;
+  return (
+    <View>
+      <ThemedText {...rest} style={[rest.style, styles.held]} accessible={false} accessibilityElementsHidden importantForAccessibility="no">
+        {prefix + withCommas(value) + suffix}
+      </ThemedText>
+      <View style={styles.over}>
+        <ThemedText {...rest}>{text}</ThemedText>
+      </View>
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  held: { opacity: 0 },
+  // a little wider than the final number, so a wider one on the way there does not wrap
+  over: { ...StyleSheet.absoluteFill, left: -8, right: -8, alignItems: 'center' },
+});

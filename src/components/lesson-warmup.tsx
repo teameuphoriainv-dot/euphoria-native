@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 
 import { SlabButton } from '@/components/ui/button';
 import { Atlas } from '@/components/atlas';
@@ -17,6 +17,7 @@ import {
   completedLessonNumbers,
   type RecallQuestion,
 } from '@/lib/lesson-warmup-recall';
+import { PAGE_BLANK_MS, PAGE_EXIT_MS, PAGE_IN_MS, pageExit } from '@/shared/motion/page-turn';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 
 type LessonWarmupProps = {
@@ -62,7 +63,9 @@ export function LessonWarmup({
   const current = beat > 0 ? available[beat - 1] : undefined;
   const answered = picked !== null;
   const correct = answered && current ? picked === current.correct : false;
-  const enter = reduced ? FadeInDown.duration(0) : FadeInDown.duration(beat === 0 ? 350 : 300);
+  /* The opening arrives; every question after it is a turn of the page, or the screen before it blinks out. */
+  const enter = reduced ? undefined : beat === 0 ? FadeInDown.duration(350) : FadeIn.delay(PAGE_EXIT_MS + PAGE_BLANK_MS).duration(PAGE_IN_MS);
+  const exit = reduced ? undefined : pageExit;
 
   const start = () => {
     if (!available.length) onDone();
@@ -78,7 +81,7 @@ export function LessonWarmup({
   return (
     <View style={styles.root}>
       {beat === 0 ? (
-        <Animated.View key="warmup-intro" entering={enter} style={styles.intro}>
+        <Animated.View key="warmup-intro" entering={enter} exiting={exit} style={styles.intro}>
           {opener ? (
             <View style={styles.sceneStage}>
               <PixelSceneView art={opener} scale={openerScale} />
@@ -102,7 +105,7 @@ export function LessonWarmup({
           />
         </Animated.View>
       ) : current ? (
-        <Animated.View key={`recall-${String(beat)}`} entering={enter} style={styles.recall}>
+        <Animated.View key={`recall-${String(beat)}`} entering={enter} exiting={exit} style={styles.recall}>
           <View style={styles.beats}>
             {available.map((_question, index) => (
               <View

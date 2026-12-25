@@ -13,7 +13,7 @@
  * $104,237.55 card that used to sit on this tab. So the chart starts empty and fills as you trade,
  * and says so.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useId } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedProps, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg';
@@ -71,6 +71,7 @@ const RANGES = [
 
 export function PortfolioChart({ width }: { /** Full screen width: the plot bleeds past the page gutter. */ width: number }) {
   const theme = useTheme();
+  const fillId = `pf${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const history = useApp((s) => s.valueHistory);
   /*
    * The selection is stored as a KEY, not an index. It used to be an index into RANGES while the
@@ -169,12 +170,12 @@ export function PortfolioChart({ width }: { /** Full screen width: the plot blee
         {d ? (
           <Svg width={width} height={h} viewBox={`0 ${flat ? String((H - H_FLAT) / 2) : '0'} ${String(width)} ${String(h)}`}>
             <Defs>
-              <LinearGradient id="pf" x1="0" y1="0" x2="0" y2="1">
+              <LinearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
                 <Stop offset="0" stopColor={color} stopOpacity={0.28} />
                 <Stop offset="1" stopColor={color} stopOpacity={0} />
               </LinearGradient>
             </Defs>
-            {!!area && <Path d={area} fill="url(#pf)" />}
+            {!!area && <Path d={area} fill={`url(#${fillId})`} />}
             <ValueLine key={range2.key} d={d} color={flat ? theme.mutedForeground : color} />
             {now && <Circle cx={now[0]} cy={now[1]} r={DOT} fill={flat ? theme.mutedForeground : color} stroke={theme.background} strokeWidth={2} />}
           </Svg>
