@@ -24,8 +24,10 @@
  * picker: you can now choose a character, a title and an earned banner, and until now none of them
  * appeared anywhere you would look. A cosmetic you cannot see is a cosmetic nobody works for.
  *
- * The ring is `border`, one hairline, so it reads as a control on a busy header without adding
- * chrome. No glow, no gradient — the standing rule.
+ * THE BUST FILLS THE CIRCLE (2026-12-24, owner: "fix that", on a picture of a small square face
+ * floating in a ring). The sprite is drawn larger than the circle and sat on its bottom edge, so the
+ * shoulders run out of the frame like a portrait, on the brand tint instead of a grey disc. An
+ * equipped frame is a ring of its own that must not be cropped, so that one keeps the old size.
  */
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
@@ -33,17 +35,21 @@ import { StyleSheet, View } from 'react-native';
 import { ProfileAvatar } from '@/components/profile-avatar';
 import { Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { useApp } from '@/lib/store';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 
 /**
- * 36pt of avatar inside a 44pt target. 44 is Apple's minimum touch size and this sits in a corner
+ * A 40pt circle inside a 44pt target. 44 is Apple's minimum touch size and this sits in a corner
  * next to a scroll view, which is exactly where an undersized target gets missed.
  */
+const CIRCLE = 40;
 const AVATAR = 36;
+const BUST = 46;
 const TARGET = 44;
 
 export function ProfileButton() {
   const theme = useTheme();
+  const framed = useApp((s) => !!s.equipped.frame);
 
   return (
     <SpringPressable
@@ -53,8 +59,8 @@ export function ProfileButton() {
       accessibilityRole="button"
       accessibilityLabel="Your profile"
       style={styles.target}>
-      <View style={[styles.ring, { borderColor: theme.border, backgroundColor: theme.card }]}>
-        <ProfileAvatar size={AVATAR} />
+      <View style={[styles.ring, { backgroundColor: theme.primary + '40' }, !framed && styles.portrait]}>
+        <ProfileAvatar size={framed ? AVATAR : BUST} />
       </View>
     </SpringPressable>
   );
@@ -62,13 +68,6 @@ export function ProfileButton() {
 
 const styles = StyleSheet.create({
   target: { width: TARGET, height: TARGET, alignItems: 'center', justifyContent: 'center' },
-  ring: {
-    width: AVATAR + 4,
-    height: AVATAR + 4,
-    borderRadius: Radius.pill,
-    borderWidth: StyleSheet.hairlineWidth,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
+  ring: { width: CIRCLE, height: CIRCLE, borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  portrait: { justifyContent: 'flex-end' },
 });

@@ -114,7 +114,7 @@ export function tradeIdeas({ cash, positions, watchlist, total }: IdeaInput, lim
       out.push({
         id: 'concentration',
         concept: 'Concentration risk',
-        detail: `${top} is ${Math.round(share * 100)}% of your portfolio. One name moving decides your whole result.`,
+        detail: `${top} is ${Math.round(share * 100)}% of your portfolio. If it has a bad day, so do you.`,
         courseId: 'investing-fundamentals',
         lessonNumber: 5,
       });
@@ -126,7 +126,7 @@ export function tradeIdeas({ cash, positions, watchlist, total }: IdeaInput, lim
       out.push({
         id: 'few-names',
         concept: 'Diversification',
-        detail: `You hold ${held.length} ${held.length === 1 ? 'name' : 'names'}. Diversification is about how many bets, not how big each one is.`,
+        detail: `You own ${held.length} ${held.length === 1 ? 'company' : 'companies'}. Own a few more and one bad day hurts less.`,
         courseId: 'investing-fundamentals',
         lessonNumber: 5,
       });
@@ -140,7 +140,7 @@ export function tradeIdeas({ cash, positions, watchlist, total }: IdeaInput, lim
       out.push({
         id: 'cash-drag',
         concept: 'Cash drag',
-        detail: `${Math.round(cashShare * 100)}% of your portfolio is uninvested cash. Sitting out has a cost too.`,
+        detail: `${Math.round(cashShare * 100)}% of your portfolio is cash. Sitting out has a cost too.`,
         courseId: 'behavioral-finance',
         lessonNumber: 13,
       });
@@ -149,7 +149,7 @@ export function tradeIdeas({ cash, positions, watchlist, total }: IdeaInput, lim
       out.push({
         id: 'no-buffer',
         concept: 'Liquidity',
-        detail: `Only ${Math.round(cashShare * 100)}% of your portfolio is cash. Fully invested means no room to act.`,
+        detail: `Only ${Math.round(cashShare * 100)}% of your portfolio is cash. There is nothing left to buy with.`,
         courseId: 'personal-finance',
         lessonNumber: 4,
       });
@@ -162,7 +162,7 @@ export function tradeIdeas({ cash, positions, watchlist, total }: IdeaInput, lim
     out.push({
       id: 'watchlist-idle',
       concept: 'Analysis paralysis',
-      detail: `${watching.length} names on your watchlist, none bought. Watching is not a decision.`,
+      detail: `You're watching ${watching.length} stocks and own none of them. What are you waiting for?`,
       courseId: 'behavioral-finance',
       lessonNumber: 13,
     });

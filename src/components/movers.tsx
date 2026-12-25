@@ -16,11 +16,12 @@ import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
 
 import { ThemedText } from '@/components/themed-text';
 import { TickerLogo } from '@/components/ticker-logo';
-import { Card } from '@/components/ui/card';
+import { Panel } from '@/components/ui/panel';
 import { Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { getMovers, type Mover } from '@/lib/market';
 import { money } from '@/lib/stocks';
+import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { Duration, Ease } from '@/shared/motion/tokens';
 
@@ -51,9 +52,9 @@ export function Movers() {
 
 
   return (
-    <View>
+    <RiseIn delay={200}>
       <View style={styles.head}>
-        <ThemedText type="label" themeColor="mutedForeground">Today&apos;s movers</ThemedText>
+        <ThemedText type="heading">Today&apos;s movers</ThemedText>
         <View style={styles.toggle}>
           {(['gainers', 'losers'] as const).map((d) => (
             <SpringPressable
@@ -85,7 +86,7 @@ export function Movers() {
         </View>
       </View>
 
-      <Card padded={false}>
+      <Panel>
         {loading ? (
           <View style={styles.loading}><ActivityIndicator color={theme.primary} /></View>
         ) : (
@@ -118,16 +119,16 @@ export function Movers() {
           ))}
           </Animated.View>
         )}
-      </Card>
-    </View>
+      </Panel>
+    </RiseIn>
   );
 }
 
 const styles = StyleSheet.create({
-  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: Spacing.two, marginBottom: Spacing.two },
+  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: Spacing.two, marginBottom: Spacing.two + Spacing.one },
   toggle: { flexDirection: 'row', gap: 4 },
-  tab: { paddingVertical: 4, paddingHorizontal: Spacing.two + 2, borderRadius: Radius.pill },
+  tab: { minHeight: 32, justifyContent: 'center', paddingHorizontal: Spacing.two + 4, borderRadius: Radius.pill },
   loading: { padding: Spacing.four, alignItems: 'center' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, padding: Spacing.three },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingVertical: Spacing.three },
   num: { fontVariant: ['tabular-nums'] },
 });

@@ -17,8 +17,8 @@ import { Image, Linking, ScrollView, StyleSheet, View } from 'react-native';
 
 import { SentimentBadge, ago } from '@/components/sentiment-badge';
 import { ThemedText } from '@/components/themed-text';
-import { Card } from '@/components/ui/card';
-import { Radius, Spacing } from '@/constants/theme';
+import { Panel } from '@/components/ui/panel';
+import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { getNews, type Article } from '@/lib/market';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -78,7 +78,7 @@ function GalleryCard({ a, at, eager }: { a: Article; at: number; eager: boolean 
       accessibilityRole="link"
       accessibilityLabel={`${a.title}. ${a.publisher}. Opens in your browser.`}
     >
-      <Card padded={false} style={[styles.card, { width: CARD_W, height: CARD_H }]}>
+      <Panel style={[styles.card, { width: CARD_W, height: CARD_H }]}>
         {withImage && (
           /* FADE IN ON DECODE. This had no onLoad and no opacity at all, so a remote image
              replaced the placeholder tint on a single frame — a 0ms swap, below R1's p10 of
@@ -107,7 +107,7 @@ function GalleryCard({ a, at, eager }: { a: Article; at: number; eager: boolean 
             {a.title}
           </ThemedText>
         </View>
-      </Card>
+      </Panel>
     </SpringPressable>
   );
 }
@@ -141,8 +141,8 @@ export function NewsGallery({ symbols, delay = 0 }: { symbols: string[]; delay?:
 
   return (
     <RiseIn delay={delay}>
-      <ThemedText type="label" themeColor="mutedForeground" style={styles.sectionLabel}>
-        {scope === undefined ? 'Market news' : `News · ${scope}`}
+      <ThemedText type="heading" style={styles.sectionLabel}>
+        {scope === undefined ? 'Market news' : `${scope} in the news`}
       </ThemedText>
       <ScrollView
         horizontal
@@ -183,11 +183,11 @@ export function NewsGallery({ symbols, delay = 0 }: { symbols: string[]; delay?:
 }
 
 const styles = StyleSheet.create({
-  sectionLabel: { marginBottom: Spacing.two },
+  sectionLabel: { marginBottom: Spacing.two + Spacing.one },
   railOuter: { marginHorizontal: -Spacing.three },
   rail: { paddingHorizontal: Spacing.three, gap: Spacing.two, paddingBottom: Spacing.one },
-  card: { overflow: 'hidden' },
-  image: { width: '100%', height: IMAGE_H, borderTopLeftRadius: Radius.md, borderTopRightRadius: Radius.md },
+  card: { paddingHorizontal: 0, paddingVertical: 0 },
+  image: { width: '100%', height: IMAGE_H },
   body: { flex: 1, padding: Spacing.three, gap: Spacing.one },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
   headline: { lineHeight: 20 },

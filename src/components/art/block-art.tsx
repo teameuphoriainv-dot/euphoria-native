@@ -7,7 +7,7 @@
  *   CleanIcon flat three-tone icons (assets/icons, 144px). For 40pt and down: tab bar, rows, chips.
  *
  * Block art is unreadable small and an icon looks empty large, so each has its own size range.
- * Sources: Euphoria/voxel-icons (models.py + models_app.py, render_app.py) and voxel-icons/site.
+ * Sources: Euphoria/voxel-icons (models.py, models_app.py and models_app2.py, render_app.py) and voxel-icons/site.
  *
  * Every picture is decoration: the words beside it carry the meaning, so both are hidden from
  * VoiceOver.
@@ -36,6 +36,15 @@ const BLOCKS = {
   tower: require('../../../assets/blocks/tower.webp'),
   trophy: require('../../../assets/blocks/trophy.webp'),
   vault: require('../../../assets/blocks/vault.webp'),
+  car: require('../../../assets/blocks/car.webp'),
+  card: require('../../../assets/blocks/card.webp'),
+  coins: require('../../../assets/blocks/coins.webp'),
+  house: require('../../../assets/blocks/house.webp'),
+  ladder: require('../../../assets/blocks/ladder.webp'),
+  magnifier: require('../../../assets/blocks/magnifier.webp'),
+  phone: require('../../../assets/blocks/phone.webp'),
+  scales: require('../../../assets/blocks/scales.webp'),
+  umbrella: require('../../../assets/blocks/umbrella.webp'),
 } satisfies Record<string, ImageSourcePropType>;
 
 const ICONS = {

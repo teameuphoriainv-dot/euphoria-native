@@ -9,44 +9,47 @@
  * Every number below now derives from `cash` + `positions` in the store, which only `buy()` and
  * `sell()` can change. If the user has done nothing, it says so instead of inventing a balance.
  *
- * Structure from Investing.com (app 1171, $450k/mo), the one Finance app in the $250–750k cohort:
- *   - a value summary card above everything else
- *   - holdings and watchlist as separate labelled lists
- *   - each row: name + ticker on the left, price + change on the right
+ * THE LAYOUT (2026-12-24, owner: "the amazing UI quality of the website"). The total and its line
+ * are the page itself, edge to edge on the dark sky, instead of a number inside a grey card; lists
+ * sit on one soft panel each; and Atlas speaks the first idea instead of a third card listing them.
+ * A new account has no line to draw, so the page opens on the same lit platform Home uses.
  *
- * NOT copied: "Daily P/L". Investing.com can show it because it has price history; we have static
- * quotes, so a daily number would be fabricated. "Return" against the starting balance is the
- * honest equivalent and is exactly as useful for teaching.
- *
- * The chart is gone for the same reason — a line needs a series, and there isn't one.
+ * NOT here: "Daily P/L". We price from daily closes, so a return against what you paid is the honest
+ * figure and is exactly as useful for teaching.
  */
 import { useEffect, useState, useRef } from 'react';
 import { router } from 'expo-router';
-import { AppState, StyleSheet, View } from 'react-native';
+import { AppState, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AmbientBackground } from '@/components/ambient-background';
+import { AtlasScene, SCENE_OBJECT } from '@/components/art/atlas-scene';
+import { BlockArt, CleanIcon, type CleanIconName } from '@/components/art/block-art';
+import { Atlas } from '@/components/atlas';
+import { AtlasSpeech } from '@/components/atlas-speech';
 import { Movers } from '@/components/movers';
 import { PortfolioChart } from '@/components/portfolio-chart';
 import { ThemedText } from '@/components/themed-text';
 import { TickerLogo } from '@/components/ticker-logo';
 import { NewsGallery } from '@/components/news-gallery';
 import { UIcon } from '@/components/ui-icon';
-import { Card } from '@/components/ui/card';
-import { BottomTabInset, Radius, Spacing, FontSize } from '@/constants/theme';
+import { SlabButton } from '@/components/ui/button';
+import { Panel } from '@/components/ui/panel';
+import { BottomTabInset, MaxContentWidth, Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { ALL_SYMS, money, priceOf, shares, STOCKS } from '@/lib/stocks';
 import { useApp } from '@/lib/store';
-import { IDEAS_DISCLAIMER, ideaCourseTitle, tradeIdeaRoute, tradeIdeas } from '@/lib/trade-ideas';
+import { IDEAS_DISCLAIMER, ideaCourseTitle, tradeIdeaRoute, tradeIdeas, type TradeIdea } from '@/lib/trade-ideas';
 import { CompactTitle } from '@/shared/motion/compact-title';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { RevealScrollView } from '@/shared/motion/scroll-reveal';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
 import { getMarks } from '@/lib/market';
 import { changeOf } from '@/lib/marks';
-import { PixelSpriteView, arrowSplit, newspaper } from '@/lib/pixel';
 import { ProfileButton } from '@/components/profile-button';
+
+const TALK_ATLAS = 72;
 
 /** Kept as a name so the row markup reads the same; the mark itself is now a real logo with the
  *  lettered tile as its floor. */
@@ -88,7 +91,7 @@ function Row({ sym, right, sub, last, change }: { sym: string; right: string; su
     >
       <View style={[styles.row, !last && { borderBottomColor: theme.border, borderBottomWidth: StyleSheet.hairlineWidth }]}>
         <Ticker sym={sym} />
-        <View style={{ flex: 1 }}>
+        <View style={styles.rowWords}>
           <ThemedText type="bodyMedium">{stock.name}</ThemedText>
           <ThemedText type="small" themeColor="mutedForeground">{sub}</ThemedText>
         </View>
@@ -101,8 +104,47 @@ function Row({ sym, right, sub, last, change }: { sym: string; right: string; su
   );
 }
 
+const SHORTCUTS: { icon: CleanIconName; label: string; sub: string; to: '/news' | '/options' }[] = [
+  { icon: 'newspaper', label: 'News', sub: 'What moved and why', to: '/news' },
+  { icon: 'certificate', label: 'Options', sub: 'Practice contracts', to: '/options' },
+];
+
+/**
+ * Atlas says ONE thing he noticed about your own portfolio, and the button opens the lesson that
+ * teaches it. The rest wait behind "Another tip": three observations at once is a report, not a
+ * remark. The disclaimer is part of the section, not a footnote elsewhere (see lib/trade-ideas.ts).
+ */
+function IdeaTalk({ ideas, width }: { ideas: TradeIdea[]; width: number }) {
+  const [at, setAt] = useState(0);
+  const idea = ideas[at % ideas.length];
+  return (
+    <View style={styles.talk}>
+      <View style={styles.talkRow}>
+        <View style={styles.talkBubble}>
+          <AtlasSpeech key={idea.id} text={idea.detail} tail="right" delay={at === 0 ? 350 : 0} maxWidth={width - TALK_ATLAS - Spacing.three * 3} />
+        </View>
+        <Atlas size={TALK_ATLAS} expression="happy" idle />
+      </View>
+      <SlabButton
+        label={`Learn about ${idea.concept.toLowerCase()}`}
+        tone="neutral"
+        full
+        onPress={() => router.push(tradeIdeaRoute(idea))}
+        accessibilityLabel={`Learn about ${idea.concept.toLowerCase()}. Opens ${ideaCourseTitle(idea.courseId)}, lesson ${String(idea.lessonNumber)}.`}
+      />
+      {ideas.length > 1 && (
+        <SpringPressable onPress={() => setAt((n) => n + 1)} accessibilityRole="button" accessibilityLabel="Another tip from Atlas" style={styles.another}>
+          <ThemedText type="bodyMedium" themeColor="mutedForeground">Another tip</ThemedText>
+        </SpringPressable>
+      )}
+      <ThemedText type="small" themeColor="mutedForeground" style={styles.disclaimer}>{IDEAS_DISCLAIMER}</ThemedText>
+    </View>
+  );
+}
+
 export default function Trade() {
   const theme = useTheme();
+  const width = Math.min(useWindowDimensions().width, MaxContentWidth);
   const scrollY = useSharedValue(0);
   const cash = useApp((s) => s.cash);
   const positions = useApp((s) => s.positions);
@@ -110,11 +152,12 @@ export default function Trade() {
   const derivatives = useApp((s) => s.derivatives);
   const total = useApp((s) => s.portfolioValue());
   const watchlist = useApp((s) => s.watchlist);
+  const history = useApp((s) => s.valueHistory.length);
 
   const held = Object.keys(positions).filter((s) => (positions[s] ?? 0) > 0);
   // Derived, never stored — same contract as quests. Recomputes whenever cash, positions or the
   // watchlist move, which is exactly when an observation about them could stop being true.
-  // 'first-position' only restated the empty portfolio card above it, so it is not shown.
+  // 'first-position' only restated the empty portfolio above it, so it is not shown.
   const ideas = tradeIdeas({ cash, positions, watchlist, total }).filter((i) => i.id !== 'first-position');
   // Followed tickers the user does not already hold. NOT "everything minus your positions" —
   // that was a list nobody chose, labelled as though they had.
@@ -200,6 +243,8 @@ export default function Trade() {
    * is the kind of implied advice a reviewer is entitled to ask about. If real suggestion logic ever
    * ships, the label can earn its old name back — this is the line that would have to change first.
    */
+  // Nothing bought yet, stock or contract: there is no line to draw, so Atlas opens the page.
+  const fresh = held.length === 0 && derivatives.length === 0 && Math.abs(total - cash) < 0.005 && history < 2;
   const suggestions = ALL_SYMS.filter((s) => !held.includes(s) && !watchlist.includes(s));
   // The change figure now lives ENTIRELY in PortfolioChart, where it is range-aware. The card used
   // to print its own static "since you started" line directly above the chart's range line — the
@@ -208,10 +253,10 @@ export default function Trade() {
   // New users see what to buy first; once you hold something, the list drops below the context.
   const stockList = (
         <RiseIn delay={held.length > 0 ? 170 : 120}>
-          <ThemedText type="label" themeColor="mutedForeground" style={styles.sectionLabel}>
+          <ThemedText type="heading" style={styles.sectionLabel}>
             {watch.length > 0 ? 'Watchlist' : held.length > 0 ? 'More stocks' : 'Pick your first stock'}
           </ThemedText>
-          <Card padded={false}>
+          <Panel>
             {/*
               * LIVE, NOT THE STATIC STRING. This rendered `STOCKS[sym].price` -- the hardcoded
               * string from stocks.ts -- and `STOCKS[sym].chg` beside it, so no amount of live
@@ -234,7 +279,7 @@ export default function Trade() {
                 last={i === arr.length - 1}
               />
             ))}
-          </Card>
+          </Panel>
         </RiseIn>
   );
 
@@ -252,7 +297,7 @@ export default function Trade() {
               accessibilityRole="button"
               accessibilityLabel="Search stocks"
             >
-              <View style={[styles.round, { backgroundColor: theme.card, borderColor: theme.border }]}>
+              <View style={[styles.round, { backgroundColor: theme.card }]}>
                 <UIcon name="search" size={19} color={theme.mutedForeground} />
               </View>
             </SpringPressable>
@@ -260,72 +305,58 @@ export default function Trade() {
           </View>
         </RiseIn>
 
-        <RiseIn delay={70}>
-          <Card elevated>
-            <ThemedText type="label" themeColor="mutedForeground">Portfolio value</ThemedText>
-            <View style={styles.amountRow}>
-              {/* Capped: displayLg is 34pt, which reaches ~106pt at AX5, and "$10,000" then needs
-                  roughly 450pt inside a ~330pt card — the frame showed it cut to "$10,0" with the
-                  rest pushed out of the card. The cap is on the ThemedText. 1.6 keeps the hero number hero-sized and inside its box. */}
-              {/* Plain text, never rolled: the total moves when daily-close marks refresh, and a count
-                  between two figures shows a price move that never happened (AGENTS.md). */}
-              <ThemedText type="display" maxFontSizeMultiplier={1.6} style={{ fontSize: FontSize.displayLg }}>
-                {`$${Math.floor(total).toLocaleString('en-US')}`}
-              </ThemedText>
-              <ThemedText type="heading" themeColor="mutedForeground" style={{ fontSize: FontSize.subhead, marginBottom: 3 }}>
-                .{total.toFixed(2).split('.')[1]}
-              </ThemedText>
+        {/* Painted on the first frame, no entrance: the total is what this tab is for. */}
+        <View>
+          <ThemedText type="bodyMedium" themeColor="mutedForeground">Practice portfolio</ThemedText>
+          {/* Capped at 1.4: at the largest text sizes "$10,000" would otherwise need more than the
+              width of the phone. Plain text, never rolled: the total moves when daily-close marks
+              refresh, and a count between two figures shows a price move that never happened
+              (AGENTS.md). */}
+          <View style={styles.amountRow} accessible accessibilityLabel={money(total)}>
+            <ThemedText type="display" maxFontSizeMultiplier={1.4} style={styles.amount}>
+              {`$${Math.floor(total).toLocaleString('en-US')}`}
+            </ThemedText>
+            <ThemedText type="heading" themeColor="mutedForeground" maxFontSizeMultiplier={1.4} style={styles.cents}>
+              .{total.toFixed(2).split('.')[1]}
+            </ThemedText>
+          </View>
+          {fresh ? null : <PortfolioChart width={width} />}
+          {/* Hidden while all of it is cash: it only repeated the headline. */}
+          {Math.abs(total - cash) >= 0.005 && (
+            <View style={styles.cashRow}>
+              <CleanIcon name="coin" size={26} />
+              <ThemedText type="bodyMedium">{money(cash)}</ThemedText>
+              <ThemedText type="body" themeColor="mutedForeground">ready to invest</ThemedText>
             </View>
-            <PortfolioChart />
-            {/* Hidden while all of it is cash: it only repeated the headline. */}
-            {Math.abs(total - cash) >= 0.005 && (
-              <View style={[styles.cashRow, { borderTopColor: theme.border }]}>
-                <ThemedText type="small" themeColor="mutedForeground">Cash available</ThemedText>
-                <ThemedText type="smallBold">{money(cash)}</ThemedText>
-              </View>
-            )}
-          </Card>
-        </RiseIn>
+          )}
+        </View>
+        {fresh && (
+          <View style={styles.scene}>
+            <AtlasScene id="trade" accent={theme.primary} width={width} expression="happy"
+              line="It's practice money. Pick a stock you know!"
+              object={<BlockArt name="chart" size={SCENE_OBJECT} />} />
+          </View>
+        )}
         {held.length === 0 && stockList}
 
-        {/* Navigation, grouped and horizontal. As three stacked full-width pills between a
-            section label and its list, these read as list items and orphaned the WATCHLIST
-            header from the watchlist.
-
-            SEARCH WAS REMOVED FROM THIS ROW because it was a genuine duplicate: the round search
-            button in the header above pushes '/search', and this tile pushed '/search' too --
-            the same destination twice, about 90pt apart on the same screen.
-
-            NEWS STAYS, and the reasoning is worth recording because the opposite was assumed.
-            It looks redundant against the NewsGallery directly below it, but they are not the
-            same content: news.tsx with no `sym` is MARKET-WIDE ("What moved, and why"), while
-            NewsGallery reads `const scope = symbols[0]` and shows at most eight articles about
-            your FIRST HOLDING. Removing the tile would delete the only route to market-wide news
-            on this screen. Verified in source before touching it, not inferred from the layout. */}
+        {/* NEWS STAYS beside the rail below, and they are not the same content: /news with no symbol
+            is MARKET-WIDE, while NewsGallery shows articles about your FIRST HOLDING. */}
         <RiseIn delay={110}>
           <View style={styles.actions}>
-            {(
-              /* Sprites rather than UIcon names: these two are CONTENT entry points — a newspaper
-                 and a contract — not navigation controls, so they follow the same rule as the
-                 Games grid and the course rail. The search glyph and the row chevrons above stay
-                 vector, because those ARE controls. */
-              [
-                { sprite: newspaper, label: 'News', to: '/news' },
-                { sprite: arrowSplit, label: 'Options', to: '/options' },
-              ] as const
-            ).map((a) => (
+            {SHORTCUTS.map((a) => (
               <SpringPressable
                 key={a.label}
-                scaleTo={0.95}
+                scaleTo={0.96}
                 onPress={() => router.push(a.to)}
                 accessibilityRole="button"
-                accessibilityLabel={a.label}
-                style={{ flex: 1 }}
+                accessibilityLabel={`${a.label}. ${a.sub}`}
+                style={[styles.action, { backgroundColor: theme.card }]}
               >
-                <Card padded={false} style={styles.action}>
-                  <PixelSpriteView sprite={a.sprite} size={20} />
-                  <ThemedText type="smallBold">{a.label}</ThemedText>
-                </Card>
+                <CleanIcon name={a.icon} size={34} />
+                <View>
+                  <ThemedText type="bodyMedium">{a.label}</ThemedText>
+                  <ThemedText type="small" themeColor="mutedForeground">{a.sub}</ThemedText>
+                </View>
               </SpringPressable>
             ))}
           </View>
@@ -333,8 +364,8 @@ export default function Trade() {
 
         {held.length > 0 && (
           <RiseIn delay={150}>
-            <ThemedText type="label" themeColor="mutedForeground" style={styles.sectionLabel}>Your positions</ThemedText>
-            <Card padded={false}>
+            <ThemedText type="heading" style={styles.sectionLabel}>Your stocks</ThemedText>
+            <Panel>
               {held.map((sym, i) => {
                 /*
                  * COST BASIS ON THE ROW. Audit finding (FINDINGS.md, TRADE, 3/4): a position shows
@@ -372,14 +403,22 @@ export default function Trade() {
                   <Row
                     key={sym}
                     sym={sym}
-                    sub={avg === null ? sub : `${sub} · avg ${money(avg)}`}
+                    sub={avg === null ? sub : `${sub}, paid ${money(avg)}`}
                     right={money(positions[sym] * priceOf(sym))}
                     change={avg === null || Math.abs((priceOf(sym) - avg) / avg) < 0.0005 ? null : ((priceOf(sym) - avg) / avg) * 100}
                     last={i === held.length - 1}
                   />
                 );
               })}
-            </Card>
+            </Panel>
+          </RiseIn>
+        )}
+
+        {/* Directly UNDER the stocks on purpose: every idea quotes a number ("NVDA is 71% of your
+            portfolio") that the reader can check against the list just above it. */}
+        {ideas.length > 0 && !fresh && (
+          <RiseIn delay={185}>
+            <IdeaTalk ideas={ideas} width={width} />
           </RiseIn>
         )}
 
@@ -405,8 +444,8 @@ export default function Trade() {
           */}
         {derivatives.length > 0 && (
           <RiseIn delay={150}>
-            <ThemedText type="label" themeColor="mutedForeground" style={styles.sectionLabel}>Open contracts</ThemedText>
-            <Card padded={false}>
+            <ThemedText type="heading" style={styles.sectionLabel}>Open contracts</ThemedText>
+            <Panel>
               {derivatives.map((d, i) => (
                 <Row
                   key={d.id}
@@ -417,76 +456,20 @@ export default function Trade() {
                      is the thing this whole section exists to stop. */
                   sub={[d.kind === 'call' ? 'Call' : 'Put', money(d.strike), d.days > 0 ? `${String(d.days)}-day` : '']
                     .filter(Boolean)
-                    .join(' · ')}
+                    .join(', ')}
                   right={money(d.premium)}
                   change={null}
                   last={i === derivatives.length - 1}
                 />
               ))}
-            </Card>
-          </RiseIn>
-        )}
-
-        {/*
-          * IDEAS TO PRACTISE — the learning surface the Trade tab was promised and did not have.
-          *
-          * Placed directly UNDER the positions on purpose: every idea quotes a number ("NVDA is
-          * 71% of your portfolio") that the user can check against the list immediately above it.
-          * An observation the reader cannot verify on the same screen is just an assertion.
-          *
-          * The disclaimer is part of the section, not a footnote elsewhere — Investing.com's
-          * WarrenAI `211319` keeps "never financial advice" on the surface that makes the
-          * suggestion, and that is the only place it does any work. See lib/trade-ideas.ts for why
-          * there is deliberately no Long/Short stance chip.
-          */}
-        {ideas.length > 0 && (
-          <RiseIn delay={185}>
-            <ThemedText type="label" themeColor="mutedForeground" style={styles.sectionLabel}>
-              Ideas to practice
-            </ThemedText>
-            <Card padded={false}>
-              {ideas.map((idea, i) => (
-                <SpringPressable
-                  key={idea.id}
-                  scaleTo={0.98}
-                  onPress={() => router.push(tradeIdeaRoute(idea))}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${idea.concept}. ${idea.detail} Opens ${ideaCourseTitle(idea.courseId)}, lesson ${idea.lessonNumber}.`}
-                >
-                  <View
-                    style={[
-                      styles.idea,
-                      i < ideas.length - 1 && {
-                        borderBottomColor: theme.border,
-                        borderBottomWidth: StyleSheet.hairlineWidth,
-                      },
-                    ]}
-                  >
-                    <ThemedText type="label" style={{ color: theme.iconLilac }}>
-                      {idea.concept}
-                    </ThemedText>
-                    <ThemedText type="small" style={styles.ideaBody}>{idea.detail}</ThemedText>
-                    <View style={styles.ideaLink}>
-                      <ThemedText type="smallBold" themeColor="mutedForeground">
-                        {ideaCourseTitle(idea.courseId)}
-                      </ThemedText>
-                    </View>
-                  </View>
-                </SpringPressable>
-              ))}
-            </Card>
-            <ThemedText type="small" themeColor="mutedForeground" style={styles.disclaimer}>
-              {IDEAS_DISCLAIMER}
-            </ThemedText>
+            </Panel>
           </RiseIn>
         )}
 
         {/* Movers sit BELOW your own holdings and watchlist: what you own is why you opened the
             tab; the market is context. Investing.com leads with movers because it is a market
             tracker — Euphoria is a portfolio you are learning to run. */}
-        <RiseIn delay={200}>
-          <Movers />
-        </RiseIn>
+        <Movers />
 
         {held.length > 0 && stockList}
       </RevealScrollView>
@@ -497,40 +480,22 @@ export default function Trade() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  content: { padding: Spacing.three, paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.three },
+  content: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', padding: Spacing.three, paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.four },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  amountRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 2, marginTop: Spacing.one },
-  cashRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between', flexWrap: 'wrap', gap: Spacing.two,
-    alignItems: 'center',
-    borderTopWidth: StyleSheet.hairlineWidth,
-    marginTop: Spacing.three,
-    paddingTop: Spacing.two + 2,
-  },
-  idea: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two + 2, gap: 3 },
-  ideaBody: { lineHeight: 19 },
-  ideaLink: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 },
-  disclaimer: { marginTop: Spacing.one + 2, paddingHorizontal: Spacing.one },
-  sectionLabel: { marginBottom: Spacing.two },
-  actions: { flexDirection: 'row', gap: Spacing.two },
-  action: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 5,
-    paddingVertical: Spacing.three,
-  },
-  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two + 4, padding: Spacing.three },
-  round: { width: 40, height: 40, borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
-  searchBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.two,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: Radius.lg,
-    paddingHorizontal: Spacing.three,
-    height: 46,
-    marginBottom: Spacing.two,
-  },
-  ticker: { width: 44, height: 44, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
+  amountRow: { flexDirection: 'row', alignItems: 'baseline', gap: 2 },
+  amount: { fontSize: 46, lineHeight: 56 },
+  cents: { fontSize: FontSize.titleSm },
+  cashRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: Spacing.two, marginTop: Spacing.three },
+  scene: { marginHorizontal: -Spacing.three, marginVertical: -Spacing.two },
+  talk: { gap: Spacing.three },
+  talkRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'flex-end', gap: Spacing.three },
+  talkBubble: { flex: 1, alignItems: 'flex-end' },
+  another: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: -Spacing.two },
+  disclaimer: { textAlign: 'center' },
+  sectionLabel: { marginBottom: Spacing.two + Spacing.one },
+  actions: { flexDirection: 'row', gap: Spacing.two + Spacing.one },
+  action: { flex: 1, borderRadius: Radius.xl, padding: Spacing.three, gap: Spacing.two + Spacing.one },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two + 4, paddingVertical: Spacing.three },
+  rowWords: { flex: 1 },
+  round: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });

@@ -1,56 +1,11 @@
-/**
- * Home's opening scene: the course's own block object standing on a lit platform, with Atlas beside
- * it saying the one thing that matters right now.
- *
- * MECHANISM BORROWED (Brilliant's course page and lesson-complete screen, from the owner's
- * recording): one large object on a round platform inside a cone of light, lots of empty space, and
- * the mascot in the picture rather than beside it.
- *
- * ONE MOMENT, not ambient motion. When Home opens the object drops onto the platform, then Atlas
- * lands next to it, then he speaks. After that the scene is still, apart from Atlas's own idle.
- * Reduced Motion: everything is already in place on the first frame.
- */
-import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated';
-
-import { Atlas } from '@/components/atlas';
+/** Home's opening scene: the course's own block object on the platform (see art/atlas-scene.tsx). */
 import type { AtlasExpression } from '@/components/atlas';
-import { AtlasSpeech } from '@/components/atlas-speech';
+import { AtlasScene, SCENE_OBJECT } from '@/components/art/atlas-scene';
 import { CourseMark } from '@/components/art/course-mark';
-import { Pedestal } from '@/components/art/pedestal';
-import { Spacing } from '@/constants/theme';
-import { Duration, Spring } from '@/shared/motion/tokens';
-
-export const SCENE_HEIGHT = 256;
-const FLOOR = 86;
-const OBJECT = 148;
-const ATLAS = 84;
-/** How far above its resting place each figure starts. */
-const DROP = 56;
-
-function useLanding(delay: number) {
-  const reduced = useReducedMotion();
-  const y = useSharedValue(reduced ? 0 : -DROP);
-  const o = useSharedValue(reduced ? 1 : 0);
-  useEffect(() => {
-    if (reduced) {
-      y.set(0);
-      o.set(1);
-      return;
-    }
-    y.set(withDelay(delay, withSpring(0, Spring.bouncy)));
-    o.set(withDelay(delay, withTiming(1, { duration: Duration.fast })));
-  }, [reduced, delay, y, o]);
-  return useAnimatedStyle(() => ({ opacity: o.get(), transform: [{ translateY: y.get() }] }));
-}
 
 export function CourseScene({
   courseId,
-  accent,
-  width,
-  line,
-  expression,
+  ...scene
 }: {
   courseId: string;
   accent: string;
@@ -58,30 +13,5 @@ export function CourseScene({
   line: string;
   expression: AtlasExpression;
 }) {
-  const object = useLanding(40);
-  const atlas = useLanding(220);
-  const radius = Math.min(width * 0.4, 168);
-  const mid = width / 2;
-  const objectLeft = mid - 18;
-  const atlasLeft = mid - radius * 0.62 - ATLAS / 2;
-
-  return (
-    <View style={{ width, height: SCENE_HEIGHT }}>
-      <Pedestal id={`home-${courseId}`} accent={accent} width={width} height={SCENE_HEIGHT} radius={radius} floor={FLOOR}
-        shadows={[{ x: objectLeft + OBJECT / 2, y: 8, r: OBJECT * 0.36 }, { x: atlasLeft + ATLAS / 2, y: 12, r: ATLAS * 0.34 }]} />
-      <Animated.View style={[styles.figure, { left: objectLeft, bottom: FLOOR - 24 }, object]}>
-        <CourseMark key={courseId} id={courseId} size={OBJECT} />
-      </Animated.View>
-      <Animated.View style={[styles.figure, { left: atlasLeft, bottom: FLOOR - 16 }, atlas]}>
-        <Atlas size={ATLAS} expression={expression} idle />
-      </Animated.View>
-      <View style={[styles.figure, { left: Spacing.three, bottom: FLOOR + ATLAS - 6 }]} pointerEvents="none">
-        <AtlasSpeech key={line} text={line} delay={520} maxWidth={mid - Spacing.three - 4} />
-      </View>
-    </View>
-  );
+  return <AtlasScene id={`home-${courseId}`} object={<CourseMark key={courseId} id={courseId} size={SCENE_OBJECT} />} {...scene} />;
 }
-
-const styles = StyleSheet.create({
-  figure: { position: 'absolute' },
-});

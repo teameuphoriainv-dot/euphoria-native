@@ -14,7 +14,7 @@ const forbidMatch = (source, pattern, message) => {
 
 const home = read('src/app/(tabs)/home.tsx');
 const quests = read('src/components/home/quest-list.tsx');
-const scene = read('src/components/home/course-scene.tsx');
+const scene = read('src/components/art/atlas-scene.tsx');
 const week = read('src/components/week-streak.tsx');
 const tabs = read('src/app/(tabs)/_layout.tsx');
 const profile = read('src/app/you.tsx');
@@ -80,10 +80,8 @@ requireMatch(profile, /<ProfileBanner\b[\s\S]*?bannerId=\{bannerId\}/, 'Profile 
 requireMatch(banner, /customContent\?: boolean/, 'ProfileBanner must accept the richer profile identity content');
 requireMatch(banner, /minHeight: height/, 'ProfileBanner must grow instead of clipping Dynamic Type');
 
-forbidMatch(profile, /planTier === 'expired' \? 'FREE'/, 'Expired status chip must not call a locked plan Free');
-forbidMatch(profile, /planTier === 'expired' \? 'Free'/, 'Expired plan heading must state that the trial ended');
-requireMatch(profile, /Your trial has ended\./, 'Expired plan copy must clearly name the state');
-requireMatch(profile, /label: 'Paper trading', value: 'Included'/, 'Trial grants must describe an allowance that is actually available');
+requireMatch(profile, /planTier === 'pro' \? 'PRO' : 'FREE'/, 'The status chip must name the plan the student is on');
+requireMatch(profile, /label: 'New lesson', value: lessonUsed \? 'Tomorrow' : 'Ready now'/, 'The free plan must say whether today\'s lesson is still there');
 requireMatch(profile, /fontScale >= 1\.8/, 'Profile grants must switch layout at accessibility text sizes');
 requireMatch(profile, /styles\.grantsLargeText/, 'Profile grants need a vertical accessibility layout');
 

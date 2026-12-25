@@ -13,9 +13,10 @@
  * $104,237.55 card that used to sit on this tab. So the chart starts empty and fills as you trade,
  * and says so.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
+import Animated, { useAnimatedProps, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { ThemedText } from '@/components/themed-text';
 import { Radius, Spacing } from '@/constants/theme';
@@ -24,13 +25,39 @@ import { toPath } from '@/lib/market';
 import { money } from '@/lib/stocks';
 import { useApp } from '@/lib/store';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
+import { Duration, Ease } from '@/shared/motion/tokens';
 
-const W = 320;
-const H = 96;
-/** Height when there is nothing to plot — a flat series or no history. A flat line centred in a
- *  96pt box leaves ~45pt of dead space above and below it, which is most of what made this card
- *  read as filler. A curve earns the full height; a straight line does not. */
+const AnimatedPath = Animated.createAnimatedComponent(Path);
+
+/** The plot is the hero of the screen, so it runs edge to edge. A curve earns the full height. */
+const H = 168;
+/** Height when there is nothing to plot: a flat line centred in a tall box is mostly dead space. */
 const H_FLAT = 34;
+/** Room on the right for the dot that marks "now". */
+const DOT = 5;
+
+/** The corner points of a toPath() string, so the line can be measured without a DOM. */
+const pointsOf = (d: string) => [...d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])] as const);
+
+/**
+ * The line draws itself once per range, left to right, on a monotonic curve: it reveals prices that
+ * already exist and never overshoots into ones that do not (AGENTS.md). Reduced Motion: the whole
+ * line is there on the first frame.
+ */
+function ValueLine({ d, color }: { d: string; color: string }) {
+  const reduced = useReducedMotion();
+  const pts = pointsOf(d);
+  const length = pts.reduce((sum, [x, y], i) => (i === 0 ? 0 : sum + Math.hypot(x - pts[i - 1][0], y - pts[i - 1][1])), 0) + 1;
+  const drawn = useSharedValue(reduced ? 1 : 0);
+  useEffect(() => {
+    drawn.set(reduced ? 1 : withTiming(1, { duration: Duration.count, easing: Ease.inOut }));
+  }, [drawn, reduced]);
+  const animatedProps = useAnimatedProps(() => ({ strokeDashoffset: length * (1 - drawn.get()) }));
+  return (
+    <AnimatedPath d={d} animatedProps={animatedProps} strokeDasharray={[length, length]} stroke={color} strokeWidth={3}
+      fill="none" strokeLinejoin="round" strokeLinecap="round" />
+  );
+}
 
 /** Robinhood's portfolio ranges. ALL rather than 5Y: a paper account is days old, not years. */
 const RANGES = [
@@ -42,7 +69,7 @@ const RANGES = [
   { key: 'ALL', days: Infinity, label: 'all time' },
 ] as const;
 
-export function PortfolioChart() {
+export function PortfolioChart({ width }: { /** Full screen width: the plot bleeds past the page gutter. */ width: number }) {
   const theme = useTheme();
   const history = useApp((s) => s.valueHistory);
   /*
@@ -111,7 +138,9 @@ export function PortfolioChart() {
   const up = (delta?.abs ?? 0) >= 0;
   const color = up ? theme.success : theme.destructive;
   // Floor the y-range at 1% of the starting value: sub-1% moves read as the small moves they are.
-  const d = toPath(points, W, H, 2, (first ?? 0) * 0.01);
+  const W = width - DOT * 2;
+  const d = toPath(points, W, H, 8, (first ?? 0) * 0.01);
+  const now = pointsOf(d).at(-1);
   // A dead-flat series (every trade at market price leaves total value unchanged) draws a line
   // pinned to the vertical centre with a full-width block of fill under it — which reads as a
   // broken graphic, not "flat". Flat gets the line alone.
@@ -124,7 +153,7 @@ export function PortfolioChart() {
       <View style={styles.headRow}>
         {/* A zero change is neutral, never a green +$0.00 (honest, and no leading zero). */}
         {delta && !flat ? (
-          <ThemedText type="smallBold" style={{ color }}>
+          <ThemedText type="bodyMedium" style={{ color }}>
             {up ? '+' : '−'}{money(Math.abs(delta.abs))} ({Math.abs(delta.pct) < 0.01 ? '<0.01' : Math.abs(delta.pct).toFixed(2)}%) {range2.label}
           </ThemedText>
         ) : (
@@ -138,15 +167,16 @@ export function PortfolioChart() {
       {history.length > 0 && (
       <View style={[styles.plot, { height: h }]}>
         {d ? (
-          <Svg width="100%" height={h} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+          <Svg width={width} height={h} viewBox={`0 ${flat ? String((H - H_FLAT) / 2) : '0'} ${String(width)} ${String(h)}`}>
             <Defs>
               <LinearGradient id="pf" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor={color} stopOpacity={0.3} />
+                <Stop offset="0" stopColor={color} stopOpacity={0.28} />
                 <Stop offset="1" stopColor={color} stopOpacity={0} />
               </LinearGradient>
             </Defs>
             {!!area && <Path d={area} fill="url(#pf)" />}
-            <Path d={d} stroke={color} strokeWidth={2} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+            <ValueLine key={range2.key} d={d} color={flat ? theme.mutedForeground : color} />
+            {now && <Circle cx={now[0]} cy={now[1]} r={DOT} fill={flat ? theme.mutedForeground : color} stroke={theme.background} strokeWidth={2} />}
           </Svg>
         ) : (
           <View style={[styles.flat, { backgroundColor: theme.border }]} />
@@ -168,8 +198,8 @@ export function PortfolioChart() {
               accessibilityState={{ selected: on }}
               style={{ flex: 1 }}
             >
-              <View style={[styles.range, on && { backgroundColor: color + '22' }]}>
-                <ThemedText type="smallBold" style={{ color: on ? color : theme.mutedForeground }}>
+              <View style={[styles.range, on && { backgroundColor: theme.cardElevated }]}>
+                <ThemedText type="smallBold" style={{ color: on ? theme.text : theme.mutedForeground }}>
                   {r.key}
                 </ThemedText>
               </View>
@@ -183,11 +213,11 @@ export function PortfolioChart() {
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: Spacing.two, marginTop: Spacing.three },
-  headRow: { minHeight: 18 },
-  plot: { justifyContent: 'center' },
+  wrap: { gap: Spacing.three },
+  headRow: { minHeight: 23 },
+  plot: { justifyContent: 'center', marginHorizontal: -Spacing.three },
   // A single hairline rather than an empty box: it reads as "flat so far", which is true.
   flat: { height: StyleSheet.hairlineWidth, width: '100%' },
   ranges: { flexDirection: 'row', gap: 2 },
-  range: { paddingVertical: 6, borderRadius: Radius.md, alignItems: 'center' },
+  range: { minHeight: 36, borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center' },
 });
