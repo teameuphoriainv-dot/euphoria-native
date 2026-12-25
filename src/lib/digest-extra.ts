@@ -12,46 +12,18 @@
  * a first payslip, a first lease and a first scam attempt all arrive years before anyone's first
  * index fund.
  *
- * THE HEROES ARE PIXEL SPRITES. Synced guides carry a licensed photo from the web repo (since
- * 2026-09-28; before that, generated SVG scenes). These guides have no web counterpart and no
- * photo, so they keep sprites from the app's own catalogue.
+ * NO PHOTO. Synced guides carry a licensed photo from the web repo; these have no web counterpart,
+ * so their topic's block picture (digest-art.ts) stands in for one.
  */
 import type { DigestArticle } from './digest-bodies';
 import type { DigestCategory, DigestPost } from './digest-content';
 import { DIGEST_CATEGORIES, DIGEST_POSTS } from './digest-content';
-import {
-  calculator, car, firstAid, gift, handshake, house, key, lock, paycheck, phone,
-  receipt, scales, taxForm, umbrella,
-} from './pixel/sprites';
-import type { PixelSprite } from './pixel/types';
 
 /** Categories iOS adds. Kept apart from DigestCategory so the synced union stays untouched. */
 export type ExtraCategory = 'Earning' | 'Housing' | 'Staying safe' | 'Insurance' | 'Big purchases';
 export type AnyDigestCategory = DigestCategory | ExtraCategory;
 
-/*
- * `hero` is iOS-only now. Synced posts lost theirs on 2026-09-28, when photos replaced the web's
- * generated SVG covers; a synced post's hero is its photo, looked up by slug in digest-photos.ts.
- */
-export type ExtraPost = Omit<DigestPost, 'category'> & { category: AnyDigestCategory; hero?: string };
-
-/** Hero key -> sprite. An iOS guide renders this sprite where a synced guide shows its photo. */
-export const EXTRA_HERO_ART: Record<string, PixelSprite> = {
-  'px-paycheck': paycheck,
-  'px-handshake': handshake,
-  'px-key': key,
-  'px-house': house,
-  'px-phone': phone,
-  'px-gift': gift,
-  'px-calculator': calculator,
-  'px-umbrella': umbrella,
-  'px-firstaid': firstAid,
-  'px-car': car,
-  'px-scales': scales,
-  'px-taxform': taxForm,
-  'px-receipt': receipt,
-  'px-lock': lock,
-};
+export type ExtraPost = Omit<DigestPost, 'category'> & { category: AnyDigestCategory };
 
 export const EXTRA_POSTS: ExtraPost[] = [
   {
@@ -61,7 +33,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Insurance',
     date: '2026-08-23',
     readMinutes: 3,
-    hero: 'px-calculator',
   },
   {
     slug: 'renters-insurance',
@@ -70,7 +41,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Insurance',
     date: '2026-08-23',
     readMinutes: 3,
-    hero: 'px-umbrella',
   },
   {
     slug: 'four-health-numbers',
@@ -79,7 +49,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Insurance',
     date: '2026-08-23',
     readMinutes: 4,
-    hero: 'px-firstaid',
   },
   {
     slug: 'a-car-costs-more',
@@ -88,7 +57,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Big purchases',
     date: '2026-08-23',
     readMinutes: 4,
-    hero: 'px-car',
   },
   {
     slug: 'twenty-four-ten',
@@ -97,7 +65,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Big purchases',
     date: '2026-08-23',
     readMinutes: 3,
-    hero: 'px-scales',
   },
   {
     slug: 'freelance-money-1099',
@@ -106,7 +73,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Earning',
     date: '2026-08-23',
     readMinutes: 4,
-    hero: 'px-taxform',
   },
   {
     slug: 'reading-a-lease',
@@ -115,7 +81,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Housing',
     date: '2026-08-23',
     readMinutes: 4,
-    hero: 'px-receipt',
   },
   {
     slug: 'freeze-your-credit',
@@ -124,7 +89,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Staying safe',
     date: '2026-08-23',
     readMinutes: 3,
-    hero: 'px-lock',
   },
   {
     slug: 'gross-vs-net-pay',
@@ -133,7 +97,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Earning',
     date: '2026-08-23',
     readMinutes: 3,
-    hero: 'px-paycheck',
   },
   {
     slug: 'asking-for-more-money',
@@ -142,7 +105,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Earning',
     date: '2026-08-23',
     readMinutes: 4,
-    hero: 'px-handshake',
   },
   {
     slug: 'security-deposit',
@@ -151,7 +113,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Housing',
     date: '2026-08-23',
     readMinutes: 3,
-    hero: 'px-key',
   },
   {
     slug: 'rent-is-not-wasted',
@@ -160,7 +121,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Housing',
     date: '2026-08-23',
     readMinutes: 4,
-    hero: 'px-house',
   },
   {
     slug: 'wrong-number-scam',
@@ -169,7 +129,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Staying safe',
     date: '2026-08-23',
     readMinutes: 4,
-    hero: 'px-phone',
   },
   {
     slug: 'gift-card-tell',
@@ -178,7 +137,6 @@ export const EXTRA_POSTS: ExtraPost[] = [
     category: 'Staying safe',
     date: '2026-08-23',
     readMinutes: 2,
-    hero: 'px-gift',
   },
 ];
 

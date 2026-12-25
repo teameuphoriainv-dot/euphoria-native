@@ -1,177 +1,142 @@
 /**
- * Games — hub of finance mini-games (Brilliant/Duolingo games tab). 2-col grid of game
- * cards with EUPHORIA icons plus explicit playable, Pro, and Coming Soon states.
+ * Games: play one now, and see what is coming.
+ *
+ * One featured game a day stands on the lit platform with Atlas pitching it (the same opening scene
+ * as Home), the other playable ones are rows with their picture and your best score, and everything
+ * still being built is one quiet shelf at the bottom. Owner, 2026-12-24: "the amazing UI quality of
+ * the website". Before this the tab was a grid of thirteen bordered boxes, nine of them locked.
  */
-import { router } from 'expo-router';
-import { Alert, StyleSheet, View } from 'react-native';
+import { router, type Href } from 'expo-router';
+import { Alert, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSharedValue } from 'react-native-reanimated';
 
 import { AmbientBackground } from '@/components/ambient-background';
-import {
-  PixelSpriteView, bolt, chartUp, chat, crack, factory, globe, ladder, lightbulb,
-  magnifier, rocket, scales, stockTicker, type PixelSprite,
-  stackCash,
-} from '@/lib/pixel';
+import { AtlasScene, SCENE_OBJECT } from '@/components/art/atlas-scene';
+import { BlockArt, type BlockName } from '@/components/art/block-art';
+import { ProfileButton } from '@/components/profile-button';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
 import { SlabButton } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { BottomTabInset, Radius, Spacing, FontSize } from '@/constants/theme';
+import { BottomTabInset, FontSize, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { useDayKey } from '@/hooks/use-day-key';
 import { useTheme } from '@/hooks/use-theme';
-import { RiseIn } from '@/shared/motion/rise-in';
-import { SpringPressable } from '@/shared/motion/spring-pressable';
-import { STAGGER_CAP } from '@/shared/motion/tokens';
-import { ProfileButton } from '@/components/profile-button';
-import { useSharedValue } from 'react-native-reanimated';
+import { courseAccent } from '@/lib/course-accents';
+import { useApp } from '@/lib/store';
 import { CompactTitle } from '@/shared/motion/compact-title';
+import { RiseIn } from '@/shared/motion/rise-in';
 import { RevealScrollView } from '@/shared/motion/scroll-reveal';
+import { SpringPressable } from '@/shared/motion/spring-pressable';
+import { STAGGER_GAP } from '@/shared/motion/tokens';
 
-/**
- * THE SPRITE LIVES ON THE ENTRY, not in a lookup keyed by name.
- *
- * A `Record<string, PixelSprite>` beside this list would let a game be added with no art and fail
- * silently — a blank tile in a 12-tile grid, which reads as a broken layout rather than as missing
- * art. That is the exact bug course-mark-pin exists to catch, and here the type system can catch it
- * for free instead: `sprite` is required, so a game with no art will not compile.
- *
- * All twelve are distinct and all come from the shared catalogue — nothing was drawn for this.
- * The pairings read the game, not its category: Budget Balancer is `scales` because the game IS a
- * balance, Credit Climb is `ladder` because it is a climb, Black Swan is `crack` because the point
- * of a black swan is the break, not the bird.
- */
-const GAMES: { name: string; sprite: PixelSprite; route?: string; hook?: string; pro?: boolean; comingSoon?: boolean }[] = [
-  { name: 'Term Match', sprite: lightbulb, route: '/games/term-match', hook: 'Match money words to what they mean.' },
-  { name: 'Trend Master', sprite: chartUp, route: '/games/trend-master', hook: 'Call the next move on a real-looking chart.' },
-  { name: 'Money 2048', sprite: stackCash, route: '/games/money-2048', hook: 'Merge coins into bigger savings.' },
-  { name: 'Budget Balancer', sprite: scales, route: '/games/budget-balancer', hook: 'Make a month of money add up.' },
-  { name: 'Credit Climb', sprite: ladder, comingSoon: true },
-  { name: 'Market Reaction', sprite: bolt, comingSoon: true },
-  { name: 'Bias Busted', sprite: magnifier, pro: true },
-  { name: 'Black Swan', sprite: crack, pro: true },
-  { name: 'Trade War', sprite: globe, pro: true },
-  { name: 'Invest Life', sprite: rocket, pro: true },
-  { name: 'Startup Sim', sprite: factory, pro: true },
-  { name: 'AI Rival', sprite: chat, pro: true },
-  { name: 'Candlesticks', sprite: stockTicker, pro: true },
+type Game = {
+  name: string;
+  /** Required, so a game with no picture does not compile. The picture reads the game, not its
+   *  category: Budget Balancer is a balance, Credit Climb climbs, Black Swan is a roll of the dice. */
+  art: BlockName;
+  /** The key a best score is saved under. Term Match keeps none, so it has no id. */
+  id?: string;
+  route?: Href;
+  hook?: string;
+  /** What Atlas says when this is today's game. */
+  pitch?: string;
+  /** Whose accent lights the platform. */
+  accentOf?: string;
+  pro?: boolean;
+  comingSoon?: boolean;
+};
+
+const GAMES: Game[] = [
+  { name: 'Term Match', art: 'bulb', route: '/games/term-match', hook: 'Match money words to what they mean', pitch: 'Bet you know more money words than you think!', accentOf: 'business-strategy' },
+  { name: 'Trend Master', art: 'chart', id: 'trend-master', route: '/games/trend-master', hook: 'Call the next move on the chart', pitch: 'Up or down? You make the call!', accentOf: 'investing-fundamentals' },
+  { name: 'Money 2048', art: 'coins', id: 'money-2048', route: '/games/money-2048', hook: 'Merge coins into bigger savings', pitch: 'Small coins add up. Show me how big!', accentOf: 'wealth-management' },
+  { name: 'Budget Balancer', art: 'scales', id: 'budget-balancer', route: '/games/budget-balancer', hook: 'Make a month of money add up', pitch: 'Rent, food, fun. Keep it all balanced!', accentOf: 'personal-finance' },
+  { name: 'Credit Climb', art: 'ladder', comingSoon: true },
+  { name: 'Market Reaction', art: 'bolt', comingSoon: true },
+  { name: 'Bias Busted', art: 'magnifier', pro: true },
+  { name: 'Black Swan', art: 'dice', pro: true },
+  { name: 'Trade War', art: 'globe', pro: true },
+  { name: 'Invest Life', art: 'rocket', pro: true },
+  { name: 'Startup Sim', art: 'tower', pro: true },
+  { name: 'AI Rival', art: 'crown', pro: true },
+  { name: 'Candlesticks', art: 'flame', pro: true },
 ];
 
-/** Status is said ONCE, by the section heading, instead of a 9pt chip on every tile. */
 const PLAYABLE = GAMES.filter((g) => g.route);
-/** Today's featured game: rotates daily through the playable ones (local day). */
-const FEATURED = PLAYABLE[Math.floor((Date.now() - new Date().getTimezoneOffset() * 60_000) / 86_400_000) % PLAYABLE.length];
-
-const SECTIONS = [
-  // Play now leads with one featured hero; the rest sit three across under it.
-  { title: 'Play now', games: PLAYABLE.filter((g) => g !== FEATURED) },
-  { title: 'Soon', games: GAMES.filter((g) => g.comingSoon) },
-];
-/** Pro is ONE card, not a wall of locked tiles: nine dead tiles were the heaviest thing here. */
-const PRO = GAMES.filter((g) => g.pro);
+const SOON = GAMES.filter((g) => !g.route);
 
 export default function Games() {
   const scrollY = useSharedValue(0);
   const theme = useTheme();
-  const plate = { backgroundColor: theme.primary + '18' };
-  let n = 0; // running index so the stagger continues across sections
+  const width = Math.min(useWindowDimensions().width, MaxContentWidth);
+  const best = useApp((s) => s.gameBest);
+  // Today's game turns over at the student's own midnight, like every other daily thing here.
+  const day = useDayKey();
+  const today = PLAYABLE[[...day].reduce((n, c) => n * 31 + c.charCodeAt(0), 7) % PLAYABLE.length];
+  const bestOf = (g: Game) => (g.id && best[g.id] ? `Best ${best[g.id].toLocaleString('en-US')}` : null);
+
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
       <AmbientBackground starCount={40} />
       <RevealScrollView scrollY={scrollY} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <RiseIn>
-          <View style={styles.header}>
-            <ThemedText type="title" style={styles.title}>Games</ThemedText>
-            <ProfileButton />
-          </View>
-        </RiseIn>
+        <View style={styles.header}>
+          <ThemedText type="title" style={styles.headerTitle}>Games</ThemedText>
+          <ProfileButton />
+        </View>
 
-        {SECTIONS.map((sec) => (
-          <View key={sec.title}>
-            <ThemedText type="heading" style={styles.section}>{sec.title}</ThemedText>
-            {sec.title === 'Play now' ? (
-              <RiseIn>
-                <Card tint={theme.primary} style={styles.hero}>
-                  <View style={[styles.heroIcon, plate]}>
-                    <PixelSpriteView sprite={FEATURED.sprite} size={56} />
-                  </View>
-                  <ThemedText type="title" style={[styles.center, { fontSize: FontSize.titleSm }]}>{FEATURED.name}</ThemedText>
-                  <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>{FEATURED.hook}</ThemedText>
-                  <SlabButton label="Play" full onPress={() => router.push(FEATURED.route as never)} style={{ marginTop: Spacing.two }} />
-                </Card>
-              </RiseIn>
-            ) : null}
-            <View style={[styles.grid, sec.title === 'Play now' && { marginTop: Spacing.three }]}>
-              {sec.games.map((g) => {
-                const inactive = !g.route;
-                const i = n++;
-                return (
-                  <RiseIn key={g.name} delay={Math.min(i * 40, STAGGER_CAP)} style={sec.title === 'Play now' ? styles.cellThird : styles.cell}>
-                    <SpringPressable
-                      accessibilityLabel={`${g.name}${g.comingSoon ? ', coming soon, not playable yet' : g.pro ? ', Pro, locked' : ''}`}
-                      accessibilityHint={g.route ? 'Opens the game' : 'Shows when this game is available'}
-                      onPress={() => {
-                        if (g.route) {
-                          router.push(g.route as never);
-                          return;
-                        }
-                        /*
-                         * A STATUS CARD IS STILL A CONTROL. These entries used to be disabled, so the
-                         * press animation, haptic and handler were all suppressed and tapping felt
-                         * like a broken button. Keep the roadmap honest and give the tap an answer
-                         * without inventing a route.
-                         */
-                        Alert.alert(
-                          g.name,
-                          g.comingSoon
-                            ? 'This game is still being built and is not playable yet.'
-                            : 'This Pro game is still being built and is not playable yet.',
-                        );
-                      }}>
-                      {/* Playable tiles carry the primary depth edge so they read as tappable blocks;
-                          locked ones stay neutral. The dim is on the art only -- names keep AA
-                          contrast via mutedForeground at full opacity. */}
-                      <Card style={[styles.gameCard, inactive && styles.flat]} {...(g.route ? { tint: theme.primary } : null)}>
-                        <View style={[styles.iconBubble, plate, inactive && styles.dim]}>
-                          <PixelSpriteView sprite={g.sprite} size={40} />
-                        </View>
-                        <ThemedText type="heading" themeColor={inactive ? 'mutedForeground' : undefined} style={styles.name}>
-                          {g.name}
-                        </ThemedText>
-                      </Card>
-                    </SpringPressable>
-                  </RiseIn>
-                );
-              })}
-            </View>
+        <View style={styles.hero}>
+          <View style={styles.scene}>
+            <AtlasScene id="games" accent={courseAccent(today.accentOf ?? '')} width={width} expression="happy"
+              line={today.pitch ?? ''} object={<BlockArt name={today.art} size={SCENE_OBJECT} />} />
           </View>
-        ))}
+          <View style={styles.heroWords}>
+            <ThemedText type="title" style={styles.center}>{today.name}</ThemedText>
+            <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>{bestOf(today) ?? today.hook}</ThemedText>
+          </View>
+          <SlabButton label="Play" tone="neutral" full onPress={() => today.route && router.push(today.route)} accessibilityLabel={`Play ${today.name}`} />
+        </View>
 
-        <ThemedText type="heading" style={styles.section}>Pro</ThemedText>
-        <RiseIn delay={Math.min(n * 40, STAGGER_CAP)}>
-          <SpringPressable
-            accessibilityLabel={`${String(PRO.length)} Pro games, locked: ${PRO.map((g) => g.name).join(', ')}`}
-            accessibilityHint="Shows when these games are available"
-            onPress={() => Alert.alert('Pro games', 'These Pro games are still being built and are not playable yet.')}>
-            <Card>
-              <View style={styles.proHead}>
-                <ThemedText type="heading" style={{ flex: 1 }}>{`${String(PRO.length)} Pro games`}</ThemedText>
-                <UIcon name="lock" size={16} color={theme.mutedForeground} />
-              </View>
-              <View style={styles.proStrip}>
-                {/* Four readable icons and a count, not seven tiny ones. */}
-                {PRO.slice(0, 4).map((g) => (
-                  <View key={g.name} style={[styles.proIcon, plate, styles.dim]}>
-                    <PixelSpriteView sprite={g.sprite} size={34} />
-                  </View>
-                ))}
-                {PRO.length > 4 ? (
-                  <View style={[styles.proIcon, plate]}>
-                    <ThemedText type="heading" themeColor="mutedForeground">{`+${String(PRO.length - 4)}`}</ThemedText>
-                  </View>
-                ) : null}
-              </View>
-            </Card>
-          </SpringPressable>
-        </RiseIn>
+        <View style={styles.section}>
+          <ThemedText type="heading">More games</ThemedText>
+          {PLAYABLE.filter((g) => g !== today).map((g, i) => (
+            <RiseIn key={g.name} delay={(i + 1) * STAGGER_GAP}>
+              <SpringPressable
+                scaleTo={0.98}
+                onPress={() => g.route && router.push(g.route)}
+                accessibilityRole="button"
+                accessibilityLabel={`${g.name}. ${g.hook ?? ''}.${bestOf(g) ? ` ${bestOf(g) ?? ''}.` : ''}`}
+                style={[styles.row, { backgroundColor: theme.card }]}>
+                <BlockArt name={g.art} size={72} />
+                <View style={styles.rowWords}>
+                  <ThemedText type="heading">{g.name}</ThemedText>
+                  <ThemedText type="small" themeColor="mutedForeground">{g.hook}</ThemedText>
+                  {bestOf(g) && <ThemedText type="smallBold" style={{ color: theme.streak }}>{bestOf(g)}</ThemedText>}
+                </View>
+                <UIcon name="chevronRight" size={20} color={theme.mutedForeground} />
+              </SpringPressable>
+            </RiseIn>
+          ))}
+        </View>
+
+        <View style={styles.section}>
+          <ThemedText type="heading">Coming soon</ThemedText>
+          <View style={styles.shelf}>
+            {SOON.map((g) => (
+              <SpringPressable
+                key={g.name}
+                scaleTo={0.96}
+                /* Still a control: a disabled tile swallowed the tap and felt like a broken button, so
+                   it answers with the truth instead. */
+                onPress={() => Alert.alert(g.name, g.pro ? 'We are still building this one. It will be part of Euphoria Pro.' : 'We are still building this one.')}
+                accessibilityRole="button"
+                accessibilityLabel={`${g.name}, ${g.comingSoon ? 'Soon' : 'Soon, with Pro'}, not playable yet`}
+                style={styles.soon}>
+                <BlockArt name={g.art} size={60} style={styles.dim} />
+                <ThemedText type="small" themeColor="mutedForeground" style={styles.center}>{g.name}</ThemedText>
+              </SpringPressable>
+            ))}
+          </View>
+        </View>
       </RevealScrollView>
       <CompactTitle title="Games" scrollY={scrollY} />
     </SafeAreaView>
@@ -180,23 +145,17 @@ export default function Games() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  content: { padding: Spacing.three, paddingBottom: BottomTabInset + Spacing.four },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontSize: FontSize.titleSm },
-  section: { marginTop: Spacing.four, marginBottom: Spacing.two },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: Spacing.three },
-  cell: { width: '48%' },
-  cellThird: { width: '31%' },
-  hero: { alignItems: 'center', gap: Spacing.two, paddingVertical: Spacing.four },
-  heroIcon: { width: 88, height: 88, borderRadius: Radius.lg, alignItems: 'center', justifyContent: 'center' },
+  content: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', padding: Spacing.three, paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.five },
   center: { textAlign: 'center' },
-  gameCard: { alignItems: 'center', paddingVertical: Spacing.four },
-  iconBubble: { width: 68, height: 68, borderRadius: Radius.lg, alignItems: 'center', justifyContent: 'center' },
-  dim: { opacity: 0.6 },
-  // Not playable, so not a raised block: only tiles you can open get the thick depth edge.
-  flat: { borderBottomWidth: 2 },
-  proHead: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
-  proStrip: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two, marginTop: Spacing.three },
-  proIcon: { width: 52, height: 52, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
-  name: { fontSize: FontSize.bodySm, lineHeight: 20, marginTop: Spacing.two, textAlign: 'center' },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: -Spacing.four },
+  headerTitle: { fontSize: FontSize.titleSm },
+  hero: { gap: Spacing.three },
+  scene: { marginHorizontal: -Spacing.three, marginBottom: -Spacing.two },
+  heroWords: { gap: Spacing.one },
+  section: { gap: Spacing.two + Spacing.one },
+  row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, borderRadius: Radius.xl, padding: Spacing.three },
+  rowWords: { flex: 1, gap: 2 },
+  shelf: { flexDirection: 'row', flexWrap: 'wrap', rowGap: Spacing.three },
+  soon: { width: '33.33%', alignItems: 'center', gap: Spacing.one, minHeight: 88, paddingHorizontal: Spacing.one },
+  dim: { opacity: 0.55 },
 });

@@ -24,9 +24,10 @@ import { SlabButton } from '@/components/ui/button';
 import { Fonts, Radius, Spacing, FontSize } from '@/constants/theme';
 // The MERGED lookup: iOS-added guides live in digest-extra.ts, and the synced articleFor cannot see them.
 import type { DigestArticle as Article } from '@/lib/digest-bodies';
-import { allArticleFor, EXTRA_HERO_ART, findDigestPost } from '@/lib/digest-extra';
+import { BlockArt } from '@/components/art/block-art';
+import { digestBlock } from '@/lib/digest-art';
+import { allArticleFor, findDigestPost } from '@/lib/digest-extra';
 import { photoFor } from '@/lib/digest-photos';
-import { PixelSpriteView } from '@/lib/pixel';
 import { lessonForGuide } from '@/lib/digest-lessons';
 import { ReadReward } from "@/components/read-reward";
 import { heroTint } from '@/lib/hero-tint';
@@ -174,7 +175,6 @@ export default function DigestArticle() {
   }
 
   const card = i > 0 ? cards[i - 1] : null;
-  const heroSprite = post.hero ? EXTRA_HERO_ART[post.hero] : undefined;
   const photo = photoFor(post.slug);
 
   return (
@@ -215,9 +215,8 @@ export default function DigestArticle() {
              */
             <>
               {/* A synced guide leads with its photo, credited underneath exactly as the web
-                  captions it. A `px-` hero is an iOS-written guide with no photo: its sprite sits
-                  centred rather than stretched, since a 16x16 sprite blown to full cover width
-                  would be four enormous squares. See digest-extra.ts. */}
+                  captions it. A guide written on iOS has no photo, so its topic's block picture stands
+                  in for one. */}
               {photo ? (
                 <RiseIn>
                   <View style={styles.coverWrap}>
@@ -234,13 +233,13 @@ export default function DigestArticle() {
                     </ThemedText>
                   </View>
                 </RiseIn>
-              ) : heroSprite ? (
+              ) : (
                 <RiseIn>
                   <View style={[styles.cover, { height: coverH, backgroundColor: (heroTint(post.category) ?? theme.primary) + '14', alignItems: 'center', justifyContent: 'center' }]}>
-                    <PixelSpriteView sprite={heroSprite} size={Math.round(coverH * 0.5)} />
+                    <BlockArt name={digestBlock(post.category)} size={Math.round(coverH * 0.8)} />
                   </View>
                 </RiseIn>
-              ) : null}
+              )}
               <RiseIn delay={STAGGER_GAP}>
                 <View style={styles.metaRow}>
                   <ThemedText type="label" style={{ color: theme.iconLilac }}>{post.category}</ThemedText>
