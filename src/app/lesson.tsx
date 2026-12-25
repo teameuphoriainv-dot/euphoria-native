@@ -109,6 +109,7 @@ import { lessonKey, useApp, type AppState } from '@/lib/store';
 import { accuracy, bestCombo, comboAt, comboRate, COMBO_MIN, isPerfect, type FirstTryLog } from '@/lib/combo';
 import { feedback, warmLesson } from '@/lib/feedback';
 import { queueLessonTrailCelebration } from '@/lib/lesson-trail-celebration';
+import { recordLessonFinish } from '@/lib/classwork';
 import { useEntitlement, useTier } from '@/lib/entitlement';
 import { EARN } from '@/lib/shop-items';
 import { IAP_ENABLED } from '@/lib/purchases';
@@ -298,6 +299,7 @@ export default function Lesson() {
   // from before upgrading, so checking the raw count alone would strand a paying user forever.
   const heartLimited = tier !== 'pro';
   const locked = !badParams && !access.ok;
+  const closedByTeacher = !access.ok && access.reason === 'closed-by-teacher';
 
   useEffect(() => {
     let live = true;
@@ -1000,6 +1002,8 @@ export default function Lesson() {
        */
       setPaidOutRecord(readSegmentRecord(useApp.getState().lessonSegments[completedId]));
       useApp.getState().completeLesson(completedId, xp, minutesSpent);
+      // Replays too, so this cannot live inside completeLesson, which ignores a lesson already done.
+      recordLessonFinish(courseId, lessonNum, accuracy(firstTryLog));
       if (!alreadyCompleted) queueLessonTrailCelebration(completedId);
       /*
        * The last part rides the SAME event as the others, with `lesson_done: true`, rather than a
@@ -1232,13 +1236,16 @@ export default function Lesson() {
         <View style={styles.centered}>
           <Atlas size={110} expression="proud" idle />
           {/* The gate sheet's own words, so a deep link and a tap on the road say the same thing. */}
-          <ThemedText type="title" style={styles.title}>You&apos;ve done today&apos;s free lesson.</ThemedText>
+          <ThemedText type="title" style={styles.title}>{closedByTeacher ? 'Your teacher closed this lesson.' : "You've done today's free lesson."}</ThemedText>
           <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>
-            This one opens tomorrow. With Pro you can keep going now.
+            {closedByTeacher ? 'It will open again when your class is ready for it.' : 'This one opens tomorrow. With Pro you can keep going now.'}
           </ThemedText>
         </View>
         <View style={styles.footer}>
-          <SlabButton label="See Euphoria Pro" tone="premium" full onPress={() => router.push('/onboarding?step=paywall')} />
+          {/* Pro does not open a lesson a teacher closed, so it is not offered there. */}
+          {closedByTeacher
+            ? <SlabButton label="See my class" tone="neutral" full onPress={() => router.replace('/classwork')} />
+            : <SlabButton label="See Euphoria Pro" tone="premium" full onPress={() => router.push('/onboarding?step=paywall')} />}
           {/*
            * A WAY OUT, and it is not optional. Found by looking at the screenshot: this state
            * shipped with only the upsell, so a locked-out user who arrived by cold deep link had no
@@ -1253,7 +1260,7 @@ export default function Lesson() {
             style={styles.lockedOut}
             accessibilityRole="button"
             accessibilityLabel="Back to the pathway"
-            onPress={leaveWall}>
+            onPress={closedByTeacher ? outOfWall : leaveWall}>
             <ThemedText type="small" themeColor="mutedForeground">Back to the pathway</ThemedText>
           </SpringPressable>
         </View>

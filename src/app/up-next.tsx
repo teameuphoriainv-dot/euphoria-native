@@ -15,22 +15,27 @@
  * not queue anything: it says well done, shows what opens tomorrow, and offers Pro. No countdown,
  * because there is nothing it could honestly start.
  *
+ * CLASSWORK COMES FIRST. When a teacher's work is still to do, it is what is offered next, and it
+ * never starts by itself: finishing one lesson of homework should not run into something else.
+ *
  * Reached from lesson.tsx `leave()` directly, or from the reward screen's last card, with the
  * course and the lesson just finished as params.
  */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useReducedMotion } from 'react-native-reanimated';
 
 import { AmbientBackground } from '@/components/ambient-background';
-import { Atlas } from '@/components/atlas';
-import { LessonArt } from '@/components/lesson-art';
-import { PathNode } from '@/components/path-node';
+import { AtlasScene, SCENE_OBJECT } from '@/components/art/atlas-scene';
+import { CourseMark } from '@/components/art/course-mark';
+import { DueLine, WorkArt } from '@/components/classwork/parts';
 import { ThemedText } from '@/components/themed-text';
 import { SlabButton } from '@/components/ui/button';
-import { FontSize, Radius, Spacing } from '@/constants/theme';
+import { PremiumText } from '@/components/ui/premium';
+import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { useClasswork } from '@/lib/classwork';
 import { courseAccent } from '@/lib/course-accents';
 import { getCourseById, loadCourseLessons, type PathwayLesson } from '@/lib/curriculum';
 import { useEntitlement } from '@/lib/entitlement';
@@ -60,7 +65,11 @@ export default function UpNext() {
   const [left, setLeft] = useState(COUNTDOWN_S);
   const stopped = useRef(false);
   const access = useEntitlement('lesson', next ? lessonKey(courseId, next.num) : undefined);
-  const tomorrow = !access.ok;
+  const homework = useClasswork((s) => s.view?.todo.find((w) => w.a.kind !== 'quest'));
+  const [now] = useState(() => new Date());
+  const width = Math.min(useWindowDimensions().width, MaxContentWidth);
+  const closed = !access.ok && access.reason === 'closed-by-teacher';
+  const tomorrow = !access.ok && !closed;
 
   useEffect(() => {
     let cancelled = false;
@@ -88,14 +97,15 @@ export default function UpNext() {
     leaveToPath();
   };
 
-  // Nothing next: this screen has no job, go where the lesson would have gone.
+  // Nothing next, or a teacher closed it: this screen has no job, go where the lesson would have gone.
+  const nothing = !homework && (next === null || (!!next && closed));
   useEffect(() => {
-    if (next === null) leaveToPath();
-  }, [next]);
+    if (nothing) leaveToPath();
+  }, [nothing]);
 
   // The countdown. Timers, not an animation: this is a schedule the learner can read, not motion.
   useEffect(() => {
-    if (!next || reduced || tomorrow) return;
+    if (!next || reduced || tomorrow || closed || homework) return;
     const t = setInterval(() => {
       if (stopped.current) return;
       setLeft((n) => {
@@ -110,56 +120,60 @@ export default function UpNext() {
     return () => clearInterval(t);
     // `start` closes over `next`, which is this effect's own dependency.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [next, reduced, tomorrow]);
+  }, [next, reduced, tomorrow, closed, homework]);
 
-  if (!next) return <SafeAreaView style={styles.safe}><AmbientBackground starCount={30} /></SafeAreaView>;
+  if (nothing || (!next && !homework)) return <SafeAreaView style={styles.safe}><AmbientBackground starCount={30} /></SafeAreaView>;
 
-  const course = getCourseById(courseId);
-  const accent = courseAccent(courseId);
-  const label = reduced ? `Start lesson ${String(next.num)}` : `Start lesson ${String(next.num)} in ${String(left)}`;
+  const accent = homework?.a.course_id ? courseAccent(homework.a.course_id) : courseAccent(courseId);
+  const line = homework ? 'Nice! Your class has one more for you.' : tomorrow ? 'See you tomorrow!' : 'Nice work! Keep going?';
 
   return (
     <SafeAreaView style={styles.safe}>
-      <AmbientBackground starCount={30} />
+      <AmbientBackground starCount={40} />
       <View style={styles.content}>
-        <RiseIn>
-          <View style={styles.head}>
-            <Atlas size={88} expression={tomorrow ? 'proud' : 'happy'} interactive={false} idle />
-          </View>
-        </RiseIn>
-        <RiseIn delay={100}>
-          <ThemedText type="label" themeColor="mutedForeground" style={styles.kicker}>{tomorrow ? 'DONE FOR TODAY' : 'UP NEXT'}</ThemedText>
-          <ThemedText type="display" style={styles.title}>{tomorrow ? 'See you tomorrow!' : 'Keep going?'}</ThemedText>
-        </RiseIn>
-        <RiseIn delay={220}>
-          <View style={[styles.card, { backgroundColor: `${accent}14`, borderColor: `${accent}59` }]}>
-            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-              <PathNode state="current" size={52} label={String(next.num)} doneColor={accent} accessibilityLabel={`Lesson ${String(next.num)}`} />
-            </View>
-            <View style={styles.cardText}>
-              <ThemedText type="label" style={{ color: accent }}>
-                {`LESSON ${String(next.num)} · ${(course?.title ?? '').toUpperCase()}`}
-              </ThemedText>
-              <ThemedText type="title" style={styles.lessonTitle}>{next.title}</ThemedText>
-              <ThemedText type="small" themeColor="mutedForeground" style={styles.xp}>{tomorrow ? 'Opens tomorrow' : `${String(next.xp)} XP`}</ThemedText>
-            </View>
-            <LessonArt courseId={courseId} num={next.num} size={48} />
-          </View>
+        <AtlasScene
+          id="up-next"
+          accent={accent}
+          width={width}
+          line={line}
+          expression={tomorrow || homework ? 'proud' : 'happy'}
+          object={homework ? <WorkArt work={homework} size={SCENE_OBJECT} /> : <CourseMark id={courseId} size={SCENE_OBJECT} />}
+        />
+        <RiseIn delay={220} style={styles.words}>
+          <ThemedText type="title" maxFontSizeMultiplier={2} style={styles.center}>{homework?.a.title ?? next?.title}</ThemedText>
+          {homework ? <DueLine work={homework} now={now} center /> : (
+            <ThemedText type="body" themeColor="mutedForeground" style={styles.center}>
+              {tomorrow
+                ? `Lesson ${String(next?.num)} opens tomorrow`
+                : `${getCourseById(courseId)?.title ?? 'Your course'}, lesson ${String(next?.num)}`}
+            </ThemedText>
+          )}
         </RiseIn>
       </View>
       <View style={styles.footer}>
         <RiseIn delay={320}>
-          {tomorrow ? (
-            <View style={styles.tomorrow}>
-              <SlabButton label="Done for today" tone="neutral" full onPress={notNow} />
-              <SlabButton label="Keep going with Pro" tone="premium" full onPress={() => router.replace('/onboarding?step=paywall' as never)} />
-            </View>
-          ) : (<>
-          <SlabButton label={label} full onPress={start} accessibilityLabel={`Start lesson ${String(next.num)}, ${next.title}`} />
-          <SpringPressable onPress={notNow} style={styles.later} accessibilityRole="button" accessibilityLabel="Not now">
-            <ThemedText type="bodyMedium" themeColor="mutedForeground">Not now</ThemedText>
-          </SpringPressable>
-          </>)}
+          {homework ? (
+            <SlabButton label="Go to my class" tone="neutral" full onPress={() => { stopped.current = true; router.replace('/classwork'); }} />
+          ) : tomorrow ? (
+            <SlabButton label="Done for today" tone="neutral" full onPress={notNow} />
+          ) : (
+            <SlabButton
+              label={reduced ? 'Next lesson' : `Next lesson in ${String(left)}`}
+              tone="neutral"
+              full
+              onPress={start}
+              accessibilityLabel={`Start lesson ${String(next?.num)}, ${next?.title ?? ''}`}
+            />
+          )}
+          {tomorrow && !homework ? (
+            <SpringPressable onPress={() => { router.replace('/onboarding?step=paywall' as never); }} style={styles.later} accessibilityRole="button">
+              <PremiumText type="bodyMedium">Keep going with Pro</PremiumText>
+            </SpringPressable>
+          ) : (
+            <SpringPressable onPress={notNow} style={styles.later} accessibilityRole="button">
+              <ThemedText type="bodyMedium" themeColor="mutedForeground">Not now</ThemedText>
+            </SpringPressable>
+          )}
         </RiseIn>
       </View>
     </SafeAreaView>
@@ -168,15 +182,9 @@ export default function UpNext() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  content: { flex: 1, justifyContent: 'center', paddingHorizontal: Spacing.four, gap: Spacing.three },
-  head: { alignItems: 'center' },
-  kicker: { textAlign: 'center' },
-  title: { textAlign: 'center', marginTop: Spacing.one },
-  card: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, padding: Spacing.three, borderRadius: Radius.lg, borderWidth: 1 },
-  cardText: { flex: 1 },
-  lessonTitle: { fontSize: FontSize.titleSm, marginTop: 2 },
-  xp: { marginTop: Spacing.one },
-  footer: { paddingHorizontal: Spacing.four, paddingBottom: Spacing.four },
-  tomorrow: { gap: Spacing.two },
-  later: { alignItems: 'center', paddingVertical: 11, marginTop: Spacing.one },
+  content: { flex: 1, justifyContent: 'center', gap: Spacing.two },
+  words: { paddingHorizontal: Spacing.four, gap: Spacing.one },
+  center: { textAlign: 'center' },
+  footer: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', paddingHorizontal: Spacing.three, paddingBottom: Spacing.three },
+  later: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: Spacing.one },
 });

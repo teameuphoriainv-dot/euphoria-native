@@ -161,7 +161,7 @@ export type AuthResult =
  */
 function authMessage(raw: string | undefined): string {
   const m = (raw ?? '').toLowerCase();
-  if (m.includes('invalid login credentials')) return 'That email and password do not match.';
+  if (m.includes('invalid login credentials')) return 'That login and password do not match.';
   if (m.includes('already registered') || m.includes('already exists'))
     return 'That email already has an account. Try signing in instead.';
   if (m.includes('email not confirmed'))
@@ -208,11 +208,19 @@ export async function signUpWithEmail(email: string, password: string): Promise<
   return { ok: true, needsConfirmation: data.session === null };
 }
 
-/** Sign in to an existing account. A session here always means a session. */
+/** Accounts a teacher makes have a username and no email. The website saves them under this ending. */
+const MADE_BY_TEACHER = '@euphoria.local';
+/** What someone typed, as the address their account is saved under. */
+export const signInAddress = (typed: string): string => {
+  const text = typed.trim();
+  return text.includes('@') ? text : `${text.toLowerCase()}${MADE_BY_TEACHER}`;
+};
+
+/** Sign in to an existing account, by email or by the username a teacher gave out. */
 export async function signInWithEmail(email: string, password: string): Promise<AuthResult> {
   const sb = supabase();
   if (!sb) return OFF;
-  const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
+  const { error } = await sb.auth.signInWithPassword({ email: signInAddress(email), password });
   if (error) return { ok: false, message: authMessage(error.message) };
   return { ok: true, needsConfirmation: false };
 }

@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { ITEM_ART } from '@/lib/item-art';
 import { achievementById, isEarned, type AchievementState } from '@/lib/achievements';
+import { useClasswork } from '@/lib/classwork';
 import { useApp } from '@/lib/store';
 
 import { SlabButton } from '@/components/ui/button';
@@ -93,6 +94,7 @@ const PLAY_ROWS: Row[] = [
 ];
 
 const SETTINGS_ROWS: Row[] = [
+  { icon: 'gradCap', label: 'My class', route: '/classwork' },
   { icon: 'you', label: 'Account', route: '/settings/account' },
   { icon: 'bell', label: 'Notifications', route: '/settings/notifications' },
   { icon: 'trophy', label: 'Euphoria Pro', accent: true, route: '/onboarding?step=paywall' },
@@ -114,6 +116,7 @@ export default function You() {
   const { fontScale } = useWindowDimensions();
   const usesLargePlanLayout = fontScale >= 1.8;
   const router = useRouter();
+  const classworkDue = useClasswork((s) => s.view?.todo.length ?? 0);
   const xp = useApp((s) => s.xp);
   const streak = useApp((s) => s.streakNow().streak);
   const bestStreak = useApp((s) => s.bestStreak ?? 0);
@@ -549,6 +552,7 @@ export default function You() {
                 <View style={[styles.settingRow, i < SETTINGS_ROWS.length - 1 && { borderBottomColor: theme.border, borderBottomWidth: StyleSheet.hairlineWidth }]}>
                   <UIcon name={s.icon} size={20} color={s.accent ? theme.iconLilac : theme.mutedForeground} />
                   <ThemedText type="bodyMedium" style={{ flex: 1, color: s.accent ? theme.iconLilac : theme.text }}>{s.label}</ThemedText>
+                  {s.route === '/classwork' && classworkDue > 0 && <ThemedText type="small" themeColor="mutedForeground">{`${String(classworkDue)} to do`}</ThemedText>}
                 </View>
               </SpringPressable>
             ))}

@@ -47,9 +47,10 @@ const PART_LABEL: Record<SegmentKind, string> = { learn: 'Learn', vocab: 'Vocab'
 const HERO_RING_TRACK = 'rgba(255,255,255,0.25)';
 
 /** The one thing Atlas says. Every line is true of the state it is shown in. */
-function atlasLine(s: { lessons: number; today: number; streak: number; repairing: boolean; finished: boolean; waiting: boolean }): { line: string; face: AtlasExpression } {
+function atlasLine(s: { lessons: number; today: number; streak: number; repairing: boolean; finished: boolean; waiting: boolean; closed: boolean }): { line: string; face: AtlasExpression } {
   if (s.finished) return { line: 'You finished the whole course!', face: 'proud' };
   if (s.lessons === 0) return { line: "Let's start here.", face: 'happy' };
+  if (s.closed) return { line: 'Your teacher closed this one for now.', face: 'watching' };
   if (s.waiting) return { line: 'Nice work! Your next lesson opens tomorrow.', face: 'proud' };
   if (s.today > 0) return { line: 'Nice work today. One more?', face: 'happy' };
   if (s.repairing) return { line: "Let's win your streak back.", face: 'watching' };
@@ -133,9 +134,11 @@ export default function Home() {
 
   const finished = next === null && doneInCourse > 0;
   // Today's free lesson is done and the next one is not classwork: say so, and offer something open.
-  const waiting = !useEntitlement('lesson', next ? lessonKey(activeCourseId, next.num) : undefined).ok && next !== null;
+  const access = useEntitlement('lesson', next ? lessonKey(activeCourseId, next.num) : undefined);
+  const closed = !access.ok && access.reason === 'closed-by-teacher';
+  const waiting = !access.ok && !closed && next !== null;
   const { line, face } = atlasLine({
-    lessons: completedLessons.length, today: lessonsToday, streak, repairing: !!repairLost, finished, waiting,
+    lessons: completedLessons.length, today: lessonsToday, streak, repairing: !!repairLost, finished, waiting, closed,
   });
 
   return (
@@ -181,7 +184,9 @@ export default function Home() {
                 </View>
               )}
             </RiseIn>
-            {next && waiting ? (
+            {next && closed ? (
+              <SlabButton label="See my class" tone="neutral" full onPress={() => router.push('/classwork')} />
+            ) : next && waiting ? (
               <View style={styles.waiting}>
                 <SlabButton label="Play a game" tone="neutral" full onPress={() => router.push('/(tabs)/games' as never)} />
                 <SpringPressable onPress={() => router.push('/onboarding?step=paywall')} style={styles.waitingPro} accessibilityRole="button" accessibilityLabel="Keep learning today with Pro">

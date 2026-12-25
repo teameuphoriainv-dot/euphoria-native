@@ -41,12 +41,14 @@ export type Feature = 'lesson' | 'atlas' | 'options';
 export type Refusal =
   | { ok: true }
   | { ok: false; reason: 'daily-lesson' }
+  /** The student's own teacher closed it. Money does not open it, so nothing may offer Pro here. */
+  | { ok: false; reason: 'closed-by-teacher' }
   | { ok: false; reason: 'count-limit'; feature: Feature; used: number; limit: number };
 
 /** Exactly what the rule reads, so a screen can hand over primitives instead of the whole store. */
 export type EntitlementState = Pick<
   AppState,
-  'isPro' | 'freeLessonDay' | 'completedLessons' | 'classworkLessons' | 'atlasAsked' | 'derivativeTrades'
+  'isPro' | 'freeLessonDay' | 'completedLessons' | 'classworkLessons' | 'closedLessons' | 'atlasAsked' | 'derivativeTrades'
 >;
 
 export const tier = (s: Pick<AppState, 'isPro'>): Tier => (s.isPro ? 'pro' : 'free');
@@ -64,6 +66,7 @@ export function entitled(s: EntitlementState, f: Feature, lesson?: string, today
       ? { ok: true }
       : { ok: false, reason: 'count-limit', feature: f, used: s.derivativeTrades, limit: PRO_DERIVATIVE_PREVIEW };
   }
+  if (f === 'lesson' && lesson !== undefined && s.closedLessons.includes(lesson)) return { ok: false, reason: 'closed-by-teacher' };
   if (s.isPro) return { ok: true };
   if (f === 'atlas') {
     return s.atlasAsked < FREE_ATLAS_MESSAGES
@@ -91,11 +94,12 @@ export const useEntitlement = (f: Feature, lesson?: string): Refusal => {
   const freeLessonDay = useApp((s) => s.freeLessonDay);
   const completedLessons = useApp((s) => s.completedLessons);
   const classworkLessons = useApp((s) => s.classworkLessons);
+  const closedLessons = useApp((s) => s.closedLessons);
   const atlasAsked = useApp((s) => s.atlasAsked);
   const derivativeTrades = useApp((s) => s.derivativeTrades);
   const today = useDayKey();
   return useMemo(
-    () => entitled({ isPro, freeLessonDay, completedLessons, classworkLessons, atlasAsked, derivativeTrades }, f, lesson, today),
-    [isPro, freeLessonDay, completedLessons, classworkLessons, atlasAsked, derivativeTrades, f, lesson, today],
+    () => entitled({ isPro, freeLessonDay, completedLessons, classworkLessons, closedLessons, atlasAsked, derivativeTrades }, f, lesson, today),
+    [isPro, freeLessonDay, completedLessons, classworkLessons, closedLessons, atlasAsked, derivativeTrades, f, lesson, today],
   );
 };

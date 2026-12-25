@@ -292,7 +292,9 @@ export type AppState = {
   freeLessonDay: string;
   /** `lessonKey`s a teacher has set for this student and that are still to do. Never use up the free lesson. */
   classworkLessons: string[];
-  setClassworkLessons: (keys: string[]) => void;
+  /** `lessonKey`s this student's teacher has closed for now. Pro does not open these. */
+  closedLessons: string[];
+  setClassworkLessons: (open: string[], closed: string[]) => void;
 
   /**
    * Where the learner is inside a lesson they have not finished, or null.
@@ -783,10 +785,11 @@ export const useApp = create<AppState>()(
       lessonsToday: 0,
       freeLessonDay: '',
       classworkLessons: [],
-      setClassworkLessons: (keys) =>
-        set((s) => (keys.length === s.classworkLessons.length && keys.every((k, i) => k === s.classworkLessons[i])
+      closedLessons: [],
+      setClassworkLessons: (open, closed) =>
+        set((s) => (open.join() === s.classworkLessons.join() && closed.join() === s.closedLessons.join()
           ? s
-          : { classworkLessons: keys })),
+          : { classworkLessons: open, closedLessons: closed })),
       lessonResume: null,
       lessonSegments: {},
       coins: 0,
@@ -1471,7 +1474,7 @@ export const useApp = create<AppState>()(
       deleteProfile: () =>
         set({
           xp: 0, weeklyXp: 0, weekStart: '', lastGameDay: '', following: [], streak: 0,
-          bestStreak: 0, completedLessons: [], lessonResume: null, lessonSegments: {}, minutesToday: 0, lessonsToday: 0, lastActiveDay: '', classworkLessons: [],
+          bestStreak: 0, completedLessons: [], lessonResume: null, lessonSegments: {}, minutesToday: 0, lessonsToday: 0, lastActiveDay: '', classworkLessons: [], closedLessons: [],
           readPosts: [], dailyPick: null, cash: STARTING_CASH, positions: {}, costBasis: {},
           valueHistory: [], derivativeTrades: 0, derivatives: [], pendingRewards: [],
           rewardsEarned: 0, watchlist: [],
@@ -1541,7 +1544,7 @@ export const useApp = create<AppState>()(
         }
       },
       // only persist data, not the action fns / derived getters
-      partialize: (s) => ({ signedIn: s.signedIn, xp: s.xp, streak: s.streak, bestStreak: s.bestStreak, completedLessons: s.completedLessons, lessonResume: s.lessonResume, lessonSegments: s.lessonSegments, minutesToday: s.minutesToday, lessonsToday: s.lessonsToday, freeLessonDay: s.freeLessonDay, classworkLessons: s.classworkLessons, coins: s.coins, themePref: s.themePref, avatarId: s.avatarId, titleId: s.titleId, bannerId: s.bannerId, gameBest: s.gameBest, lastWeekResolved: s.lastWeekResolved, lastWeekOutcome: s.lastWeekOutcome, pendingTierUp: s.pendingTierUp, inventory: s.inventory, doubleXpUntil: s.doubleXpUntil, streakFreezes: s.streakFreezes, streakRepair: s.streakRepair, freezeMilestoneRun: s.freezeMilestoneRun, hints: s.hints, hearts: s.hearts, heartsDay: s.heartsDay, equipped: s.equipped, lastActiveDay: s.lastActiveDay, activeCourseId: s.activeCourseId, readPosts: s.readPosts, dailyPick: s.dailyPick, profile: s.profile, weeklyXp: s.weeklyXp, weekStart: s.weekStart, lastGameDay: s.lastGameDay, guidesDay: s.guidesDay, guidesToday: s.guidesToday, following: s.following, isPro: s.isPro, specialOfferSeenAt: s.specialOfferSeenAt, trialRewardSeenAt: s.trialRewardSeenAt, atlasTour: s.atlasTour, billingIssue: s.billingIssue, atlasAsked: s.atlasAsked, cash: s.cash, positions: s.positions,
+      partialize: (s) => ({ signedIn: s.signedIn, xp: s.xp, streak: s.streak, bestStreak: s.bestStreak, completedLessons: s.completedLessons, lessonResume: s.lessonResume, lessonSegments: s.lessonSegments, minutesToday: s.minutesToday, lessonsToday: s.lessonsToday, freeLessonDay: s.freeLessonDay, classworkLessons: s.classworkLessons, closedLessons: s.closedLessons, coins: s.coins, themePref: s.themePref, avatarId: s.avatarId, titleId: s.titleId, bannerId: s.bannerId, gameBest: s.gameBest, lastWeekResolved: s.lastWeekResolved, lastWeekOutcome: s.lastWeekOutcome, pendingTierUp: s.pendingTierUp, inventory: s.inventory, doubleXpUntil: s.doubleXpUntil, streakFreezes: s.streakFreezes, streakRepair: s.streakRepair, freezeMilestoneRun: s.freezeMilestoneRun, hints: s.hints, hearts: s.hearts, heartsDay: s.heartsDay, equipped: s.equipped, lastActiveDay: s.lastActiveDay, activeCourseId: s.activeCourseId, readPosts: s.readPosts, dailyPick: s.dailyPick, profile: s.profile, weeklyXp: s.weeklyXp, weekStart: s.weekStart, lastGameDay: s.lastGameDay, guidesDay: s.guidesDay, guidesToday: s.guidesToday, following: s.following, isPro: s.isPro, specialOfferSeenAt: s.specialOfferSeenAt, trialRewardSeenAt: s.trialRewardSeenAt, atlasTour: s.atlasTour, billingIssue: s.billingIssue, atlasAsked: s.atlasAsked, cash: s.cash, positions: s.positions,
       // Read from the module map, NOT from `s.marks`. `setMark` writes to the map (it cannot touch
       // the store without a cycle), so the state field is only ever a persistence mirror — reading
       // `s.marks` here would save the marks the app STARTED with and quietly discard every quote

@@ -25,6 +25,7 @@ import '@/lib/notifications';
 // Group so the widget process can render them. Without this the widget renders zeros forever and
 // nothing errors — the failure is silent by construction.
 import '@/lib/widget';
+import { startClassworkSync } from '@/lib/classwork';
 import { refreshEntitlement } from '@/lib/purchases';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -102,6 +103,9 @@ function RootLayout() {
   useEffect(() => {
     void refreshEntitlement();
   }, []);
+
+  // Sends lessons finished offline and reads what a teacher has set. Does nothing when signed out.
+  useEffect(() => startClassworkSync(), []);
 
   /*
    * 17b funnel: the return steps, which are the ones that decide retention. `install` is NOT sent

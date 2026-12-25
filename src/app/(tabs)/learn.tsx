@@ -397,7 +397,10 @@ export default function Learn() {
    */
   const [gate, setGate] = useState<Refusal | null>(null);
   // Today's free lesson is done and the current stop is not classwork: it opens tomorrow.
-  const opensTomorrow = !useEntitlement('lesson', currentLesson ? lessonKey(trailCourseId, currentLesson.num) : undefined).ok && !!currentLesson;
+  const access = useEntitlement('lesson', currentLesson ? lessonKey(trailCourseId, currentLesson.num) : undefined);
+  const closedByTeacher = !access.ok && access.reason === 'closed-by-teacher';
+  const opensTomorrow = !access.ok && !closedByTeacher && !!currentLesson;
+  const closedLessons = useApp((s) => s.closedLessons);
   // A tap on a locked node answers "not yet": shake + haptic, and its title briefly says why.
   const [nudge, setNudge] = useState<{ index: number; n: number } | null>(null);
   useEffect(() => {
@@ -416,6 +419,11 @@ export default function Learn() {
    */
   const openLesson = (num: number) => {
     const refusal = entitled(useApp.getState(), 'lesson', lessonKey(trailCourseId, num));
+    if (!refusal.ok && refusal.reason === 'closed-by-teacher') {
+      const index = lessons.findIndex((l) => l.num === num);
+      setNudge((cur) => ({ index, n: (cur?.n ?? 0) + 1 }));
+      return;
+    }
     if (!refusal.ok) {
       setGate(refusal);
       return;
@@ -766,10 +774,13 @@ export default function Learn() {
                               numberOfLines={3}
                               maxFontSizeMultiplier={1.4}
                               style={[styles.nodeTitle, labelLeft && styles.nodeTitleLeft, { color: active ? theme.text : theme.mutedForeground }, locked && styles.lockedTitle]}>
-                              {nudge?.index === lessonIndex ? 'Finish the lesson before this one' : lesson.title}
+                              {nudge?.index === lessonIndex ? (closedLessons.includes(nodeId) ? 'Your teacher closed this one for now' : 'Finish the lesson before this one') : lesson.title}
                             </ThemedText>
                             {active && opensTomorrow && (
                               <ThemedText type="smallBold" maxFontSizeMultiplier={1.4} style={[labelLeft && styles.nodeTitleLeft, { color: theme.iconLilac }]}>Opens tomorrow</ThemedText>
+                            )}
+                            {active && closedByTeacher && (
+                              <ThemedText type="smallBold" maxFontSizeMultiplier={1.4} style={[labelLeft && styles.nodeTitleLeft, { color: theme.iconLilac }]}>Closed by your teacher</ThemedText>
                             )}
                           </View>
                         </View>
@@ -793,6 +804,14 @@ export default function Learn() {
                 <ThemedText type="small" themeColor="mutedForeground">{`Lesson ${String(currentLesson.num)} opens tomorrow`}</ThemedText>
               </View>
               <SlabButton label="Go Pro" tone="premium" accessibilityLabel="Go Pro to keep learning today" onPress={() => router.push('/onboarding?step=paywall')} />
+            </View>
+          ) : closedByTeacher ? (
+            <View style={styles.tomorrowRow}>
+              <View style={styles.flexOne}>
+                <ThemedText type="bodyMedium">{`Lesson ${String(currentLesson.num)} is closed for now`}</ThemedText>
+                <ThemedText type="small" themeColor="mutedForeground">Your teacher will open it again</ThemedText>
+              </View>
+              <SlabButton label="My class" tone="neutral" onPress={() => router.push('/classwork')} />
             </View>
           ) : (
           <SlabButton

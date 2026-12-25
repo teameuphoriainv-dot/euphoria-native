@@ -37,6 +37,7 @@ import { Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { feedback } from '@/lib/feedback';
 import { deleteServerAccount } from '@/lib/auth';
+import { forgetClasswork } from '@/lib/classwork';
 import { setAnalyticsConsent } from '@/lib/analytics';
 import { SlabButton } from '@/components/ui/button';
 import {
@@ -289,6 +290,7 @@ function AccountSection({ forceBillingIssue = false }: { forceBillingIssue?: boo
                       // Local data goes regardless. Somebody who asked to be forgotten must not be
                       // left with their progress intact because a network call failed.
                       useApp.getState().deleteProfile();
+                      forgetClasswork();
                       return Promise.all([
                         applyDailyNudge(false),
                         applyWinBack(false),

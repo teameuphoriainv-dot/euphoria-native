@@ -66,6 +66,10 @@ function copyFor(refusal: Refusal): { lead: string; accentTail: string; body: st
       why: 'Why one lesson a day?',
     };
   }
+  // Screens say this one themselves and never open the sheet: there is nothing here to sell.
+  if (refusal.reason === 'closed-by-teacher') {
+    return { lead: 'Your teacher', accentTail: 'closed this', body: 'It is closed for now.', why: '' };
+  }
   if (refusal.feature === 'atlas') {
     return {
       lead: 'Atlas needs',

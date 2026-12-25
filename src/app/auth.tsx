@@ -71,7 +71,7 @@ export default function Auth() {
    * somewhere else the moment a step moves. Anything else (the entry gate, a returning user
    * signing back in) keeps the original destination.
    */
-  const params = useLocalSearchParams<{ next?: string }>();
+  const params = useLocalSearchParams<{ next?: string; mode?: string }>();
   const backToPaywall = params.next === 'paywall';
   /*
    * `firstRun=1` RIDES BACK WITH THE PAYWALL RETURN, and without it /start was unreachable.
@@ -108,7 +108,9 @@ export default function Auth() {
   const [password, setPassword] = useState('');
   const emailRef = useRef<TextInput>(null);
   const passwordRef = useRef<TextInput>(null);
-  const [mode, setMode] = useState<'signup' | 'signin'>('signup');
+  // `?mode=signin` comes from the classwork page, where the student already has a login.
+  const [mode, setMode] = useState<'signup' | 'signin'>(params.mode === 'signin' ? 'signin' : 'signup');
+  const emailLabel = mode === 'signin' && AUTH_ENABLED ? 'Email or username' : 'Email';
   const [pending, setPending] = useState(false);
   /** A non-error message, e.g. "check your inbox". Kept apart from authError so a success is not
    *  painted in the destructive colour. */
@@ -188,7 +190,7 @@ export default function Auth() {
     }
     const e = email.trim();
     if (!e || !password) {
-      setAuthError('Enter an email address and a password.');
+      setAuthError(mode === 'signup' ? 'Enter an email address and a password.' : 'Enter your email or username, and your password.');
       return;
     }
     if (mode === 'signup' && password.length < PASSWORD_MIN) {
@@ -259,6 +261,10 @@ export default function Auth() {
     const e = email.trim();
     if (!e) {
       setAuthError('Enter your email address first, then tap this again.');
+      return;
+    }
+    if (!e.includes('@')) {
+      setAuthError('Your teacher made this login. Ask them for a new password.');
       return;
     }
     setAuthError(null);
@@ -365,7 +371,7 @@ export default function Auth() {
               * why-not-free.tsx in C103. Supabase now proves identity, but the learning state still
               * lives in the persisted app store, so account copy must not imply cross-device sync.
               */}
-            <ThemedText type="body" themeColor="mutedForeground" style={styles.sub}>{AUTH_ENABLED ? 'Your account lets you sign in. Progress stays on this device.' : 'Your progress stays on this device.'}</ThemedText>
+            <ThemedText type="body" themeColor="mutedForeground" style={styles.sub}>{AUTH_ENABLED ? 'Your progress is saved on this device. If you join a class, your teacher sees the lessons you finish.' : 'Your progress stays on this device.'}</ThemedText>
           </View>
         </RiseIn>
 
@@ -427,8 +433,9 @@ export default function Auth() {
             ref={emailRef}
             value={email}
             onChangeText={setEmail}
-            placeholder="Email"
-            accessibilityLabel="Email"
+            // Teachers hand out usernames, so signing in takes either. Making an account needs an email.
+            placeholder={emailLabel}
+            accessibilityLabel={emailLabel}
             placeholderTextColor={theme.mutedForeground}
             keyboardType="email-address"
             autoCapitalize="none"
