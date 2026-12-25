@@ -63,7 +63,7 @@ export function HookOpener({ spec, onComplete, onFooterHeight }: {
 
         <Animated.View
           entering={visualEntrance}
-          style={[styles.visualStage, { backgroundColor: 'rgba(255,255,255,0.03)', borderColor: theme.primary + '24' }]}>
+          style={[styles.visualStage, tight && styles.visualTight, { backgroundColor: 'rgba(255,255,255,0.03)', borderColor: theme.primary + '24' }]}>
           {spec.visual ? <LessonVisual visual={spec.visual} bare onExplain={onExplain} /> : null}
           {!spec.visual && spec.chartSvg ? (
             <AuthoredSvg xml={spec.chartSvg} label={spec.visualDescription || spec.title} />
@@ -115,6 +115,7 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderRadius: Radius.lg,
   },
+  visualTight: { padding: 8 },
   outcome: { width: '100%', flexDirection: 'row', alignItems: 'center', gap: 12 },
   says: { flex: 1 },
   /* The deck footer's own geometry (card-deck.tsx), so Begin, Got it and Continue share one lane. */

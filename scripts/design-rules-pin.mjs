@@ -66,7 +66,6 @@ assert.ok(!/def\?\.kind === 'reveal' \? guide/.test(ob),
   'onboarding: the reveal says "your path is ready" twice, once as its title and once in a bubble with no Atlas over it');
 assert.match(ob, /<DoubleItStep ctl=\{tryCtl\} atlas=\{guide\}/, 'onboarding: the try step lost its verdict guide');
 assert.match(ob, /case 'try':\s*return <DoubleItStep ctl=\{tryCtl\} atlas=\{guide\}/, 'onboarding: the try step lost its guide slot');
-assert.match(ob, /def\?\.kind === 'reveal' \? guide : null/, 'onboarding: the reveal lost its guide');
 
 /*
  * RULE 6 again, in the LESSON: the deck card and the floating Ask-Atlas button (S2 + K0 reviews,

@@ -83,7 +83,9 @@ requires(warmup, /First, a quick check on what you have already covered\./, 'les
 // web behaviour instead of the rejected one.
 requires(reveal, /withTiming\(isOpen \? 1 : 0, \{ duration: (?:280|Duration\.base)/, 'tap-reveal cards must cross-fade over the web 280ms');
 forbids(reveal, /rotateY/, 'tap-reveal cards must not flip on the Y axis (owner rejected it, c499b09)');
-requires(reveal, /minHeight: 210/, 'tap-reveal cards must keep the web 210px minimum height');
+// Was the web's 210px minimum. Changed on purpose 2026-12-24: these steps have four or five cards, so at least two
+// closed ones and Continue sat below the screen on every phone. tap-reveal-parity-regression.mjs has the same reason.
+requires(reveal, /card: \{\s*minHeight: 92,/, 'closed tap-reveal cards must stay one line tall so all of them fit one screen');
 // The owner asked on 2026-09-28 for Match the Pairs to go side by side: the old phone stack put
 // every match below every term at a fixed 90pt, so matches sat below the fold. These two lines
 // used to pin that stack (`cols: { flexDirection: 'column'`) and the fixed `height: 90`.
