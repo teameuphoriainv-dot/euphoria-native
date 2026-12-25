@@ -23,6 +23,7 @@
  * RULE FOR THIS FILE: no control ships unless it changes real state. A toggle that writes nothing
  * is the dead button this app is trying to delete.
  */
+import Constants from 'expo-constants';
 import { router, useLocalSearchParams } from 'expo-router';
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
@@ -33,13 +34,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AmbientBackground } from '@/components/ambient-background';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
-import { Radius, Spacing, FontSize } from '@/constants/theme';
+import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { feedback } from '@/lib/feedback';
 import { deleteServerAccount } from '@/lib/auth';
 import { forgetClasswork } from '@/lib/classwork';
 import { setAnalyticsConsent } from '@/lib/analytics';
 import { SlabButton } from '@/components/ui/button';
+import { Panel } from '@/components/ui/panel';
 import {
   applyDailyNudge,
   applyMarketAlert,
@@ -70,12 +72,11 @@ const GOALS = [
 ];
 
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  const theme = useTheme();
+function Section({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
     <View style={styles.section}>
-      <ThemedText type="label" themeColor="mutedForeground">{title}</ThemedText>
-      <View style={[styles.group, { backgroundColor: theme.card, borderColor: theme.border }]}>{children}</View>
+      {title ? <ThemedText type="heading" accessibilityRole="header">{title}</ThemedText> : null}
+      <Panel style={styles.group}>{children}</Panel>
     </View>
   );
 }
@@ -102,6 +103,7 @@ function Row({
       <ThemedText type="body" style={danger ? { color: theme.destructive } : undefined}>{label}</ThemedText>
       <View style={styles.rowRight}>
         {children ?? (!!value && <ThemedText type="small" themeColor="mutedForeground">{value}</ThemedText>)}
+        {onPress && !danger ? <UIcon name="chevronRight" size={14} color={theme.mutedForeground} strokeWidth={2.4} /> : null}
       </View>
     </View>
   );
@@ -173,7 +175,7 @@ function AccountSection({ forceBillingIssue = false }: { forceBillingIssue?: boo
     <>
       {/* Plan status first — 5/5 of the reference apps put it at the top of settings. Ours also
           states what is LEFT, because a plan row that only says "Free" answers the wrong question. */}
-      <Section title="PLAN">
+      <Section title="Plan">
         {/* 17e — the billing-retry message, ABOVE the status row because it outranks it.
             Apple is retrying a payment. Access stays open for a window (see BILLING_RETRY_GRACE_DAYS
             in lib/purchases), but only the user can fix the card, so keeping quiet wastes the window.
@@ -238,7 +240,7 @@ function AccountSection({ forceBillingIssue = false }: { forceBillingIssue?: boo
         )}
       </Section>
 
-      <Section title="PROFILE">
+      <Section title="Profile">
         <Row label="Name" value={name ?? 'Not set'} />
         {/*
           * DELETE PROFILE — App Store Guideline 5.1.1(v): an app that supports account creation must
@@ -318,7 +320,7 @@ function AccountSection({ forceBillingIssue = false }: { forceBillingIssue?: boo
       </Section>
 
       {__DEV__ && (
-        <Section title="DEVELOPER">
+        <Section title="Developer">
           <ToggleRow
             label="Euphoria Pro"
             sub="Flips the real entitlement. Dev builds only."
@@ -329,14 +331,14 @@ function AccountSection({ forceBillingIssue = false }: { forceBillingIssue?: boo
         </Section>
       )}
 
-      <Section title="SUPPORT">
+      <Section title="Support">
         <Row label="Privacy Policy" onPress={() => void Linking.openURL('https://euphoriainv.com/privacy').catch(() => undefined)} />
         <Row label="Terms of Use" onPress={() => void Linking.openURL('https://euphoriainv.com/terms').catch(() => undefined)} />
         {/* Attribution the free logo tiers require (ticker-logo.tsx). */}
         <Row label="Company logos by Elbstream" onPress={() => void Linking.openURL('https://elbstream.com/logos').catch(() => undefined)} last />
       </Section>
 
-      <Section title="SESSION">
+      <Section>
         <Row
           label="Sign out"
           danger
@@ -368,7 +370,7 @@ function AccountSection({ forceBillingIssue = false }: { forceBillingIssue?: boo
         />
       </Section>
       <ThemedText type="small" themeColor="mutedForeground" style={[styles.version, { color: theme.mutedForeground }]}>
-        Euphoria 1.0.0
+        {`Euphoria ${Constants.expoConfig?.version ?? ''}`.trim()}
       </ThemedText>
     </>
   );
@@ -443,7 +445,7 @@ function NotificationsSection() {
 
   return (
     <>
-    <Section title="DAILY NUDGE">
+    <Section title="Reminders">
       {access === 'blocked' && (
         <View style={[styles.notifBlocked, { borderBottomColor: theme.border }]}>
           <View style={styles.rowText}>
@@ -470,7 +472,7 @@ function NotificationsSection() {
       </Row>
     </Section>
     {__DEV__ && (
-      <Section title="DEVELOPER">
+      <Section title="Developer">
         {/* Proves delivery on a real phone. The queued list in the Metro log only proves scheduling. */}
         <Row
           label="Send a test notification in 5 seconds"
@@ -510,75 +512,7 @@ function PreferencesSection() {
 
   return (
     <>
-    <Section title="PRIVACY">
-      <ToggleRow
-        label="Share app analytics"
-        sub="Sends pseudonymous feature-use events to PostHog. No name, email, ads, or screen recording."
-        value={analyticsOptIn}
-        onValueChange={(value) => {
-          setProfile({ analyticsOptIn: value });
-          void setAnalyticsConsent(value);
-        }}
-        last
-      />
-    </Section>
-    <Section title="DIAGNOSTICS">
-      {/*
-        * A JS-thread frame counter, off by default and NOT persisted, so it cannot survive a
-        * relaunch into a real user's session. It exists because every performance number in this
-        * repo was measured in the simulator and the app is reported laggy on real hardware, where
-        * there is no profiler and console.log does not reach the syslog. Turn it on, use the app,
-        * screenshot the number.
-        */}
-      <SpringPressable
-        onPress={() => { setPerfHud(!perfHud); }}
-        accessibilityRole="switch"
-        accessibilityState={{ checked: perfHud }}
-        accessibilityLabel="Performance overlay"
-      >
-        <View style={styles.row}>
-          <View style={styles.rowText}>
-            <ThemedText type="body">Performance overlay</ThemedText>
-            <ThemedText type="small" themeColor="mutedForeground">
-              Shows frames per second and the worst frame. Resets when the app restarts.
-            </ThemedText>
-          </View>
-          {perfHud ? <UIcon name="check" size={20} color={theme.primary} strokeWidth={3} /> : null}
-        </View>
-      </SpringPressable>
-    </Section>
-    <Section title="APPEARANCE">
-      {THEMES.map((t, i) => {
-        const on = themePref === t.key;
-        return (
-          <SpringPressable
-            key={t.key}
-            onPress={() => setThemePref(t.key)}
-            accessibilityRole="radio"
-            accessibilityState={{ selected: on }}
-            accessibilityLabel={`${t.label}, ${t.sub}`}
-          >
-            <View
-              style={[
-                styles.row,
-                i < THEMES.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: theme.border },
-              ]}
-            >
-              <View style={styles.rowText}>
-                <ThemedText type="body">{t.label}</ThemedText>
-                <ThemedText type="small" themeColor="mutedForeground">{t.sub}</ThemedText>
-              </View>
-              {on ? <UIcon name="check" size={20} color={theme.primary} strokeWidth={3} /> : null}
-            </View>
-          </SpringPressable>
-        );
-      })}
-    </Section>
-    <Section title="SOUND & HAPTICS">
-      <ToggleRow label="Sound effects" sub="Chimes for answers and rewards." value={soundOn} onValueChange={(v) => setProfile({ soundOn: v })} />
-      <ToggleRow label="Haptics" sub="Taps you feel on buttons, answers and rewards." value={hapticsOn} onValueChange={(v) => setProfile({ hapticsOn: v })} last />
-    </Section>
-    <Section title="DAILY GOAL">
+    <Section title="Daily goal">
       {GOALS.map((g, i) => {
         const on = dailyMinutes === g.minutes;
         return (
@@ -605,6 +539,74 @@ function PreferencesSection() {
         );
       })}
     </Section>
+    <Section title="Sound and haptics">
+      <ToggleRow label="Sound effects" sub="Chimes for answers and rewards." value={soundOn} onValueChange={(v) => setProfile({ soundOn: v })} />
+      <ToggleRow label="Haptics" sub="Taps you feel on buttons, answers and rewards." value={hapticsOn} onValueChange={(v) => setProfile({ hapticsOn: v })} last />
+    </Section>
+    <Section title="Appearance">
+      {THEMES.map((t, i) => {
+        const on = themePref === t.key;
+        return (
+          <SpringPressable
+            key={t.key}
+            onPress={() => setThemePref(t.key)}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: on }}
+            accessibilityLabel={`${t.label}, ${t.sub}`}
+          >
+            <View
+              style={[
+                styles.row,
+                i < THEMES.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: theme.border },
+              ]}
+            >
+              <View style={styles.rowText}>
+                <ThemedText type="body">{t.label}</ThemedText>
+                <ThemedText type="small" themeColor="mutedForeground">{t.sub}</ThemedText>
+              </View>
+              {on ? <UIcon name="check" size={20} color={theme.primary} strokeWidth={3} /> : null}
+            </View>
+          </SpringPressable>
+        );
+      })}
+    </Section>
+    <Section title="Privacy">
+      <ToggleRow
+        label="Share app analytics"
+        sub="Sends pseudonymous feature-use events to PostHog. No name, email, ads, or screen recording."
+        value={analyticsOptIn}
+        onValueChange={(value) => {
+          setProfile({ analyticsOptIn: value });
+          void setAnalyticsConsent(value);
+        }}
+        last
+      />
+    </Section>
+    <Section title="Diagnostics">
+      {/*
+        * A JS-thread frame counter, off by default and NOT persisted, so it cannot survive a
+        * relaunch into a real user's session. It exists because every performance number in this
+        * repo was measured in the simulator and the app is reported laggy on real hardware, where
+        * there is no profiler and console.log does not reach the syslog. Turn it on, use the app,
+        * screenshot the number.
+        */}
+      <SpringPressable
+        onPress={() => { setPerfHud(!perfHud); }}
+        accessibilityRole="switch"
+        accessibilityState={{ checked: perfHud }}
+        accessibilityLabel="Performance overlay"
+      >
+        <View style={styles.row}>
+          <View style={styles.rowText}>
+            <ThemedText type="body">Performance overlay</ThemedText>
+            <ThemedText type="small" themeColor="mutedForeground">
+              Shows frames per second and the worst frame. Resets when the app restarts.
+            </ThemedText>
+          </View>
+          {perfHud ? <UIcon name="check" size={20} color={theme.primary} strokeWidth={3} /> : null}
+        </View>
+      </SpringPressable>
+    </Section>
     </>
   );
 }
@@ -619,21 +621,15 @@ export default function SettingsSection() {
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
       <AmbientBackground starCount={25} glow={false} />
-      <SpringPressable
-        onPress={() => router.back()}
-        style={styles.back}
-        accessibilityRole="button"
-        accessibilityLabel="Back to profile"
-      >
-        <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
-        <ThemedText type="small" themeColor="mutedForeground">Profile</ThemedText>
-      </SpringPressable>
+      <View style={styles.header}>
+        <SpringPressable scaleTo={0.85} onPress={() => router.back()} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back to profile">
+          <UIcon name="chevronLeft" size={22} color={theme.mutedForeground} />
+        </SpringPressable>
+        <ThemedText type="title" accessibilityRole="header">{title}</ThemedText>
+      </View>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <RiseIn>
-          <ThemedText type="title" style={styles.title}>{title}</ThemedText>
-        </RiseIn>
-        <RiseIn delay={80}>
           {section === 'account' ? (
             <AccountSection forceBillingIssue={forceBillingIssue} />
           ) : section === 'notifications' ? (
@@ -641,7 +637,7 @@ export default function SettingsSection() {
           ) : section === 'preferences' ? (
             <PreferencesSection />
           ) : (
-            <Section title="SETTINGS">
+            <Section>
               <Row label="Nothing here yet" last />
             </Section>
           )}
@@ -662,11 +658,11 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.two,
   },
   safe: { flex: 1 },
-  back: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingHorizontal: Spacing.three, paddingTop: Spacing.two },
-  content: { paddingHorizontal: Spacing.three, paddingBottom: Spacing.six, gap: Spacing.four },
-  title: { fontSize: FontSize.titleLg, marginTop: Spacing.two },
+  header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingHorizontal: Spacing.three, paddingTop: Spacing.two, paddingBottom: Spacing.one },
+  content: { paddingHorizontal: Spacing.three, paddingTop: Spacing.three, paddingBottom: Spacing.six, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
   section: { gap: Spacing.two, marginBottom: Spacing.four },
-  group: { borderWidth: StyleSheet.hairlineWidth, borderRadius: Radius.lg, overflow: 'hidden' },
+  // The rows pad themselves, so a pressed row fills the panel edge to edge.
+  group: { paddingHorizontal: 0, paddingVertical: 0 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
