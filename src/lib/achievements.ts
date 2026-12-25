@@ -72,7 +72,8 @@ export type Achievement = {
 };
 
 const count = (n: number, of: number) => ({ at: Math.min(n, of), of });
-const friends = (s: AchievementState) => s.following.filter((id) => s.followers.includes(id)).length;
+/** Who you follow. These two wanted a follow-back until 2026-12-24, which nobody could ever get: no code writes `followers`. */
+const friends = (s: AchievementState) => s.following.length;
 
 /** Ordered by the journey rather than by category, so the list reads as a path. */
 export const ACHIEVEMENTS: Achievement[] = [
@@ -137,9 +138,9 @@ export const ACHIEVEMENTS: Achievement[] = [
     progress: (s) => count(s.coins, 5000) },
 
   // ── social
-  { id: 'first-friend', label: 'Not Alone', title: 'Friend', hint: 'Become mutuals with someone', art: 'friends',
+  { id: 'first-friend', label: 'Not Alone', title: 'Friend', hint: 'Follow another player', art: 'friends',
     progress: (s) => count(friends(s), 1) },
-  { id: 'crew', label: 'A Crew', title: 'Connected', hint: 'Become mutuals with 3 people', art: 'rocket',
+  { id: 'crew', label: 'A Crew', title: 'Connected', hint: 'Follow 3 players', art: 'rocket',
     progress: (s) => count(friends(s), 3) },
 ];
 

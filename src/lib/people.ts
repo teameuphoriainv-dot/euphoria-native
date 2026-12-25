@@ -64,7 +64,7 @@ export const personById = (id: string): Person | undefined => PEOPLE.find((p) =>
  * WHAT THIS COSTS, stated rather than discovered later: `followers` is the only input to the
  * 'follows-you' and 'friends' relationships, and `follow()` in store.ts appends only to
  * `following` — nothing ever writes `followers`. So both states are now unreachable until social
- * follows are real, YOUR FRIENDS is permanently empty, and FOLLOWS YOU never renders. That is the
- * correct behaviour while friends are local: the friends list can only ever contain real mutuals.
+ * follows are real. Since 2026-12-24 nothing on screen waits for them: the Friends board and the two
+ * friend achievements count who you follow.
  */
 export const SEED_FOLLOWERS: string[] = [];

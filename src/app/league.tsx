@@ -19,7 +19,7 @@
  * directory so the two features cannot invent contradictory populations. Nothing user-facing may
  * describe those people as real.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -31,6 +31,7 @@ import { CleanIcon } from '@/components/art/block-art';
 import { LeagueCrest } from '@/components/league-crest';
 import { ThemedText } from '@/components/themed-text';
 import { UIcon } from '@/components/ui-icon';
+import { SlabButton } from '@/components/ui/button';
 import { Panel } from '@/components/ui/panel';
 import { BottomTabInset, Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -84,14 +85,10 @@ export default function League() {
   const cleared = targetFor(weekly);
   // Standings use WEEKLY xp; the header tier above uses lifetime. See the note at the top.
   const [tab, setTab] = useState<'league' | 'friends'>('league');
-  // NOT useApp((s) => s.friendIds()): that getter builds a fresh array per call, so zustand sees a
-  // new snapshot every render and loops until "Maximum update depth exceeded". Select the stored
-  // arrays, which are reference-stable, and derive. Same trap documented at you.tsx and store.ts.
+  // Duolingo splits the same board into Leagues and Friends. Friends ranks the players you FOLLOW: it
+  // wanted a follow-back until 2026-12-24, and nothing ever writes `followers`, so it could not fill.
   const following = useApp((s) => s.following);
-  const followers = useApp((s) => s.followers);
-  const friendIds = useMemo(() => following.filter((id) => followers.includes(id)), [following, followers]);
-  // Duolingo splits the same board into Leagues and Friends. Friends ranks only mutual follows.
-  const field = tab === 'friends' ? PEOPLE.filter((p) => friendIds.includes(p.id)) : PEOPLE;
+  const field = tab === 'friends' ? PEOPLE.filter((p) => following.includes(p.id)) : PEOPLE;
   /*
    * YOUR mark in the standings is the badge you EQUIPPED, which is the first place the shop shows
    * up outside the shop. Buying the whale and then seeing it beside your name in the league is the
@@ -201,10 +198,13 @@ export default function League() {
         {/* The names below are invented (lib/people.ts), and that file's header says nothing may present
             them as real people. The page says so where the names are. */}
         <ThemedText type="small" themeColor="mutedForeground" style={styles.note}>
-          {tab === 'friends' && friendIds.length === 0
-            ? 'No friends yet. Follow practice players to fill this board.'
+          {tab === 'friends' && following.length === 0
+            ? 'Follow practice players to race them here.'
             : 'These are practice players, not real people.'}
         </ThemedText>
+        {tab === 'friends' && following.length === 0 ? (
+          <View style={styles.find}><SlabButton label="Find players" full={false} onPress={() => router.push('/friends')} /></View>
+        ) : null}
 
         {/* Keyed by tab so a League/Friends switch re-cascades every row: a row present in both lists
             (you) used to stay put while the rest changed, so the switch read as nothing. */}
@@ -257,6 +257,7 @@ const styles = StyleSheet.create({
   tabs: { flexDirection: 'row', paddingHorizontal: Spacing.three, marginTop: Spacing.two },
   tab: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   note: { textAlign: 'center', paddingHorizontal: Spacing.four },
+  find: { alignItems: 'center' },
   board: { marginHorizontal: Spacing.three, paddingHorizontal: 0, paddingVertical: Spacing.two },
   row: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingHorizontal: Spacing.three, paddingVertical: Spacing.two + 2 },
   place: { width: 24, textAlign: 'center' },
