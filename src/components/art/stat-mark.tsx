@@ -6,10 +6,11 @@
  */
 import { CleanIcon, type CleanIconName } from '@/components/art/block-art';
 
-export type StatMarkName = 'streak' | 'lessons' | 'xp' | 'guides' | 'earned';
+export type StatMarkName = 'streak' | 'best' | 'lessons' | 'xp' | 'guides' | 'earned';
 
 const MARKS: Record<StatMarkName, CleanIconName> = {
   streak: 'flame',
+  best: 'medal',
   lessons: 'book',
   xp: 'bolt',
   guides: 'newspaper',

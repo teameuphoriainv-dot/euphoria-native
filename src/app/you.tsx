@@ -1,6 +1,11 @@
 /**
  * You — the profile hub, built around the league tier you hold.
  *
+ * RESTAGED 2026-12-24: you stand on the lit platform (the picture you chose, wearing what you equipped),
+ * on the banner you chose, with the rank's own object next to you. Everything under it is one quiet
+ * Panel per topic instead of eleven outlined boxes. MECHANISM BORROWED (Duolingo's profile): your
+ * character stands on its own colored stage at the top, and the name, plan and level sit under it.
+ *
  * Rewritten to lead with the league because a named tier you are climbing is the retention loop
  * both reference apps are built on, and because the previous version was a settings screen with
  * an avatar on top.
@@ -22,12 +27,14 @@ import { SlabButton } from '@/components/ui/button';
 import { AmbientBackground } from '@/components/ambient-background';
 import { ProfileBanner } from '@/components/profile-banner';
 import { ProfileAvatar } from '@/components/profile-avatar';
-import { PixelSpriteView, seedling, trophy } from '@/lib/pixel';
+import { PixelSpriteView } from '@/lib/pixel';
+import { CleanIcon, type CleanIconName } from '@/components/art/block-art';
+import { Pedestal } from '@/components/art/pedestal';
 import { StatMark, type StatMarkName } from '@/components/art/stat-mark';
 import { LeagueCrest } from '@/components/league-crest';
 import { ThemedText } from '@/components/themed-text';
-import { UIcon, type UIconName } from '@/components/ui-icon';
-import { Card } from '@/components/ui/card';
+import { UIcon } from '@/components/ui-icon';
+import { Panel } from '@/components/ui/panel';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { BottomTabInset, Radius, Spacing, FontSize } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -37,20 +44,10 @@ import { TIERS, tierProgress } from '@/lib/league';
 import { money } from '@/lib/stocks';
 import { RiseIn } from '@/shared/motion/rise-in';
 import { SpringPressable } from '@/shared/motion/spring-pressable';
-import { STAGGER_CAP } from '@/shared/motion/tokens';
 
 /**
- * ONE GLYPH WAS DOING TWELVE JOBS, and that is why this screen read as templated.
- *
- * `sparkle` was the icon for Games, Ask Atlas, Euphoria Pro, the trial plan, lesson milestones,
- * Digest, chat, and three onboarding rows — twelve unrelated concepts sharing the single most
- * template-default mark there is. C2 set the rule for the opposite mistake (two padlocks for one
- * idea); this is the same failure inverted, and it is worse, because an icon that means everything
- * means nothing and the eye stops reading it.
- *
- * Reassigned from the existing 24-mark `ui-icon` set — no new glyph, per C2's grep-before-adding
- * rule. Euphoria Pro uses `trophy`, which is already what the plan card uses for Pro, so the two
- * surfaces agree.
+ * ONE PICTURE PER IDEA, from the clean icon set the tab bar uses. `sparkle` once stood for twelve
+ * different things on this screen, and an icon that means everything means nothing.
  *
  * Rows carry an EXPLICIT route. They used to derive one from the label via
  * `label.toLowerCase().split(' ')[0]`, which turned "Euphoria Pro" into `euphoria` - not a key in
@@ -61,7 +58,7 @@ import { STAGGER_CAP } from '@/shared/motion/tokens';
  * `?step=paywall` is matched by NAME in onboarding.tsx, not by index, and is the one step param
  * that works outside dev.
  */
-type Row = { icon: UIconName; label: string; accent?: boolean; route: string };
+type Row = { icon: CleanIconName; label: string; accent?: boolean; route: string };
 
 /**
  * TWO GROUPS, NOT ONE LIST.
@@ -88,17 +85,17 @@ const PLAY_ROWS: Row[] = [
    * made the whole chain two invisible hops: invisible greeting -> /you, invisible avatar ->
    * /avatar. The avatar tap stays as a shortcut; this row is the part you can actually find.
    */
-  { icon: 'sparkle', label: 'Avatar & banner', route: '/avatar' },
-  { icon: 'trophy', label: 'Achievements', route: '/achievements' },
-  { icon: 'you', label: 'Friends', route: '/friends' },
+  { icon: 'star', label: 'Avatar & banner', route: '/avatar' },
+  { icon: 'medal', label: 'Achievements', route: '/achievements' },
+  { icon: 'person', label: 'Friends', route: '/friends' },
 ];
 
 const SETTINGS_ROWS: Row[] = [
-  { icon: 'gradCap', label: 'My class', route: '/classwork' },
-  { icon: 'you', label: 'Account', route: '/settings/account' },
+  { icon: 'backpack', label: 'My class', route: '/classwork' },
+  { icon: 'lock', label: 'Account', route: '/settings/account' },
   { icon: 'bell', label: 'Notifications', route: '/settings/notifications' },
-  { icon: 'trophy', label: 'Euphoria Pro', accent: true, route: '/onboarding?step=paywall' },
-  { icon: 'settings', label: 'Preferences', route: '/settings/preferences' },
+  { icon: 'gem', label: 'Euphoria Pro', accent: true, route: '/onboarding?step=paywall' },
+  { icon: 'gear', label: 'Preferences', route: '/settings/preferences' },
 ];
 
 /** Counters that change need fixed-width digits, or the number jitters sideways as it climbs. */
@@ -111,9 +108,13 @@ const THEME_TINT: Record<string, string> = {
 
 const NUM = { fontVariant: ['tabular-nums' as const] };
 
+/** The band's height and half the platform's width. */
+const STAGE = 196;
+const PLATFORM = 104;
+
 export default function You() {
   const theme = useTheme();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale, width } = useWindowDimensions();
   const usesLargePlanLayout = fontScale >= 1.8;
   const router = useRouter();
   const classworkDue = useClasswork((s) => s.view?.todo.length ?? 0);
@@ -121,10 +122,6 @@ export default function You() {
   const streak = useApp((s) => s.streakNow().streak);
   const bestStreak = useApp((s) => s.bestStreak ?? 0);
   const level = useApp((s) => s.level());
-  // ponytail: levelProgress() returns a fresh object → unstable zustand snapshot → infinite render
-  // loop. Read it non-reactively; the selected `xp` above already re-renders on change.
-  const lp = useApp.getState().levelProgress();
-
   /* Equipped cosmetics (N21). Read here rather than inside the card so the card stays presentational. */
   const equipped = useApp((s) => s.equipped);
   const bannerId = useApp((s) => s.bannerId);
@@ -172,39 +169,17 @@ export default function You() {
   const { tier, next, progress, xpToNext } = tierProgress(xp);
   const fresh = xp === 0 && lessons === 0 && streak === 0;
 
-  // Accent = that icon's own dominant fill from EUPHORIA_ICONS. Four different hues is what stops
-  // the grid reading as one tile repeated, which is what the uniform violet chip used to do.
-  /**
-   * Five tiles, each with a DESTINATION. They were four INERT tiles — a stat you cannot act on is a
-   * dead end, and `rewardsEarned` sat in the store invisible on every screen.
-   *
-   * Marks come from art/stat-mark.tsx, not EUPHORIA_ICONS, because that registry was doing double
-   * duty here: `crown` is amber-and-gold multicolour drawn for a league moment and `post` is a
-   * generic document, so the grid read as four unrelated illustrations instead of one set.
-   */
-  const STATS: { icon: StatMarkName; label: string; value: string; accent: string; route: string }[] = [
-    /*
-      * BEST BESIDE CURRENT. Audit finding (FINDINGS.md, YOU, 2/2): Impulse 142130 shows CURRENT
-      * STREAK and BEST STREAK side by side, and Euphoria showed only current. A personal best is the
-      * one number that survives a broken streak, which makes it the reason to start again rather
-      * than only the record of having stopped.
-      *
-      * Suppressed while they are equal — on a rising streak "best 5" beside "5" is noise, and it
-      * would read as a second stat rather than a record. It appears exactly when it means something:
-      * after a break, when the current number is lower than the one to beat.
-      */
-    {
-      icon: 'streak',
-      label: bestStreak > streak ? `Day streak · best ${String(bestStreak)}` : 'Day streak',
-      value: String(streak),
-      accent: theme.streak,
-      route: '/(tabs)/learn',
-    },
-    { icon: 'lessons', label: 'Lessons', value: String(lessons), accent: '#BB83F1', route: '/(tabs)/learn' },
-    { icon: 'xp', label: 'XP', value: xp.toLocaleString(), accent: '#FBBF24', route: '/league' },
-    { icon: 'guides', label: 'Guides read', value: String(guides), accent: '#38BDF8', route: '/(tabs)/digest' },
-    { icon: 'earned', label: 'Earned', value: money(rewardsEarned), accent: '#34D399', route: '/(tabs)/trade' },
+  /** Six numbers, each with a DESTINATION: a stat you cannot act on is a dead end. The best streak has
+   *  its own place because it is the one number that survives a broken streak. */
+  const STATS: { icon: StatMarkName; label: string; value: string; route: string }[] = [
+    { icon: 'streak', label: 'Day streak', value: String(streak), route: '/(tabs)/learn' },
+    { icon: 'best', label: 'Best streak', value: String(Math.max(bestStreak, streak)), route: '/achievements' },
+    { icon: 'xp', label: 'Total XP', value: xp.toLocaleString(), route: '/league' },
+    { icon: 'lessons', label: 'Lessons', value: String(lessons), route: '/(tabs)/learn' },
+    { icon: 'guides', label: 'Guides read', value: String(guides), route: '/(tabs)/digest' },
+    { icon: 'earned', label: 'Earned', value: money(rewardsEarned), route: '/(tabs)/trade' },
   ];
+  const stageW = width - Spacing.three * 2;
 
   return (
     <SafeAreaView edges={['top']} style={styles.safe}>
@@ -240,115 +215,57 @@ export default function You() {
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {/*
-          * IDENTITY LEADS THE PAGE. Moved here from third, and it is an evidence correction.
-          *
-          * ScreensDesign, counted in pixels across the four profile screens pulled for this tab:
-          * Duolingo `112804`, TradingView `185370`, Elevate `111769`, Quizlet `147612` — **4/4
-          * open with WHO YOU ARE**, and TradingView is the exact shape used here: an identity card
-          * carrying the plan badge, then the subscription card directly beneath it. Euphoria had
-          * the person in third place, under the plan card and the league hero, so the screen
-          * introduced an offer before it introduced a user.
-          *
-          * The docblock's "5/5 puts account state in this surface" is still true and unchanged —
-          * that was about the surface, never about the order.
-          *
-          * Name and handle come from sign-up; both fall back rather than inventing anything.
+          * IDENTITY LEADS THE PAGE: Duolingo `112804`, TradingView `185370`, Elevate `111769` and
+          * Quizlet `147612` all open with WHO YOU ARE. Name and handle come from sign-up; both fall back
+          * rather than inventing anything.
           */}
         <RiseIn>
-          {/* An equipped profile theme tints the identity card — the one surface on iOS that is
-              recognisably "your profile". THEME_TINT is keyed by the item's own metadata value. */}
+          {/* An equipped profile theme tints the band's edge. THEME_TINT is keyed by the item's own id. */}
           <ProfileBanner
             bannerId={bannerId}
             name={name ?? 'Your profile'}
             title={wornTitle ?? undefined}
-            height={112}
+            height={STAGE}
             customContent
-            style={[styles.identity, { borderColor: cardTint ?? profileBanner.ink + '33' }]}
+            style={[styles.band, { borderColor: cardTint ?? profileBanner.ink + '33' }]}
           >
-            {/* Atlas wearing whatever is equipped (N21). See profile-avatar.tsx for why the
-                hats go on the mascot rather than on an invented player character. */}
-            {/* Tapping your own face is where every game puts this, so it is where it goes. */}
-            <SpringPressable
-              scaleTo={0.93}
-              onPress={() => router.push('/avatar')}
-              accessibilityRole="button"
-              accessibilityLabel="Change your avatar">
-              <ProfileAvatar size={62} />
-            </SpringPressable>
-            <View style={{ flex: 1 }}>
-              {/* Name and plan on ONE line, which is TradingView `185370` exactly: `juliascreens`
-                  with an `ESSENTIAL` chip beside it. The badge is what makes an identity card also
-                  answer "what am I paying for" at a glance; the card below owns the detail. */}
-              <View style={styles.identityTop}>
-                {/*
-                  * AX5 CLIPPED THIS TO "Y..". Captured on device. The row pits a flexShrink
-                  * name against the plan chip, and the chip's label was uncapped too — at
-                  * 3.12x "FREE TRIAL" alone claimed most of the row, so the identity this card
-                  * exists to state was the thing that got dropped.
-                  *
-                  * Both sides are capped: the name loosely enough to stay prominent, the chip
-                  * tightly because it is compact status chrome, not content. Two lines let the
-                  * name wrap rather than vanish.
-                  */}
-                <ThemedText
-                  type="bodyMedium"
-                  maxFontSizeMultiplier={1.6}
-                  numberOfLines={2}
-                  style={{ flexShrink: 1, color: profileBanner.ink }}>
-                  {name ?? 'Your profile'}
-                </ThemedText>
-                {/* An equipped badge sits with the plan chip: both are status, both are compact,
-                    and putting the badge anywhere else would give it a row of its own for one glyph. */}
-                {badgeSprite ? <PixelSpriteView sprite={badgeSprite} size={18} /> : null}
-                <View
-                  style={[
-                    styles.planChip,
-                    {
-                      backgroundColor: profileBanner.ink + '18',
-                    },
-                  ]}
-                >
-                  <ThemedText
-                    type="smallBold"
-                    maxFontSizeMultiplier={1.4}
-                    style={{ fontSize: FontSize.tiny, color: profileBanner.ink }}
-                  >
-                    {planTier === 'pro' ? 'PRO' : 'FREE'}
-                  </ThemedText>
-                </View>
-              </View>
-              {/* The worn TITLE sits directly under the name, which is where a title goes. It is
-                  rendered from the achievement rather than from stored copy, so a title you no
-                  longer qualify for simply stops appearing instead of persisting a claim. */}
-              {wornTitle ? (
-                <View style={[styles.titleChip, { borderColor: profileBanner.ink + '55', backgroundColor: profileBanner.ink + '18' }]}>
-                  {/* iconLilac, NOT primary. Measured 4.08:1 for primary on this chip's own
-                      composited background — below the 4.5 AA minimum, and 11pt semibold does not
-                      qualify as large text. digest.tsx already found and fixed exactly this
-                      (its comment records primary at 4.49 vs iconLilac at 8.29); the fix simply
-                      never reached this chip. */}
-                  <ThemedText type="label" style={{ color: profileBanner.ink }}>{wornTitle}</ThemedText>
-                </View>
-              ) : null}
-              <ThemedText type="small" style={[NUM, { color: profileBanner.ink, opacity: 0.82 }]}>
-                {handle ? `@${handle} · ` : ''}Level {level}
-              </ThemedText>
-              {/*
-                * NO SECOND PROGRESS BAR HERE, and this is measured rather than aesthetic.
-                * A level spans XP_PER_LEVEL = 500. The first league tier, Saver -> Investor,
-                * spans minXp 0 -> 500. So for the whole of tier 1 the level bar and the league
-                * bar in the hero above are the IDENTICAL measurement — both read "390 XP to …"
-                * at xp 110 — stacked about 40pt apart with no visual distinction. They only
-                * diverge at tier 3, whose span is 1000.
-                *
-                * The hero owns the bar because the page's headline is the tier. Level stays as a
-                * number, which is the part the bar was not already saying.
-                */}
-              <ThemedText type="small" style={[NUM, { color: profileBanner.ink, opacity: 0.82 }]}>
-                {xp.toLocaleString()} XP total · {lp.toNext.toLocaleString()} to level {level + 1}
-              </ThemedText>
+            <View style={[styles.stage, { width: stageW, marginLeft: -Spacing.four }]}>
+              {/* The platform takes the color of the banner you chose. The plain default banner has none, so it is purple. */}
+              <Pedestal id="you" accent={bannerId === profileBanner.id && profileBanner.requires ? profileBanner.ink : theme.primary} width={stageW} height={STAGE} radius={PLATFORM} floor={62} depth={13}
+                shadows={[{ x: stageW / 2, y: 6, r: 40 }]} />
+              {/* Tapping your own face is where every game puts this, so it is where it goes. */}
+              <SpringPressable
+                scaleTo={0.93}
+                onPress={() => router.push('/avatar')}
+                style={styles.you}
+                accessibilityRole="button"
+                accessibilityLabel="Change your avatar">
+                <ProfileAvatar size={112} />
+              </SpringPressable>
             </View>
           </ProfileBanner>
+        </RiseIn>
+        <RiseIn delay={40} style={styles.who}>
+          <View style={styles.identityTop}>
+            {/* Both sides are capped and the name may take two lines: at AX5 the uncapped chip once
+                clipped the name to "Y..". */}
+            <ThemedText type="title" maxFontSizeMultiplier={1.6} numberOfLines={2} style={styles.name} accessibilityRole="header">
+              {name ?? 'Your profile'}
+            </ThemedText>
+            {/* An equipped badge sits with the plan chip: both are status, both are compact. */}
+            {badgeSprite ? <PixelSpriteView sprite={badgeSprite} size={22} /> : null}
+            <View style={[styles.planChip, { backgroundColor: planTier === 'pro' ? theme.iconGold + '2E' : theme.cardElevated }]}>
+              <ThemedText type="smallBold" maxFontSizeMultiplier={1.4} style={{ fontSize: FontSize.tiny, color: planTier === 'pro' ? theme.iconGold : theme.textSecondary }}>
+                {planTier === 'pro' ? 'PRO' : 'FREE'}
+              </ThemedText>
+            </View>
+          </View>
+          {/* Rendered from the achievement rather than from stored copy, so a title you no longer
+              qualify for simply stops appearing instead of persisting a claim. */}
+          {wornTitle ? <ThemedText type="bodyMedium" style={{ color: theme.iconLilac }}>{wornTitle}</ThemedText> : null}
+          <ThemedText type="body" themeColor="mutedForeground" style={NUM}>
+            {handle ? `@${handle}, level ${String(level)}` : `Level ${String(level)}`}
+          </ThemedText>
         </RiseIn>
 
         {/*
@@ -360,16 +277,10 @@ export default function You() {
           * trial is still live, and "0 days left" on a usable day reads as already expired.
           */}
         <RiseIn delay={60}>
-          <Card style={styles.plan} tint={planTier === 'pro' ? theme.iconGold : theme.primary}>
+          <Panel style={styles.plan}>
             <View style={styles.planTop}>
-              {/* `seedling` for a trial, not `sparkle` — see the ROWS note above. A trial is a
-                  thing that GROWS into something, which is the one metaphor in the set that is
-                  actually about a beginning. */}
-              <PixelSpriteView
-                sprite={planTier === 'pro' ? trophy : seedling}
-                size={20}
-              />
-              <ThemedText type="bodyMedium">
+              <CleanIcon name={planTier === 'pro' ? 'gem' : 'seedling'} size={26} />
+              <ThemedText type="heading">
                 {planTier === 'pro' ? 'Euphoria Pro' : 'Free plan'}
               </ThemedText>
               <View style={{ flex: 1 }} />
@@ -426,52 +337,65 @@ export default function You() {
                  where every other upsell in the app already goes, rather than nowhere. */
               <SlabButton label="See Euphoria Pro" tone="premium" full onPress={() => router.push('/onboarding?step=paywall')} />
             )}
-          </Card>
+          </Panel>
         </RiseIn>
 
-        {/* League hero — the page's headline is the tier, not the person */}
-        <RiseIn>
-          {/* The crest is the tap target, so the Leaderboard row could go. */}
-          <SpringPressable onPress={() => router.push('/league')}>
-          <Card style={styles.hero} elevated tint={tier.color}>
-            <LeagueCrest tier={tier} size={104} />
-            <ThemedText type="label" themeColor="mutedForeground" style={styles.heroKicker}>
-              YOUR LEAGUE
-            </ThemedText>
-            <ThemedText type="title" style={[styles.heroTitle, { color: tier.color }]}>{tier.name}</ThemedText>
-            <View style={styles.heroBar}>
-              <ProgressBar value={progress} height={9} />
-            </View>
-            <ThemedText type="small" themeColor="mutedForeground" style={NUM}>
-              {next ? `${xpToNext.toLocaleString()} XP to ${next.name}` : 'Top tier reached'}
-            </ThemedText>
-          </Card>
+        {/* YOUR RANK, and the ladder it is a rung of, in one panel. The tier name and object come from
+            lib/league.ts, the same source the League screen reads, so the two cannot disagree. */}
+        <RiseIn delay={100}>
+          <SpringPressable
+            scaleTo={1}
+            sink={3}
+            onPress={() => router.push('/league')}
+            accessibilityRole="button"
+            accessibilityLabel={`Your rank, ${tier.name}. ${next ? `${xpToNext.toLocaleString()} XP to ${next.name}` : 'Top rank reached'}.`}>
+            <Panel style={styles.rank}>
+              <View style={styles.rankTop}>
+                <LeagueCrest tier={tier} size={76} />
+                <View style={styles.rankText}>
+                  <ThemedText type="heading" style={{ fontSize: FontSize.titleSm, lineHeight: 28 }}>{tier.name}</ThemedText>
+                  <ThemedText type="body" themeColor="mutedForeground" style={NUM}>
+                    {next ? `${xpToNext.toLocaleString()} XP to ${next.name}` : 'Top rank reached'}
+                  </ThemedText>
+                  <ProgressBar value={progress} height={10} />
+                </View>
+              </View>
+              {/* Each rung STATES ITS THRESHOLD: a locked object that does not say what unlocks it is decoration. */}
+              <View style={styles.ladder}>
+                {TIERS.map((t) => {
+                  const held = xp >= t.minXp;
+                  return (
+                    <View key={t.name} style={styles.rung}>
+                      <LeagueCrest tier={t} size={38} locked={!held} />
+                      <ThemedText type="label" themeColor={held ? 'textSecondary' : 'mutedForeground'} numberOfLines={1} maxFontSizeMultiplier={1.4} style={NUM}>
+                        {t.minXp === 0 ? 'Start' : t.minXp >= 1000 ? `${String(t.minXp / 1000)}k` : String(t.minXp)}
+                      </ThemedText>
+                    </View>
+                  );
+                })}
+              </View>
+            </Panel>
           </SpringPressable>
         </RiseIn>
 
         {/* Stats. Real values only. */}
-        <View style={styles.grid}>
-          {STATS.map((s, i) => (
-            <RiseIn key={s.label} delay={100 + Math.min(i * 40, STAGGER_CAP)} style={styles.gridHalf}>
+        <RiseIn delay={140}>
+          <Panel style={styles.grid}>
+            {STATS.map((s) => (
               <SpringPressable
-                scaleTo={0.96}
+                key={s.label}
+                scaleTo={0.94}
+                style={styles.stat}
                 onPress={() => router.push(s.route as Parameters<typeof router.push>[0])}
                 accessibilityRole="button"
                 accessibilityLabel={`${s.label}, ${s.value}`}>
-                <Card style={styles.statTile} tint={s.accent}>
-                {/* No chip behind it: these glyphs are already multicolour, and a uniform tinted
-                    square behind each one is what made a gold crown and an orange flame look the
-                    same. Brilliant places icons directly on the card for this reason. */}
-                  <StatMark name={s.icon} size={34} />
-                <View>
-                  <ThemedText type="heading" style={[{ fontSize: FontSize.headingLg }, NUM]}>{s.value}</ThemedText>
-                  <ThemedText type="small" themeColor="mutedForeground">{s.label}</ThemedText>
-                  </View>
-                </Card>
+                <StatMark name={s.icon} size={36} />
+                <ThemedText type="heading" numberOfLines={1} adjustsFontSizeToFit style={[{ fontSize: FontSize.headingLg }, NUM]}>{s.value}</ThemedText>
+                <ThemedText type="small" themeColor="mutedForeground" numberOfLines={2} style={styles.center}>{s.label}</ThemedText>
               </SpringPressable>
-            </RiseIn>
-          ))}
-        </View>
+            ))}
+          </Panel>
+        </RiseIn>
 
         {fresh && (
           <RiseIn delay={260}>
@@ -481,82 +405,35 @@ export default function You() {
           </RiseIn>
         )}
 
-        {/* The ladder. Replaces the old certificate row, whose done/not-done was hardcoded and
-            tied to no achievement. These are earned. */}
-        <RiseIn delay={280}>
-          <ThemedText type="label" themeColor="mutedForeground" style={styles.sectionLabel}>
-            League ladder
-          </ThemedText>
-          <Card>
-            <View style={styles.ladder}>
-              {TIERS.map((t, i) => (
-                <RiseIn key={t.name} delay={300 + Math.min(i * 45, STAGGER_CAP)}>
-                  {/* Tappable, and each rung STATES ITS THRESHOLD. A locked crest that does not
-                      say what unlocks it is decoration; Duolingo's leaderboard gate names its own
-                      condition ("Finish 7 lessons to start competing"), which is the pattern. */}
-                  <SpringPressable
-                    scaleTo={0.92}
-                    onPress={() => router.push('/league')}
-                    accessibilityRole="button"
-                    accessibilityLabel={
-                      xp >= t.minXp
-                        ? `${t.name}, reached`
-                        : `${t.name}, needs ${t.minXp.toLocaleString()} XP`
-                    }>
-                    <View style={styles.rung}>
-                      <LeagueCrest tier={t} size={38} locked={xp < t.minXp} />
-                      <ThemedText
-                        type="small"
-                        themeColor={xp >= t.minXp ? 'text' : 'mutedForeground'}
-                        numberOfLines={1}
-                        style={styles.rungLabel}>
-                        {t.name.split(' ')[0]}
-                      </ThemedText>
-                      <ThemedText
-                        type="label"
-                        themeColor={xp >= t.minXp ? 'textSecondary' : 'mutedForeground'}
-                        numberOfLines={1}
-                        style={styles.rungXp}>
-                        {t.minXp === 0 ? 'START' : `${t.minXp / 1000 >= 1 ? `${t.minXp / 1000}k` : t.minXp}`}
-                      </ThemedText>
-                    </View>
-                  </SpringPressable>
-                </RiseIn>
-              ))}
-            </View>
-          </Card>
-        </RiseIn>
-
-
         {/* Profile/social destinations, then the machinery. Games is already a tab and Atlas is
             persistent lesson/header chrome, so neither is repeated here. */}
         <RiseIn delay={380}>
-          <ThemedText type="label" themeColor="mutedForeground" style={styles.sectionLabel}>PROFILE &amp; PEOPLE</ThemedText>
-          <Card padded={false}>
+          <ThemedText type="heading" style={styles.sectionLabel}>You and friends</ThemedText>
+          <Panel>
             {PLAY_ROWS.map((s, i) => (
-              <SpringPressable key={s.label} onPress={() => router.push(s.route as never)}>
+              <SpringPressable key={s.label} scaleTo={0.98} onPress={() => router.push(s.route as never)} accessibilityRole="button">
                 <View style={[styles.settingRow, i < PLAY_ROWS.length - 1 && { borderBottomColor: theme.border, borderBottomWidth: StyleSheet.hairlineWidth }]}>
-                  <UIcon name={s.icon} size={20} color={s.accent ? theme.iconLilac : theme.mutedForeground} />
+                  <CleanIcon name={s.icon} size={28} />
                   <ThemedText type="bodyMedium" style={{ flex: 1, color: s.accent ? theme.iconLilac : theme.text }}>{s.label}</ThemedText>
                 </View>
               </SpringPressable>
             ))}
-          </Card>
+          </Panel>
         </RiseIn>
 
         <RiseIn delay={420}>
-          <ThemedText type="label" themeColor="mutedForeground" style={styles.sectionLabel}>SETTINGS</ThemedText>
-          <Card padded={false}>
+          <ThemedText type="heading" style={styles.sectionLabel}>Settings</ThemedText>
+          <Panel>
             {SETTINGS_ROWS.map((s, i) => (
-              <SpringPressable key={s.label} onPress={() => router.push(s.route as never)}>
+              <SpringPressable key={s.label} scaleTo={0.98} onPress={() => router.push(s.route as never)} accessibilityRole="button">
                 <View style={[styles.settingRow, i < SETTINGS_ROWS.length - 1 && { borderBottomColor: theme.border, borderBottomWidth: StyleSheet.hairlineWidth }]}>
-                  <UIcon name={s.icon} size={20} color={s.accent ? theme.iconLilac : theme.mutedForeground} />
+                  <CleanIcon name={s.icon} size={28} />
                   <ThemedText type="bodyMedium" style={{ flex: 1, color: s.accent ? theme.iconLilac : theme.text }}>{s.label}</ThemedText>
                   {s.route === '/classwork' && classworkDue > 0 && <ThemedText type="small" themeColor="mutedForeground">{`${String(classworkDue)} to do`}</ThemedText>}
                 </View>
               </SpringPressable>
             ))}
-          </Card>
+          </Panel>
         </RiseIn>
 
         <SpringPressable onPress={() => { void useApp.getState().signOut().finally(() => router.replace('/auth' as never)); }} style={styles.logout}>
@@ -568,65 +445,38 @@ export default function You() {
 }
 
 const styles = StyleSheet.create({
-  titleChip: {
-    alignSelf: 'flex-start',
-    marginTop: 3,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: Radius.pill,
-    borderWidth: 1,
-  },
-  backRow: { paddingHorizontal: Spacing.four, paddingTop: Spacing.two, paddingBottom: Spacing.one },
   safe: { flex: 1 },
-  // A single vertical rhythm for the column. The identity card and the plan card had NO margin
-  // between them at all — identity carried a marginTop and plan carried nothing — so two 16pt-padded
-  // cards rendered flush and read as one block. Reported 2026-08-22: "Top half is too compressed:
-  // profile, free trial days left, league, and rank are all crammed together". `gap` spaces every
-  // direct child of the scroller equally, so a card added later cannot reintroduce the same gap.
-  content: { padding: Spacing.three, paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.three },
-  hero: { alignItems: 'center', paddingVertical: Spacing.four },
-  heroKicker: { marginTop: Spacing.two, letterSpacing: 1.2 },
-  heroTitle: { fontSize: FontSize.titleLg, marginTop: 2 },
-  heroBar: { alignSelf: 'stretch', marginTop: Spacing.three, marginBottom: Spacing.two },
-  // gap 20 not 16: Atlas renders at 62pt here and the tighter gutter let the mascot touch the name.
-  // marginTop drops to 8 because `content` now owns the between-card rhythm; this only sets the
-  // distance from the safe-area edge to the first card.
-  identity: { marginTop: Spacing.two, borderWidth: 1 },
-  xpRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, marginTop: 6, marginBottom: 4 },
-  identityTop: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one + 2 },
-  planChip: { paddingHorizontal: 6, paddingVertical: 2, borderRadius: Radius.sm },
-  // 8 -> 16. This card stacks four things (title row, progress bar, grant row, CTA) and at 8pt the
-  // CTA sat directly under the grant captions — the "'Free Trial' button right under" in the report.
-  plan: { gap: Spacing.three },
-  planTop: { flexDirection: 'row', alignItems: 'center', gap: Spacing.one + 2 },
-  // Equal thirds so the three captions sit on one baseline grid. `gap` rather than dividers:
-  // TradingView's stat row (185370) separates by space alone, and a rule between three items in a
-  // card that already has a border is one line too many.
-  /*
-   * SPACE-BETWEEN, NOT THREE EQUAL FLEX COLUMNS. With `flex: 1` each cell took a third of the row
-   * and its text was left-aligned inside it, so "All open" filled its column while "0 left" and
-   * "2 left" left ragged gaps — and the row visibly stopped short of the card's right edge with
-   * dead space after OPTIONS.
-   *
-   * The header directly above already spans edge to edge ("Free trial" … "Day 1 of 3"). Sizing the
-   * cells to their content and spacing between them makes this row do the same, so the first stat
-   * lines up under "Free trial" and the last under the day counter. The alignment is the point:
-   * these two rows are the same width and now look it.
-   */
+  center: { textAlign: 'center' },
+  backRow: { paddingHorizontal: Spacing.four, paddingTop: Spacing.two, paddingBottom: Spacing.one },
+  // One vertical rhythm for the column, from `gap`, so a section added later cannot sit flush against
+  // the one above it. Reported 2026-08-22: "Top half is too compressed".
+  content: { padding: Spacing.three, paddingTop: Spacing.two, paddingBottom: BottomTabInset + Spacing.four, gap: Spacing.three },
+  band: { borderWidth: 1, borderRadius: Radius.xl },
+  // marginLeft undoes ProfileBanner's own gutter, so the platform is centered on the band itself.
+  stage: { height: STAGE, alignItems: 'center' },
+  you: { position: 'absolute', bottom: 50 },
+  who: { alignItems: 'center', gap: 2 },
+  identityTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: Spacing.two },
+  name: { flexShrink: 1, textAlign: 'center' },
+  planChip: { paddingHorizontal: Spacing.two, paddingVertical: 3, borderRadius: Radius.pill },
+  plan: { paddingVertical: Spacing.three, gap: Spacing.three },
+  planTop: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two },
+  // SPACE-BETWEEN, not three equal columns: the row above spans edge to edge, so this one does too, with
+  // the first fact under "Free plan" and the last under "One lesson a day".
   grants: { flexDirection: 'row', justifyContent: 'space-between', gap: Spacing.two },
   grantsLargeText: { flexDirection: 'column', alignItems: 'stretch' },
   grant: { gap: 1 },
   grantLast: { alignItems: 'flex-end' },
-  rungXp: { marginTop: 2, textAlign: 'center' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.three },
-  gridHalf: { width: '47%', flexGrow: 1 },
-  statTile: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two + 2 },
-  emptyNote: { textAlign: 'center', marginTop: Spacing.three },
+  rank: { paddingVertical: Spacing.three, gap: Spacing.three },
+  rankTop: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three },
+  rankText: { flex: 1, gap: Spacing.one + 2 },
+  // Seven rungs have to fit 375pt without sideways scrolling: shares of the row, not a fixed width.
+  ladder: { flexDirection: 'row' },
+  rung: { flex: 1, alignItems: 'center', gap: 2 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: Spacing.one, paddingVertical: Spacing.two },
+  stat: { width: '33.33%', alignItems: 'center', gap: 2, paddingVertical: Spacing.two + 2, paddingHorizontal: Spacing.one },
+  emptyNote: { textAlign: 'center' },
   sectionLabel: { marginTop: Spacing.two, marginBottom: Spacing.two },
-  // seven rungs have to fit 402pt without horizontal scroll: space-between rather than a fixed gap
-  ladder: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: Spacing.two, alignItems: 'flex-start' },
-  rung: { alignItems: 'center', gap: 4, width: 47 },
-  rungLabel: { fontSize: FontSize.tiny },
-  settingRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, padding: Spacing.three },
-  logout: { alignItems: 'center', paddingVertical: Spacing.four },
+  settingRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.three, minHeight: 56, paddingVertical: Spacing.two },
+  logout: { alignItems: 'center', paddingVertical: Spacing.three },
 });

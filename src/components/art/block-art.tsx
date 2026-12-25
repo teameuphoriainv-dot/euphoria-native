@@ -60,6 +60,7 @@ const BLOCKS = {
 
 const ICONS = {
   backpack: require('../../../assets/icons/backpack.webp'),
+  bell: require('../../../assets/icons/bell.webp'),
   bolt: require('../../../assets/icons/bolt.webp'),
   book: require('../../../assets/icons/book.webp'),
   bull: require('../../../assets/icons/bull.webp'),
@@ -71,6 +72,7 @@ const ICONS = {
   controller: require('../../../assets/icons/controller.webp'),
   crown: require('../../../assets/icons/crown.webp'),
   flame: require('../../../assets/icons/flame.webp'),
+  gear: require('../../../assets/icons/gear.webp'),
   gem: require('../../../assets/icons/gem.webp'),
   gift: require('../../../assets/icons/gift.webp'),
   globe: require('../../../assets/icons/globe.webp'),
@@ -79,6 +81,7 @@ const ICONS = {
   lock: require('../../../assets/icons/lock.webp'),
   medal: require('../../../assets/icons/medal.webp'),
   newspaper: require('../../../assets/icons/newspaper.webp'),
+  person: require('../../../assets/icons/person.webp'),
   piggyBank: require('../../../assets/icons/piggy-bank.webp'),
   rocket: require('../../../assets/icons/rocket.webp'),
   seedling: require('../../../assets/icons/seedling.webp'),
