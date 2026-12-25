@@ -40,6 +40,8 @@ import { Duration } from '@/shared/motion/tokens';
 
 /** The smallest a chart is drawn, however short the phone. */
 const CHART_MIN = 124;
+/** With three sliders and three figures on an iPhone SE, 12 more points is a whole slider in reach (risk-management:4). */
+const CHART_MIN_TIGHT = 112;
 /** And the tallest: past this the lines are only steeper. */
 const CHART_MAX = 300;
 const GAP = 10;
@@ -109,7 +111,7 @@ export function GraphCard({ spec, onWorked }: { spec: GraphSpec; onWorked: () =>
           : link('Show me', () => void tour.showAnswer());
   const legend = out.chart.kind === 'lines' ? out.chart.series.map((s, i) => ({ label: s.label, color: SERIES[i % SERIES.length] }))
     : out.chart.kind === 'bars' && stacked ? out.chart.bars[0].segments.map((s, i, all) => ({ label: s.label, color: stackColor(i, all.length) })) : [];
-  const chart = { width: size.w, height: Math.max(CHART_MIN, Math.min(CHART_MAX, size.view - Math.max(size.says, size.top) - size.legend - size.rest - (tight ? TIGHT_GAP : GAP + 8))), hands };
+  const chart = { width: size.w, height: Math.max(tight ? CHART_MIN_TIGHT : CHART_MIN, Math.min(CHART_MAX, size.view - Math.max(size.says, size.top) - size.legend - size.rest - (tight ? TIGHT_GAP : GAP + 8))), hands };
 
   return (
     <View ref={root} collapsable={false} style={styles.root}>
@@ -149,7 +151,7 @@ export function GraphCard({ spec, onWorked }: { spec: GraphSpec; onWorked: () =>
 
         <View style={styles.board} onLayout={measure('w', 'width')}>
           {legend.length ? (
-            <View style={styles.legend} onLayout={measure('legend')}>
+            <View style={[styles.legend, tight && styles.legendTight]} onLayout={measure('legend')}>
               {legend.map((s, i) => (
                 <View key={i} style={styles.entry}>
                   <View style={[styles.swatch, { backgroundColor: s.color }]} />
@@ -167,7 +169,7 @@ export function GraphCard({ spec, onWorked }: { spec: GraphSpec; onWorked: () =>
             {out.readouts.length ? (
               <View style={styles.figures}>
                 {out.readouts.map((r, i) => (
-                  <View key={i} style={styles.figure} accessible accessibilityRole="text" accessibilityLabel={`${r.label}: ${formatValue(r.value, r.unit)}`}>
+                  <View key={i} style={[styles.figure, tight && styles.figureTight]} accessible accessibilityRole="text" accessibilityLabel={`${r.label}: ${formatValue(r.value, r.unit)}`}>
                     <ThemedText style={styles.figureName} maxFontSizeMultiplier={1.3}>{r.label}</ThemedText>
                     <View ref={focus.readout === i ? hands.reg('focus') : undefined} collapsable={false} style={[styles.figureBox, focus.readout === i && styles.figureLit]}>
                       <ThemedText style={styles.figureValue} maxFontSizeMultiplier={1.3}>{formatValue(r.value, r.unit)}</ThemedText>
@@ -201,6 +203,7 @@ const styles = StyleSheet.create({
   sizing: { position: 'absolute', left: 0, right: 0, top: 0 },
   board: { borderRadius: Radius.lg, overflow: 'hidden', backgroundColor: LessonColors.card },
   legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 2, paddingHorizontal: 14, paddingTop: 10, paddingBottom: 2 },
+  legendTight: { columnGap: 10, paddingHorizontal: 10, paddingTop: 6 },
   entry: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   swatch: { width: 14, height: 4, borderRadius: 2 },
   entryText: { ...LessonTypography.small, fontSize: 13, lineHeight: 17, color: LessonColors.text },
@@ -208,6 +211,7 @@ const styles = StyleSheet.create({
   restTight: { gap: 4, paddingBottom: 4 },
   figures: { paddingHorizontal: 6 },
   figure: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 24 },
+  figureTight: { minHeight: 22 },
   figureName: { ...LessonTypography.small, fontSize: 13, lineHeight: 17, color: CLIP_MUTED, flexShrink: 1 },
   figureBox: { borderBottomWidth: 2, borderBottomColor: 'transparent' },
   figureLit: { borderBottomColor: LessonColors.accent },

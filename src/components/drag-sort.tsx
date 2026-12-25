@@ -1,7 +1,7 @@
 /** Production 49e dragSort: adjacent head-to-head calls, then the authored full order. */
 import { feedback } from '@/lib/feedback';
 import { quoted } from '@/lib/lesson-steps';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeInRight, useReducedMotion } from 'react-native-reanimated';
 
 import { Atlas } from '@/components/atlas';
@@ -11,6 +11,7 @@ import { useLessonStepState } from '@/components/lesson-step-session';
 import { ThemedText } from '@/components/themed-text';
 import { SlabButton } from '@/components/ui/button';
 import { UIcon } from '@/components/ui-icon';
+import { SHORT_PHONE } from '@/constants/lesson-design';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import {
@@ -29,6 +30,7 @@ import { Duration } from '@/shared/motion/tokens';
 export function DragSort({ spec, onComplete }: { spec: DragSortSpec; onComplete: (passed: boolean) => void }) {
   const theme = useTheme();
   const reduced = useReducedMotion();
+  const short = useWindowDimensions().height < SHORT_PHONE;
   const rounds = dragSortRounds(spec);
   const [flow, setFlow] = useLessonStepState<DragSortState>('dragSort.flow', createDragSortState);
   const round = rounds[flow.index];
@@ -74,14 +76,14 @@ export function DragSort({ spec, onComplete }: { spec: DragSortSpec; onComplete:
           </View>
         </View>
 
-        <View style={styles.fullOrder} accessibilityRole="list">
+        <View style={[styles.fullOrder, short && styles.fullOrderShort]} accessibilityRole="list">
           {spec.items.map((item, index) => (
             <Animated.View
               key={`${String(index)}-${item}`}
               entering={reduced
                 ? FadeIn.duration(Duration.fast)
                 : FadeInRight.delay(index * 80).duration(Duration.base)}
-              style={[styles.orderRow, { borderColor: theme.border, backgroundColor: theme.card }]}
+              style={[styles.orderRow, short && styles.orderRowShort, { borderColor: theme.border, backgroundColor: theme.card }]}
               accessible
               accessibilityRole="text"
               accessibilityLabel={`Position ${String(index + 1)}. ${item}`}>
@@ -234,6 +236,9 @@ const styles = StyleSheet.create({
   sparkAnchor: { position: 'relative', alignSelf: 'center', width: 1, height: 1 },
   fullOrder: { width: '100%', gap: Spacing.two },
   orderRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: Spacing.three, paddingHorizontal: Spacing.three, paddingVertical: Spacing.two + 2, borderRadius: Radius.md, borderWidth: StyleSheet.hairlineWidth },
+  /* Seven rows and Continue on an iPhone SE (risk-management:21). Nothing in a row is tapped. */
+  fullOrderShort: { gap: 6 },
+  orderRowShort: { minHeight: 44, paddingVertical: 6 },
   position: { width: 28, height: 28, borderRadius: Radius.pill, alignItems: 'center', justifyContent: 'center' },
   empty: { minHeight: 220, alignItems: 'center', justifyContent: 'center', gap: Spacing.three },
 });

@@ -8,7 +8,7 @@ import { Atlas } from '@/components/atlas';
 import { feedback } from '@/lib/feedback';
 import * as Haptics from '@/lib/haptics';
 import { useEffect, useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
   FadeIn,
   interpolate,
@@ -23,6 +23,7 @@ import { ThemedText } from '@/components/themed-text';
 import { useLessonStepState } from '@/components/lesson-step-session';
 import { Button } from '@/components/ui/button';
 import { UIcon } from '@/components/ui-icon';
+import { SHORT_PHONE } from '@/constants/lesson-design';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { matchingPairsEscape, nextMatchingWrongAttempts } from '@/lib/matching-pairs-model';
@@ -52,16 +53,22 @@ const shuffle = <T,>(arr: T[]): T[] => {
  * '14'`) and `interpolateColor`'s handling of an alpha channel in hex is not something this
  * audit can verify from here. The border is what carries the meaning; animating it and leaving
  * the tint is a smaller, checkable change than animating both and guessing.
+ *
+ * A MATCH NEVER MOVES THE BOARD (2026-12-24). The padding gives back what the thicker border takes, and
+ * the tick sits in the corner instead of beside the words: beside them it re-wrapped the text, so six
+ * matched rows grew by 150 points and pushed the last ones off an iPhone SE (risk-management:21).
  */
 function MatchCell({
   stage,
   accent,
   tint,
+  short,
   children,
 }: {
   stage: 0 | 1 | 2;
   accent: string;
   tint: string;
+  short: boolean;
   children: React.ReactNode;
 }) {
   const theme = useTheme();
@@ -69,12 +76,17 @@ function MatchCell({
   useEffect(() => {
     t.set(withTiming(stage, { duration: Duration.fast }));
   }, [stage, t]);
-  const style = useAnimatedStyle(() => ({
-    borderColor: interpolateColor(t.get(), [0, 1, 2], [theme.border, accent, theme.success]),
-    borderWidth: interpolate(t.get(), [0, 1, 2], [StyleSheet.hairlineWidth, 2, 2]),
-    opacity: interpolate(t.get(), [0, 1, 2], [1, 1, 0.6]),
-  }));
-  return <Animated.View style={[styles.cell, { backgroundColor: tint }, style]}>{children}</Animated.View>;
+  const padding = short ? 10 : 12;
+  const style = useAnimatedStyle(() => {
+    const borderWidth = interpolate(t.get(), [0, 1, 2], [StyleSheet.hairlineWidth, 2, 2]);
+    return {
+      borderColor: interpolateColor(t.get(), [0, 1, 2], [theme.border, accent, theme.success]),
+      borderWidth,
+      padding: padding + StyleSheet.hairlineWidth - borderWidth,
+      opacity: interpolate(t.get(), [0, 1, 2], [1, 1, 0.6]),
+    };
+  });
+  return <Animated.View style={[styles.cell, short && styles.cellShort, { backgroundColor: tint }, style]}>{children}</Animated.View>;
 }
 
 export function MatchingPairs({
@@ -88,6 +100,7 @@ export function MatchingPairs({
 }) {
   const theme = useTheme();
   const reduced = useReducedMotion();
+  const short = useWindowDimensions().height < SHORT_PHONE;
   const [rightOrder] = useLessonStepState<number[]>('match.rightOrder', () => shuffle(spec.pairs.map((_, i) => i)));
   const [selected, setSelected] = useLessonStepState<number | null>('match.selected', null);
   const [matched, setMatched] = useLessonStepState<number[]>('match.matched', []);
@@ -156,7 +169,7 @@ export function MatchingPairs({
           called it "really weird" (2026-09-28). Row i pairs left term i with shuffled right cell
           rightOrder[i]; the row stretches both cells to the taller one, so a long definition
           grows its row instead of clipping, and the whole board fits on one phone screen. */}
-      <View style={styles.board}>
+      <View style={[styles.board, short && styles.boardShort]}>
         {spec.pairs.map((p, i) => {
           const isLeftMatched = matched.includes(i);
           const isSel = selected === i;
@@ -185,7 +198,8 @@ export function MatchingPairs({
                 <MatchCell
                   stage={isLeftMatched ? 2 : isSel ? 1 : 0}
                   accent={theme.primary}
-                  tint={isSel ? theme.primary + '14' : theme.card}>
+                  tint={isSel ? theme.primary + '14' : theme.card}
+                  short={short}>
                   <ThemedText type="bodyMedium" style={styles.text}>{p.left}</ThemedText>
                   {/* FADES IN. This was `{isMatched && <UIcon …/>}` — a 0ms appearance on the
                       most satisfying moment in the step, well below R1's p10 of 130ms, while
@@ -194,8 +208,8 @@ export function MatchingPairs({
                       ordinary interaction, which is the rule protecting the defect the owner
                       originally reported. */}
                   {isLeftMatched && (
-                    <Animated.View entering={reduced ? undefined : FadeIn.duration(Duration.fast)}>
-                      <UIcon name="check" size={16} color={theme.success} strokeWidth={3} />
+                    <Animated.View style={styles.tick} entering={reduced ? undefined : FadeIn.duration(Duration.fast)}>
+                      <UIcon name="check" size={14} color={theme.success} strokeWidth={3} />
                     </Animated.View>
                   )}
                 </MatchCell>
@@ -216,12 +230,13 @@ export function MatchingPairs({
                   <MatchCell
                     stage={isRightMatched ? 2 : isWrong ? 1 : 0}
                     accent={theme.destructive}
-                    tint={isRightMatched ? theme.success + '14' : theme.card}>
+                    tint={isRightMatched ? theme.success + '14' : theme.card}
+                    short={short}>
                     <ThemedText type="small" style={styles.text}>{right.right}</ThemedText>
                     {/* Fades in for the same reason as the left tick above. */}
                     {isRightMatched && (
-                      <Animated.View entering={reduced ? undefined : FadeIn.duration(Duration.fast)}>
-                        <UIcon name="check" size={16} color={theme.success} strokeWidth={3} />
+                      <Animated.View style={styles.tick} entering={reduced ? undefined : FadeIn.duration(Duration.fast)}>
+                        <UIcon name="check" size={14} color={theme.success} strokeWidth={3} />
                       </Animated.View>
                     )}
                   </MatchCell>
@@ -262,10 +277,13 @@ const styles = StyleSheet.create({
   asks: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: Spacing.three },
   speech: { flex: 1, gap: 4 },
   board: { gap: 10 },
+  boardShort: { gap: 7, marginTop: -6 },
   row: { flexDirection: 'row', alignItems: 'stretch', gap: 10 },
   slot: { flex: 1 },
   cell: { flex: 1, minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 12, borderWidth: 2 },
+  cellShort: { minHeight: 56 },
   text: { flex: 1 },
+  tick: { position: 'absolute', top: 2, right: 2 },
   escape: { alignItems: 'center', gap: Spacing.one, marginTop: Spacing.four },
   escapeMessage: { textAlign: 'center' },
 });
