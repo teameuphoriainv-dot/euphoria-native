@@ -81,7 +81,8 @@ export function ScrubPiece({ spec, ...player }: { spec: ScrubSpec } & PlayerProp
           </PieceStage>
         </View>
       </GestureDetector>
-      <StepRow name={c.label} reading={reading} less={value > c.min} more={value < c.max} onStep={(by) => { player.onTouch(); set(value + by * c.step); }} />
+      {/* Two lines, always. On one, 'People sharing the cost 7' ran the name into the number on a wider phone. */}
+      <StepRow name={c.label} reading={`${c.label}\n${c.format(value)}`} less={value > c.min} more={value < c.max} onStep={(by) => { player.onTouch(); set(value + by * c.step); }} />
       <Figures rows={spec.summary?.(value)} />
     </View>
   );
